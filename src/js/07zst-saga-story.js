@@ -11,7 +11,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZSTORY={
   // where on the (schematic) map of Runeheim: x, y in 0–1, and a name
-  LOC:{village:[0.5,0.5,'the village'],green:[0.5,0.47,'the Runestone Green'],home:[0.47,0.53,'the Home and the library (the other twin)'],tavern:[0.53,0.53,'the tavern'],harbour:[0.56,0.6,'the harbour'],
+  LOC:{village:[0.5,0.5,'the village'],green:[0.5,0.47,'the Runestone Green'],home:[0.47,0.53,'the Home and the library (the other twin)'],tavern:[0.53,0.53,'the tavern'],harbour:[0.56,0.6,'the harbor'],
     grass:[0.74,0.28,'Gildenmark'],wet:[0.74,0.72,'Fernheim'],high:[0.26,0.72,'Cragland'],ash:[0.26,0.28,'Cinderheim'],
     stones:[0.66,0.36,'a bindstone'],crossing:[0.62,0.5,'a realm crossing (a builder\'s tower)'],fairy:[0.8,0.4,'a fairy ring'],site:[0.34,0.6,'an adventure site'],
     forge:[0.09,0.5,'the forges of Muspelheim (at sea)'],musp:[0.07,0.1,'Muspelheim'],asgard:[0.6,0.64,'Asgard, on Mirror Lake'],citadel:[0.6,0.6,'the citadel of Asgard'],
@@ -39,12 +39,12 @@ var ZSTORY={
      O('hint','stones','Gildenmark and Fernheim spirits','their memories','Asa: "I wove twenty birth-shawls that no child ever wore." · Nanna: "For six years my hands had nothing to hold."','built')],
     [O('hint','green','early, on the Green','Elder Runa','"Twelve winters, and not one cradle. Then the storm — and the lake brought you two."','built'),
      O('hint','tavern','any visit','the tavern keeper','"My mother sang lullabies to an empty room. Most did, back then."')]);
-  B(0,'storm','The storm and the basket','About sixteen years ago the worst storm anyone remembered struck runestone after runestone across Gildenmark. At dawn a floating basket drifted out of Mirror Lake to the harbour with two babes in it, their eyes glowing rune-blue.',
+  B(0,'storm','The storm and the basket','About sixteen years ago the worst storm anyone remembered struck runestone after runestone across Gildenmark. At dawn a floating basket drifted out of Mirror Lake to the harbor with two babes in it, their eyes glowing rune-blue.',
     'WHO sent the basket and WHY the lightning struck the stones stay a mystery until the feast hall.','pn_saga_basket',
     [O('cut','village','a new game — the opening, panels 2–3','the opening cut-scene: the storm on the runestones, the basket on the lake','"Then came the worst storm anyone remembered — and the lightning struck the runestones, one after another."','built'),
      O('hint','stones','Gildenmark spirits','their memories','Dagny: "The night of the storm I saw it from my stone: two little lights on the water, going home." · Eyvind: "That night it gave you."','built')],
     [O('hint','green','early','Elder Runa','"…Then the storm — and the lake brought you two."','built'),
-     O('hint','harbour','the first visit to the harbour','the old fisher on the pier','"I pulled that basket in myself. It was warm, in all that rain."')]);
+     O('hint','harbour','the first visit to the harbor','the old fisher on the pier','"I pulled that basket in myself. It was warm, in all that rain."')]);
   B(0,'twins','The twins and their gift','The village raised them on goat\'s milk and old songs. They read runes no one else can, and runestones and gems light for them.',
     'WHY they can stays a mystery until the feast hall.','pn_saga_eyes',
     [O('cut','village','a new game — the opening, panels 4–5','the opening cut-scene: raised by the village; the glowing eyes and the runes','"They read runes no one else could, and the old stones woke for them."','built'),
@@ -77,7 +77,7 @@ var ZSTORY={
     '','pn_saga_ashnight_b',
     [O('cut','ash','Cinderheim\'s first freed spirit','the realm\'s panel, The Ash Night','"The night Asgard\'s gate shut, fire fell on Cinderheim and the Ember Wall rose."','built'),
      O('hint','crossing','freeing Vela (the Ember Wall passes)','the builder\'s line','"The Ember Wall is new, you know. Twenty-eight years. My grandfather walked to Cinderheim for honey."'),
-     O('hint','stones','Cinderheim spirits','their memories','Mord: "It was night, but the sky was red, and then it was grey, and then I was here." · Njal: "The Ember Wall rose in one night."','built')],
+     O('hint','stones','Cinderheim spirits','their memories','Mord: "It was night, but the sky was red, and then it was gray, and then I was here." · Njal: "The Ember Wall rose in one night."','built')],
     [O('hint','home','the first realm complete','the other twin','"Cinderheim fell first, the sagas say. The same night the sky went quiet."','built'),
      O('hint','crossing','freeing Dunn (the Chasm bridges)','the builder\'s line','"The Cinder Chasm opened the night the sky went quiet."')]);
   B(1,'stonefall','The Stone-Fall','Three years on, Cragland\'s mines were driven deeper after "a voice in the stone"; the mountains broke and the Great Scar tore open.',
@@ -95,7 +95,7 @@ var ZSTORY={
   B(1,'barriers','The barriers and the builders','The Ember Wall, the Great Scar, the Silverrun and the Cinder Chasm cut the realms apart. Four builders, taken by Surtharn\'s wardens, can reopen the crossings once freed.',
     '',null,
     [O('hint','crossing','freeing each builder','their line, then the crossing reopens','Bram, Mira, Dunn, Vela — one line each about how their barrier rose'),
-     O('cut','crossing','Bram freed — the Silverrun','a panel (pn_build_bram, round 78): Bram raises the bridge, the first travellers cross','"Bram raises the Silverrun bridge — for the first time in years, Gildenmark and Fernheim touch again."','built'),
+     O('cut','crossing','Bram freed — the Silverrun','a panel (pn_build_bram, round 78): Bram raises the bridge, the first travelers cross','"Bram raises the Silverrun bridge — for the first time in years, Gildenmark and Fernheim touch again."','built'),
      O('cut','crossing','Mira freed — the Great Scar','a panel (pn_build_mira): Mira\'s lift climbs the cliff','"Mira\'s lift climbs the Great Scar — the road to Cragland is open."','built'),
      O('cut','crossing','Dunn freed — the Cinder Chasm','a panel (pn_build_dunn): the last rivet in the iron bridge','"Dunn drives the last rivet into his iron bridge — across the Cinder Chasm lie Cinderheim."','built')],
     [O('hint','any','the quest journal','the quest\'s text when a crossing opens','"Bram rebuilt the Silverrun bridge. Fernheim is open."','partly')]);
@@ -119,7 +119,7 @@ var ZSTORY={
      O('hint','stones','Cinderheim spirits','their memories','Vali: "There were two thrones in the feast hall once. Now there are none, and two moons inside." · Sverri: "I saw two lights go out above the clouds that night, like a pair of eyes closing."','built'),
      O('hint','fairy','befriending Gildenmark\'s fairy monarch','the monarch\'s line','"Before the quiet, my court danced on the Bifröst. The one with the spear and the one with the falcon cloak laughed with us."')],
     [O('hint','home','thirty freed','the other twin','"I dreamed of two moons in a dark room. They were breathing."'),
-     O('cut','hall','the feast hall','your twin walks in beside you and casts Godsbane with you — two beams into the orbs (pn_fh_cast_twins, round 78)','"Godsbane — the two of you together, into the very centre, where the two lights meet."','built')]);
+     O('cut','hall','the feast hall','your twin walks in beside you and casts Godsbane with you — two beams into the orbs (pn_fh_cast_twins, round 78)','"Godsbane — the two of you together, into the very center, where the two lights meet."','built')]);
   B(2,'tattoo','The World Tree complete','When all forty spirits are free — after the end — their lines join into one great World Tree across Runeheim, and it shines under Mirror Lake like a tattoo under the water, and stays.',
     '','pn_saga_tattoo',
     [O('cut','lake','the fortieth spirit, after the end','the World Tree under Mirror Lake (pn_world_tree, round 78), and its light stays in the lake','"And under Mirror Lake, where the twins were found, the World Tree shines — whole at last."','built'),
@@ -154,7 +154,7 @@ var ZSTORY={
     '','pn_fh_orbs',
     [O('cut','hall','Solmyrk falls','panels: the citadel shakes; the doors open; inside, the orbs — then you walk in','"Inside, two great orbs of light float joined like an infinity sign…"','built')],
     [O('hint','circle','an older save, or if you left','the rune circle points you back to the feast hall','"The gods are still bound in the feast hall — go to them."','built')]);
-  B(4,'freed','The gods freed','Godsbane, cast into the centre where the two lights meet, bursts the orbs into a million shards of light: Odin and Freya stand free.',
+  B(4,'freed','The gods freed','Godsbane, cast into the center where the two lights meet, bursts the orbs into a million shards of light: Odin and Freya stand free.',
     'Their names are spoken for the first time.','pn_fh_gods',
     [O('cut','hall','[Tab] at the orbs with the Lodestar','panels: the cast, the shards, the gods — then they stand in the hall','"…and in the falling light stand Odin and Freya — free."','built')],
     [O('hint','tome','after','the Tome: Odin and Freya\'s character entries','their pictures and a line each','partly')]);

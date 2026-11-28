@@ -130,7 +130,7 @@ var ZINV={filter:'all',sel:null,timer:null,
       if(Zs&&Zs.has(pid)){ var dpr=Math.min(3,window.devicePixelRatio||1); if(!cv._hd){ cv._hd=dpr; cv.style.width=cv.width+'px'; cv.style.height=cv.height+'px'; cv.width=Math.round(cv.width*dpr); cv.height=Math.round(cv.height*dpr); }
         var sx=cv._hd, br=1+0.008*Math.sin((Date.now()-t0)/700); x.clearRect(0,0,cv.width,cv.height); x.save(); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.translate(cv.width/2,cv.height-18*sx); x.scale(sx,sx*br); try{ Zs.draw(x,pid,0,0,262,{}); }catch(e){} x.restore(); return; }
       if(frames){ var f=frames[Math.floor((Date.now()-t0)/260)%n]; x.imageSmoothingEnabled=true; x.drawImage(f,(cv.width-f.width)/2,cv.height-f.height-18); }
-      else { try{ var k=(who==='f'&&game.textures.exists('heroF_front_0'))?'heroF_front_0':'hero_front_0', im=game.textures.get(k).getSourceImage(), s=Math.min(200/im.height,200/im.width); x.imageSmoothingEnabled=false; x.drawImage(im,(cv.width-im.width*s)/2,cv.height-im.height*s-22,im.width*s,im.height*s); }catch(e){} } };
+      else if(typeof ZAtlas==='undefined'||ZAtlas.off){ try{ var k=(who==='f'&&game.textures.exists('heroF_front_0'))?'heroF_front_0':'hero_front_0', im=game.textures.get(k).getSourceImage(), s=Math.min(200/im.height,200/im.width); x.imageSmoothingEnabled=false; x.drawImage(im,(cv.width-im.width*s)/2,cv.height-im.height*s-22,im.width*s,im.height*s); }catch(e){} } };
     if(ZINV.timer)clearInterval(ZINV.timer); ZINV.timer=setInterval(draw,130); draw();
     if(typeof ZAtlas!=='undefined'&&!ZAtlas.off&&ZAtlas.has(ch)){ var P=ZAtlas.pick(ch,['idle','still','float'],'f'); ZAtlas.thumbs(ch,260,8,function(L){ if(L&&L.length){ frames=L; n=Math.max(1,Math.min(L.length,(P&&P.n)||1)); draw(); } }); } }
 };

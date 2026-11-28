@@ -11,7 +11,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ── floor plans (interior tiles; the builder adds a 2-tile margin) ──
 Object.assign(TOWER_PLANS,{
-  castle_gate:{ w:36,h:25, name:'Gatehouse (barracks, armoury, statue hall)',
+  castle_gate:{ w:36,h:25, name:'Gatehouse (barracks, armory, statue hall)',
     rooms:[{x:1,y:1,w:10,h:11,type:'barracks'},{x:12,y:1,w:12,h:11,type:'sculpture'},{x:25,y:1,w:10,h:11,type:'armory'},
            {x:1,y:13,w:8,h:11,type:'cellar'},{x:10,y:13,w:16,h:11,type:'gatehouse'},{x:27,y:13,w:8,h:11,type:'trophy'}],
     carve:[[11,5,1,2],[24,5,1,2],[17,12,2,1],[4,12,2,1],[30,12,2,1],[9,17,1,2],[26,17,1,2]],
@@ -32,7 +32,7 @@ Object.assign(TOWER_PLANS,{
     carve:[[7,8,1,2],[7,15,1,2],[28,8,1,2],[28,15,1,2],[17,21,2,1]],
     entry:[17,26], stairs:[18,6] }
 });
-Object.assign(ROOM_NOTES,{ gatehouse:'Gatehouse — the castle\'s entrance hall, guarded by stone knights.', barracks:'Barracks — bunks, weapon racks and the guards\' table.', armory:'Armoury — racks of swords, axes and shields, suits of armour.',
+Object.assign(ROOM_NOTES,{ gatehouse:'Gatehouse — the castle\'s entrance hall, guarded by stone knights.', barracks:'Barracks — bunks, weapon racks and the guards\' table.', armory:'Armory — racks of swords, axes and shields, suits of armor.',
   sculpture:'Statue gallery — epic stone knights and dragons.', cellar:'Cellar — barrels and casks.', trophy:'Trophy hall — shields, banners and a great sword.', kitchen:'Kitchen — a roaring hearth and the cooks\' tables.',
   greathall:'Great hall — long feast tables under the banners, a hearth you could stand in.', roundchapel:'Round chapel — stained glass, a rose mosaic and carved saints.', reliquary:'Reliquary — relics on altars, candles everywhere.',
   crypt:'Crypt — stone coffins of the castle\'s old lords.', throneroom:'Throne room — a royal carpet leads to the warden\'s throne.' });
@@ -189,10 +189,10 @@ function _castleWallDecor(m,x,y,what,S,R){ var p=S.pal;
 
 // ── the 12 castles, now dark stone keeps (ids, names and quadrants unchanged) ──
 var CASTLE_LOOK={
-  thornwood_keep:{emblem:'rose',dark:0.38,tagline:'A knights\' keep of mossy grey stone, swallowed by briars',blurb:'Dark grey stone halls where briars climb the pillars and wild roses bloom through the cracks. Green banners with a red rose hang over the feast tables; torchlight and green-tinted stained glass.',
+  thornwood_keep:{emblem:'rose',dark:0.38,tagline:'A knights\' keep of mossy gray stone, swallowed by briars',blurb:'Dark gray stone halls where briars climb the pillars and wild roses bloom through the cracks. Green banners with a red rose hang over the feast tables; torchlight and green-tinted stained glass.',
     pal:{outside:'#2a3a24',wallTop:'#6a6e66',wallFace:'#4c5048',trim:'#7a8a5a',floorA:'#56584e',floorB:'#3e4038',stone:'#6a6e64',statue:'#8a8e84',moss:'#4a6a3a',glassA:'#dff0c0',glassB:'#8ac070',glassCols:['#3a8a3a','#c83a4a','#e0c060','#2a5a8a','#6aa04a'],light:'#ffe0a0',torch:'#ffb050',wood:'#5a3e26',fabric:'#2e5a2e',fabric2:'#e07080',carpet:'#6a1a2a',metal:'#8a8a78',plant:'#4a7a3a',accent:'#e07080',armor:'#9a9e94'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.slab(ctx,x,y,tx,ty,'#56584e','#2e3a28',R); if(R.chance(0.07)){ ctx.strokeStyle='rgba(74,122,58,.55)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(x,y+R.f()*LT); ctx.quadraticCurveTo(x+16,y+R.f()*LT,x+LT,y+R.f()*LT); ctx.stroke(); } }},
-  sunflower_chateau:{emblem:'sun',dark:0.32,tagline:'A golden château of dark honey-coloured stone',blurb:'Honey-dark sandstone halls with gold trim, sunflower banners and warm stained glass. A roaring hearth heats the great hall; knights\' armour lines the throne room.',
+  sunflower_chateau:{emblem:'sun',dark:0.32,tagline:'A golden château of dark honey-colored stone',blurb:'Honey-dark sandstone halls with gold trim, sunflower banners and warm stained glass. A roaring hearth heats the great hall; knights\' armor lines the throne room.',
     pal:{outside:'#4a5a2a',wallTop:'#8a7658',wallFace:'#6a5a42',trim:'#e0b040',floorA:'#7a6a50',floorB:'#5a4c38',stone:'#8a7a5c',statue:'#b0a080',glassA:'#fff4c0',glassB:'#f0d070',glassCols:['#e0b030','#f08030','#fff0a0','#c85a20','#8ab040'],light:'#fff0b0',torch:'#ffc050',wood:'#6a4a2a',fabric:'#c89020',fabric2:'#fff0c0',carpet:'#8a5a10',metal:'#e0b040',plant:'#6aa04a',accent:'#f0c040',armor:'#c8b890'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.checker(ctx,x,y,tx,ty,'#7a6a50','#5e5040'); }},
   windmill_bastion:{emblem:'mill',dark:0.4,tagline:'A timber-and-fieldstone bastion, dark with oak and smoke',blurb:'Rough fieldstone and blackened oak beams, rope and grain sacks; mill-wheel banners in red and cream. Iron braziers and a huge hearth light the hall.',
@@ -201,7 +201,7 @@ var CASTLE_LOOK={
   lotus_palace:{emblem:'lotus',dark:0.42,tagline:'A dark-teal stone palace over black lotus pools',blurb:'Deep teal stone and pink lotus inlays; lotus banners over the feast tables, pink and teal stained glass, and water light rippling on the walls of the round chapel.',
     pal:{outside:'#0e2a2e',wallTop:'#4a6a6a',wallFace:'#34504e',trim:'#e080a8',floorA:'#3e5a58',floorB:'#2a4240',stone:'#4e6e6c',statue:'#7a9a98',glassA:'#e0fff8',glassB:'#80d0c8',glassCols:['#e080a8','#40a0a0','#fff0f8','#2a6a8a','#a0e0c0'],light:'#c0fff0',torch:'#ffc080',wood:'#4a4038',fabric:'#1e5a5a',fabric2:'#f0a0c0',carpet:'#6a2a4a',metal:'#a8d8d0',plant:'#4aa080',accent:'#f0a0c0',armor:'#8ab0ac'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.marble(ctx,x,y,tx,ty,'#3e5a58','#1a3a38',R); }},
-  drowned_abbey:{emblem:'shell',dark:0.5,tagline:'A half-flooded abbey of cold, wet blue stone',blurb:'Cold blue-grey stone slick with moss, puddles on the floor, pale candles and faded teal banners. The round chapel\'s stained glass throws green light on the drowned saints.',
+  drowned_abbey:{emblem:'shell',dark:0.5,tagline:'A half-flooded abbey of cold, wet blue stone',blurb:'Cold blue-gray stone slick with moss, puddles on the floor, pale candles and faded teal banners. The round chapel\'s stained glass throws green light on the drowned saints.',
     pal:{outside:'#0a1e22',wallTop:'#546a6a',wallFace:'#3c5050',trim:'#4a7a6a',floorA:'#465a58',floorB:'#2e3e3c',stone:'#566c6a',statue:'#7a908e',moss:'#3a6a4a',glassA:'#c0f0e0',glassB:'#60b0a0',glassCols:['#40a080','#2a5a8a','#a0e0c0','#6a8a4a','#c0d8d0'],light:'#a0ffe0',torch:'#ffc890',wood:'#3e3e34',fabric:'#1e4a4a',fabric2:'#a0c8c0',carpet:'#1a3a3a',metal:'#7a9a94',plant:'#3a7a4a',accent:'#80e0c0',armor:'#86a09c'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.slab(ctx,x,y,tx,ty,'#465a58','#1e2e2c',R); if(R.chance(0.1)){ ctx.fillStyle='rgba(120,200,210,.2)'; ctx.beginPath(); ctx.ellipse(x+16,y+16,10,5,0,0,Math.PI*2); ctx.fill(); } }},
   mangrove_fort:{emblem:'tree',dark:0.5,tagline:'A dark fort of stone and mangrove timber',blurb:'Black stone footings and dark lashed timber, rope, hanging lanterns and tree banners. Glow-moths drift through the great hall; torches gutter in the damp.',
@@ -210,10 +210,10 @@ var CASTLE_LOOK={
   dwarven_hold:{emblem:'hammer',dark:0.45,tagline:'Deep granite halls with brass, runes and forge-fire',blurb:'Square-cut dark granite, brass inlays and glowing rune bands; hammer banners in red and gold, weapon racks and anvils, and a forge-hearth in the great hall.',
     pal:{outside:'#141210',wallTop:'#5a5654',wallFace:'#403c3a',trim:'#c89040',floorA:'#4c4846',floorB:'#34302e',stone:'#5c5856',statue:'#7a7674',glassA:'#ffd080',glassB:'#c89040',glassCols:['#c89040','#a02a1a','#ffd080','#6a4a2a','#e0b060'],light:'#ffb050',torch:'#ffa040',wood:'#4a3220',fabric:'#7a1a10',fabric2:'#e0b060',carpet:'#5a1a10',metal:'#c89040',plant:'#5a6a4a',accent:'#ffb050',armor:'#a09890',throneMetal:'#c89040'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.slab(ctx,x,y,tx,ty,'#4c4846','#c89040',R); if((tx+ty)%6===0){ ctx.fillStyle='rgba(255,176,80,.3)'; ctx.fillRect(x+12,y+12,8,8); } }},
-  glacier_citadel:{emblem:'snow',dark:0.36,tagline:'A citadel of blue-grey stone locked in glacier ice',blurb:'Blue-grey stone crusted with ice, frozen banners with a white snowflake, ice-blue stained glass and cold braziers. Knights\' armour stands frosted in the halls.',
+  glacier_citadel:{emblem:'snow',dark:0.36,tagline:'A citadel of blue-gray stone locked in glacier ice',blurb:'Blue-gray stone crusted with ice, frozen banners with a white snowflake, ice-blue stained glass and cold braziers. Knights\' armor stands frosted in the halls.',
     pal:{outside:'#4a6a8a',wallTop:'#7a8a9a',wallFace:'#5a6a7a',trim:'#8ab8e0',floorA:'#6a7a8a',floorB:'#4a5a6a',stone:'#7a8a9a',statue:'#a8bccc',glassA:'#e8f8ff',glassB:'#90c8f0',glassCols:['#90c8f0','#e8f8ff','#4a7ab0','#c0e0ff','#2a4a8a'],light:'#c8ecff',torch:'#bfe8ff',wood:'#4a5664',fabric:'#2a4a7a',fabric2:'#e8f4ff',carpet:'#1e3a6a',metal:'#c0d8f0',plant:'#8ab0c8',accent:'#bfe8ff',armor:'#c0ccd8'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.ice(ctx,x,y,tx,ty,'#6a7a8a','#4a5a6a',R); }},
-  eyrie_castle:{emblem:'eagle',dark:0.3,tagline:'A cliff-top castle of grey stone, wind and eagles',blurb:'Grey granite and open arches onto the sky, eagle banners snapping in the wind, blue stained glass and statues of griffins and knights along the galleries.',
+  eyrie_castle:{emblem:'eagle',dark:0.3,tagline:'A cliff-top castle of gray stone, wind and eagles',blurb:'Gray granite and open arches onto the sky, eagle banners snapping in the wind, blue stained glass and statues of griffins and knights along the galleries.',
     pal:{outside:'#4a6a90',wallTop:'#7a7874',wallFace:'#5c5a56',trim:'#5a7aa8',floorA:'#6a6864',floorB:'#4c4a46',stone:'#7c7a76',statue:'#a09e98',glassA:'#d8ecff',glassB:'#98c0e8',glassCols:['#3a5a9a','#d8ecff','#e0c060','#6a90d0','#f0e8d8'],light:'#ffffff',torch:'#ffc070',wood:'#5a4a36',fabric:'#2a4a8a',fabric2:'#f0e8d8',carpet:'#2a3a6a',metal:'#c8a860',plant:'#7a9a6a',accent:'#6a90d0',armor:'#a8acb4'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.herring(ctx,x,y,tx,ty,'#6a6864','#3a3834'); }},
   obsidian_bastille:{emblem:'chain',dark:0.55,tagline:'A prison-fortress of black glass veined with fire',blurb:'Black obsidian floors reflect the torches; red iron trim, chained braziers and blood-red banners. The warden\'s spiked throne stands over a lava-lit hall.',
@@ -222,7 +222,7 @@ var CASTLE_LOOK={
   ember_sanctum:{emblem:'flame',dark:0.45,tagline:'A fire temple of dark red stone with a burning heart',blurb:'Dark red-brown stone, brass fire-bowls and flame banners; orange stained glass and a round chapel where the eternal flame burns before the saints.',
     pal:{outside:'#2a0e06',wallTop:'#6a4434',wallFace:'#4c3024',trim:'#e0b040',floorA:'#5a3c2c',floorB:'#3e281c',stone:'#6a4838',statue:'#8a6a58',glassA:'#ffd080',glassB:'#e08040',glassCols:['#e08040','#ffd080','#b82a1a','#ffb040','#6a2a1a'],light:'#ffa040',torch:'#ff9a30',wood:'#4a2a1a',fabric:'#a02010',fabric2:'#ffd090',carpet:'#7a1a0a',metal:'#d0a040',plant:'#8a6a3a',accent:'#ffb040',armor:'#a08070'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.hex(ctx,x,y,tx,ty,'#5a3c2c','#3e281c',R); }},
-  bone_throne_keep:{emblem:'skull',dark:0.55,tagline:'Ash-grey halls decorated with dragon bones',blurb:'Ash-grey stone, bone-white trim and ribs of ancient dragons arching over the halls; black banners with a white skull, grey ash drifting in the torchlight.',
+  bone_throne_keep:{emblem:'skull',dark:0.55,tagline:'Ash-gray halls decorated with dragon bones',blurb:'Ash-gray stone, bone-white trim and ribs of ancient dragons arching over the halls; black banners with a white skull, gray ash drifting in the torchlight.',
     pal:{outside:'#141210',wallTop:'#5a5654',wallFace:'#403c3a',trim:'#e8e0cc',floorA:'#4c4846',floorB:'#302c2a',stone:'#5c5856',statue:'#8a847e',glassA:'#e0d8c8',glassB:'#a09888',glassCols:['#e8e0cc','#6a2020','#302c2a','#a09888','#ff6040'],light:'#ffe0b0',torch:'#ffb070',wood:'#3a2e28',fabric:'#1e1a1a',fabric2:'#e8e0cc',carpet:'#2a1a1a',metal:'#e8e0cc',plant:'#5a5a4a',accent:'#e8e0cc',armor:'#7a7470',throneMetal:'#e8e0cc',eye:'#ff4020'},
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.slab(ctx,x,y,tx,ty,'#4c4846','#1a1614',R); }}
 };

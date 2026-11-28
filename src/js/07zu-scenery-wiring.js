@@ -133,7 +133,7 @@ function _twrPainted(m,it,S,R){ var Zs=_scn(); if(!Zs)return false; var big=it.t
 // village dressing (round 31): small painted pieces the plan sets beside houses, on the plaza and by the harbour. There is no drawn version: without the picture nothing is shown.
 if(typeof WPROP!=='undefined')WPROP.vdress=function(c,ctx,x,y,w,h,o){ var Zs=_scn(); if(Zs&&o&&o.id)Zs.fit(c.m,o.id,x+w/2,y+h-2,w+22,{shw:0.36}); };
 
-// tower, castle and mage-tower floors (07b FLOORS): the tile's own colour with the painted texture's marks, lined up across tiles
+// tower, castle and mage-tower floors (07b FLOORS): the tile's own color with the painted texture's marks, lined up across tiles
 (function(){ if(typeof FLOORS==='undefined')return; var MAP={marble:'tx_f_marble',planks:'tx_f_planks',herring:'tx_f_herring',hex:'tx_hex',slab:'tx_f_flag',ice:'tx_ice'};
   Object.keys(MAP).forEach(function(k){ var old=FLOORS[k]; if(!old)return; FLOORS[k]=function(ctx,x,y,tx,ty,a,b,R){ var Zs=_scn(), d=Zs&&Zs.timg[MAP[k]]&&Zs.detail(MAP[k],96,1.1); if(!d)return old.apply(this,arguments);
     ctx.fillStyle=a; ctx.fillRect(x,y,LT,LT); ctx.save(); ctx.globalCompositeOperation='overlay'; ctx.drawImage(d,((tx*LT)%96+96)%96,((ty*LT)%96+96)%96,LT,LT,x,y,LT,LT); ctx.restore(); }; });

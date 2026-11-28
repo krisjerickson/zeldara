@@ -104,7 +104,7 @@ var ZFORGE={ on:true,
   mk('forge_gjallr','fm_gjallr',[
     {hp:1,sc:2.5,introT:'Krag lumbers out of the crucible!',kit:'lumber | slam r=70 zone=burn zt=4 m=1.2 cd=3.2 | sweep r=62 arc=3.2 m=1.2 cd=2.6',ev:[{k:'marks',every:6,n:3,rad:24,col:'#ff9040',say:'Slag pours from the crucible!'}]},
     {hp:1.1,sc:2.6,introT:'Krag hurls molten boulders and shakes ore loose!',kit:'charge wind=0.6 mult=3.4 stun=1 kb=60 | lob n=2 rad=34 t=1 zone=burn zt=4 col=#ff7030 m=0.8 cd=2.8',ev:[{k:'marks',every:5,n:4,rad:22,col:'#c8a878',say:'Ore crashes from the roof!'}]},
-    {hp:1.2,sc:2.8,bars:[{k:'plate',f:0.35,at:1}],introT:'Krag armours himself in cooling slag — break the shell!',kit:'lumber | slam r=80 zone=burn zt=4 m=1.4 cd=2.8 | ring spd=130 max=190 gap=1 col=#ff8040 st=burn m=0.7 cd=5',ev:[{k:'geyser',every:6,n:2,rad:34,st:'burn',col:'#ff7030',say:'The slag floor cracks!'}]}]);
+    {hp:1.2,sc:2.8,bars:[{k:'plate',f:0.35,at:1}],introT:'Krag armors himself in cooling slag — break the shell!',kit:'lumber | slam r=80 zone=burn zt=4 m=1.4 cd=2.8 | ring spd=130 max=190 gap=1 col=#ff8040 st=burn m=0.7 cd=5',ev:[{k:'geyser',every:6,n:2,rad:34,st:'burn',col:'#ff7030',say:'The slag floor cracks!'}]}]);
   mk('forge_eimyrja','fm_eimyrja',[
     {hp:1,sc:2.3,introT:'Sinda rises from the chain throne!',kit:'kite range=170 | pull r=190 keep=30 m=0.4 cd=5 | lunge r=110 m=1.1 cd=3',ev:[{k:'marks',every:6,n:3,rad:24,col:'#ff5030',say:'Burning chains whip down!'}]},
     {hp:1.1,sc:2.4,introT:'Sinda chains the hall into lanes!',kit:'blink every=3.2 d=150 | beam wind=0.8 len=320 w=10 col=#ff6040 m=0.9 cd=3 | pull r=190 keep=26 m=0.5 cd=4',ev:[{k:'rift',every:7,say:'The chains drag you in!'}]},

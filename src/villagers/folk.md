@@ -9,7 +9,7 @@ voice: Teasing, quick and keeping score; calls you "the one who hits things". Un
 ## Backstory
 Your twin came out of Mirror Lake in the same basket as you, sixteen winters ago, with the same rune-blue eyes and the same appetite for Hana's goat's milk. From the start you were opposites who refused to be apart: you climbed the Runestone; they read what was carved on it. By six they could read runes no one else in the village could; by ten they were correcting Elder Runa's sagas, out loud, at dinner.
 
-When the village chose who would go out into Runeheim, it was never really a choice. You were the one who could swing a sword; they were the one who could read the oldest books — the ones in no living tongue that came, Runa says, "from before the road was shut". They stay in the library by day and the Home by night, keeping the village going and building the string wall: a wall of maps, pins and red thread where every rumour, every freed spirit's memory and every line of light you report gets its place.
+When the village chose who would go out into Runeheim, it was never really a choice. You were the one who could swing a sword; they were the one who could read the oldest books — the ones in no living tongue that came, Runa says, "from before the road was shut". They stay in the library by day and the Home by night, keeping the village going and building the string wall: a wall of maps, pins and red thread where every rumor, every freed spirit's memory and every line of light you report gets its place.
 
 They keep score of everything — monsters, spirits, who's ahead. They are ahead. They are also, though they would never say it to your face, the one person in the village who lies awake when you are out past dark, and who reads the sagas faster every time you leave.
 ## In the Saga
@@ -50,7 +50,7 @@ They keep score of everything — monsters, spirits, who's ahead. They are ahead
 - We came out of the lake in one basket. You were kicking. I was looking around. Some things never change.
 - I worry in footnotes. Very small print. You won't see it unless you look.
 - Come home. That's all. Come home, and then tell me everything slowly, with details.
-- I've reorganised the library. By colour. No — by smell. Old books smell like secrets.
+- I've reorganised the library. By color. No — by smell. Old books smell like secrets.
 - You're the brave one and I'm the clever one. Some days I'd like to swap. Most days I'd like you to come home in one piece.
 - I made a list of everything that could go wrong out there. Then I burned it. Then I made another one. Don't ask.
 - Hana says we were both born kicking. I stopped kicking when I learned to read. You never stopped.
@@ -232,7 +232,7 @@ Sixteen years ago, at dawn after the great storm, that net came up heavy. In it,
 ## Ties
 - Oswin: on the pier together the dawn the basket came.
 - Hesk: builds her boats and argues about the singing.
-- Ilsa: after the end, the two of them watch the lake from either end of the harbour.
+- Ilsa: after the end, the two of them watch the lake from either end of the harbor.
 
 ## Talk
 - I hooked the World Serpent once. Ox head for bait. Bit clean through my line. Rude.
@@ -251,7 +251,7 @@ Sixteen years ago, at dawn after the great storm, that net came up heavy. In it,
 - Every fish I catch is the biggest. Every fish I lose is bigger.
 - Patience, dear. The lake has more of it than either of us.
 - Mending a net is like mending a heart. Small knots, patience, and a lot of muttering.
-- That pike I caught last week? Bigger than a boat. Bigger than two boats. It apologised and swam off.
+- That pike I caught last week? Bigger than a boat. Bigger than two boats. It apologized and swam off.
 - I tell every story big but one. You know the one.
 - Sixty years of dawns on this pier. Every one's different. Every one's worth getting up for.
 - Bait's the secret. Mine's a secret too. Don't ask. It's mostly cheese.
@@ -338,7 +338,7 @@ He has never once left his post during a watch. He has never once climbed the hi
 ## Bark
 - Halt! …Oh, hello.
 - All quiet!
-- Rhyme for "harbour"?
+- Rhyme for "harbor"?
 - Gate's open!
 - Evening!
 
@@ -348,7 +348,7 @@ He has never once left his post during a watch. He has never once climbed the hi
 - Brask cannot bear my poems. He salutes me after each one anyway.
 
 ## Stage 1
-- Travellers on the road again! Someone came back! Not the someone I wanted, but someone!
+- Travelers on the road again! Someone came back! Not the someone I wanted, but someone!
 
 ## Stage 2
 - The bridge brings strangers. I nod at them. They nod back. Very professional nodding.
@@ -626,7 +626,7 @@ Since the gate shut, he says, the lake has been out of tune. He has been waiting
 ## Ties
 - Nell: builds her boats; she says they sing like gulls.
 - Greta: wind against planks — the oldest argument in the village.
-- Quill: buys his boats for the harbour islands and haggles in a way Hesk finds musically unpleasant.
+- Quill: buys his boats for the harbor islands and haggles in a way Hesk finds musically unpleasant.
 
 ## Talk
 - This plank sings tenor. This one sings bass. This one just hums. It's shy.
@@ -765,7 +765,7 @@ home: the lighthouse (after the end)
 pick: Lonely and poetic
 voice: Quiet, lyrical and a little lost; speaks in images of water and light, and listens more than she talks.
 ## Backstory
-Ilsa came to the last village at fourteen, from a harbour town on the Cinderheim coast, sent away by her parents the summer before the Ash Night "to learn a trade". She learned lamp-keeping from the old lighthouse keeper on the point and never went home, because there was no home to go to. The lighthouse has guided no ships for twenty-eight years. She has lit it every night anyway.
+Ilsa came to the last village at fourteen, from a harbor town on the Cinderheim coast, sent away by her parents the summer before the Ash Night "to learn a trade". She learned lamp-keeping from the old lighthouse keeper on the point and never went home, because there was no home to go to. The lighthouse has guided no ships for twenty-eight years. She has lit it every night anyway.
 
 She writes poems to the dark water — not love poems like Corr's, but long, quiet ones to the people she can't see. She keeps them in a sea-chest. She has watched the lake every night of her adult life and has seen things nobody believes: two little lights on the water one stormy dawn, and, on still nights, a reflection of something golden in the sky that isn't there when you look up.
 
@@ -775,7 +775,7 @@ After the end, ships come back. She lights the lighthouse the first night a sail
 - Saw the basket's lights from the point the dawn of the storm (and never told anyone, because no one asked).
 ## Ties
 - Fenwick: finds his gloom beautiful.
-- Nell: the two of them watch the lake from either end of the harbour.
+- Nell: the two of them watch the lake from either end of the harbor.
 - Corr: the poems' subject. She knows. She has been waiting twenty years for him to bring one up the hill.
 
 ## Talk
@@ -822,7 +822,7 @@ After the end, ships come back. She lights the lighthouse the first night a sail
 - Ships! Real ships, every week! I've run out of things to say to the empty sea.
 - Corr asked me to supper. I said his poems were dreadful. I said yes. Both were true.
 - The light turns, and the ships come home. That's all a keeper ever wants.
-- My parents' harbour town is far west, past where the wall was. The ships go there now. I'm going to sail on one. Just to see.
+- My parents' harbor town is far west, past where the wall was. The ships go there now. I'm going to sail on one. Just to see.
 - I read him one of my poems. Just one. He cried. He said it was dreadful. He's a terrible liar.
 - Nell and I watch the lake from either end now. We wave. It's become a tradition.
 
@@ -903,7 +903,7 @@ home: the market carts (after the end)
 pick: The fearless explorer
 voice: Bold, fast and fearless; always halfway up something, always about to go somewhere, always back for supper.
 ## Backstory
-Wren is one of the first children of the new age, born the same spring as Pip, and has never stood still in her life. She has climbed the Runestone, the windmill, and very nearly the lighthouse. She has a map she drew herself of "every road in Runeheim", which is mostly the roads around the market and one enormous arrow pointing west labelled ADVENTURES.
+Wren is one of the first children of the new age, born the same spring as Pip, and has never stood still in her life. She has climbed the Runestone, the windmill, and very nearly the lighthouse. She has a map she drew herself of "every road in Runeheim", which is mostly the roads around the market and one enormous arrow pointing west labeled ADVENTURES.
 
 Wren wants to be you. Specifically, she wants to be the one who goes out. She has a wooden sword from Garrick, a cape from Pell's offcuts, and a list of monsters she intends to fight, which is long and entirely out of date, since the monsters faded at the end. She has not been told this. Nobody has the heart.
 ## In the Saga
@@ -936,7 +936,7 @@ Wren wants to be you. Specifically, she wants to be the one who goes out. She ha
 - I've got rope, a lantern, a map and an apple. That's an expedition kit. That's everything.
 - Holt says always know two ways out. I always know three. Up, down and run.
 - When I grow up I'm going to be exactly as brave as you. Plus a bit.
-- I raced Pia round the Green. She cartwheeled the whole way. She still won. I'm practising cartwheels.
+- I raced Pia round the Green. She cartwheeled the whole way. She still won. I'm practicing cartwheels.
 - Every day I go a little further. Today I went past the windmill. Tomorrow, past the stables.
 - Oswin says I swing a wooden sword like a Raven. I don't know what that means. It sounds good.
 - I've named my sword. It's called Further.

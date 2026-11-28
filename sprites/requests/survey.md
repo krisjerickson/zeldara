@@ -174,7 +174,7 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | starfall_shard | Starfall Shard | Highlands · mainland | q | Idle ×1; Hover ×4; Charge ×3 (charge); Hurt ×1; Explode ×2 (explode); Death ×2 | 2 |
 | automaton_miner | Dwarven Automaton | Highlands · mainland | s f b | Idle ×1; Move ×4; Melee attack ×2 (melee); Hurt ×1; Burrow ×2 (burrow); Guard ×2 (armor); Death ×2 | 3 |
 | snow_owl | Night Watcher Owl | Highlands · mainland | q | Idle ×1; Hover ×4; Cast ×2 (summon); Hurt ×1; Perch and swoop ×2 (perch); Death ×2 | 2 |
-| harp_spectre | Wind-harp Spectre | Highlands · mainland | s f b | Idle ×1; Hover ×4 (drift); Ranged attack ×2 (shoot); Hurt ×1; Cast ×2 (ring); Guard ×2 (bubble); Death ×2 | 3 |
+| harp_spectre | Wind-harp Specter | Highlands · mainland | s f b | Idle ×1; Hover ×4 (drift); Ranged attack ×2 (shoot); Hurt ×1; Cast ×2 (ring); Guard ×2 (bubble); Death ×2 | 3 |
 | ridge_troll | Ridge Troll | Highlands · mainland | s f b | Idle ×1; Move ×4 (lumber); Ranged attack ×2 (lob); Hurt ×1; Wide sweep ×2 (sweep); Death ×2 | 3 |
 | craglings | Craglings | Highlands · mainland | q | Idle ×1; Move ×4 (zigzag); Melee attack ×2 (melee); Hurt ×1; Death ×2 | 2 |
 | glacier_wyrm | Glacier Wyrm | Highlands · mainland | q | Idle ×1; Move ×4; Melee attack ×2 (melee); Hurt ×1; Cast ×2 (marks); Burrow ×2 (burrow); Death ×2 | 2 |
@@ -400,9 +400,9 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | npc_jeweler | Iva the Jeweler | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: polish ×4 (Holds the gem to the light — it sparkles.) | 1 |
 | npc_apothecary | Morwen the Sorcerer | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: stir ×4 (Swirls the potion; purple sparks rise.) | 1 |
 | npc_merchant | Benno the Baker | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: knead ×4 (Kneads and lifts a warm loaf.) | 1 |
-| crafts_1 | Bram the Builder | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Taps a peg with his mallet — raised the Wetlands bridge.) | 1 |
-| crafts_2 | Mira the Mechanic | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Spins the wrench and gives a thumbs-up — built the Highland lift.) | 1 |
-| crafts_3 | Dunn the Dwarf Forger | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Swings the hammer overhead — forged the iron bridge to the Ashlands.) | 1 |
+| crafts_1 | Bram the Builder | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Taps a peg with his mallet — raised the Fernheim bridge.) | 1 |
+| crafts_2 | Mira the Mechanic | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Spins the wrench and gives a thumbs-up — built the Cragland lift.) | 1 |
+| crafts_3 | Dunn the Dwarf Forger | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Swings the hammer overhead — forged the iron bridge to the Cinderheim.) | 1 |
 | crafts_4 | Captain Vela | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: look ×4 (Scans the horizon with her spyglass — commands the sky ports.) | 1 |
 | vf_elder | Elder Runa | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Leans on her staff; the rune pulses when you pass.); Move ×4 (walks around the village) | 2 |
 | vf_farmer | Tob the Farmer | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: dig ×4 (Turns the soil in the tidy garden rows.); Move ×4 (walks around the village) | 2 |

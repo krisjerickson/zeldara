@@ -2,7 +2,7 @@
 #talk
 Welcome to Sunny Paradise Isle! Ignore the snow. That's decorative snow.
 A charming cove, sea views, only the occasional kraken. Interested?
-Thirty years harbourmaster and every year closer to selling a plot. This could be the year!
+Thirty years harbormaster and every year closer to selling a plot. This could be the year!
 Land stays put. That's why it's worth owning. …Mostly stays put. Fernheim was an exception.
 I escaped the Black Tide with a single ledger. I've kept it dry ever since. It's my most valuable possession. It's mostly blank.
 Development opportunity! That's what I call a rock. It's what I call most things.
@@ -11,7 +11,7 @@ One day the realms will open and everyone will want a summer home. I'll be ready
 My signal flags say "welcome", "bargains", and "please stop climbing the mast".
 The boats run daily, weather and sea serpents permitting.
 Have you considered investing? You look like a person who invests. In swords, mostly. Diversify!
-I keep the harbour tidy, the ledgers neat and the prospects bright. Two out of three, on a bad day.
+I keep the harbor tidy, the ledgers neat and the prospects bright. Two out of three, on a bad day.
 Corsair Isle: sunny, friendly and only slightly piratical. Ideal for families.
 Bog Isle: misty, mysterious and very moist. A spa experience!
 Frost Isle: bracing! Invigorating! The cold is very good for the complexion.
@@ -35,7 +35,7 @@ Hesk builds my boats and haggles like a wrong note. We both leave unhappy. That'
 Sister Mael stared at me once when I tried to charge for well water. I stopped. I'll never try it again. Never.
 Holt thinks Coral's being followed. She is. By me. I'm doing market research.
 #stage1
-Harbour's busy again! Somebody asked for a crossing to the islands just to look. Just to LOOK! Paradise!
+Harbor's busy again! Somebody asked for a crossing to the islands just to look. Just to LOOK! Paradise!
 #stage2
 The islands' traders sell metals you won't find anywhere else. Ask about the island specials.
 Mira's buying up island metals. Says she's making trays. Odd sort of tray, if you ask me.
@@ -64,7 +64,7 @@ Stitches out in a week. Don't pick them. I'll know.
 Bruises tell stories. Yours tell long ones.
 I keep a jar of everyone's lost teeth. For sentimental reasons. Don't look at me like that.
 Drink this. It tastes of moss and regret. It works.
-I've stitched Holt up eleven times. He's thanked me none. I've started stitching him in colours.
+I've stitched Holt up eleven times. He's thanked me none. I've started stitching him in colors.
 Whatever you've done to yourself, I've seen worse. Usually on Holt.
 #shop
 Healing at the wells! Sit, drink, and let me look at that.
@@ -89,7 +89,7 @@ Leeches from Fernheim. Excellent workers. Very dedicated. Like me.
 Frostbite from Cragland: your toes will tingle, then complain, then forgive you.
 That bruise is shaped like a mountain! A very small, purple mountain.
 #stage4
-Burns! My favourite. They're so honest about how much they hurt.
+Burns! My favorite. They're so honest about how much they hurt.
 Come back from the fire lands with all your fingers. I've counted them. I'll know.
 #stage5
 Nanna's home. Her hands were empty for so long. Now there are cradles in the village. I've sailed over to help the midwives.

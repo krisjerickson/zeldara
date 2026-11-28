@@ -158,7 +158,7 @@ WORLD_DESIGNS.push(
   layout:function(c){ var pts=[[0,44],[16,38],[30,30],[44,20],[60,14]]; c.line('verge',pts,6,2); c.line('road',pts,3.4,2); c.line('verge',[[30,30],[34,48],[36,60]],4,3); c.line('road',[[30,30],[34,48],[36,60]],2.4,3); },
   props:function(c){ var pts=[[4,39],[12,36],[20,32],[36,24],[44,17],[52,12],[33,40],[35,52]]; pts.forEach(function(q){ c.place('stone',q[0],q[1],1,1,{rune:'#6fe3f5',tall:46,col:'#9a9690'}); });
     c.leyLine([[0,45],[16,39],[30,31],[44,21],[60,15]],'#6fe3f5');
-    c.place('arch',27,27,3,1,{moss:true}); c.landmark(26,26,5,3,'The Old Gate — travellers still touch its rune for luck.');
+    c.place('arch',27,27,3,1,{moss:true}); c.landmark(26,26,5,3,'The Old Gate — travelers still touch its rune for luck.');
     c.scatter('tree',18,{kind:'round',col:'#3a7434',on:'grass'}); c.scatter('rock',10,{col:'#9a9486',moss:'#6a8a48',on:'grass'}); c.scatter('flowers',30,{solid:false,claim:false,on:'grass'}); },
   particles:[WPART.motes('#bff4ff',180)] }
 );

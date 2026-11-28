@@ -26,7 +26,7 @@ WORLD_DESIGNS.push(
   particles:[WPART.dust('#e0b080')] },
 
 { id:'geode_canyons', quad:3, seed:303, name:'Glittergorge',was:'Crystal Geode Canyons', tagline:'Winding canyons lined with split geodes', runeCol:'#c080ff',
-  blurb:'Narrow winding canyons between purple-grey rock walls. Split-open geodes line the walls, full of glowing violet and cyan crystal, and loose crystals litter the canyon floor.',
+  blurb:'Narrow winding canyons between purple-gray rock walls. Split-open geodes line the walls, full of glowing violet and cyan crystal, and loose crystals litter the canyon floor.',
   ground:WK('floor','#6a5a70','#7a6a80',{sc:0.2,deco:WDECO.dots(['#5a4a60','#9a8aa0'],0.35)}), kinds:[H_ROCK('#8a7a96','#5a4a66'),WK('hightop','#7a6c86','#8a7c96',{sc:0.2,deco:WDECO.dots(['#6a5c76','#a898b8'],0.35)}),WK('rim','#7a6c86','#7a6c86',{solid:true,wall:{top:'#8a7c98',face:'#5a4a66',noFace:true}}),WK('stairs','#9a8aa8','#9a8aa8',{deco:WDECO.steps('#a898b8'),flat:true})],
   layout:function(c){ c.rect('hightop',0,0,60,60); var pts=[[0,30],[12,24],[22,34],[34,26],[46,34],[60,28]]; c.line('floor',pts,6.5,8); c.line('floor',[[22,34],[24,48],[30,60]],5.5,6); c.line('floor',[[34,26],[36,12],[30,0]],5.5,6); c.line('floor',[[12,24],[8,8],[20,2]],4.5,6); c.line('floor',[[46,34],[50,50],[40,58]],4.5,6); c.blob('floor',34,26,6,0.3); c.raise('hightop','rock','rim'); c.cutStairs('rock','stairs',14); },
   spawnAt:[28,56],
@@ -55,7 +55,7 @@ WORLD_DESIGNS.push(
   particles:[WPART.wind(),WPART.wind()] },
 
 { id:'petrified_forest', quad:3, seed:311, name:'Stonewood',was:'Petrified Forest', tagline:'A forest turned to stone', runeCol:'#ffd8a0',
-  blurb:'A whole forest turned to grey stone, trunks and branches intact. Stone logs lie where they fell, dust drifts through, and in a clearing one tree is still alive, ringed by warm runes.',
+  blurb:'A whole forest turned to gray stone, trunks and branches intact. Stone logs lie where they fell, dust drifts through, and in a clearing one tree is still alive, ringed by warm runes.',
   ground:WK('dust','#7a7266','#8e8678',{sc:0.15,deco:WDECO.dots(['#6a6256','#a09888'],0.4)}), kinds:[WK('grass','#5a7a44','#6a8a50',{deco:WDECO.grass('rgba(40,70,30,.5)',0.5)})],
   layout:function(c){ c.blob('grass',30,28,5,0.3); },
   draw:{ log:function(c,ctx,x,y,w,h){ var Zs=_scn(); if(Zs&&Zs.sprite(c.m,'tr_log_stone',x+w/2,y+h-2,0,{w:(w+8)*Zs.K,shw:0.4}))return; softShadow(ctx,x+w/2,y+h-6,w/2,6,0.35); var g=ctx.createLinearGradient(0,y+6,0,y+h-4); g.addColorStop(0,'#a8a298'); g.addColorStop(1,'#6e6a64'); ctx.fillStyle=g; rr(ctx,x+2,y+8,w-4,h-14,8); ctx.fill(); ctx.strokeStyle='rgba(60,58,54,.5)'; for(var i=x+10;i<x+w-6;i+=9){ ctx.beginPath(); ctx.moveTo(i,y+10); ctx.lineTo(i+3,y+h-8); ctx.stroke(); } ctx.fillStyle='#c8c2b6'; ctx.beginPath(); ctx.ellipse(x+w-6,y+h/2,5,(h-14)/2,0,0,Math.PI*2); ctx.fill(); } },
@@ -72,7 +72,7 @@ WORLD_DESIGNS.push(
   particles:[WPART.motes('#bff4ff',180)] },
 
 { id:'glacier_peaks', quad:3, seed:317, name:'The Bluevein Peaks',was:'Glacier-veined Peaks', tagline:'Snowfields, rock and glowing blue ice veins', runeCol:'#9fe8ff',
-  blurb:'High snowfields between grey peaks. Veins of old blue glacier ice run through the ground and rock, glowing from inside, and frosted pines cling to the slopes. Snow falls gently.',
+  blurb:'High snowfields between gray peaks. Veins of old blue glacier ice run through the ground and rock, glowing from inside, and frosted pines cling to the slopes. Snow falls gently.',
   ground:WK('snow','#dfe7ef','#eef3f8',{sc:0.12,deco:WDECO.dots(['#c8d4e0','#ffffff'],0.3)}), kinds:[H_ROCK('#b8c0c8','#6a727c'),WK('ice','#7ab8e0','#a0d8f4',{sc:0.3,deco:WDECO.glowCracks('#dff8ff',0.35)}),WK('peak','#c8d2dc','#dde6ee',{sc:0.2,deco:WDECO.dots(['#aab6c2','#ffffff'],0.3)}),WK('rim','#b0bac4','#b0bac4',{solid:true,wall:{top:'#c0cad4',face:'#6a727c',noFace:true}}),WK('stairs','#aebcc8','#aebcc8',{deco:WDECO.steps('#c8d6e2'),flat:true})],
   hills:{sc:0.05,k:1.4},
   layout:function(c){ for(var i=0;i<7;i++)c.blob('peak',c.R.i(6,54),c.R.i(5,50),c.R.i(4,7),0.5); c.raise('peak','rock','rim'); c.cutStairs('rock','stairs',10); for(var j=0;j<4;j++)c.line('ice',[[c.R.i(0,60),0],[c.R.i(10,50),30],[c.R.i(0,60),60]],1.8,10,['snow']); },
@@ -99,7 +99,7 @@ WORLD_DESIGNS.push(
   particles:[WPART.petals(['#ffe0a0','#ffffff','#ffb0b0'])] },
 
 { id:'starfall_crater', quad:3, seed:329, name:'Starfall',was:'Starfall Crater Field', tagline:'Craters with glowing fallen-star cores', runeCol:'#bfe8ff',
-  blurb:'Scorched ground pocked with craters where stars fell. Raised rims circle each bowl, and at the centre the fallen star-metal still glows cold blue-white. Sparkles rise from the biggest crater.',
+  blurb:'Scorched ground pocked with craters where stars fell. Raised rims circle each bowl, and at the center the fallen star-metal still glows cold blue-white. Sparkles rise from the biggest crater.',
   ground:WK('scorch','#5a4a40','#6e5c50',{sc:0.15,deco:WDECO.dots(['#3a302a','#8a786a'],0.4)}), kinds:[WK('bowl','#3e3432','#4a3e3a',{sc:0.3,deco:WDECO.cracks('rgba(20,15,15,.5)',0.3)}),H_ROCK('#8a7a6a','#5a4a40',{wall:{top:'#8a7a6a',face:'#5a4a40'}})],
   layout:function(c){ var cr=[[30,26,8],[12,12,4],[48,14,5],[14,46,5],[46,46,6],[8,30,3],[52,32,3]]; cr.forEach(function(q){ c.blob('bowl',q[0],q[1],q[2],0.2); c.ring('rock',q[0],q[1],q[2]+1,1.3); c.rect('scorch',q[0]-1,q[1]+q[2],3,3,'rock'); }); c.cr=cr; },
   spawnAt:[30,52],

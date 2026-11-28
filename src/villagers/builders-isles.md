@@ -16,7 +16,7 @@ She has spent her life since building things that should not work and do: a cloc
 - Rescued from Fernheim tower; her lift climbs the Great Scar to Cragland.
 - Her village workshop makes the four hearth trays that hold the soulglass in the forges' heat. "The forges were built to melt the gods' light into chains. We'll melt it back."
 - The Brass Bird side quest (the brass songbird that sings near treasure, mostly).
-- Joreid, her neighbour in the playpen, is one of the forty spirits (Cragland child: "I was the last child born in Cragland. I lived three summers.").
+- Joreid, her neighbor in the playpen, is one of the forty spirits (Cragland child: "I was the last child born in Cragland. I lived three summers.").
 ## Ties
 - Garrick: she uses his scrap; he pretends not to see.
 - Bram and Dunn: the other builders; a three-way argument about rivets that has outlasted two realms.
@@ -201,7 +201,7 @@ Surtharn's wardens took him to forge iron for their bridges. He forged it. He al
 - Never quench in anger. The steel knows.
 - You're young. Everyone's young. I'm two hundred and eleven. You're all very young.
 - I'll make you something. It'll outlast you. Don't take it personally.
-- Your armour has seven flaws. I'll fix five. The other two give it character.
+- Your armor has seven flaws. I'll fix five. The other two give it character.
 - A grudge is a promise to remember. I keep my promises.
 - Rivets. Don't get me started on rivets. …Fine. Sit down. This will take a while.
 - The deep halls had a sound in the stone, before. Like a hum. It stopped. I'd like it back.
@@ -249,7 +249,7 @@ voice: Swaggering and theatrical; narrates herself in the third person, in the s
 ## Backstory
 Vela was eleven on the Ash Night, a girl on the Cinderheim coast whose mother built wind-kites and whose aunt Alfhild was a skald. As the sky went red, her mother strapped her into a glider and threw her off the sea cliffs. She flew over the rising Ember Wall in the firestorm's updraft and came down in a Gildenmark barley field with a broken arm and a story she has been telling, in the third person, ever since.
 
-Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: sky-sailing, wind-kites, a fleet of three small sky-ships out of the harbour islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in an Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
+Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: sky-sailing, wind-kites, a fleet of three small sky-ships out of the harbor islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in an Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
 
 When you free her, she builds the passes over the Ember Wall, opens the sky ports, and announces, to no one in particular: "And so the twin and Captain Vela, together at last…"
 ## In the Saga
@@ -267,7 +267,7 @@ When you free her, she builds the passes over the Ember Wall, opens the sky port
 - And then Captain Vela, unbowed, said hello. The crowd gasped. Well, Corr gasped. He was reading.
 - I was eleven on the Ash Night. My mother strapped me in a glider and threw me off the sea cliffs. I flew over the fire. I've been flying since.
 - I came down in a Gildenmark barley field with a broken arm and a story. The arm healed. The story got better.
-- Three small sky-ships out of the harbour islands. The smallest fleet in the world. The bravest. Obviously.
+- Three small sky-ships out of the harbor islands. The smallest fleet in the world. The bravest. Obviously.
 - My aunt Alfhild was a skald. She sang that when the cycle breaks, two will come from the water to mend it. I thought it was about me.
 - The wind's a horse you can't see. Ride it gently and it'll take you anywhere.
 - Captain Vela does not fall. Captain Vela descends rapidly with style.
@@ -323,7 +323,7 @@ voice: Gentle, slow and musical; hums to her glass as she works and swears it hu
 ## Backstory
 Sólveig grew up in Glerhavn, a Fernheim glass-town on the sand flats where the Silverrun met the sea, apprenticed at twelve to Oddny, a potter and glass-burner who fired the urns for the village dead. Oddny taught her that glass remembers the fire that made it, and that if you hum to it at the right pitch, it will hum the memory back. Sólveig has never been able to stop hearing it since.
 
-In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the eighth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbour islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
+In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the eighth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbor islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
 
 When the first familiar island's guardian falls, she feels it in the glass. She sails to the village, and the Glimmerhall rises on the Green around her — a hall of glass panes that glow rune-blue — and she sets up her bench as if she had always known it would be there. The soulglass the freed spirits leave behind sings to her louder than anything ever has. She can hear, faintly, who each shard was.
 ## In the Saga
@@ -345,7 +345,7 @@ When the first familiar island's guardian falls, she feels it in the glass. She 
 - The freed ones leave a piece of their song behind. That is what you carry. Handle it gently.
 - Don't hurry glass. It hears hurry. It cracks out of spite.
 - I hum, and it hums back. Iva says stones do the same. We sit together sometimes and just listen.
-- Every colour in my windows is a person. I don't know their names. The glass does.
+- Every color in my windows is a person. I don't know their names. The glass does.
 - Twenty-two years in a shack on the isles, singing to sand. Now a hall. The sand is very impressed.
 - The lattice alone is a song with no voice. In the heart of the forge, it will sing.
 - Glass is patient. I learned it from the glass.
@@ -392,7 +392,7 @@ When the first familiar island's guardian falls, she feels it in the glass. She 
 
 ## Stage 5
 - (She hums, and the whole Glimmerhall hums with her.) …They are all home. Every voice.
-- I made a window for the feast hall. Every colour a freed one. Look closely — you'll see faces.
+- I made a window for the feast hall. Every color a freed one. Look closely — you'll see faces.
 - Oddny's home. She held one of my lattices and said it was "nearly right". Highest praise she ever gave.
 - Every window in the Glimmerhall is singing. All day. People come and sit. Nobody speaks. Everyone listens.
 
@@ -401,20 +401,20 @@ key: coral
 who: Coral the Island Trader
 meets: 15
 age: 49
-home: the four harbour islands
+home: the four harbor islands
 pick: The "honest" smuggler
 voice: Breezy, winking and insistent about her honesty — "legal, mostly", "found on a beach" — and, oddly, never once caught in a lie that hurt anyone.
 ## Backstory
-Coral was born on the harbour islands, a fisherman's daughter who learned early that a closed border is just a business opportunity with a fence round it. When the realms closed one by one she was the one who kept the four of them trading anyway — by sea, at night, round the walls, with cheese and medicine and letters going one way and metal and news coming the other. She calls it "logistics". Quill calls it smuggling. Both are correct.
+Coral was born on the harbor islands, a fisherman's daughter who learned early that a closed border is just a business opportunity with a fence round it. When the realms closed one by one she was the one who kept the four of them trading anyway — by sea, at night, round the walls, with cheese and medicine and letters going one way and metal and news coming the other. She calls it "logistics". Quill calls it smuggling. Both are correct.
 
 For thirty years her little black-sailed boats have been the only thread between the realms. She has carried Cragland steel to Gildenmark, Fernheim herbs to the islands, and once, she claims, a goat to a wedding in Cinderheim before the wall went up. She has a scar from an ash-warden's spear and a policy never to talk about it.
 
 She deals in each realm's metal, which is why you come to her for Mira's hearth trays, and she sells at a fair price "because I like you", which she says to everyone. The odd thing about Coral is that every story she tells about herself is a little bit crooked and every deal she makes is perfectly straight.
 ## In the Saga
 - Sells each realm's metal for Mira's hearth trays, and supplies on every isle.
-- The Hacksilver and Cargo side quests ("Five bits of silver. On the beaches. Don't tell the harbourmaster." / "My barrels. The legal ones.").
+- The Hacksilver and Cargo side quests ("Five bits of silver. On the beaches. Don't tell the harbormaster." / "My barrels. The legal ones.").
 ## Ties
-- Quill: harbourmaster and nemesis; secretly business partners for twenty years.
+- Quill: harbormaster and nemesis; secretly business partners for twenty years.
 - Iva: Iva knows which beaches Coral's "beach silver" came from.
 - Oswin: sold him silver "from a beach"; he bought it.
 - Holt: guards her landing coves; is sure she's being followed.
@@ -427,12 +427,12 @@ She deals in each realm's metal, which is why you come to her for Mira's hearth 
 - A closed border is just a business opportunity with a fence round it.
 - Legal, mostly. Found on a beach. Both of those are true, depending on the beach.
 - I've never told a lie that hurt anybody. I've told a lot of lies. Just not those kind.
-- Night crossings are best. The sea's quieter, and so are the harbourmasters.
+- Night crossings are best. The sea's quieter, and so are the harbormasters.
 - Want to know a secret? Every island has a cove nobody watches. I own all four.
 - My father fished these waters. I fish them for profit instead. Same nets, different catch.
 - Prices go up in storms. Also in calm weather. Also on Tuesdays. Supply and demand, sweetheart.
 - Every boat I own is painted black. Not for smuggling. For style. Mostly for smuggling.
-- Quill's tried to buy my coves for twenty years. I've tried to sell him his own harbour twice. We're even.
+- Quill's tried to buy my coves for twenty years. I've tried to sell him his own harbor twice. We're even.
 - Cheese, medicine, letters, metal. Thirty years, four realms, one little boat at a time.
 - Ask me no questions, I'll tell you no lies. Ask me lots of questions, I'll tell you very entertaining lies.
 - The sea's the only road that never shut. Rough, wet, dangerous, and always open.
@@ -442,7 +442,7 @@ She deals in each realm's metal, which is why you come to her for Mira's hearth 
 - The prices are fair. I know this because I set them. Very fairly.
 - Island specials! Ask about the island specials. They're the same as the normal things, but special.
 - Supplies for the crossing: rope, rations, a lantern that only smokes a little.
-- Pay in gold, pay in gems, pay in favours. I keep a very long list of favours.
+- Pay in gold, pay in gems, pay in favors. I keep a very long list of favors.
 - Need passage, supplies, or a metal Mira can't find? I've got all three. And a goat, if you're interested.
 
 ## Bark
@@ -480,24 +480,24 @@ She deals in each realm's metal, which is why you come to her for Mira's hearth 
 - Trade's booming! The gods buy souvenirs. I'm selling "genuine Asgard rocks". They're from here.
 - I've gone mostly honest. It's going surprisingly well. Don't tell my old crew.
 - Sea-silver for a hero? Discount! Small discount. Fine — medium.
-- I've a legal licence now. Quill wrote it out. It's framed. It's very boring. I'm very proud of it.
+- I've a legal license now. Quill wrote it out. It's framed. It's very boring. I'm very proud of it.
 
 # Harbormaster Quill
 key: quill
 who: Harbormaster Quill
 meets: 9
 age: 62
-home: the four harbour islands
+home: the four harbor islands
 pick: The shameless real-estate pitch
 voice: Oily, upbeat and relentless; sells everything as a "development opportunity", including rocks.
 ## Backstory
-Quill has been harbourmaster of the four harbour islands for thirty years, and for every one of those years he has been trying to sell them. Not the harbour — plots. "A charming cove, sea views, only the occasional kraken." He believes, with the faith of a true believer, that one day the realms will open and everyone will want a summer home on an island, and he intends to own all the islands when they do.
+Quill has been harbormaster of the four harbor islands for thirty years, and for every one of those years he has been trying to sell them. Not the harbor — plots. "A charming cove, sea views, only the occasional kraken." He believes, with the faith of a true believer, that one day the realms will open and everyone will want a summer home on an island, and he intends to own all the islands when they do.
 
 He was a clerk in a Fernheim land office before the Black Tide, which drowned every deed he had ever filed. He escaped with a single ledger and a deep conviction that land was the only thing worth owning, because land, he said, stays put — and then he watched Fernheim sink. He has never quite made peace with that. So he owns rocks in the sea, which have the advantage of already being surrounded by water.
 
-He keeps the harbour lights, the boat lists and a box of signal flags he's very proud of. He is also, under the pitch, the reason anyone on the islands survived: he organised the fishing, the rationing and the night-signals for thirty years and has never let anyone thank him for it.
+He keeps the harbor lights, the boat lists and a box of signal flags he's very proud of. He is also, under the pitch, the reason anyone on the islands survived: he organized the fishing, the rationing and the night-signals for thirty years and has never let anyone thank him for it.
 ## In the Saga
-- Greets you at each harbour; boats and lines.
+- Greets you at each harbor; boats and lines.
 - The Signals side quest (his signal flags).
 - After the end he sells plots in the new hamlets — and, for once, they're real.
 ## Ties
@@ -508,7 +508,7 @@ He keeps the harbour lights, the boat lists and a box of signal flags he's very 
 ## Talk
 - Welcome to Sunny Paradise Isle! Ignore the snow. That's decorative snow.
 - A charming cove, sea views, only the occasional kraken. Interested?
-- Thirty years harbourmaster and every year closer to selling a plot. This could be the year!
+- Thirty years harbormaster and every year closer to selling a plot. This could be the year!
 - Land stays put. That's why it's worth owning. …Mostly stays put. Fernheim was an exception.
 - I escaped the Black Tide with a single ledger. I've kept it dry ever since. It's my most valuable possession. It's mostly blank.
 - Development opportunity! That's what I call a rock. It's what I call most things.
@@ -517,7 +517,7 @@ He keeps the harbour lights, the boat lists and a box of signal flags he's very 
 - My signal flags say "welcome", "bargains", and "please stop climbing the mast".
 - The boats run daily, weather and sea serpents permitting.
 - Have you considered investing? You look like a person who invests. In swords, mostly. Diversify!
-- I keep the harbour tidy, the ledgers neat and the prospects bright. Two out of three, on a bad day.
+- I keep the harbor tidy, the ledgers neat and the prospects bright. Two out of three, on a bad day.
 - Corsair Isle: sunny, friendly and only slightly piratical. Ideal for families.
 - Bog Isle: misty, mysterious and very moist. A spa experience!
 - Frost Isle: bracing! Invigorating! The cold is very good for the complexion.
@@ -546,7 +546,7 @@ He keeps the harbour lights, the boat lists and a box of signal flags he's very 
 - Holt thinks Coral's being followed. She is. By me. I'm doing market research.
 
 ## Stage 1
-- Harbour's busy again! Somebody asked for a crossing to the islands just to look. Just to LOOK! Paradise!
+- Harbor's busy again! Somebody asked for a crossing to the islands just to look. Just to LOOK! Paradise!
 
 ## Stage 2
 - The islands' traders sell metals you won't find anywhere else. Ask about the island specials.
@@ -574,7 +574,7 @@ voice: Brisk, bright and anatomically specific; tells you every way you could ha
 ## Backstory
 Mael and her sister Nanna were Fernheim's healers: Nanna the midwife, Mael the nurse. Nanna brought babes into the world; Mael patched up the people who'd been in it a while. When the gate shut the babes stopped coming, and Nanna, who had nothing to hold for six years, went to live with her and help with the sick, which was the one work there was more of.
 
-The Black Tide took Nanna in the eighth winter. Mael was on the harbour islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
+The Black Tide took Nanna in the eighth winter. Mael was on the harbor islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
 
 She and Morwen write each other long, rude, admiring letters about each other's methods. Mael thinks potions are "medicine for people who like poetry".
 ## In the Saga
@@ -602,7 +602,7 @@ She and Morwen write each other long, rude, admiring letters about each other's 
 - Bruises tell stories. Yours tell long ones.
 - I keep a jar of everyone's lost teeth. For sentimental reasons. Don't look at me like that.
 - Drink this. It tastes of moss and regret. It works.
-- I've stitched Holt up eleven times. He's thanked me none. I've started stitching him in colours.
+- I've stitched Holt up eleven times. He's thanked me none. I've started stitching him in colors.
 - Whatever you've done to yourself, I've seen worse. Usually on Holt.
 - Hold still. This won't hurt. That was a lie. It'll hurt. It'll also heal.
 - Clean hands, clean water, clean bandages, and a cheerful voice. In that order.
@@ -637,7 +637,7 @@ She and Morwen write each other long, rude, admiring letters about each other's 
 - That bruise is shaped like a mountain! A very small, purple mountain.
 
 ## Stage 4
-- Burns! My favourite. They're so honest about how much they hurt.
+- Burns! My favorite. They're so honest about how much they hurt.
 - Come back from the fire lands with all your fingers. I've counted them. I'll know.
 
 ## Stage 5
@@ -650,13 +650,13 @@ key: holt
 who: Ranger Holt
 meets: 6
 age: 57
-home: the four harbour islands
+home: the four harbor islands
 pick: The paranoid survivalist
 voice: Low, clipped and suspicious; checks every shadow, trusts no tree, and gives the best practical advice in Runeheim.
 ## Backstory
 Holt was a Fernheim forester with his wife Torvi before the Black Tide. Torvi loved the marsh trees; she said they whispered. In the last year before the Tide she came home pale and said the trees had started whispering a name — "not the old ones, a name like a sun going out" — and that the Binders' braziers had been seen in the deep marsh. Nobody listened. Then the Silverrun rose black and took her with the forest.
 
-Holt has trusted nothing since: not trees, not weather, not quiet, not anyone who says it'll be fine. He lives on the harbour islands in a hide he rebuilt three times, sleeps up a tree "because you don't", keeps three escape routes from every room, and has stashes of food, rope and arrows buried across all four isles. He is wrong about almost every threat he imagines, and right about the few that matter.
+Holt has trusted nothing since: not trees, not weather, not quiet, not anyone who says it'll be fine. He lives on the harbor islands in a hide he rebuilt three times, sleeps up a tree "because you don't", keeps three escape routes from every room, and has stashes of food, rope and arrows buried across all four isles. He is wrong about almost every threat he imagines, and right about the few that matter.
 
 He gives you island tips the way other people give warnings — urgently, in a whisper, while looking over your shoulder. They are always useful.
 ## In the Saga
@@ -733,15 +733,15 @@ home: the meadow north of the village
 pick: The hyperactive acrobat
 voice: Breathless, bouncing and enormous fun; talks while upside down, never walks if she can flip, and gets bored mid-sentence.
 ## Backstory
-Pia was six, the youngest tumbler in the Fair-Folk, a travelling troupe of acrobats who toured the four realms with a painted wagon and a bear named Sir. That summer the troupe played the last village's fair and moved on west to the Cinderheim harvest fair — all except Pia, who had a fever and was left with Morwen to mend. The Ash Night came. The troupe never came back. Her best friend in it, a little tumbler named Mord, was seven.
+Pia was six, the youngest tumbler in the Fair-Folk, a traveling troupe of acrobats who toured the four realms with a painted wagon and a bear named Sir. That summer the troupe played the last village's fair and moved on west to the Cinderheim harvest fair — all except Pia, who had a fever and was left with Morwen to mend. The Ash Night came. The troupe never came back. Her best friend in it, a little tumbler named Mord, was seven.
 
 Pia was raised by the whole village, which is to say by Morwen, Hana and whoever was nearest when she fell off something. She never stopped tumbling. She practises in the meadow north of the village every day, the full troupe routine, all the parts, alone — the bear's part included. She is the reason the twin you play can roll: she has been waiting twenty-eight years to teach somebody the troupe's tricks so they wouldn't die with her.
 
 She is relentlessly, hyperactively happy. She does not talk about the Fair-Folk, except to say "they'd have loved you" and then do a backflip.
 ## In the Saga
 - The Tumbler's Lesson: find her pins and she teaches you to roll (one of Oswin's first three tasks).
-- The second Pins side quest (the juggling pins, three colours).
-- Her friend Mord is one of the forty spirits (Cinderheim child: "It was night, but the sky was red, and then it was grey, and then I was here.").
+- The second Pins side quest (the juggling pins, three colors).
+- Her friend Mord is one of the forty spirits (Cinderheim child: "It was night, but the sky was red, and then it was gray, and then I was here.").
 ## Ties
 - Morwen: nursed her through the fever that saved her life; Pia calls her "Auntie Footnote".
 - Hana: taught her to ride standing up.
@@ -753,19 +753,19 @@ She is relentlessly, hyperactively happy. She does not talk about the Fair-Folk,
 - Roll! Roll! Rolling's the best way to not get hit. Also the best way to get dizzy!
 - I'm going to tumble round the whole Green without stopping. Watch! …Okay, one stop.
 - I was six, the youngest in the Fair-Folk. We had a painted wagon and a bear called Sir. Sir was very polite.
-- I practise the whole troupe routine every day. All the parts. The flyer, the base, the bear. I'm a very good bear.
+- I practice the whole troupe routine every day. All the parts. The flyer, the base, the bear. I'm a very good bear.
 - Upside down everything makes more sense. Try it!
 - Auntie Footnote — that's Morwen — sat with me nine nights when I had the fever. I tumble for her every morning.
 - Roll away when they crouch, roll towards when they swing! That's my rule. It rhymes in my head.
 - Hana taught me to ride standing up! Bramble hated it! I loved it!
 - Mord was my best friend in the troupe. He was seven. He did the best cartwheels. I do them for both of us now.
-- Juggling pins! Three colours! I've lost two. Have you seen them?
+- Juggling pins! Three colors! I've lost two. Have you seen them?
 - Ten rolls in a row! Wait — nine — the last one was more of a flop.
 - I can walk on my hands for a hundred steps! Ninety-nine! Ninety — oof.
 - Sir the bear could dance a jig. I can too! Not as well. He had more legs.
 - Somersault, roll, flip, landing! The landing's the hard bit. The landing's always the hard bit.
 - Want to learn the troupe's secret greeting? It's a handstand! Do it! Do it! …You're upside-down-bad at it! It's great!
-- I practise the parts for the whole troupe. When I do the bear part I'm very growly.
+- I practice the parts for the whole troupe. When I do the bear part I'm very growly.
 
 ## Bark
 - Hi-hi!
@@ -776,7 +776,7 @@ She is relentlessly, hyperactively happy. She does not talk about the Fair-Folk,
 
 ## Gossip
 - Oswin barked at me when I dropped from the rafters onto his desk. He'll get used to it. He's had thirty years.
-- Morwen pretends she doesn't watch me practise. She watches every day. She claps when she thinks I can't see.
+- Morwen pretends she doesn't watch me practice. She watches every day. She claps when she thinks I can't see.
 - Hana's the best rider in the world. Standing up, even! Upside down, almost!
 
 ## Stage 1
@@ -789,7 +789,7 @@ She is relentlessly, hyperactively happy. She does not talk about the Fair-Folk,
 
 ## Stage 3
 - The lift is the best ride ever! I rode it six times! Mira says I owe her a turn!
-- Mountain goats can jump SO high. I'm practising. I'm up to small-goat height.
+- Mountain goats can jump SO high. I'm practicing. I'm up to small-goat height.
 - I did a cartwheel on the lift! Mira screamed! It was the good kind of scream! Probably!
 
 ## Stage 4
@@ -812,7 +812,7 @@ home: Asgard; the village after the end
 pick: Weary wisdom, and dad jokes
 voice: Deep, kind and tired; speaks in long slow sentences, wise ones, and then tells a terrible joke and waits, delighted, for the groan.
 ## Backstory
-Odin the Allfather kept the road of souls for longer than anyone can count: the dead rose along the World Tree to his hall and Freya's field, and new souls came down it into every newborn. He walked Runeheim in a grey traveller's hat, one eye under a leather patch, and told jokes at village fires that the villagers never knew were the god's own.
+Odin the Allfather kept the road of souls for longer than anyone can count: the dead rose along the World Tree to his hall and Freya's field, and new souls came down it into every newborn. He walked Runeheim in a gray traveler's hat, one eye under a leather patch, and told jokes at village fires that the villagers never knew were the god's own.
 
 Twenty-eight winters ago a thing of stolen light that called itself by his names caught him and Freya in two orbs of their own light and took his high seat. In the last breath of light they had, the two of them made two sparks and sent them down through the storm, and the lightning woke the runestones so that one day they would wake for the sparks. Then they slept, joined like an infinity sign, for twenty-eight years.
 
@@ -832,7 +832,7 @@ Now he is free and very tired, and he has decided that a god who has slept that 
 - Why did the troll cross the Bifröst? To get to the other side. …Muninn has left.
 - You freed us, little hero. Come here. Sit. Tell me how. Slowly. I have time again.
 - I kept the road of souls longer than anyone can count. Down the Tree they came, and up the Tree they went. It is good to hear it creak again.
-- I walked these roads in a grey hat once, telling jokes at village fires. Nobody knew. The jokes were better then. Slightly.
+- I walked these roads in a gray hat once, telling jokes at village fires. Nobody knew. The jokes were better then. Slightly.
 - What's the difference between a god and a goat? The goat admits when it's lost.
 - For twenty-eight winters I dreamed in light. Now I dream in bread smells. Much better.
 - Wisdom is mostly knowing when to stop talking. I have not learned this. I am working on it.
@@ -844,7 +844,7 @@ Now he is free and very tired, and he has decided that a god who has slept that 
 - I asked Fenwick if he believed in the gods. He said "I believe in the dark". We have been friends ever since.
 - There are two things I cannot see with one eye: my own nose, and the end of a good story. Tell me another.
 - Rest, little one. The world will need saving again some day. Not today.
-- I have many names. Here, I am "the old man who tells bad jokes". It is my favourite.
+- I have many names. Here, I am "the old man who tells bad jokes". It is my favorite.
 - The ravens bring me news of every corner of Runeheim. The news is mostly about bread.
 - Do not trust a god who never laughs. Do not trust one who never stops, either. I am working on the middle.
 

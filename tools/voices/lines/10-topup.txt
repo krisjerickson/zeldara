@@ -1,7 +1,7 @@
 @oswin
 #append
 #talk
-You came back. Good. I keep a count of who comes back. It's my favourite list.
+You came back. Good. I keep a count of who comes back. It's my favorite list.
 Sit. Rest your legs. Tell me one thing that went right today. Just one. That's the whole report.
 Wipe that blade before you sheathe it. A Raven never puts a dirty sword to bed.
 The guild's walls have seen better heroes. Not many. Don't let it go to your head.
@@ -26,7 +26,7 @@ I've retired. Third time this year. The bench keeps calling me back.
 I'm proud of you. There. I said it. Don't make me say it again, it's bad for my reputation.
 @twin
 #talk
-I've reorganised the library. By colour. No — by smell. Old books smell like secrets.
+I've reorganised the library. By color. No — by smell. Old books smell like secrets.
 You're the brave one and I'm the clever one. Some days I'd like to swap. Most days I'd like you to come home in one piece.
 I made a list of everything that could go wrong out there. Then I burned it. Then I made another one. Don't ask.
 Hana says we were both born kicking. I stopped kicking when I learned to read. You never stopped.
@@ -63,7 +63,7 @@ Shine your boots and the world shines back. Mostly at your boots.
 #stage1
 Ha! The militia has finally mustered! It was you. You are the militia.
 #stage3
-Corr has written a poem about my armour. It rhymes "breastplate" with "best state". I am deeply moved and deeply ashamed.
+Corr has written a poem about my armor. It rhymes "breastplate" with "best state". I am deeply moved and deeply ashamed.
 #stage4
 I have put on the red cloak. Just to look. Pell nearly fainted. Then I put it back. Not yet.
 @mira
@@ -128,7 +128,7 @@ Every window in the Glimmerhall is singing. All day. People come and sit. Nobody
 @coral
 #talk
 Every boat I own is painted black. Not for smuggling. For style. Mostly for smuggling.
-Quill's tried to buy my coves for twenty years. I've tried to sell him his own harbour twice. We're even.
+Quill's tried to buy my coves for twenty years. I've tried to sell him his own harbor twice. We're even.
 Cheese, medicine, letters, metal. Thirty years, four realms, one little boat at a time.
 Ask me no questions, I'll tell you no lies. Ask me lots of questions, I'll tell you very entertaining lies.
 The sea's the only road that never shut. Rough, wet, dangerous, and always open.
@@ -139,7 +139,7 @@ The roads are open, so my night crossings are losing their thrill. I'll miss the
 #stage3
 Mira's paying top silver for rime-steel. I've raised the price. Then I lowered it. She looked at me. Mira has a look.
 #stage5
-I've a legal licence now. Quill wrote it out. It's framed. It's very boring. I'm very proud of it.
+I've a legal license now. Quill wrote it out. It's framed. It's very boring. I'm very proud of it.
 @quill
 #talk
 Every rock's a cornerstone if you squint and believe.
@@ -166,7 +166,7 @@ I can walk on my hands for a hundred steps! Ninety-nine! Ninety — oof.
 Sir the bear could dance a jig. I can too! Not as well. He had more legs.
 Somersault, roll, flip, landing! The landing's the hard bit. The landing's always the hard bit.
 Want to learn the troupe's secret greeting? It's a handstand! Do it! Do it! …You're upside-down-bad at it! It's great!
-I practise the parts for the whole troupe. When I do the bear part I'm very growly.
+I practice the parts for the whole troupe. When I do the bear part I'm very growly.
 #stage1
 Rolling saves lives! You rolled out of the way of that wolf! I saw! I was in a tree! Long story!
 #stage3
@@ -194,7 +194,7 @@ The Runestone was warm this morning. I put my hand on it and it hummed. First ti
 @nell
 #talk
 Mending a net is like mending a heart. Small knots, patience, and a lot of muttering.
-That pike I caught last week? Bigger than a boat. Bigger than two boats. It apologised and swam off.
+That pike I caught last week? Bigger than a boat. Bigger than two boats. It apologized and swam off.
 I tell every story big but one. You know the one.
 Sixty years of dawns on this pier. Every one's different. Every one's worth getting up for.
 Bait's the secret. Mine's a secret too. Don't ask. It's mostly cheese.
@@ -334,7 +334,7 @@ I'm going to fight a troll. A small one. To start.
 I've got rope, a lantern, a map and an apple. That's an expedition kit. That's everything.
 Holt says always know two ways out. I always know three. Up, down and run.
 When I grow up I'm going to be exactly as brave as you. Plus a bit.
-I raced Pia round the Green. She cartwheeled the whole way. She still won. I'm practising cartwheels.
+I raced Pia round the Green. She cartwheeled the whole way. She still won. I'm practicing cartwheels.
 Every day I go a little further. Today I went past the windmill. Tomorrow, past the stables.
 Oswin says I swing a wooden sword like a Raven. I don't know what that means. It sounds good.
 I've named my sword. It's called Further.

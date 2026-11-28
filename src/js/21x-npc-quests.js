@@ -115,7 +115,7 @@ var ZNPCQ={ on:true, Q:[], BY:{},
   whereIs:function(ws,k){ var N=ZNPCQ.NPC[k]; if(!N)return null; var n=N.n;
     if(N.vf){ var v=(ws._villageNPCs||[]).find(function(x){ return x.id===N.vf; }); return v?{x:v.x,y:v.y,n:n}:null; }
     if(N.b){ var B=(ws.wd&&ws.wd.buildings||[]).find(function(b){ return b.type===N.b; }); return B?{x:B.worldX+Math.floor(B.w/2)*TILE+TILE/2,y:B.worldY+B.h*TILE,n:n}:null; }
-    if(N.isl){ var H=(ws.wd.sites||[]).find(function(s){ return s.type==='harbor'&&!s.castle&&s.section===1; }); return H?{x:(H.tx+1.5)*TILE,y:(H.ty+1.5)*TILE,n:n+' (on the harbour island)'}:null; }
+    if(N.isl){ var H=(ws.wd.sites||[]).find(function(s){ return s.type==='harbor'&&!s.castle&&s.section===1; }); return H?{x:(H.tx+1.5)*TILE,y:(H.ty+1.5)*TILE,n:n+' (on the harbor island)'}:null; }
     if(k==='pia'&&typeof ZROLL!=='undefined'){ var p=ZROLL.npc||ZROLL.spot(ws); return p?{x:p.x,y:p.y,n:n}:null; }
     if(k==='twin'){ var L=(ws.wd&&ws.wd.buildings||[]).find(function(b){ return b.type==='library'; }); return L?{x:L.worldX+Math.floor(L.w/2)*TILE+TILE/2,y:L.worldY+L.h*TILE,n:n}:null; }
     if(k==='solveig'&&typeof VR_EXTRA!=='undefined'&&VR_EXTRA.glimmerAt){ var g=VR_EXTRA.glimmerAt; return {x:(g.x||g.tx||0)*TILE,y:(g.y||g.ty||0)*TILE,n:n}; }

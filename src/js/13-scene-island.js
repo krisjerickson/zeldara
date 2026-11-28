@@ -192,7 +192,7 @@ class IslandScene extends WorldScene{
     add('trader',ISL_ANCH.trader,'isl_trader','Trader');
     add('well',ISL_ANCH.well,'isl_well','Healing well');
     add('guide',ISL_ANCH.guide,'isl_guide',this.castle?'Castle guide':'Guide');
-    add('dock',[ISL_ANCH.dock[0],ISL_ANCH.dock[1]-4],'isl_harbor','Harbour master'); }
+    add('dock',[ISL_ANCH.dock[0],ISL_ANCH.dock[1]-4],'isl_harbor','Harbor master'); }
   _checkInteraction(){
     if(this._checkWaystone&&this._checkWaystone())return;
     var px=this.player.x, py=this.player.y, self=this, near=null;

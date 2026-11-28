@@ -26,7 +26,7 @@ function extLava(top,bottom){ return function(ctx,W,H,m,R){ var g=ctx.createLine
 var CASTLE_STYLES=[
   towerStyle({ id:'thornwood_keep', name:'Thornwood Keep', plan:'gallery', seed:111, windowEvery:3, glass:0.15, q:1,
     tagline:'A knights\' keep swallowed by briars and wild roses',
-    blurb:'Grey stone halls where thorny briars climb every pillar and wild roses bloom through the cracks. Green light falls through ivy-choked windows; the warden\'s throne sits under a rose canopy.',
+    blurb:'Gray stone halls where thorny briars climb every pillar and wild roses bloom through the cracks. Green light falls through ivy-choked windows; the warden\'s throne sits under a rose canopy.',
     facts:['Plan: Long hall','Centerpiece: throne under roses','Pillars: briar-wrapped'],
     pal:{outside:'#4a6a3a',wallTop:'#bcc0b0',wallFace:'#a0a494',trim:'#6a8a4a',floorA:'#b8b8a8',floorB:'#8a9078',glassA:'#dff0c0',glassB:'#8ac070',light:'#e8ffc0',wood:'#7a5a3a',fabric:'#8a2a3a',fabric2:'#e07080',metal:'#8a8a78',plant:'#4a7a3a',accent:'#e07080',statue:'#c8ccc0'},
     paintExterior:extGarden('#4f7a42','#3f6a34',null),
@@ -62,7 +62,7 @@ var CASTLE_STYLES=[
     particles:[{col:'#c0fff0',freq:160,scale:{start:0.4,end:0},alpha:{start:0.8,end:0},vy:{min:-10,max:-3}}] }),
   towerStyle({ id:'drowned_abbey', name:'The Drowned Abbey', plan:'gallery', seed:151, windowEvery:3, glass:0.2, q:2,
     tagline:'A half-flooded abbey of mossy blue stone',
-    blurb:'Cold blue-grey stone slick with moss, puddles on the floor and pale crystals growing from the drowned altar. Shafts of greenish light fall from broken windows.',
+    blurb:'Cold blue-gray stone slick with moss, puddles on the floor and pale crystals growing from the drowned altar. Shafts of greenish light fall from broken windows.',
     facts:['Plan: Long hall','Centerpiece: drowned crystal','Floors: wet flagstones'],
     pal:{outside:'#1a3a3a',wallTop:'#9ab0b0',wallFace:'#7a9494',trim:'#4a7a6a',floorA:'#8aa4a0',floorB:'#5a7a74',glassA:'#c0f0e0',glassB:'#60b0a0',light:'#a0ffe0',wood:'#5a5a4a',fabric:'#2a5a5a',fabric2:'#a0c8c0',metal:'#7a9a94',plant:'#3a7a4a',accent:'#80e0c0'},
     paintExterior:extSea('#0e2a2e','#1a4a48'),
@@ -124,8 +124,8 @@ var CASTLE_STYLES=[
     center:'brazier', shaftSkew:16, shaftA:0.4,
     particles:[{tints:['#ffd080','#ff8030'],freq:90,scale:{start:0.4,end:0},alpha:{start:1,end:0},vy:{min:-30,max:-10}}] }),
   towerStyle({ id:'bone_throne_keep', name:'Bone Throne Keep', plan:'gallery', seed:221, windowEvery:3, glass:0.05, q:4,
-    tagline:'Ash-grey halls decorated with dragon bones',
-    blurb:'Ash-grey stone, bone-white trim and ribs of ancient dragons arching over the halls. Grey ash drifts in the air; the warden sits on a throne of bones.',
+    tagline:'Ash-gray halls decorated with dragon bones',
+    blurb:'Ash-gray stone, bone-white trim and ribs of ancient dragons arching over the halls. Gray ash drifts in the air; the warden sits on a throne of bones.',
     facts:['Plan: Long hall','Centerpiece: throne of bones','Floors: ash flagstones'],
     pal:{outside:'#2a2624',wallTop:'#a8a09a',wallFace:'#8a827c',trim:'#e8e0cc',floorA:'#8a847e',floorB:'#5a5450',glassA:'#e0d8c8',glassB:'#a09888',light:'#ffe0b0',wood:'#5a4a40',fabric:'#4a3a3a',fabric2:'#e8e0cc',metal:'#e8e0cc',plant:'#5a5a4a',accent:'#e8e0cc',statue:'#e8e0cc'},
     paintExterior:extNight('#141210','#2a2420'),
@@ -143,7 +143,7 @@ CH('npc','Castle teachers','tc_whirlwind','Blade-dancer Kestrel',['person','slas
 CH('npc','Castle teachers','tc_smokebomb','Shade Mistress Nyx',['person','wave','#2a2a3a,#141420,#9a9aa4,#c0a0ff,#d8c0c8,#1a1a2a','hood,sash,book'],'Lotus Water Palace (Fernheim island)','A cloaked spy with violet eyes and a belt of smoke pellets.','Teaches Smoke Bomb — vanish in smoke; enemies lose track of you.');
 CH('npc','Castle teachers','tc_shieldbash','Captain Borin',['person','slash','#8a8e96,#3a3a44,#3a6ac8,#201810,#d8a888,#8a5a2a','armor,helmet,beard,shield,sword'],'Drowned Abbey (Fernheim island)','A broad shield-captain in blue-trimmed plate.','Teaches Shield Bash — charge and stun (needs a shield).');
 CH('npc','Castle teachers','tc_blink','Seer Ilyana',['person','cast','#6a4ab0,#2a1a5a,#bff6ff,#bff6ff,#f0d8e0,#e8e4dc','wizard,robe,long,staff'],'Mangrove Fort (Fernheim island)','A silver-haired seer in a violet robe, eyes glowing blue.','Teaches Blink — teleport 5 tiles, even through walls.');
-CH('npc','Castle teachers','tc_warstomp','Stonefist Grom',['person','hammer','#7a5a3a,#3a2a20,#ffb040,#201810,#c89068,#8a3a1a','dwarf,beard,leather,hammer,bald'],'Dwarven Hold (Cragland island)','A dwarf with stone-grey fists and a red beard.','Teaches War Stomp — a shockwave that stuns everything nearby.');
+CH('npc','Castle teachers','tc_warstomp','Stonefist Grom',['person','hammer','#7a5a3a,#3a2a20,#ffb040,#201810,#c89068,#8a3a1a','dwarf,beard,leather,hammer,bald'],'Dwarven Hold (Cragland island)','A dwarf with stone-gray fists and a red beard.','Teaches War Stomp — a shockwave that stuns everything nearby.');
 CH('npc','Castle teachers','tc_secondwind','Healer Maelis',['person','heal','#e8f0f8,#8aa0c0,#80e0a0,#201810,#f0d0c0,#e0c080','hood,robe,potion'],'Glacier Citadel (Cragland island)','A frost-priestess in white and ice-blue.','Teaches Second Wind — instantly restore 30% of your health.');
 CH('npc','Castle teachers','tc_berserker','Wild Ulfar',['person','slash','#8a3a2a,#3a2a1a,#e8e0cc,#ff4020,#d8a078,#c8a060','beard,long,leather,axe,big'],'Eyrie Castle (Cragland island)','A wild-haired berserker in a wolf-pelt.','Teaches Berserker — double attack and speed for 5 seconds.');
 CH('npc','Castle teachers','tc_phantom','Wraithwalker Seren',['person','cast','#3a3a5a,#1a1a2a,#c0a0ff,#e0d8ff,#c8c0d8,#e8e4ff','hood,robe,lamp'],'Obsidian Bastille (Cinderheim island)','A pale walker between worlds carrying a spirit lamp.','Teaches Phantom Veil — pass through enemies, untouchable for 3 seconds.');
@@ -155,10 +155,10 @@ CH('boss','Castle wardens','cw_mill_ogre','The Mill Ogre',['brute','slam','#8a7a
 CH('boss','Castle wardens','cw_lotus_naga','Lotus Naga Queen',['serpent','spit','#40a0a0,#1a5a5a,#f0a0c0,#ffe060','hood,fins'],'Lotus Water Palace','A crowned naga with lotus-pink frills.','Water beams and poison spit from the pools.');
 CH('boss','Castle wardens','cw_drowned_abbot','The Drowned Abbot',['caster','cast','#4a6a6a,#1a2a2a,#80e0c0,#c0fff0','hood,book,staff'],'Drowned Abbey','A waterlogged abbot reading from a soaked tome.','Rings of water and summoned drowned monks.');
 CH('boss','Castle wardens','cw_mangrove_chief','Mangrove Chieftain',['tree','slam','#5a4228,#3a2a18,#6aa04a,#ffe060','moss'],'Mangrove Fort','A walking mangrove wearing a war-mask.','Root slams and vine pulls.');
-CH('boss','Castle wardens','cw_forge_thane','Forge-Thane Bruk',['person','hammer','#6a4a2a,#3a2a1a,#ff9030,#201810,#c89068,#3a2a1a','dwarf,beard,armor,helmet,hammer'],'Dwarven Hold','An armoured dwarf lord with a forge hammer.','Hammer slams that leave burning slag; tough armour.');
+CH('boss','Castle wardens','cw_forge_thane','Forge-Thane Bruk',['person','hammer','#6a4a2a,#3a2a1a,#ff9030,#201810,#c89068,#3a2a1a','dwarf,beard,armor,helmet,hammer'],'Dwarven Hold','An armored dwarf lord with a forge hammer.','Hammer slams that leave burning slag; tough armor.');
 CH('boss','Castle wardens','cw_frost_queen','The Frost Queen',['caster','cast','#bfe8ff,#4a7ab0,#ffffff,#2050c0','crown,staff,wings'],'Glacier Citadel','An ice queen with crystalline wings.','Freezing beams and ice walls.');
 CH('boss','Castle wardens','cw_roc_lord','Roc Lord Skyrend',['bird','dive','#8a6a4a,#4a3a2a,#e8c040,#ff4020','crest,talons'],'Eyrie Castle','A giant roc wearing a golden crest.','Dives from above and blasts you with wind.');
-CH('boss','Castle wardens','cw_obsidian_jailer','The Obsidian Jailer',['construct','slam','#2a2226,#161214,#ff6030,#ff4020','rivets,vents'],'Obsidian Bastille','A black-glass jailer with chain arms.','Chain pulls, slams and reflecting armour.');
+CH('boss','Castle wardens','cw_obsidian_jailer','The Obsidian Jailer',['construct','slam','#2a2226,#161214,#ff6030,#ff4020','rivets,vents'],'Obsidian Bastille','A black-glass jailer with chain arms.','Chain pulls, slams and reflecting armor.');
 CH('boss','Castle wardens','cw_ember_priest','High Priest Ignis',['caster','cast','#b82a1a,#4a0a04,#ffb040,#ffe060','hat,staff,runes'],'Ember Sanctum','A fire priest crowned in flame.','Fire rings, meteors and burning ground.');
 CH('boss','Castle wardens','cw_bone_king','The Bone King',['wraith','cast','#e8e0cc,#6a6258,#ff6040,#ff4020','crown,chains'],'Bone Throne Keep','A crowned skeleton-king in chains.','Raises bone minions and hurls cursed skulls.');
 

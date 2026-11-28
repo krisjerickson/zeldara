@@ -18,8 +18,8 @@ WORLD_DESIGNS.push(
   props:function(c){ c.scatter('shard',40,{}); c.place('runecircle',27,20,6,6,{solid:false,col:'#ff8a40'}); c.landmark(26,19,8,8,'The Burning Glyph — the cracks here form a rune if you look from above (M).'); c.scatter('rock',10,{col:'#2a2430'}); c.scatter('runeglyph',6,{solid:false,col:'#ff8a40'}); },
   particles:[WPART.embers(160)], nightA:0.55, bg:'#0a0608' },
 
-{ id:'ashsnow_forest', quad:4, seed:403, name:'Greysnow Wood',was:'Ash-snow Dead Forest', tagline:'Grey dead trees under falling ash', runeCol:'#ffb080',
-  blurb:'A forest killed long ago by fire. Grey trunks stand in drifts of soft ash, and ash falls like snow. Charred stumps smoulder here and there, and a rune stone warms a small clearing.',
+{ id:'ashsnow_forest', quad:4, seed:403, name:'Greysnow Wood',was:'Ash-snow Dead Forest', tagline:'Gray dead trees under falling ash', runeCol:'#ffb080',
+  blurb:'A forest killed long ago by fire. Gray trunks stand in drifts of soft ash, and ash falls like snow. Charred stumps smoulder here and there, and a rune stone warms a small clearing.',
   ground:WK('ash','#8a8680','#a4a09a',{sc:0.12,deco:WDECO.dots(['#6a6660','#c8c4be'],0.4)}), kinds:[WK('char','#3a3432','#4a4442',{sc:0.3,deco:WDECO.glowCracks('#ff8040',0.08)})],
   layout:function(c){ c.noise('char',0.1,0.64); c.blob('ash',30,30,5,0.3); },
   props:function(c){ c.scatter('tree',70,{kind:'ash',trunk:'#3a3432',s:1.1,away:[30,30,5]}); c.scatter('rock',12,{col:'#4a4442'}); c.place('stone',30,28,1,1,{rune:'#ffb080',col:'#5a5452'}); c.scatter('runeglyph',5,{solid:false,col:'#ffb080'}); c.landmark(28,26,5,5,'Hearth-stone — ash never settles within its warmth.'); },

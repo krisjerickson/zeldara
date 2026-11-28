@@ -20,13 +20,13 @@ MON(3,'main','',2,'crag_ram','Crag Ram',['quad','lunge','#d8d0c0,#6a6058,#c8b088
  'Horns block frontal hits during the charge.',
  'Stand with your back to a wall and it knocks itself out.');
 MON(3,'main','',3,'frost_wolf','Frost Wolf',['quad','breath','#d8e8f0,#6a8aa0,#a0e0ff,#40c0ff','ears,mane,tail'],'pack|night|T:glacier peaks, snow',
- 'Blue-grey wolf with icicles in its fur.',
+ 'Blue-gray wolf with icicles in its fur.',
  'Pack of 3 + alpha; circles and flanks.',
  'Frost breath: slows 40% for 2 s; bites.',
  'Thick fur: -30% physical damage.',
  'The alpha\'s howl calls a blizzard (vision down).');
 MON(3,'main','',3,'geode_crab','Geode Crab',['crab','shoot','#6a6a7a,#3a3a48,#c080ff,#ffffff','crystals'],'T:geode canyons',
- 'Grey crab with a purple crystal geode for a back.',
+ 'Gray crab with a purple crystal geode for a back.',
  'Sidesteps, keeps its back to you.',
  'Fires crystal shards from its back.',
  'Crystals reflect your projectiles unless you hit its soft front.',
@@ -79,14 +79,14 @@ MON(3,'main','',3,'snow_owl','Night Watcher Owl',['bird','dive','#f0f0f0,#8a8a8a
  'Talon swoop.',
  'Hoots when it sees you: nearby monsters come.',
  'Kill it before it hoots — or sneak past.');
-MON(3,'main','',4,'harp_spectre','Wind-harp Spectre',['wraith','pulse','#d8e0ff,#6a70a0,#fff0a0,#ffffff',''],'T:wind-harp ridges',
+MON(3,'main','',4,'harp_spectre','Wind-harp Specter',['wraith','pulse','#d8e0ff,#6a70a0,#fff0a0,#ffffff',''],'T:wind-harp ridges',
  'Ghostly bard with a spectral harp.',
  'Floats between the great wind-harps.',
  'Plays notes: waves of sound projectiles, stronger when the wind blows.',
  'Only visible while playing.',
  'Silence the wind-harp next to it to weaken it.');
 MON(3,'main','',4,'ridge_troll','Ridge Troll',['brute','lob','#7a8a7a,#4a5a4a,#8a8478,#ffe040','tusks,moss'],'night|T:ridges, mesas',
- 'Grey mountain troll with lichen and a big nose.',
+ 'Gray mountain troll with lichen and a big nose.',
  'Active only at night.',
  'Boulder throw, club slam.',
  'Regenerates; at dawn it turns to stone.',
@@ -110,7 +110,7 @@ MON(3,'main','',4,'bristleback_bear','Bristleback Bear',['quad','slam','#6a4a30,
  'Enrages at half HP (faster, stronger).',
  'Honey or fish items distract it.');
 MON(3,'main','',3,'mesa_scorpion','Mesa Scorpion',['insect','lunge','#c09060,#6a4a30,#ffb040,#101010','stinger,mandibles'],'T:runic mesas, sand',
- 'Sand-coloured scorpion the size of a cart.',
+ 'Sand-colored scorpion the size of a cart.',
  'Burrows in sand, surfaces behind you.',
  'Pinch-hold, then tail stab poison.',
  'Hard carapace; soft underside when it rears.',
@@ -134,7 +134,7 @@ MON(3,'dun','melee',3,'frost_ghoul','Frost Ghoul',['biped','lunge','#c0d8e8,#5a7
 MON(3,'dun','melee',3,'gargoyle_sentry','Stone Gargoyle',['bird','dive','#7a7a80,#3a3a40,#ff6060,#ff3030','stone,talons'],'',
  'Classic gargoyle statue.','Statue until you are close.','Knockback swoop.','Stone form = invulnerable.','Hit it while it swoops.');
 MON(3,'dun','melee',4,'cave_troll','Cave Troll',['brute','slam','#6a7a70,#3a4a40,#8a8478,#ffe040','club,tusks'],'',
- 'Huge grey troll with a stalactite club.','Lumbers.','Club sweep; grabs and throws you.','Tough.','Throws you into other monsters (damages them too).');
+ 'Huge gray troll with a stalactite club.','Lumbers.','Club sweep; grabs and throws you.','Tough.','Throws you into other monsters (damages them too).');
 MON(3,'dun','melee',4,'labyrinth_bull','Labyrinth Bull',['brute','lunge','#6a4a3a,#3a2818,#c8b088,#ff2020','horns'],'',
  'Minotaur with a broken horn.','Paces, then charges down corridors.','Horn charge.','Gets stuck in walls for 3 s when it misses.','Use corridors to make it miss.');
 MON(3,'dun','melee',3,'crystal_spider','Crystal Spider',['spider','spit','#c0e0ff,#5a7090,#a0e0ff,#ff4080','crystals'],'',
@@ -168,7 +168,7 @@ MON(3,'dun','ranged',4,'prism_eye','Prism Eye',['eye','beam','#e0e0ff,#6a6aa0,#f
 MON(3,'tow','',3,'storm_mage','Storm Mage',['caster','shoot','#c8d0e8,#3a4a8a,#ffff80,#80c0ff','hat,staff'],'',
  'Blue-robed mage with crackling staff (existing).','Strafes (existing).','Chain lightning (existing).','Static shield when cornered.','Lightning jumps between metal objects.','storm_mage');
 MON(3,'tow','',4,'astronomer_lich','Astronomer Lich',['caster','cast','#e8e0cc,#2a2a5a,#9fe8ff,#9fe8ff','hood,beard,staff,runes'],'',
- 'Skeletal astronomer with a star-map cloak.','Floats near telescopes.','Calls small meteors onto marked constellation tiles.','Bone shield that regrows.','Step on the constellation\'s centre star to cancel it.');
+ 'Skeletal astronomer with a star-map cloak.','Floats near telescopes.','Calls small meteors onto marked constellation tiles.','Bone shield that regrows.','Step on the constellation\'s center star to cancel it.');
 MON(3,'tow','',3,'frost_cantor','Frost Cantor',['caster','beam','#e0f0ff,#5a7aa0,#a0e0ff,#ffffff','hood,book'],'',
  'Choir-monk singing ice into being.','Paces.','Freeze ray + ice walls.','Ice armor.','Fire melts walls and armor.');
 MON(3,'tow','',4,'gravity_adept','Gravity Adept',['caster','pulse','#c0a0e0,#4a2a6a,#e0a8ff,#ffffff','hood,runes'],'',

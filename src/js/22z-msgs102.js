@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 22z-msgs102.js — round 102: MESSAGES BY KIND, AND THE SPIRITS IN THE DIALOGUE BOX (Kris's Lab picks, round 101 §1–2).
 // ║  • Loot and gold slide in as ribbons at the left above the hotbar, each with its painted item icon (✓ "Item and loot icons in
-// ║    messages"); warnings and everything else stay where they were, top centre ("Ribbon at the side").
+// ║    messages"); warnings and everything else stay where they were, top center ("Ribbon at the side").
 // ║  • An NPC line that came as a toast ("Mira: “…”") is said by the speaker: up to 12 words in a speech bubble for 3.5 s, longer in the
 // ║    dialogue box ("Both, by length").
 // ║  • The spirits' thanks and the fairies' talk move from the old talk box into the rune-stone dialogue box (✓ "The spirits' thanks (and

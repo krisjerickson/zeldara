@@ -155,13 +155,13 @@ var FAIRY_DESIGNS=[
   // Cinderheim
   ['cinder_pixie','Cinder Pixie','#ff8040','#ffd060','spiky','Hair of flickering flame, wings of cooling ash.'],
   ['obsidian_fae','Obsidian Fae','#302838','#ff6040','star','Wings of black glass with glowing lava veins.'],
-  ['ash_moth','Ash Moth-fae','#b8b0a8','#ff9060','moth','Grey ash-wings that glow orange at the edges.'],
+  ['ash_moth','Ash Moth-fae','#b8b0a8','#ff9060','moth','Gray ash-wings that glow orange at the edges.'],
   ['salamander_rider','Salamander Rider','#ff6030','#ffe080','round','Rides a tiny salamander through the embers.'],
   ['smoke_wisp','Smoke Wisp','#a0a0b0','#ffe0c0','mist','Made of curling smoke with two bright ember eyes.'],
   ['phoenix_chick','Phoenix Chick-fae','#ffc040','#ff5020','petal','A fairy who hatched from a phoenix egg; very proud.'],
   ['lava_lantern','Lava Lantern','#ff7030','#fff0a0','bell','Carries a lantern of molten rock.'],
   ['sulfur_sprite','Sulfur Sprite','#f0e040','#fff8b0','drop','Yellow, fizzy and smells faintly of eggs; very friendly.'],
-  ['ember_knight','Ember Knight','#d05030','#ffc060','helm','A tiny knight in blackened armour with a flame sword.'],
+  ['ember_knight','Ember Knight','#d05030','#ffc060','helm','A tiny knight in blackened armor with a flame sword.'],
   ['rune_flame','Rune Flame','#ff9060','#ffe0a0','rune','Burning runes orbit her; she guards the ember channels.']
 ].map(function(a,i){ return {id:a[0],name:a[1],col:a[2],col2:a[3],style:a[4],look:a[5],q:1+Math.floor(i/10)}; });
 var FAIRY_BY_ID={}; FAIRY_DESIGNS.forEach(function(F){ FAIRY_BY_ID[F.id]=F; });

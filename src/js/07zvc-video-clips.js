@@ -8,13 +8,13 @@
 // ║  ZVID         — the player's side: which clips are in (ZVIDEO_INDEX, put in the page by build.mjs)
 // ═══════════════════════════════════════════════════════════════════════
 var ZVCLIP={
-  DEF:'Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colours, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. ',
+  DEF:'Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. ',
   CLIPS:{
     // ── round 73: the moments Kris asked for ──
     pn_forges_lodestar:'The camera slowly pushes in toward the anvil. The four glowing heart-glasses circle once around the staff and pour streams of green, blue, amber and red light into the star on its crown; the star flares brilliant white, sparks burst outward, lava glows brighter in the rivers below.',
     pn_binders_free:'The glowing chains snap and burst apart from the bindstone, links flying outward in slow motion; the pale spirit rises gently out of the stone toward the sky, eyes closed and at peace, the ember sparks fading; the dark shape in the mist slinks away.',
     pn_lines_life:'The camera glides slowly forward along the glowing line of light; as the light passes, fresh green grass and small white flowers spring up along it and the faint path brightens; the dawn ahead grows warmer.',
-    pn_build_bram:'Bram lifts his hammer in triumph; the first travellers and the cart roll across the new bridge; the river flows and glitters in the sunrise; the heron rises from the reeds and flies away.',
+    pn_build_bram:'Bram lifts his hammer in triumph; the first travelers and the cart roll across the new bridge; the river flows and glitters in the sunrise; the heron rises from the reeds and flies away.',
     pn_build_mira:'Mira pulls the great brass lever; the gears turn and the chains run; the wooden cage-lift begins to climb the cliff face, the lantern swinging; mist drifts below.',
     pn_build_dunn:'Dunn swings his hammer down on the last glowing rivet; a burst of sparks; the iron bridge settles with a deep shudder; the lava glows and smoke drifts across the orange sky.',
     pn_twin_teach_m:'The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift.',

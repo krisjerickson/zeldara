@@ -21,7 +21,7 @@ var ZLAST_SETS={
   fh_crumble:[['pn_fh_crumble','The false god falls. His golden mask rolls down the steps of the empty high seat — and the citadel begins to shake.']],
   fh_doors:[['pn_fh_doors_{w}','Behind the high seat, golden doors carved with ravens and falcons swing open: the feast hall of the gods.']],
   fh_orbs:[['pn_fh_orbs','Inside, two great orbs of light float joined like an infinity sign. Something stirs within them — and the Lodestar trembles in your hand.']],
-  fh_cast:[['pn_fh_cast_{w}','Godsbane — into the very centre, where the two lights meet.']],
+  fh_cast:[['pn_fh_cast_{w}','Godsbane — into the very center, where the two lights meet.']],
   fh_free:[['pn_fh_shards','The orbs burst into a million shards of light…'],['pn_fh_gods','…and in the falling light stand Odin and Freya — free.']],
   fh_truth:[['pn_fh_truth_{w}','They kneel to you, and in the light between them you see the storm: two sparks falling with the lightning into a basket on the lake.']],
   gods_home:[['pn_end_gods_lead','Odin and Freya walk up the Bifröst, and the spirits of Runeheim follow them home.'],['pn_end_farewell','At the top of the bridge they turn back, and raise their hands to you.']],

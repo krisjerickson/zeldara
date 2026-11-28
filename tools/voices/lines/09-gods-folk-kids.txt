@@ -6,7 +6,7 @@ Huginn brings me thought, Muninn brings me memory. Neither brings me a decent jo
 Why did the troll cross the Bifröst? To get to the other side. …Muninn has left.
 You freed us, little hero. Come here. Sit. Tell me how. Slowly. I have time again.
 I kept the road of souls longer than anyone can count. Down the Tree they came, and up the Tree they went. It is good to hear it creak again.
-I walked these roads in a grey hat once, telling jokes at village fires. Nobody knew. The jokes were better then. Slightly.
+I walked these roads in a gray hat once, telling jokes at village fires. Nobody knew. The jokes were better then. Slightly.
 What's the difference between a god and a goat? The goat admits when it's lost.
 For twenty-eight winters I dreamed in light. Now I dream in bread smells. Much better.
 Wisdom is mostly knowing when to stop talking. I have not learned this. I am working on it.
@@ -18,7 +18,7 @@ How many gods does it take to light a lamp? One, but Fenwick has to tell him it'
 I asked Fenwick if he believed in the gods. He said "I believe in the dark". We have been friends ever since.
 There are two things I cannot see with one eye: my own nose, and the end of a good story. Tell me another.
 Rest, little one. The world will need saving again some day. Not today.
-I have many names. Here, I am "the old man who tells bad jokes". It is my favourite.
+I have many names. Here, I am "the old man who tells bad jokes". It is my favorite.
 The ravens bring me news of every corner of Runeheim. The news is mostly about bread.
 #bark
 Ah. The hero.
@@ -271,7 +271,7 @@ Corr's poems are dreadful. I've kept every one. I've been waiting twenty years f
 Ships! Real ships, every week! I've run out of things to say to the empty sea.
 Corr asked me to supper. I said his poems were dreadful. I said yes. Both were true.
 The light turns, and the ships come home. That's all a keeper ever wants.
-My parents' harbour town is far west, past where the wall was. The ships go there now. I'm going to sail on one. Just to see.
+My parents' harbor town is far west, past where the wall was. The ships go there now. I'm going to sail on one. Just to see.
 
 @pip
 #talk

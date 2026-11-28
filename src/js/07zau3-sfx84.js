@@ -10,7 +10,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 (function(){ if(typeof ZAUD==='undefined')return;
   ZAUD.TAIL84='game sound effect, clean and close, a soft attack, never harsh or piercing; no music, no voices';
-  ZAUD.TAIL84M='fantasy game spell sound effect, clear and easy to recognise, warm, a soft attack, never harsh or piercing; no music, no voices';
+  ZAUD.TAIL84M='fantasy game spell sound effect, clear and easy to recognize, warm, a soft attack, never harsh or piercing; no music, no voices';
   ZAUD.MAGIC84={spell:1,skill:1,story:1,fam:0,boss:0};
   // the words, action first; the effects not named here keep their plain round-72 words (they already say what happens)
   ZAUD.W84={
@@ -23,8 +23,8 @@
     sfx_bow_shot:'a wooden longbow released: the string twangs and the arrow whistles away',
     sfx_block:'a sword blow landing on a wooden round shield with an iron rim, a hard knock and a short ring',
     sfx_roll:'a body rolling quickly over dirt, cloth and leather brushing, a soft thump at the end',
-    sfx_hurt:'a padded blow landing on leather armour, a short muffled thump',
-    sfx_fall:'a body in armour slumping to the ground, a thud and a short rattle of buckles',
+    sfx_hurt:'a padded blow landing on leather armor, a short muffled thump',
+    sfx_fall:'a body in armor slumping to the ground, a thud and a short rattle of buckles',
     sfx_drink:'a cork pulled from a small glass bottle with a pop, then two quick gulps',
     sfx_eat:'one crisp bite into an apple and a short chew',
     sfx_dig:'a steel spade pushed into soft earth and lifting a clump of soil',
@@ -52,7 +52,7 @@
     sfx_spit:'a creature spitting a wet glob that splats',
     sfx_summon:'a magic portal tearing open: a rising whoosh, crackling sparks and a soft boom',
     sfx_mon_hit:'a weapon hitting a creature, a short fleshy thud',
-    sfx_mon_armor:'a blade glancing off iron armour plates, a short metallic clank',
+    sfx_mon_armor:'a blade glancing off iron armor plates, a short metallic clank',
     sfx_mon_die:'a creature collapsing with a soft thud and a puff of dust',
     sfx_boss_roar:'a giant monster roaring, huge, deep and long',
     sfx_boss_stomp:'a giant foot stomping the ground, a deep boom and rattling stones',

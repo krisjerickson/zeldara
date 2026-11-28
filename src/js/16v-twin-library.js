@@ -20,7 +20,7 @@ var ZLIB={ TWIN_K:0.55,
   READ:['The oldest saga begins: "Before the forges there were the runes — and the runes remembered everything."',
     '"Four realms around one lake, and a road of light between them." The page is worn thin where a finger has followed the line.',
     'A note in the margin, in your twin\'s hand: "Ask the stones. They answer us — why only us?"',
-    '"When the sky goes quiet, the spirits labour in chains." Someone has underlined it twice.',
+    '"When the sky goes quiet, the spirits labor in chains." Someone has underlined it twice.',
     'A star chart, half finished. Two bright stars are circled, side by side.'],
   read:function(){ ZLIB._r=((ZLIB._r||0)+1)%ZLIB.READ.length; if(typeof showNotif==='function')showNotif('📖 '+ZLIB.READ[ZLIB._r],'#cfeaff'); }
 };
@@ -39,7 +39,7 @@ var ZLIB={ TWIN_K:0.55,
   // the second bed in your Home (by the hearth); the chest moves down beside the first bed
   var H=INTERIOR_LAYOUTS.house; if(H&&!H.props.some(function(p){ return p[5]&&p[5].twinBed; })){
     H.props=H.props.map(function(p){ return p[0]==='chest'?['chest',3,6,1,1]:p; }); H.props.push(P(5,3,2,2,'if_bed_twin','bed',{col:'#2a8a8a',twinBed:1}));
-    INTERIOR_THEMES.house.blurb='A cosy cottage room: a quilted bed, and by the warm hearth a second bed — your twin\'s, with a pile of old books by the pillow — a small table, a bookshelf and a travel chest. Rest in your bed for free.'; }
+    INTERIOR_THEMES.house.blurb='A cozy cottage room: a quilted bed, and by the warm hearth a second bed — your twin\'s, with a pile of old books by the pillow — a small table, a bookshelf and a travel chest. Rest in your bed for free.'; }
   // which picture each piece shows now: the twin at the desk by day, asleep in the second bed by night
   var b0=buildInterior; buildInterior=function(type){ var lib=type==='library', house=type==='house'; if(!lib&&!house)return b0.apply(this,arguments);
     var ws=ZLIB.ws(), ps=ws&&ws.playerState, mf=ps?ZLIB.mf(ps):'m', at=ZLIB.where(), Z=typeof _scn==='function'?_scn():null, L=INTERIOR_LAYOUTS[type], E=null;

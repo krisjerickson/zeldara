@@ -36,7 +36,7 @@ function _islShape(c,o){ var land=o.land||'land', lobes=o.lobes||[[48,50,34,37,0
 function _islDress(c,o){ o=o||{};
   c.place('hut',40,70,3,2,{roof:o.roof||'#8a4a36',wall:o.wall||'#c8b08a'}); c.place('hut',54,70,3,2,{roof:o.roof2||o.roof||'#6a5a3a',wall:o.wall||'#c8b08a'});
   [[44,79],[52,79],[45,21],[51,21]].forEach(function(q){ c.place('lantern',q[0],q[1],1,1,{col:o.lamp||'#ffe08a'}); });
-  c.place('boat',50,88,2,1,{solid:false,any:true}); c.landmark(44,72,9,7,(o.village||'The harbour village')+' — the trader, a healing well and the way home.');
+  c.place('boat',50,88,2,1,{solid:false,any:true}); c.landmark(44,72,9,7,(o.village||'The harbor village')+' — the trader, a healing well and the way home.');
   c.place('runeglyph',47,17,2,1,{solid:false,any:true,col:o.rune||'#6fe3f5',size:14}); }
 var ISLAND_DESIGNS=[
   // ═══ Gildenmark ═══
@@ -103,7 +103,7 @@ var ISLAND_DESIGNS=[
     blurb:'Granite crags and pines: the island rises in steps to a high plateau ringed by cliffs, with stairways cut into the rock. Wind tugs at the pines and gulls wheel over the stacks off the north shore.', spawnAt:ISL_ANCH.village,
     ground:ISL_SEA, kinds:[ISL_SHALLOW('#2a6a88','#3a7e9a'),ISL_SAND('#a8a08c','#bab29e'),WK('land','#6a7a58','#7e8e6a',{sc:0.14,deco:WDECO.grass('rgba(50,60,40,.5)',0.3)}),WK('high','#7a8a66','#8e9e78',{sc:0.14}),H_ROCK('#9a9a8a','#6e6c62'),WK('cliff','#6a6056','#7a7064',{solid:true,wall:{top:'#8e8272',face:'#5e5244',strata:true}}),WK('rim','#8a8272','#9a9282',{solid:true,wall:{top:'#9a8e7e',noFace:true}}),WK('stairs','#9a8e7e','#aea292',{flat:true,deco:WDECO.steps('#9a8e7e')}),ISL_PIER,ISL_PLAZA('#a8a090','#bab2a2'),WK_PATH('#8a8272','#9e9686')],
     layout:function(c){ _islShape(c,{inner:function(c){ c.blob('high',50,42,15,0.5,'land',12); c.raise('high','cliff','rim'); c.cutStairs('cliff','stairs',3,'high'); for(var i=0;i<6;i++)c.blob('rock',c.R.i(16,80),c.R.i(24,70),c.R.i(1,3),0.5,'land'); }}); },
-    props:function(c){ _islDress(c,{village:'Crag village',roof:'#5a5a6a'}); c.scatter('tree',22,{kind:'pine',col:'#2a5a3a',on:['land','high']}); c.scatter('rock',16,{on:['land','high']}); c.place('stone',50,40,1,1,{rune:'#ffd08a',tall:true}); c.landmark(46,36,8,8,'The Crag Top — you can see every harbour of Cragland from here.'); },
+    props:function(c){ _islDress(c,{village:'Crag village',roof:'#5a5a6a'}); c.scatter('tree',22,{kind:'pine',col:'#2a5a3a',on:['land','high']}); c.scatter('rock',16,{on:['land','high']}); c.place('stone',50,40,1,1,{rune:'#ffd08a',tall:true}); c.landmark(46,36,8,8,'The Crag Top — you can see every harbor of Cragland from here.'); },
     particles:[WPART.wind()] },
   { id:'isl_crystal_cove', quad:3, seed:643, w:96, h:96, name:'Glimmer Cove', tagline:'Geodes and crystal outcrops along a scree shore', runeCol:'#c080ff',
     blurb:'Cracked-open geodes the size of cottages, violet and teal crystal clusters and fields of loose scree. The crystals hum faintly and glow brighter as you walk past.', spawnAt:ISL_ANCH.village,
@@ -131,13 +131,13 @@ var ISLAND_DESIGNS=[
     props:function(c){ _islDress(c,{village:'Ash village',roof:'#3a2a26',wall:'#8a7a6a',lamp:'#ffb060',rune:'#ff9a40'}); c.scatter('basalt',14,{on:'land'}); c.scatter('tree',10,{kind:'dead',col:'#2a2220',on:'land'}); c.scatter('emberflower',10,{solid:false,claim:false,on:'land'}); c.landmark(46,32,24,24,'The Caldera — the lava lake glows through the night.'); },
     particles:[WPART.embers(70),WPART.ash()] },
   { id:'isl_obsidian_shore', quad:4, seed:663, w:96, h:96, name:'Blackglass Shore', tagline:'Black glass beaches and steaming geysers', runeCol:'#ff7a50',
-    blurb:'Waves have polished the lava flows into beaches of black volcanic glass. Shards of obsidian stick up like teeth, sulphur geysers hiss and steam, and the rocks glint red in the light.', spawnAt:ISL_ANCH.village,
+    blurb:'Waves have polished the lava flows into beaches of black volcanic glass. Shards of obsidian stick up like teeth, sulfur geysers hiss and steam, and the rocks glint red in the light.', spawnAt:ISL_ANCH.village,
     ground:ISL_SEA, kinds:[ISL_SHALLOW('#24404e','#34505e'),ISL_SAND('#1e1a20','#2e2830'),WK('land','#2c2830','#3c3640',{sc:0.2,deco:WDECO.dots(['#1a161c','#5a5260'],0.3)}),WK('sulfur','#6e6a3e','#7e7a4a',{sc:0.2,deco:WDECO.dots(['#b8b050','#4a4a2a'],0.4)}),ISL_PIER,ISL_PLAZA('#5a5260','#6e6674'),WK_PATH('#4a4450','#5e5864')],
     layout:function(c){ _islShape(c,{inner:function(c){ c.noise('sulfur',0.1,0.68,'land',2); }}); },
     props:function(c){ _islDress(c,{village:'Glass village',roof:'#2a2230',wall:'#7a6e7e',lamp:'#ff9a70',rune:'#ff7a50'}); c.scatter('glass',30,{solid:false,claim:false,on:['land','sand']}); c.scatter('shard',24,{on:'land'}); for(var i=0;i<7;i++){ var p=c.randomOpen('sulfur'); if(p)c.place('geyser',p.x,p.y,1,1,{solid:false}); } c.landmark(30,40,10,10,'The Hissing Field — count to seven between geysers.'); },
     particles:[WPART.ash(),WPART.mist('#e8e0d0')] },
   { id:'isl_charred_grove', quad:4, seed:667, w:96, h:96, name:'Charred Grove', tagline:'A burned forest where ember-flowers bloom', runeCol:'#ffb060',
-    blurb:'A forest burned long ago and never died: black trunks stand in grey ash, but ember-flowers bloom in every hollow and the tree hearts still smoulder with a warm orange light.', spawnAt:ISL_ANCH.village,
+    blurb:'A forest burned long ago and never died: black trunks stand in gray ash, but ember-flowers bloom in every hollow and the tree hearts still smoulder with a warm orange light.', spawnAt:ISL_ANCH.village,
     ground:ISL_SEA, kinds:[ISL_SHALLOW('#2a4a5a','#3a5a6a'),ISL_SAND('#5a5250','#6c6462'),WK('land','#4a4442','#5a5452',{sc:0.2,deco:WDECO.dots(['#3a3432','#7a7270'],0.3)}),WK('char','#2e2826','#3e3634',{sc:0.2,deco:WDECO.glowCracks('#ff8a30',0.12)}),ISL_PIER,ISL_PLAZA('#6a625e','#7e7672'),WK_PATH('#5a524e','#6e6662')],
     layout:function(c){ _islShape(c,{inner:function(c){ c.noise('char',0.1,0.55,'land',1); }}); },
     props:function(c){ _islDress(c,{village:'Cinder village',roof:'#3a2e2a',wall:'#8a7e72',lamp:'#ffb060',rune:'#ffb060'}); c.scatter('tree',34,{kind:'ash',col:'#2a2220',on:['land','char']}); c.scatter('tree',12,{kind:'dead',col:'#2a2220',on:'land'}); c.scatter('emberflower',24,{solid:false,claim:false,on:['char','land']}); c.landmark(20,40,10,10,'The Smouldering Heart — an old oak that has burned for a hundred years.'); },

@@ -129,7 +129,7 @@ ZSD.zsdSize=function(id){ var s=ZSP.zsdSite(id); return ZSD.SIZE[s?s.type:'dunge
 (function(T){
   var D=function(id,n,d,o,gen){ T[id]=Object.assign({n:n,d:d,gen:gen},o||{}); };
   // ── Grasslands ──
-  D('silverwood','Silver rings','Off-centre oval rings like the growth rings of a silver tree; each gate is on a different side, so you circle to find it. A garden at the heart.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var rx=c.W/2-1.5, ry=c.H/2-1.5; c.ell(c.cx,c.cy,rx,ry,2); c.ell(c.cx,c.cy,rx-1,ry-1,1);
+  D('silverwood','Silver rings','Off-center oval rings like the growth rings of a silver tree; each gate is on a different side, so you circle to find it. A garden at the heart.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var rx=c.W/2-1.5, ry=c.H/2-1.5; c.ell(c.cx,c.cy,rx,ry,2); c.ell(c.cx,c.cy,rx-1,ry-1,1);
     var n=3+(fi%2), ox=0, oy=0; for(var k=1;k<=n;k++){ var t=1-k/(n+1); ox+=R.f()*2-1; oy+=R.f()*2-1; var Rx=rx*t, Ry=ry*t, cx=c.cx+ox, cy=c.cy+oy; c.ring(cx,cy,Rx,Ry,1,2); var ga=R.f()*Math.PI*2; for(var q=0;q<2;q++){ var a=ga+q*Math.PI*(0.7+R.f()*0.5); c.disc(cx+Math.cos(a)*(Rx-0.5),cy+Math.sin(a)*(Ry-0.5),1.4,1,2); }
       for(var s=0;s<3;s++){ var a2=R.f()*Math.PI*2; c.line(cx+Math.cos(a2)*Rx,cy+Math.sin(a2)*Ry,cx+Math.cos(a2)*(Rx+rx/(n+1)),cy+Math.sin(a2)*(Ry+ry/(n+1)),1,2,1); } }
     c.ell(c.cx+ox,c.cy+oy,rx/(n+1)*0.7,ry/(n+1)*0.7,5,1); c.hints.center=[c.cx+ox,c.cy+oy]; });
@@ -157,7 +157,7 @@ ZSD.zsdSize=function(id){ var s=ZSP.zsdSite(id); return ZSD.SIZE[s?s.type:'dunge
     var ty=top+5+R.i(0,3); c.box(3,ty,c.W-6,7,1); for(var x=5;x<c.W-5;x+=4){ c.set(x,ty+1,6); c.set(x,ty+5,6); } c.ell(c.cx,top+2,nw/2+2,4,1); c.ell(c.cx,top+2,nw/2-1,2.5,5);
     for(var k=0;k<4;k++){ var cy=ty+10+k*Math.floor((bot-ty-12)/4); [nx-13,nx+nw+6].forEach(function(cx0){ if(cx0<2||cx0+8>c.W-2)return; c.box(cx0,cy,8,6,R.chance(0.4)?5:1); c.set(cx0<nx?cx0+7:cx0,cy+3,1); }); }
     c.rect(nx+2,top+1,nw-4,bot-top-2,1,2); c.rect(Math.floor(c.cx)-1,bot-1,3,2,1); });
-  D('lake_ring','Lake ring','Islands in a ring round a dark lake, bridges between neighbours (one gap you must cross the middle for), a holy island at the centre.',{liq:'water'},function(c,fi){ var R=c.R; c.fill(3); var n=8+R.i(0,3), rx=c.W*0.36, ry=c.H*0.34, P=[];
+  D('lake_ring','Lake ring','Islands in a ring round a dark lake, bridges between neighbors (one gap you must cross the middle for), a holy island at the center.',{liq:'water'},function(c,fi){ var R=c.R; c.fill(3); var n=8+R.i(0,3), rx=c.W*0.36, ry=c.H*0.34, P=[];
     for(var k=0;k<n;k++){ var a=k/n*Math.PI*2+R.f()*0.3, x=c.cx+Math.cos(a)*rx, y=c.cy+Math.sin(a)*ry, r=R.i(3,5); P.push([x,y]); c.disc(x,y,r,1); c.disc(x+R.i(-2,2),y+R.i(-2,2),r-1,R.chance(0.3)?5:1); }
     var gap=R.i(0,n-1); for(var k2=0;k2<n;k2++){ if(k2===gap)continue; var a2=P[k2], b=P[(k2+1)%n]; c.line(a2[0],a2[1],b[0],b[1],2,4,3); }
     c.disc(c.cx,c.cy,6,1); c.disc(c.cx,c.cy,3,5); [gap,(gap+1)%n].forEach(function(i){ c.line(P[i][0],P[i][1],c.cx,c.cy,2,4,3); }); });
@@ -215,7 +215,7 @@ ZSD.zsdSize=function(id){ var s=ZSP.zsdSite(id); return ZSD.SIZE[s?s.type:'dunge
       c.disc(x,y,r,1); c.disc(x,y,r-2,2); c.disc(x,y,r-3,1); c.disc(x,y,r*0.35,3); if(r>9){ c.ring(x,y,r-5,r-5,1,2); } for(var g=0;g<4;g++){ var a=g*Math.PI/2+R.f()*0.6+k; c.line(x+Math.cos(a)*(r*0.35+0.5),y+Math.sin(a)*(r*0.35+0.5),x+Math.cos(a)*(r-1),y+Math.sin(a)*(r-1),1,1); } }
     for(var k2=1;k2<n;k2++){ var a2=H[k2-1], b=H[k2]; c.wiggle(a2[0],a2[1],b[0],b[1],2,1,3,2); } if(n>2)c.wiggle(H[0][0],H[0][1],H[n-1][0],H[n-1][1],2,1,4,2); });
   // ── Mage towers ──
-  D('mage_rime_spire','Ice honeycomb','Six-sided cells of ice packed together like frost on glass; doors between some neighbours, ice-floor cells here and there.',{built:1},function(c){ var R=c.R; c.fill(0); var r=4, dx=Math.round(r*1.75), dy=r*2-1, C=[];
+  D('mage_rime_spire','Ice honeycomb','Six-sided cells of ice packed together like frost on glass; doors between some neighbors, ice-floor cells here and there.',{built:1},function(c){ var R=c.R; c.fill(0); var r=4, dx=Math.round(r*1.75), dy=r*2-1, C=[];
     for(var j=0;j*dy<c.H-r*2;j++)for(var i=0;i*dx<c.W-r*2;i++){ var x=r+2+i*dx, y=r+1+j*dy+(i%2?Math.floor(dy/2):0); if(y>c.H-r-2||R.chance(0.08))continue; C.push([x,y]); c.hex(x,y,r,2); c.hex(x,y,r-1,R.chance(0.25)?5:1); }
     C.forEach(function(p,ix){ C.forEach(function(q,jx){ if(jx<=ix)return; var d=Math.hypot(p[0]-q[0],p[1]-q[1]); if(d<r*2.2&&R.chance(0.55))c.line((p[0]*2+q[0])/3,(p[1]*2+q[1])/3,(p[0]+q[0]*2)/3,(p[1]+q[1]*2)/3,2,1); }); }); });
   D('mage_scriptorium','Star chart','A great seven-pointed star of reading halls linked to two smaller five-pointed stars — Kris: "we need more points to the star, and there should be multiple connecting stars".',{built:1},function(c){ var R=c.R; c.fill(0); var r=Math.min(c.W,c.H)*0.3;

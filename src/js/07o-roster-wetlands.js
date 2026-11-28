@@ -18,7 +18,7 @@ MON(2,'main','',2,'lily_lurker','Lily Lurker',['plant','lunge','#3a8a6a,#1a4a3a,
  'Hidden among real lily pads.',
  'Snap + drag: pulls you 2 tiles into the water.',
  'Only its glowing lure is weak.',
- 'Its lure glows a slightly different colour from real lilies.');
+ 'Its lure glows a slightly different color from real lilies.');
 MON(2,'main','',1,'glowfrog','Glowfrog Croaker',['frog','lunge','#40c0a0,#1a6a5a,#b0ff80,#101010','spots,glow'],'pack|night|T:glow-frog pools',
  'Chubby frog with bioluminescent spots.',
  'Leaps in arcs from pad to pad.',
@@ -68,7 +68,7 @@ MON(2,'main','',2,'bloodgnats','Bloodgnat Cloud',['swarm','dive','#a04050,#50182
  'Scatters and reforms when hit.',
  'Standing in smoke or near fire clears the stacks.');
 MON(2,'main','',4,'reed_stalker','Reed Stalker',['insect','lunge','#8a9a50,#4a5028,#e0e8a0,#ff4040','scythes,antennae'],'T:wisp cattails',
- 'Tall reed-coloured mantis-heron hybrid.',
+ 'Tall reed-colored mantis-heron hybrid.',
  'Invisible while inside cattails.',
  'Ambush lunge, then retreats into the reeds.',
  'Revealed for 3 s after each attack.',

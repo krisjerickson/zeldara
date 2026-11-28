@@ -24,7 +24,7 @@ BD('bf_goblin_king_2.a','Grubnash the Warg-Rider','drake',155,'prowl','#5a4a3a,#
   'The king rides out on a giant warg. The beast lopes and circles — then both lunge together.');
 BD('bf_goblin_king_2.b','Grubnash, the Goblin Warlord','hum',150,'stride','#3a4a2a,#1a2012,#6a6a70,#ff5020,#6a9040,#ff4020',
   {build:'brute',head:'goblin',horns:'bull',hornCol:'#d8d0b8',gear:'spikecrown',crownCol:'#8a8a90',weapon:'cleaver',wepCol:'#b8bcc8',wepGlow:'#ff6030',off:'shield',shieldCol:'#3a2a1a',emblem:'flame',armor:'plate',pauldrons:'big',spikes:true,torsoCol:'#3a3a40',banner:'#8a1a14',skulls:true,cape:'tattered',capeCol:'#5a1a14',eyesGlow:true,motes:'embers',moteN:10},
-  'Armoured in scavenged iron, a war-banner of skulls on his back. Heavy steps, then a brutal charge.');
+  'Armored in scavenged iron, a war-banner of skulls on his back. Heavy steps, then a brutal charge.');
 BD('bf_goblin_king_2.c','Grubnash the Cave-Troll Rider','drake',160,'lumber','#6a6a5a,#2a2a22,#a0a0a8,#ffb040,#7a8a60,#ffcc40',
   {beast:'behemoth',bulk:1.15,spines:false,rider:{head:'goblin',gear:'crown',armor:'leather',torsoCol:'#6a4a2a',weapon:'spear',wepCol:'#c0c4cc',armCol:'#7aa048'},hornCol:'#d8d0b8',motes:'motes'},
   'The goblin king rides a chained, horned cave-beast that shakes the throne warren with every stamp.');
@@ -80,7 +80,7 @@ BD('bf_swamp_witch_3.c','Greenteeth, the Mire Hydra','wyrm',190,'slither','#3a6a
 // Storm Mage (tower) — 3 phases
 BD('boss_storm_mage.a','Tharnwald, the Storm Mage','hum',118,'glide','#3a5a9a,#1a2a4a,#c8d0e0,#9fe0ff,#e0c8a8',
   {lower:'robe',armor:'robe',head:'face',beard:'long',beardCol:'#e8ecf4',gear:'wizard',hatCol:'#2a4a8a',hatStars:true,weapon:'staff',staffTop:'lightning',staffCol:'#6a5a40',cape:'long',capeCol:'#1a2a4a',motes:'sparks',moteN:8},
-  'A grey-bearded wanderer in a storm-blue hat. Lightning answers his staff.');
+  'A gray-bearded wanderer in a storm-blue hat. Lightning answers his staff.');
 BD('boss_storm_mage.b','Tharnwald, the Storm Mage','hum',122,'stride','#4a5a6a,#1a2028,#c8a040,#9fe0ff,#e0c0a0',
   {build:'broad',armor:'fur',torsoCol:'#5a4a3a',head:'face',beard:'braid',beardCol:'#d0c8b0',gear:'hornhelm',horns:'norse',hornCol:'#e0d8c0',weapon:'hammer',wepCol:'#9aa0b0',wepGlow:'#9fe0ff',cape:'fur',capeCol:'#3a4050',motes:'sparks'},
   'A thunder-skald with a horned helm and a hammer that sings with lightning.');
@@ -104,7 +104,7 @@ BD('bf_storm_mage_3.b','Tharnwald Unbound, the Storm Giant','hum',230,'lumber','
   'A storm-giant out of the old sagas, head in the clouds, hammer crackling.');
 BD('bf_storm_mage_3.c','Tharnwald Unbound, the Eye of the Storm','orb',220,'pulse','#3a4a80,#0a1030,#c8d8ff,#80e0ff',
   {orb:'eye',orbR:42,motes:'sparks'},
-  'A single vast eye at the centre of the storm, lightning for lashes.');
+  'A single vast eye at the center of the storm, lightning for lashes.');
 
 // ════════════ HIGHLANDS ════════════
 // Rock Dragon (dungeon) — 4 phases + drakelings
@@ -152,7 +152,7 @@ BD('boss_iron_sentinel.a','Brokkrun, the Iron Sentinel','golem',122,'lumber','#8
   'A riveted iron colossus forged by dwarf-smiths, a furnace eye and a piston hammer.');
 BD('boss_iron_sentinel.b','Brokkrun, the Iron Sentinel','hum',124,'stride','#6a6e76,#2a2e36,#9aa0aa,#ffb040',
   {build:'broad',armor:'plate',torsoCol:'#5a5e66',head:'greathelm',helmCol:'#7a7e86',weapon:'greataxe',wepCol:'#b8bcc8',pauldrons:'big',glowcore:true,cape:'none'},
-  'An empty suit of dwarf-forged armour that still keeps its watch.');
+  'An empty suit of dwarf-forged armor that still keeps its watch.');
 BD('boss_iron_sentinel.c','Brokkrun, the Iron Sentinel','golem',120,'lumber','#7a5a3a,#3a2a18,#c8a060,#ff8030',
   {mat:'iron',head:'helm',weapon:'hammer',runeLines:true},
   'A bronze runic golem, its seams glowing with forge-fire.');
@@ -271,8 +271,8 @@ BD('cw_drowned_abbot.c','Abbot Draugmere, the Drowned','kraken',150,'slither','#
 BD('cw_mangrove_chief.a','Old Rootmarch, the Mangrove Chieftain','hum',162,'lumber','#5a4228,#3a2a18,#6aa04a,#ffe060',{build:'giant',lower:'roots',armor:'bark',head:'mask',horns:'antler',hornCol:'#5a4228',weapon:'club',wepCol:'#4a3218',motes:'leaves'},'A walking mangrove wearing a war-mask — slow, old and very, very strong.');
 BD('cw_mangrove_chief.b','Old Rootmarch, the Mangrove Chieftain','hum',168,'lumber','#4a5a30,#1a2410,#a0c060,#c0ff60',{build:'giant',lower:'roots',armor:'bark',torsoCol:'#4a5a30',head:'face',eyesGlow:true,beard:'long',beardCol:'#6a8a3a',weapon:'staff',staffTop:'branch',motes:'leaves'},'A tree-herder with a beard of moss who speaks very slowly and hits very hard.');
 BD('cw_mangrove_chief.c','Old Rootmarch, the Mangrove Chieftain','wyrm',160,'slither','#5a4228,#2a1a0a,#6aa04a,#c0ff60',{moss:true,headKind:'wolf',holeCol:'#10180a',holeGlow:'#60a040',motes:'leaves'},'A root-serpent grown from the mangrove\'s heart.');
-BD('cw_forge_thane.a','Forge-Thane Brukkr','hum',128,'stride','#6a4a2a,#3a2a1a,#c8a040,#ff9030,#c89068',{build:'dwarf',armor:'plate',torsoCol:'#5a4a3a',head:'face',beard:'braid',beardCol:'#c86030',gear:'hornhelm',horns:'norse',weapon:'hammer',wepCol:'#9aa0aa',wepGlow:'#ff9030',off:'shield',emblem:'flame',shieldCol:'#5a3a20',motes:'sparks'},'An armoured dwarf lord with a runic forge-hammer and a braided red beard.');
-BD('cw_forge_thane.b','Forge-Thane Brukkr','hum',132,'stride','#3a3a44,#141418,#e8c040,#ff6030,#b08060',{build:'dwarf',armor:'plate',torsoCol:'#3a3a44',head:'greathelm',helmCol:'#4a4a54',beard:'long',beardCol:'#e0e0e0',weapon:'axe',wepCol:'#c0c4cc',wepGlow:'#ff6030',motes:'embers'},'A grey-bearded dwarf king in black iron with a runic greataxe.');
+BD('cw_forge_thane.a','Forge-Thane Brukkr','hum',128,'stride','#6a4a2a,#3a2a1a,#c8a040,#ff9030,#c89068',{build:'dwarf',armor:'plate',torsoCol:'#5a4a3a',head:'face',beard:'braid',beardCol:'#c86030',gear:'hornhelm',horns:'norse',weapon:'hammer',wepCol:'#9aa0aa',wepGlow:'#ff9030',off:'shield',emblem:'flame',shieldCol:'#5a3a20',motes:'sparks'},'An armored dwarf lord with a runic forge-hammer and a braided red beard.');
+BD('cw_forge_thane.b','Forge-Thane Brukkr','hum',132,'stride','#3a3a44,#141418,#e8c040,#ff6030,#b08060',{build:'dwarf',armor:'plate',torsoCol:'#3a3a44',head:'greathelm',helmCol:'#4a4a54',beard:'long',beardCol:'#e0e0e0',weapon:'axe',wepCol:'#c0c4cc',wepGlow:'#ff6030',motes:'embers'},'A gray-bearded dwarf king in black iron with a runic greataxe.');
 BD('cw_forge_thane.c','Forge-Thane Brukkr','golem',140,'lumber','#8a6a3a,#3a2a18,#e8c040,#ff9030',{mat:'iron',head:'helm',crown:'#e8c040',weapon:'hammer',runeLines:true,motes:'sparks'},'A dwarf-forged iron thane, its maker\'s rune still glowing on its chest.');
 BD('cw_frost_queen.a','Skadra, the Frost Queen','hum',152,'glide','#bfe8ff,#4a7ab0,#ffffff,#c0f0ff,#e8f0f8',{lower:'robe',armor:'crystal',torsoCol:'#a0d0f0',head:'face',eyesGlow:true,hair:true,hairCol:'#f0f8ff',gear:'icecrown',weapon:'staff',staffTop:'crystal',wings:'ice',wingCol:'#c0e8ff',wingCol2:'#ffffff',motes:'snow'},'An ice queen of the high glaciers, crystalline wings and a staff of frozen light.');
 BD('cw_frost_queen.b','Skadra, the Frost Giantess','hum',165,'stride','#8ab0d0,#2a4a6a,#e0f0ff,#c0f0ff,#a0c8e0',{build:'giant',armor:'fur',torsoCol:'#e0e8f0',head:'frost',beard:false,hair:true,hairCol:'#e8f0ff',eyesGlow:true,gear:'icecrown',weapon:'spear',wepCol:'#e0f4ff',cape:'fur',capeCol:'#a0b8d0',motes:'snow'},'A huntress-giantess of the mountains with a spear of ice.');
@@ -286,7 +286,7 @@ BD('cw_obsidian_jailer.c','Keyward, the Obsidian Jailer','spider',158,'stride','
 BD('cw_ember_priest.a','Ignis, High Priest of Muspel','hum',150,'glide','#b82a1a,#4a0a04,#ffb040,#ffe060,#e0a080',{lower:'robe',armor:'robe',torsoCol:'#a82418',head:'face',eyesGlow:true,gear:'mitre',mitreFlame:true,hatCol:'#c83020',weapon:'staff',staffTop:'flame',off:'flame',cape:'flame',motes:'embers'},'A fire priest crowned in flame, preaching the end of the world.');
 BD('cw_ember_priest.b','Ignis, High Priest of Muspel','bird',155,'fly','#e86020,#8a2a10,#ffd060,#ffd060',{bird:'phoenix',motes:'embers'},'The priest becomes the phoenix he worships.');
 BD('cw_ember_priest.c','Ignis, the Salamander Priest','wyrm',155,'slither','#c83a1a,#5a1a0a,#ffc040,#ffe060',{hood:true,hoodCol:'#e86020',cracks:true,holeGlow:'#ff8030',motes:'embers'},'A robed salamander rising from the sanctum\'s fire-pit.');
-BD('cw_bone_king.a','Hraudrik, the Bone King','hum',158,'stride','#e8e0cc,#6a6258,#c8a040,#ff6040',{build:'broad',armor:'bone',torsoCol:'#3a3430',head:'skull',gear:'crown',crownCol:'#c8a040',weapon:'greatsword',wepCol:'#8a8478',wepGlow:'#ff6040',cape:'tattered',capeCol:'#4a1a14',chains:true,motes:'smoke'},'A barrow-king risen from his mound, bone armour and a rusted greatsword.');
+BD('cw_bone_king.a','Hraudrik, the Bone King','hum',158,'stride','#e8e0cc,#6a6258,#c8a040,#ff6040',{build:'broad',armor:'bone',torsoCol:'#3a3430',head:'skull',gear:'crown',crownCol:'#c8a040',weapon:'greatsword',wepCol:'#8a8478',wepGlow:'#ff6040',cape:'tattered',capeCol:'#4a1a14',chains:true,motes:'smoke'},'A barrow-king risen from his mound, bone armor and a rusted greatsword.');
 BD('cw_bone_king.b','Hraudrik, the Bone King','hum',162,'phase','#d8d0bc,#3a3430,#c8a040,#60ffc0',{lower:'wraith',armor:'bone',head:'lich',gear:'bonecrown',weapon:'staff',staffTop:'skull',off:'skull',cape:'tattered',capeCol:'#1a2a24',float:8,motes:'smoke'},'A draugr sorcerer-king drifting over his throne of bones.');
 BD('cw_bone_king.c','Hraudrik, the Bone Dragon','drake',165,'lumber','#e0d8c4,#5a5248,#c8a040,#60ffc0',{beast:'dragon',wings:true,wingCol:'#6a6258',motes:'smoke'},'The bone king\'s dragon-steed, a skeleton of a wyrm long dead.');
 
@@ -301,7 +301,7 @@ BD('mg_thorn_druid.a','Old Bramblebeard, the Thorn Druid','hum',130,'sway','#5a6
 BD('mg_thorn_druid.b','Old Bramblebeard, the Thorn Druid','drake',140,'prowl','#5a4a2a,#2a2010,#6aa04a,#a0ff60',{beast:'behemoth',spines:false,moss:true,motes:'leaves'},'The druid in his true shape: a great moss-backed stag-beast.');
 BD('mg_storm_caller.a','Voltara, the Storm Caller','hum',128,'blur','#3a5aa0,#101a40,#e0e8ff,#c0e0ff,#e0c8b0',{build:'lean',lower:'robe',armor:'robe',head:'face',eyesGlow:true,hair:'wild',hairCol:'#e0f0ff',cast:true,off:'orb',lightning:true,motes:'sparks'},'A lightning-sorceress, hair crackling, never still.');
 BD('mg_storm_caller.b','Voltara, the Storm Caller','bird',140,'fly','#3a4a70,#101828,#e8c040,#c0e0ff',{bird:'thunder',wingCol:'#3a4a70',chestCol:'#a0b0d0',motes:'sparks'},'She turns into a thunder-hawk the moment you look away.');
-BD('mg_shard_sorcerer.a','Glacius, the Shard Sorcerer','hum',132,'glide','#7aa8d0,#2a4a70,#e0f4ff,#a0e8ff,#c0d8e8',{lower:'robe',armor:'crystal',head:'face',eyesGlow:true,beard:'icicle',beardCol:'#e0f4ff',gear:'icecrown',weapon:'staff',staffTop:'crystal',off:'shards',motes:'snow'},'A sorcerer in crystal armour with a beard of icicles.');
+BD('mg_shard_sorcerer.a','Glacius, the Shard Sorcerer','hum',132,'glide','#7aa8d0,#2a4a70,#e0f4ff,#a0e8ff,#c0d8e8',{lower:'robe',armor:'crystal',head:'face',eyesGlow:true,beard:'icicle',beardCol:'#e0f4ff',gear:'icecrown',weapon:'staff',staffTop:'crystal',off:'shards',motes:'snow'},'A sorcerer in crystal armor with a beard of icicles.');
 BD('mg_shard_sorcerer.b','Glacius, the Shard Sorcerer','golem',140,'still','#a0d0f0,#4a7ab0,#ffffff,#a0e8ff',{mat:'obsidian',shoulderCrystals:true,rings:true,motes:'snow'},'A construct of living ice shards held together by will.');
 BD('mg_bog_hexwitch.a','Mother Morrow, the Bog Hex-Witch','hum',124,'sway','#4a5a2a,#1a2210,#a09060,#b0ff50,#8a9a60',{build:'lean',lower:'robe',armor:'rags',head:'plague',maskCol:'#c8b890',gear:'witch',hatCol:'#2a3218',weapon:'staff',staffTop:'skull',skulls:true,motes:'bubbles'},'A masked hex-witch who never shows her face.');
 BD('mg_bog_hexwitch.b','Mother Morrow, the Bog Hex-Witch','toad',140,'lumber','#5a6a2a,#1a2a10,#c8b890,#b0ff50',{hat:'#2a3218',motes:'bubbles'},'The witch has been a toad for a hundred years — and likes it.');
@@ -313,7 +313,7 @@ BD('mg_void_warlock.a','Nihilus, the Void Warlock','hum',132,'phase','#2a1a4a,#0
 BD('mg_void_warlock.b','Nihilus, the Void Warlock','orb',140,'phase','#1a0a2a,#05020a,#a080ff,#c080ff',{orb:'eye',orbR:36,motes:'stars'},'An eye opening in the void between the stars.');
 BD('mg_thunder_magus.a','Stormhelm, the Thunder Magus','hum',134,'stride','#4a5a6a,#1a2028,#c8a040,#9fe0ff,#d0b090',{build:'broad',armor:'fur',torsoCol:'#5a4a3a',head:'face',beard:'braid',beardCol:'#c86030',gear:'hornhelm',horns:'norse',weapon:'hammer',wepGlow:'#9fe0ff',cape:'fur',capeCol:'#3a4050',lightning:true,motes:'sparks'},'A red-bearded thunder-magus with a hammer that calls down lightning.');
 BD('mg_thunder_magus.b','Stormhelm, the Thunder Magus','hum',132,'blur','#3a4a7a,#101830,#e8c040,#fff080,#d0b090',{armor:'plate',torsoCol:'#3a4a7a',head:'greathelm',helmCol:'#6a7aa0',plume:'#fff080',weapon:'spear',wepGlow:'#fff080',cape:'long',capeCol:'#1a2040',lightning:true,motes:'sparks'},'A lightning-knight with a spear of storm.');
-BD('mg_stone_shaper.a','Thane Gravelstone, the Stone Shaper','hum',136,'lumber','#7a7060,#3a342a,#c8b090,#ffb040,#a09080',{build:'broad',armor:'crystal',torsoCol:'#7a7060',head:'face',beard:'long',beardCol:'#a09880',gear:'crown',crownCol:'#8a8070',weapon:'staff',staffTop:'crystal',floatStones:true,motes:'motes'},'A stone-armoured mage with boulders orbiting him.');
+BD('mg_stone_shaper.a','Thane Gravelstone, the Stone Shaper','hum',136,'lumber','#7a7060,#3a342a,#c8b090,#ffb040,#a09080',{build:'broad',armor:'crystal',torsoCol:'#7a7060',head:'face',beard:'long',beardCol:'#a09880',gear:'crown',crownCol:'#8a8070',weapon:'staff',staffTop:'crystal',floatStones:true,motes:'motes'},'A stone-armored mage with boulders orbiting him.');
 BD('mg_stone_shaper.b','Thane Gravelstone, the Stone Shaper','golem',145,'lumber','#8a8070,#3a342a,#c8b090,#ffb040',{mat:'stone',moss:true,crown:'#8a8070',runeLines:true,motes:'motes'},'The mage has shaped himself into a small mountain.');
 BD('mg_blizzard_king.a','Hiemal, the Blizzard King','hum',136,'glide','#8ab0d8,#2a4a70,#e0f0ff,#c0f0ff,#b0d0e8',{armor:'plate',torsoCol:'#8ab0d8',head:'frost',beard:'icicle',beardCol:'#e0f4ff',eyesGlow:true,gear:'icecrown',weapon:'staff',staffTop:'crystal',cape:'fur',capeCol:'#c0d8f0',motes:'snow'},'A frost-king with an icicle beard, trailing a blizzard.');
 BD('mg_blizzard_king.b','Hiemal, the Blizzard King','drake',145,'prowl','#e0ecf8,#8aa0c0,#ffffff,#a0e8ff',{beast:'wolf',rider:{armor:'fur',head:'frost',beard:'icicle',beardCol:'#e0f4ff',gear:'icecrown',weapon:'staff',staffTop:'crystal'},motes:'snow'},'The Blizzard King rides a white winter-wolf.');
@@ -349,7 +349,7 @@ BD('boss_vr_cinder_phoenix.a','Ashwing, the Cinder Phoenix','bird',150,'fly','#e
 BD('boss_vr_cinder_phoenix.b','Ashwing, the Cinder Phoenix','bird',150,'fly','#3a3a3a,#141414,#ff8030,#ff8030',{bird:'roc',wingCol:'#3a3a3a',wingCol2:'#6a4a3a',chestCol:'#5a4a40',headCol:'#3a3a3a',crest:'flame',motes:'embers'},'A soot-black ash-bird with burning eyes.');
 BD('boss_vr_lava_wyrm.a','Skorrath, the Lava Wyrm','wyrm',165,'slither','#c83a1a,#6a1a0a,#ffc040,#ffe060',{cracks:true,holeGlow:'#ff8030',motes:'embers'},'A long lava wyrm rising from the magma.');
 BD('boss_vr_lava_wyrm.b','Skorrath, the Lava Wyrm','drake',160,'prowl','#8a2a10,#3a0a04,#ffc040,#ffa030',{beast:'dragon',wings:false,cracks:true,breath:'#ffa030',motes:'embers'},'A wingless fire-drake.');
-BD('boss_vr_ashen_knight.a','Sir Cindric, the Ashen Knight','hum',155,'blur','#5a5050,#2a2424,#8a8070,#ff7030,#d8b090,#ff4020',{build:'broad',armor:'plate',torsoCol:'#4a4040',head:'greathelm',helmCol:'#5a5050',plume:'#ff5020',weapon:'sword',wepGlow:'#ff7030',off:'shield',emblem:'flame',shieldCol:'#3a3030',cape:'flame',motes:'embers'},'A charred knight in ash-grey plate with an ember-red cape.');
+BD('boss_vr_ashen_knight.a','Sir Cindric, the Ashen Knight','hum',155,'blur','#5a5050,#2a2424,#8a8070,#ff7030,#d8b090,#ff4020',{build:'broad',armor:'plate',torsoCol:'#4a4040',head:'greathelm',helmCol:'#5a5050',plume:'#ff5020',weapon:'sword',wepGlow:'#ff7030',off:'shield',emblem:'flame',shieldCol:'#3a3030',cape:'flame',motes:'embers'},'A charred knight in ash-gray plate with an ember-red cape.');
 BD('boss_vr_ashen_knight.b','Sir Cindric, the Ashen Draugr','hum',158,'stride','#6a6258,#2a2420,#8a8070,#ff6040',{build:'broad',armor:'bone',head:'skull',gear:'crown',crownCol:'#6a5a4a',weapon:'greataxe',wepGlow:'#ff6040',cape:'tattered',capeCol:'#3a1a10',motes:'embers'},'A burned barrow-warrior who will not stay dead.');
 BD('boss_vr_pyrokraken.a','Pyrokraken','kraken',170,'slither','#8a2a1a,#3a0806,#ffb040,#ffb040',{motes:'embers'},'A fire kraken with glowing suckers.');
 BD('boss_vr_pyrokraken.b','Pyrokraken, the Magma Squid','kraken',170,'pulse','#2a1a1a,#0a0404,#ff6030,#ff6030',{motes:'embers'},'An obsidian-shelled squid of the lava deeps.');
@@ -400,7 +400,7 @@ var BOSS_THREADS={
   swamp_witch:'Bog-green and moss, glowing lime eyes, the same crooked witch hat (even on the hydra), and green bog-mist.',
   storm_mage:'Deep-blue robes, wild white hair and beard, the storm orb, yellow-white lightning, and a storm cloud overhead.',
   rock_dragon:'Earth-brown stone hide, amber eyes, violet geode crystals that grow each phase, and floating crystal shards.',
-  iron_sentinel:'Iron grey with gold trim, the same glowing forge-star in his chest, rock crust that builds up, and the forge ring behind.',
+  iron_sentinel:'Iron gray with gold trim, the same glowing forge-star in his chest, rock crust that builds up, and the forge ring behind.',
   lava_titan:'Obsidian black with magma cracks, bull horns and an obsidian spiked crown, a ring of lava flames around him.',
   shadow_lord:'Black and silver with lilac soul-light, the silver spiked crown in every form, and an eclipse behind him — which breaks into dawn at the end.'
 };
@@ -456,7 +456,7 @@ R8('bf_iron_sentinel_2.b','#5a5e66,#2a2e36,#c8a040,#ff9030',{core:false,sig:sg(S
 R8('bf_iron_sentinel_3.c','#5a5e66,#2a2e36,#c8a040,#ff9030',{mat:'iron',bulk:1.2,core:false,moss:true,sig:sg(SIG.sentinel,{rocks:'spires',rockHead:true,rockSize:1.3,rockCol:'#6e665c',markSize:1.3})},
   {lore:'The orrery colossus — now iron and gold, with a mountain\'s worth of rock grown over its shoulders, the forge-star blazing in its chest.'});
 R8('bf_iron_sentinel_4.c','#6a6e76,#2a2e36,#c8a040,#ff9030,#d8b090,#ffe080',{torsoCol:'#5a5e66',helmCol:'#6a6e76',plume:'#ff9030',wepGlow:'#ff9030',glowcore:null,sig:sg(SIG.sentinel,{rocks:'spires',rockCol:'#6e665c',markSize:1.2})},
-  {lore:'Brokkrun Prime — a man after all, iron armour crusted with the mountain\'s rock, the same forge-star in his chest.'});
+  {lore:'Brokkrun Prime — a man after all, iron armor crusted with the mountain\'s rock, the same forge-star in his chest.'});
 R8('bf_forge_guardian.b','#5a5e66,#2a2e36,#c8a040,#ff9030',{mat:'iron',core:false,sig:{mark:'star',markCol:'#ff9a30'}});
 // ── Surtvald (Lava Titan) — obsidian, magma cracks, bull horns, spiked crown ──
 R8('boss_lava_titan.b','#3a1a10,#140604,#ffb040,#ff7020,#6a2a18',{gear:'spikecrown',crownCol:'#2a1a14',sig:sg(SIG.titan)});
@@ -493,7 +493,7 @@ BD('bf_shadow_lord_3.d','Malgorath the Dread-Rider','wyvern',200,'soar','#2a2630
 BD('bf_shadow_lord_3.e','Malgorath the Dread-Rider','wyvern',205,'soar','#3a3238,#0e0a10,#8a8a98,#a0a0ff,#d8b090,#c0c0ff',
   {headKind:'fell',neck:1.25,tail:1.1,bulk:1.05,chestGlow:false,tattered:true,plates:true,wingCol:'#241e26',bellyCol:'#4a4048',
    rider:{build:'broad',lower:'wraith',armor:'plate',torsoCol:'#1a1a24',head:'hood',hoodCol:'#14141c',gear:'spikecrown',crownCol:'#8a8a98',weapon:'scythe',wepCol:'#8a8aa0',wepGlow:'#a0a0ff',eyesGlow:true},motes:'smoke',sig:sg(SIG.shadow)},
-  'A heavier, armour-plated dread-wing; the Shadow Lord rides it with a reaping blade.');
+  'A heavier, armor-plated dread-wing; the Shadow Lord rides it with a reaping blade.');
 BD('bf_shadow_lord_4.d','Malgorath, the Dread-Wing','wyvern',250,'soar','#2a2630,#0a080e,#8a8a98,#a0a0ff,#d8b090,#c0c0ff',
   {headKind:'fell',bulk:1.15,torso:1.2,legScale:1.3,arms:true,neck:1.3,tail:1.35,wingSpan:1.15,headSize:1.15,chestGlow:false,tattered:true,wingCol:'#16141c',wingGlow:true,bellyCol:'#3a3440',breath:'#a0a0ff',motes:'smoke',moteN:14,
    sig:sg(SIG.shadow,{crown:'spike',crownCol:'#8a8a98',crownGlow:'#a0a0ff',crownSize:0.85})},
@@ -501,4 +501,4 @@ BD('bf_shadow_lord_4.d','Malgorath, the Dread-Wing','wyvern',250,'soar','#2a2630
 BD('bf_shadow_lord_4.e','Malgorath, the Dread-Wing','wyvern',255,'soar','#1e1a24,#060408,#8a8a98,#a0a0ff,#d8b090,#e0c0ff',
   {headKind:'fell',bulk:1.2,torso:1.25,legScale:1.4,arms:true,neck:1.2,tail:1.4,wingSpan:1.2,headSize:1.2,chestGlow:'#a0a0ff',tattered:true,plates:true,wingCol:'#121016',wingGlow:true,bellyCol:'#2e2834',breath:'#c0a0ff',motes:'smoke',moteN:16,
    sig:sg(SIG.shadow,{crown:'spike',crownCol:'#8a8a98',crownGlow:'#a0a0ff',crownSize:0.85})},
-  'A bigger, armoured dread-wing with a lilac soul-fire burning in its chest.');
+  'A bigger, armored dread-wing with a lilac soul-fire burning in its chest.');

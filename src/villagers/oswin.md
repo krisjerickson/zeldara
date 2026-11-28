@@ -49,7 +49,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - I've slept in a giant's boot. Smelled like a giant's boot.
 - Gold comes and goes. Mostly goes. Mostly to the bakery.
 - Pick your battles. Then pick a better one.
-- The best armour is not being where the axe lands.
+- The best armor is not being where the axe lands.
 - Did you oil that blade? Rust is the only enemy that never sleeps.
 - Never trust a quiet bridge, a smiling troll, or a merchant who says 'trust me'. Looking at you, Coral.
 - I once won a horse in a riddle-match. Lost it in the next one. The riddle was 'what goes away when you have it'. A horse, apparently.
@@ -77,7 +77,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Good. You're back. Don't let it go to your head. Let it go to your boots. They need the confidence.
 - Walk with me. No, slower. My knees are telling a long saga of their own.
 - What's that look? You've seen something out there. Tell me over a cup, not across a counter.
-- Never apologise to a troll. They take it as weakness. And they keep the apology.
+- Never apologize to a troll. They take it as weakness. And they keep the apology.
 - The sun's up, the road's open and I'm not dead. Best kind of morning.
 - There's always another quest. That's not a threat. That's a promise.
 - I believe in you. Don't tell anyone. It ruins my reputation.
@@ -93,12 +93,12 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Rest when you're tired. Not when you're dead. Big difference. I've checked.
 - You came back. That's the whole lesson, really. Everything else is footnotes. Ask Morwen about footnotes. Actually, don't.
 - I'm not crying. The guild's dusty. I'll have Pell send a broom. …Pell won't send a broom.
-- If anyone asks, I taught you everything. If anything goes wrong, you learnt it from Brask.
+- If anyone asks, I taught you everything. If anything goes wrong, you learned it from Brask.
 - Every scar's a story. I've got more stories than scars, which tells you something about my stories.
 - A blunt blade, a wet bowstring and a loud mouth — the three great enemies of an ambush. I was the loud mouth.
 - Never fight a man who has nothing to lose. Or a goose. Same reason.
 - A master is just a student who stopped being embarrassed. Mostly.
-- You came back. Good. I keep a count of who comes back. It's my favourite list.
+- You came back. Good. I keep a count of who comes back. It's my favorite list.
 - Sit. Rest your legs. Tell me one thing that went right today. Just one. That's the whole report.
 - Wipe that blade before you sheathe it. A Raven never puts a dirty sword to bed.
 - The guild's walls have seen better heroes. Not many. Don't let it go to your head.
@@ -166,7 +166,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 
 ## Stage 2
 - The Silverrun troll? Big as a house, that one. Two ladles. I was very tired afterwards.
-- Fernheim, eh? I once wrestled a bog serpent there. It apologised to me. Twice.
+- Fernheim, eh? I once wrestled a bog serpent there. It apologized to me. Twice.
 - Fernheim drowned the year Ulf turned forty. We had a party planned. We had it anyway. On a roof.
 - Keep your boots dry and your eyes drier. The mist lies.
 - A Raven's shield in a sunken site. …Keep it in the guild, out of the rain. That's all. Thank you.

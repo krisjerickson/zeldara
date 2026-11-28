@@ -46,10 +46,10 @@ MON(4,'forge','',5,'chain_jailer','Chain Jailer',['biped','lunge','#4a4040,#1a14
  'An ash-warden jailer in a soot-black hood, a great ring of keys and a hooked chain.',
  'Guards its post and chases you only so far.',
  'Hooks you with its chain and drags you in, then a wide sweep of the chain.',
- 'Its armoured front turns blows.',
+ 'Its armored front turns blows.',
  'Get behind it.');
 MON(4,'forge','',5,'ash_banshee','Ember Banshee',['wraith','summon','#6a5a5a,#201818,#ff6040,#ffd0a0','flames'],'night|T:ash forge',
- 'A wailing figure of grey ash, embers streaming from its open mouth and hair.',
+ 'A wailing figure of gray ash, embers streaming from its open mouth and hair.',
  'Vanishes and reappears.',
  'A wail of burning rings, and it calls ash moths to its side.',
  'Weak to water.',

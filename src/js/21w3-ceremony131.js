@@ -2,7 +2,7 @@
 // ║ 21w3-ceremony131.js — round 131: THE CEREMONIES KRIS PICKED (Lab › First spell & first bow):
 // ║  · the mana arc — 'sanctum': when the hero first has a spell, the tome's runes lift off, circle the hero and stream up to the corner;
 // ║    the arc BLOOMS out from its centre with a flash ('bloom'), and words name it — the beaten master's fading voice in a tower, the tome's
-// ║    own whisper anywhere else. The arc's colour follows how full it is ('fill': teal when full, violet as it empties, drifting).
+// ║    own whisper anywhere else. The arc's color follows how full it is ('fill': teal when full, violet as it empties, drifting).
 // ║  · the gold ring — 'flash': the first time it lands on a foe it appears with a golden burst. Then 'teachers': Sergeant Brask (a bow or
 // ║    crossbow) or Morwen (a spell) sends for you. At the armoury's yard three straw butts — at Morwen's door three practice wisps — and a
 // ║    drill of three steps, ticked as you do them: tap · hold for power · a direction while holding to switch. A crossbow: the butts stand in
@@ -12,7 +12,7 @@
 if(typeof ZMANA!=='undefined')ZMANA.STYLE='fill';
 var ZTEACH={ on:true, L:null, targets:[], R:5*32,
   T:{bow:{who:'Sergeant Brask',id:'npc_armory',b:'armory',ic:'🏹',
-      call:'Sergeant Brask wants to see you in the yard by the Armoury — he has straw butts set up.',
+      call:'Sergeant Brask wants to see you in the yard by the Armory — he has straw butts set up.',
       intro:['A bow in your hand at last. Good. Three butts — see them? Watch the gold ring: it sits on whatever you will hit.','Tap Ctrl and loose. Then hold it — feel the string gather, once, twice. Then, still holding, look another way and the ring follows. Go on.'],
       xb:'A crossbow. Heavy. One bolt at a time — but it goes through all three if they stand in a row, and it cracks plate. Same drill: tap, hold, switch.',
       short:'You know the ring from your spells. Same three things with a bow: tap, hold, switch. Show me.',

@@ -382,7 +382,7 @@ ZEdge.MORE={
     {id:'n6',kind:'move', name:'Steam vents',   fx:['steam'],    desc:'Puffs of steam and smoke rise from the crust along the lava.'},
     {id:'n7',kind:'move', name:'Pulsing cracks',fx:['cracks'],   desc:'Cracks in the crust glow brighter and dimmer like a slow heartbeat.'},
     {id:'n8',kind:'stat', name:'Obsidian shards',feat:['obsidian'],desc:'Black glassy shards on the crust with bright glints.'},
-    {id:'n9',kind:'stat', name:'Sulphur crystals',feat:['sulphur'],desc:'Yellow sulphur crystals growing on the ash.'},
+    {id:'n9',kind:'stat', name:'Sulfur crystals',feat:['sulphur'],desc:'Yellow sulfur crystals growing on the ash.'},
     {id:'n10',kind:'stat',name:'Basalt columns',feat:['basalt'], desc:'The tops of six-sided basalt columns on the crust beside the lava.'}],
   snow:[
     {id:'n1',kind:'blend',name:'Pixel dither',  blend:'dither',  desc:'Snow, rock and grass meet in pixel checkers.'},

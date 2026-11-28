@@ -14,7 +14,7 @@ var FAIRY_V2=[
  // ── Gildenmark ──
  ['bumble_rider','Bumble Rider','rider','dragonfly','acorn','wand','pollen','#f4d0b0','#6a9a3a','#e8f4ff','#7a4a20','#ffe060','bee','A tiny fairy boy in an acorn cap riding a fat, fuzzy bumblebee.'],
  ['dandelion_drifter','Dandelion Drifter','pixie','feather','puff','none','seeds','#f8e0d0','#f4f0d8','#ffffff','#fffff0','#fff8c0',null,'White dandelion-puff hair and downy feather wings; seeds drift off her as she floats.'],
- ['ladybug_knight','Ladybug Knight','knight','beetle','helm','sword','sparks','#f4d0b0','#d02a20','#e04030','#202020','#ff8060',null,'A fearless knight in red-and-black spotted armour, ladybug wing-cases on his back.'],
+ ['ladybug_knight','Ladybug Knight','knight','beetle','helm','sword','sparks','#f4d0b0','#d02a20','#e04030','#202020','#ff8060',null,'A fearless knight in red-and-black spotted armor, ladybug wing-cases on his back.'],
  ['buttercup_belle','Buttercup Belle','flower','butterfly','flowercrown','none','petals','#f8dcc4','#ffd830','#ffe890','#e8a040','#fff060',null,'Wears an upside-down buttercup as a dress, with lemon butterfly wings.'],
  ['mossbeard_sage','Mossbeard','sage','leaf','beard','staff','leaves','#e8c8a8','#4a7a3a','#8ac860','#e8e8d8','#b0ff90',null,'An ancient fairy sage in a moss robe, beard to his toes, leaning on a sprouting staff.'],
  ['snail_courier','Snail Courier','rider','butterfly','hood','lantern','drops','#f4d0b0','#b07a40','#a0d0ff','#5a3a20','#ffe8a0','snail','Delivers fairy letters by snail — slowly, but it always arrives.'],
@@ -25,16 +25,16 @@ var FAIRY_V2=[
  ['lark_singer','Lark Singer','pixie','feather','long','flute','notes','#f8dcc4','#b08a5a','#e8d0a0','#6a4a2a','#fff0c0',null,'Brown lark-feather wings; her flute can wake a whole meadow.'],
  ['luna_moth_fae','Luna Moth Fae','pixie','moth','antennae','none','stars','#f0e8e0','#a0e0b0','#c8f0c0','#406040','#d0ffe0',null,'Pale green moth wings with moon eye-spots; she only dances at dusk.'],
  ['poppy_bard','Poppy Bard','pixie','butterfly','flowercrown','lute','petals','#f8dcc4','#e03040','#ff8080','#4a2020','#ffb0b0',null,'A red-dressed bard with a tiny lute, singing the meadow\'s old songs.'],
- ['thistle_warden','Thistle Warden','knight','bat','spiky','sword','sparks','#e8d0e0','#8a4ab0','#c090e0','#d0a0ff','#e0b0ff',null,'Purple thistle armour, spiky hair and a needle-sharp blade.'],
+ ['thistle_warden','Thistle Warden','knight','bat','spiky','sword','sparks','#e8d0e0','#8a4ab0','#c090e0','#d0a0ff','#e0b0ff',null,'Purple thistle armor, spiky hair and a needle-sharp blade.'],
  ['glowworm_lamplighter','Lamplighter','rider','dragonfly','hood','lantern','sparks','#f4d0b0','#3a6a4a','#e0fff0','#2a3a2a','#c0ff60','glowworm','Rides a glowing caterpillar through the grass, lighting the paths at night.'],
  // ── Fernheim ──
  ['frog_prince_fae','Frog Prince','rider','dragonfly','tiara','none','bubbles','#f4d0b0','#50a050','#c0fff0','#e8c040','#a0ff90','frog','A crowned fairy prince on his loyal frog steed.'],
  ['lotus_maiden','Lotus Maiden','flower','petal','long','none','drops','#f8e4e0','#ff90c0','#ffd0e8','#80c0a0','#ffc0e0',null,'Blooms from a pink lotus; her hair flows like water.'],
  ['jelly_drifter','Jelly Drifter','jelly','none','none','none','bubbles','#c0f0ff','#60d0e0','#ffffff','#60d0e0','#80f0ff',null,'A glowing jellyfish-fairy that swims through the air, trailing tentacles.'],
- ['heron_quill','Heron Quill','pixie','feather','long','staff','drops','#f4dcc8','#c8d0d8','#ffffff','#304050','#d0e8ff',null,'Tall and graceful, with grey heron wings and a reed spear.'],
+ ['heron_quill','Heron Quill','pixie','feather','long','staff','drops','#f4dcc8','#c8d0d8','#ffffff','#304050','#d0e8ff',null,'Tall and graceful, with gray heron wings and a reed spear.'],
  ['mere_mermaid','Mere Mermaid','mermaid','fin','long','shellhorn','bubbles','#f4dcc8','#30b0a0','#90f0e0','#e06030','#80fff0',null,'A little mermaid-fairy with fin-wings, blowing a conch.'],
  ['mangrove_imp','Mangrove Imp','imp','leaf','horns','none','drops','#8a9a60','#4a6a3a','#6a9a4a','#3a2a1a','#a0e080',null,'Root-horned and mud-footed; he knows every channel in the mangroves.'],
- ['dragonfly_lancer','Dragonfly Lancer','knight','dragonfly','helm','sword','sparks','#f4d0b0','#2a9a9a','#a0fff0','#1a3a3a','#80ffe0',null,'Teal-armoured lancer with four shimmering dragonfly wings.'],
+ ['dragonfly_lancer','Dragonfly Lancer','knight','dragonfly','helm','sword','sparks','#f4d0b0','#2a9a9a','#a0fff0','#1a3a3a','#80ffe0',null,'Teal-armored lancer with four shimmering dragonfly wings.'],
  ['bubble_orb','Bubble Orb','orb','bubble','none','none','bubbles','#a0e0ff','#80c8ff','#ffffff','#80c8ff','#c0f0ff',null,'A giggling spark of light inside a soap bubble.'],
  ['willow_weeper','Willow Weeper','sage','leaf','willow','none','drops','#e8d8c8','#5a8a60','#90d0a0','#8ac070','#b0ffc0',null,'Long willow-leaf hair sweeps the water; she sighs gentle rain.'],
  ['newt_rider','Newt Rider','rider','fin','bob','wand','bubbles','#f4d0b0','#ff8040','#ffd0a0','#6a2a10','#ffb080','salamander','Rides an orange spotted newt from pool to pool.'],
@@ -44,7 +44,7 @@ var FAIRY_V2=[
  ['turtle_rider','Turtle Rider','rider','petal','bun','none','bubbles','#f4d0b0','#3a8a5a','#c0f0d0','#5a3a2a','#a0ffc0','turtle','An old soul riding an even older turtle.'],
  ['fog_lantern','Fog Lantern','wisp','moth','none','lantern','mist','#d0d8e0','#8898a8','#c8d0d8','#8898a8','#ffe8a0',null,'A wisp of fog carrying a lantern — follow it home, not away.'],
  // ── Cragland ──
- ['quartz_knight','Quartz Knight','knight','crystal','helm','sword','sparks','#f0e0e8','#c0b0ff','#e8e0ff','#806ab0','#e0d0ff',null,'Faceted crystal armour and wings that ring like glass.'],
+ ['quartz_knight','Quartz Knight','knight','crystal','helm','sword','sparks','#f0e0e8','#c0b0ff','#e8e0ff','#806ab0','#e0d0ff',null,'Faceted crystal armor and wings that ring like glass.'],
  ['goat_rider','Goat Rider','rider','feather','hood','none','snow','#f4d0b0','#c8a878','#f0e8d8','#5a3a20','#fff0d0','goat','Scales cliffs on a sure-footed mountain goat.'],
  ['edelweiss_sprite','Edelweiss Sprite','flower','petal','flowercrown','none','snow','#f8e8e0','#f4f4f0','#ffffff','#e0c080','#ffffff',null,'A star-white edelweiss fairy that grows only on the highest ledges.'],
  ['snow_owl_sage','Snow Owl Sage','sage','feather','beard','book','snow','#f0e0d0','#e8eef4','#ffffff','#ffffff','#e0f0ff',null,'Wise and white-feathered; reads star-charts by the light of her book.'],
@@ -54,7 +54,7 @@ var FAIRY_V2=[
  ['miner_imp','Miner Imp','imp','bat','minerhelm','pickaxe','sparks','#c8a080','#6a5a4a','#8a7a6a','#2a2020','#ffd080',null,'A soot-faced imp with a candle-helmet, always digging for gems.'],
  ['harp_sylph','Harp Sylph','pixie','feather','bun','harp','notes','#f8e8e0','#e0e8ff','#ffffff','#e0c060','#fff4d0',null,'Plays the wind-harps; the ridges hum her tunes.'],
  ['thunder_imp','Thunder Imp','imp','bat','spiky','none','sparks','#e8e0a0','#f0d030','#fff080','#403010','#fff060',null,'Crackles with static; his hair stands straight up.'],
- ['lichen_hermit','Lichen Hermit','sage','leaf','hood','staff','leaves','#d8c8b0','#8a9a80','#b0c098','#c0c0b0','#d0e0c0',null,'Grey-green and patient as the rocks he lives on.'],
+ ['lichen_hermit','Lichen Hermit','sage','leaf','hood','staff','leaves','#d8c8b0','#8a9a80','#b0c098','#c0c0b0','#d0e0c0',null,'Gray-green and patient as the rocks he lives on.'],
  ['star_orb','Star Orb','orb','crystal','none','none','stars','#fff0c0','#ffe080','#ffffff','#ffe080','#fff4c0',null,'A fallen star, still warm, with crystal wings.'],
  ['eagle_knight','Eagle Knight','knight','feather','helm','staff','sparks','#f4d0b0','#8a6a4a','#c8a070','#e8d8c0','#ffe0a0',null,'Brown eagle wings and a long spear; guards the high passes.'],
  ['icicle_wisp','Icicle Wisp','wisp','crystal','none','none','snow','#e0f8ff','#a0e8ff','#ffffff','#c0f0ff','#e0ffff',null,'A shard of living ice that chimes when it moves.'],
@@ -62,9 +62,9 @@ var FAIRY_V2=[
  // ── Cinderheim ──
  ['ember_newt_rider','Ember-Newt Rider','rider','flame','spiky','none','embers','#f4c0a0','#e04020','#ffb040','#ff6020','#ff9040','salamander','Rides a red fire-salamander through the ember fields.'],
  ['ember_imp','Ember Imp','imp','bat','horns','none','embers','#e05030','#a02010','#ff6040','#301010','#ff8040',null,'A red, grinning imp who snacks on hot coals.'],
- ['obsidian_knight','Obsidian Knight','knight','crystal','helm','sword','embers','#c0a0a0','#1a1418','#402830','#100808','#ff6030',null,'Black-glass armour cracked with glowing lava veins.'],
+ ['obsidian_knight','Obsidian Knight','knight','crystal','helm','sword','embers','#c0a0a0','#1a1418','#402830','#100808','#ff6030',null,'Black-glass armor cracked with glowing lava veins.'],
  ['phoenix_pixie','Phoenix Pixie','pixie','flame','flamehair','none','embers','#f8d0b0','#ff8020','#ffd040','#ff5010','#ffb040',null,'Hair and wings of living flame; she is reborn every dawn.'],
- ['ash_sage','Ash Sage','sage','moth','hood','staff','ash','#c8b8b0','#6a6060','#a09890','#e0d8d0','#ff9060',null,'A grey-robed sage whose staff holds a never-dying ember.'],
+ ['ash_sage','Ash Sage','sage','moth','hood','staff','ash','#c8b8b0','#6a6060','#a09890','#e0d8d0','#ff9060',null,'A gray-robed sage whose staff holds a never-dying ember.'],
  ['cinder_orb','Cinder Orb','orb','flame','none','none','embers','#ff9040','#ff5010','#ffd060','#ff5010','#ff9040',null,'A floating coal with a cheeky grin and flame wings.'],
  ['magma_jelly','Magma Jelly','jelly','none','none','none','embers','#ffb060','#ff6020','#ffe0a0','#ff6020','#ffa040',null,'A lava-jellyfish that drifts on the heat above the channels.'],
  ['smoke_sprite','Smoke Sprite','wisp','bat','none','none','ash','#606068','#404048','#707078','#404048','#ff8040',null,'Curling black smoke with two bright ember eyes.'],
@@ -72,7 +72,7 @@ var FAIRY_V2=[
  ['sulfur_bloom','Sulfur Bloom','flower','crystal','flowercrown','none','sparks','#fff4a0','#f0e040','#fff8c0','#c0a020','#fff060',null,'A fizzy yellow flower-fairy grown from a sulfur crystal.'],
  ['bat_rider','Bat Rider','rider','none','hood','sword','ash','#e0c0b0','#4a3040','#6a5060','#2a1020','#ff8060','bat','Flies a leathery ash-bat over the burned cathedral.'],
  ['forge_gnome','Forge Gnome','imp','feather','minerhelm','hammer','embers','#e0b090','#8a4a2a','#c07040','#e0e0e0','#ffa040',null,'A bearded forge-gnome fairy with a glowing hammer.'],
- ['ashmoth_queen','Ashmoth','pixie','moth','antennae','none','ash','#e0d0c8','#a09088','#e0a070','#5a4a40','#ff9060',null,'Wide ash-grey moth wings edged in glowing orange.'],
+ ['ashmoth_queen','Ashmoth','pixie','moth','antennae','none','ash','#e0d0c8','#a09088','#e0a070','#5a4a40','#ff9060',null,'Wide ash-gray moth wings edged in glowing orange.'],
  ['lava_crystal','Lava Crystal','crystal','crystal','none','none','embers','#ffb070','#e06020','#ffc080','#e06020','#ff8040',null,'A shard of cooled lava with a molten heart.'],
  ['cinder_bard','Cinder Bard','pixie','flame','bun','lute','notes','#f4c8a8','#c03020','#ff8030','#301010','#ffa060',null,'Plays a lute strung with fire; the embers dance.']
 ].map(function(a,i){ return {id:a[0],name:a[1],body:a[2],wings:a[3],head:a[4],item:a[5],aura:a[6],skin:a[7],col:a[8],col2:a[9],hair:a[10],glow:a[11],animal:a[12],look:a[13],q:1+Math.floor(i/15),v2:true}; });
@@ -236,11 +236,11 @@ fairyFrames=function(F){ if(!F)return _fairyFramesClassic(FAIRY_DESIGNS[0]); if(
 var FAIRY_MONARCHS=[
  ['mere_queen',2,'Nerissa','Queen of the Mere','#3aa0b0','#a0f0f0','fin4','#80e0ff','#e0ffff','#f0f8ff','lily','trident','#80f0ff','A queen of living water: four translucent fin-wings, a lily crown and a coral trident. Her robe pours away into mist.'],
  ['lotus_seraph',2,'Oberyn','King of the Lotus','#e090c0','#fff0f8','petal6','#ffc0e0','#fff4fa','#f8e8c0','ring','orb','#ffc0f0','A six-winged seraph of lotus petals, a ring of light above his brow, holding a moon-pearl.'],
- ['heron_warden',2,'Aldmere','Heron King of the Marsh','#6a8aa0','#d0e0e8','feather','#e8eef4','#ffffff','#304050','crown','spear','#c0e0ff','A tall grey-robed king with vast heron wings, a silver crown and a reed spear.'],
+ ['heron_warden',2,'Aldmere','Heron King of the Marsh','#6a8aa0','#d0e0e8','feather','#e8eef4','#ffffff','#304050','crown','spear','#c0e0ff','A tall gray-robed king with vast heron wings, a silver crown and a reed spear.'],
  ['crystal_archon',3,'Cairnwyn','King of the Peaks','#8070c0','#e0d8ff','crystal','#c8b8ff','#ffffff','#e8e0ff','gems','sword','#d0c0ff','An archon of amethyst and quartz. His crystal wings ring like bells; a crown of floating gems circles his head.'],
- ['storm_seraph',3,'Thyra','Storm Queen of the Ridges','#5a6a90','#c8d8ff','feather6','#e0e8ff','#fff8c0','#f0f4ff','ring','horn','#fff080','Six storm-grey wings crackling with lightning. She blows a great horn and the wind-harps answer.'],
- ['mountain_oracle',3,'Hallvard','Oracle-King of the Mountain','#7a7a70','#d8d0c0','aurora','#80ffc0','#c080ff','#e0e0e0','crown','staff','#a0ffd0','An ancient king in stone-grey robes whose wings are ribbons of aurora, leaning on a rune-carved staff.'],
- ['phoenix_sovereign',4,'Pyrrhus','King of the Embers','#c03020','#ffd060','flame','#ff8020','#fff0a0','#ffb040','sun','sceptre','#ffa040','The phoenix-king: wings of roaring flame, a sunburst halo and a sceptre with a heart of fire.'],
+ ['storm_seraph',3,'Thyra','Storm Queen of the Ridges','#5a6a90','#c8d8ff','feather6','#e0e8ff','#fff8c0','#f0f4ff','ring','horn','#fff080','Six storm-gray wings crackling with lightning. She blows a great horn and the wind-harps answer.'],
+ ['mountain_oracle',3,'Hallvard','Oracle-King of the Mountain','#7a7a70','#d8d0c0','aurora','#80ffc0','#c080ff','#e0e0e0','crown','staff','#a0ffd0','An ancient king in stone-gray robes whose wings are ribbons of aurora, leaning on a rune-carved staff.'],
+ ['phoenix_sovereign',4,'Pyrrhus','King of the Embers','#c03020','#ffd060','flame','#ff8020','#fff0a0','#ffb040','sun','sceptre','#ffa040','The phoenix-king: wings of roaring flame, a sunburst halo and a scepter with a heart of fire.'],
  ['obsidian_seraph',4,'Vulcara','Obsidian Queen','#201820','#ff6030','glass','#302028','#ff7030','#1a1010','crown','sword','#ff6030','Wings of black volcanic glass veined with lava, a crown of obsidian spikes and a blade of cooling magma.'],
  ['ember_matriarch',4,'Cindra','Ember Mother of the Ash','#6a5a58','#ffb080','moth','#a09088','#ff9050','#e0d8d0','ring','lantern','#ff9060','A calm, towering mother of the ashlands with great ash-moth wings and a lantern that never goes out.']
 ].map(function(a){ return {id:a[0],q:a[1],name:a[2],title:a[3],robe:a[4],robe2:a[5],wings:a[6],wc:a[7],wc2:a[8],hair:a[9],halo:a[10],item:a[11],glow:a[12],look:a[13],col:a[12],monarch:true}; });

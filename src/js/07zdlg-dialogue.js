@@ -20,7 +20,7 @@ var ZDLG={ on:true, style:'rune', CPS:20, PAGE:150, _q:[], open:false,
     {id:'longhouse',name:'Longhouse wood',desc:'A carved oak panel with knotwork corners and brass studs, lit warm like firelight; the name on a brass plaque.',voice:'wood',cps:20},
     {id:'aurora',name:'Aurora glass',desc:'Dark frosted glass with a slowly shifting aurora along its border and soft neon lettering.',voice:'chime',cps:22},
     {id:'bubble',name:'Speech bubble',desc:'A rounded white speech bubble with a tail pointing to the speaker\'s picture — the classic comic look.',voice:'blip',cps:24},
-    {id:'saga',name:'Cinematic saga',desc:'The screen gets black bars top and bottom like a film; big lettering centred in the lower bar, the name above it in gold.',voice:'hum',cps:16},
+    {id:'saga',name:'Cinematic saga',desc:'The screen gets black bars top and bottom like a film; big lettering centered in the lower bar, the name above it in gold.',voice:'hum',cps:16},
     {id:'tome',name:'Open tome',desc:'An open book: the speaker\'s picture and name on the left page, the words on the right page in ink.',voice:'murmur',cps:18},
     {id:'gilded',name:'Asgard gilt',desc:'White marble edged with gold filigree, deep-blue lettering — grand and bright.',voice:'bell',cps:20},
     {id:'minimal',name:'Clean modern',desc:'A soft dark rounded box, clean lettering, a small name chip — quick and quiet.',voice:'tick',cps:28},
@@ -119,8 +119,13 @@ var ZDLG={ on:true, style:'rune', CPS:20, PAGE:150, _q:[], open:false,
     wrap.innerHTML='<div class="zd"><div class="zd-box" role="dialog" aria-live="polite"><div class="zd-pic"></div><div class="zd-main"><div class="zd-name"></div><div class="zd-text"></div></div><div class="zd-more"></div></div></div>';
     host.appendChild(wrap); var box=wrap.querySelector('.zd-box'), pic=wrap.querySelector('.zd-pic'), tx=wrap.querySelector('.zd-text'), more=wrap.querySelector('.zd-more');
     wrap.querySelector('.zd-name').textContent=o.name||'';
-    var drew=false; if(o.portrait){ var cv=document.createElement('canvas'); cv.width=96; cv.height=96; try{ drew=!!o.portrait(cv.getContext('2d'),0); }catch(e){} if(drew){ pic.appendChild(cv); var tt=0; wrap._pt=setInterval(function(){ if(!cv.isConnected)return clearInterval(wrap._pt); tt++; var x=cv.getContext('2d'); x.clearRect(0,0,96,96); try{ o.portrait(x,tt); }catch(e){} },120); } }
-    if(!drew)pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase();
+    var drew=false; if(o.portrait){ var cv=document.createElement('canvas'); cv.width=96; cv.height=96; try{ drew=!!o.portrait(cv.getContext('2d'),0); }catch(e){}
+      /* round 145 (Kris: "just a letter shows up for dialogue when it should be the painted sprite"): a picture whose page is still loading no longer
+         leaves the letter for good — the letter waits in place and the painting takes over the moment it can be drawn */
+      if(!drew){ pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase(); cv.style.display='none'; }
+      pic.appendChild(cv); var tt=0; wrap._pt=setInterval(function(){ if(!cv.isConnected)return clearInterval(wrap._pt); tt++; var x=cv.getContext('2d'); x.clearRect(0,0,96,96); var ok=false; try{ ok=!!o.portrait(x,tt); }catch(e){}
+        if(ok&&!drew){ drew=true; Array.prototype.slice.call(pic.childNodes).forEach(function(n){ if(n!==cv)pic.removeChild(n); }); cv.style.display=''; } },120); }
+    if(!drew&&!o.portrait)pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase();
     var showMore=function(){ var last=pi>=P.length-1; more.innerHTML=(P.length>1?'<span>'+(pi+1)+' / '+P.length+'</span>':'')+(last?'<b>Close</b><span>Space</span>':'<b>Next</b><span class="zd-arrow">▼</span><span>Space</span>'); };
     var type=function(){ var page=P[pi]; tx.textContent=''; idx=0; done=false; more.innerHTML='';
       var step=function(){ if(!wrap.isConnected)return; if(idx>=page.length){ done=true; showMore(); return; }
@@ -152,7 +157,7 @@ var ZDLG={ on:true, style:'rune', CPS:20, PAGE:150, _q:[], open:false,
   // after the box closes, the key that closed it must not also swing the sword
   calm:function(){ try{ if(typeof game==='undefined'||!game.scene)return; game.scene.getScenes(true).forEach(function(s){ if(s.input&&s.input.keyboard)s.input.keyboard.resetKeys(); }); }catch(e){} },
   // the speaker's picture: their painted talking frames when there are any
-  portraitFor:function(id){ if(!id||typeof ZAtlas==='undefined'||!ZAtlas.drawTo)return null; return function(x,t){ return ZAtlas.drawTo(x,id,['talk','idle'],'f',t,4,2,88,92); }; },
+  portraitFor:function(id){ if(!id||typeof ZAtlas==='undefined'||!ZAtlas.drawTo)return null; return function(x,t){ var k=Math.floor(t/5)%4; if(k%2===0&&ZAtlas.drawTo(x,id,['idle','still','float'],'f',0,4,2,88,92))return true; return ZAtlas.drawTo(x,id,['talk','idle'],'f',k>>1,4,2,88,92); }; },      /* round 145: calm — still, a gesture, still, the other gesture, 0.6 s each */
   // "Name: \"words\"" notices are someone speaking
   SPEECH:/^\s*(?:[^\w\s"“]{1,3}\s+)?([A-Z][A-Za-z'’ .\-]{1,30}?):\s*["“](.+?)["”]?\s*$/,
   parse:function(msg){ var m=ZDLG.SPEECH.exec(String(msg||'')); if(!m)return null; var w=m[2].replace(/["”]\s*$/,''); return w.length>3?{name:m[1].trim(),text:w}:null; }

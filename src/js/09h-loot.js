@@ -52,8 +52,8 @@ var ZLoot={
   priceOf:function(id){ return {gold:(ITEMS[id].goldVal||60)*ZLoot.PRICE.gold,coins:ZLoot.PRICE.coins}; },
   count:function(ps,id){ return (ps.inventory||[]).filter(function(x){ return x===id; }).length; },
   take:function(ps,id,n){ for(var i=0;i<(n||1);i++){ var k=ps.inventory.indexOf(id); if(k<0)return false; ps.inventory.splice(k,1); } return true; },
-  buyGem:function(ps,id){ var st=ZLoot.shelf(ps), pr=ZLoot.priceOf(id); if(!(st[id]>0))return 'The jeweller has none left — clear another dungeon, tower or castle and the shelf refills.';
-    if(ps.gold<pr.gold)return 'Not enough gold ('+pr.gold+'g).'; if(ZLoot.count(ps,'dungeon_coin')<pr.coins)return 'The jeweller wants '+pr.coins+' Dungeon Coins as well — they come from dungeons, towers, castles and vaults.';
+  buyGem:function(ps,id){ var st=ZLoot.shelf(ps), pr=ZLoot.priceOf(id); if(!(st[id]>0))return 'The jeweler has none left — clear another dungeon, tower or castle and the shelf refills.';
+    if(ps.gold<pr.gold)return 'Not enough gold ('+pr.gold+'g).'; if(ZLoot.count(ps,'dungeon_coin')<pr.coins)return 'The jeweler wants '+pr.coins+' Dungeon Coins as well — they come from dungeons, towers, castles and vaults.';
     ps.gold-=pr.gold; ZLoot.take(ps,'dungeon_coin',pr.coins); st[id]--; ZLoot.give(ps,id); return ''; },
   // ── gem setting: armor, shields, amulets and rings; up to two elements in all ──
   setCost:function(it,nth){ var tier=Math.max(1,it.secReq||1); return {gems:nth>=1?2:1,gold:(nth>=1?250:100)*tier}; },

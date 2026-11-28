@@ -163,7 +163,7 @@ function villagePlan(stage,ok,water){
   special.mill.slice(0,VR.mills[s]).forEach(function(q){ if(q)P('windmill',q[0],q[1],2,2,{rune:'#ffd27a'},true); });
   // the craftsmen's buildings
   if(st>=2&&special.bram){ var b2=special.bram; P('vbuild',b2[0],b2[1],5,3,{style:'wood',roof:'#8a6440',roofPat:'shingle',sign:'#c89040',doorX:2,nl:1,pid:'vb_builders_yard'},true); P('pebbles',b2[0]+5,b2[1]+1,2,2,{},false);
-    plan.landmarks.push({x:b2[0],y:b2[1],w:5,h:4,text:'Bram\'s Builder\'s Yard — he laid the harbour-stone streets and the ring roads.'}); }
+    plan.landmarks.push({x:b2[0],y:b2[1],w:5,h:4,text:'Bram\'s Builder\'s Yard — he laid the harbor-stone streets and the ring roads.'}); }
   VR_EXTRA.miraAt=(st>=3&&special.mira)?[special.mira[0],special.mira[1],4,3]:null;      // round 53: Mira's workshop door (10x-mira.js)
   if(st>=3&&special.mira){ var b3=special.mira; P('vbuild',b3[0],b3[1],4,3,{style:'stone',roof:'#6a6a70',roofPat:'slate',sign:'#c0c0c8',doorX:2,smoke:true,chimney:true,nl:1,pid:'vb_workshop'},true);
     [[3,-11],[-2,-11],[3,11],[-4,11],[11,4],[-11,4],[11,-1],[-11,-1]].forEach(function(q){ P('lamppost',q[0],q[1],1,1,{},false); });
@@ -213,7 +213,7 @@ function villagePlan(stage,ok,water){
           var ok=true; for(var j=-2;j<=1&&ok;j++)for(var i=-1;i<=3&&ok;i++){ if(!WA(x+i,y+j)||taken[(x+i)+','+(y+j)])ok=false; }
           if(ok){ for(var j2=-2;j2<=1;j2++)for(var i2=-1;i2<=3;i2++)taken[(x+i2)+','+(y+j2)]=1; boatSpots.push([x,y]); put=true; } }); }); }); });
     boatSpots.slice(0,[1,2,3,4,6][s]).forEach(function(b,i){ P('boatv',b[0],b[1],3,1,{any:true,sail:st>=3&&i%2===0},false); });
-    plan.landmarks.push({x:H.anchor.x-1,y:H.anchor.y-1,w:3,h:3,text:st>=4?'Mirror Harbour — stone quay, boathouse and piers. Boats sail from here across the lake.':'The fishing pier — the village\'s way onto Mirror Lake.'});
+    plan.landmarks.push({x:H.anchor.x-1,y:H.anchor.y-1,w:3,h:3,text:st>=4?'Mirror Harbor — stone quay, boathouse and piers. Boats sail from here across the lake.':'The fishing pier — the village\'s way onto Mirror Lake.'});
   }
   // trees, bushes and flowers around the edge; banners & festival lights at the end
   var tr=rngOf(4242), nt=0; for(var t=0;t<400&&nt<VR.trees[s];t++){ var an=tr.f()*Math.PI*2, rr=Rs-6+tr.f()*9, tx=Math.round(Math.cos(an)*rr), ty=Math.round(Math.sin(an)*rr);

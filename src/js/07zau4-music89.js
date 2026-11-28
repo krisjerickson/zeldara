@@ -122,8 +122,8 @@
     mu_credits:'the instruments of the whole game: electric fiddle and lyre, tin whistle, choir, harp, synth arpeggios'});
   // the journeys by day (Kris: Wanderlust by Everen Maxwell): cinematic adventure electronic — orchestral swells and soaring melodies over
   // melodic electronic drops, wide and hopeful, made for travelling
-  var ADV='cinematic adventure electronic: orchestral swells, a soaring melody, uplifting melodic drops, wide and hopeful, made for travelling';
-  ZAUD.ADV89={mu_grass_day:ADV,mu_high_day:ADV,mu_ash_day:ADV.replace('wide and hopeful','wide and defiant'),mu_sky:ADV,mu_island:ADV,mu_green:ADV,mu_tower:ADV.replace('made for travelling','made for climbing')};
+  var ADV='cinematic adventure electronic: orchestral swells, a soaring melody, uplifting melodic drops, wide and hopeful, made for traveling';
+  ZAUD.ADV89={mu_grass_day:ADV,mu_high_day:ADV,mu_ash_day:ADV.replace('wide and hopeful','wide and defiant'),mu_sky:ADV,mu_island:ADV,mu_green:ADV,mu_tower:ADV.replace('made for traveling','made for climbing')};
   // ── the words that go to Suno ──
   // the Style box is rebuilt in one compact order (Suno takes about 1000 characters): what it is · the voice · tempo · length · lead
   // instruments · the journey · the bass · the house sound

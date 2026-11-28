@@ -137,7 +137,7 @@ var ZDRAW={ on:true, cur:null, FULL:0.8, TAP:0.15, flying:[],
   why:function(sc){ var ws=_heroWS(), ps=ws&&ws.playerState; if(!ps)return false; var b=ps.equip&&ps.equip.rHand?ITEMS[ps.equip.rHand]:null, say=function(t){ if(!ZDRAW._sayT||Date.now()-ZDRAW._sayT>2500){ ZDRAW._sayT=Date.now(); showNotif(t,'#ff8844'); } return false; };
     if(!b||b.slot!=='rHand')return say(ps.equip&&ps.equip.mWeapon?'Magic weapon in hand — X casts spells. Put a bow in the Ranged slot to shoot.':'No bow in your Ranged slot — equip one in the inventory to shoot.');
     var xb=b.cls==='xbow'||/cross/i.test(b.name||''), pre=xb?'dart':'arrow', other=xb?'arrow':'dart', A=ps.ammo||{}, n=function(p){ return Object.keys(A).filter(function(k){ return k.indexOf(p)===0; }).reduce(function(s,k){ return s+(A[k]||0); },0); };
-    if(!n(pre))return say(n(other)?('Your '+b.name+' shoots '+pre+'s — your '+n(other)+' '+other+'s need a '+(xb?'bow':'crossbow')+'.'):'Out of '+pre+'s! The armoury sells them.');
+    if(!n(pre))return say(n(other)?('Your '+b.name+' shoots '+pre+'s — your '+n(other)+' '+other+'s need a '+(xb?'bow':'crossbow')+'.'):'Out of '+pre+'s! The armory sells them.');
     return true; },
   release:function(){ var C=ZDRAW.cur; if(!C)return; ZDRAW.cur=null; if(!C.sc.sys||!C.sc.sys.isActive()){ try{ C.g.destroy(); if(C.im)C.im.destroy(); }catch(e){} return; } var held=(performance.now()-C.t0)/1000, m=held<ZDRAW.TAP?1:held>=ZDRAW.FULL?2:held>=ZDRAW.FULL/2?1.5:1;
     try{ C.g.destroy(); if(C.im)C.im.destroy(); }catch(e){} if(!C.sc.sys.isActive())return; ZDRAW.shoot(C.sc,m,C.mon&&!C.mon.dead?C.mon:null); },

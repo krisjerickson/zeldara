@@ -6,7 +6,7 @@
 // ║  · When a phase falls and the next form rises, the game pauses and its panels play: each fades in, holds about 3½ s with its line, and a
 // ║    click, Space or Enter goes on; "Skip ▶▶" (or Esc) ends it. Then the fight goes on with the new form.
 // ║  · Painted panels: Surtharn's five (scenery wave 70, tools\sprites\round66.ps1); Solmyrk's four come once his three forms are picked.
-// ║    Until a panel is painted, a placeholder is drawn in its place: the boss's colours, the new form's own painted figure (or its drawn
+// ║    Until a panel is painted, a placeholder is drawn in its place: the boss's colors, the new form's own painted figure (or its drawn
 // ║    stand-in) rising out of light or fire, its name and the line.
 // ║ Round 65b: an intro too — one panel as Surtharn and as Solmyrk first rise (once a visit; the rules pop-up waits for it).
 // ║ Switch: ZCUT.on (Dev: ZCUT.on=false); the test suites keep it off (tests/harness.py).
@@ -18,7 +18,7 @@ var ZCUT={ on:true, ID:'zcut', HOLD:3600, seen:{},
   SETS:{
     grimnir_1:[['pn_sol_0','On the high seat of Asgard a god of gold unfolds his wings — Solmyrk, the Black Sun.']],      // round 65b: the intros (Kris: "Yes, an intro too")
     surtharn_1:[['pn_surt_1','The throne of Muspelheim splits open — Surtharn, the Molten Colossus, rises from the fire!']],
-    grimnir_2:[['pn_sol_12_a','The golden mask splits — black light pours out of the crack.'],['pn_sol_12_b','Behind the Allfather\'s face, something else is looking out.']],
+    grimnir_2:[['pn_sol_12_a','The golden mask splits — black light pours out of the crack.'],['pn_sol_12_b','Behind the golden face, something else is looking out.']],
     grimnir_3:[['pn_sol_23_a','The mask shatters. All the light of Asgard drains into him…'],['pn_sol_23_b','…and what is left is the dark that was always underneath.']],
     surtharn_2:[['pn_surt_2','The greatsword melts into a hammer — the Forge-king!']],
     surtharn_3:[['pn_surt_3','He bursts into ash — the Ash Tyrant drives the bound spirits before him!']],

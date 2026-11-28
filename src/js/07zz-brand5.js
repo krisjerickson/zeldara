@@ -53,7 +53,7 @@
     P.w(0.5).ci(xc,0.05,0.56); q.save(); q.translate(xc,0.05); P.w(0.7).braid(ZBrand.ring(0.5),14,0.05); q.restore(); P.w(0.6).triq(xc,0.07,0.36);
     front(q,p,'ZOLA',sz,xa,0); front(q,p,'ZOLDOR',sz,xo,0); var x0=-tot/2, x1=tot/2; P.w(0.6).ln([x0,0.75,x1,0.75]); P.w(0.5); runes(P,x0+0.1,x1-0.1,0.98,0.24,7); P.w(0.6).ln([x0,1.21,x1,1.21]); });
   // 4 ── The Great X: both names centred, two long axes crossed behind them both
-  Q('qz_cross','The Great X','Both names centred, one above the other, two long bearded axes crossed behind them in a great X; a knot ring at the crossing holds a small AND.',function(P,q,p){
+  Q('qz_cross','The Great X','Both names centered, one above the other, two long bearded axes crossed behind them in a great X; a knot ring at the crossing holds a small AND.',function(P,q,p){
     var sz=1.05; caption(P,q,p,'THE QUESTS OF',0,-2.5,0.4,1.3); axes(P,0,0.12,4.2,0.95); erase(q,function(){ q.beginPath(); q.arc(0,0.12,0.5,0,PI*2); q.fill(); });
     P.w(0.5).ci(0,0.12,0.44); q.save(); q.translate(0,0.12); P.w(0.7).braid(ZBrand.ring(0.39),12,0.045); q.restore(); T(q,p,'AND',0.2,0,0.12);
     front(q,p,'ZOLA',sz,0,-1.2); front(q,p,'ZOLDOR',sz,0,1.45); });
@@ -64,7 +64,7 @@
     erase(q,function(){ q.fillRect(-R,-1.62,R*2,3.1); }); T(q,p,'THE QUESTS OF',0.34,0,-1.3);
     front(q,p,'ZOLA',0.95,0,-0.42); T(q,p,'AND',0.24,0,0.42); front(q,p,'ZOLDOR',0.95,0,1.06); P.w(0.5).ln([-R+0.15,-1.62,R-0.15,-1.62]).ln([-R+0.15,1.48,R-0.15,1.48]); });
   // 6 ── The Seal: names arched round a central ring
-  Q('qz_seal','The Seal','A round seal: ZOLA arched over the top, ZOLDOR arched beneath, crossed axes in the middle ring; THE QUESTS OF across the centre.',function(P,q,p){
+  Q('qz_seal','The Seal','A round seal: ZOLA arched over the top, ZOLDOR arched beneath, crossed axes in the middle ring; THE QUESTS OF across the center.',function(P,q,p){
     var R=1.95; P.w(0.55).ci(0,0,R+0.62).ci(0,0,R-0.55); axes(P,0,0,2.6,0.75); erase(q,function(){ q.fillRect(-1.25,-0.24,2.5,0.48); }); T(q,p,'THE QUESTS OF',0.3,0,0);
     erase(q,function(){ q.beginPath(); q.arc(0,0,R+0.52,PI*1.12,PI*1.88); q.arc(0,0,R-0.45,PI*1.88,PI*1.12,true); q.fill(); q.beginPath(); q.arc(0,0,R+0.52,PI*0.12,PI*0.88); q.arc(0,0,R-0.45,PI*0.88,PI*0.12,true); q.fill(); });
     T(q,p,'ZOLA',0.9,0,-R,{arc:R}); T(q,p,'ZOLDOR',0.9,0,R+0.06,{arc:-R});

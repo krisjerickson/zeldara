@@ -74,7 +74,7 @@ var ZHAMW={ on:true, MARGIN:2.6, ROADW:2.4,
     ZHAMW.carve(ws); ZHAMW.doors(ws); ZHAMW.show(ws); if(typeof ZKIDW!=='undefined')ZKIDW.manage(ws); },      // round 70: the children at play (10zk)
   // inside: talking with the kin ([Tab] again for more)
   talk:function(scene,n){ var K=ZHAM.KIN[n], S=ZHAM.spirit(n), L=ZHAM.lines(n), i=scene._hamLine||0, ch=ZHAM.kinId(n); scene._hamLine=(i+1)%L.length;
-    var draw=function(x,t){ if(typeof ZAtlas!=='undefined'&&ZAtlas.drawTo(x,ch,['talk','idle'],'f',t,4,2,88,92))return; var R=typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[ch]; if(R&&typeof chFrames==='function'){ try{ var fr=chFrames(R); x.imageSmoothingEnabled=false; x.drawImage(fr[(t>>2)%fr.length],8,8,80,80); }catch(e){} } };
+    var draw=function(x,t){ if(typeof ZAtlas!=='undefined'&&(Math.floor(t/5)%2===0&&ZAtlas.drawTo(x,ch,['idle'],'f',0,4,2,88,92)||ZAtlas.drawTo(x,ch,['talk','idle'],'f',Math.floor(t/10),4,2,88,92)))return; var R=typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[ch]; if(R&&typeof chFrames==='function'){ try{ var fr=chFrames(R); x.imageSmoothingEnabled=false; x.drawImage(fr[(t>>2)%fr.length],8,8,80,80); }catch(e){} } };
     ZSPIRIT.talk(K[1]+' — '+S.name+'\'s '+K[2].replace(/^(her|his) /,''),'#e8c878',L[i],[{t:i+1<L.length?'More…':'Goodbye',f:i+1<L.length?function(){ ZHAMW.talk(scene,n); }:null}],draw); }
 };
 // [Tab] Talk inside a hamlet workshop (11-scene-building) — its _npcInteract knows the village's own buildings; this adds the workshops

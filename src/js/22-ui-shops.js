@@ -509,7 +509,7 @@ var BUILDING_SLOTS={
 var BUILDING_TITLES={
   armory:'\u2694\uFE0F Armory \u2014 Weapons & Armor',
   clothing:'🧥 Clothing \u2014 Apparel & Footwear',
-  jeweler:'💍 Jeweller \u2014 Amulets, Rings & Gems',
+  jeweler:'💍 Jeweler \u2014 Amulets, Rings & Gems',
   apothecary:'🔮 Sorcerer\u2019s Apothecary \u2014 Spells & Potions',
   merchant:'🍞 Merchant \u2014 Food & Supplies',
 };

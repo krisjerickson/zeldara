@@ -13,7 +13,7 @@ CH('boss','Forge-masters','fm_eimyrja','Sinda, the Chainmistress',['wraith','cas
 var FORGE_FAMS=[      // the Lab's Forge-masters group: [key, forge, title, phase labels]
   ['glodr','Ember Forge','Brokk, the Bellows-Wyrm',['Breath sweeps from the bellows','Burrows — lava geysers rise under you','The bellows burst — the whole hall breathes fire']],
   ['eisa','Cinder Forge','Hissa, the Quench-Hag',['Steam bolts and cinder imps','Floods the hall — islands of rock in scalding water','Boils it all — stay in the dry']],
-  ['gjallr','Clinker Forge','Krag, the Slag Troll',['Slag pours and walls you in','Molten boulders, ore shaken loose','Armoured in cooling slag — break the shell']],
+  ['gjallr','Clinker Forge','Krag, the Slag Troll',['Slag pours and walls you in','Molten boulders, ore shaken loose','Armored in cooling slag — break the shell']],
   ['eimyrja','Ash Forge','Sinda, the Chainmistress',['Chain lashes that pull you in','Chains the hall into lanes','Wraps herself in chained spirits — free them']]];
 
 // ════════════ GLÓÐR, THE BELLOWS-WYRM (Ember Forge) ════════════
@@ -31,7 +31,7 @@ BD('fm_eisa_1.b','Hissa, the Quench-Hag','hum',148,'glide','#3a5a7a,#10202e,#c0d
 BD('fm_eisa_1.c','Hissa, the Quench-Hag','toad',150,'lumber','#4a6a6a,#1a2a2a,#9fe0ff,#ff8030',{crown:'#9fe0ff',motes:'bubbles'},'A vast steaming bath-toad wearing the hag\'s iron cauldron for a crown.');
 BD('fm_eisa_2.a','Hissa of the Flood','hum',165,'glide','#2a6a9a,#0a2a44,#bff0ff,#9fe0ff,#a0c8d8',{lower:'serpent',armor:'robe',head:'hood',gear:'coral',weapon:'trident',float:8,motes:'bubbles'},'Her lower half a coil of scalding water, she rides the flood that fills the hall.');
 BD('fm_eisa_2.b','Hissa of the Flood','kraken',170,'pulse','#2a5a7a,#0a1a2a,#bff0ff,#9fe0ff',{motes:'bubbles'},'A steaming water-hag with drowning arms, rising out of the quench pool.');
-BD('fm_eisa_3.a','Hissa, the Boiling Mother','hum',180,'phase','#d8e8f0,#5a7a8a,#ffffff,#ffe0a0,#e0e8ee,#ffb040',{lower:'wraith',armor:'shadow',head:'hood',gear:'witch',cast:true,off:'flame',float:12,wings:'ice',motes:'smoke',moteN:24},'Boiled into a wraith of white steam, a crown of scalding vapour, her heart glowing like a coal.');
+BD('fm_eisa_3.a','Hissa, the Boiling Mother','hum',180,'phase','#d8e8f0,#5a7a8a,#ffffff,#ffe0a0,#e0e8ee,#ffb040',{lower:'wraith',armor:'shadow',head:'hood',gear:'witch',cast:true,off:'flame',float:12,wings:'ice',motes:'smoke',moteN:24},'Boiled into a wraith of white steam, a crown of scalding vapor, her heart glowing like a coal.');
 BD('fm_eisa_3.b','Hissa, the Boiling Mother','orb',180,'pulse','#e0ecf4,#6a8a9a,#ffd080,#ffb040',{orb:'heart',orbR:44,motes:'smoke'},'A great boiling heart of steam and quench-water, throwing rings of scald.');
 
 // ════════════ GJALLR, THE SLAG TROLL (Clinker Forge) ════════════
@@ -40,7 +40,7 @@ BD('fm_gjallr_1.b','Krag, the Slag Troll','hum',172,'lumber','#6a4a3a,#2a1a10,#d
 BD('fm_gjallr_1.c','Krag, the Slag Troll','golem',170,'lumber','#4a3a30,#1a1008,#ff9030,#ffb040',{mat:'iron',fistGlow:true,horns:true,hornCol:'#2a1a10',motes:'embers'},'A troll fused with his own crucible: an iron belly full of molten slag.');
 BD('fm_gjallr_2.a','Krag the Boulder-Hurler','hum',180,'stride','#5a3a2a,#2a140a,#ffa040,#ffd060,#7a5040',{build:'giant',head:'ogre',horns:'bull',armor:'magma',weapon:'millstone',fistGlow:true,cracks:true,motes:'embers'},'He tears molten boulders from the walls and hurls them; ore rains from the roof when he stamps.');
 BD('fm_gjallr_2.b','Krag the Boulder-Hurler','drake',175,'lumber','#5a4030,#2a1810,#ff9030,#ffb040',{beast:'behemoth',bulk:1.3,spines:false,cracks:true,motes:'smoke'},'On all fours now, a slag-beast that charges and shakes the cavern.');
-BD('fm_gjallr_3.a','Krag in the Slag Shell','golem',190,'lumber','#3a3434,#141010,#ff8030,#ffd060',{mat:'obsidian',bulk:1.2,shoulderCrystals:true,fistGlow:true,motes:'embers'},'Armoured in cooling slag that hardens into black glass — crack the shell to reach him.');
+BD('fm_gjallr_3.a','Krag in the Slag Shell','golem',190,'lumber','#3a3434,#141010,#ff8030,#ffd060',{mat:'obsidian',bulk:1.2,shoulderCrystals:true,fistGlow:true,motes:'embers'},'Armored in cooling slag that hardens into black glass — crack the shell to reach him.');
 BD('fm_gjallr_3.b','Krag in the Slag Shell','golem',190,'lumber','#5a2a1a,#1a0804,#ff9030,#ffe060',{mat:'magma',bulk:1.25,crown:'#ff9030',horns:true,hornCol:'#2a1410',motes:'embers'},'A walking crucible of half-cooled slag, glowing through every crack.');
 
 // ════════════ EIMYRJA, THE CHAINMISTRESS (Ash Forge) ════════════
@@ -53,7 +53,7 @@ BD('fm_eimyrja_3.b','Sinda, Shield of Spirits','orb',190,'pulse','#3a1010,#0a040
 
 Object.assign(typeof BOSS_THREADS!=='undefined'?BOSS_THREADS:{},{
   glodr:'Riveted iron plates, orange fire in the cracks, the bellows and the smoke — through every phase.',
-  eisa:'Steam-pale blues and grey rags, the ladle, rising steam and scalding water.',
+  eisa:'Steam-pale blues and gray rags, the ladle, rising steam and scalding water.',
   gjallr:'Slag-brown and glowing cracks, bull horns, the crucible — cooling to black glass at the end.',
   eimyrja:'Black iron and burning chains, the spiked crown of fire; the chained spirits at the end.'});
 
@@ -64,12 +64,12 @@ Object.assign(BOSS_PICK,{fm_glodr_1:'a',fm_glodr_2:'a',fm_glodr_3:'a',fm_eisa_1:
 // ════════════ SURTHARN, TYRANT OF MUSPELHEIM — his six phases (round 59) ════════════
 // Kris approved all six painted phases (Lab → Muspelheim, wave 60: one head throughout). These are their boss forms, so the game can paint his sheets
 // (wave 7.7) to match; until then 16c falls back to the old Volcano Lord body.
-(function(){ var H='a dark cracked-basalt face with deep-set glowing orange eyes under a heavy brow, a long beard of smouldering orange embers and a spiked crown of living flame — the SAME head in every phase; dark armour, never bare skin';
+(function(){ var H='a dark cracked-basalt face with deep-set glowing orange eyes under a heavy brow, a long beard of smouldering orange embers and a spiked crown of living flame — the SAME head in every phase; dark armor, never bare skin';
   BD('surt_1.a','Surtharn, the Molten Colossus','hum',250,'stride','#2a1a14,#120806,#ff7020,#ffa030,#3a2418,#ffe060',{build:'giant',vtorso:true,armor:'magma',head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'greatsword',wepCol:'#ff8030',wepGlow:'#fff0a0',cracks:true,motes:'embers',moteN:24},'A fire giant of cracked black basalt with rivers of glowing lava, a flaming greatsword; '+H+'.');
   BD('surt_2.a','Surtharn, the Forge-king','hum',255,'lumber','#3a3030,#141010,#ff8030,#ffb040,#4a3020,#ffe060',{build:'giant',armor:'plate',pauldrons:'big',head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'hammer',wepCol:'#4a4a50',wepGlow:'#ff8030',vents:true,motes:'smoke',moteN:24},'Blackened iron plate, great bellows-chimneys on his back, an anvil-hammer; '+H+'.');
-  BD('surt_3.a','Surtharn, the Ash Tyrant','hum',255,'glide','#4a4444,#141010,#9fe8ff,#ff7030,#3a2a20,#ffe060',{build:'giant',lower:'robe',armor:'robe',head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',off:'chains',chains:true,cast:true,motes:'embers',moteN:24},'Tattered smouldering ash-grey robes over black armour, chains of pale-blue spirit-light with captured spirits trailing from his hands; '+H+'.');
-  BD('surt_4.a','Surtharn, the Horned Jötunn','hum',260,'stride','#2a2220,#100806,#ff6020,#ffb040,#3a2418,#ffe060',{build:'giant',armor:'plate',head:'demon',horns:'norse',hornCol:'#d8d0b8',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'greatsword',wepCol:'#ff6020',wepGlow:'#ffe080',runes:true,motes:'embers',moteN:24},'Great curved horns rising through the crown of flame, dark rune-etched armour, a sword of fire; '+H+'.');
-  BD('surt_5.a','Surtharn, the Obsidian Warlord','hum',260,'lumber','#1a1618,#080608,#ff7030,#9fe8ff,#2a2020,#ffe060',{build:'giant',armor:'crystal',pauldrons:'big',spikes:true,head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'flail',wepCol:'#2a2226',motes:'embers',moteN:24},'Jagged obsidian armour with glowing orange seams, a cage in his chest holding captured spirits glowing pale blue, a spiked flail; '+H+'.');
+  BD('surt_3.a','Surtharn, the Ash Tyrant','hum',255,'glide','#4a4444,#141010,#9fe8ff,#ff7030,#3a2a20,#ffe060',{build:'giant',lower:'robe',armor:'robe',head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',off:'chains',chains:true,cast:true,motes:'embers',moteN:24},'Tattered smouldering ash-gray robes over black armor, chains of pale-blue spirit-light with captured spirits trailing from his hands; '+H+'.');
+  BD('surt_4.a','Surtharn, the Horned Jötunn','hum',260,'stride','#2a2220,#100806,#ff6020,#ffb040,#3a2418,#ffe060',{build:'giant',armor:'plate',head:'demon',horns:'norse',hornCol:'#d8d0b8',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'greatsword',wepCol:'#ff6020',wepGlow:'#ffe080',runes:true,motes:'embers',moteN:24},'Great curved horns rising through the crown of flame, dark rune-etched armor, a sword of fire; '+H+'.');
+  BD('surt_5.a','Surtharn, the Obsidian Warlord','hum',260,'lumber','#1a1618,#080608,#ff7030,#9fe8ff,#2a2020,#ffe060',{build:'giant',armor:'crystal',pauldrons:'big',spikes:true,head:'demon',gear:'spikecrown',crownCol:'#ff8030',beard:'long',beardCol:'#ff8030',weapon:'flail',wepCol:'#2a2226',motes:'embers',moteN:24},'Jagged obsidian armor with glowing orange seams, a cage in his chest holding captured spirits glowing pale blue, a spiked flail; '+H+'.');
   BD('surt_6.a','Surtharn, the Living Volcano','golem',270,'lumber','#3a1a10,#140604,#ff8030,#ffa030',{mat:'magma',bulk:1.3,crown:'#ff8030',horns:false,fistGlow:true,motes:'embers',moteN:26},'His upper body rising out of a mound of molten rock and magma, arms of cooling lava; '+H+'.');
   Object.assign(BOSS_PICK,{surt_1:'a',surt_2:'a',surt_3:'a',surt_4:'a',surt_5:'a',surt_6:'a'});
 })();

@@ -84,9 +84,9 @@ var ZProfilesUI={
     if(bq)bq.onclick=begin;
     E.querySelectorAll('.zp-hero').forEach(function(b){ var cv=b.querySelector('canvas'), c=cv.getContext('2d'), img=new Image(); c.imageSmoothingEnabled=false;
       img.onload=function(){ var src=b.dataset.h==='f'&&typeof _heroRecolour==='function'?_heroRecolour(img):img; c.clearRect(0,0,100,168); c.imageSmoothingEnabled=true; var sc=Math.min(100/src.width,160/src.height); c.drawImage(src,(100-src.width*sc)/2,164-src.height*sc,src.width*sc,src.height*sc); };
-      var standIn=function(){ if(typeof HERO_WALK_FRAMES_FRONT!=='undefined')img.src=HERO_WALK_FRAMES_FRONT[0]; };
+      var standIn=function(){ var pid='hero_portrait_'+b.dataset.h, Zs=typeof _scn==='function'?_scn():null; if(Zs&&Zs.has&&Zs.has(pid)){ c.clearRect(0,0,100,168); var z=Zs.size(pid,0), k=Math.min(96/z.w,160/z.h); Zs.draw(c,pid,50,164-(z.h*k-z.ay*k),z.h*k,{shadow:false}); return; } if(typeof ZAtlas!=='undefined'&&!ZAtlas.off)return; if(typeof HERO_WALK_FRAMES_FRONT!=='undefined')img.src=HERO_WALK_FRAMES_FRONT[0]; };
       // the painted hero (front idle frame from the atlas, round 24); the stand-in only if the atlas is missing or painted sprites are off
-      var F=typeof ZAtlas!=='undefined'&&!ZAtlas.off&&ZAtlas.META.frames['hero_'+b.dataset.h+'/idle/f/0'];
+      var Fn=typeof ZAtlas!=='undefined'&&!ZAtlas.off&&ZAtlas.name?ZAtlas.name('hero_'+b.dataset.h,'idle','f',0):null, F=Fn&&ZAtlas.META.frames[Fn];      /* round 145: the first idle frame whatever its number (the atlas counts from 1) — never the pixel stand-in */
       if(F){ var pg=new Image(); pg.onload=function(){ c.clearRect(0,0,100,168); c.imageSmoothingEnabled=true; var sc=Math.min(1.3,96/F[5],160/F[6]), dx=(100-F[5]*sc)/2, dy=164-F[6]*sc; c.drawImage(pg,F[1],F[2],F[3],F[4],dx+F[7]*sc,dy+F[8]*sc,F[3]*sc,F[4]*sc); cv.dataset.painted='1'; }; pg.onerror=standIn; pg.src=ZAtlas.BASE+F[0]+'.webp'; }
       else standIn();
       // round 85 (Kris: "it shouldn't start immediately when you click either zeldara or zeldor. There should be a 'Begin Quest' button … so you make sure you also are selecting the right difficulty"): a click chooses; Begin Quest starts

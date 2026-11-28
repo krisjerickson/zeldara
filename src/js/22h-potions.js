@@ -38,7 +38,7 @@ var ZPOT={
       case 'surge': B('zp_surge',10000); fx='spells cost no mana for 10 s'; break;
       case 'tea': B('zp_tea',120000); fx='spell cooldowns −30% for 2 min'; break;
       case 'oil': ps.zpOil=P.e; B('zp_oil',120000); fx='your spells '+ZPOT.OILS[P.e][3]+' for 2 min'; break;
-      case 'coat': if(P.e==='silver'){ B('zp_silver',120000); ps.zpSilverN=0; fx='every 5th hit breaks armour for 2 min'; } else { ps.zpCoat=P.e; B('zp_coat',120000); fx='your blade and arrows strike in '+ZEL.E[P.e].n.toLowerCase()+' (+15%) for 2 min'; } break;
+      case 'coat': if(P.e==='silver'){ B('zp_silver',120000); ps.zpSilverN=0; fx='every 5th hit breaks armor for 2 min'; } else { ps.zpCoat=P.e; B('zp_coat',120000); fx='your blade and arrows strike in '+ZEL.E[P.e].n.toLowerCase()+' (+15%) for 2 min'; } break;
       case 'giant': if(!ZPOT.on(ps,'zp_giant')||!ps.zpGiant){ var g=Math.round(ps.maxHp*0.25); ps.zpGiant=g; ps.maxHp+=g; ps.hp+=g; } B('zp_giant',180000); fx='+25% max health for 3 min'; break;
       case 'gold': B('zp_gold',300000); fx='+30% gold for 5 min'; break;
       case 'xp': B('zp_xp',300000); fx='+30% experience for 5 min'; break;
@@ -51,7 +51,7 @@ var ZPOT={
   coatEls:function(els){ var ps=ZPOT.ps(); if(!ps||!ps.zpCoat||!ZPOT.on(ps,'zp_coat')||els==='all')return els; var e=ps.zpCoat; if(els.indexOf(e)>=0)return els; return [e].concat(els); },
   mult:function(kind,o){ var ps=ZPOT.ps(); if(!ps||(o&&o.pure))return 1; if((kind==='melee'||kind==='ranged'||kind==='skill')&&ps.zpCoat&&ZPOT.on(ps,'zp_coat'))return 1.15; return 1; },
   onHit:function(scene,mon,d,kind,o){ var ps=ZPOT.ps(); if(!ps||!mon||mon.dead||ZPOT._in||(o&&o.pure))return; var now=Date.now(), boss=!!(mon.isBoss||(mon.def&&mon.def.boss));
-    if((kind==='melee'||kind==='ranged'||kind==='skill')&&ZPOT.on(ps,'zp_silver')){ ps.zpSilverN=(ps.zpSilverN||0)+1; if(ps.zpSilverN>=5){ ps.zpSilverN=0; mon._zpStrip=now+4000; try{ _heroFloat(scene,mon.x,mon.y-((mon.def&&mon.def.r)||10)-30,'armour broken!','#e8f0ff'); }catch(e){} } }
+    if((kind==='melee'||kind==='ranged'||kind==='skill')&&ZPOT.on(ps,'zp_silver')){ ps.zpSilverN=(ps.zpSilverN||0)+1; if(ps.zpSilverN>=5){ ps.zpSilverN=0; mon._zpStrip=now+4000; try{ _heroFloat(scene,mon.x,mon.y-((mon.def&&mon.def.r)||10)-30,'armor broken!','#e8f0ff'); }catch(e){} } }
     if(kind!=='spell'||!ps.zpOil||!ZPOT.on(ps,'zp_oil'))return; if(mon._zpOilT&&now-mon._zpOilT<350)return; mon._zpOilT=now; ZPOT._in=true;
     try{ var e=ps.zpOil;
       if(e==='frost')_heroSlow(scene,mon,2,0.6);
@@ -142,10 +142,10 @@ var ZPOT={
    ['water','Water Coating','🌊',55,2,'a small tin of blue blade-paste with a wave mark'],['earth','Earth Coating','🪨',55,2,'a small tin of brown-amber blade-paste with a rock mark'],
    ['storm','Storm Coating','⚡',65,3,'a small tin of violet blade-paste with a lightning mark'],['shadow','Shadow Coating','🌑',70,4,'a small tin of black-purple blade-paste with a crescent mark']].forEach(function(q){
     P('coat_'+q[0],q[1],q[2],'coat','coat',q[3],q[4],'Your melee and arrows strike in '+q[0]+' (+15%, its weakness rules) — 2 minutes',q[5],{e:q[0]}); });
-  P('coat_silver','Silvered Edge','🗡','coat','coat',85,3,'Every 5th hit strips a foe\'s armour and front-guard for 4 s — 2 minutes','a small tin of shining silver blade-paste with a whetstone',{e:'silver'});
+  P('coat_silver','Silvered Edge','🗡','coat','coat',85,3,'Every 5th hit strips a foe\'s armor and front-guard for 4 s — 2 minutes','a small tin of shining silver blade-paste with a whetstone',{e:'silver'});
   P('flask_fire','Fire Flask','🔥','flask','flask',30,1,'Thrown (hold P): a pool of fire that burns for 4 s','a round glass grenade-flask of orange fire with a burning rag fuse',{f:'fire'});
   P('flask_frost','Frost Flask','❄','flask','flask',45,1,'Thrown (hold P): freezes everything in a circle for 1.5 s (bosses slowed)','a round glass flask of swirling white-blue frost with ice crystals on it',{f:'frost'});
-  P('flask_smoke','Smoke Pellet','💨','flask','flask',25,1,'Thrown (hold P): the monsters near you lose you for 3 s','a small grey clay ball with a short fuse, wisps of smoke',{f:'smoke'});
+  P('flask_smoke','Smoke Pellet','💨','flask','flask',25,1,'Thrown (hold P): the monsters near you lose you for 3 s','a small gray clay ball with a short fuse, wisps of smoke',{f:'smoke'});
   P('flask_thunder','Thunder Flask','⚡','flask','flask',55,3,'Thrown (hold P): lightning stuns small foes 1 s and chains to three','a round glass flask with a crackling yellow storm cloud inside',{f:'thunder'});
   P('boon_giant','Giant\'s Draught','🗿','boon','giant',90,3,'+25% max health for 3 minutes','a huge stone tankard of frothy brown brew with a giant\'s fist on it');
   P('boon_gold','Gilded Tonic','🪙','boon','gold',75,1,'+30% gold from monsters and chests for 5 minutes','a small bottle of shimmering gold liquid with a coin for a stopper');
@@ -154,7 +154,7 @@ var ZPOT={
   // the wards: stronger and longer, and the Prismatic Ward; moved to the end so the shop shows them together
   var W={water:[60,1],grass:[60,1],fire:[70,2],earth:[70,2],storm:[80,3],shadow:[80,3]};
   Object.keys(W).forEach(function(e){ var k='ward_'+e, o=ITEMS[k]; if(!o)return; delete ITEMS[k]; o.buy=W[e][0]; o.secReq=W[e][1]; o.sell=Math.round(o.buy*0.3); o.desc='+45% '+e+' resistance for 3 minutes'; o.pot={g:'ward',k:'ward'}; ITEMS[k]=o; });
-  add('ward_prism',{name:'Prismatic Ward',icon:'🌈',heal:5,buy:180,secReq:4,ward:'all',desc:'+20% resistance to all six elements for 3 minutes',pic:'a six-sided crystal bottle with a band of all six element colours',pot:{g:'ward',k:'ward'}});
+  add('ward_prism',{name:'Prismatic Ward',icon:'🌈',heal:5,buy:180,secReq:4,ward:'all',desc:'+20% resistance to all six elements for 3 minutes',pic:'a six-sided crystal bottle with a band of all six element colors',pot:{g:'ward',k:'ward'}});
   // the tonics stay; grouped after the wards
   ['strength_tonic','speed_tonic','defense_tonic'].forEach(function(k){ var o=ITEMS[k]; if(!o)return; delete ITEMS[k]; o.pot=null; o._tonic=1; ITEMS[k]=o; });
   // the old healing potions: off the shelves (any you carry still work)

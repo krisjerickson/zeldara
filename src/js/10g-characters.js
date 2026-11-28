@@ -92,7 +92,7 @@ var VILLAGE_FOLK=[
   {id:'vf_kid2',st:3,kid:true,spot:'cart',     r:3,   line:'Marta gives me an apple if I sweep round the carts!'},
   {id:'vf_vendor',st:3,spot:'cart',   r:1,   line:'Fresh from the gardens! Two coppers a bunch!'},
   {id:'vf_lamplighter',st:4,spot:'lamppost',r:4,line:'One lantern at a time, and the whole village glows.'},
-  {id:'vf_keeper',st:5,spot:'lighthouse',r:1.2,line:'The light guides every boat home — and you too, traveller.'}
+  {id:'vf_keeper',st:5,spot:'lighthouse',r:1.2,line:'The light guides every boat home — and you too, traveler.'}
 ];
 Object.assign(WorldScene.prototype,{
   _villageFolkSpot(kind,i){ var wd=this.wd, cx=CENTER_X, cy=CENTER_Y, P=(wd.props||[]).filter(function(p){ return p.vill; }), self=this;

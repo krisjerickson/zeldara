@@ -464,7 +464,7 @@ var TOWER_STYLES=[
   towerStyle({ id:'frost_cathedral', name:'Rimehall', plan:'grand', seed:71, windowEvery:2, glass:0.3,
     tagline:'Ice-blue stone and stained glass',
     blurb:'Cool blue-white stone with a faint frost sheen. Stained-glass windows throw pools of blue, violet and teal light across the floor, chandeliers glitter, and a fine frost mist hangs in the air.',
-    facts:['Plan: Grand floor','Centerpiece: moonglass crystal','Light: coloured stained-glass pools'],
+    facts:['Plan: Grand floor','Centerpiece: moonglass crystal','Light: colored stained-glass pools'],
     pal:{outside:'#cfe4f4',wallTop:'#eef6fb',wallFace:'#d2e4f0',trim:'#8fb8d8',floorA:'#e4f0f8',floorB:'#a8c8e0',glassA:'#7fb0ff',glassB:'#b07fe0',light:'#bfe0ff',wood:'#a8b8c8',fabric:'#4a6fa8',fabric2:'#d8e8f8',metal:'#c8d8e8',plant:'#7fa8b8',accent:'#8fb8f0',water:'#b8e0ff',statue:'#f0f6fb'},
     paintExterior:extSky('#b8d8f0','#f0f8ff',0.4),
     floor:function(ctx,x,y,tx,ty,rt,R){ FLOORS.ice(ctx,x,y,tx,ty,this.pal.floorA,this.pal.floorB,R); },

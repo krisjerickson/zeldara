@@ -8,7 +8,7 @@ var ZTWIN={ on:true,
   other:function(ps){ var f=ps&&ps.hero==='f'; return {ch:f?'hero_m':'hero_f', name:f?'Zoldor':'Zola'}; },
   line:function(ps){ var n=(ps.spiritsFreed||[]).length, full=[1,2,3,4].some(function(q){ return typeof ZSPIRIT!=='undefined'&&ZSPIRIT.count(ps,q)>=10; });
     if(ps.spiritsHome)return 'We did it — both of us. Listen… the children are laughing again.';
-    if(ps.asgardDown)return 'The basket came from the lake. Whatever is up there, it knows us.';
+    if(ps.asgardDown)return 'The basket came from the lake. That is all anyone knows — and it is enough for me.';
     if(n>=20)return 'Bring me the map. The lines… they\'re drawing something. Something that wants to be finished.';
     if(full)return 'Cinderheim fell first, the sagas say. The same night the sky went quiet.';
     if(n>=1)return 'The line it left — I\'ve seen that pattern before, cut into the oldest stone on the Green.';

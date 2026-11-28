@@ -75,7 +75,7 @@ MON(4,'main','',4,'forge_automaton','Forge Automaton',['construct','slam','#8a5a
  'Overheats after 3 slams: vents steam, 3 s vulnerable.',
  'Water makes it overheat instantly.');
 MON(4,'main','',3,'ash_moths','Ash Moth Swarm',['swarm','pulse','#8a8480,#4a4440,#ff8040,#ffb040',''],'night|T:ash-snow forest',
- 'A flurry of grey moths shedding ash.',
+ 'A flurry of gray moths shedding ash.',
  'Swarms toward light.',
  'Ash-coat: your light radius shrinks and you move 15% slower (stacks).',
  'Scatters when hit.',
@@ -201,7 +201,7 @@ MON(4,'tow','',4,'chainmaster','Chainmaster Warlock',['caster','beam','#3a2a3a,#
 MON(4,'tow','',5,'phoenix_mage','Phoenix Mage',['caster','cast','#ff8a30,#c03010,#ffe040,#ffffff','wings,crown,staff'],'',
  'Mage with fiery phoenix wings.','Flies across the room.','Fire feathers; rebirth once at 0 HP.','Rebirth takes 3 s — interrupt it.','Drops a phoenix feather (revive item).');
 MON(4,'tow','',4,'volcanic_hexer','Volcanic Hexer',['caster','cast','#6a3a2a,#2a1410,#ff6020,#80e0ff','hood,mask,wand'],'',
- 'Hexer with a half-fire, half-ice mask.','Hops.','Alternating curses: burn while moving / freeze while still.','Weak.','Watch the mask colour to know which curse.');
+ 'Hexer with a half-fire, half-ice mask.','Hops.','Alternating curses: burn while moving / freeze while still.','Weak.','Watch the mask color to know which curse.');
 MON(4,'tow','',5,'ember_construct','Runic Ember Construct',['golem','beam','#4a3a38,#2a1a18,#ff8030,#7fe8ff','columns'],'',
  'Stone construct covered in rune plates.','Slow.','Rune beams; shield up.','Shield drops only when you hit its rune plates in the right order.','The order is shown by flickering runes.');
 MON(4,'tow','',3,'flame_wisp','Flame Wisp',['wisp','shoot','#ffb040,#c03010,#ffe040,#301010',''],'pack',

@@ -64,7 +64,7 @@ Good forging is mostly waiting. Bad forging is mostly shouting. I do both.
 Never quench in anger. The steel knows.
 You're young. Everyone's young. I'm two hundred and eleven. You're all very young.
 I'll make you something. It'll outlast you. Don't take it personally.
-Your armour has seven flaws. I'll fix five. The other two give it character.
+Your armor has seven flaws. I'll fix five. The other two give it character.
 A grudge is a promise to remember. I keep my promises.
 Rivets. Don't get me started on rivets. …Fine. Sit down. This will take a while.
 The deep halls had a sound in the stone, before. Like a hum. It stopped. I'd like it back.
@@ -96,7 +96,7 @@ Captain's log: the hero finally visits. Weather fair. Captain magnificent, as us
 And then Captain Vela, unbowed, said hello. The crowd gasped. Well, Corr gasped. He was reading.
 I was eleven on the Ash Night. My mother strapped me in a glider and threw me off the sea cliffs. I flew over the fire. I've been flying since.
 I came down in a Gildenmark barley field with a broken arm and a story. The arm healed. The story got better.
-Three small sky-ships out of the harbour islands. The smallest fleet in the world. The bravest. Obviously.
+Three small sky-ships out of the harbor islands. The smallest fleet in the world. The bravest. Obviously.
 My aunt Alfhild was a skald. She sang that when the cycle breaks, two will come from the water to mend it. I thought it was about me.
 The wind's a horse you can't see. Ride it gently and it'll take you anywhere.
 Captain Vela does not fall. Captain Vela descends rapidly with style.
@@ -145,7 +145,7 @@ Brask took me in when I was eight. He taught me to stand a watch for nine hours.
 #bark
 Halt! …Oh, hello.
 All quiet!
-Rhyme for "harbour"?
+Rhyme for "harbor"?
 Gate's open!
 Evening!
 #gossip
@@ -153,7 +153,7 @@ Rolf reads my poems at the tavern. With feeling. I've asked him to stop. I haven
 Tilda sells me ink "at the poetry rate". It's double. She says it's for the damage.
 Brask cannot bear my poems. He salutes me after each one anyway.
 #stage1
-Travellers on the road again! Someone came back! Not the someone I wanted, but someone!
+Travelers on the road again! Someone came back! Not the someone I wanted, but someone!
 #stage2
 The bridge brings strangers. I nod at them. They nod back. Very professional nodding.
 #stage3

@@ -104,7 +104,7 @@ MON(1,'main','',3,'hill_gnoll','Hill Gnoll',['brute','lob','#b09060,#5a4028,#8a8
  'Boulders stay as obstacles for 10 s — use them as cover.',
  'Laughs when it misses; the laugh calls nearby gnolls.');
 MON(1,'main','',4,'echo_phantom','Echo Phantom',['wraith','pulse','#c8d0e8,#6a7088,#9fe8ff,#ffffff',''],'night|T:amphitheatre ruins',
- 'See-through actor\'s ghost wearing a cracked theatre mask.',
+ 'See-through actor\'s ghost wearing a cracked theater mask.',
  'Drifts; always keeps the distance of your last attack.',
  'Echo: repeats the last attack you used back at you, 1.5 s later.',
  'Immune to the attack type you just used.',
@@ -202,6 +202,6 @@ MON(1,'tow','',2,'rose_dryad','Rose Dryad',['tree','cast','#8a6a4a,#4a3424,#ff8a
 MON(1,'tow','',1,'lantern_familiar','Lantern Familiar',['wisp','shoot','#ffe0a0,#6a4a2a,#ffd070,#301010','lantern'],'',
  'Floating paper lantern with tiny wings.','Follows other monsters.','Lights up; shoots small sparks.','Fragile.','Killing it makes the room dark.');
 MON(1,'tow','',3,'chime_spirit','Chime Wisp',['wisp','pulse','#c8e0ff,#6a88b0,#9fe8ff,#ffffff',''],'',
- 'Floating crystal chimes with a face.','Floats in the room centre.','Sound rings expand outward with a gap — step through the gap.','Only hittable between rings.','Faster rings at low HP.');
+ 'Floating crystal chimes with a face.','Floats in the room center.','Sound rings expand outward with a gap — step through the gap.','Only hittable between rings.','Faster rings at low HP.');
 MON(1,'tow','',4,'wand_knight','Gilded Wand-Knight',['biped','cast','#c8ccd4,#6a7080,#ffd070,#80c0ff','helmet,shield,armor,staff'],'',
  'Animated gilded armor wielding a wand like a sword.','Marches; blocks.','Alternates wand bolts and a wand slash.','Mirror shield reflects spells.','Physical attacks break the shield after 3 hits.');

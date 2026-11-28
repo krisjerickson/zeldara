@@ -90,7 +90,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
     var fr=function(list,face){ P=ZAtlas.pick(c,list,face); return P; };
     if(ps&&ps.mount){ var rc='ride_'+who+'_'+ps.mount, RS=ZAtlas.state(rc);
       if(RS==='load'){ st.zride=true; st.painted=true; ZAtlas.hide(sprite,true); return true; }
-      if(RS==='ok'){ c=rc; fr([f==='s'?'ride_side':f==='f'?'ride_front':'ride_back','ride_side'],'x'); i=moving?Math.floor(st._zt/0.12)%P.n:0; k=ZAtlas.rideK(scene,rc,who,ps.mount); st.zride=true; }
+      if(RS==='ok'){ c=rc; fr([f==='s'?'ride_side':f==='f'?'ride_front':'ride_back','ride_side'],'x'); i=moving?Math.floor(st._zt/0.12)%P.n:(ZAtlas.FLYER.test(ps.mount)?Math.floor(st._zt/0.34)%P.n:0); k=ZAtlas.rideK(scene,rc,who,ps.mount); st.zride=true; }
       else if(RS==='bad')return false; }               // (a mount with no painted sheet: the hero walks on foot frames below)
     if(c===ch){
       if(bowTimer>0){ fr([H.animFor(ps,'ranged'),'ranged_bow','idle'],f); i=Math.min(P.n-1,Math.floor((1-bowTimer/0.7)*P.n)); }
@@ -102,6 +102,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
     if(!P)return false; anim=P.a; i=Math.max(0,Math.min(P.n-1,i));
     if(st._za!==anim+P.f){ st._za=anim+P.f; if(anim!=='walk'&&anim!=='run'&&anim.indexOf('ride')!==0)st._zt=0; }
     if(!ZAtlas.set(sprite,c,anim,P.f,i))return false;
+    if(st.zride&&!moving)k*=1+0.012*Math.sin(st._zt*2.1);      /* round 145 (Kris: "when you are not moving but are on a mount, the mount should move slightly in place"): it breathes; flyers beat their wings slowly (above) */
     sprite.setScale(k).setFlipX(st.dir==='left'); st.anim=anim; st.painted=true; return true; },
 
   // ── monsters and bosses ──────────────────────────────────────────────
@@ -168,6 +169,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
   // one call for the simple cases: anims = wanted animation first, then fall-backs; rate = frames per second
   // round 69 (Kris: the fairies' talk box "shows the old pixelated versions instead of the painted images"): draw a painted frame into a 2D
   // canvas, fitted into a box and standing on its bottom; false while the page is loading (the caller draws its stand-in)
+  FLYER:/drake|dragon|eagle|phoenix|serpent|glider|griffin|gryph|wyvern|owl|raven|bird/,
   drawTo:function(ctx,ch,anims,face,i,bx,by,bw,bh){ if(ZAtlas.off||!ZAtlas.has(ch))return false; if(ZAtlas.state(ch)!=='ok')return false; var P=ZAtlas.pick(ch,anims,face); if(!P)return false;
     var n=ZAtlas.name(ch,P.a,P.f,i%Math.max(1,P.n)), f=n&&ZAtlas.META.frames[n], img=f&&ZAtlas.img[f[0]]; if(!img)return false; var s=Math.min(bw/f[3],bh/f[4]), w=f[3]*s, h=f[4]*s;
     ctx.save(); ctx.imageSmoothingEnabled=true; ctx.imageSmoothingQuality='high'; ctx.drawImage(img,f[1],f[2],f[3],f[4],bx+(bw-w)/2,by+bh-h,w,h); ctx.restore(); return true; },
@@ -180,7 +182,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
     var pp=typeof CHX!=='undefined'&&CHX.ppos(scene), near=pp&&Math.hypot(pp.x-wx,pp.y-wy)<64, P=null, rate=1.8;
     if(im._zmv>0&&ZAtlas.count(ch,'move',im._zf)){ P=ZAtlas.pick(ch,['move'],im._zf); rate=7.5; }
     else if(f>=2&&ZAtlas.count(ch,'work','f')){ P=ZAtlas.pick(ch,['work'],'f'); rate=5; }
-    else if(near&&ZAtlas.count(ch,'talk','f')){ P=ZAtlas.pick(ch,['talk'],'f'); rate=3; }
+    else if(near&&ZAtlas.count(ch,'talk','f')&&typeof ZDLG!=='undefined'&&ZDLG.open){ var tk=Math.floor(im._t*1.3)%4; if(tk%2===0){ P=ZAtlas.pick(ch,['idle','still','float'],'f'); if(P)return ZAtlas.wear(im,ch,P.a,P.f,0); } P=ZAtlas.pick(ch,['talk'],'f'); if(P)return ZAtlas.wear(im,ch,P.a,P.f,(tk>>1)%P.n); }      /* round 145 (Kris: NPCs "extreme dance in place"): while you talk, a calm beat — still, a gesture, still, the other gesture — 1.3 a second */
     else P=ZAtlas.pick(ch,['idle','ride_side','work','talk','still','float'],'f');
     if(!P){ if(im._zo)ZAtlas.unwear(im); return false; }
     return ZAtlas.wear(im,ch,P.a,P.f,Math.floor(im._t*rate)%P.n); },

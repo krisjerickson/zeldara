@@ -155,8 +155,8 @@ Object.assign(WorldScene.prototype,{
     if(onIsland){ if(to.island===here.islKey)return;
       if(to.island){ here._exitToWorld(null); ws._sailTo(to.island,'waystone'); }
       else here._exitToWorld(to);
-      showNotif('🔷 Travelled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5'); return; }
-    if(to.island){ ws._sailTo(to.island,'waystone'); showNotif('🔷 Travelled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5'); return; }
+      showNotif('🔷 Traveled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5'); return; }
+    if(to.island){ ws._sailTo(to.island,'waystone'); showNotif('🔷 Traveled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5'); return; }
     this._cancelHomeCast(false); this._arriveAtWaystone(to,cost);
   },
   _arriveAtWaystone(to,cost){
@@ -170,7 +170,7 @@ Object.assign(WorldScene.prototype,{
     cam.centerOn(x,y); try{ this._updateChunks(); }catch(e){ console.error('chunks after travel',e); }
     this.worldIFrames=1.5;
     try{ cam.fadeEffect.reset(); cam.fadeEffect.start(false,360,120,230,255,true); }catch(e){}
-    if(cost!==undefined)showNotif('🔷 Travelled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5');
+    if(cost!==undefined)showNotif('🔷 Traveled to '+to.name+(cost?' (−'+cost+'g)':''),'#6fe3f5');
     this._emitUI();      // round 47: no save here (manual saving, 21c)
   },
   // take the ferry to a harbor island (from its harbor, or a waystone jump)

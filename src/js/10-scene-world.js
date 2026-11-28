@@ -2959,7 +2959,7 @@ class WorldScene extends Phaser.Scene{
   _tickHomeCast(dt){
     if(!this._homeCastActive)return;
     // Cancel if player took damage this frame
-    if(this._homeCastHit){this._cancelHomeCast('Hit! Homecast cancelled.');return;}
+    if(this._homeCastHit){this._cancelHomeCast('Hit! Homecast canceled.');return;}
     var CAST_TIME=3;
     this._homeCastTimer+=dt;
     var pct=Math.min(1,this._homeCastTimer/CAST_TIME);

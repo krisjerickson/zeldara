@@ -99,7 +99,7 @@ var ZScn={
   // a repeating ground texture, one repeat = px world pixels (default 128); cached per id + size
   _pat:{}, tile:function(id,px){ var im=ZScn.timg[id]; if(!im||ZScn.off)return null; px=px||128; var k=id+'|'+px, c=ZScn._pat[k]; if(c)return c;
     c=document.createElement('canvas'); c.width=px; c.height=px; var x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(im,0,0,px,px); return (ZScn._pat[k]=c); },
-  // the texture's light-and-dark only, as greys around 128: laid over the generated ground with 'overlay', it adds the painted marks and keeps the ground's own colour
+  // the texture's light-and-dark only, as grays around 128: laid over the generated ground with 'overlay', it adds the painted marks and keeps the ground's own colour
   detail:function(id,px,gain){ var t=ZScn.tile(id,px); if(!t)return null; var k=id+'|'+px+'|d', c=ZScn._pat[k]; if(c)return c; c=document.createElement('canvas'); c.width=t.width; c.height=t.height; var x=c.getContext('2d'); x.drawImage(t,0,0);
     try{ var im=x.getImageData(0,0,c.width,c.height), d=im.data, n=d.length/4, sum=0, i, L; for(i=0;i<n;i++)sum+=d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11; var mean=sum/n; gain=gain||1;
       for(i=0;i<n;i++){ L=d[i*4]*0.3+d[i*4+1]*0.59+d[i*4+2]*0.11; L=Math.max(0,Math.min(255,128+(L-mean)*gain)); d[i*4]=d[i*4+1]=d[i*4+2]=L; d[i*4+3]=255; } x.putImageData(im,0,0); }catch(e){ return null; }

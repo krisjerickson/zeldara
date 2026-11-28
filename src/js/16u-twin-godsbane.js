@@ -81,7 +81,7 @@ setTimeout(function(){
     if(up)F.update=function(t,dt){ var r=up.apply(this,arguments); try{ ZTGB.fhTick(this,(dt||16)/1000); }catch(e){} return r; };
     if(ca)F._cast=function(){ try{ ZTGB.fhCast(this); }catch(e){} return ca.apply(this,arguments); }; }
   if(typeof ZLS!=='undefined'&&typeof ZLAST_SETS!=='undefined'){ var lp=ZLS.play; ZLS.play=function(ps,k){ if(k==='fh_cast'){ var both=typeof ZCUT!=='undefined'&&ZCUT.painted&&ZCUT.painted('pn_fh_cast_twins');
-      ZLAST_SETS.fh_cast=[[both?'pn_fh_cast_twins':'pn_fh_cast_{w}',both?'Godsbane — the two of you together, into the very centre, where the two lights meet.':'Godsbane — into the very centre, where the two lights meet.']]; } return lp.apply(this,arguments); }; }
+      ZLAST_SETS.fh_cast=[[both?'pn_fh_cast_twins':'pn_fh_cast_{w}',both?'Godsbane — the two of you together, into the very center, where the two lights meet.':'Godsbane — into the very center, where the two lights meet.']]; } return lp.apply(this,arguments); }; }
   // the first spirit freed: the chains fall away and the line of light (it plays before the realm's old disaster)
   if(typeof ZSAGA!=='undefined'){ var at=ZSAGA.afterTrace; ZSAGA.afterTrace=function(ws,s){ var ps=ws&&ws.playerState; if(ps&&(ps.spiritsFreed||[]).length>=1&&!ZTGB.seen(ps,'firstfree')&&ZSAGA.ready('firstfree')){ setTimeout(function(){ ZSAGA.play(ps,'firstfree',function(){ at.call(ZSAGA,ws,s); }); },900); return; }
       // the whole tattoo waits for the end (C3) — the 40th before the ending is told then

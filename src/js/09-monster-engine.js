@@ -9,7 +9,7 @@
 var MX_PROJ_BLOCK=(typeof SIGHT_BLOCK_TILES!=='undefined')?SIGHT_BLOCK_TILES:new Set([T.ROCK,T.LARGE_BOULDER,T.BUILDING_WALL,T.CLIFF,T.PROP,T.TREE]);   // = the shared sight rule (09-hero-core)
 var MON_BY_ID={}; (typeof MON_ROSTER!=='undefined'?MON_ROSTER:[]).forEach(function(R){ MON_BY_ID[R.id]=R; });
 var MX={ KITS:(typeof MON_KIT_SRC!=='undefined'?MON_KIT_SRC:{}), log:null,
-  // kit string: "move k=v | attack k=v | defence k=v"
+  // kit string: "move k=v | attack k=v | defense k=v"
   parse:function(s){ var parts=(s||'chase').split('|').map(function(t){ return t.trim(); }).filter(Boolean), out={move:null,atk:[],def:[]};
     parts.forEach(function(t,i){ var w=t.split(/\s+/), mod={name:w[0],p:{}}; w.slice(1).forEach(function(kv){ var q=kv.split('='); var v=q.length>1?q.slice(1).join('='):'1'; mod.p[q[0]]=isNaN(+v)?v:+v; });
       if(i===0&&MX.MOVE[mod.name])out.move=mod; else if(MX.ATK[mod.name])out.atk.push(mod); else if(MX.DEF[mod.name])out.def.push(mod); else if(MX.MOVE[mod.name])out.move=mod; });

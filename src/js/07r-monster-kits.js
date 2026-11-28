@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ MONSTER KITS — how each roster monster moves, attacks and defends.
-// ║ "move k=v | attack k=v | defence k=v"  (modules in 09-monster-engine)
+// ║ "move k=v | attack k=v | defense k=v"  (modules in 09-monster-engine)
 // ║ Monsters marked "reuse" keep their original game code (MON_LEGACY).
 // ═══════════════════════════════════════════════════════════════════════
 var MON_LEGACY={meadow_goblin:'goblin',barrow_skeleton:'skeleton',skeleton_archer:'skeleton',bog_serpent:'bog_serpent',mud_troll:'mud_troll',swamp_witch:'swamp_witch',

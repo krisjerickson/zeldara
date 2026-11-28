@@ -8,7 +8,7 @@
 // ║    you point at them; on a narrow (phone, upright) screen the logo sits above the buttons.
 // ║ Until the paintings are in, today's title shows (and switches over by itself once they arrive). Switch: ZT144.on.
 // ═══════════════════════════════════════════════════════════════════════
-var ZT144={ on:true, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_new', RET:'btn_01_ret', LIT:'btn_01_lit',
+var ZT144={ on:true, AUR:false, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_new', RET:'btn_01_ret', LIT:'btn_01_lit',
   ready:function(){ return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(ZT144.BG)&&ZScn.has(ZT144.LOGO)&&ZScn.has(ZT144.NEW)&&ZScn.has(ZT144.RET); },
   // where things go: {logo:{cx,cy,w}, btns:[{x,y,w,h}…]}
   layout:function(W,H,n){ var nar=W/H<1.2, L={};
@@ -27,7 +27,7 @@ var ZT144={ on:true, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_new', RET:'bt
   paint:function(sc,c,W,H,t){ var Z=ZScn, it=Z.META.items[ZT144.BG], s=Math.max(W/it[3],H/it[4]);
     c.clearRect(0,0,W,H); c.fillStyle='#05080c'; c.fillRect(0,0,W,H);
     var zb=Z.size(ZT144.BG,it[4]*s); Z.draw(c,ZT144.BG,W/2,H/2-zb.h/2+zb.ay,it[4]*s,{shadow:false});
-    ZT144.aurora(c,W,H,t);
+    if(ZT144.AUR)ZT144.aurora(c,W,H,t);      /* round 145 (Kris: "we need to take out the digital aurora"): off — the moving title comes as painted frames / a Flow clip (r145) */
     var v=c.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H*0.95); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,0.4)'); c.fillStyle=v; c.fillRect(0,0,W,H);
     var L=sc._t144L, lz=Z.META.items[ZT144.LOGO], lh=L.logo.w*lz[4]/lz[3], bob=Math.sin(t*0.8)*H*0.004;
     c.save(); c.shadowColor='rgba(111,227,245,0.35)'; c.shadowBlur=H*0.04; var zl=Z.size(ZT144.LOGO,lh); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh/2+zl.ay+bob,lh,{shadow:false}); c.restore();

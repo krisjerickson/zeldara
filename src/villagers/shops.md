@@ -24,7 +24,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 - Rolf: supplies the tavern's bread and argues about the crust.
 
 ## Talk
-- Welcome, welcome! I knead you to know you're my favourite customer.
+- Welcome, welcome! I knead you to know you're my favorite customer.
 - Fresh out of the oven! Like my jokes. Some say half-baked.
 - You look tired. Bread fixes tired. Bread fixes most things, except my puns.
 - Old Mother's bubbling nicely this morning. That's my starter. She's older than you. Be polite.
@@ -33,7 +33,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 - I've been up since the second hour. Bakers don't sleep, we just proof between batches.
 - Want to know a secret? The crust is where the love goes. The middle is where the butter goes.
 - A loaf a day keeps the trolls away. Probably. I've never tested it on a troll.
-- That's a honey-cake mould shaped like a fox. Never been used. Waiting for the right day.
+- That's a honey-cake mold shaped like a fox. Never been used. Waiting for the right day.
 - If you find any good grain out there, bring it home. I'll make it famous.
 - Everyone thinks I'm cheerful because I'm simple. I'm cheerful because someone has to be. It's a job. I'm good at it.
 - Smell that? That's cardamom. Morwen says it's medicinal. I say it's delicious. We're both right, but I'm righter.
@@ -55,7 +55,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 - The secret ingredient is always more butter. Don't tell Morwen, she'll write a footnote about it.
 - If you ever need cheering up, come stand near the ovens. It's impossible to be sad and warm at the same time.
 - Most mornings I bake one loaf too many. Habit. My mother always did. For guests, she said.
-- I like you. You come back. That's my favourite thing about people.
+- I like you. You come back. That's my favorite thing about people.
 - Bread rises, people rise, the sun rises. Everything good gets up eventually.
 - I once dropped a whole tray of rolls in the mud. Fed them to Hana's goats. The goats wrote me a thank-you note. Bleated it, anyway.
 - Tell me about where you've been. I can't travel — the dough won't let me — so I travel by listening.
@@ -116,7 +116,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 - Pell says my apron is a crime against cloth. I said it's a crime against flour, actually, mostly.
 - Your twin reads in the library all day and forgets to eat. I send up a bun at noon. It always comes back as crumbs and a thank-you note.
 - Runa told me the bakery was here before the village. I asked her how she knew. She said, "smell it, child". Fair.
-- Garrick asks me never to bake anything shaped like a chain. Odd request. I've honoured it.
+- Garrick asks me never to bake anything shaped like a chain. Odd request. I've honored it.
 - Iva says my honey looks like amber. I said that's why it's so expensive. She didn't laugh. She never laughs. She smiles at stones instead.
 - Corr bought a heart-shaped bun last week. For "a friend". The friend lives in a lighthouse. Everyone knows.
 - Old Nell says she once caught a fish that tasted like my rye. I've decided that's a compliment.
@@ -140,7 +140,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 - Every spirit you free from the marsh — I listen for a name. I don't know which name I'm listening for. That's a lie. I do.
 - Fernheim folk crossing the bridge to buy bread. Bread! From me! I gave the first ones theirs for free. Don't tell Tilda.
 - If you find snow-honey or ember-salt out there, bring them to me. Old Mother's starting to sulk.
-- The marsh air must be good for you. You've got colour in your cheeks. Or mud. Either way, healthy.
+- The marsh air must be good for you. You've got color in your cheeks. Or mud. Either way, healthy.
 - A Fernheim woman tasted my rye and said it tasted like her grandmother's. I had to go and stand in the back for a while.
 
 ## Stage 3
@@ -182,7 +182,7 @@ home: the apothecary
 pick: The Serkland alchemist
 voice: Grand, precise and theatrical; every potion is a poem and every sale a lecture with footnotes. Warmer than she lets on, and haunted by one book.
 ## Backstory
-Morwen was born in a harbour town in the far north of Runeheim and went south at seventeen as a clerk on a trading ship. In Serkland, beyond the sea, she found the man who became her teacher: Zahir, called the Silver-Tongued, an alchemist and trader in rare things who could sell salt to the sea. He taught her distillation, the poetry of measures and the habit of footnotes. Forty years ago she came north with him on his last great caravan, guarded by a young Varangian named Brask.
+Morwen was born in a harbor town in the far north of Runeheim and went south at seventeen as a clerk on a trading ship. In Serkland, beyond the sea, she found the man who became her teacher: Zahir, called the Silver-Tongued, an alchemist and trader in rare things who could sell salt to the sea. He taught her distillation, the poetry of measures and the habit of footnotes. Forty years ago she came north with him on his last great caravan, guarded by a young Varangian named Brask.
 
 Zahir traded in more than herbs. In his locked books Morwen once read a song — a binding-song, a verse for chaining a thing that wants to rise. He told her it was "only an old curiosity" and sold it, she believes, to buyers who paid in strange red gold. Four years later the gate shut, the Ash Night came, and Zahir sailed south with the last ship before the walls went up. Morwen stayed. She has never been certain whether she stayed to help, or to hide from what she had read.
 
@@ -215,7 +215,7 @@ She opened the apothecary, became the village's only healer of note and its most
 - Mana is a river. Drink from it too fast and you'll be dry when you need it most.
 - I keep my teacher's scales. They're too fine for anything I make. I keep them anyway.
 - There's an old book I read once in Serkland. I wish I hadn't. That's all I'll say about it today.
-- Never trust a potion that's the colour of a sunset. Sunsets are lovely. Potions shouldn't be.
+- Never trust a potion that's the color of a sunset. Sunsets are lovely. Potions shouldn't be.
 - I write footnotes in my sleep. Brask says I mutter "see appendix" at dawn.
 - Rare herbs are like rare people. Hard to find, harder to keep, and they ruin if you crowd them.
 - You've come back from the wild with burns, cuts and a very bad smell. I can fix two of those.
@@ -231,7 +231,7 @@ She opened the apothecary, became the village's only healer of note and its most
 - The trick to grand speeches is a small audience. You are the perfect size.
 - Herbs from the wild — bring them to me. Even the ones that bite. Especially the ones that bite.
 - When I was young I wanted to be mysterious. Now I simply forget things, and people think it's mysterious.
-- I've labelled everything twice. Once in Norse, once in the old Serkland script, so the thieves need a degree.
+- I've labeled everything twice. Once in Norse, once in the old Serkland script, so the thieves need a degree.
 - You're braver than you are careful. Here: a potion for each.
 - Steam rises, bubbles burst, potions settle. Be a potion today. Settle.
 - I came for one season and stayed forty years. The village has that effect. Like a sticky jar.
@@ -242,7 +242,7 @@ She opened the apothecary, became the village's only healer of note and its most
 - Welcome to the apothecary! Mind the steam, the jars and your manners.
 - Potions, tonics, draughts and remedies — each one tested, mostly on willing volunteers.
 - A health potion, a mana tonic and a footnote. The footnote is free.
-- Ah, a customer with gold. My favourite kind of customer.
+- Ah, a customer with gold. My favorite kind of customer.
 - Buying? Excellent. Selling? I'll consider it. Lecturing? Always, for free.
 - This one heals. This one restores mana. This one makes your eyebrows grow. Please don't mix them up.
 - Prices are fixed. Wisdom is extra. Sympathy is not available.
@@ -250,7 +250,7 @@ She opened the apothecary, became the village's only healer of note and its most
 - Take two. One for the fight and one for the fight after the fight.
 - I'll throw in a lecture on dosage. No? Your loss. Your considerable loss.
 - Bring me rare roots and I'll make you rare things. Fair is fair.
-- Everything here has been brewed, labelled, footnoted and judged.
+- Everything here has been brewed, labeled, footnoted and judged.
 - You look pale. That's either poor health or poor sleep. I sell for both.
 - Mind that shelf. It's older than the village and twice as cranky.
 - A good choice. A brave choice. A slightly reckless choice. All three, actually.
@@ -328,7 +328,7 @@ She opened the apothecary, became the village's only healer of note and its most
 - I dreamed of a forge that sang. I woke with soot on my pillow. Curious.
 - The Sovereign staff is ready when you are. The price is still terrible. I'm still sorry. I'm not lowering it.
 - If you meet whatever sits at the heart of the fire, don't listen to its verses. Listen to your own.
-- I've labelled every bottle you'll need for the hot lands. In order. With footnotes. Go.
+- I've labeled every bottle you'll need for the hot lands. In order. With footnotes. Go.
 
 ## Stage 5
 - The gods walk the Green and buy from my shelves. One asked for something for his ravens. I gave him seed cake.
@@ -351,12 +351,12 @@ voice: Blunt, quick and insulting in the friendliest possible way; she has never
 ## Backstory
 Tilda took over the general shop from her father at nineteen and has run it with an iron ledger and an iron tongue ever since. She calls every customer "you" — not "dear", not "friend", just "you" — and has been known to refuse to sell a rope to someone because "you'll hang yourself with it, you idiot". She is, everyone agrees, the most honest person in the village. Her prices are fair. Her opinions are not.
 
-Twenty-eight years ago, on the evening of the Ash Night, a tall Cinderheimer in a grey cloak bought three days' supplies on credit and left her an iron key as surety: "I'll be back for it in a week." The Ember Wall rose that night. He never came back. Tilda has kept the key on a nail behind the counter all this time, partly out of principle — he still owes her eleven silver — and partly because she cannot bring herself to throw away the last thing a Cinderheimer ever gave anyone.
+Twenty-eight years ago, on the evening of the Ash Night, a tall Cinderheimer in a gray cloak bought three days' supplies on credit and left her an iron key as surety: "I'll be back for it in a week." The Ember Wall rose that night. He never came back. Tilda has kept the key on a nail behind the counter all this time, partly out of principle — he still owes her eleven silver — and partly because she cannot bring herself to throw away the last thing a Cinderheimer ever gave anyone.
 
 She never married. "Never met a man who could count." She keeps a list in the back of her ledger titled REGULARS. It has been empty for twenty years, since the last old trapper died.
 ## In the Saga
 - The general shop: supplies and ammunition all game.
-- Her arc: rude to you → grudging respect when you bring something rare → the merchants' rivalry with Benno → the mystery key opens something in Cinderheim (side quest) → after the end she writes your name on the REGULARS list, her highest honour.
+- Her arc: rude to you → grudging respect when you bring something rare → the merchants' rivalry with Benno → the mystery key opens something in Cinderheim (side quest) → after the end she writes your name on the REGULARS list, her highest honor.
 ## Ties
 - Benno: who is the village's best merchant? (She is. Ask her.)
 - Morwen: the only villager who can out-talk her; Tilda pretends to hate her and lends her the good scales.
@@ -376,7 +376,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 - Most honest shop in Runeheim. Ask anyone. Then ask them why they're limping. It's not my fault.
 - You're scruffier every time you come back. Adventure looks terrible on you. Keep doing it.
 - That key on the nail? Not for sale. Not for anything. Stop looking at it.
-- A tall man in a grey cloak bought three days of supplies on credit the night the sky went red. He left that key. He'll be back. Twenty-eight years. Any day now.
+- A tall man in a gray cloak bought three days of supplies on credit the night the sky went red. He left that key. He'll be back. Twenty-eight years. Any day now.
 - Twenty-eight years I've run this shop through the bad times. The prices never changed. That's called principles.
 - Stop leaning on the counter. It's old. Like my patience.
 - You've stopped walking like a goose. Good for you. Buy something.
@@ -427,7 +427,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 - Hana pays in goat's cheese. I accept. It's excellent cheese. Don't tell her I said so.
 - Iva asked me to stock velvet gem pouches. I said gems don't need pouches. She looked at me like I'd kicked a cat.
 - Your twin reads the labels on everything I sell. Out loud. With corrections.
-- Brask polishes his armour in my doorway because "the light is better". It isn't. He just likes talking.
+- Brask polishes his armor in my doorway because "the light is better". It isn't. He just likes talking.
 
 ## Stage 1
 - Hunters back on the Gildenmark roads. They buy arrows like they eat bread. I'm doubling the order.
@@ -438,7 +438,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 - You've stopped asking where things are. You've learned my shelves. That's almost loyalty.
 
 ## Stage 2
-- Travellers over the bridge now. Rude ones, mostly. I like them. They don't haggle, they just complain.
+- Travelers over the bridge now. Rude ones, mostly. I like them. They don't haggle, they just complain.
 - Fernheim boots, waterproof. Well — water-resistant. Well — they get wet slower.
 - A man from the marsh tried to pay me in frogs. I took the frogs. Business is business.
 - Benno's selling Fernheim rye and calling it "the trade of the year". It's bread, Benno.
@@ -456,7 +456,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 ## Stage 4
 - Fire-cloth for Cinderheim. Doesn't burn. Smells like a wet dog when warm. Fair trade.
 - If you die out there, who'll buy my overpriced lantern? Exactly. Come back.
-- Take the key. The grey-cloak man's key. If his lock's still standing, open it. Then come and tell me what was worth twenty-eight years.
+- Take the key. The gray-cloak man's key. If his lock's still standing, open it. Then come and tell me what was worth twenty-eight years.
 - I'm not worried. I've reorganised the whole shop twice this week for no reason. That's different.
 - Everyone's buying supplies for the hot lands and nobody's paying on credit. Except you. You get credit. Don't make me regret it.
 - I've put your name on a little board behind the counter. It doesn't mean anything. Ignore it.
@@ -464,7 +464,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 ## Stage 5
 - The gods shop here now. One of them tried the "I'm a god" discount. There's no such discount.
 - I wrote your name on the REGULARS board. In ink. Permanent. Congratulations, you're a regular.
-- Fine. FINE. You're my favourite customer. Tell anyone and I'll deny it.
+- Fine. FINE. You're my favorite customer. Tell anyone and I'll deny it.
 - The key's off the nail. First time in twenty-eight years I've looked at a bare nail. Strange. Good strange.
 - Little ones come in now asking for sweets. I don't sell sweets. I've started selling sweets.
 - I said please yesterday. By accident. To Benno. We've both agreed to never mention it.
@@ -505,7 +505,7 @@ He hunts forgeries the way other men hunt deer: fake Cragland steel, false gold,
 - Some trader tried to sell me "dragon steel" yesterday. It was a painted horseshoe. I keep it to remind me.
 - Keep your edge oiled and your mouth shut. Both last longer.
 - I don't talk much. The hammer does it for me.
-- Your armour's got a dent shaped like a goblin's head. Souvenir, or warning?
+- Your armor's got a dent shaped like a goblin's head. Souvenir, or warning?
 - The forge is the warmest place in the village. Sit. Don't touch. Get warm.
 - I walked out of Cragland with a hammer and an anvil-horn. Everything else I've made since.
 - Metal remembers every blow. So do I.
@@ -558,10 +558,10 @@ He hunts forgeries the way other men hunt deer: fake Cragland steel, false gold,
 - You hit harder than when you started. I can tell from the dents. In the monsters, I mean.
 
 ## Stage 2
-- Bog-iron from the islands — ugly as sin, strong as stubbornness. My favourite kind of metal.
+- Bog-iron from the islands — ugly as sin, strong as stubbornness. My favorite kind of metal.
 - Someone in Fernheim is stamping my mark on bad swords. When I find them, I'll stamp them on the forehead.
 - Fernheim smiths quench in marsh water. Gives the steel a green shine. Weak, though. Pretty and weak.
-- Your armour's holding. Good. I'll make it hold better.
+- Your armor's holding. Good. I'll make it hold better.
 - Fernheim swords bend if you look at them sideways. Don't look at them sideways.
 
 ## Stage 3
@@ -594,17 +594,17 @@ key: brask
 who: Sergeant Brask
 meets: 18
 age: 63
-home: the armoury
+home: the armory
 pick: The homesick Varangian
 voice: Formal, booming and sentimental; salutes everyone, compares everything to Miklagard (unfavourably), and sings in his mother tongue while he polishes.
 ## Backstory
 Brask was born in the cold north of a far country and went south as a young man to join the Varangian guard of the Emperor in Miklagard, the Great City, where the domes are gold and the bread is better. At twenty-three he took leave to guard a caravan north — Zahir the Silver-Tongued, his young apprentice Morwen, and forty mules of rare goods — "a three-month job". It was forty years ago.
 
-Four years after he arrived, the realms closed. The ships stopped. Brask stayed, because Oswin needed someone who knew which end of a spear went where, and because the village needed a wall-guard who could stand still for nine hours. He became the armourer and the village's sergeant of a militia that has never had more than six members. He still keeps his Varangian guard's red cloak folded in a cedar chest, and once a year he puts it on and salutes south.
+Four years after he arrived, the realms closed. The ships stopped. Brask stayed, because Oswin needed someone who knew which end of a spear went where, and because the village needed a wall-guard who could stand still for nine hours. He became the armorer and the village's sergeant of a militia that has never had more than six members. He still keeps his Varangian guard's red cloak folded in a cedar chest, and once a year he puts it on and salutes south.
 
-He writes a letter to the Emperor's guard every winter, reporting on the village's defences in loving detail. He has never been able to send one. There are thirty-five of them in the chest. He is not sure the Emperor he served is still alive. He is sure the bread is still better.
+He writes a letter to the Emperor's guard every winter, reporting on the village's defenses in loving detail. He has never been able to send one. There are thirty-five of them in the chest. He is not sure the Emperor he served is still alive. He is sure the bread is still better.
 ## In the Saga
-- The armoury: armour all game.
+- The armory: armor all game.
 - A Letter to Miklagard: give his letter to Captain Vela, whose ships go south "with the next good wind".
 - After the end, with the sea roads open, he must choose: go home, or stay home.
 ## Ties
@@ -614,17 +614,17 @@ He writes a letter to the Emperor's guard every winter, reporting on the village
 - Corr: Brask trained him; despairs of his poems.
 
 ## Talk
-- Armour! Good armour. Not as good as in Miklagard, where the armour polishes itself, but good.
+- Armor! Good armor. Not as good as in Miklagard, where the armor polishes itself, but good.
 - Stand straight, recruit! Not you — the shield. Shields slouch if you let them.
 - In Miklagard the guards wear gold. Here I wear wool. Wool is warmer. Gold is shinier. I miss shiny.
 - A three-month job, they said. Guard a caravan north. That was forty years ago. Long three months.
 - The Emperor's guard can stand still for nine hours. I stood the village wall for nine years. I am very good at standing.
-- Good armour is like a good friend: heavy, loyal, and it creaks when you hug it.
+- Good armor is like a good friend: heavy, loyal, and it creaks when you hug it.
 - A shield wall is just friends standing close on purpose. Remember that.
 - I salute everyone. It is polite, and it keeps the arm limber.
-- In my country we have a song for polishing armour. It has forty verses. I know thirty-nine.
+- In my country we have a song for polishing armor. It has forty verses. I know thirty-nine.
 - The domes in the Great City are gold. The bread is better. The baths are warm. I say this daily so I do not forget.
-- Never let them see your back unless it's armoured. Never let them see your front unless it's smiling.
+- Never let them see your back unless it's armored. Never let them see your front unless it's smiling.
 - I am the sergeant of a militia that has never once mustered. It is the best-drilled militia that has never mustered.
 - The red cloak in my chest? Ceremonial. From the Guard. I'll wear it when I go home. Or never. One of those.
 - A soldier's first duty is to come back. Second duty: bring back the others. Third: polish everything.
@@ -634,13 +634,13 @@ He writes a letter to the Emperor's guard every winter, reporting on the village
 - Shine your boots and the world shines back. Mostly at your boots.
 
 ## Shop
-- Welcome to the armoury! Everything here has been tested. On me. Mostly in a good way.
+- Welcome to the armory! Everything here has been tested. On me. Mostly in a good way.
 - This helm will stop an arrow. That helm will stop two. That one stopped a cow once. Long story.
 - Leather for speed, mail for nerve, plate for people who've given up on running.
 - Try it on! Walk around! Fall over! If you fall over, it's too heavy.
 - A fine choice. The Emperor would approve. The Emperor approves of very little.
 - I'll fit it for you myself. Hold still. Breathe in. Breathe out. Don't breathe like that.
-- Armour doesn't make you brave. It makes being brave less painful.
+- Armor doesn't make you brave. It makes being brave less painful.
 - Polished, oiled and ready. Like me, on a good morning.
 
 ## Bark
@@ -671,17 +671,17 @@ He writes a letter to the Emperor's guard every winter, reporting on the village
 ## Stage 3
 - Cragland reminds me of the mountains outside Miklagard. Colder. Fewer emperors.
 - My mother's fig cakes. I dream of them. There are no figs here. I tried with turnips. Tob is offended.
-- Corr has written a poem about my armour. It rhymes "breastplate" with "best state". I am deeply moved and deeply ashamed.
+- Corr has written a poem about my armor. It rhymes "breastplate" with "best state". I am deeply moved and deeply ashamed.
 
 ## Stage 4
 - Captain Vela's sky-ships fly south, they say. I have written a letter. Forty years of news. Would she carry it? Would you ask her?
 - The Varangians fought fire with fire. It went badly. Fight fire with water. And patience. And water.
-- When you come back from the fire lands, I will polish your armour myself. Proudest job I'll have had all year.
+- When you come back from the fire lands, I will polish your armor myself. Proudest job I'll have had all year.
 - I have put on the red cloak. Just to look. Pell nearly fainted. Then I put it back. Not yet.
 
 ## Stage 5
 - The sea roads are open. I could go home. I keep finding reasons to stay. The reasons have names. And bread.
-- I told my mother I guard a village where gods buy armour. She'll think I've had too much mead. She'll be half right.
+- I told my mother I guard a village where gods buy armor. She'll think I've had too much mead. She'll be half right.
 - A soldier's job is to make peace boring. Look at this village. Wonderfully boring. My finest work.
 - I wore the red cloak at the feast. Pell cried. I may have cried. It was very good cloth.
 
@@ -752,7 +752,7 @@ He brews Skald's Mead from honey, berries and salt, and claims it is the mead of
 - Brask sings in his mother tongue after the second mead. Nobody knows the words. Everyone joins in.
 
 ## Stage 1
-- Hunters back from the Gildenmark roads! Thirsty hunters! My favourite kind!
+- Hunters back from the Gildenmark roads! Thirsty hunters! My favorite kind!
 - A spirit on the Green asked for a cup of mead. I gave it one. It didn't drink. It smiled. Strange night.
 
 ## Stage 2
@@ -777,23 +777,23 @@ key: iva
 who: Iva the Jeweler
 meets: 11
 age: 52
-home: the jeweller's
+home: the jeweler's
 pick: The gem whisperer
 voice: Soft, precise and a little dreamy; talks to stones as if they were shy animals, and hears more than she says.
 ## Backstory
-Iva's mother Jorunn was a dyer who could match any blue in Runeheim, and Iva grew up among vats of woad and cloth the colour of the old rune-light. She found she could do the same with stones: hold a gem up to her ear, she says, and it tells you where it was cut and whether it was cut kindly. People laugh. Then she tells them which mine their grandmother's ring came from, and they stop laughing.
+Iva's mother Jorunn was a dyer who could match any blue in Runeheim, and Iva grew up among vats of woad and cloth the color of the old rune-light. She found she could do the same with stones: hold a gem up to her ear, she says, and it tells you where it was cut and whether it was cut kindly. People laugh. Then she tells them which mine their grandmother's ring came from, and they stop laughing.
 
 When Iva was sixteen the gate shut, and something changed in the stones. Gems went dull all over Runeheim. Rings that had glittered for generations looked like river pebbles. Her mother said even the blue had gone out of the dye. Jorunn died in the Long Quiet, and Iva kept the shop open with whatever came in — mostly mourning rings, mostly dull.
 
 Then, sixteen years ago, she held a dull sapphire near a cradle in Runa's house and it flickered. She has never told anyone this, because she has no idea what it means. She keeps that sapphire in a box lined with her mother's last blue cloth. When the twin you play comes in for the first time, every stone in the shop wakes up.
 ## In the Saga
-- The jeweller: gems and rings.
+- The jeweler: gems and rings.
 - The Hoard riddle: "Where the river-wall broke, beside the first stone, look under the moss."
 - Gems and runestones light for the twins — she sees it more clearly than anyone, and keeps the secret that she doesn't understand.
 - Her mother Jorunn is one of the forty spirits (Gildenmark dyer: "Blue. Every rune in the old days was this blue. Like your eyes, they say.").
 ## Ties
 - Coral: sells her "beach silver"; Iva knows exactly which beaches.
-- Pell: they argue about colours with real passion.
+- Pell: they argue about colors with real passion.
 - Oswin: told him his old ring is glass — "sentimental glass".
 - Sólveig: the two of them can sit in silence for an hour, listening to glass and stone.
 
@@ -803,7 +803,7 @@ Then, sixteen years ago, she held a dull sapphire near a cradle in Runa's house 
 - Gems listen when you speak kindly. That's why I never let Rolf in the shop.
 - Your ring is singing off-key. Shall I tune it?
 - Hold a stone to your ear. It'll tell you where it was cut, and whether it was cut kindly.
-- My mother Jorunn could match any blue in Runeheim. I grew up among vats of woad and cloth the colour of rune-light.
+- My mother Jorunn could match any blue in Runeheim. I grew up among vats of woad and cloth the color of rune-light.
 - When the gate shut, the gems went dull. All of them. Rings that had glittered for generations looked like river pebbles.
 - A gem cut wrong cries for a week. A gem cut right sings for a hundred years.
 - This opal has seen a storm. You can see it inside, if you look long enough.
@@ -830,7 +830,7 @@ Then, sixteen years ago, she held a dull sapphire near a cradle in Runa's house 
 
 ## Gossip
 - Coral sells me "beach silver". I know exactly which beaches. I haven't told. I like her.
-- Pell and I argue about colours. Real arguments. Shouting about teal. He's wrong about teal.
+- Pell and I argue about colors. Real arguments. Shouting about teal. He's wrong about teal.
 - Oswin's old ring is glass. Sentimental glass. I told him. He wears it anyway. That's the best kind of gem.
 - Sólveig and I sit in silence for an hour, listening to glass and stone. Best hour of my week.
 
@@ -868,7 +868,7 @@ Hana and her brother Ketil grew up herding goats and horses in the hills above t
 
 In the second winter of the Quiet, Ketil died of a fall in the hills. The goats, Hana says, would not stop crying for a week. Then, fourteen winters later, two babes came out of Mirror Lake, and the village had no mothers and no milk. Hana walked up the hill, milked Ketil's goats, and fed them both, every two hours, for a year. She has never said one sentimental word about it. "The goats did it. I held the bucket."
 
-These days she keeps a few mounts and a great many opinions, all of which she attributes to Bramble, a bad-tempered old grey mare with a long memory. She remembers the Ravens' four riderless horses coming home from the Emberford, and so, she says, does Bramble. Ketil is one of the forty spirits: "When I died the goats wouldn't stop crying. Funny — goats raised you."
+These days she keeps a few mounts and a great many opinions, all of which she attributes to Bramble, a bad-tempered old gray mare with a long memory. She remembers the Ravens' four riderless horses coming home from the Emberford, and so, she says, does Bramble. Ketil is one of the forty spirits: "When I died the goats wouldn't stop crying. Funny — goats raised you."
 ## In the Saga
 - The stables: horses and mounts.
 - The Foal side quest.
@@ -948,7 +948,7 @@ voice: Withering, theatrical and exact; judges every outfit in the village and i
 ## Backstory
 Pell was twelve when old Asa the weaver took him in as an apprentice, the only boy in the village who wanted to learn. Asa wove the finest cloth in Gildenmark, and she was weaving birth-shawls — little white ones with blue runes along the hem — the year the gate shut. She kept weaving them. Twenty of them, for children who never came. She was buried in one.
 
-Pell inherited her loom, her shears, her eye and none of her patience. He decided that if Runeheim had to be grey and grieving, it would at least be well-dressed, and he has spent thirty years trying to stop the village from looking like a pile of wet sacks. He fails. He keeps trying. He has opinions about Oswin's cloak (a tragedy), Brask's red one (magnificent, wasted in a chest), and the hero's moss-green cape (promising; badly hemmed).
+Pell inherited her loom, her shears, her eye and none of her patience. He decided that if Runeheim had to be gray and grieving, it would at least be well-dressed, and he has spent thirty years trying to stop the village from looking like a pile of wet sacks. He fails. He keeps trying. He has opinions about Oswin's cloak (a tragedy), Brask's red one (magnificent, wasted in a chest), and the hero's moss-green cape (promising; badly hemmed).
 
 He talks about Miklagard silk the way other men talk about first love. He has never touched any. He kept one of Asa's twenty shawls, folded in tissue, and has never shown it to anyone. Asa is one of the forty spirits: "I wove twenty birth-shawls that no child ever wore. I was buried in one."
 ## In the Saga
@@ -956,23 +956,23 @@ He talks about Miklagard silk the way other men talk about first love. He has ne
 - The Skysilk side quest (and the silk cape).
 ## Ties
 - Brask: wants that red cloak out of the chest and onto Brask.
-- Iva: colour arguments of real ferocity.
+- Iva: color arguments of real ferocity.
 - Tilda: they disagree about everything, especially Tilda.
 - Vela: the only person in Runeheim whose coat he approves of.
 
 ## Talk
 - That cape is a cry for help. I hear it. I'm helping.
-- Wool, again? Darling, there are other fabrics. There are COLOURS.
+- Wool, again? Darling, there are other fabrics. There are COLORS.
 - A hero should be seen. Preferably in something that doesn't look like a sack.
 - Your tunic's torn. Your belt's too low. Your cape's… brave. Let me help.
-- Mud is a colour, not a lifestyle.
+- Mud is a color, not a lifestyle.
 - Old Asa taught me to weave. She had the finest eye in Gildenmark and no patience for fools. I inherited one of those.
-- If the world must be grey and grieving, it will at least be well-dressed.
+- If the world must be gray and grieving, it will at least be well-dressed.
 - Thirty years trying to stop this village looking like a pile of wet sacks. I fail. I keep trying.
 - (He sighs.) Stand still. Arms out. Don't breathe.
 - Hem, cuff, collar, shame. In that order.
 - Every outfit tells a story. Yours is a tragedy in three acts.
-- Colour is courage you can wear.
+- Color is courage you can wear.
 - I've measured everyone in the village. I know things. Mostly about inseams.
 - A good coat outlives its owner. Asa's still keeps me warm.
 - Your boots and your belt are arguing. I can hear it from here.
@@ -981,7 +981,7 @@ He talks about Miklagard silk the way other men talk about first love. He has ne
 
 ## Shop
 - Cloaks, tunics, gloves, regrets. I only sell the first three.
-- That colour does nothing for you. This colour does everything. Buy this colour.
+- That color does nothing for you. This color does everything. Buy this color.
 - Tailored, lined, pressed and judged.
 - Skysilk! If you ever find it, bring it to me. I'll make you something the sky will envy.
 
@@ -989,7 +989,7 @@ He talks about Miklagard silk the way other men talk about first love. He has ne
 - (He sighs.)
 - That cape…
 - Stand up straight, darling.
-- Colour!
+- Color!
 - Oh no. No, no, no.
 
 ## Gossip
@@ -999,14 +999,14 @@ He talks about Miklagard silk the way other men talk about first love. He has ne
 - Captain Vela's coat is the only coat in Runeheim I approve of. I've told her. She narrated it.
 
 ## Stage 1
-- People are buying travelling cloaks again. Ugly ones, but still. Travel! Movement! Style, next.
+- People are buying traveling cloaks again. Ugly ones, but still. Travel! Movement! Style, next.
 
 ## Stage 2
 - Fernheim green is the new everything. Marsh-silk! It even smells faintly of lily.
 - I made Bram a tunic. He said the seams were out by a hair. They were. I hate that man.
 
 ## Stage 3
-- Cragland grey with a touch of sky-blue. Rugged but thoughtful. Like you, almost.
+- Cragland gray with a touch of sky-blue. Rugged but thoughtful. Like you, almost.
 - Mountain wool! Itchy, warm and stubborn. Perfect for heroes.
 
 ## Stage 4

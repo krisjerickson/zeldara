@@ -14,7 +14,7 @@ var INTERIOR_THEMES={
   shop:      {name:'The General Shop',   npc:'npc_shop',      wall:'plaster',floor:'planks',wallA:'#d8c49a',wallB:'#b89c6c',trim:'#6a4a2a',floorA:'#a87a4a',floorB:'#7a5430',light:'#ffe0a0',rug:'#3a7a8a',rug2:'#e8c060',
     blurb:'Shelves stacked with jars, tins and bolts of rope, crates and grain sacks on the floor and a counter with brass scales. Tilda keeps shop behind the counter.'},
   house:     {name:'Your Home',          npc:null,            wall:'plaster',floor:'planks',wallA:'#e8dcc0',wallB:'#c8b890',trim:'#7a5a3a',floorA:'#b88a5a',floorB:'#8a643a',light:'#ffd8a0',rug:'#4a6aa8',rug2:'#e8d8a0',
-    blurb:'A cosy cottage room: a quilted bed, a warm hearth, a small table set for one, a bookshelf and a travel chest. Rest in the bed for free.'},
+    blurb:'A cozy cottage room: a quilted bed, a warm hearth, a small table set for one, a bookshelf and a travel chest. Rest in the bed for free.'},
   forge:     {name:'The Forge',          npc:'npc_forge',     wall:'stone', floor:'flag',  wallA:'#4a403a',wallB:'#302a26',trim:'#2a2220',floorA:'#4e4640',floorB:'#302a26',light:'#ff9040',rug:null,
     blurb:'Blackened stone, a roaring hearth with glowing coals, the great anvil, a quench barrel, tool and weapon racks and a coal heap. Garrick hammers at the anvil.'},
   guild:     {name:'The Adventurers\' Guild', npc:'npc_guild', wall:'panel', floor:'herring',wallA:'#4a5a3a',wallB:'#34402a',trim:'#c8a050',floorA:'#9a7048',floorB:'#6a4a2a',light:'#ffd890',rug:'#2a4a2a',rug2:'#c8a050',
@@ -24,7 +24,7 @@ var INTERIOR_THEMES={
   stables:   {name:'The Stables',        npc:'npc_stables',   wall:'boards',floor:'straw', wallA:'#8a6a44',wallB:'#6a4e30',trim:'#4a3420',floorA:'#c8a860',floorB:'#a88a44',light:'#ffe0a0',rug:null,
     blurb:'Timber stalls with horses looking out, hay bales, saddles on their rack, a water trough and a pitchfork. Hana tends the horses.'},
   armory:    {name:'The Armory',         npc:'npc_armory',    wall:'stone', floor:'flag',  wallA:'#7a8088',wallB:'#565c64',trim:'#3a5a8a',floorA:'#80848a',floorB:'#5a5e64',light:'#dfe8ff',rug:'#3a5a8a',rug2:'#c8ccd4',
-    blurb:'Grey stone and blue banners: racks of swords and spears, armour stands, a wall of shields and a training dummy. Sergeant Brask stands at the counter.'},
+    blurb:'Gray stone and blue banners: racks of swords and spears, armor stands, a wall of shields and a training dummy. Sergeant Brask stands at the counter.'},
   clothing:  {name:'The Tailor',         npc:'npc_clothing',  wall:'stripes',floor:'planks',wallA:'#e8c8d0',wallB:'#d0a8b8',trim:'#8a5a7a',floorA:'#c8a078',floorB:'#9a7654',light:'#fff0e0',rug:'#8a4a7a',rug2:'#f0d8a0',
     blurb:'Striped wallpaper, bolts of cloth on the shelves, mannequins in new outfits, a tall mirror and a sewing table with shears. Pell measures at the table.'},
   jeweler:   {name:'The Jeweler',        npc:'npc_jeweler',   wall:'velvet',floor:'marble',wallA:'#4a2a5a',wallB:'#2e1a3a',trim:'#e0b840',floorA:'#e8e0d8',floorB:'#b8b0c0',light:'#e8d8ff',rug:'#6a2a4a',rug2:'#e0b840',
@@ -228,7 +228,7 @@ function buildInterior(type){ if(/^ham_/.test(type)&&typeof ZHAM!=='undefined'&&
   var P={wood:type==='forge'||type==='armory'?'#5a3a24':type==='jeweler'?'#4a2a3a':shade(T.floorB,-0.05),trim:T.trim};
   var Zi=_scn();
   if(Zi){ var ftx={planks:'tx_f_planks',herring:'tx_f_herring',flag:'tx_f_flag',marble:'tx_f_marble',tiles:'tx_f_tiles',straw:'tx_f_straw'}[T.floor], wtx={panel:'tx_w_panel',plaster:'tx_w_plaster',stone:'tx_w_stone',boards:'tx_w_boards',stripes:'tx_w_stripes'}[T.wall], WL=LT*2, FW=W*LT, FH=H*LT;
-    // painted floor and back wall (round 31): the room's own colours with the texture's marks; the wall's foot shadow and the side shadows are drawn again over the floor
+    // painted floor and back wall (round 31): the room's own colors with the texture's marks; the wall's foot shadow and the side shadows are drawn again over the floor
     if(ftx)Zi.floor(m,ftx,LT,WL,FW-2*LT,FH-WL-LT,{col:T.floorA,px:96,after:function(g,w,h){ g.fillStyle=_iGrad(g,0,0,0,14,'rgba(0,0,0,.35)','rgba(0,0,0,0)'); g.fillRect(0,0,w,14); g.fillStyle=_iGrad(g,0,0,12,0,'rgba(0,0,0,.3)','rgba(0,0,0,0)'); g.fillRect(0,0,12,h); g.fillStyle=_iGrad(g,w,0,w-12,0,'rgba(0,0,0,.3)','rgba(0,0,0,0)'); g.fillRect(w-12,0,12,h); }});
     if(wtx)Zi.floor(m,wtx,LT,0,FW-2*LT,WL-17,{col:T.wallA,px:64}); }
   (L.deco||[]).forEach(function(d){ var f=INT_WALLDECO[d[0]]; if(Zi&&_intWallPainted(Zi,m,d))return; if(f)f(ctx,d[1]*LT,d[2]*LT,T,d[3]); });

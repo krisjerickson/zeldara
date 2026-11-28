@@ -12,7 +12,7 @@ I won't sell you rope if you look like you'll do something stupid with it. You l
 Most honest shop in Runeheim. Ask anyone. Then ask them why they're limping. It's not my fault.
 You're scruffier every time you come back. Adventure looks terrible on you. Keep doing it.
 That key on the nail? Not for sale. Not for anything. Stop looking at it.
-A tall man in a grey cloak bought three days of supplies on credit the night the sky went red. He left that key. He'll be back. Twenty-eight years. Any day now.
+A tall man in a gray cloak bought three days of supplies on credit the night the sky went red. He left that key. He'll be back. Twenty-eight years. Any day now.
 Twenty-eight years I've run this shop through the bad times. The prices never changed. That's called principles.
 Stop leaning on the counter. It's old. Like my patience.
 You've stopped walking like a goose. Good for you. Buy something.
@@ -60,7 +60,7 @@ Sister Mael's patients come in for bandages looking cheerful. That woman's frigh
 Hana pays in goat's cheese. I accept. It's excellent cheese. Don't tell her I said so.
 Iva asked me to stock velvet gem pouches. I said gems don't need pouches. She looked at me like I'd kicked a cat.
 Your twin reads the labels on everything I sell. Out loud. With corrections.
-Brask polishes his armour in my doorway because "the light is better". It isn't. He just likes talking.
+Brask polishes his armor in my doorway because "the light is better". It isn't. He just likes talking.
 #stage1
 Hunters back on the Gildenmark roads. They buy arrows like they eat bread. I'm doubling the order.
 You brought something rare home. Good. I'll tell people I sold you the bag you carried it in.
@@ -69,7 +69,7 @@ The roads are open, so prices go down. Don't get excited. A little down.
 Grudging respect. That's what you've earned. Don't frame it.
 You've stopped asking where things are. You've learned my shelves. That's almost loyalty.
 #stage2
-Travellers over the bridge now. Rude ones, mostly. I like them. They don't haggle, they just complain.
+Travelers over the bridge now. Rude ones, mostly. I like them. They don't haggle, they just complain.
 Fernheim boots, waterproof. Well — water-resistant. Well — they get wet slower.
 A man from the marsh tried to pay me in frogs. I took the frogs. Business is business.
 Benno's selling Fernheim rye and calling it "the trade of the year". It's bread, Benno.
@@ -85,14 +85,14 @@ The shop's busier than it's been since I was nineteen. I hate it. I love it. Don
 #stage4
 Fire-cloth for Cinderheim. Doesn't burn. Smells like a wet dog when warm. Fair trade.
 If you die out there, who'll buy my overpriced lantern? Exactly. Come back.
-Take the key. The grey-cloak man's key. If his lock's still standing, open it. Then come and tell me what was worth twenty-eight years.
+Take the key. The gray-cloak man's key. If his lock's still standing, open it. Then come and tell me what was worth twenty-eight years.
 I'm not worried. I've reorganised the whole shop twice this week for no reason. That's different.
 Everyone's buying supplies for the hot lands and nobody's paying on credit. Except you. You get credit. Don't make me regret it.
 I've put your name on a little board behind the counter. It doesn't mean anything. Ignore it.
 #stage5
 The gods shop here now. One of them tried the "I'm a god" discount. There's no such discount.
 I wrote your name on the REGULARS board. In ink. Permanent. Congratulations, you're a regular.
-Fine. FINE. You're my favourite customer. Tell anyone and I'll deny it.
+Fine. FINE. You're my favorite customer. Tell anyone and I'll deny it.
 The key's off the nail. First time in twenty-eight years I've looked at a bare nail. Strange. Good strange.
 Little ones come in now asking for sweets. I don't sell sweets. I've started selling sweets.
 I said please yesterday. By accident. To Benno. We've both agreed to never mention it.
@@ -110,7 +110,7 @@ A forgery's just a lie with a hilt on it. I've seen a lot of lies.
 Some trader tried to sell me "dragon steel" yesterday. It was a painted horseshoe. I keep it to remind me.
 Keep your edge oiled and your mouth shut. Both last longer.
 I don't talk much. The hammer does it for me.
-Your armour's got a dent shaped like a goblin's head. Souvenir, or warning?
+Your armor's got a dent shaped like a goblin's head. Souvenir, or warning?
 The forge is the warmest place in the village. Sit. Don't touch. Get warm.
 I walked out of Cragland with a hammer and an anvil-horn. Everything else I've made since.
 Metal remembers every blow. So do I.
@@ -155,10 +155,10 @@ You freed someone at a bindstone. Broke the chain. Good. I hate chains.
 Bring me the broken links. I'll melt them into something useful. Horseshoes. Anything but chains.
 You hit harder than when you started. I can tell from the dents. In the monsters, I mean.
 #stage2
-Bog-iron from the islands — ugly as sin, strong as stubbornness. My favourite kind of metal.
+Bog-iron from the islands — ugly as sin, strong as stubbornness. My favorite kind of metal.
 Someone in Fernheim is stamping my mark on bad swords. When I find them, I'll stamp them on the forehead.
 Fernheim smiths quench in marsh water. Gives the steel a green shine. Weak, though. Pretty and weak.
-Your armour's holding. Good. I'll make it hold better.
+Your armor's holding. Good. I'll make it hold better.
 #stage3
 Cragland ore rings true when you strike it. Hear that? That's honesty in metal form.
 Dunn the dwarf? I've heard of him. They say he holds grudges like I hold hammers. Firmly.

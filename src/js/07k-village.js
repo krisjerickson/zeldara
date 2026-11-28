@@ -12,12 +12,12 @@ var VILLAGE_STYLES=[
    blurb:'Cream plaster and dark timber houses with red and blue roofs, a cobbled market square with a rune fountain and striped stalls, and a pier out onto Mirror Lake.',
    ground:['#5f9a45','#7cb45a'], street:['#a89c86','#bcb09a'], wall:'timber', roofs:['#a8452e','#3d5f9a','#8a5a2a','#6a3a5a'], trees:'round', treeCol:'#3f7a3a', fence:'wood'},
   {id:'runestone',name:'Runestone Hamlet',tagline:'Round stone cottages around a standing-stone green',
-   blurb:'Round cottages of grey stone with thatched cone roofs, dry-stone walls and sheep pens. The square is a green ringed by runic standing stones around the great waystone; ley lines glow between them at night.',
+   blurb:'Round cottages of gray stone with thatched cone roofs, dry-stone walls and sheep pens. The square is a green ringed by runic standing stones around the great waystone; ley lines glow between them at night.',
    ground:['#6b8a4a','#86a05a'], street:['#9a9486','#aea896'], wall:'round', roofs:['#b8964a','#a88a44','#c4a25a'], trees:'round', treeCol:'#4a7a3a', fence:'stone'},
   {id:'grove',name:'Elder Grove Village',tagline:'Wooden halls among giant trees and lantern paths',
-   blurb:'Warm wooden halls with green-shingled roofs nestled among giant old trees, lantern-lit dirt paths, flower gardens and a great tree at the centre with a rune shrine. Boardwalks run out over the lake.',
+   blurb:'Warm wooden halls with green-shingled roofs nestled among giant old trees, lantern-lit dirt paths, flower gardens and a great tree at the center with a rune shrine. Boardwalks run out over the lake.',
    ground:['#4f8a3e','#6aa452'], street:['#9a8660','#aa9670'], wall:'wood', roofs:['#3f6a3a','#4f7a44','#5a4a7a'], trees:'giant', treeCol:'#2f6a2a', fence:'hedge'},
-  {id:'harbor',name:'Walled Harbor Town',tagline:'Stone streets inside walls, towers and a harbour',
+  {id:'harbor',name:'Walled Harbor Town',tagline:'Stone streets inside walls, towers and a harbor',
    blurb:'A snug stone town with slate roofs inside a low curtain wall with round towers and a gatehouse. Cobbled streets lead down to a stone quay where boats tie up on Mirror Lake.',
    ground:['#5a8a48','#6e9a56'], street:['#9a9486','#b0aa9a'], wall:'stone', roofs:['#4a5060','#5a5a6a','#3e4656'], trees:'pine', treeCol:'#2f5a34', fence:'stone'}
 ];

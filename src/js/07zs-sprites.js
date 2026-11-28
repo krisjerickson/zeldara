@@ -29,7 +29,7 @@ var ZSPR={
     'Chunky chibi proportions: big head, compact body, oversized hands, boots and weapons, strong readable silhouette. '+
     'SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of hair, fur, cloth and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. '+
     'Magic, eyes of magical creatures, runes and enchanted weapons glow white-cyan with a soft teal halo. Saturated but limited palette. Light comes from the upper left.',
-  RULES:'Rules: the same character in every pose — identical proportions, outfit, colours and line weight. Every pose drawn at the same scale with the feet (or lowest point) on the same ground line in each cell. '+
+  RULES:'Rules: the same character in every pose — identical proportions, outfit, colors and line weight. Every pose drawn at the same scale with the feet (or lowest point) on the same ground line in each cell. '+
     'Each pose sits fully inside its own cell with clear empty space on all sides; nothing crosses into a neighbouring cell. No ground shadow, no floor, no scenery, no frame, no grid lines, no numbers, no labels, no text, no watermark.',
   BG_ALPHA:'Background: fully transparent (real alpha channel).',
   bgKey:function(col){ return 'Background: fully transparent (real alpha channel). If you cannot produce real transparency, use one flat solid '+col+' background with no texture, no gradient and no checkerboard pattern.'; },
@@ -64,7 +64,7 @@ var ZSPR={
     perch:['perched: wings folded, watching','swoop: wings swept back in a steep dive'],
     rollup:['curled into a tight ball','rolling: the ball mid-spin with motion lines'],
     statue:['frozen like a stone statue, perfectly still, eyes dim'],
-    guard:['guarding: shield / shell / armour plates raised in front, braced','guard hit: recoiling slightly as a blow glances off, sparks'],
+    guard:['guarding: shield / shell / armor plates raised in front, braced','guard hit: recoiling slightly as a blow glances off, sparks'],
     dodge:['dodge: leaning sharply aside, afterimage trailing'],
     explode:['swelling up, glowing brighter, about to burst','bursting apart in a flash'],
     revive:['collapsed heap of its own remains, a faint glow inside','pulling itself back together, half re-formed'],
@@ -122,18 +122,18 @@ var ZSPR={
     return {list:order.filter(function(a){ return need[a]; }), unknown:unknown, uses:uses}; },
 
   hueName:function(hex){ var v=parseInt(String(hex).replace('#',''),16), r=(v>>16&255)/255, g=(v>>8&255)/255, b=(v&255)/255, mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, d=mx-mn, h=0;
-    if(d<0.08)return l>0.8?'white':l>0.55?'light grey':l>0.3?'grey':l>0.12?'dark grey':'black';
+    if(d<0.08)return l>0.8?'white':l>0.55?'light gray':l>0.3?'grey':l>0.12?'dark gray':'black';
     if(mx===r)h=((g-b)/d)%6; else if(mx===g)h=(b-r)/d+2; else h=(r-g)/d+4; h=(h*60+360)%360; var s=d/(1-Math.abs(2*l-1));
     var n=h<18?'red':h<42?(l<0.4?'brown':'orange'):h<68?(l<0.45?'olive':'yellow'):h<160?'green':h<200?'teal':h<255?'blue':h<290?'violet':h<335?'magenta':'red';
     return (l<0.28?'dark ':l>0.72?'pale ':s<0.35?'muted ':'')+n; },
   palText:function(pal){ if(!pal)return ''; var a=Array.isArray(pal)?pal:[pal.a,pal.b,pal.m,pal.g].filter(Boolean); var names=[], seen={};
-    a.slice(0,4).forEach(function(c){ if(!/^#[0-9a-f]{6}$/i.test(c||''))return; var n=ZSPR.hueName(c)+' ('+c+')'; if(!seen[n]){ seen[n]=1; names.push(n); } }); return names.length?'Main colours: '+names.join(', ')+'.':''; },
+    a.slice(0,4).forEach(function(c){ if(!/^#[0-9a-f]{6}$/i.test(c||''))return; var n=ZSPR.hueName(c)+' ('+c+')'; if(!seen[n]){ seen[n]=1; names.push(n); } }); return names.length?'Main colors: '+names.join(', ')+'.':''; },
   keyCol:function(pal){ var a=Array.isArray(pal)?pal:(pal?[pal.a,pal.b]:[]), green=0; a.slice(0,3).forEach(function(c){ if(/green|olive/.test(ZSPR.hueName(c||'#000000')))green++; }); return green?'blue #0000FF':'green #00FF00'; },
 
   // ════ HERO ═══════════════════════════════════════════════════════════
   HERO:{
     LOOK:{
-      m:'the hero boy from reference image 1: a young adventurer with spiky tousled brown hair streaked with teal highlights, big teal eyes, a moss-green hooded short cape with a brown shoulder strap, a cream tunic, a brown leather belt with a square silver buckle and pouches, grey-olive trousers, big tan leather boots and bare forearms with wrist wraps',
+      m:'the hero boy from reference image 1: a young adventurer with spiky tousled brown hair streaked with teal highlights, big teal eyes, a moss-green hooded short cape with a brown shoulder strap, a cream tunic, a brown leather belt with a square silver buckle and pouches, gray-olive trousers, big tan leather boots and bare forearms with wrist wraps',
       f:''   // filled below from GIRL_LOOKS[GIRL_PICK]
     },
     NAME:{m:'Zoldor (the boy)',f:'Zola (the girl)'},
@@ -141,9 +141,9 @@ var ZSPR={
     // Three looks to generate and compare in the Lab; GIRL_PICK is the one every other girl sheet is built on.
     GIRL_BASE:'the hero girl: a young adventurer the same age, height and chibi proportions as the hero boy in reference image 1, drawn in exactly the same style, with big teal eyes and LONG BRAIDED AUBURN (red-brown) hair streaked with teal highlights. ',
     GIRL_LOOKS:{
-      a:{name:'Ranger',tag:'One long braid down her back, wine-red hooded cape, skirted tunic',look:'Hair: one long thick braid hanging down her back to the waist, tied at the end with a teal ribbon, with side-swept bangs and a small white feather tucked behind one ear. Freckles across the nose. Outfit: a wine-red hooded short cape with a brown shoulder strap, a cream tunic that flares into a short split skirt over dark grey leggings, a brown leather belt with a round silver buckle and one pouch, a quiver strap across the chest, and tall laced tan boots.'},
-      b:{name:'Shieldmaiden',tag:'Two long braids, braided headband with a teal gem, fur-trimmed teal mantle',look:'Hair: two long braids falling in front of her shoulders to the waist, each closed with a silver bead clasp, and a braided leather headband with a small glowing teal gem at the brow. Outfit: a short deep teal-blue mantle with a pale fur collar, fastened at the shoulder with a round silver knotwork brooch; a sleeveless padded cream tunic with a band of wine-red knotwork along the hem, worn over a long-sleeved grey shirt; leather bracers; a wide belt with a square silver buckle; grey-olive trousers and wrapped boots with fur cuffs.'},
-      c:{name:'Wayfinder',tag:'One long side braid with flowers, long trailing wine-red scarf, cropped jacket',look:'Hair: one very long side braid over her left shoulder reaching the hip, woven with teal thread and three tiny white flowers, with loose bangs. Outfit: no cape — instead a long wine-red scarf wrapped around the neck with both ends trailing behind her; a cropped moss-green jacket with rolled sleeves over a cream tunic; fingerless brown gloves; a leather satchel worn across the body; a glowing teal rune pendant; dark grey trousers tucked into knee-high tan boots with turned-down cuffs.'}
+      a:{name:'Ranger',tag:'One long braid down her back, wine-red hooded cape, skirted tunic',look:'Hair: one long thick braid hanging down her back to the waist, tied at the end with a teal ribbon, with side-swept bangs and a small white feather tucked behind one ear. Freckles across the nose. Outfit: a wine-red hooded short cape with a brown shoulder strap, a cream tunic that flares into a short split skirt over dark gray leggings, a brown leather belt with a round silver buckle and one pouch, a quiver strap across the chest, and tall laced tan boots.'},
+      b:{name:'Shieldmaiden',tag:'Two long braids, braided headband with a teal gem, fur-trimmed teal mantle',look:'Hair: two long braids falling in front of her shoulders to the waist, each closed with a silver bead clasp, and a braided leather headband with a small glowing teal gem at the brow. Outfit: a short deep teal-blue mantle with a pale fur collar, fastened at the shoulder with a round silver knotwork brooch; a sleeveless padded cream tunic with a band of wine-red knotwork along the hem, worn over a long-sleeved gray shirt; leather bracers; a wide belt with a square silver buckle; gray-olive trousers and wrapped boots with fur cuffs.'},
+      c:{name:'Wayfinder',tag:'One long side braid with flowers, long trailing wine-red scarf, cropped jacket',look:'Hair: one very long side braid over her left shoulder reaching the hip, woven with teal thread and three tiny white flowers, with loose bangs. Outfit: no cape — instead a long wine-red scarf wrapped around the neck with both ends trailing behind her; a cropped moss-green jacket with rolled sleeves over a cream tunic; fingerless brown gloves; a leather satchel worn across the body; a glowing teal rune pendant; dark gray trousers tucked into knee-high tan boots with turned-down cuffs.'}
     },
     GIRL_LOCKED:true,
     GIRL_PICK:'b',   // Kris, Oct 4: lock look B (Shieldmaiden). hero_f.model.png is a copy of hero_f.model_b.png.
@@ -179,7 +179,7 @@ var ZSPR={
       magic_wand:{n:2,label:'Wand spell',held:'wand',p:['wand flick wind-up: wand drawn back beside the head, tip glowing','wand cast: wand snapped forward, a teal spark leaping from the tip']},
       // round 66 (Kris: "we also need special sheets for using godsbane and the lodestar")
       magic_lodestar:{n:4,label:'Spell with the Lodestar',held:'lodestar',p:['Lodestar ready: the Lodestar upright in one hand, its lens glowing softly','Lodestar gather: the Lodestar raised, the six gems lighting up round the lens, the free hand open','Lodestar cast: the Lodestar thrust forward, a burst of white-gold light at the lens','Lodestar recover: the Lodestar swept down, white sparks fading']},
-      godsbane:{n:4,label:'Godsbane',held:'lodestar',p:['Godsbane gather: the Lodestar held high in both hands, the lens blazing white-gold, light gathering round the hero','Godsbane cast: the Lodestar levelled forward in both hands, a thick white-gold beam bursting from the lens (draw only the first part of the beam, at the lens)','Godsbane hold: braced and leaning into the beam, cape and hair blown back by the light','Godsbane recover: the Lodestar lowered, the lens dimming, white sparks drifting']},
+      godsbane:{n:4,label:'Godsbane',held:'lodestar',p:['Godsbane gather: the Lodestar held high in both hands, the lens blazing white-gold, light gathering round the hero','Godsbane cast: the Lodestar leveled forward in both hands, a thick white-gold beam bursting from the lens (draw only the first part of the beam, at the lens)','Godsbane hold: braced and leaning into the beam, cape and hair blown back by the light','Godsbane recover: the Lodestar lowered, the lens dimming, white sparks drifting']},
       magic_hand:{n:2,label:'Bare-hand spell',held:'hand',p:['spell gather: one open hand raised, light pooling in the palm','spell cast: palm thrust forward, light bursting from it']},
       block:{n:2,label:'Shield block',held:'shield',p:['shield raise: shield brought up in front, knees bent','shield braced: crouched behind the shield, a blow glancing off in white sparks']},
       roll:{n:3,label:'Roll',p:['roll start: diving forward, arms reaching','roll tuck: curled into a ball mid-roll, motion lines','roll finish: rising in a low crouch']},
@@ -230,15 +230,15 @@ var ZSPR={
   // ════ ANIMALS (their data lives in the world scene, so they are listed here) ══
   ANIMALS:[
     ['rabbit','Rabbit',1,0.3,'A small brown meadow rabbit with a white tail and long ears.',0],['butterfly','Butterfly',1,0.2,'A bright yellow-and-teal butterfly.',1],
-    ['frog','Marsh Frog',2,0.3,'A plump green marsh frog with yellow eyes.',0],['heron','Heron',2,0.7,'A tall grey-blue heron with a long neck and yellow beak.',0],
-    ['goat','Mountain Goat',3,0.6,'A shaggy white mountain goat with short curved horns.',0],['lizard','Rock Lizard',3,0.3,'A small sand-coloured lizard with a teal stripe down its back.',0],
+    ['frog','Marsh Frog',2,0.3,'A plump green marsh frog with yellow eyes.',0],['heron','Heron',2,0.7,'A tall gray-blue heron with a long neck and yellow beak.',0],
+    ['goat','Mountain Goat',3,0.6,'A shaggy white mountain goat with short curved horns.',0],['lizard','Rock Lizard',3,0.3,'A small sand-colored lizard with a teal stripe down its back.',0],
     ['fire_imp_critter','Ember Imp (critter)',4,0.4,'A tiny mischievous imp of orange flame with coal-black hands.',1],['ash_crow','Ash Crow',4,0.4,'A soot-black crow with glowing orange eyes and ember-tipped wings.',1],
     ['deer','Deer',1,1.1,'A graceful red-brown deer with a pale belly; the stag has small antlers.',0,1],['boar','Wild Boar',1,1.0,'A stocky dark-brown wild boar with short tusks and a bristled spine.',0,1],
     ['crocodile','Crocodile',2,1.3,'A long low green crocodile with a ridged back and a pale jaw.',0,1],['swamp_bear','Swamp Bear',2,1.5,'A heavy dark-brown bear with moss on its shoulders and wet fur.',0,1],
-    ['highland_ram','Highland Ram',3,1.0,'A sturdy cream-coloured ram with huge curled horns.',0,1],['cave_bear','Cave Bear',3,1.6,'A huge grey-brown cave bear with a pale muzzle and long claws.',0,1],
+    ['highland_ram','Highland Ram',3,1.0,'A sturdy cream-colored ram with huge curled horns.',0,1],['cave_bear','Cave Bear',3,1.6,'A huge gray-brown cave bear with a pale muzzle and long claws.',0,1],
     /* round 140c (Kris: "the sheep need sprites that make them move"): the village's sheep and the lamb, grazing and stepping about their pen */
     ['sheep','Sheep',1,0.75,'A round fluffy cream-white sheep with a black face and black legs, soft and friendly, in the same look as the painted sheep already in the game.',0],['lamb','Lamb',1,0.5,'A small fluffy white lamb with a black face and black legs, big eyes, wobbly and sweet — the young of the sheep.',0],
-    ['lava_wyrm','Lava Wyrm',4,1.1,'A low orange-red lizard-wyrm with cracked black scales and molten light between them.',0,1],['ash_titan','Ash Titan',4,1.8,'A hulking ape-like beast of dark ash-grey stone and fur with ember eyes.',0,1]
+    ['lava_wyrm','Lava Wyrm',4,1.1,'A low orange-red lizard-wyrm with cracked black scales and molten light between them.',0,1],['ash_titan','Ash Titan',4,1.8,'A hulking ape-like beast of dark ash-gray stone and fur with ember eyes.',0,1]
   ],
   VEHICLES:[['boat','Sailing boat','a small wooden sailing boat with a cream sail and a teal rune painted on the bow, sailing on open water',['idle','move']],
             ['sky_ship','Sky skiff','a small flying wooden skiff with canvas wings, a brass propeller and a dart launcher on the prow',['idle','move','ranged']]],
@@ -369,8 +369,8 @@ var ZSPR={
         else if(r==='grim_1.core.s'&&e.id!=='grim_1')t='the first form of this same god (Solmyrk): keep his art style, size, one-eyed golden mask, crown and colouring — and change only what is described for this form';
         else if(r==='lodestar_ref')t='the approved painting of the Lodestar, the staff the hero holds in these poses: copy it exactly (the white-gold staff, the rune-carved ring, the six gems round the clear lens) at a size that suits the hero';
         else if(/^sol_ref_2d$/.test(r))t='the approved painting of this exact form in its BLACK pulse: the same figure as the painting before it, shown dark — for reference only, paint the radiant version';
-        else if(/^sol_ref_/.test(r))t='the approved painting of this exact form of Solmyrk (Kris\'s pick): copy its helm or head, the one eye, the wings, the robes or body, the scepter and the colours exactly — only the poses and the views change';
-        else if(/^surt_ref_/.test(r))t='the approved painting of this exact boss form: copy its head (face, glowing eyes, ember beard, crown of flame), armour, weapon and colours exactly — only the poses change';
+        else if(/^sol_ref_/.test(r))t='the approved painting of this exact form of Solmyrk (Kris\'s pick): copy its helm or head, the one eye, the wings, the robes or body, the scepter and the colors exactly — only the poses and the views change';
+        else if(/^surt_ref_/.test(r))t='the approved painting of this exact boss form: copy its head (face, glowing eyes, ember beard, crown of flame), armor, weapon and colors exactly — only the poses change';
         else t='the first approved sheet of this same character: keep the character identical to it'; }
       return 'Reference image '+(i+1)+' = '+t+'.'; }).join(' '); },
   refs:function(e,sh){ var r=['style_hero','style_centaur']; if(e.group==='hero'){ if(sh.key!=='model')r.push('hero_'+e.hero+'.model'); else if(e.hero==='f')r.push('hero_m.model'); }
@@ -387,7 +387,7 @@ var ZSPR={
       L.push('Layout: exactly '+n+' characters in a grid of '+sh.cols+' columns × '+sh.rows+' row'+(sh.rows>1?'s':'')+', evenly spaced, each one standing in a ready, menacing battle pose, in this order (left to right, top row first):');
       sh.poses.forEach(function(p,i){ L.push((i+1)+'. '+p.t+'.'); });
       L.push(Z.VIEW.q); L.push('Each boss fills most of its own cell (they are large, imposing characters about three times the height of the hero) and all are drawn at the same scale and line weight.');
-      if(o.body)return L.join('\n'); L.push(Z.STYLE); L.push(Z.RULES.replace('the same character in every pose — identical proportions, outfit, colours and line weight. Every pose drawn at the same scale','every character in exactly the same art style and line weight. Every character drawn')); L.push(o.alpha?Z.BG_ALPHA:Z.bgKey('green #00FF00')); return L.join('\n'); }
+      if(o.body)return L.join('\n'); L.push(Z.STYLE); L.push(Z.RULES.replace('the same character in every pose — identical proportions, outfit, colors and line weight. Every pose drawn at the same scale','every character in exactly the same art style and line weight. Every character drawn')); L.push(o.alpha?Z.BG_ALPHA:Z.bgKey('green #00FF00')); return L.join('\n'); }
     L.push('Create ONE sprite sheet image for a 2D top-down action RPG called The Quests of Zola and Zoldor.');
     L.push(Z.refNote(e,sh));
     var subj='Subject: '+e.name+' — '+String(e.look||'').replace(/\s*\([^)]*\)/g,'').replace(/\s+/g,' ').trim();

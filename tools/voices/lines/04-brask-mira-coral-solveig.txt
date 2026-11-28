@@ -1,29 +1,29 @@
 @brask
 #talk
-Armour! Good armour. Not as good as in Miklagard, where the armour polishes itself, but good.
+Armor! Good armor. Not as good as in Miklagard, where the armor polishes itself, but good.
 Stand straight, recruit! Not you — the shield. Shields slouch if you let them.
 In Miklagard the guards wear gold. Here I wear wool. Wool is warmer. Gold is shinier. I miss shiny.
 A three-month job, they said. Guard a caravan north. That was forty years ago. Long three months.
 The Emperor's guard can stand still for nine hours. I stood the village wall for nine years. I am very good at standing.
-Good armour is like a good friend: heavy, loyal, and it creaks when you hug it.
+Good armor is like a good friend: heavy, loyal, and it creaks when you hug it.
 A shield wall is just friends standing close on purpose. Remember that.
 I salute everyone. It is polite, and it keeps the arm limber.
-In my country we have a song for polishing armour. It has forty verses. I know thirty-nine.
+In my country we have a song for polishing armor. It has forty verses. I know thirty-nine.
 The domes in the Great City are gold. The bread is better. The baths are warm. I say this daily so I do not forget.
-Never let them see your back unless it's armoured. Never let them see your front unless it's smiling.
+Never let them see your back unless it's armored. Never let them see your front unless it's smiling.
 I am the sergeant of a militia that has never once mustered. It is the best-drilled militia that has never mustered.
 The red cloak in my chest? Ceremonial. From the Guard. I'll wear it when I go home. Or never. One of those.
 A soldier's first duty is to come back. Second duty: bring back the others. Third: polish everything.
 Hold your sword like a handshake — firm, honest, ready to let go if it turns out to be a troll.
 Varangians fought with axes. I teach with stories. The stories are heavier.
 #shop
-Welcome to the armoury! Everything here has been tested. On me. Mostly in a good way.
+Welcome to the armory! Everything here has been tested. On me. Mostly in a good way.
 This helm will stop an arrow. That helm will stop two. That one stopped a cow once. Long story.
 Leather for speed, mail for nerve, plate for people who've given up on running.
 Try it on! Walk around! Fall over! If you fall over, it's too heavy.
 A fine choice. The Emperor would approve. The Emperor approves of very little.
 I'll fit it for you myself. Hold still. Breathe in. Breathe out. Don't breathe like that.
-Armour doesn't make you brave. It makes being brave less painful.
+Armor doesn't make you brave. It makes being brave less painful.
 Polished, oiled and ready. Like me, on a good morning.
 #bark
 Ha! Hero!
@@ -51,10 +51,10 @@ My mother's fig cakes. I dream of them. There are no figs here. I tried with tur
 #stage4
 Captain Vela's sky-ships fly south, they say. I have written a letter. Forty years of news. Would she carry it? Would you ask her?
 The Varangians fought fire with fire. It went badly. Fight fire with water. And patience. And water.
-When you come back from the fire lands, I will polish your armour myself. Proudest job I'll have had all year.
+When you come back from the fire lands, I will polish your armor myself. Proudest job I'll have had all year.
 #stage5
 The sea roads are open. I could go home. I keep finding reasons to stay. The reasons have names. And bread.
-I told my mother I guard a village where gods buy armour. She'll think I've had too much mead. She'll be half right.
+I told my mother I guard a village where gods buy armor. She'll think I've had too much mead. She'll be half right.
 A soldier's job is to make peace boring. Look at this village. Wonderfully boring. My finest work.
 I wore the red cloak at the feast. Pell cried. I may have cried. It was very good cloth.
 
@@ -116,7 +116,7 @@ I once carried a goat to a wedding in Cinderheim. Before the wall. The goat was 
 A closed border is just a business opportunity with a fence round it.
 Legal, mostly. Found on a beach. Both of those are true, depending on the beach.
 I've never told a lie that hurt anybody. I've told a lot of lies. Just not those kind.
-Night crossings are best. The sea's quieter, and so are the harbourmasters.
+Night crossings are best. The sea's quieter, and so are the harbormasters.
 Want to know a secret? Every island has a cove nobody watches. I own all four.
 My father fished these waters. I fish them for profit instead. Same nets, different catch.
 Prices go up in storms. Also in calm weather. Also on Tuesdays. Supply and demand, sweetheart.
@@ -125,7 +125,7 @@ Sea-silver, bog-iron, rime-steel, fire-bronze — one for each realm, and Mira w
 The prices are fair. I know this because I set them. Very fairly.
 Island specials! Ask about the island specials. They're the same as the normal things, but special.
 Supplies for the crossing: rope, rations, a lantern that only smokes a little.
-Pay in gold, pay in gems, pay in favours. I keep a very long list of favours.
+Pay in gold, pay in gems, pay in favors. I keep a very long list of favors.
 #bark
 Psst. Over here.
 Everything's legal!
@@ -163,7 +163,7 @@ Six shards of one land make one lattice. Six voices, one song.
 The freed ones leave a piece of their song behind. That is what you carry. Handle it gently.
 Don't hurry glass. It hears hurry. It cracks out of spite.
 I hum, and it hums back. Iva says stones do the same. We sit together sometimes and just listen.
-Every colour in my windows is a person. I don't know their names. The glass does.
+Every color in my windows is a person. I don't know their names. The glass does.
 Twenty-two years in a shack on the isles, singing to sand. Now a hall. The sand is very impressed.
 The lattice alone is a song with no voice. In the heart of the forge, it will sing.
 Glass is patient. I learned it from the glass.
@@ -189,5 +189,5 @@ This one is from the high crags. It sings like wind over stone. Thin and true.
 Ember shards are angry. Not at you. At the chains they remember.
 #stage5
 (She hums, and the whole Glimmerhall hums with her.) …They are all home. Every voice.
-I made a window for the feast hall. Every colour a freed one. Look closely — you'll see faces.
+I made a window for the feast hall. Every color a freed one. Look closely — you'll see faces.
 Oddny's home. She held one of my lattices and said it was "nearly right". Highest praise she ever gave.

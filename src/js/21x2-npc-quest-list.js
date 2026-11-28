@@ -4,7 +4,7 @@
 // ║ acrobat's boots, the glass charm (their paintings are ordered: sc_r113_items).
 // ═══════════════════════════════════════════════════════════════════════
 (function(){ if(typeof ZNPCQ==='undefined'||typeof ITEMS==='undefined')return;
-  var NEW={raven_cloak:{name:"Raven-feather Cloak",icon:'🪶',def:4,spdBonus:0.08,slot:'back',sell:80,secReq:1,desc:"+4 DEF +8% Spd — the lost Ravens' colours, from Oswin"},
+  var NEW={raven_cloak:{name:"Raven-feather Cloak",icon:'🪶',def:4,spdBonus:0.08,slot:'back',sell:80,secReq:1,desc:"+4 DEF +8% Spd — the lost Ravens' colors, from Oswin"},
     runeloaf:{name:"Runeloaf",icon:'🍞',heal:45,slot:'food',sell:10,desc:"Benno's bread from Old Mother's starter — heals 45"},
     skalds_mead:{name:"Skald's Mead",icon:'🍯',heal:35,slot:'food',sell:12,desc:"Rolf's mead of poetry — heals 35"},
     brass_bird:{name:"Brass Songbird",icon:'🐦',slot:'misc',sell:60,desc:"Mira's mechanical bird. It sings when you are near treasure. Mostly."},
@@ -25,7 +25,7 @@
     end:["Five tankards, standing. Thank you. Take this — Raven feathers, sewn by Halla herself. Or the gold we were saving for the feast. Your choice."],
     choice:[{t:'🪶 The Raven-feather cloak',rw:{items:[['raven_cloak',1]]}},{t:'💰 600 gold',rw:{gold:600}}]});
   A({id:'paperwork',giver:'oswin',name:"Proper Paperwork",offer:["A report, sealed, for the steed-of-the-sea's keeper. Deliver it. No — I won't say who. A hero should know a kenning."],
-    riddle:{step:0,hints:["A kenning is a riddle-name. 'Steed of the sea' — what carries you over water?","A ship, yes. Now: the one who builds them, not the one who counts them in at the harbour."],
+    riddle:{step:0,hints:["A kenning is a riddle-name. 'Steed of the sea' — what carries you over water?","A ship, yes. Now: the one who builds them, not the one who counts them in at the harbor."],
       knows:{rolf:"Kennings? 'Whale-road' is the sea, 'sea-steed' is a ship. Oswin's been using them since before you were born. Annoying, isn't it?",runa:"A sea-steed's keeper? Hesk would say his boats keep HIM, not the other way round."}},
     steps:[{k:'deliver',to:'hesk',sub:"for the steed-of-the-sea's keeper (a kenning)",wrong:{tob:"For me? Sigurd the turnip can't read. Neither can I, much.",nell:"Not mine. I keep fish, not steeds.",corr:"A report? I'm the gate, not the sea.",greta:"Sea? I'm a windmill woman."},done:["For me? From Oswin? (He reads, and laughs.) 'Report: the boatwright's planks are still singing off-key.' The old goat. Tell him the tenor's fine."]}],
     end:["Delivered? Good. Proper paperwork is the backbone of adventure. Here."],reward:{gold:150,items:[['mushroom_stew',1]]}});
@@ -53,7 +53,7 @@
     end:["Here — a couple of tonics, and something for your trouble."],reward:{gold:120,items:[['strength_tonic',2]]}});
   // ── Brask ──
   A({id:'miklagard',giver:'brask',name:"A Letter to Miklagard",need:function(ps){ return ZNPCQ.rescued(ps,'vela'); },offer:["A letter for the Emperor's guard, in Miklagard. Captain Vela's ships go south. Give it to her — 'with the next good wind', as they say in Miklagard. They say everything better in Miklagard."],
-    steps:[{k:'deliver',to:'vela',sub:"to Captain Vela, in the village",remind:"Did the letter go south? Vela, by the pier.",done:["Captain's log: a letter for Miklagard, entrusted to the captain. The captain is honoured. The captain will drop it off. Eventually."]}],
+    steps:[{k:'deliver',to:'vela',sub:"to Captain Vela, in the village",remind:"Did the letter go south? Vela, by the pier.",done:["Captain's log: a letter for Miklagard, entrusted to the captain. The captain is honored. The captain will drop it off. Eventually."]}],
     end:["It's gone south! Here — silk from Miklagard. I've been saving it for a special day. This is one."],reward:{gold:150,items:[['miklagard_silk',1]]}});
   // ── Mira ──
   A({id:'bird',giver:'mira',name:"The Singing Bird",realm:3,offer:["Cragland is full of broken old automatons. Three of their brass gears and I can finish my songbird! It might explode. In a GOOD way."],
@@ -61,13 +61,13 @@
     end:["It's yours. It sings near treasure. Or near soup. Still testing."],reward:{gold:200,items:[['brass_bird',1]]}});
   // ── Coral ──
   A({id:'hacksilver',giver:'coral',name:"Hack-Silver",offer:["Shipwrecks wash up silver on the realms' shores. Bits of it. Hack-silver. Bring me five pieces and I'll pay in metal — honest metal. Ish."],
-    steps:[{k:'fetch',sub:"five bits of silver on the realms' shores",remind:"Five bits of silver. On the beaches. Don't tell the harbourmaster.",done:["Lovely. I'll weigh them. …Forty-one and a bit. I don't trust forty."],items:[1,2,3,4,5].map(function(i){ return {it:'q_silver'+i,ic:'🪙',name:'hack-silver',r:Math.min(4,i),at:'shore:'+Math.min(4,i)}; })}],
+    steps:[{k:'fetch',sub:"five bits of silver on the realms' shores",remind:"Five bits of silver. On the beaches. Don't tell the harbormaster.",done:["Lovely. I'll weigh them. …Forty-one and a bit. I don't trust forty."],items:[1,2,3,4,5].map(function(i){ return {it:'q_silver'+i,ic:'🪙',name:'hack-silver',r:Math.min(4,i),at:'shore:'+Math.min(4,i)}; })}],
     end:["As promised: honest metal, from the realms' own forges. They won't miss it."],reward:{gold:200,f:function(ws,ps){ if(typeof ZMIRA!=='undefined'&&ZMIRA.METAL)(ps.unlockedSections||[1]).forEach(function(r){ var m=ZMIRA.METAL[r]; if(m&&ITEMS[m])ps.inventory.push(m); }); }}});
-  A({id:'cargo',giver:'coral',name:"Lost Cargo",realm:2,offer:["A storm took three of my barrels. Definitely legal barrels. They'll have drifted to the harbours of the other realms."],
-    steps:[{k:'fetch',sub:"three barrels by the realms' harbours",remind:"My barrels. The legal ones.",done:["My barrels! Unopened! …Probably."],items:[2,3,4].map(function(r){ return {it:'q_barrel'+r,ic:'🛢️',name:'a drifted barrel',r:r,at:'shore:'+r}; })}],
+  A({id:'cargo',giver:'coral',name:"Lost Cargo",realm:2,offer:["A storm took three of my barrels. Definitely legal barrels. They'll have drifted to the harbors of the other realms."],
+    steps:[{k:'fetch',sub:"three barrels by the realms' harbors",remind:"My barrels. The legal ones.",done:["My barrels! Unopened! …Probably."],items:[2,3,4].map(function(r){ return {it:'q_barrel'+r,ic:'🛢️',name:'a drifted barrel',r:r,at:'shore:'+r}; })}],
     end:["Here — potions from barrel two. Don't ask what's in barrel three."],reward:{gold:120,items:[['life_flask',3]]}});
   // ── Sólveig ──
-  A({id:'mosaic',giver:'solveig',name:"The Forty-Light Mosaic",offer:["(She hums.) Sea-glass. Every colour the lake gives back. Bring me ten pieces and I will set them for the forty spirits."],
+  A({id:'mosaic',giver:'solveig',name:"The Forty-Light Mosaic",offer:["(She hums.) Sea-glass. Every color the lake gives back. Bring me ten pieces and I will set them for the forty spirits."],
     steps:[{k:'fetch',sub:"ten pieces of sea-glass on the shores",remind:"Ten pieces. Each one sings a little.",done:["(A long, low song.) There. The mosaic remembers them now."],items:[1,2,3,4,5,6,7,8,9,10].map(function(i){ var r=1+(i%4); return {it:'q_seaglass'+i,ic:'💠',name:'sea-glass',r:r,at:'shore:'+r}; })}],
     end:["Take this charm. The glass in it was the first piece you brought."],reward:{gold:150,items:[['glass_charm',1],['potion',2]]}});
   // ── Rolf ──
@@ -89,8 +89,8 @@
     steps:[{k:'chase',at:'village:fountain',ic:'🐴',sub:"Sprout the foal, in the meadow — get close while it rests, then Tab",done:["Got you, Sprout! (The foal nuzzles your pocket.)"]},{k:'deliver',to:'hana',sub:"bring Sprout back to the stables",done:["Biscuit says thank you. Biscuit says you are almost as fast as a foal."]}],
     end:["Biscuit insists you take these."],reward:{gold:150,items:[['speed_draught',2]]}});
   // ── Mael ──
-  A({id:'herbs',giver:'mael',name:"Herbs of the Four Isles",offer:["I'm out of everything! Ha! Bring me a herb from beside each realm's harbour and I'll make you something that stops bleeding. Mostly."],
-    steps:[{k:'fetch',each:{gold:40},sub:"a herb by each realm's harbour",remind:"Herbs! The bleeding waits for no one.",items:[1,2,3,4].map(function(r){ return {it:'q_herb'+r,ic:'🌱',name:'healing herb',r:r,at:'harbor:'+r,say:["Lovely, a fresh one! Smells like a wound healing. In a good way."]}; })}],
+  A({id:'herbs',giver:'mael',name:"Herbs of the Four Isles",offer:["I'm out of everything! Ha! Bring me a herb from beside each realm's harbor and I'll make you something that stops bleeding. Mostly."],
+    steps:[{k:'fetch',each:{gold:40},sub:"a herb by each realm's harbor",remind:"Herbs! The bleeding waits for no one.",items:[1,2,3,4].map(function(r){ return {it:'q_herb'+r,ic:'🌱',name:'healing herb',r:r,at:'harbor:'+r,say:["Lovely, a fresh one! Smells like a wound healing. In a good way."]}; })}],
     end:["All four! Here — flasks of life. Use them before the blood runs out, not after."],reward:{gold:100,items:[['life_flask',3]]}});
   // ── Nell ──
   A({id:'oxhead',giver:'nell',name:"The Ox-Head Bait",need:function(ps){ var T=typeof ZOSW!=='undefined'?ZOSW.tq(ps):{}; return !T.net||T.net>=3; },offer:["The one that got away is still down there. Thor used an ox head. So will I. There's an old ox skull out by the ruins east of here. Fetch it."],
@@ -102,7 +102,7 @@
     end:["You saw it? And it let you? …The bushes are listening. Take this, and say nothing."],reward:{gold:120,items:[['longbow',1]]}});
   // ── Pell ──
   A({id:'skysilk',giver:'pell',name:"Sky-Silk",need:function(ps){ return ZNPCQ.rescued(ps,'vela'); },offer:["The sky ports trade a silk so light it floats. Bring me a bolt and I will make you something that does not make me cry."],
-    steps:[{k:'visit',at:'harbor:4',ic:'🧵',name:'a bolt of sky-silk',sub:"a bolt of sky-silk, by Cinderheim harbour where the skiffs land",found:["A bolt of sky-silk, light as breath."]},{k:'deliver',to:'pell',sub:"bring the sky-silk to Pell",done:["Oh. OH. Stand still. Stand STILL."]}],
+    steps:[{k:'visit',at:'harbor:4',ic:'🧵',name:'a bolt of sky-silk',sub:"a bolt of sky-silk, by Cinderheim harbor where the skiffs land",found:["A bolt of sky-silk, light as breath."]},{k:'deliver',to:'pell',sub:"bring the sky-silk to Pell",done:["Oh. OH. Stand still. Stand STILL."]}],
     end:["There. Finally, you look like a hero and not like a hero's laundry."],reward:{items:[['silk_cape',1]]}});
   // ── Pia ──
   A({id:'pins2',giver:'pia',name:"Pin Hunt II",need:function(ps){ return !!ps.canRoll; },offer:["Hi-hi! New pins, harder places! Three of them, out past the meadow and into Fernheim. Roll if you have to! ROLL!"],
@@ -116,7 +116,7 @@
     end:["Captain's log: the hero passed the test. The captain is generous. Here."],reward:{gold:150,items:[['spyglass',1]]}});
   // ── Bram ──
   A({id:'bench',giver:'bram',name:"A Bench on the Green",offer:["The Green needs a bench by the Runestone. I've measured the spot by eye. It's perfect. Driftwood — five pieces. The Silverrun carries it down and leaves it on the shores. Seasoned by water. Best timber there is. I'm right about this."],
-    steps:[{k:'fetch',sub:"five pieces of driftwood on the shores",remind:"Five pieces of driftwood. The shores, by the harbours. Grey and smooth — you'll know it.",done:["Five pieces, perfectly chosen. Well — I'd have chosen differently. But fine."],
+    steps:[{k:'fetch',sub:"five pieces of driftwood on the shores",remind:"Five pieces of driftwood. The shores, by the harbors. Gray and smooth — you'll know it.",done:["Five pieces, perfectly chosen. Well — I'd have chosen differently. But fine."],
       items:[1,1,1,2,2].map(function(r,i){ return {it:'q_drift'+(i+1),ic:'🪵',name:'driftwood',r:r,at:'shore:'+r}; })}],
     end:["Done. Level to a hair. Sit on it any time."],reward:{gold:100,items:[['bread',2]],f:function(ws,ps){ ps.benchBuilt=1; }}});      /* round 114d (Kris: "driftwood is good"): the logs came from chopping, which is gone */
   // ── Corr ──

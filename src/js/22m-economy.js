@@ -71,7 +71,7 @@ var ZECO={ on:true,
     if(r<0.6){ var g=ZECO.gold(ps,ZECO.VALOUR_G[q]*(0.8+Math.random()*0.4),'valour',scene); got=g+' gold'; }
     else if(r<0.85){ var gem=ZLoot.realmGem(q,0.2); ps.inventory.push(gem); got=ITEMS[gem].name; }
     else { ps.inventory.push('dungeon_coin','dungeon_coin'); got='2 Dungeon Coins'; }
-    showNotif('🏅 Valour chest — '+got+'  (your XP past the level cap)','#ffcc33'); if(typeof ZSFX!=='undefined')try{ ZSFX.play('chest'); }catch(e){} },
+    showNotif('🏅 Valor chest — '+got+'  (your XP past the level cap)','#ffcc33'); if(typeof ZSFX!=='undefined')try{ ZSFX.play('chest'); }catch(e){} },
   // ── gem bad-luck protection, per element ──
   pity:function(ps,el,p,hit){ var P=ps.pity||(ps.pity={}); if(hit){ P[el]=0; return p; } return p+ZECO.PITY*(P[el]||0); },
   pityMiss:function(ps,el){ var P=ps.pity||(ps.pity={}); P[el]=(P[el]||0)+1; },
@@ -92,7 +92,7 @@ var ZECO={ on:true,
   spoils:function(){ var R=ZECO.run; ZECO.run=null; if(!R)return; var ps=ZECO.ps(); if(!ps)return; var C={}; (ps.inventory||[]).forEach(function(id){ C[id]=(C[id]||0)+1; });
     var got=[]; Object.keys(C).forEach(function(id){ var d=C[id]-(R.inv[id]||0); for(var i=0;i<d;i++)got.push(id); });
     var G=R.gold, tot=0; Object.keys(G).forEach(function(k){ tot+=G[k]; }); if(!tot&&!got.length&&!R.xp)return;
-    var NM={mon:'Monsters',chest:'Chests',prize:'The prize',alpha:'Alphas',valour:'Valour',other:'Other'};
+    var NM={mon:'Monsters',chest:'Chests',prize:'The prize',alpha:'Alphas',valour:'Valor',other:'Other'};
     var el=document.getElementById('zeco-spoils'); if(!el){ el=document.createElement('div'); el.id='zeco-spoils'; document.body.appendChild(el); }
     var rows=Object.keys(G).filter(function(k){ return G[k]>0; }).map(function(k){ return '<div class="zs-r"><span>'+(NM[k]||k)+'</span><em data-n="'+G[k]+'">0 g</em></div>'; }).join('');
     got.sort(function(a,b){ var o=['common','fine','rare','epic','legend','relic']; return o.indexOf(ZECO.band(a))-o.indexOf(ZECO.band(b)); });
@@ -180,7 +180,7 @@ function _xpNeed(L){ L=Math.max(1,L||1); return L*(L>=15?400:300); }
   N('cinderjaw_ring',{name:'Cinderjaw Ring',icon:'💍',atk:5,slot:'ring',sell:600,secReq:4,from:'alpha:4',desc:'+5 ATK — the named Alpha of Cinderheim'});
   N('bone_signet',{name:"The Bone King's Signet",icon:'💍',atk:4,def:4,slot:'ring',sell:620,secReq:4,from:'castle:q4_d',desc:'+4 ATK +4 DEF — the Bone King\'s, Bonefall Isle'});
   // I7 · four lesser rings at the jeweller (each takes a gem)
-  A('copper_band',{name:'Copper Band',icon:'💍',def:1,slot:'ring',sell:50,buy:150,secReq:1,desc:'+1 DEF — takes a gem at the jeweller'});
+  A('copper_band',{name:'Copper Band',icon:'💍',def:1,slot:'ring',sell:50,buy:150,secReq:1,desc:'+1 DEF — takes a gem at the jeweler'});
   A('silver_band2',{name:'Silver Signet',icon:'💍',atk:1,def:1,slot:'ring',sell:200,buy:600,secReq:2,desc:'+1 ATK +1 DEF — takes a gem'});
   A('gold_band',{name:'Gold Band',icon:'💍',atk:2,def:2,slot:'ring',sell:400,buy:1200,secReq:3,desc:'+2 ATK +2 DEF — takes a gem'});
   A('rune_band',{name:'Rune Band',icon:'💍',atk:3,def:3,manaRegen:0.3,slot:'ring',sell:800,buy:2400,secReq:4,desc:'+3 ATK +3 DEF +0.3mp/s — takes a gem'});
@@ -218,7 +218,7 @@ ZECO.reprice();
   '#zeco-spoils small{display:block;text-align:right;color:#8a7a60;margin-top:6px;font-size:11px}@keyframes zsIn{from{transform:scale(.85);opacity:0}}@keyframes zsFlip{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}'+
   '.zeco-coin{position:fixed;width:12px;height:12px;border-radius:50%;background:radial-gradient(#fff6a0,#e0a020);box-shadow:0 0 6px #ffd84a;z-index:9995;pointer-events:none;transition:transform .6s cubic-bezier(.5,-.3,.7,1),opacity .6s}'+
   '.zeco-ping{animation:zPing .25s}@keyframes zPing{50%{transform:scale(1.35);color:#fff}}'+
-  '#xp-rested{position:absolute;top:0;bottom:0;background:rgba(90,150,255,.45);outline:1px dashed #9fc8ff;pointer-events:none}#xp-valour{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c89020,#ffd84a);pointer-events:none}';
+  '#xp-rested{position:absolute;top:0;bottom:0;background:rgba(90,150,255,.45);outline:1px dashed #9fc8ff;pointer-events:none}#xp-valor{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#c89020,#ffd84a);pointer-events:none}';
   document.head.appendChild(st); })();
 
 // ── hooks: the scenes ──
@@ -230,7 +230,7 @@ setTimeout(function(){
     var need=_xpNeed(ps.level||1), r=document.getElementById('xp-rested'), v=document.getElementById('xp-valour'), cap=typeof ZECO.capOf==='function'?ZECO.capOf(ps):99;
     if(!r){ r=document.createElement('div'); r.id='xp-rested'; b.appendChild(r); } if(!v){ v=document.createElement('div'); v.id='xp-valour'; b.appendChild(v); }
     var x0=Math.min(100,(ps.xp||0)/need*100), rw=Math.min(100-x0,(ps.rested||0)/need*100); r.style.left=x0+'%'; r.style.width=Math.max(0,rw)+'%'; r.style.display=rw>0.5?'':'none';
-    if((ps.level||1)>=cap){ v.style.display=''; v.style.width=Math.min(100,(ps.valour||0)/ZECO.VALOUR[ZECO.realm(ps)]*100)+'%'; v.title='Valour: '+(ps.valour||0)+' / '+ZECO.VALOUR[ZECO.realm(ps)]+' XP to the next Valour chest'; } else v.style.display='none'; },700);
+    if((ps.level||1)>=cap){ v.style.display=''; v.style.width=Math.min(100,(ps.valour||0)/ZECO.VALOUR[ZECO.realm(ps)]*100)+'%'; v.title='Valor: '+(ps.valour||0)+' / '+ZECO.VALOUR[ZECO.realm(ps)]+' XP to the next Valor chest'; } else v.style.display='none'; },700);
   // the dungeon: the run's ledger, chests, the spoils card, flawless floors
   if(typeof DungeonScene!=='undefined'){ var D=DungeonScene.prototype;
     D._openChest=function(){ return ZECO.openChest(this); };

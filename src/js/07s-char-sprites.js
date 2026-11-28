@@ -198,7 +198,7 @@ CH('npc','Village shops','npc_shop','Tilda the Merchant',['person','wave','#3a8a
 CH('npc','Village shops','npc_forge','Garrick the Blacksmith',['person','hammer','#5a4a40,#2a2220,#ff9030,#201810,#d8a078,#2a1a10','bald,beard,leather,hammer,big'],
   'The Forge','Bald and broad, soot on his cheeks, a heavy leather apron and a smith\'s hammer.','Strikes the anvil — sparks fly on every blow.');
 CH('npc','Village shops','npc_guild','Master Oswin',['person','read','#5a3a7a,#2a1a3a,#e8c040,#201810,#e8c0a0,#c8c8c8','robe,grey,beard,scroll,quill'],
-  'The Guild','An old scholar in a violet robe with a long grey beard, scroll and quill in hand.','Unrolls a scroll and scribbles your next bounty.');
+  'The Guild','An old scholar in a violet robe with a long gray beard, scroll and quill in hand.','Unrolls a scroll and scribbles your next bounty.');
 CH('npc','Village shops','npc_stables','Hana the Stable Master',['person','wave','#8a6a3a,#3a4a2a,#c84030,#201810,#e8b890,#3a2a1a','straw,braids,pitchfork'],
   'The Stables','A cheerful rancher in a straw hat and braids, leaning on a pitchfork.','Tips her hat and points you to the horses.');
 CH('npc','Village shops','npc_armory','Sergeant Brask',['person','wave','#9aa0aa,#3a3a44,#c83030,#201810,#d8a888,#4a3a2a','armor,helmet,moustache,spear,shield'],
@@ -214,13 +214,13 @@ CH('npc','Village shops','npc_merchant','Benno the Baker',['person','knead','#f0
 
 // ── NPCs · the four craftsmen (freed from the towers) ──
 CH('npc','Craftsmen','crafts_1','Bram the Builder',['person','hammer','#c89040,#4a3a2a,#e8e0c0,#201810,#e8b890,#6a4a2a','cap,beard,belt,hammer,big'],
-  'Grasslands tower (captive) → village square','A big-shouldered builder in a canvas cap, tool belt and mallet.','Taps a peg with his mallet — raised the Wetlands bridge.');
+  'Gildenmark tower (captive) → village square','A big-shouldered builder in a canvas cap, tool belt and mallet.','Taps a peg with his mallet — raised the Fernheim bridge.');
 CH('npc','Craftsmen','crafts_2','Mira the Mechanic',['person','wave','#4a6a8a,#2a3a4a,#e8a030,#201810,#f0c8a0,#c84a20','pony,goggles,wrench,belt'],
-  'Wetlands tower (captive) → village square','A red-haired tinkerer with brass goggles and a big wrench, grease on her sleeves.','Spins the wrench and gives a thumbs-up — built the Highland lift.');
+  'Fernheim tower (captive) → village square','A red-haired tinkerer with brass goggles and a big wrench, grease on her sleeves.','Spins the wrench and gives a thumbs-up — built the Cragland lift.');
 CH('npc','Craftsmen','crafts_3','Dunn the Dwarf Forger',['person','hammer','#7a3a2a,#3a2a20,#ff9030,#201810,#d8a078,#b86a2a','dwarf,beard,braids,leather,hammer'],
-  'Highlands tower (captive) → village square','A stout dwarf with a braided copper beard, forge apron and a war hammer.','Swings the hammer overhead — forged the iron bridge to the Ashlands.');
+  'Cragland tower (captive) → village square','A stout dwarf with a braided copper beard, forge apron and a war hammer.','Swings the hammer overhead — forged the iron bridge to the Cinderheim.');
 CH('npc','Craftsmen','crafts_4','Captain Vela',['person','look','#2a4a7a,#1a2a3a,#e8c040,#201810,#e8c0a0,#1a1a1a','tricorn,feather,cape,spyglass,long'],
-  'Ashlands tower (captive) → village square','A sky captain in a navy coat, feathered tricorn and cape, spyglass ready.','Scans the horizon with her spyglass — commands the sky ports.');
+  'Cinderheim tower (captive) → village square','A sky captain in a navy coat, feathered tricorn and cape, spyglass ready.','Scans the horizon with her spyglass — commands the sky ports.');
 
 // ── NPCs · village folk (appear as the village grows) ──
 CH('npc','Village folk','vf_elder','Elder Runa',['person','wave','#5a7a5a,#2a3a2a,#60e0d0,#201810,#e8c8b0,#e8e4dc','robe,long,grey,staff'],
@@ -242,7 +242,7 @@ CH('npc','Village folk','vf_kid2','Wren',['person','play','#60a0e0,#4a3a5a,#ffe0
 CH('npc','Village folk','vf_vendor','Marta the Cart Vendor',['person','wave','#c84030,#4a3a2a,#e8e0c0,#201810,#f0c8a0,#6a3a1a','bun,apron,bread'],
   'The market carts (stage 3+)','A vendor in a red dress and white apron holding up fresh produce.','Calls out the day\'s prices.');
 CH('npc','Village folk','vf_lamplighter','Old Fenwick',['person','light','#3a3a4a,#2a2a30,#ffc060,#201810,#e8c0a0,#c8c8c8','cap,grey,beard,lamp'],
-  'The lamp-posts at dusk (stage 4+)','A stooped lamplighter in a grey coat carrying a long lighting pole.','Walks the streets at dusk lighting each lantern.');
+  'The lamp-posts at dusk (stage 4+)','A stooped lamplighter in a gray coat carrying a long lighting pole.','Walks the streets at dusk lighting each lantern.');
 CH('npc','Village folk','vf_keeper','Ilsa the Lighthouse Keeper',['person','look','#2a3a5a,#1a2a3a,#ffe080,#201810,#e8c0a0,#6a3a1a','cap,long,spyglass,cape'],
   'The lighthouse (stage 5)','A lighthouse keeper in a navy pea-coat, cap and spyglass.','Watches the lake for boats.');
 // round 114 (Kris: "I also see a missing Glasswright NPC sprite"): Sólveig had only her still painting (np_solveig) in the Glimmerhall
@@ -263,13 +263,13 @@ CH('npc','Harbor islands','isl_guide','Ranger Holt',['person','point','#4a6a3a,#
 CH('mount','Stables','mt_horse','Horse',['quad','#8a5a3a,#4a2a1a,#e8e0d0,#101010','mane,hooves,saddle'],
   'Bought at the stables (200 g)','A bay horse with a dark mane and a leather saddle (keeps its hand-painted rider sprite in the game).','Trots; mane and tail sway.');
 CH('mount','Key mounts','mt_alligator','Alligator',['gator','#4a7a3a,#2a4a20,#e0d890,#e8d040','saddle,water'],
-  'Grasslands boss dungeon','A broad swamp gator with a ridged back and a small saddle behind the head.','Paddles with a swishing tail; swims water and marsh at full speed.');
+  'Gildenmark boss dungeon','A broad swamp gator with a ridged back and a small saddle behind the head.','Paddles with a swishing tail; swims water and marsh at full speed.');
 CH('mount','Key mounts','mt_boar','Battle Boar',['quad','#6a4a3a,#3a2a20,#c8b8a0,#ff5030','bristles,tusks,saddle,belly,lowhead'],
-  'Wetlands boss dungeon','A hulking war boar with bristling back, ivory tusks and red eyes.','Charges with a head-down trot; smashes through boulder fields.');
+  'Fernheim boss dungeon','A hulking war boar with bristling back, ivory tusks and red eyes.','Charges with a head-down trot; smashes through boulder fields.');
 CH('mount','Key mounts','mt_lava_unicorn','Lava Unicorn',['quad','#3a2a2a,#1a1010,#ff8030,#ffd060','flamemane,horn,hooves,lavacracks,saddle'],
-  'Highlands boss dungeon','An obsidian unicorn with a mane of fire, a glowing horn and lava-cracked hide.','Gallops leaving ember sparks; walks on lava crust.');
+  'Cragland boss dungeon','An obsidian unicorn with a mane of fire, a glowing horn and lava-cracked hide.','Gallops leaving ember sparks; walks on lava crust.');
 CH('mount','Key mounts','mt_ash_salamander','Ash Dragon',['drake','#5a4a4a,#2a2020,#ff7030,#ffd060','lavacracks,saddle'],
-  'Ashlands boss dungeon','A soot-grey dragon with ember-lit cracks, stubby wings and a curling tail.','Lumbers with wings half-open; crosses every region\'s terrain.');
+  'Cinderheim boss dungeon','A soot-gray dragon with ember-lit cracks, stubby wings and a curling tail.','Lumbers with wings half-open; crosses every region\'s terrain.');
 CH('mount','Legend','mt_dragon','Dragon',['drake','#b83a2a,#6a1a10,#e8c040,#ffe060','belly,saddle'],
   'All 16 quests complete','A crimson dragon with golden horns, belly plates and wide wings.','Wings beat slowly as it flies over all but the sea.');
 CH('mount','Legend','mt_sky_eagle','Sky Eagle',['bird','#8a6a4a,#4a3a2a,#e8c040,#101010','crest,saddle'],
@@ -287,44 +287,44 @@ CH('mount','Sky Port','mt_void_serpent','Void Serpent',['serpent','#3a2a5a,#1a10
 
 // ── bosses · dungeon guardians ──
 CH('boss','Dungeon guardians','boss_goblin_king','Goblin King',['biped','lunge','#3a9a2a,#2a5a1a,#e8c040,#ff4020','crown,cape,club,ears,tusks'],
-  'Grasslands ★ dungeon (exit portal)','A fat goblin king with a crooked crown, red cape and spiked club.','Rushes you and throws a fan of arrows (scatter shot).');
+  'Gildenmark ★ dungeon (exit portal)','A fat goblin king with a crooked crown, red cape and spiked club.','Rushes you and throws a fan of arrows (scatter shot).');
 CH('boss','Dungeon guardians','boss_swamp_witch','Swamp Witch',['caster','cast','#6a8a4a,#2a3a20,#80ff60,#ffe040','hat,cauldron,staff,beard'],
-  'Wetlands ★ dungeon (exit portal)','A crooked bog witch in a moss-green hat with a bubbling cauldron.','Circles you and hurls green bog-flame.');
+  'Fernheim ★ dungeon (exit portal)','A crooked bog witch in a moss-green hat with a bubbling cauldron.','Circles you and hurls green bog-flame.');
 CH('boss','Dungeon guardians','boss_rock_dragon','Rock Dragon',['drake','breath','#7a7a80,#4a4a50,#ff9040,#ffd040','crystals'],
-  'Highlands ★ dungeon (exit portal)','A stone-scaled dragon with crystal spines and a molten throat.','Charges, then sprays a spread of fire.');
+  'Cragland ★ dungeon (exit portal)','A stone-scaled dragon with crystal spines and a molten throat.','Charges, then sprays a spread of fire.');
 CH('boss','Dungeon guardians','boss_lava_titan','Lava Titan',['golem','slam','#5a2a20,#2a1010,#ff7020,#ffe060','glowcore,crystals'],
-  'Ashlands ★ dungeon (exit portal)','A towering golem of cooled magma with a blazing core.','Slow; stomps shockwaves around itself.');
+  'Cinderheim ★ dungeon (exit portal)','A towering golem of cooled magma with a blazing core.','Slow; stomps shockwaves around itself.');
 // ── bosses · tower guardians ──
 CH('boss','Tower guardians','boss_dark_warlock','Dark Warlock',['caster','cast','#4a2a6a,#1a1030,#c070ff,#ff60ff','hood,horns,staff,runes'],
-  'Grasslands ★ tower (top floor)','A horned warlock in a violet hood, runes orbiting his staff.','Blinks around the room and fires homing hexes.');
+  'Gildenmark ★ tower (top floor)','A horned warlock in a violet hood, runes orbiting his staff.','Blinks around the room and fires homing hexes.');
 CH('boss','Tower guardians','boss_storm_mage','Storm Mage',['caster','beam','#3a5a9a,#1a2a4a,#9fe0ff,#ffffff','hat,beard,staff,runes'],
-  'Wetlands ★ tower (top floor)','A white-bearded mage in a storm-blue hat, lightning on his staff.','Strafes and calls lightning bolts.');
+  'Fernheim ★ tower (top floor)','A white-bearded mage in a storm-blue hat, lightning on his staff.','Strafes and calls lightning bolts.');
 CH('boss','Tower guardians','boss_iron_sentinel','Iron Sentinel',['construct','slam','#8a8e96,#4a4e56,#ffb040,#ff4020','rivets,hammer,gears,vents'],
-  'Highlands ★ tower (top floor)','A riveted iron colossus with a furnace eye and a piston hammer.','Marches forward and fires scatter bolts.');
+  'Cragland ★ tower (top floor)','A riveted iron colossus with a furnace eye and a piston hammer.','Marches forward and fires scatter bolts.');
 CH('boss','Tower guardians','boss_shadow_lord','Shadow Lord',['wraith','cast','#2a1a3a,#0a0610,#b040ff,#ff3050','crown,flames,chains'],
-  'Ashlands ★ tower (top floor)','A crowned shadow with violet flames and trailing chains.','Teleports and launches seeking shadow bolts.');
+  'Cinderheim ★ tower (top floor)','A crowned shadow with violet flames and trailing chains.','Teleports and launches seeking shadow bolts.');
 // ── bosses · island guardians ──
 CH('boss','Island guardians','boss_isl_1','Pirate Captain',['person','slash','#6a1a1a,#2a1a1a,#e8c040,#201810,#d8a078,#1a1a1a','tricorn,beard,cape,sword,parrot'],
-  'Pirate Cave (Grasslands island)','A pirate captain in a crimson coat and tricorn, cutlass drawn, parrot on the shoulder.','Rushes in with cutlass slashes.');
+  'Pirate Cave (Gildenmark island)','A pirate captain in a crimson coat and tricorn, cutlass drawn, parrot on the shoulder.','Rushes in with cutlass slashes.');
 CH('boss','Island guardians','boss_isl_2','Swamp Titan',['brute','slam','#3a5a2a,#1a2a10,#80c040,#ffe040','moss,club,horns'],
-  'Bog Grotto (Wetlands island)','A moss-covered troll titan with a log club.','Stomps the ground — shockwave rings.');
+  'Bog Grotto (Fernheim island)','A moss-covered troll titan with a log club.','Stomps the ground — shockwave rings.');
 CH('boss','Island guardians','boss_isl_3','Lava Colossus',['golem','slam','#6a2a1a,#2a1008,#ff9030,#ffe060','glowcore,columns'],
-  'Ember Cave (Highlands island)','A basalt colossus with lava running between its columns.','Heavy stomps that shake the cave floor.');
+  'Ember Cave (Cragland island)','A basalt colossus with lava running between its columns.','Heavy stomps that shake the cave floor.');
 CH('boss','Island guardians','boss_isl_4','Frost Lord',['caster','cast','#9ad0f0,#3a5a8a,#dff4ff,#2050c0','crown,staff,beard'],
-  'Frost Spire (Ashlands island)','An ice-crowned lord in pale blue robes with a frozen staff.','Teleports and strikes with frost.');
+  'Frost Spire (Cinderheim island)','An ice-crowned lord in pale blue robes with a frozen staff.','Teleports and strikes with frost.');
 // ── bosses · volcano boss rush ──
 CH('boss','Volcano boss rush','boss_vr_ember_wraith','Ember Wraith',['wraith','cast','#5a2a1a,#2a1008,#ff9040,#ffe060','flames'],'Boss rush · wave 2','A hooded wraith of smoke with ember eyes.','Drifts at you in swirling sparks.');
 CH('boss','Volcano boss rush','boss_vr_magma_spitter','Magma Spitter',['serpent','spit','#a03a1a,#5a1a0a,#ffb040,#ffe060','hood'],'Boss rush · wave 3','A hooded magma cobra.','Spits globs of lava.');
 CH('boss','Volcano boss rush','boss_vr_obsidian_golem','Obsidian Golem',['golem','slam','#2a2226,#141014,#b060ff,#ff60ff','crystals'],'Boss rush · wave 4','A glassy black golem with violet crystal shards.','Slow, crushing slams.');
 CH('boss','Volcano boss rush','boss_vr_cinder_phoenix','Cinder Phoenix',['bird','dive','#e86020,#8a2a10,#ffd060,#fff0a0','flames,talons'],'Boss rush · wave 5','A blazing phoenix trailing cinders.','Fast swooping dives.');
 CH('boss','Volcano boss rush','boss_vr_lava_wyrm','Lava Wyrm',['eel','lunge','#c83a1a,#6a1a0a,#ffc040,#ffe060','lava'],'Boss rush · wave 6','A long lava wyrm rising from the magma.','Lunges out of the lava.');
-CH('boss','Volcano boss rush','boss_vr_ashen_knight','Ashen Knight',['biped','lunge','#5a5050,#2a2424,#ff7030,#ff4020','armor,helmet,sword,shield,cape'],'Boss rush · wave 7','A charred knight in ash-grey plate with an ember-red cape.','Charges with sword lunges.');
+CH('boss','Volcano boss rush','boss_vr_ashen_knight','Ashen Knight',['biped','lunge','#5a5050,#2a2424,#ff7030,#ff4020','armor,helmet,sword,shield,cape'],'Boss rush · wave 7','A charred knight in ash-gray plate with an ember-red cape.','Charges with sword lunges.');
 CH('boss','Volcano boss rush','boss_vr_pyrokraken','Pyrokraken',['kraken','pulse','#8a2a1a,#4a1008,#ffb040,#ffe060',''],'Boss rush · wave 8','A fire kraken with glowing suckers.','Lashes tentacles in fiery rings.');
 CH('boss','Volcano boss rush','boss_vr_inferno_wraith','Inferno Wraith',['wraith','cast','#8a2a1a,#3a0a08,#ff6020,#ffe060','flames,crown,chains'],'Boss rush · wave 9','A crowned wraith wreathed in fire and chains.','Hurls fire and drifts through walls of flame.');
 CH('boss','Muspelheim','boss_volcano_lord','Surtharn, Tyrant of Muspelheim',['brute','slam','#4a1a10,#1a0806,#ff6020,#ffe060','horns,spikes,glowcore,crown'],'The throne of Muspelheim','A fire giant of cracked black-and-orange molten rock, horned and crowned, a burning greatsword in his fist.','Fights in six forms, from the Molten Colossus to the Living Volcano.');
 
 // ── bosses · evolved forms (multi-phase guardians, 09b-boss-phases.js) ──
-CH('boss','Evolved forms','bf_goblin_king_2','Goblin Warlord',['biped','lunge','#2e8a22,#1e4a12,#e8c040,#ff4020','crown,cape,axe,ears,tusks,armor,shield,horns'],'Goblin King · phase 2 · The Throne Warren','Bigger, horned and armoured; a war-axe and a spiked shield.','Charges, cleaves in a wide arc and hurls fire-pots.');
+CH('boss','Evolved forms','bf_goblin_king_2','Goblin Warlord',['biped','lunge','#2e8a22,#1e4a12,#e8c040,#ff4020','crown,cape,axe,ears,tusks,armor,shield,horns'],'Goblin King · phase 2 · The Throne Warren','Bigger, horned and armored; a war-axe and a spiked shield.','Charges, cleaves in a wide arc and hurls fire-pots.');
 CH('boss','Evolved forms','bf_dark_warlock_2','Hexlord Warlock',['caster','cast','#5a1a8a,#1a0830,#ff60ff,#ffe060','hood,horns,staff,runes,wings,crown'],'Dark Warlock · phase 2 · The Moonlit Canopy','Grows shadow wings and a crown of runes.','Blinks around, fires fans of homing hexes and a sweeping beam.');
 CH('boss','Evolved forms','bf_swamp_witch_2','Bog Hag',['caster','cast','#4a6a2a,#1a2a10,#a0ff40,#ff4040','hat,cauldron,staff,plague,runes'],'Swamp Witch · phase 2 · The Sunken Grotto','A plague-masked hag trailing bog gas.','Poison clouds, lobbed brew and bog frogs; a ✨ ward only spells break.');
 CH('boss','Evolved forms','bf_swamp_witch_3','Mire Matriarch',['frog','lunge','#3a6a2a,#1a3a10,#c0ff60,#ffe040','spots,glow'],'Swamp Witch · phase 3 · The Cauldron Pit','The witch becomes a giant glowing toad-queen.','Leaps, tongue-pulls you in, drains life, calls leeches; ✨ ward and 🏹 guard.');
@@ -339,7 +339,7 @@ CH('boss','Evolved forms','bf_iron_sentinel_3','Colossus Engine',['golem','slam'
 CH('boss','Evolved forms','bf_iron_sentinel_4','Sentinel Prime',['construct','beam','#c8a040,#6a5020,#ff4020,#ffffff','rivets,drill,gears,vents'],'Iron Sentinel · phase 4 · The Star Forge','Gold-plated, a drill arm and a furnace heart.','Drill charges, beams, walls; two Forge Guardians fight with it.');
 CH('boss','Evolved forms','bf_forge_guardian','Forge Guardian',['construct','slam','#5a5e66,#2a2e36,#ff9030,#ffe060','hammer,vents'],'Iron Sentinel · phase 4 ally','A soot-black forge construct.','Hammer slams that leave burning slag.');
 CH('boss','Evolved forms','bf_lava_titan_2','Magma Titan',['golem','slam','#7a2a1a,#3a1008,#ff9030,#ffe060','glowcore,crystals'],'Lava Titan · phase 2 · The Cooling Crust','Cracks glow brighter; lava runs down its arms.','Slams leave lava pools, lobbed magma, magma vents; 🛡 plate.');
-CH('boss','Evolved forms','bf_lava_titan_3','Obsidian Colossus',['golem','slam','#2a2226,#0a0608,#ff6030,#ff4020','crystals,columns,glowcore'],'Lava Titan · phase 3 · The Lava Falls Terrace','Cooled into jagged black glass.','Glass-shard fans, reflecting armour, charred zombies; 🛡 plate + 🏹 guard.');
+CH('boss','Evolved forms','bf_lava_titan_3','Obsidian Colossus',['golem','slam','#2a2226,#0a0608,#ff6030,#ff4020','crystals,columns,glowcore'],'Lava Titan · phase 3 · The Lava Falls Terrace','Cooled into jagged black glass.','Glass-shard fans, reflecting armor, charred zombies; 🛡 plate + 🏹 guard.');
 CH('boss','Evolved forms','bf_lava_titan_4','Molten Behemoth',['brute','slam','#8a2a10,#3a0a04,#ffb040,#ffe060','horns,spikes,glowcore'],'Lava Titan · phase 4 · The Caldera Rim','A horned molten beast.','Charges, burning aura, meteor marks; ✨ ward + 🛡 plate + 🏹 guard.');
 CH('boss','Evolved forms','bf_lava_titan_5','Heart of the Volcano',['orb','pulse','#ff6020,#8a1a08,#ffe060,#ffffff',''],'Lava Titan · phase 5 · The Heart of the Volcano','The titan\'s burning heart, bare and furious.','Fire rings, meteors, lava everywhere; two Magma Titans guard it.');
 CH('boss','Evolved forms','bf_shadow_lord_2','Umbral Lord',['wraith','cast','#1a0a2a,#05020a,#c040ff,#ff3050','crown,chains'],'Shadow Lord · phase 2 · The Shattered Sanctum','Darker, chains dragging behind.','Blind clouds, homing shadows, drain; ✨ ward.');

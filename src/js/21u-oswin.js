@@ -107,7 +107,7 @@ var ZOSW={ on:true, NAME:'Master Oswin', ID:'npc_guild', PAY:50,
   // ── rumours: one thing you have not found, in a realm you can reach ──
   rumour:function(ws){ var ps=ws.playerState, wd=ws.wd||{}, ul=ps.unlockedSections||[1], R=ps.rumours||(ps.rumours=[]), ex=function(S){ return typeof _wmExplored!=='function'||_wmExplored(ps,S.tx+1.5,S.ty+1.5); };
     var C=(wd.sites||[]).filter(function(s){ return ul.indexOf(s.section)>=0&&R.indexOf(s.id)<0&&!ex(s)&&((s.type==='harbor')||s.mage); }); if(!C.length)return null;
-    var S=C[(ps.oswin*7)%C.length]; R.push(S.id); var k=S.castle?'a castle isle, a master caged at its top':S.mage?'a mage tower, a master of spells at its top':'the harbour, and an island beyond it',
+    var S=C[(ps.oswin*7)%C.length]; R.push(S.id); var k=S.castle?'a castle isle, a master caged at its top':S.mage?'a mage tower, a master of spells at its top':'the harbor, and an island beyond it',
       a=Math.atan2(S.ty-CENTER_Y,S.tx-CENTER_X), d=['east','south-east','south','south-west','west','north-west','north','north-east'][((Math.round(a/(Math.PI/4))%8)+8)%8];
     return 'They say there is '+k+', off to the '+d+' in '+(typeof ZJOUR!=='undefined'?ZJOUR.RN[S.section]:'the realm')+'. I have marked it on your map — roughly.'; },
   rings:function(ctx,cw,ch,ws,v){ var ps=ws.playerState, R=ps.rumours||[], wd=ws.wd||{}; if(!R.length)return; var sc=cw/v.w;

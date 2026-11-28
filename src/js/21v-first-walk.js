@@ -81,7 +81,7 @@ var ZWALK={ on:true,
     for(var i=0;i<q.length&&prev[goal]===-2;i++){ var c=q[i], cx=c%W, cy=(c/W)|0; [[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]].forEach(function(d){ var nx=cx+d[0], ny=cy+d[1]; if(nx<0||ny<0||nx>=W||ny>=H)return; var k=ny*W+nx; if(prev[k]!==-2||!ok(nx,ny))return; if(d[0]&&d[1]&&(!ok(cx+d[0],cy)||!ok(cx,cy+d[1])))return; prev[k]=c; q.push(k); }); }
     if(prev[goal]===-2)return [to]; var out=[]; for(var k=goal;k>=0;k=prev[k])out.push({x:(k%W+X0)*TILE+TILE/2,y:((k/W)|0)*TILE+Y0*TILE+TILE/2}); out.reverse(); out.push(to); return out; },
   lead:function(ws,sw){ var O=ZWALK.spawn(ws), d=ZWALK.door(ws); if(!O||!d)return; O.path=ZWALK.route(ws,{x:O.x,y:O.y},d); O.i=0;
-    ZWALK.say(ws,sw?'Ha! A fine arm — that wooden blade will do for now. Come along, I will walk you to my guild hall myself. Stay close! (Q opens your map any time — the guild is the gold mark.)':'Come along, I will walk you to my guild hall myself. Stay close!'); },
+    ZWALK.say(ws,sw?'Ha! A fine arm — that wooden blade will do for now. Come along, I will walk you to my guild hall myself. Stay close! (B opens your map any time — the guild is the gold mark.)':'Come along, I will walk you to my guild hall myself. Stay close!'); },
   say:function(ws,t){ if(typeof ZDLG!=='undefined'&&ZDLG.on)ZDLG.say(ZOSW_NAME(),t,{id:'npc_guild',icon:'📜'}); else showNotif('📜 Master Oswin: '+t,'#ffe9a8'); },
   // each frame: Oswin walks his route, waits when you fall behind, and goes in at the door
   step:function(ws,dt){ var O=ZWALK._ow; if(!O||O.ws!==ws||!O.im||!O.im.active)return; var P=ws.player, ps=ws.playerState, dP=Math.hypot(P.x-O.x,P.y-O.y), moving=false;

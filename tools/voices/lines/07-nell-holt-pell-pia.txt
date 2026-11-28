@@ -87,30 +87,30 @@ Taught a little one to sleep in a tree. Wren. She's a natural. Dangerous kid.
 @pell
 #talk
 That cape is a cry for help. I hear it. I'm helping.
-Wool, again? Darling, there are other fabrics. There are COLOURS.
+Wool, again? Darling, there are other fabrics. There are COLORS.
 A hero should be seen. Preferably in something that doesn't look like a sack.
 Your tunic's torn. Your belt's too low. Your cape's… brave. Let me help.
-Mud is a colour, not a lifestyle.
+Mud is a color, not a lifestyle.
 Old Asa taught me to weave. She had the finest eye in Gildenmark and no patience for fools. I inherited one of those.
-If the world must be grey and grieving, it will at least be well-dressed.
+If the world must be gray and grieving, it will at least be well-dressed.
 Thirty years trying to stop this village looking like a pile of wet sacks. I fail. I keep trying.
 (He sighs.) Stand still. Arms out. Don't breathe.
 Hem, cuff, collar, shame. In that order.
 Every outfit tells a story. Yours is a tragedy in three acts.
-Colour is courage you can wear.
+Color is courage you can wear.
 I've measured everyone in the village. I know things. Mostly about inseams.
 A good coat outlives its owner. Asa's still keeps me warm.
 Your boots and your belt are arguing. I can hear it from here.
 #shop
 Cloaks, tunics, gloves, regrets. I only sell the first three.
-That colour does nothing for you. This colour does everything. Buy this colour.
+That color does nothing for you. This color does everything. Buy this color.
 Tailored, lined, pressed and judged.
 Skysilk! If you ever find it, bring it to me. I'll make you something the sky will envy.
 #bark
 (He sighs.)
 That cape…
 Stand up straight, darling.
-Colour!
+Color!
 Oh no. No, no, no.
 #gossip
 Brask has a red cloak from the Guard in a chest. A RED CLOAK. In a CHEST. I'll get it out of there if it kills me.
@@ -118,12 +118,12 @@ Iva says teal is green. Iva is wrong. We've shouted about it. Twice.
 Tilda's shop is aggressively beige. Tilda is aggressively Tilda. We disagree about everything, especially Tilda.
 Captain Vela's coat is the only coat in Runeheim I approve of. I've told her. She narrated it.
 #stage1
-People are buying travelling cloaks again. Ugly ones, but still. Travel! Movement! Style, next.
+People are buying traveling cloaks again. Ugly ones, but still. Travel! Movement! Style, next.
 #stage2
 Fernheim green is the new everything. Marsh-silk! It even smells faintly of lily.
 I made Bram a tunic. He said the seams were out by a hair. They were. I hate that man.
 #stage3
-Cragland grey with a touch of sky-blue. Rugged but thoughtful. Like you, almost.
+Cragland gray with a touch of sky-blue. Rugged but thoughtful. Like you, almost.
 Mountain wool! Itchy, warm and stubborn. Perfect for heroes.
 #stage4
 Fire-cloth is so last season. But it doesn't burn. So. It's back.
@@ -140,13 +140,13 @@ Cartwheel! Handstand! …Can you hold my legs? Just for a bit? Thanks!
 Roll! Roll! Rolling's the best way to not get hit. Also the best way to get dizzy!
 I'm going to tumble round the whole Green without stopping. Watch! …Okay, one stop.
 I was six, the youngest in the Fair-Folk. We had a painted wagon and a bear called Sir. Sir was very polite.
-I practise the whole troupe routine every day. All the parts. The flyer, the base, the bear. I'm a very good bear.
+I practice the whole troupe routine every day. All the parts. The flyer, the base, the bear. I'm a very good bear.
 Upside down everything makes more sense. Try it!
 Auntie Footnote — that's Morwen — sat with me nine nights when I had the fever. I tumble for her every morning.
 Roll away when they crouch, roll towards when they swing! That's my rule. It rhymes in my head.
 Hana taught me to ride standing up! Bramble hated it! I loved it!
 Mord was my best friend in the troupe. He was seven. He did the best cartwheels. I do them for both of us now.
-Juggling pins! Three colours! I've lost two. Have you seen them?
+Juggling pins! Three colors! I've lost two. Have you seen them?
 Ten rolls in a row! Wait — nine — the last one was more of a flop.
 #bark
 Hi-hi!
@@ -156,7 +156,7 @@ Roll!
 Wheee!
 #gossip
 Oswin barked at me when I dropped from the rafters onto his desk. He'll get used to it. He's had thirty years.
-Morwen pretends she doesn't watch me practise. She watches every day. She claps when she thinks I can't see.
+Morwen pretends she doesn't watch me practice. She watches every day. She claps when she thinks I can't see.
 Hana's the best rider in the world. Standing up, even! Upside down, almost!
 #stage1
 You learned the roll! You're a natural! Well, a natural faller. Same thing, nearly!
@@ -165,7 +165,7 @@ I did a backflip off the new bridge! Bram yelled! Bram yells at everything!
 Frog jump! Frogs are the best tumblers in Fernheim. I'm second best.
 #stage3
 The lift is the best ride ever! I rode it six times! Mira says I owe her a turn!
-Mountain goats can jump SO high. I'm practising. I'm up to small-goat height.
+Mountain goats can jump SO high. I'm practicing. I'm up to small-goat height.
 #stage4
 It's too hot to tumble! …I'm going to tumble anyway!
 Roll through the fire, not into it. That's important. That's very important.

@@ -25,7 +25,7 @@ var ZQMAP={ on:true, _c:null, _t:0,
         add(S,{ic:t==='tower'?'🗼':'🕳',title:nm(S),sub:R+' · '+(G.open?'the boss waits'+(gives(S)?' · '+gives(S):''):'sealed — clear '+G.left.length+' more treasure site'+(G.left.length===1?'':'s'))});
         if(!G.open)(G.left||[]).forEach(function(B){ add(B,{ic:'💰',title:nm(B),sub:R+' · a treasure site — clearing it helps unseal the boss'}); }); });
       (wd.sites||[]).forEach(function(S){ if(S.section!==r||!ex(S))return;
-        if(S.type==='harbor'&&!S.castle&&!done(S,'s'+r+'_harbor'))add(S,{ic:'⚓',title:nm(S),sub:R+' · the harbour'+(gives(S)?' · '+gives(S):'')});
+        if(S.type==='harbor'&&!S.castle&&!done(S,'s'+r+'_harbor'))add(S,{ic:'⚓',title:nm(S),sub:R+' · the harbor'+(gives(S)?' · '+gives(S):'')});
         else if(S.type==='harbor'&&S.castle&&(ps.castlesDone||[]).indexOf(S.castle)<0)add(S,{ic:'🏰',title:nm(S),sub:R+' · a castle isle'+(gives(S)?' · '+gives(S):'')});
         else if(S.type==='skyport'&&!done(S,'s'+r+'_skyport'))add(S,{ic:'🎈',title:nm(S),sub:R+' · the sky port'+(gives(S)?' · '+gives(S):'')});
         else if(S.mage&&(ps.mageDone||[]).indexOf(S.mage)<0)add(S,{ic:'🔮',title:nm(S),sub:R+' · a mage tower'+(gives(S)?' · '+gives(S):'')}); }); });

@@ -10,7 +10,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZHAM={
   REALM:['','Gildenmark','Fernheim','Cragland','Cinderheim'],
-  RLOOK:{1:'a sprig of meadow flowers at the belt',2:'reed-green and river-blue cloth, marsh boots',3:'a wool cloak against the mountain wind',4:'ash-grey cloth with a little ember-red trim'},
+  RLOOK:{1:'a sprig of meadow flowers at the belt',2:'reed-green and river-blue cloth, marsh boots',3:'a wool cloak against the mountain wind',4:'ash-gray cloth with a little ember-red trim'},
   // trade: [furniture ×4 (id suffix, name, look, w, h)], what the kin wears, what they do at work, the trade's line, palette, sprite plan anim
   TRADES:{
     weaver:{f:[['loom','Great loom','a big upright wooden warp-weighted loom with a half-woven blue and red rune-pattern cloth on it',64,80],['wheel','Spinning wheel','a wooden spinning wheel with a tuft of wool',44,44],['wool','Wool baskets','two baskets heaped with skeins of dyed wool, blue, red and gold',44,32],['bolts','Cloth shelf','a shelf of folded woven cloths and rolled rugs',56,64]],
@@ -30,7 +30,7 @@ var ZHAM={
     tanner:{f:[['frame','Stretching frame','a hide stretched on a wooden frame',56,64],['vats','Tanning vats','two big wooden vats of brown tanning water',64,44],['beam','Scraping beam','a sloping scraping beam with a curved knife',56,40],['leathers','Finished leathers','rolls and stacks of finished leather, a belt and boots',48,44]],
       wear:'a stained leather apron, sleeves rolled to the elbow',doing:'Scrapes a hide on the beam with a curved knife.',line:'It\'s smelly work, I know. But every boot and saddle in the hamlet came through my hands.',pal:'#7a4a2a,#5a5a3a,#c89068',anim:'craft'},
     dyer:{f:[['vats','Dye vats','three steaming dye vats, blue, red and yellow',72,44],['poles','Drying poles','lengths of dyed cloth hung on poles to dry, blue, red, yellow and green',64,72],['plants','Dye plants','baskets of woad leaves, madder roots and onion skins',48,32],['bench','Mordant bench','a bench with jars of mordant and a stirring paddle',56,40]],
-      wear:'arms stained blue to the elbow, a patched apron of every colour',doing:'Lifts a length of blue cloth from the vat on a paddle.',line:'Woad for blue, madder for red. The runes used to be this blue — I try to match it every day.',pal:'#2a4aa8,#a82a3a,#e8c030',anim:'craft'},
+      wear:'arms stained blue to the elbow, a patched apron of every color',doing:'Lifts a length of blue cloth from the vat on a paddle.',line:'Woad for blue, madder for red. The runes used to be this blue — I try to match it every day.',pal:'#2a4aa8,#a82a3a,#e8c030',anim:'craft'},
     herder:{f:[['churn','Butter churn','a wooden butter churn and a milk pail',36,48],['cheese','Cheese shelf','a shelf of round cheeses on boards',56,64],['hay','Hay and feed','hay bales and a feed trough',64,40],['bells','Bells and halters','cow bells and rope halters hanging on pegs',48,40]],
       wear:'a sheepskin vest, a crook and a horn at the belt',doing:'Churns butter, humming to the cows outside.',line:'The goats are crying less these days. Happier, I think. So am I.',pal:'#6a7a3a,#8a6a4a,#e8e0c8',anim:'dig'},
     miller:{f:[['stones','Millstones','a pair of round millstones with a wooden hopper',64,56],['sacks','Flour sacks','stacked sacks of flour, one open with a scoop',56,44],['sieve','Sieve table','a table with sieves and fine flour dust',56,40],['gears','Wooden gears','big wooden cog-wheels and a shaft',56,64]],
@@ -41,7 +41,7 @@ var ZHAM={
       wear:'a clean white apron over a warm dress, a pouch of herbs',doing:'Rocks the cradle and folds clean linen.',line:'Three babes this month! Three! After so many years with nothing to hold. I cry every time.',pal:'#e8e0d8,#6a8a5a,#a85a6a',anim:'craft'},
     potter:{f:[['wheel','Potter\'s wheel','a kick-wheel with a pot half thrown on it',48,44],['kiln','Kiln','a small round brick kiln glowing inside',56,64],['shelf','Pot shelf','shelves of drying pots, jugs and bowls',56,64],['clay','Clay bin','a wooden bin of wet clay and a wire cutter',44,32]],
       wear:'clay to the elbows, a smock tied at the waist',doing:'Shapes a pot on the turning wheel.',line:'My grandmother fired urns for the dead that never cooled. I make cups now. Cups and cradles\' bowls.',pal:'#a85a3a,#6a4a3a,#d8b890',anim:'craft'},
-    shepherd:{f:[['shears','Shearing bench','a low bench with shears and a fleece',56,36],['fleeces','Fleece pile','a soft pile of white and grey fleeces',56,36],['crook','Crook and lamb pen','a crook leaning on a little pen with a sleepy lamb',56,48],['spindle','Wool bags','bags of raw wool and a drop spindle',44,44]],
+    shepherd:{f:[['shears','Shearing bench','a low bench with shears and a fleece',56,36],['fleeces','Fleece pile','a soft pile of white and gray fleeces',56,36],['crook','Crook and lamb pen','a crook leaning on a little pen with a sleepy lamb',56,48],['spindle','Wool bags','bags of raw wool and a drop spindle',44,44]],
       wear:'a hooded wool cloak, a crook, a lamb under one arm',doing:'Shears a fleece with long careful snips.',line:'The flock counts more every spring now. Lambs everywhere. You\'d think the world was new.',pal:'#e8e0d0,#6a5a3a,#5a7a4a',anim:'carry'},
     smith:{f:[['forge','Forge','a stone forge with glowing coals and bellows',64,64],['anvil','Anvil','an anvil on a stump with tongs and a hammer',48,40],['quench','Quench barrel','a barrel of water with steam, a horseshoe in it',36,40],['rack','Tool rack','a rack of finished tools, horseshoes and a sword',56,64]],
       wear:'a scorched leather apron, bare arms, a hammer in hand',doing:'Hammers glowing iron on the anvil; sparks fly.',line:'Ploughs and hinges now, not chains. You can\'t know how good it feels to hammer something that isn\'t a chain.',pal:'#3a3a3a,#a84a2a,#e8a040',anim:'hammer'},
@@ -69,7 +69,7 @@ var ZHAM={
     ['liv','Ylva','her apprentice','f','young','Liv saw the mill wheel turn backwards the day the Black Tide came. It only turns the right way now.','a little wooden mill-wheel on the wall'],
     ['magni','Rurik','his son','m','grown','Father built the dikes higher every year. The water came up through. We don\'t need dikes now — the land stayed.','a stone mason\'s mark carved on a square of stone'],
     ['nanna','Inga','her apprentice','f','young','Nanna\'s hands had nothing to hold for eight years. Mine are full now. I think of her with every one.','a pair of tiny knitted baby shoes on a ribbon'],
-    ['oddny','Tova','her granddaughter','f','grown','Grandmother\'s urns never cooled — something kept the dead from rising. I touch this one and it\'s cool. They rose.','a small old clay urn, cool and grey, with a rune on it'],
+    ['oddny','Tova','her granddaughter','f','grown','Grandmother\'s urns never cooled — something kept the dead from rising. I touch this one and it\'s cool. They rose.','a small old clay urn, cool and gray, with a rune on it'],
     ['ragna','Sigvald','her brother','m','old','My little sister thought the gods were sad, not angry. Seventy years old and she was wiser than me at six.','a little girl\'s wooden shepherd\'s crook and a straw doll'],
     ['sigrid','Hjalti','her apprentice','m','young','Sigrid took the Binders\' gold once. She told me never to. Then she spent her life making it right. I hammer for her.','a broken iron chain link, hung on the wall'],
     ['torvi','Asgerd','her daughter','f','grown','Mother heard the marsh trees whisper a name like a sun going out. The trees are quiet now. Good riddance to him.','a framed pressed marsh-tree leaf, silver-green'],
@@ -84,12 +84,12 @@ var ZHAM={
     ['hakon','Sindri','his apprentice','m','young','Hakon said every rune in the mountains was carved toward the lake. Toward the village. Toward you two.','a small rune carving with an arrow-rune pointing to the lake'],
     ['ingrid','Thorkel','her son','m','grown','Mother said the Scar was the mountain answering the fire. It\'s quiet now. Everything\'s answered.','an old cooper\'s hoop driver hung like a trophy'],
     ['joreid','Hrefna','her cousin','f','grown','Joreid was the last child born in Cragland. She lived three summers. Our children play where she used to.','a child\'s leather shoe and a little wooden horse'],
-    ['kolbein','Signy','his sweetheart, now grey','f','old','Kolbein said the one on the high seat had one eye and it had never seen anything. You saw everything. I waited for him fifty years. He\'s home.','a faded courting ribbon dyed blue, pinned in a frame'],
+    ['kolbein','Signy','his sweetheart, now gray','f','old','Kolbein said the one on the high seat had one eye and it had never seen anything. You saw everything. I waited for him fifty years. He\'s home.','a faded courting ribbon dyed blue, pinned in a frame'],
     ['lofn','Starkad','her son','m','grown','Mother watched two ravens circle the hills, crying, the year the gate shut. They came back to Asgard last spring. I saw them.','two black raven feathers crossed on a small plaque'],
-    ['mord','Grima','his sister','f','grown','My brother Mord saw the sky go red, then grey. He was seven. I keep his little cart; children play with it now.','a child\'s small wooden flour cart'],
+    ['mord','Grima','his sister','f','grown','My brother Mord saw the sky go red, then gray. He was seven. I keep his little cart; children play with it now.','a child\'s small wooden flour cart'],
     ['njal','Hogni','his brother','m','grown','The Ember Wall rose in one night and my brother was on the wrong side. There are no wrong sides now.','a mason\'s chisel stuck in a chunk of cooled black glass'],
     ['orm','Birna','his daughter','f','grown','Father birthed a babe that never cried — the gate was already shut. Now they all cry, loudly. Thank the gods.','a little silver birth-bell on a ribbon'],
-    ['ranveig','Eldrid','her apprentice','f','young','Ranveig said Surtharn wanted gems from every realm — a god had promised him them. A false god. False promises.','a clay bowl holding four small gems, one of each realm\'s colour'],
+    ['ranveig','Eldrid','her apprentice','f','young','Ranveig said Surtharn wanted gems from every realm — a god had promised him them. A false god. False promises.','a clay bowl holding four small gems, one of each realm\'s color'],
     ['sverri','Aslak','his grandson','m','young','Grandfather saw two lights go out above the clouds like eyes closing. You opened them again, didn\'t you?','an old shepherd\'s lantern, its glass blue'],
     ['thora','Thorvald','her son','m','grown','Mother forged the Binders\' chains — they made her. Then they put them on her. I melted every chain I found into this.','a horseshoe forged from old black chain iron'],
     ['unn','Vigi','her little brother, now grown','m','grown','Unn said break the fire and the sky would fall to us. It did — onto the lake. She was always strange. Always right.','a pine cone carved in obsidian on a small shelf'],
@@ -106,7 +106,7 @@ var ZHAM={
   // what the kin says: hello, the spirit, the trade, the realm
   lines:function(i){ var K=ZHAM.KIN[i], S=ZHAM.spirit(i), T=ZHAM.TRADES[ZHAM.trade(i)]||{}, R=['','Gildenmark is green to the sea again. Like the old songs.','Fernheim drained clean — the marsh flowers are back, and the frogs. So many frogs.','Cragland is quiet now — the good quiet, birds and wind.','Grass on Cinderheim! Grass! My grandmother wouldn\'t believe it.'][S?S.q:1];
     return ['I\'m '+K[1]+', '+K[2].replace(/^(her|his) /,S.name+'\'s ')+'. Welcome to '+S.name+'\'s workshop.',K[5],T.line||'',R]; },
-  look:function(i){ var K=ZHAM.KIN[i], S=ZHAM.spirit(i), T=ZHAM.TRADES[ZHAM.trade(i)]||{}, age={young:'a young',grown:'a grown',old:'an old, grey-haired'}[K[4]], who=K[3]==='f'?'woman':'man';
+  look:function(i){ var K=ZHAM.KIN[i], S=ZHAM.spirit(i), T=ZHAM.TRADES[ZHAM.trade(i)]||{}, age={young:'a young',grown:'a grown',old:'an old, gray-haired'}[K[4]], who=K[3]==='f'?'woman':'man';
     return K[1]+', '+K[2].replace(/^(her|his) /,S.name+'\'s ')+' (the freed spirit was '+S.trade+'): '+age+' '+who+' of the '+(S?ZHAM.REALM[S.q]:'')+', '+T.wear+'; '+ZHAM.RLOOK[S?S.q:1]+'.'; }
 };
 // ── a workshop's inside (07v buildInterior 'ham_<n>'): the realm's walls and floor, the trade's four pieces of furniture (wave 78; drawn stand-ins
@@ -156,7 +156,7 @@ var ZKIDS={
     ['ck_tariq','Tariq','m','teen',3,'a smith\'s apron, too big for him','tag','I\'m apprenticed to the smith. Mostly I sweep.'],
     ['ck_mei','Mei','f','kid',1,'a blue coat and a spinning top','swing','My grandmother says I was the first baby born in our hamlet. I\'m very important.'],
     ['ck_olaf','Olaf','m','small',-1,'a round belly, a bun in each hand','sing','I\'m not eating the buns. I\'m guarding them.'],
-    ['ck_zuri','Zuri','f','teen',6,'a beaded headband and a bow','kite','I\'m going to be a ranger. I\'ve practised on the scarecrow. He\'s very still.'],
+    ['ck_zuri','Zuri','f','teen',6,'a beaded headband and a bow','kite','I\'m going to be a ranger. I\'ve practiced on the scarecrow. He\'s very still.'],
     ['ck_finn','Finn','m','kid',5,'a fox-fur hat and a wooden shield','tag','Bet you can\'t catch me! …Okay, you probably can.'],
     ['ck_asta','Asta','f','small',-1,'a green dress and a ball','hide','One… two… ten! Ready or not!'],
     ['ck_mateo','Mateo','m','kid',7,'a red scarf and a little drum','sing','Boom! Boom! That\'s the Lodestar. Boom!'],

@@ -46,7 +46,7 @@ var ZLS={ on:true,
     ws.tweens.addCounter({from:0,to:1,duration:2200,onUpdate:function(tw){ var v=tw.getValue(); g.clear(); T.forEach(function(t,i){ g.lineStyle(3,0x7fe08a,0.8*(1-v*0.5)); g.beginPath(); g.moveTo(x,y); for(var s=1;s<=20;s++){ var u=s/20*v, r=u*420, a=t.a+Math.sin(u*9+i)*0.25; g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r*0.6); } g.strokePath(); g.fillStyle(0xffffff,0.8); g.fillCircle(x+Math.cos(t.a)*v*420,y+Math.sin(t.a)*v*252,3); }); },onComplete:function(){ ws.tweens.add({targets:g,alpha:0,duration:900}); }}); },
   // ── the credits: scrolling over the painted backdrop (pn_credits) ──
   CREDITS:function(ps){ var N=ZLS.names(ps), sp=typeof ZSPIRIT40!=='undefined'?ZSPIRIT40:[], R=['Gildenmark','Fernheim','Cragland','Cinderheim'];
-    var h=['<h1>THE QUESTS OF<br>ZOLA AND ZOLDOR</h1>','<p class="b">Created by</p><p>Kris Erickson</p>','<p class="b">Story, world and design</p><p>Kris Erickson</p>','<p class="b">Code, story drafts and art direction</p><p>with Claude</p>',
+    var h=['<h1>THE QUESTS OF<br>ZOLA AND ZOLDOR</h1>','<p class="b">Created by</p><p>Kris Erickson</p>','<p class="b">Story, world and design</p><p>Kris Erickson</p>','<p class="b">Code, story draughts and art direction</p><p>with Claude</p>',
       '<p class="b">Painted art</p><p>made with an image model from our own descriptions</p>','<p class="b">Built with</p><p>Phaser 3</p>','<p class="b">The twins</p><p>'+N.H+', who went out — and '+N.O+', who kept the village</p>','<p class="b">The gods</p><p>Odin, the Allfather · Freya, the Lady of the Fields</p>'];
     R.forEach(function(r,q){ var L=sp.filter(function(s){ return s[3]===q+1; }).map(function(s){ return s[1]+', '+s[2].replace(/^an? /,''); }); if(L.length)h.push('<p class="b">The spirits of the '+r+'</p><p class="s">'+L.join('<br>')+'</p>'); });
     h.push('<p class="b">And every hamlet, every child born again</p><p>Runeheim is green again.</p>','<h2>Thanks for playing.</h2>'); return h.join(''); },
@@ -152,7 +152,7 @@ class FeastHallScene extends Phaser.Scene{
     if(v>0.33&&v<0.84&&((u>0.17&&u<0.31)||(u>0.69&&u<0.83)))return false; if(v>0.36&&v<0.7&&u>0.46&&u<0.54)return false;
     if(!this._freed&&Math.hypot((x-this.ox)/1.6,y-this.oy-40)<52)return false; return true; }
   _near(){ var ps=this.worldScene.playerState, d=Math.hypot(this.bx-this.ox,this.by-this.oy-50), t='';
-    if(!this._freed&&d<120)t=ZASG&&ZASG.hasStaff(ps)?'[Tab] Raise the Lodestar — Godsbane into the centre':'The orbs hum — the Lodestar could break them';
+    if(!this._freed&&d<120)t=ZASG&&ZASG.hasStaff(ps)?'[Tab] Raise the Lodestar — Godsbane into the center':'The orbs hum — the Lodestar could break them';
     else if(this._freed&&this._gods&&Math.hypot(this.bx-this.gx,this.by-this.gy)<140)t='[Tab] Talk to Odin and Freya';
     this.prompt.setText(t).setVisible(!!t).setPosition(this.bx,this.by-40);
     if(t&&Phaser.Input.Keyboard.JustDown(this.keys.TAB)){ if(this._freed)this._talk(0); else if(ZASG&&ZASG.hasStaff(ps))this._cast(); else showNotif('🌟 Bring the Lodestar — only Godsbane can break the gods\' prison.','#fff2b0'); } }
@@ -170,7 +170,7 @@ class FeastHallScene extends Phaser.Scene{
       self._godsIn(true,function(){ self.time.delayedCall(600,function(){ ZLS.play(ps,'fh_truth',function(){ self._busy=false; self._talk(0); }); }); }); }); }); }
   // the truth, in their words ([Tab] for more)
   _talk(i){ var self=this, L=ZFEAST.LINES, P=L[i], G=ZFEAST.GOD[P[0]], last=i+1>=L.length;
-    var draw=function(x,t){ if(typeof ZAtlas!=='undefined'&&ZAtlas.drawTo&&ZAtlas.drawTo(x,G.id,['talk','idle'],'f',t,4,2,88,92))return; var R=typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[G.id]; if(R&&typeof chFrames==='function'){ try{ var fr=chFrames(R); x.imageSmoothingEnabled=false; x.drawImage(fr[(t>>2)%fr.length],8,8,80,80); }catch(e){} } };
+    var draw=function(x,t){ if(typeof ZAtlas!=='undefined'&&ZAtlas.drawTo&&(Math.floor(t/5)%2===0&&ZAtlas.drawTo(x,G.id,['idle'],'f',0,4,2,88,92)||ZAtlas.drawTo(x,G.id,['talk','idle'],'f',Math.floor(t/10),4,2,88,92)))return; var R=typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[G.id]; if(R&&typeof chFrames==='function'){ try{ var fr=chFrames(R); x.imageSmoothingEnabled=false; x.drawImage(fr[(t>>2)%fr.length],8,8,80,80); }catch(e){} } };
     if(this._gods&&this._gods[P[0]])CHX.busy(this._gods[P[0]],0.8);
     ZSPIRIT.talk(G.n,G.col,P[1],[{t:last?'Go to the heart of the city ▶':'More…',f:last?function(){ self._goAhead(); }:function(){ self._talk(i+1); }}],draw); }
   _goAhead(){ var self=this, ps=this.worldScene.playerState; ps.godsTold=1; if(typeof FairyTalk!=='undefined')try{ FairyTalk.close(); }catch(e){}

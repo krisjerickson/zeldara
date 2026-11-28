@@ -90,7 +90,7 @@ var ZBrand={ cache:{},
     P.w(1.2).qd([0,-0.95,0.2,-0.5,0.5,-0.1,0.86,0.42,0.3,0.78,0,0.94,-0.3,0.78,-0.86,0.42,-0.5,-0.1,-0.3,-0.4,0,-0.95]).w(1);
     P.qd([0.1,0.5,-0.3,0.5,-0.24,0.16,-0.16,-0.14,0.16,-0.08]); if(L>=2){ P.fc(-0.14,0.3,0.07); P.fc(0.2,0.3,0.07); }
     if(L>=3){ P.w(0.7).ar(0,0.2,1.16,PI*0.15,PI*0.85); P.rot(3,function(){ P.w(0.8).qd([0,-1.3,0.08,-1.18,0,-1.08,-0.08,-1.18,0,-1.3]); },PI/3); P.w(0.5).ticks(1.3,1.36,24,0.13); } });
-  S('wayfinder','Wayfinder Stave','#9fe8ff','carved','An eight-armed stave compass — so the traveller never loses the way.',function(P,L){ var n=L===1?4:8;
+  S('wayfinder','Wayfinder Stave','#9fe8ff','carved','An eight-armed stave compass — so the traveler never loses the way.',function(P,L){ var n=L===1?4:8;
     P.rot(n,function(i){ P.w(1.1).ln([0,-0.14,0,-0.92]).w(1); var k=i%4; if(L===1||k===0)P.ln([-0.16,-0.76,0,-0.92,0.16,-0.76]); else if(k===1)P.ln([-0.14,-0.62,0.14,-0.62]).ln([-0.14,-0.78,0.14,-0.78]); else if(k===2)P.ci(0,-0.78,0.1); else P.ln([-0.14,-0.92,0.14,-0.92]).ln([-0.1,-0.6,0,-0.5,0.1,-0.6]); });
     P.ci(0,0,0.14); if(L>=3){ P.w(0.5).ci(0,0,0.42); P.w(0.7).rr(1.22,16,0.14,3); P.w(0.5).ci(0,0,1.06).ci(0,0,1.38); } });
   S('shield_knot','Shield Knot','#ff9a50','bevel','A four-cornered Celtic shield knot — an old ward against harm.',function(P,L){
@@ -204,7 +204,7 @@ var ZBrand={ cache:{},
   H('rune_columns','Rune Columns','Two columns of runes down the sides; a soft light travels down them.',{layout:'center',stars:30,runes:'columns',acc:'#f0c050'});
   H('aurora_veil','Aurora Veil','Tall violet-green curtains of light, very faint, the whole height of the page.',{layout:'center',aurora:{cols:['#9060ff','#3dffa0','#30c8ff'],y:0.0,h:0.95,a:0.3},stars:70,shoot:12,acc:'#b890ff'});
   H('constellations','Rune Constellations','Runes drawn as constellations — stars joined by thin lines that fade in and out.',{layout:'bottom',stars:110,shoot:10,runes:'const',acc:'#cfe4ff'});
-  H('four_realms','Four Realms','A whisper of each realm\'s colour in the four corners: grass, water, stone, ember.',{layout:'center',stars:50,corners:['#4fd070','#40b0ff','#a8a0c0','#ff7030'],runes:'corners',acc:'#e8e0d0'});
+  H('four_realms','Four Realms','A whisper of each realm\'s color in the four corners: grass, water, stone, ember.',{layout:'center',stars:50,corners:['#4fd070','#40b0ff','#a8a0c0','#ff7030'],runes:'corners',acc:'#e8e0d0'});
   H('ember_frost','Ember & Frost','Cold aurora on the horizon while warm embers rise from below.',{layout:'left',stars:60,aurora:{cols:['#40e0ff'],y:0.5,h:0.22,a:0.4},embers:26,sil:'peaks',acc:'#ff9a50'});
   H('rune_frame','Rune Frame','A thin frame of runes around the page, lighting up in turn like a slow heartbeat.',{layout:'center',stars:36,runes:'border',shoot:18,acc:'#4fe8ff'});
   H('monolith','Lone Waystone','One waystone on the right with a pulsing rune and a spirit circling it.',{layout:'left',stars:70,sil:'stone',spirits:1,orbit:true,shoot:15,acc:'#7fd8e8'});

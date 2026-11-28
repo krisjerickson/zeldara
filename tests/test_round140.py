@@ -142,8 +142,8 @@ with game(painted=True, w=1280, h=720) as g:
     check('Festival dressing: banners and lanterns at the corners, no wreaths on the ground (%s)' % h, not any('wreath' in str(i) or 'step' in str(i) for i in h['ids']), h)
     # mana in the inventory only with a spell
     mv = g.js("(()=>{ var ps=%s.playerState; ps.equip.spell=null; ps.spellsLearned=[]; toggleModal('inventory'); return 1; })()" % WS); g.wait(500)
-    mv = g.js("(()=>{ var r=document.querySelector('#zvit .zvit-mp'); var a=r&&r.style.display; var ps=%s.playerState; ps.spellsLearned=['x']; return a; })()" % WS); g.wait(400)
-    mv2 = g.js("(()=>{ var r=document.querySelector('#zvit .zvit-mp'); return r&&r.style.display; })()")
+    mv = g.js("(()=>{ var r=document.querySelector('#zvs .zvs-mp')||document.querySelector('#zvit .zvit-mp'); var a=r&&r.style.display; var ps=%s.playerState; ps.spellsLearned=['x']; return a; })()" % WS); g.wait(400)
+    mv2 = g.js("(()=>{ var r=document.querySelector('#zvs .zvs-mp')||document.querySelector('#zvit .zvit-mp'); return r&&r.style.display; })()")
     check('Inventory: mana shows only once you have a spell (%r → %r)' % (mv, mv2), mv == 'none' and mv2 == '', [mv, mv2])
     g.js("closeModal('inventory')")
     # the village board stands well apart from the waystone
@@ -170,8 +170,10 @@ with game(painted=True, w=1280, h=720) as g:
     check('A fair begins: Marta walks up and tells you about it, once (%s; %s)' % (said and said[:90], st), fg['f'] == 'sp' and said and said.startswith('Marta') and 'Thaw-fair' in said and st['done'], [fg, said, st])
     # round 140c picks: the roots bars, the crypt door's stage, things moving in code
     g.js("(()=>{ var ps=%s.playerState; ps.spellsLearned=['x']; toggleModal('inventory'); })()" % WS); g.wait(1200)
+    # round 145: the bars stand beside the inventory now (27zj-vitals145.js); the roots frame is checked with them switched back to the top
+    g.js("(()=>{ ZVIT.SIDE=null; ZVIT.tick(); return 1; })()"); g.wait(400)
     bz = g.js("(()=>{ var v=document.getElementById('zvit'); var r=v&&v.querySelector('.zvit-hp em'); return {pt:!!(v&&v.classList.contains('zvit-pt')), size:r&&parseInt(getComputedStyle(r).fontSize), bg:!!(v&&/url/.test(v.querySelector('.zvit-r').style.backgroundImage))}; })()")
-    g.js("closeModal('inventory')")
+    g.js("closeModal('inventory'); ZVIT.SIDE='glass'")
     check('Inventory bars in the painted roots frame, numbers big and clear (%s)' % bz, bz['pt'] and bz['bg'] and bz['size'] >= 15, bz)
     cs = g.js("(()=>{ var ws=%s, ps=ws.playerState, b0=ps.bossSites; ps.bossSites={}; var a=ZR140.cryptStage(ws); ps.bossSites={a:1,b:1,c:1,d:1,e:1,f:1}; var b=ZR140.cryptStage(ws); ps.bossSites=b0; ZECHO.build(ws); return {a:a,b:b,img:ws._zcryptO&&ws._zcryptO.texture&&ws._zcryptO.texture.key, glow:!!ZMOVE.CODE.crypt_door_s1}; })()" % WS)
     check('The crypt door shows its stage (none beaten → 1, six → 3) and its runes breathe (%s)' % cs, cs['a'] == 1 and cs['b'] == 3 and cs['glow'], cs)

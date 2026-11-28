@@ -16,7 +16,7 @@ The apothecary is not untidy. It is arranged by importance, then by danger, then
 Mana is a river. Drink from it too fast and you'll be dry when you need it most.
 I keep my teacher's scales. They're too fine for anything I make. I keep them anyway.
 There's an old book I read once in Serkland. I wish I hadn't. That's all I'll say about it today.
-Never trust a potion that's the colour of a sunset. Sunsets are lovely. Potions shouldn't be.
+Never trust a potion that's the color of a sunset. Sunsets are lovely. Potions shouldn't be.
 I write footnotes in my sleep. Brask says I mutter "see appendix" at dawn.
 Rare herbs are like rare people. Hard to find, harder to keep, and they ruin if you crowd them.
 You've come back from the wild with burns, cuts and a very bad smell. I can fix two of those.
@@ -32,7 +32,7 @@ Words matter. A verse can bind as surely as iron. Remember that, if you remember
 The trick to grand speeches is a small audience. You are the perfect size.
 Herbs from the wild — bring them to me. Even the ones that bite. Especially the ones that bite.
 When I was young I wanted to be mysterious. Now I simply forget things, and people think it's mysterious.
-I've labelled everything twice. Once in Norse, once in the old Serkland script, so the thieves need a degree.
+I've labeled everything twice. Once in Norse, once in the old Serkland script, so the thieves need a degree.
 You're braver than you are careful. Here: a potion for each.
 Steam rises, bubbles burst, potions settle. Be a potion today. Settle.
 I came for one season and stayed forty years. The village has that effect. Like a sticky jar.
@@ -42,7 +42,7 @@ Courage in a bottle? No. That's mead. Rolf sells it. I sell what you need after 
 Welcome to the apothecary! Mind the steam, the jars and your manners.
 Potions, tonics, draughts and remedies — each one tested, mostly on willing volunteers.
 A health potion, a mana tonic and a footnote. The footnote is free.
-Ah, a customer with gold. My favourite kind of customer.
+Ah, a customer with gold. My favorite kind of customer.
 Buying? Excellent. Selling? I'll consider it. Lecturing? Always, for free.
 This one heals. This one restores mana. This one makes your eyebrows grow. Please don't mix them up.
 Prices are fixed. Wisdom is extra. Sympathy is not available.
@@ -50,7 +50,7 @@ The Greater draught fills you right up. Expensive, yes. So is a funeral.
 Take two. One for the fight and one for the fight after the fight.
 I'll throw in a lecture on dosage. No? Your loss. Your considerable loss.
 Bring me rare roots and I'll make you rare things. Fair is fair.
-Everything here has been brewed, labelled, footnoted and judged.
+Everything here has been brewed, labeled, footnoted and judged.
 You look pale. That's either poor health or poor sleep. I sell for both.
 Mind that shelf. It's older than the village and twice as cranky.
 A good choice. A brave choice. A slightly reckless choice. All three, actually.
@@ -122,7 +122,7 @@ One of the freed ones said the Binders paid in red gold, and some took it. I kno
 I dreamed of a forge that sang. I woke with soot on my pillow. Curious.
 The Sovereign staff is ready when you are. The price is still terrible. I'm still sorry. I'm not lowering it.
 If you meet whatever sits at the heart of the fire, don't listen to its verses. Listen to your own.
-I've labelled every bottle you'll need for the hot lands. In order. With footnotes. Go.
+I've labeled every bottle you'll need for the hot lands. In order. With footnotes. Go.
 #stage5
 The gods walk the Green and buy from my shelves. One asked for something for his ravens. I gave him seed cake.
 I came from the far south to find a quiet village. It was never quiet. I am glad.

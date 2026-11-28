@@ -108,7 +108,7 @@ var ZEL={
   if(ITEMS.skystone)ITEMS.skystone.desc='Worth 200g — rare storm gem, for master-work forging';
   if(ITEMS.moon_shard)ITEMS.moon_shard.desc='Worth 150g — rare shadow gem, for master-work forging';
   if(ITEMS.raw_iron)ITEMS.raw_iron.desc='Worth 20g — ore for the forge: axes and crossbows start from it';
-  if(ITEMS.dungeon_coin)ITEMS.dungeon_coin.desc='Worth 15g — old coin from dungeons and towers. The jeweller only parts with gems for these.';
+  if(ITEMS.dungeon_coin)ITEMS.dungeon_coin.desc='Worth 15g — old coin from dungeons and towers. The jeweler only parts with gems for these.';
 })();
 
 // ── the new items ─────────────────────────────────────────────────────
@@ -125,7 +125,7 @@ var ITEMS_R37={
   great_axe: {name:'Great Axe', icon:'🪓',atk:21,slot:'lHand',cls:'axe',sell:110,buy:320,secReq:3, desc:'+21 ATK — axe: slow, heavy swings (you stand still as you swing) that hit 1.6× as hard and stagger',pic:'a huge double-bladed great axe of polished steel'},
   war_axe:   {name:'War Axe',   icon:'🪓',atk:29,slot:'lHand',cls:'axe',sell:210,buy:620,secReq:4, desc:'+29 ATK — axe: slow, heavy swings (you stand still as you swing) that hit 1.6× as hard and stagger',pic:'a black-steel war axe with a spiked back and red trim'},
   // earth axes (forge, amber)
-  granite_axe:    {name:'Granite Axe',     icon:'🪓',atk:12,slot:'lHand',cls:'axe',sell:30, crafted:true,el:['earth'],elementDmg:4, pic:'an axe with a head of grey granite bound to the haft with iron bands'},
+  granite_axe:    {name:'Granite Axe',     icon:'🪓',atk:12,slot:'lHand',cls:'axe',sell:30, crafted:true,el:['earth'],elementDmg:4, pic:'an axe with a head of gray granite bound to the haft with iron bands'},
   quake_axe:      {name:'Quake Axe',       icon:'🪓',atk:20,slot:'lHand',cls:'axe',sell:70, crafted:true,el:['earth'],elementDmg:8, pic:'a heavy stone axe with glowing amber cracks running through the head'},
   boulder_maul:   {name:'Boulder Maul',    icon:'🔨',atk:31,slot:'lHand',cls:'axe',sell:170,crafted:true,el:['earth'],elementDmg:13,pic:'a great two-handed maul whose head is one rough boulder set with amber crystals'},
   mountains_heart:{name:'Mountain\'s Heart',icon:'🔨',atk:42,slot:'lHand',cls:'axe',sell:420,crafted:true,el:['earth'],elementDmg:19,pic:'a massive axe carved from a single glowing amber-veined crystal, with a mountain peak shape at the top'},
@@ -138,7 +138,7 @@ var ITEMS_R37={
   stormfire_blade:{name:'Stormfire Blade',icon:'⚔️',atk:29,slot:'lHand',sell:300,crafted:true,el:['fire','storm'],  elementDmg:13,pic:'a sword whose blade is half orange flame and half yellow lightning'},
   tempest_edge:   {name:'Tempest Edge',   icon:'⚔️',atk:28,slot:'lHand',sell:300,crafted:true,el:['water','storm'], elementDmg:14,pic:'a sword of blue ice wrapped in a spiral of storm cloud and small lightning'},
   magmaheart_axe: {name:'Magmaheart Axe', icon:'🪓',atk:37,slot:'lHand',cls:'axe',sell:320,crafted:true,el:['earth','fire'], elementDmg:15,pic:'a black rock axe with a molten glowing core and lava dripping from the edge'},
-  avalanche_maul: {name:'Avalanche Maul', icon:'🔨',atk:37,slot:'lHand',cls:'axe',sell:320,crafted:true,el:['earth','water'],elementDmg:15,pic:'a maul of grey stone capped with thick blue-white ice and snow'},
+  avalanche_maul: {name:'Avalanche Maul', icon:'🔨',atk:37,slot:'lHand',cls:'axe',sell:320,crafted:true,el:['earth','water'],elementDmg:15,pic:'a maul of gray stone capped with thick blue-white ice and snow'},
   nightbloom_axe: {name:'Nightbloom Axe', icon:'🪓',atk:36,slot:'lHand',cls:'axe',sell:320,crafted:true,el:['grass','shadow'],elementDmg:15,pic:'an axe of black wood with violet night-flowers blooming along the haft and a dark crescent blade'},
   night_edge:     {name:'Night Edge',     icon:'🗡️',atk:26,slot:'lHand',sell:260,buy:0,el:['shadow'],elementDmg:12,desc:'+26 ATK +12 shadow (drains) — taken from the Shadow Lord\'s tower',pic:'a slim sword of violet-black glass trailing wisps of shadow'},
   sov_axe:        {name:'Sovereign Axe',  icon:'🪓',atk:58,slot:'lHand',cls:'axe',sell:900,buy:0,sov:1,el:'all',elementDmg:20,pic:'a white-gold great axe set with six small gems: red, blue, green, amber, yellow and violet'},
@@ -159,7 +159,7 @@ var ITEMS_R37={
   // staffs: spells of the staff's element do a quarter more
   root_staff: {magic:true,name:'Root Staff', icon:'🌿',atk:15,slot:'mWeapon',spellMult:1.5, sell:55, buy:160,secReq:2,el:['grass'], desc:'+15 MAGIC ATK, ×1.5 spell dmg — grass spells do a quarter more',pic:'a staff of twisted root with green leaves and a glowing emerald bud at the top'},
   tide_staff: {magic:true,name:'Tide Staff', icon:'🌊',atk:17,slot:'mWeapon',spellMult:1.6, sell:75, buy:220,secReq:2,el:['water'], desc:'+17 MAGIC ATK, ×1.6 spell dmg — water spells do a quarter more',pic:'a staff of pale driftwood and coral holding a floating orb of blue water'},
-  stone_staff:{magic:true,name:'Stone Rod',  icon:'🪨',atk:21,slot:'mWeapon',spellMult:1.7, sell:95, buy:280,secReq:3,el:['earth'], desc:'+21 MAGIC ATK, ×1.7 spell dmg — earth spells do a quarter more',pic:'a short thick rod of carved grey stone topped with an amber crystal cluster'},
+  stone_staff:{magic:true,name:'Stone Rod',  icon:'🪨',atk:21,slot:'mWeapon',spellMult:1.7, sell:95, buy:280,secReq:3,el:['earth'], desc:'+21 MAGIC ATK, ×1.7 spell dmg — earth spells do a quarter more',pic:'a short thick rod of carved gray stone topped with an amber crystal cluster'},
   shade_staff:{magic:true,name:'Shade Staff',icon:'🌑',atk:24,slot:'mWeapon',spellMult:1.85,sell:140,buy:420,secReq:4,el:['shadow'],desc:'+24 MAGIC ATK, ×1.85 spell dmg — shadow spells do a quarter more',pic:'a thin black staff topped with a violet crescent moon and drifting shadow'},
   sov_staff:  {magic:true,name:'Sovereign Staff',icon:'✨',atk:30,slot:'mWeapon',spellMult:2.2,sell:900,buy:0,sov:1,el:'all',pic:'a white-gold staff crowned with a ring of six small gems: red, blue, green, amber, yellow and violet'},
   // arrows and darts
@@ -168,29 +168,29 @@ var ITEMS_R37={
   dart_thorn: {name:'Thorn Dart', icon:'🌿',type:'ammo',ammoFor:'xbow',subtype:'thorn',sell:4,buy:26,qty:5,secReq:2,desc:'Grass — roots the target for a moment × 5 per purchase',pic:'a short crossbow dart with a green thorn tip and leaf fletching'},
   dart_shock: {name:'Shock Dart', icon:'⚡',type:'ammo',ammoFor:'xbow',subtype:'shock',sell:5,buy:34,qty:5,secReq:3,desc:'Storm — arcs to a second enemy × 5 per purchase',pic:'a short crossbow dart with a tip of crackling yellow lightning'},
   // the plain band the jeweller sets gems into
-  band_ring:{name:'Silver Band',icon:'💍',slot:'ring',sell:25,buy:80,desc:'A plain ring. The jeweller can set up to two gems into it.',pic:'a plain polished silver finger ring with an empty gem setting'},
+  band_ring:{name:'Silver Band',icon:'💍',slot:'ring',sell:25,buy:80,desc:'A plain ring. The jeweler can set up to two gems into it.',pic:'a plain polished silver finger ring with an empty gem setting'},
   // resistance draughts
   ward_fire:  {name:'Emberward Draught',icon:'🧪',heal:5,slot:'use',sell:12,buy:40,secReq:2,ward:'fire',  desc:'+30% fire resistance for 2 minutes',  pic:'a round bottle of cool pale-blue liquid with a small red flame crossed out on the label'},
   ward_water: {name:'Tideward Draught', icon:'🧪',heal:5,slot:'use',sell:12,buy:40,secReq:1,ward:'water', desc:'+30% water resistance for 2 minutes', pic:'a round bottle of warm amber liquid with a blue wave on the label'},
   ward_grass: {name:'Thornward Draught',icon:'🧪',heal:5,slot:'use',sell:12,buy:40,secReq:1,ward:'grass', desc:'+30% grass resistance for 2 minutes', pic:'a round bottle of orange liquid with a green thorn on the label'},
-  ward_earth: {name:'Stoneward Draught',icon:'🧪',heal:5,slot:'use',sell:12,buy:40,secReq:2,ward:'earth', desc:'+30% earth resistance for 2 minutes', pic:'a round bottle of leaf-green liquid with a grey stone on the label'},
+  ward_earth: {name:'Stoneward Draught',icon:'🧪',heal:5,slot:'use',sell:12,buy:40,secReq:2,ward:'earth', desc:'+30% earth resistance for 2 minutes', pic:'a round bottle of leaf-green liquid with a gray stone on the label'},
   ward_storm: {name:'Stormward Draught',icon:'🧪',heal:5,slot:'use',sell:14,buy:50,secReq:3,ward:'storm', desc:'+30% storm resistance for 2 minutes', pic:'a round bottle of violet liquid with a yellow lightning bolt on the label'},
   ward_shadow:{name:'Shadeward Draught',icon:'🧪',heal:5,slot:'use',sell:14,buy:50,secReq:3,ward:'shadow',desc:'+30% shadow resistance for 2 minutes',pic:'a round bottle of glowing golden liquid with a violet crescent on the label'},
   // the Sovereign set: one piece of every kind, all six elements. Not obtainable yet (Kris: the way comes later).
   sov_shield:   {name:'Sovereign Aegis',    icon:'🛡️',def:18,atk:3,slot:'shield',   sell:900,buy:0,sov:1,pic:'a white-gold shield with six small gems round a central rune: red, blue, green, amber, yellow, violet'},
   sov_plate:    {name:'Sovereign Plate',    icon:'🥋',def:17,slot:'body',            sell:900,buy:0,sov:1,pic:'a white-gold chest plate with six small gems across the collar: red, blue, green, amber, yellow, violet'},
   sov_crown:    {name:'Sovereign Crown',    icon:'👑',def:11,atk:4,cdReduce:0.12,manaRegen:1,slot:'head',sell:900,buy:0,sov:1,pic:'a white-gold crown with six gem points: red, blue, green, amber, yellow, violet'},
-  sov_greaves:  {name:'Sovereign Greaves',  icon:'👖',def:13,spdBonus:0.10,cdReduce:0.12,slot:'pants',sell:900,buy:0,sov:1,pic:'white-gold leg armor with small gems down the sides in six colours'},
-  sov_gauntlets:{name:'Sovereign Gauntlets',icon:'🧤',def:9,atk:6,slot:'gauntlets',  sell:900,buy:0,sov:1,pic:'a pair of white-gold gauntlets with a small gem on each knuckle in six colours'},
-  sov_boots:    {name:'Sovereign Boots',    icon:'🥾',def:10,spdBonus:0.15,cdReduce:0.08,slot:'feet',sell:900,buy:0,sov:1,pic:'a pair of white-gold boots with small gems round the cuffs in six colours'},
-  sov_amulet:   {name:'Sovereign Amulet',   icon:'📿',atk:8,def:7,cdReduce:0.18,manaRegen:1.5,slot:'neck',sell:900,buy:0,sov:1,pic:'a white-gold amulet on a chain: a ring of six small gems round a bright white centre'},
+  sov_greaves:  {name:'Sovereign Greaves',  icon:'👖',def:13,spdBonus:0.10,cdReduce:0.12,slot:'pants',sell:900,buy:0,sov:1,pic:'white-gold leg armor with small gems down the sides in six colors'},
+  sov_gauntlets:{name:'Sovereign Gauntlets',icon:'🧤',def:9,atk:6,slot:'gauntlets',  sell:900,buy:0,sov:1,pic:'a pair of white-gold gauntlets with a small gem on each knuckle in six colors'},
+  sov_boots:    {name:'Sovereign Boots',    icon:'🥾',def:10,spdBonus:0.15,cdReduce:0.08,slot:'feet',sell:900,buy:0,sov:1,pic:'a pair of white-gold boots with small gems round the cuffs in six colors'},
+  sov_amulet:   {name:'Sovereign Amulet',   icon:'📿',atk:8,def:7,cdReduce:0.18,manaRegen:1.5,slot:'neck',sell:900,buy:0,sov:1,pic:'a white-gold amulet on a chain: a ring of six small gems round a bright white center'},
   sov_mantle:   {name:'Sovereign Mantle',   icon:'🧣',def:9,atk:5,cdReduce:0.14,manaRegen:1,slot:'back',sell:900,buy:0,sov:1,pic:'a white cloak with a gold border and a clasp of six small gems'},
   sov_ring:     {name:'Sovereign Ring',     icon:'💍',atk:6,def:6,spdBonus:0.08,cdReduce:0.06,manaRegen:1,slot:'ring',sell:900,buy:0,sov:1,pic:'a white-gold ring set with six tiny gems in a circle: red, blue, green, amber, yellow, violet'}
 };
 // extra icons ordered with the new items (ids, name, what to paint)
 var ICONS_R37=[['el_storm','Storm element','a yellow lightning bolt as a round badge'],['el_shadow','Shadow element','a violet crescent moon as a round badge'],
   ['tm_forge','Forge tree chapter','an anvil with three glowing branches rising from it like a tree'],['tm_paths','Paths chapter','three small linked rune stones joined by glowing lines'],
-  ['tm_elements','Elements chapter','a ring of six small coloured orbs: red, blue, green, amber, yellow, violet']];
+  ['tm_elements','Elements chapter','a ring of six small colored orbs: red, blue, green, amber, yellow, violet']];
 
 (function(){ if(typeof ITEMS==='undefined')return;
   var all={}; ZEL.LIST.forEach(function(e){ all[e]=0.08; });

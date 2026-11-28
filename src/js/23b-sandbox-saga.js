@@ -84,7 +84,7 @@ var SBSAGA={
       {n:'Ⅱ',name:'The Runestone Green',col:'#9fe8a8',sub:'the freed spirits wander the green and meet in groups',rows:[
         {l:'🌿 Freed',b:[10,20,30,40].map(function(n){ return B(String(n),function(){ SBSAGA.green(n); },n+' spirits freed, taken to the Green'); })} ]},
       {n:'Ⅲ',name:'Sólveig & the Glimmerhall',col:'#bfe8ff',sub:'the Glasswright fuses six shards into a realm\'s Soulglass Lattice',rows:[
-        {l:'🏛 Glimmerhall',b:[B('Go',function(){ SBSAGA.glimmer(0); },'The Glimmerhall rises (a harbour quest done) — to its door')]},
+        {l:'🏛 Glimmerhall',b:[B('Go',function(){ SBSAGA.glimmer(0); },'The Glimmerhall rises (a harbor quest done) — to its door')]},
         {l:'🔷 6 shards →',b:Q(SBSAGA.glimmer,function(q){ return ZSPIRIT.NEED+' Soulglass shards of the '+SBSAGA.REALM[q]+', then to Sólveig'; })} ]},
       {n:'Ⅳ',name:'Mira\'s workshop',col:'#ffd890',sub:'soul gems, island metals and the hearth trays',rows:[
         {l:'⚙ Workshop',b:[B('Go',SBSAGA.mira,'The workshop opens (a castle cleared) — to Mira\'s door')]},
@@ -114,7 +114,7 @@ var SBSAGA={
         {l:'🏛 Feast hall',b:[B('Doors',function(){ SBSAGA.last('doors'); },'Solmyrk has just fallen: the citadel shakes, and golden doors open behind the high seat ([Tab] at them)'),B('Orbs',function(){ SBSAGA.last('hall'); },'Inside the feast hall, the gods still bound in the joined orbs — the Lodestar in hand: [Tab] at the orbs'),
           B('Free',function(){ SBSAGA.last('free'); },'The feast hall after the orbs burst: Odin and Freya stand free — [Tab] for the truth about the twins')]},
         {l:'🌈 The Bifröst',b:[B('With the gods',function(){ SBSAGA.last('circle'); },'The gods free: the rune circle — Godsbane into the sky, the Bifröst, the gods lead the spirits home, then the village')]},
-        {l:'🏡 The village',b:[B('Lightning & vines',function(){ SBSAGA.last('village'); },'At the village centre: Odin\'s lightning, Freya\'s vines, the land turning green, the celebration, the credits'),
+        {l:'🏡 The village',b:[B('Lightning & vines',function(){ SBSAGA.last('village'); },'At the village center: Odin\'s lightning, Freya\'s vines, the land turning green, the celebration, the credits'),
           B('Celebration',function(){ SBSAGA.last('celebrate'); },'The celebration of the twins, time passing, children born again (the panels)')]},
         {l:'🎞 Credits',b:[B('Credits',function(){ SBSAGA.last('credits'); },'The credits over the painted backdrop, then the last picture'),B('Free roam',function(){ SBSAGA.last('roam'); },'After the end: the land green, the hamlets and their children, free roam')]} ]} ]; },
   // round 71: the last saga's moments

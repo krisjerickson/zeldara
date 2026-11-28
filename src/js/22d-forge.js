@@ -52,7 +52,7 @@ var ZForge={ sel:null,
   node:function(ps,id){ var it=ITEMS[id]; if(!it)return ''; var own=ZForge.owns(ps,id), can=!own&&ZForge.can(ps,id), r=ZForge.recipe(id), made=ZForge.made(ps,id);
     return '<button class="zf-node'+(own?' own':can?' can':made?' made':'')+(ZForge.sel===id?' sel':'')+'" data-fnode="'+id+'" title="'+it.name+'">'+ZIcon.item(id,2.2)+'<b>'+it.name+'</b><i>'+(it.atk?'+'+it.atk:'')+(it.elementDmg?' <u>+'+it.elementDmg+'</u>':'')+'</i>'+
       (own?'<s>✓ yours</s>':can?'<s>⚒ ready</s>':made?'<s>forged before</s>':r?'':'<s>'+(it.buy?it.buy+' g':'reward')+'</s>')+'</button>'; },
-  arrow:'<span class="zf-arr">➜</span>',
+  arrow:'<span class="zf-arr">→</span>',
   html:function(ps){ var h='<div class="zf">';
     h+='<div class="zf-key"><span class="zf-node own k">yours</span><span class="zf-node can k">ready to forge</span><span class="zf-node made k">forged before</span><span class="zf-node k">not yet</span> · each step uses the weapon before it, a gem and gold · the last step also needs the element\'s rare gem</div>';
     ZForge.LANES.forEach(function(L){ h+='<div class="zf-lane"><div class="zf-lh">'+ZElUI.chips(L.el)+'<span>'+L.n+'</span><em>'+ZIcon.item(L.gem,1.3)+' '+ITEMS[L.gem].name+'</em></div><div class="zf-row">'+L.nodes.map(function(id){ return ZForge.node(ps,id); }).join(ZForge.arrow)+'</div></div>'; });
@@ -96,14 +96,14 @@ var ZJewel={
       var btns=ZEL.LIST.filter(function(e){ return ZEL.canSet(id,e)&&ZLoot.count(ps,ZEL.E[e].gem)>=cost.gems; }).map(function(e){ return '<button class="zj-set" style="--zc:'+ZEL.E[e].col+'"'+(ps.gold>=cost.gold?'':' disabled')+' onclick="window._setGem('+idx+',\''+e+'\')">'+ZIcon.html(ZEL.E[e].ic,ZEL.E[e].em,1.1)+' '+ZEL.E[e].n+'</button>'; }).join('');
       rows+='<div class="shop-item"><div class="si-icon">'+ZIcon.item(id,1.5)+'</div><div class="si-info"><div class="si-name">'+it.name+' '+(c.length?ZElUI.chips(c):'')+'</div><div class="si-desc">'+cost.gems+' gem'+(cost.gems>1?'s':'')+' + '+cost.gold+' g → −'+ZElUI.pct(ZEL.RES_GEM)+' damage from that element'+(it.slot==='ring'||it.slot==='neck'?' and +'+ZElUI.pct(ZEL.POW_GEM)+' damage with it':'')+'</div></div><div class="zj-btns">'+(btns||'<small>no gems for it in your pack</small>')+'</div></div>'; });
     h+=rows||'<p class="zj-none">Nothing in your pack can take a gem. Bring armor, a shield, an amulet or a ring (a Silver Band is sold below).</p>';
-    return h+'<div class="zj-h">Jewellery and your gems</div></div>'; },
+    return h+'<div class="zj-h">Jewelry and your gems</div></div>'; },
   inject:function(ps){ var el=document.getElementById('camp-content'); if(!el)return; var d=document.createElement('div'); d.innerHTML=ZJewel.html(ps); var p=el.querySelector('p'); if(p)p.remove(); el.insertBefore(d,el.firstChild); if(typeof ZIcon!=='undefined')ZIcon.hydrate(el); }
 };
 (function(){ if(typeof openBuildingShop!=='function')return; var _o=openBuildingShop;
   openBuildingShop=function(btype,ps,ws){ window._campKind=btype; var m=document.getElementById('modal-camp'); if(m)m.classList.toggle('zf-wide',false); _o(btype,ps,ws); if(btype==='jeweler'){ try{ ZJewel.inject(ps); }catch(e){ if(typeof console!=='undefined')console.warn(e); } } };
   var re=function(){ var ws=game.scene.getScene('World'); if(!ws)return; var m=document.getElementById('modal-camp'), open=m&&m.style.display!=='none'; if(open)toggleModal('camp'); openBuildingShop('jeweler',ws.playerState,ws); ws._emitUI(); };
   window._buyGem=function(id){ var ws=game.scene.getScene('World'); if(!ws)return; var why=ZLoot.buyGem(ws.playerState,id); if(why)showNotif(why,'#ff8844'); else showNotif('💎 Bought '+ITEMS[id].name,'#bfe8ff'); re(); };
-  window._setGem=function(idx,el){ var ws=game.scene.getScene('World'); if(!ws)return; var ps=ws.playerState, id=ps.inventory[idx], why=ZLoot.setGem(ps,idx,el); if(why)showNotif(why,'#ff8844'); else { showNotif('💎 The jeweller sets the gem: '+ITEMS[ZEL.setId(id,el)].name,ZEL.E[el].col); } re(); };
+  window._setGem=function(idx,el){ var ws=game.scene.getScene('World'); if(!ws)return; var ps=ws.playerState, id=ps.inventory[idx], why=ZLoot.setGem(ps,idx,el); if(why)showNotif(why,'#ff8844'); else { showNotif('💎 The jeweler sets the gem: '+ITEMS[ZEL.setId(id,el)].name,ZEL.E[el].col); } re(); };
 })();
 // the wide forge panel goes back to normal when the panel closes
 (function(){ if(typeof toggleModal!=='function')return; var _t=toggleModal; toggleModal=function(id){ var r=_t.apply(this,arguments); if(id==='camp'){ var m=document.getElementById('modal-camp'); if(m&&m.style.display==='none'){ m.classList.remove('zf-wide'); window._campKind=null; document.body.classList.remove('bars-hidden'); } else if(m&&(window._campKind==='forge'||window._campKind==='jeweler'))document.body.classList.add('bars-hidden'); } return r; }; })();      // (the tall forge and jeweller panels hide the bottom bars, as the inventory does)
