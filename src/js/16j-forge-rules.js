@@ -19,7 +19,10 @@ var ZFT={ on:true, ID:'modal-forgetrial',
   thumb:function(id,size,emo){ var S=size||88, cv=document.createElement('canvas'); cv.width=S*2; cv.height=S*2; cv.style.width=S+'px'; cv.style.height=S+'px'; cv.className='zft-th';
     var Z=typeof _scn==='function'?_scn():null, x=cv.getContext('2d');
     if(id&&Z&&Z.has&&Z.has(id)){ try{ var z=Z.size(id,0), k=Math.min((S*2-12)/z.w,(S*2-12)/z.h); Z.draw(x,id,S,S*2-6-(S*2-12-z.h*k)/2,z.h*k,{shadow:false}); cv.dataset.painted='1'; return cv; }catch(e){} }
-    x.font=Math.round(S*1.05)+'px serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(emo||'❔',S,S*1.05); return cv; },
+    /* round 144 (Kris: "more pixel art of emojis that need to be removed"): no emoji drawn — the emoji's painted icon if there is one, else no picture */
+    var e2=null; if(emo){ var vs=[emo,emo+'\ufe0f',emo.replace(/\ufe0f/g,'')]; for(var vi=0;vi<vs.length&&!(e2&&Z&&Z.has&&Z.has(e2));vi++){ e2=(typeof ZFT!=='undefined'&&ZFT.EMOPIC&&ZFT.EMOPIC[vs[vi]])||(typeof ZEMO!=='undefined'&&ZEMO.MAP&&ZEMO.MAP[vs[vi]])||(typeof ZIcon!=='undefined'&&ZIcon.EMO&&ZIcon.EMO[vs[vi]])||null; } }
+    if(e2&&Z&&Z.has&&Z.has(e2)){ try{ var z2=Z.size(e2,0), k2=Math.min((S*2-12)/z2.w,(S*2-12)/z2.h); Z.draw(x,e2,S,S*2-6-(S*2-12-z2.h*k2)/2,z2.h*k2,{shadow:false}); cv.dataset.painted='1'; return cv; }catch(e){} }
+    cv.style.display='none'; return cv; },
   HEAT:['fr_quench','🔥 <b>Heat</b> fills on every floor — faster the deeper you go and beside lava. Stand by a <b>quench trough</b> or press <b>Tab</b> at it to cool down. Full heat burns 3 % of your health a second. Fire resistance slows it.','💧'],
   RULES:{
     ember:{t:'⚒ The Ember Forge — Brokkr\'s Anvil', lead:'No key lies about here. On every floor you forge the rune-key for the way down yourself.', steps:[

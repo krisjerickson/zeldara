@@ -1,0 +1,150 @@
+@rolf
+#talk
+Your sword's so blunt it apologises to bread.
+I've won the flyting twenty-eight years running. The trick is to insult with love. And volume.
+Mead's warm, fire's lit, and the bench by the window's free. That's paradise, that is.
+Sit down, sit down. You look like a mule that lost an argument with a cliff.
+A flyting's a fight with words. Nobody bleeds. Everybody leaves limping.
+I lost exactly once. To a cooper named Hallveig. She called me a beer-barrel with a beard, bung-holed and bubbling. Then she married me.
+Ten years we ran this tavern together. I still set out two cups at closing. Habit.
+You look like a goat that's been taught to worry. Have an ale.
+Loud in here when it's full. Quiet when it's empty. I'm the same.
+Every insult's a little poem. Every poem's a little insult. Ask Corr.
+The stew's on. The ale's cold. The company's terrible. Welcome home.
+Your face is so windburnt it looks like a well-loved saddle. Compliment. Mostly.
+There's three rules in my tavern: pay, don't fight, and laugh at my jokes. Two out of three gets you a seat.
+I measure my day in mugs. Today's been a four-mug day. Good day.
+Hallveig would've liked you. She'd have insulted you for an hour. That's how you knew.
+You're braver than you look, and you look like a scarecrow in a storm. So — very brave.
+I've got a verse for every villager. Want to hear yours? No? Coward. I'll tell you anyway: later.
+The fire's the best seat. The window's the second best. The floor's for Oswin after his third tankard.
+#shop
+What'll it be? Ale, mead, stew, or an insult? The insult's free.
+A meal for the road and a bed for the night. Cheap at twice the price. Which is the price.
+Mead's honey, berries and a pinch of salt. Even a troll could remember that. Most can't.
+Sit, eat, rest. The monsters will still be there tomorrow. Unfortunately.
+Hot stew! Hot enough to scald a dragon. Blow on it.
+#bark
+Oi, hero!
+Ale's cold!
+Another round!
+Mind the bench!
+Hah!
+Looking rough!
+#gossip
+Oswin and I flyted for two hours once. Ended when he fell off the stool. I count that as a win. He doesn't.
+Benno's crust is too hard for my teeth. My teeth are too old for Benno's crust. We argue about it weekly.
+Corr writes poems. I read them aloud at the bar, with feeling. He's asked me to stop. Not very firmly.
+Tob's turnip Sigurd has a permanent seat at the end of the bar. He's my quietest regular. Best listener, too.
+Brask sings in his mother tongue after the second mead. Nobody knows the words. Everyone joins in.
+#stage1
+Hunters back from the Gildenmark roads! Thirsty hunters! My favourite kind!
+A spirit on the Green asked for a cup of mead. I gave it one. It didn't drink. It smiled. Strange night.
+#stage2
+New ale on: Bridge Bitter. Strong, dependable, a bit smug. Named after Bram.
+A marsh-man challenged me to flyting. He called me a soggy oatcake. I bought him a drink. Respect.
+#stage3
+Mira fixed my tap. Now it sparks. Business has doubled.
+A toast: to the hero, who climbs mountains so the rest of us don't have to.
+#stage4
+It's so hot this summer the mead's mulling itself.
+First drink's on me when you come back from the fire lands. Second's on you. Third's on Oswin. He just doesn't know yet.
+#stage5
+Hallveig's home. On the Green. She drinks the light now, she says. I set out two cups anyway. One of them glows.
+Flyting a god is hard. Every insult, he's heard. Every comeback, he's made. Next year I'll have him.
+The tavern's never been fuller. More benches. More mead. Mostly mead.
+
+@iva
+#talk
+Shh — the Sulking Garnet is having a day. Speak softly.
+This amethyst dreams of being a mountain. I let it dream.
+Gems listen when you speak kindly. That's why I never let Rolf in the shop.
+Your ring is singing off-key. Shall I tune it?
+Hold a stone to your ear. It'll tell you where it was cut, and whether it was cut kindly.
+My mother Jorunn could match any blue in Runeheim. I grew up among vats of woad and cloth the colour of rune-light.
+When the gate shut, the gems went dull. All of them. Rings that had glittered for generations looked like river pebbles.
+A gem cut wrong cries for a week. A gem cut right sings for a hundred years.
+This opal has seen a storm. You can see it inside, if you look long enough.
+I don't sell stones. I find them homes.
+Quiet, please. The sapphires are napping.
+People laugh when I say stones talk. Then I tell them which mine their grandmother's ring came from. Then they stop laughing.
+The blue's coming back into things. Slowly. I notice. I notice everything blue.
+Every gem has a temper. Rubies are proud. Emeralds sulk. Diamonds just want attention.
+#shop
+Rings, amulets, settings and gems. Each one chosen. Each one chose me back.
+This one wants to go with you. I can tell. It's never been this bright for anyone else.
+Set a sapphire against frost and it remembers the sea.
+Bring me stones you find. Even the ugly ones. Especially the ugly ones.
+Gems for your weapons, rings for your fingers, patience for the setting. Mostly patience.
+#bark
+Shh.
+The stones are humming.
+Gently!
+Ooh — what's that in your pack?
+Blue. Lovely.
+#gossip
+Coral sells me "beach silver". I know exactly which beaches. I haven't told. I like her.
+Pell and I argue about colours. Real arguments. Shouting about teal. He's wrong about teal.
+Oswin's old ring is glass. Sentimental glass. I told him. He wears it anyway. That's the best kind of gem.
+Sólveig and I sit in silence for an hour, listening to glass and stone. Best hour of my week.
+#stage1
+The stones are brighter this season. Not much. A thread of light. I've been watching the threads for twenty-eight years.
+Gems brighten when you and your twin walk past. I've seen it. I don't understand it. I keep it to myself.
+#stage2
+Marsh pearls! Each one is a wish a mussel kept to itself.
+The Sulking Garnet perked up today. It likes the bridge. It's a social garnet now.
+#stage3
+Cragland quartz hums at night. I sleep beside a box of it. Like a lullaby that never ends.
+The deep stones are waking. I can hear them through the floor.
+#stage4
+Fire-garnets from Cinderheim. They remember the heat they were born in. Handle them warmly.
+Every gem in the shop leans west now. Toward the fire. I've turned them back. They lean again.
+#stage5
+Every gem in the shop has been singing since the spirits came home. In harmony. I've never heard that before.
+My mother's home. She held up a sapphire and said, "there — that's the blue." She was right. She always was.
+Some stones are for wearing. Some are for remembering. These are both.
+
+@runa
+#talk
+Hnefatafl? I never cheat. The pieces just… move when you blink.
+My grandmother told me the Runestone hums for heroes. She also told me carrots let you see in the dark. One of those is true.
+Come closer. Closer. …Boo! Ha! Still got it.
+The old tales are half true. The trick is knowing which half. I'll never tell.
+Elder is a title, child. It means I get the best chair and the last word.
+The tree on the Green is the road the dead walk home. Lately… it has been quiet.
+My Geir carved that tree when he was a boy. He used to say the roots go further than anyone thinks.
+I've been teaching the old lore for eighty years. Garbled and glorious. Nobody's ever sat still for the whole thing.
+I beat Oswin at hnefatafl every year since we were nine. He says I cheat. He's right. He's never caught me.
+The waystones remember everyone who's touched them. They're terrible gossips.
+I was on the pier the dawn the basket came. Me, Nell and Oswin. I'll tell you about it one day. Not today. Today I'm napping.
+When I was a girl I raced the miller's donkey round the Green. The donkey won. I'm still waiting for the rematch.
+Sit. You're too tall when you stand. Makes my neck hurt.
+#bark
+Mind the goats, child!
+Heh. I saw that.
+Walk taller, hero.
+Hnefatafl later?
+My knees say rain.
+Off you go, then!
+#gossip
+Hana and I share a bench and a silence. Best conversation in the village.
+Your twin's overtaken me in the old lore. I'm delighted. Don't tell them, it'll go to their head.
+Oswin tells the troll story bigger every year. I tell it smaller. Somewhere in between is the truth, and a very confused troll.
+Old Nell was on the pier with me the dawn of the storm. She says it was a whale. It wasn't a whale.
+Fenwick says the village is ending. He's said it for thirty years. I've outlived three of his endings.
+#stage1
+The freed ones gather on my Green in rings. I greet the ones I knew by name. I knew a lot of them.
+A spirit came home tonight. I lit a candle by the stone. The stone was warm. First time in years.
+#stage2
+A bridge to Fernheim! My knees can't walk it, but my heart's already over the other side.
+The lilies out there bloom for the lost. Pick none. Count them, if you must.
+#stage3
+Cragland. My mother's mother came from there. She said the stones talk if you're patient. I never was.
+You've grown, child. Not taller. Wider in the shoulders of your soul. Don't let it go to your head.
+#stage4
+Light a candle for every name you carry out there. I light one for every name we lost.
+Go on, then. Go past the Ember Wall. And come back, or I'll come and fetch you. With my stick.
+#stage5
+Geir's home. He looked at his tree and said, "told you the roots went further." Insufferable. I've missed him every day.
+I beat a god at hnefatafl. He let me win. He did not let me win. I'm better. Write it in the saga.
+All the old names are said again on the Green. That's all I ever wanted. That, and a better chair.

@@ -14,7 +14,7 @@ var ZVOICE={ on:true, V:{"oswin": {"who": "Master Oswin", "pick": "The legend wh
   stage:function(ps){ if(!ps)return 1; if(ps.spiritsHome)return 5; var u=ps.unlockedSections||[1]; return Math.max.apply(null,u.concat([1])); },
   // the next line of a list (in turn, never the same twice running)
   pick:function(key,L){ if(!L||!L.length)return null; var i=ZVOICE._i[key]=((ZVOICE._i[key]===undefined?-1:ZVOICE._i[key])+1)%L.length; return L[i]; },
-  line:function(k,ps,kind){ var v=ZVOICE.V[k]; if(!v)return null; var L=(v[kind||'talk']||[]).slice(); if(v.stage){ var s=ZVOICE.stage(ps), S=v.stage[s]||v.stage[String(s)]||[]; L=(kind==='shop'||kind==='talk'||!kind)?L.concat(S,S):L; }      /* the arc's lines come up twice as often */
+  line:function(k,ps,kind){ var v=ZVOICE.V[k]; if(!v)return null; var L=(v[kind||'talk']||[]).slice(); if((kind==='talk'||kind==='shop'||!kind)&&v.gossip)L=L.concat(v.gossip); if(kind==='shop'&&v.talk)L=L.concat(v.talk);      /* round 144: gossip joins talk and shop, and a shopkeeper's talk joins the shop (build_voices.py) */ if(v.stage){ var s=ZVOICE.stage(ps), S=v.stage[s]||v.stage[String(s)]||[]; L=(kind==='shop'||kind==='talk'||!kind)?L.concat(S,S):L; }      /* the arc's lines come up twice as often */
     if(k==='oswin'&&ps&&ps.nq&&ps.nq.tankards){ var nq=ps.nq.tankards, up=Object.keys(nq.in||{}).length+(nq.done?4:0); if(up>=4)L=ZVOICE.V.oswin.stage[5].slice(0,1).concat(["Five tankards standing. I keep looking at them. Thank you."]); else if(up>0)L=L.concat(["Two of my Ravens' tankards stand again. Well — "+(up+1)+" of five, with mine. Thank you."]); }
     return ZVOICE.pick(k+':'+(kind||'talk')+':'+ZVOICE.stage(ps),L); },
   say:function(k,text,after){ var v=ZVOICE.V[k]||{}; if(!text){ if(after)after(); return; } var N=typeof ZNPCQ!=='undefined'&&ZNPCQ.NPC[k]||{}; if(typeof ZDLG!=='undefined'&&ZDLG.on)ZDLG.say(v.who||N.n||'',text,{id:N.vf||null,icon:'💬',done:after}); else { showNotif('💬 '+(v.who?v.who+': ':'')+text,'#ffe9a8'); if(after)after(); } },
@@ -87,3 +87,9 @@ setTimeout(function(){
   document.addEventListener('keydown',function(e){ if(e.key!=='Tab'||typeof ZNPCQ==='undefined'||!ZNPCQ.on)return; if(typeof _anyModalOpen==='function'&&_anyModalOpen())return; if(typeof ZDLG!=='undefined'&&ZDLG.open)return; var ws=ZNPCQ.ws(); if(!ws||!ws.player||!ws.sys.isActive())return;
     if(ZNPCQ.take(ws)||ZNPCQ.catchIt(ws)){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
 },60);
+
+// round 144 (Kris: "complete all of the lines for them without needing me to ratify them"): every villager's full set — about three
+// lines for every time you meet them, at least 40 each, 1,855 in all, written from their backstories (src/villagers/*.md →
+// tools/voices/build_voices.py --game → 21w-0-voice-lines.js). They replace the round-113 sets; {hero}/{twin} are not used.
+if(typeof ZVOICE_LINES!=='undefined'){ Object.keys(ZVOICE_LINES).forEach(function(k){ var o=ZVOICE.V[k]||(ZVOICE.V[k]={}), n=ZVOICE_LINES[k];
+  ['talk','shop','bark','gossip','stage'].forEach(function(p){ if(n[p])o[p]=n[p]; }); o.who=o.who||n.who; o.pick=o.pick||n.pick; }); }

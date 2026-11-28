@@ -7,7 +7,7 @@
 // ║ entrance over its realm's vista; its name in gold, the realm and the floor; a turning ring of runes; and a tip. It fades away once the
 // ║ site is built (never sooner than ZLOADS.MIN ms, so a tip can be read). Switch: ZLOADS.on.
 // ═══════════════════════════════════════════════════════════════════════
-var ZLOADS={ on:true, MIN:1600,      /* round 143: the measured loads are 0.5–1.2 s — proposal L2 shortens this; kept until Kris ✓ */
+var ZLOADS={ on:true, MIN:300,      /* round 144 (Kris ✓ L2): as long as the load (measured 0.5–1.2 s), then a 0.3 s fade — was at least 1.6 s */
   KEYS:{Dungeon:1,Sky:1,VolcanoMaze:1,VolcanoBulletHell:1,VolcanoPuzzle:1,VolcanoEscape:1,VolcanoBossRush:1}, _i:Math.floor(Math.random()*997),
   VISTA:{1:'wl_vista_silverrun',2:'wl_vista_lilies',3:'wl_vista_scar',4:'wl_vista_ember'},
   TIPS:[
@@ -41,13 +41,16 @@ var ZLOADS={ on:true, MIN:1600,      /* round 143: the measured loads are 0.5–
     'Full screen (⛶) keeps the Windows key and Esc in the game. Hold Esc to leave full screen.'],
   tip:function(){ ZLOADS._i=(ZLOADS._i+1)%ZLOADS.TIPS.length; return ZLOADS.TIPS[ZLOADS._i]; },
   pic:function(id){ try{ return id&&typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(id):null; }catch(e){ return null; } },
-  art:function(site,data,key){ var S=site||{}, own=ZLOADS.pic('load_'+S.id)||(key==='Sky'?ZLOADS.pic('load_sky'):/^Volcano/.test(key||'')?ZLOADS.pic('load_muspelheim'):null), ent=null;
+  art:function(site,data,key){ var S=site||{};
+    /* round 144 (Kris: "when in asgard, i see the mulspelheim loading screen between levels instead of asgards"): Asgard's own painting */
+    if(S.asg||/^asg/.test(S.id||''))return {own:ZLOADS.pic('load_asgard')||ZLOADS.pic('pn_asg_lake_a')||ZLOADS.pic('pn_vil_asgard'), ent:null, vista:null};
+    var own=ZLOADS.pic('load_'+S.id)||(key==='Sky'?ZLOADS.pic('load_sky'):/^Volcano/.test(key||'')?ZLOADS.pic('load_muspelheim'):null), ent=null;
     try{ if(S.castle&&typeof _wsCastleId==='function')ent=_wsCastleId(S); if(!ent&&typeof _wsPaintedId==='function')ent=_wsPaintedId(S,S.section||1); if(!ent&&S.type==='dungeon')ent=S.boss?'en_dng_boss':'en_dng_'+(S.section||1); }catch(e){}
     if(!ent&&data&&data.theme==='volcano')ent='en_muspelheim';
     return {own:own, ent:ZLOADS.pic(ent), vista:ZLOADS.pic(ZLOADS.VISTA[S.section]||'wl_vista_silverrun')}; },
   show:function(key,data){ if(!ZLOADS.on||typeof document==='undefined')return; data=data||{}; var site=data.site||{}, A=ZLOADS.art(site,data,key), E=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
     var el=document.getElementById('zload'); if(!el){ el=document.createElement('div'); el.id='zload'; (document.getElementById('app')||document.body).appendChild(el); }
-    var realm=typeof SECTION_NAMES!=='undefined'&&SECTION_NAMES[site.section]||'', fl=data.maxFloors?'Floor '+((data.floor||0)+1)+' of '+data.maxFloors:'';
+    var realm=site.asg?'Asgard':typeof SECTION_NAMES!=='undefined'&&SECTION_NAMES[site.section]||'', fl=data.maxFloors?'Floor '+((data.floor||0)+1)+' of '+data.maxFloors:'';
     var name=site.name||(key==='Sky'?'The sky port':key.indexOf('Volcano')===0?'The forge':'');
     el.innerHTML='<div class="zl-bg" style="background-image:url(\''+(A.own||A.vista||'')+'\')"></div>'+(!A.own&&A.ent?'<img class="zl-ent" src="'+A.ent+'" alt="">':'')+'<div class="zl-aur"></div><div class="zl-vig"></div>'+
       '<div class="zl-txt"><div class="zl-realm">'+E(realm)+'</div><div class="zl-name">'+E(name)+'</div>'+(fl?'<div class="zl-fl">'+E(fl)+'</div>':'')+'</div>'+
@@ -56,9 +59,14 @@ var ZLOADS={ on:true, MIN:1600,      /* round 143: the measured loads are 0.5–
     try{ var sc=game.scene.getScene(key); if(sc&&sc.events){ var done=function(){ var w=Math.max(250,ZLOADS.MIN-(Date.now()-ZLOADS._t0)); setTimeout(ZLOADS.hide,w); }; sc.events.once('create',done); } }catch(e){} },
   hide:function(){ var el=document.getElementById('zload'); if(!el||el.style.display==='none')return; el.classList.add('out'); clearTimeout(ZLOADS._safe); setTimeout(function(){ if(el.classList.contains('out'))el.style.display='none'; },520); } };
 (function(){ if(typeof Phaser==='undefined'||!Phaser.Scenes||!Phaser.Scenes.ScenePlugin)return; var SP=Phaser.Scenes.ScenePlugin.prototype;
-  ['launch','start','restart'].forEach(function(m){ var f0=SP[m]; if(!f0)return; SP[m]=function(key,data){ try{ var k=m==='restart'?this.key:(typeof key==='string'?key:null); var d=m==='restart'?key:data; if(k&&ZLOADS.KEYS[k])ZLOADS.show(k,d); }catch(e){} return f0.apply(this,arguments); }; });
-  if(typeof game!=='undefined'&&game.scene){ var gs0=game.scene.start; game.scene.start=function(key,data){ try{ if(ZLOADS.KEYS[key])ZLOADS.show(key,data); }catch(e){} return gs0.apply(this,arguments); }; }
-  else setTimeout(function(){ if(typeof game!=='undefined'&&game.scene&&!game.scene._zl){ game.scene._zl=1; var gs1=game.scene.start; game.scene.start=function(key,data){ try{ if(ZLOADS.KEYS[key])ZLOADS.show(key,data); }catch(e){} return gs1.apply(this,arguments); }; } },0);
+  // round 144 (L1): a site waits behind its loading screen until the background pictures (ZScn.LATER) are in — at most 15 s
+  ZLOADS.wait=function(k,self,f0,args){ try{ if(m0(k)&&typeof ZScn!=='undefined'&&ZScn.LATER&&ZScn._started&&!ZScn.off&&!ZScn.doneLater){ ZScn.loadLater(); var t0=Date.now(); (function w(){ if(ZScn.doneLater||Date.now()-t0>15000){ f0.apply(self,args); return; } setTimeout(w,100); })(); return true; } }catch(e){} return false; };
+  /* round 144 (Kris: in Muspelheim falls "it shouldn't need a full loading screen in between"): no loading screen between the escape's floors */
+  ZLOADS.quiet=function(sp){ try{ var sc=sp&&sp.scene, ps=sc&&sc.worldScene&&sc.worldScene.playerState; return !!(sc&&sc._esc)||!!(ps&&ps.muspEsc===1); }catch(e){ return false; } };
+  var m0=function(k){ return !!(k&&ZLOADS.KEYS[k]); };
+  ['launch','start','restart'].forEach(function(m){ var f0=SP[m]; if(!f0)return; SP[m]=function(key,data){ var k=null; try{ k=m==='restart'?this.key:(typeof key==='string'?key:null); var d=m==='restart'?key:data; if(k&&ZLOADS.KEYS[k]&&!(m==='restart'&&ZLOADS.quiet(this)))ZLOADS.show(k,d); }catch(e){} if(m!=='restart'&&ZLOADS.wait(k,this,f0,arguments))return this; return f0.apply(this,arguments); }; });
+  if(typeof game!=='undefined'&&game.scene){ var gs0=game.scene.start; game.scene.start=function(key,data){ try{ if(ZLOADS.KEYS[key])ZLOADS.show(key,data); }catch(e){} if(ZLOADS.wait(key,this,gs0,arguments))return this; return gs0.apply(this,arguments); }; }
+  else setTimeout(function(){ if(typeof game!=='undefined'&&game.scene&&!game.scene._zl){ game.scene._zl=1; var gs1=game.scene.start; game.scene.start=function(key,data){ try{ if(ZLOADS.KEYS[key])ZLOADS.show(key,data); }catch(e){} if(ZLOADS.wait(key,this,gs1,arguments))return this; return gs1.apply(this,arguments); }; } },0);
 })();
 (function(){ if(typeof document==='undefined')return; var st=document.createElement('style'); st.textContent=
   '#zload{display:none;position:fixed;inset:0;z-index:9000;background:#05070d;overflow:hidden;opacity:1;transition:opacity .5s ease}#zload.out{opacity:0;pointer-events:none}'+

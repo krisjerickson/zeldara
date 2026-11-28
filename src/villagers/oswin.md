@@ -7,7 +7,6 @@ age: 64
 home: the Adventurers' Guild (the Ravens' old hall)
 lines: draft
 voice: Bluff, loud and fond of kennings; a drill-sergeant who grades your reports. Every story grows a little each time he tells it — except one.
-
 ## Backstory
 Oswin Hrafnsson was the loudest of the Ravens, a company of five sell-swords and monster-hunters who kept the roads of Runeheim safe when there were still four realms to keep. Sigrid banged her shield like a drum, Ulf played his horn badly and loudly, Halla arm-wrestled trolls and sewed the company's feather cloaks, and Kettil laughed at all of them. Oswin did the talking. He was good at it.
 
@@ -16,13 +15,11 @@ Twenty-eight winters ago, on the night the sky went red, word came that Cinderhe
 He turned the Ravens' empty hall into the Adventurers' Guild and began to keep "the list": every road out of the village that was shut by something — a tower, a dungeon, a thing in the dark. For twenty-eight years nobody was able to clear a single line of it. On the Ravens' shelf stand five tankards. Four are upside down, the old sign for a comrade who did not come home. He dusts them every morning.
 
 Sixteen years ago he was on the pier at dawn when Old Nell's net brought a basket out of Mirror Lake. He carried the two babes up to Elder Runa himself, and he has had his eye on the pair of them ever since — the one who would go out, and the one who would stay. When the twin you play is old enough, he is waiting on the Green with a list, a wooden sword and far too many stories.
-
 ## In the Saga
 - Leads the first walk and gives the first three tasks (his purse at the Bandit Stash, Old Nell's net, Pia's pins), then the guild's quests in every realm.
 - The Five Tankards: one keepsake of each lost Raven in each realm; each one turns a tankard right side up.
 - His story arc: the troll grows (Gildenmark) → a Raven's shield goes quiet (Fernheim) → the true Ash Night (Cragland) → the Ravens remembered (Cinderheim) → after the end he tells YOUR story instead, much bigger.
 - Carried the basket up from the pier the dawn the twins were found; he never says more about it than that.
-
 ## Ties
 - The Ravens: Sigrid (shield), Ulf (horn), Halla (ring), Kettil (hood) — lost beyond the Ember Wall on the Ash Night.
 - Old Nell: they stood on the pier together the dawn the basket came out of the lake.
@@ -101,6 +98,14 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - A blunt blade, a wet bowstring and a loud mouth — the three great enemies of an ambush. I was the loud mouth.
 - Never fight a man who has nothing to lose. Or a goose. Same reason.
 - A master is just a student who stopped being embarrassed. Mostly.
+- You came back. Good. I keep a count of who comes back. It's my favourite list.
+- Sit. Rest your legs. Tell me one thing that went right today. Just one. That's the whole report.
+- Wipe that blade before you sheathe it. A Raven never puts a dirty sword to bed.
+- The guild's walls have seen better heroes. Not many. Don't let it go to your head.
+- You remind me of me. Fewer scars. More sense. Give it time.
+- Eat. Sleep. Train. Repeat. That's all the secret there is. The rest is luck and nerve.
+- I've got a scar for every lesson I didn't listen to. Listen to this one: roll.
+- The bench outside the guild is mine. Thirty years. The moss knows my shape.
 
 ## Gossip
 - Benno sold me a 'hero's loaf' once. Same as a loaf. Twice the price. I bought two.
@@ -156,6 +161,8 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - There's a tower east of here with a builder in it. Bram. Insufferable. Brilliant. Bring him home.
 - Your first spirit freed! I saw the light run across the meadow from the guild window. Spilt my mead. Worth it.
 - Oswin's rule for Gildenmark: if it's got horns and it's charging, you're not the first to have this problem.
+- The first realm's quiet again in places. Quiet is good. Quiet means you did your job.
+- Bindstones, eh? Chains on the dead. In my day we'd have had words with whoever did that. Long words. With swords.
 
 ## Stage 2
 - The Silverrun troll? Big as a house, that one. Two ladles. I was very tired afterwards.
@@ -170,6 +177,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Watch the reeds. If they move against the wind, something's moving them.
 - You've got mud to the knees and a grin to the ears. That's Fernheim done properly.
 - The second realm open. My list has a gap in it now. A beautiful gap.
+- Fernheim! My Ravens crossed the marsh once on a raft made of shields. It sank. We walked. Don't tell anyone.
 
 ## Stage 3
 - The troll at the Silverrun was the size of the longhouse, and it had a cousin. I handled them both. Mostly.
@@ -184,6 +192,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Cragland had the best steel and the worst songs. Mining songs. Forty verses about rocks.
 - You're getting good. I don't say that. I said it. Forget I said it. Remember it on the hard days.
 - Three realms open. Twenty-eight years nothing, and now three. I keep checking the list in case I've misread it.
+- The Scar. We camped on its lip once. Ulf dropped his helmet in. We listened for it to land. We're still listening.
 
 ## Stage 4
 - The troll… well. It was a big troll. Let's leave it at big.
@@ -198,6 +207,8 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - You know what this is? This is the saga the skalds will sing for a thousand years. Don't you dare die in the middle of it.
 - Four realms open. The list's nearly empty. I don't know what I'll do with my mornings.
 - Dunn's bridge holds. I walked it. I didn't look down. I looked at Dunn, which was worse.
+- The fire lands. I won't tell you a story about them. I'll tell you to come back. That's the whole story.
+- I sharpened your old practice sword today. Don't know why. Old men sharpen things when they can't sleep.
 
 ## Stage 5
 - Sit down, everyone — this is the saga of the twin who punched Surtharn into the SEA. With one hand! While eating an apple!
@@ -212,3 +223,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - I've retired from boasting. Today I only told the Surtharn story eleven times. Twelve. It's early.
 - You did it. Both of you. The one who went and the one who stayed. I always knew. I didn't. But I hoped very loudly.
 - The children play at being you two now. One of them made me be Surtharn. I was magnificent. I fell over beautifully.
+- The Ravens are home. On the Green, loud as ever. Ulf asked if I'd kept his seat. I had. Twenty-eight years.
+- Little ones in the guild asking for swords. I give them wooden ones. And the troll story. The troll's the size of a mountain now.
+- I've retired. Third time this year. The bench keeps calling me back.
+- I'm proud of you. There. I said it. Don't make me say it again, it's bad for my reputation.

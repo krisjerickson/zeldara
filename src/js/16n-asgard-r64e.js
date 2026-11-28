@@ -66,10 +66,10 @@ var ZAP={ on:true,
       ['ar_lens','<b>Keep out of the beams.</b> Caught in one, Gjallarhorn sounds: wardens come and the Ragnarök track jumps.','👁'],
       ['ar_pillar','<b>Pillars hide you</b> — time the sweeps and slip from one to the next. A Smoke Pellet blinds the lenses for a while.','🏛'],
       ['ls2_c','<b>Godsbane (V)</b> shatters a lens for good — aim it along the hall.','✦'],
-      [null,'Find the <b>stairs up</b> on the far side.','🪜']]},
+      ['dg_stairs_up','Find the <b>stairs up</b> on the far side.','🪜']]},
     cit1:{t:'🔥 The Citadel — Valhöll',lead:'The hall of the fallen warriors.',steps:[
       ['ar_brazier','<b>The horn-braziers</b> keep the einherjar rising again after they fall. Stand by a brazier and press <b>Tab</b> to put it out.','🔥'],
-      [null,'With every brazier dark, <b>the fallen stay down</b>. Then take the stairs up.','⚔']]},
+      ['ui_attack','With every brazier dark, <b>the fallen stay down</b>. Then take the stairs up.','⚔']]},
     cit2:{t:'🧵 The Citadel — the Hall of the Norns',lead:'Three islands over the sky, tied together by golden threads.',steps:[
       ['ar_thread','<b>Cut a thread</b>: stand by its post and press <b>Tab</b>. The one on the first island spins a <b>golden bridge</b> across the sky to the next island.','✂'],
       [null,'Each other thread does one thing: a <b>bridge</b> on to the last island, a <b>loom-wall</b> that unravels to show the Norns\' gift — or <b>einherjar wake</b>.','🌉'],

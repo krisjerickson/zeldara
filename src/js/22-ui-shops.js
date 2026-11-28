@@ -741,13 +741,25 @@ function closeModal(id){var e=document.getElementById('modal-'+id);if(e)e.style.
 // round 66 (Kris: "when spamming spells and special moves, there are too many notifications that you can't cast things, and they tile down the
 // screen. limit to one each of these, but they can pulse if you keep pressing buttons"): the same message (numbers aside — "3 s", "need 20")
 // never stacks — the one already showing takes the new words, stays up longer and gives a little pulse.
-function showNotif(msg,col){
-  var a=document.getElementById('notif-area'); if(!a)return; var key=String(msg).replace(/\d+(\.\d+)?/g,'#');
-  var fade=function(d){ clearTimeout(d._t1); clearTimeout(d._t2); d._t1=setTimeout(function(){ d._gone=true; d.style.transition='opacity .5s'; d.style.opacity='0'; d._t2=setTimeout(function(){ d.remove(); },500); },2500); };
+// round 144 (Kris ✓ T3–T5): a top line stays long enough to read (1.8 s + 0.3 s a word, up to 8 s); at most three at once; coloured by
+// kind (a red edge for a warning, gold for progress); it waits while a pause screen or the dialogue box is up, and in a boss fight only
+// warnings show (below the boss bar) — the rest wait for the fight to end.
+var _NQ=[], _NWARN=/not enough|can.t|cannot|need|locked|too |burning|careful|danger|sealed|full|out of|⚠|🔥 The heat|💀/i, _NPROG=/unlock|learned|freed|opened|cleared|defeated|complete|level|new |quest|saga|realm|ribbon|found the/i;
+function _notifBlocked(msg){ try{ if((typeof ZDLG!=='undefined'&&ZDLG.open)||(typeof ZCUT!=='undefined'&&ZCUT.isOpen&&ZCUT.isOpen())||document.querySelector('.zhearth:not(.out),.zdusk,#zload:not(.out)[style*="block"]'))return 'pause';      /* a menu or shop you are using still answers at once ("Not enough gold") */
+    var sc=typeof _activePlayScene==='function'&&_activePlayScene(false), L=sc&&(sc.monsters||sc.worldMonsters)||[];
+    if(L.some&&L.some(function(m){ return m&&!m.dead&&m.isBoss&&(m._m?m._m.aggro:true); }))return _NWARN.test(String(msg))?'bossok':'boss'; }catch(e){} return ''; }
+setInterval(function(){ if(!_NQ.length)return; var b=_notifBlocked(_NQ[0][0]); if(b==='pause'||b==='boss')return; var n=_NQ.shift(); _notifRaw(n[0],n[1]); },450);
+function showNotif(msg,col){ var b=_notifBlocked(msg); if(b==='pause'||b==='boss'){ if(_NQ.length<12&&!_NQ.some(function(x){ return x[0]===msg; }))_NQ.push([msg,col]); return; } return _notifRaw(msg,col,b==="bossok"); }
+var _notifRaw=function(msg,col,low){
+  var a=document.getElementById('notif-area'); if(!a)return; var key=String(msg).replace(/\d+(\.\d+)?/g,'#'), words=String(msg).split(/\s+/).filter(Boolean).length, ms=Math.min(8000,1800+300*words);
+  a.classList.toggle('below-boss',!!low);
+  var fade=function(d){ clearTimeout(d._t1); clearTimeout(d._t2); d._t1=setTimeout(function(){ d._gone=true; d.style.transition='opacity .5s'; d.style.opacity='0'; d._t2=setTimeout(function(){ d.remove(); },500); },ms); };
   for(var i=0;i<a.children.length;i++){ var o=a.children[i]; if(o._nk===key&&!o._gone){ o.textContent=msg; o.style.color=col||'#ffffff'; o._n=(o._n||1)+1;
       o.classList.remove('notif-pulse'); void o.offsetWidth; o.classList.add('notif-pulse'); fade(o); return; } }
-  var d=document.createElement('div'); d.className='notif'; d._nk=key; d.style.color=col||'#ffffff'; d.textContent=msg; a.appendChild(d); fade(d);
-}
+  var d=document.createElement('div'); d.className='notif'+(_NWARN.test(String(msg))?' n-warn':_NPROG.test(String(msg))?' n-prog':''); d._nk=key; d.style.color=col||'#ffffff'; d.textContent=msg; a.appendChild(d); fade(d);
+  var live=[].filter.call(a.children,function(x){ return !x._gone; }); while(live.length>3){ var o=live.shift(); o._gone=true; o.remove(); }
+};
+if(typeof document!=='undefined'){ var _nst=document.createElement('style'); _nst.textContent='.notif.n-warn{border-left:3px solid #ff6a5a}.notif.n-prog{border-left:3px solid #ffd060}#notif-area.below-boss{top:118px}'; document.head.appendChild(_nst); }
 
 
 // round 102 (Kris ✓ "Gear comparison: green / red numbers when you look at gear in shops"): against what you wear in that slot now

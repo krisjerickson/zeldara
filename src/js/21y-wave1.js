@@ -81,10 +81,10 @@ var ZHOOK={ on:true, slept:null,
 if(typeof setInterval!=='undefined')setInterval(function(){ try{ ZSTUCK.tick(); ZSITET.tick(); ZHOOK.tick(); }catch(e){} },1000);
 
 // ── our promise ──
-var ZPLEDGE={ T:['No loot boxes, ever.','No energy timers or waiting to play.','Nothing for sale that wins the game.','No punishment for a missed day — the world waits for you.','Your saves are yours: in your browser, and you can export them.'],
+var ZPLEDGE={ on:false,      /* round 144 (Kris: "the 'our promise' needs to be taken out from the intro screen") */ T:['No loot boxes, ever.','No energy timers or waiting to play.','Nothing for sale that wins the game.','No punishment for a missed day — the world waits for you.','Your saves are yours: in your browser, and you can export them.'],
   open:function(){ if(typeof ZProfilesUI==='undefined')return; ZProfilesUI.open('<h2>🤝 Our promise</h2><p>The Quests of Zola and Zoldor is made to be played, not milked:</p><ul class="zpl">'+ZPLEDGE.T.map(function(t){ return '<li>'+t+'</li>'; }).join('')+'</ul><div class="zp-row"><button class="zp-btn zp-go" id="zpl-ok">Back</button></div>');
     document.getElementById('zpl-ok').onclick=ZProfilesUI.close; },
-  tick:function(){ var b=document.getElementById('zpledge-btn'), on=false; try{ on=game.scene.isActive('Title'); }catch(e){}
+  tick:function(){ var b=document.getElementById('zpledge-btn'), on=false; try{ on=ZPLEDGE.on&&game.scene.isActive('Title'); }catch(e){} if(!ZPLEDGE.on){ if(b)b.remove(); return; }
     if(on&&!b){ b=document.createElement('button'); b.id='zpledge-btn'; b.textContent='🤝 Our promise'; b.onclick=ZPLEDGE.open; (document.getElementById('app')||document.body).appendChild(b); }
     if(b)b.style.display=on?'':'none'; } };
 if(typeof setInterval!=='undefined')setInterval(function(){ try{ ZPLEDGE.tick(); }catch(e){} },700);

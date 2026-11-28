@@ -1,0 +1,54 @@
+// ═══════════════════════════════════════════════════════════════════════
+// ║ 27zc-title144.js — round 144: THE NEW TITLE SCREEN (Kris's picks in the Lab, "The new title screen": "single z 01; gilded runestone; mirror
+// ║ lake under the aurora; logo and buttons side by side, however, i still like having the flowing aurora in the background, see if we can still
+// ║ have this").
+// ║  · the backdrop: Mirror Lake under the aurora (title_bg_1), filling the screen;
+// ║  · the flowing aurora kept: three soft curtains of light drifting across the sky above the lake (drawn live, added light);
+// ║  · the logo: single Z 01 (logoz_01) on the left; the buttons: gilded runestone (btn_01_new / btn_01_ret) stacked on the right, glowing when
+// ║    you point at them; on a narrow (phone, upright) screen the logo sits above the buttons.
+// ║ Until the paintings are in, today's title shows (and switches over by itself once they arrive). Switch: ZT144.on.
+// ═══════════════════════════════════════════════════════════════════════
+var ZT144={ on:true, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_new', RET:'btn_01_ret', LIT:'btn_01_lit',
+  ready:function(){ return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(ZT144.BG)&&ZScn.has(ZT144.LOGO)&&ZScn.has(ZT144.NEW)&&ZScn.has(ZT144.RET); },
+  // where things go: {logo:{cx,cy,w}, btns:[{x,y,w,h}…]}
+  layout:function(W,H,n){ var nar=W/H<1.2, L={};
+    if(!nar){ var lw=Math.min(W*0.48,H*0.95*1.575); L.logo={cx:W*0.32,cy:H*0.5,w:lw}; var bw=Math.min(W*0.25,H*0.2*2.1), bh=bw/2.11;
+      L.btns=(n>1?[0.4,0.62]:[0.5]).map(function(v){ return {x:W*0.765-bw/2,y:H*v-bh/2,w:bw,h:bh}; }); }
+    else { var lw2=Math.min(W*0.9,H*0.42*1.575); L.logo={cx:W*0.5,cy:H*0.3,w:lw2}; var bw2=Math.min(W*0.7,H*0.14*2.1), bh2=bw2/2.11;
+      L.btns=(n>1?[0.64,0.8]:[0.7]).map(function(v){ return {x:W*0.5-bw2/2,y:H*v-bh2/2,w:bw2,h:bh2}; }); }
+    return L; },
+  // the flowing aurora: curtains of light, each a band of thin vertical strokes whose height and brightness ripple along it and over time
+  aurora:function(c,W,H,t){ var R=[[0.1,'111,227,245',0.17,0.0031,0.21],[0.17,'120,255,180',0.14,0.0024,-0.16],[0.06,'190,140,255',0.11,0.0042,0.12]];
+    c.save(); c.globalCompositeOperation='lighter';
+    R.forEach(function(r,i){ var base=H*r[0], col=r[1], A=r[2], f=r[3], sp=r[4], step=Math.max(4,Math.round(W/260));
+      for(var x=0;x<=W;x+=step){ var ph=x*f+t*sp*3+i*1.7, y=base+Math.sin(ph)*H*0.06+Math.sin(ph*2.3+t*0.4)*H*0.02, h=H*(0.12+0.07*Math.sin(x*f*3.1-t*0.5+i)), a=0.55*A*(0.45+0.55*Math.max(0,Math.sin(x*f*1.7+t*0.33*(i+1)+i*2)));
+        if(a<0.01)continue; var g=c.createLinearGradient(0,y-h*0.1,0,y+h); g.addColorStop(0,'rgba('+col+',0)'); g.addColorStop(0.18,'rgba('+col+','+a+')'); g.addColorStop(1,'rgba('+col+',0)'); c.fillStyle=g; c.fillRect(x-step*0.5,y-h*0.1,step*2,h*1.1); } });
+    c.restore(); },
+  paint:function(sc,c,W,H,t){ var Z=ZScn, it=Z.META.items[ZT144.BG], s=Math.max(W/it[3],H/it[4]);
+    c.clearRect(0,0,W,H); c.fillStyle='#05080c'; c.fillRect(0,0,W,H);
+    var zb=Z.size(ZT144.BG,it[4]*s); Z.draw(c,ZT144.BG,W/2,H/2-zb.h/2+zb.ay,it[4]*s,{shadow:false});
+    ZT144.aurora(c,W,H,t);
+    var v=c.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H*0.95); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,0.4)'); c.fillStyle=v; c.fillRect(0,0,W,H);
+    var L=sc._t144L, lz=Z.META.items[ZT144.LOGO], lh=L.logo.w*lz[4]/lz[3], bob=Math.sin(t*0.8)*H*0.004;
+    c.save(); c.shadowColor='rgba(111,227,245,0.35)'; c.shadowBlur=H*0.04; var zl=Z.size(ZT144.LOGO,lh); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh/2+zl.ay+bob,lh,{shadow:false}); c.restore();
+    var p=sc.input&&sc.input.activePointer, ids=[ZT144.NEW,ZT144.RET];
+    L.btns.forEach(function(b,i){ var id=ids[i]; if(sc._t144Labels&&sc._t144Labels[i]==='RETURNING PLAYER')id=ZT144.RET; else if(sc._t144Labels)id=ZT144.NEW;
+      var hov=p&&p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h, k=hov?1.04:1, bh=b.h*k, cx=b.x+b.w/2, zq=Z.size(id,bh), by=b.y+b.h/2-bh/2+(zq?zq.ay:bh);
+      c.save(); if(hov){ c.shadowColor='rgba(255,226,140,0.85)'; c.shadowBlur=H*0.035; } Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore();
+      if(hov){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.18+0.08*Math.sin(t*6); Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore(); } }); } };
+(function(){ if(typeof TitleScene==='undefined')return; var P=TitleScene.prototype, cr0=P.create, pa0=P._paint, up0=P.update;
+  P.create=function(){ var self=this; this._t144=false;
+    if(ZT144.on&&ZT144.ready()){ var hl=typeof ZBrand!=='undefined'&&ZBrand.homeLayout; this._t144=true;
+      var has=typeof ZSave!=='undefined'&&ZSave.players().length>0, W=this.scale.width, H=this.scale.height; this._t144L=ZT144.layout(W,H,has?2:1); this._t144Labels=has?['NEW PLAYER','RETURNING PLAYER']:['NEW PLAYER'];
+      if(hl)ZBrand.homeLayout=function(){ return self._t144L.btns.concat(self._t144L.btns.length<2?[self._t144L.btns[0]]:[]); };
+      try{ cr0.apply(this,arguments); } finally{ if(hl)ZBrand.homeLayout=hl; }
+      if(!this._brand){ try{ if(this.textures.exists('title_bg'))this.textures.remove('title_bg'); this._tex=this.textures.createCanvas('title_bg',Math.max(2,Math.round(W)),Math.max(2,Math.round(H))); this.add.image(0,0,'title_bg').setOrigin(0).setDepth(-1); this._brand={id:'t144'}; }catch(e){} }
+      // the click areas stay invisible (the painting glows instead)
+      this.children.list.forEach(function(o){ if(o.type==='Rectangle'&&o.input){ o.on('pointerover',function(){ o.setFillStyle(0x63f2dc,0.001); }); } if(o.type==='Text'&&/THE QUESTS OF/.test(o.text||''))o.setVisible(false); });
+      return; }
+    cr0.apply(this,arguments);
+    // the paintings are still on their way: switch over as soon as they are in (never while a name is being typed)
+    if(ZT144.on){ var n=0, ev=this.time.addEvent({delay:400,loop:true,callback:function(){ n++; if(n>40){ ev.remove(); return; } if(!ZT144.ready())return; var dlg=typeof ZProfilesUI!=='undefined'&&ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'; if(dlg)return; ev.remove(); self.scene.restart(); }}); } };
+  P._paint=function(t){ if(this._t144&&this._tex){ var T=this._tex; try{ ZT144.paint(this,T.getContext(),T.width,T.height,t); T.refresh(); return; }catch(e){ console.warn('title144',e); this._t144=false; } } return pa0.apply(this,arguments); };
+  P.update=function(time){ if(this._t144){ if(time-this._lt<33)return; this._lt=time; this._paint(time/1000); return; } return up0.apply(this,arguments); };
+})();

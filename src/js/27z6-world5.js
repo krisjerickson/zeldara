@@ -19,6 +19,8 @@ var ZW5={ on:true, ON:{set:true,vig:true,road:true,water:true,forest:true}, R:1.
     set2_bells:'the drowned bell-tower',set2_stilt:'the stilt hut',set2_willow:'the great willow',set2_boathouse:'the boathouse',set2_sluice:'the dike sluice',set2_shrine:'the lily shrine',
     set3_headframe:'the mine head-frame',set3_dwarfdoor:'the dwarven door',set3_statue:'the stone giant',set3_crag:'the crag tower',set3_cairn:'the great cairn',
     set4_hall:'the burned hall',set4_spire:'the black glass spire',set4_skull:'the dragon skull',set4_embertree:'the ember tree',set4_gate:'the fallen city gate',set4_chimney:'the forge chimney'},
+  WET:{set1_arch:1,set1_mill:1,set2_boathouse:1,set2_sluice:1,set2_stilt:1},
+  nearWater:function(ws,tx,ty,r){ for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(ZW5.water(ZW5.tile(ws,tx+dx,ty+dy)))return true; } return false; },
   SET_H:260, VIG:['lantern','signpost','shrine','well','camp','wagon','stack','waycrystal'], VIG_H:120,
   ROAD_FLAT:['steps','worn']      /* round 142 (Kris): no puddles, no cart ruts */, ROAD_UP:['flowers','tufts','mile','fence'], ROAD_H:{steps:46,worn:52,cart:56,puddle:42,flowers:40,tufts:36,mile:44,fence:46},
   WAT:['wat_lilies','wat_lilies','wat_reeds','wat_float','wat_glow'], WAT_H:{wat_lilies:44,wat_reeds:62,wat_float:40,wat_glow:46},
@@ -58,11 +60,11 @@ var ZW5={ on:true, ON:{set:true,vig:true,road:true,water:true,forest:true}, R:1.
     return ZW5.free(ws,tx*TILE+16,ty*TILE+16); },
   sets:function(ws,roads,R){ var all=[];
     for(var q=1;q<=4;q++){ var B=ZW5.bends(ws,roads[q]).sort(function(){ return R()-0.5; }), ids=ZW5.SET[q].filter(ZW5.has), got=[];
-      for(var i=0;i<B.length&&got.length<ids.length;i++){ var p=B[i]; if(ZW5.kept(ws,p[0],p[1],4))continue; if(all.some(function(a){ return Math.hypot(a[0]-p[0],a[1]-p[1])<70; }))continue;
+      for(var i=0;i<B.length&&got.length<ids.length;i++){ if(ids.every(function(d){ return got.indexOf(d)>=0||ZW5.WET[d]; })&&i>B.length*0.8)break; var p=B[i]; if(ZW5.kept(ws,p[0],p[1],4))continue; if(all.some(function(a){ return Math.hypot(a[0]-p[0],a[1]-p[1])<70; }))continue;
         for(var k=0;k<12;k++){ var a=R()*Math.PI*2, r=6+R()*3, tx=Math.round(p[0]+Math.cos(a)*r), ty=Math.round(p[1]+Math.sin(a)*r);
           if(!ZW5.patch(ws,tx,ty,7,4)||ZW5.kept(ws,tx,ty))continue;
-          var id=ids[got.length]; got.push(id); all.push([tx,ty]); var x=tx*TILE+16, y=ty*TILE+24;
-          ZW5.add({kind:'set',id:id,x:x,y:y,h:ZW5.SET_H*(id==='set4_skull'?0.8:id==='set1_arch'?0.85:1),solid:[TILE*5.2,TILE*1.4],tall:true,key:'w5_'+id}); break; } } }
+          var wet=ZW5.nearWater(ws,tx,ty,5), id=ids.find(function(d){ return got.indexOf(d)<0&&(!ZW5.WET[d]||wet); }); if(!id)continue; got.push(id); all.push([tx,ty]); var x=tx*TILE+16, y=ty*TILE+24;
+          ZW5.add({kind:'set',id:id,x:x,y:y,h:ZW5.SET_H*(id==='set4_skull'?0.8:id==='set1_arch'?0.85:1),solid:[TILE*5.2,TILE*1.4],tall:false,key:'w5_'+id}); break; } } }      /* round 144 (Kris): set-pieces never fade; a bridge, mill, boathouse or sluice only stands by water (else it is left out) */
     ZW5.SETS=ZW5.L.filter(function(o){ return o.kind==='set'; }); },
   vigs:function(ws,roads,R){
     for(var q=1;q<=4;q++){ var L=roads[q], n=0, last=[];
@@ -70,7 +72,7 @@ var ZW5={ on:true, ON:{set:true,vig:true,road:true,water:true,forest:true}, R:1.
         var side=R()<0.5?-1:1, ok=false;
         for(var k=0;k<8&&!ok;k++){ var a=R()*Math.PI*2, tx=Math.round(p[0]+Math.cos(a)*3), ty=Math.round(p[1]+Math.sin(a)*3); if(!ZW5.patch(ws,tx,ty,3,2))continue;
           var v=ZW5.VIG[n%ZW5.VIG.length], id=(q<=2?'vig1_':'vig2_')+v; if(!ZW5.has(id))break;
-          ZW5.add({kind:'vig',id:id,x:tx*TILE+16,y:ty*TILE+24,h:ZW5.VIG_H*(v==='camp'||v==='wagon'?0.85:1),solid:[TILE*2,TILE*0.8],tall:true}); last.push(p); n++; ok=true; }
+          ZW5.add({kind:'vig',id:id,x:tx*TILE+16,y:ty*TILE+24,h:ZW5.VIG_H*(v==='camp'||v==='wagon'?0.85:1),solid:[TILE*2,TILE*0.8],tall:false}); last.push(p);      /* round 144 (Kris: walking on top of a camp faded it out — the little scenes are low; they never fade) */ n++; ok=true; }
         if(n>=22)break; } } },
   roads:function(ws,roads,R){ var C=[CENTER_X,CENTER_Y];
     for(var q=1;q<=4;q++){ var L=roads[q], pre=q<=2?'road1_':'road2_';

@@ -51,6 +51,12 @@ var ZMSG={ on:true, WORDS:12,
       var txt=H.replace(/<br\s*\/?>/gi,'\n').replace(/<\/p>\s*<p[^>]*>/gi,'\n\n').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/\n{3,}/g,'\n\n').trim();
       var extra=(btns||[]).filter(function(b){ return b&&typeof b.f==='function'; }).map(function(b){ return {t:b.t,f:function(){ try{ b.f(); }catch(e){} }}; });
       var pic=draw?function(x,t){ try{ draw(x,t,96); }catch(e){ return false; } return true; }:null;
+      /* round 144 (Kris: "this dialogue box is showing an old pixel NPC … look into all dialogue boxes"): a spirit or fairy with a painted
+         picture speaks with it — the drawn stand-in only when there is none */
+      try{ var nm=String(name||'').replace(/^[^\sA-Za-z]{1,3}\s/,''), key=null; if(typeof ZNPC!=='undefined')for(var kk in ZNPC){ if(ZNPC[kk]&&ZNPC[kk].who===nm){ key=kk; break; } }
+        var Zs=typeof _scn==='function'?_scn():null, cand=key?['sp_u_'+key.replace(/^sp_/,'')+'_free','np_'+key,'np_'+key.replace(/^(sp|fa|mg)_/,''),key]:[], old=pic;
+        if(cand.length&&Zs&&Zs.has){ if(typeof ZScn!=='undefined'&&ZScn.loadLater&&!ZScn.doneLater)try{ ZScn.loadLater(); }catch(e){}      /* the spirits' pages come in a moment after the world: look each frame */
+          pic=function(x,t){ var pid=cand.find(function(c){ return Zs.has(c); }); if(pid){ try{ var z=Zs.size(pid,0), S=96, k=Math.min((S-6)/z.w,(S-4)/z.h); x.clearRect(0,0,S,S); Zs.draw(x,pid,S/2,S-2,z.h*k,{shadow:false}); return true; }catch(e){} } return old?old(x,t):false; }; } }catch(e){}
       ZDLG.say(String(name||'').replace(/^[^\sA-Za-z]{1,3}\s/,''),txt,{portrait:pic,extra:extra,icon:'✦'}); };
     ZSPIRIT._talk0=t0; },0);
 })();

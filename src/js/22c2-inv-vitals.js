@@ -35,11 +35,11 @@ ZVIT.frame=function(v){ if(!v||v._zfr)return; var u=typeof ZHUD!=='undefined'&&Z
   [].forEach.call(v.querySelectorAll('.zvit-r'),function(r){ r.style.backgroundImage='url("'+u+'")'; }); };
 (function(){ var t0=ZVIT.tick; ZVIT.tick=function(){ t0.apply(ZVIT,arguments); try{ ZVIT.frame(document.getElementById('zvit')); }catch(e){} }; })();
 (function(){ if(typeof document==='undefined')return; var st=document.createElement('style'); st.textContent=
-  '#zvit.zvit-pt{gap:10px 18px;padding:4px 10px}#zvit.zvit-pt .zvit-r{flex:1 1 280px;max-width:380px;min-width:240px;aspect-ratio:299/120;display:block;background:center/100% 100% no-repeat;gap:0}'+
-  '#zvit.zvit-pt .zvit-r i{position:absolute;left:26.1%;top:44.2%;width:59.5%;height:19.2%;border-radius:8px;background:rgba(0,0,0,.55);box-shadow:inset 0 2px 3px rgba(0,0,0,.7)}'+
+  '#zvit.zvit-pt{gap:10px 18px;padding:4px 10px}#zvit.zvit-pt .zvit-r{flex:1 1 280px;max-width:380px;min-width:240px;aspect-ratio:299/67;display:block;background:center 50%/100% 178.6% no-repeat;gap:0}      /* round 144 (Kris: "way too tall … much thinner"): only the middle band of the roots frame shows */'+
+  '#zvit.zvit-pt .zvit-r i{position:absolute;left:26.1%;top:39.6%;width:59.5%;height:34.3%;border-radius:8px;background:rgba(0,0,0,.55);box-shadow:inset 0 2px 3px rgba(0,0,0,.7)}'+
   '#zvit.zvit-pt .zvit-r b{border-radius:8px;box-shadow:inset 0 3px 2px rgba(255,255,255,.35)}'+
-  '#zvit.zvit-pt .zvit-r>span{position:absolute;left:13.7%;top:51.5%;transform:translate(-50%,-50%);font-size:min(22px,6.2vw);line-height:1}'+
-  '#zvit.zvit-pt .zvit-r em{position:absolute;left:26.1%;top:44.2%;width:59.5%;height:19.2%;display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;font:800 16px "Segoe UI",sans-serif;color:#fff;letter-spacing:.3px;'+
+  '#zvit.zvit-pt .zvit-r>span{position:absolute;left:13.7%;top:52.7%;transform:translate(-50%,-50%);font-size:min(22px,6.2vw);line-height:1}'+
+  '#zvit.zvit-pt .zvit-r em{position:absolute;left:26.1%;top:39.6%;width:59.5%;height:34.3%;display:flex;align-items:center;justify-content:center;min-width:0;text-align:center;font:800 16px "Segoe UI",sans-serif;color:#fff;letter-spacing:.3px;'+
     'text-shadow:0 0 3px #000,0 0 3px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;pointer-events:none}'+
   '#zvit.zvit-pt .zvit-up{right:6%;top:8%}';
   document.head.appendChild(st); })();

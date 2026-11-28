@@ -150,7 +150,7 @@ var ZPOT={
   P('boon_giant','Giant\'s Draught','🗿','boon','giant',90,3,'+25% max health for 3 minutes','a huge stone tankard of frothy brown brew with a giant\'s fist on it');
   P('boon_gold','Gilded Tonic','🪙','boon','gold',75,1,'+30% gold from monsters and chests for 5 minutes','a small bottle of shimmering gold liquid with a coin for a stopper');
   P('boon_xp','Scholar\'s Tea','📜','boon','xp',75,1,'+30% experience for 5 minutes','a porcelain cup of pale tea on a little open book');
-  P('boon_phoenix','Phoenix Draught','🔥','boon','phoenix',450,4,'If you fall in the next 10 minutes, you rise again at 40% health','a tall flask of liquid fire with a phoenix feather in the stopper');
+  P('boon_phoenix','Phoenix Draught','🔥','boon','phoenix',450,4,'If you fall in the next 10 minutes, you rise again where you stand, at full health','a tall flask of liquid fire with a phoenix feather in the stopper');
   // the wards: stronger and longer, and the Prismatic Ward; moved to the end so the shop shows them together
   var W={water:[60,1],grass:[60,1],fire:[70,2],earth:[70,2],storm:[80,3],shadow:[80,3]};
   Object.keys(W).forEach(function(e){ var k='ward_'+e, o=ITEMS[k]; if(!o)return; delete ITEMS[k]; o.buy=W[e][0]; o.secReq=W[e][1]; o.sell=Math.round(o.buy*0.3); o.desc='+45% '+e+' resistance for 3 minutes'; o.pot={g:'ward',k:'ward'}; ITEMS[k]=o; });
@@ -191,8 +191,8 @@ var ZPOT={
       if(_heroSpellCdUntil!==before&&ZPOT.on(ps,'zp_tea'))_heroSpellCdUntil=now+(_heroSpellCdUntil-now)*0.7; return r; }; }
   if(typeof WorldScene!=='undefined'&&WorldScene.prototype._castSpell){ var w0=WorldScene.prototype._castSpell; WorldScene.prototype._castSpell=function(){ var ps=this.playerState, before=this._spellCd, r=ZPOT.on(ps,'zp_surge')?free(ps,w0,this,arguments):w0.apply(this,arguments);
       if(this._spellCd!==before&&this._spellCd>0&&ZPOT.on(ps,'zp_tea'))this._spellCd*=0.7; return r; }; }
-  // the Phoenix Draught: you fall — and rise again at 40 %
-  var rise=function(scene,ps){ if(!ps||!ZPOT.on(ps,'zp_phoenix'))return false; delete ps.buffs.zp_phoenix; ps.hp=Math.max(1,Math.round(ps.maxHp*0.4));
+  // the Phoenix Draught: you fall — and rise again where you stand (round 144: at full health)
+  var rise=function(scene,ps){ if(!ps||!ZPOT.on(ps,'zp_phoenix'))return false; delete ps.buffs.zp_phoenix; ps.hp=ps.maxHp;      /* round 144 (Kris: full health after a revive, throughout the game) */
     try{ var c=_heroCtx(scene), f=scene.add.circle(c.x,c.y,20,0xffa030,0.8).setDepth(9500).setBlendMode(Phaser.BlendModes.ADD); scene.tweens.add({targets:f,scale:8,alpha:0,duration:900,onComplete:function(){ f.destroy(); }}); scene.cameras.main.flash(500,255,180,80); }catch(e){}
     showNotif('🔥 The Phoenix Draught burns in you — you rise again!','#ffb040'); ZPOT.hud(); return true; };
   if(typeof _heroDied==='function'){ var d0=_heroDied; _heroDied=function(scene){ var ps=ZPOT.ps(); if(ps&&ps.hp<=0&&rise(scene,ps)){ if(scene)scene._playerDead=false; return; } return d0.apply(this,arguments); }; }

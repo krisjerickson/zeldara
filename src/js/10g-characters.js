@@ -100,7 +100,7 @@ Object.assign(WorldScene.prototype,{
         var wx=x*TILE+TILE/2, wy=y*TILE+TILE/2; if(self._canGo(wx,wy,null))return {x:wx,y:wy}; } return null; };
     var pick=function(name){ var L=P.filter(function(p){ return p.prop===name; }); if(!L.length)return null; var p=L[i%L.length]; return near(p.x+p.w/2,p.y+p.h+0.5); };
     if(kind==='green')return near(cx+2,cy+3);
-    if(kind==='pier'){ var best=null, bd=-1; for(var dy=-40;dy<=40;dy++)for(var dx=-40;dx<=40;dx++){ var x=cx+dx, y=cy+dy; if(wd.tiles[y]&&wd.tiles[y][x]===T.BRIDGE){ var d=Math.hypot(dx,dy); if(d>bd){bd=d;best={x:x*TILE+TILE/2,y:y*TILE+TILE/2};} } } return best; }
+    if(kind==='pier'){ var best=null, bd=-1; for(var dy=-40;dy<=40;dy++)for(var dx=-40;dx<=40;dx++){ var x=cx+dx, y=cy+dy; if(wd.tiles[y]&&wd.tiles[y][x]===T.BRIDGE){ var pe=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.pierEnd; if(pe&&Math.hypot(dx-pe[0],dy-pe[1])<4)continue; /* round 144: the fisher stands back from the notch */ var d=Math.hypot(dx,dy); if(d>bd){bd=d;best={x:x*TILE+TILE/2,y:y*TILE+TILE/2};} } } return best; }
     if(kind==='gate')return near(cx-2,cy+Math.min(33,(wd.villageStage>=3?31:24)));
     return pick(kind)||near(cx+(i%2?4:-4),cy+5);
   },

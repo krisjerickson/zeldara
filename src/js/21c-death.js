@@ -3,7 +3,7 @@
 // ║ happened and what it cost, and a button to rise again (round 33).
 // ║ Ten designs for Kris to choose from (ZDEATH.LOOKS). The chosen one is ZDeath.pick (saved in the browser as
 // ║ zeldara_death; Dev panel → "Death screen"). Until he chooses, design 1 is used.
-// ║ The rules of dying are unchanged (10 % of the gold, wake in the village at 25 % health): the penalty is
+// ║ The rules of dying (10 % of the gold dropped where you fell; round 144, Kris: you wake in the village at FULL health): the penalty is
 // ║ applied by the scene as before, and this file only shows it. Flow:
 // ║   ZDeath.run(scene, info, apply)   1. the dying effect over the scene (about 1.3 s; the game holds still)
 // ║                                    2. apply() — the scene's own penalty and move to the village
@@ -20,53 +20,53 @@ var ZDEATH={
       fx:{tint:'saturate(.55) brightness(.8) hue-rotate(-12deg)', veil:'#0a3a3a', bits:'motes', col:'#6fe3f5'},
       title:'The Green calls you home', sub:'You fell in {area}',
       lines:['{foe_cap} struck true, and the world went quiet.','But the old tree on the Runestone Green keeps a root in every hero. It drew your soul back along the ley lines, and set you down where your journey began.'],
-      gold:'The crossing has a price: {gold} gold scattered on the wind.', gold0:'Your purse was empty — the Green asked nothing.', wake:'You wake on the Green, sore and at a quarter of your strength.', btn:'Rise again'},
+      gold:'The crossing has a price: {gold} gold scattered on the wind.', gold0:'Your purse was empty — the Green asked nothing.', wake:'You wake on the Green, sore, but whole again — full health.', btn:'Rise again'},
     {id:'classic', name:'You have fallen', mood:'classic, serious',
       fx:{tint:'grayscale(.9) brightness(.6)', veil:'#200404', bits:'ash', col:'#ff5544', shake:1},
       title:'You have fallen', sub:'{area_cap}',
       lines:['{foe_cap} was too strong this time.','The villagers found you at dusk and carried you home on a door.'],
-      gold:'Lost on the road: {gold} gold.', gold0:'You had no gold to lose.', wake:'Health restored to 25 %.', btn:'Revive'},
+      gold:'Lost on the road: {gold} gold.', gold0:'You had no gold to lose.', wake:'Health fully restored.', btn:'Revive'},
     {id:'fairy', name:"The fairy's bargain", mood:'playful',
       fx:{tint:'saturate(1.2) brightness(.85) hue-rotate(40deg)', veil:'#2a1040', bits:'sparkles', col:'#ffb0f0'},
       title:"A fairy's bargain", sub:'She found you in {area}',
       lines:['"Oh dear. Oh DEAR. {foe_cap} made a proper mess of you, didn\'t it?"','A fairy no bigger than your thumb sat on your nose, tutting. "I can fly you home. It is not free. Fairies have expenses."'],
-      gold:'She took {gold} gold, counted it twice, and kept the shiniest coin for luck.', gold0:'She shook your empty purse, sighed, and flew you home anyway. "You owe me."', wake:'You wake in the village with glitter in your hair.', btn:'Pay the toll and wake'},
+      gold:'She took {gold} gold, counted it twice, and kept the shiniest coin for luck.', gold0:'She shook your empty purse, sighed, and flew you home anyway. "You owe me."', wake:'You wake in the village with glitter in your hair — and every heart full.', btn:'Pay the toll and wake'},
     {id:'familiar', name:"The familiar's vigil", mood:'warm',
       fx:{tint:'grayscale(.6) brightness(.75) sepia(.25)', veil:'#1a1408', bits:'motes', col:'#ffd27a'},
       title:'{fam_cap} would not leave you', sub:'You fell in {area}',
       lines:['When {foe} left you for dead, {fam} did not.','It tugged at your sleeve, then your collar, and when that did not work it went for help — all the way to the village and back, without stopping once.'],
-      gold:'Somewhere on the way home {gold} gold slipped out of your pack. {fam_cap} looks very sorry about it.', gold0:'Your purse was already empty. {fam_cap} checked.', wake:'You wake by the well, a small warm weight asleep on your chest.', btn:'Get up'},
+      gold:'Somewhere on the way home {gold} gold slipped out of your pack. {fam_cap} looks very sorry about it.', gold0:'Your purse was already empty. {fam_cap} checked.', wake:'You wake by the well, a small warm weight asleep on your chest, every heart full.', btn:'Get up'},
     {id:'tavern', name:'A tavern tale', mood:'funny, told by Rolf',
       fx:{tint:'sepia(.7) brightness(.7)', veil:'#1c0e04', bits:'none', col:'#e0a040'},
       title:'"So there you were…"', sub:'as told by Rolf, at the tavern',
       lines:['"…flat on your back in {area}, with {foe} standing over you, and what do you do? You faint. Magnificent."','"Two farmhands and a goat got you home. The goat did most of the work."'],
-      gold:'"They say {gold} gold fell out of your pockets on the way. Nobody has seen it since. Nobody is looking very hard."', gold0:'"Nothing in your pockets but lint, they tell me. Even the goat was embarrassed."', wake:'"Drink this. You look like a quarter of a hero."', btn:'Back on your feet'},
+      gold:'"They say {gold} gold fell out of your pockets on the way. Nobody has seen it since. Nobody is looking very hard."', gold0:'"Nothing in your pockets but lint, they tell me. Even the goat was embarrassed."', wake:'"Drink this. There — a whole hero again." (Full health.)', btn:'Back on your feet'},
     {id:'rune', name:'The rune of return', mood:'solemn, carved in stone',
       fx:{tint:'brightness(.55) contrast(1.2)', veil:'#04101a', bits:'runes', col:'#6fe3f5', zoom:1},
       title:'ᚱ  The rune of return  ᚱ', sub:'Spent in {area}',
       lines:['Every hero of Runeheim carries one rune that cannot be seen.','When {foe} struck the last blow it burned bright, broke, and carried you home. It will grow back. It always does.'],
-      gold:'Its price is paid in gold: {gold}.', gold0:'It asked for gold and found none. It carried you all the same.', wake:'You stand on the Runestone Green at a quarter of your strength.', btn:'Trace the rune'},
+      gold:'Its price is paid in gold: {gold}.', gold0:'It asked for gold and found none. It carried you all the same.', wake:'You stand on the Runestone Green with all your strength.', btn:'Trace the rune'},
     {id:'chronicle', name:'A page of the chronicle', mood:'storybook',
       fx:{tint:'sepia(.85) brightness(.85)', veil:'#2a2010', bits:'none', col:'#c8a868'},
       title:'Chapter the Next', sub:'in which the hero is soundly beaten',
       lines:['It was in {area} that our hero met {foe}, and it must be written that the meeting went badly.','The chroniclers disagree on whether there was screaming. They agree on the running, and on how it ended.'],
-      gold:'Lost in the retreat: {gold} gold pieces, one boot (later recovered), and some dignity (not).', gold0:'Lost in the retreat: one boot (later recovered) and some dignity (not). The purse was empty already.', wake:'The hero woke in the village, level {n}, a quarter mended, and wiser.', btn:'Turn the page'},
+      gold:'Lost in the retreat: {gold} gold pieces, one boot (later recovered), and some dignity (not).', gold0:'Lost in the retreat: one boot (later recovered) and some dignity (not). The purse was empty already.', wake:'The hero woke in the village, level {n}, fully mended, and wiser.', btn:'Turn the page'},
     {id:'ragnarok', name:"Ragnarök's shadow", mood:'fierce',
       fx:{tint:'contrast(1.4) saturate(1.5) brightness(.6) hue-rotate(-20deg)', veil:'#300000', bits:'embers', col:'#ff6020', shake:2, crack:1},
       title:'DEFEATED', sub:'{foe_cap} stands over you',
       lines:['{area_cap} has claimed stronger heroes than you.','Not today. Not while there is breath to drag yourself home.'],
-      gold:'{gold} gold lies in the dirt behind you. Leave it. Come back for blood.', gold0:'You have nothing left to lose but the fight.', wake:'A quarter of your strength remains. It will have to be enough.', btn:'Defy death'},
+      gold:'{gold} gold lies in the dirt behind you. Leave it. Come back for blood.', gold0:'You have nothing left to lose but the fight.', wake:'Your strength returns, all of it. Use it better this time.', btn:'Defy death'},
     {id:'spirit', name:'The soul walk', mood:'calm, ghostly',
       fx:{tint:'grayscale(1) brightness(.8) sepia(.4) hue-rotate(170deg) saturate(2)', veil:'#061428', bits:'wisps', col:'#9fd0ff', zoom:1},
       title:'The soul walk', sub:'Your body lies in {area}',
       lines:['For a while you were lighter than air. You saw {foe} turn away, the trees from above, the rivers like silver thread.','Something kind took your hand and walked you home.'],
-      gold:'Souls carry no coin: {gold} gold stayed behind.', gold0:'Souls carry no coin, and you had none to leave.', wake:'Your body is waiting on the Green, a quarter mended.', btn:'Return to your body'},
+      gold:'Souls carry no coin: {gold} gold stayed behind.', gold0:'Souls carry no coin, and you had none to leave.', wake:'Your body is waiting on the Green, fully mended.', btn:'Return to your body'},
     {id:'healer', name:"The healer's bill", mood:'funny, an itemised bill',
       fx:{tint:'brightness(.7) saturate(.7)', veil:'#101810', bits:'none', col:'#80d090'},
       title:"Morwen's Apothecary — your bill", sub:'Patient brought in from {area}',
       lines:['Injuries: several. Cause: {foe}. Advice: stop doing that.'],
       bill:[['Bandages, a great many',0.3],['One (1) foul-tasting potion',0.35],['Carrying you up the stairs',0.2],['Listening to you groan',0.15]],
-      gold:'Total: {gold} gold. Paid in full from your purse while you slept.', gold0:'Total: nothing. You had nothing. Morwen has written your name in the book.', wake:'Discharged at 25 % health, against medical advice.', btn:'Pay and go'}
+      gold:'Total: {gold} gold. Paid in full from your purse while you slept.', gold0:'Total: nothing. You had nothing. Morwen has written your name in the book.', wake:'Discharged at full health, against all medical expectations.', btn:'Pay and go'}
   ]
 };
 var ZDeath={

@@ -7,11 +7,11 @@ def check(n, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('' if ok else '  ' + str(info)[:600]))
 WS = "game.scene.getScene('World')"
 lab = open(os.path.join(R, 'lab', 'index.html'), encoding='utf-8').read()
-check('Lab: the analysis, the villager lines and the round-142 paintings tabs', 'Playability, latency' in lab and 'Villager lines (batch 1)' in lab and 'Round 142 paintings' in lab)
+check('Lab: the analysis, the villager lines and the round-142 paintings tabs', 'Playability, latency' in lab and 'All villager lines' in lab and 'Round 142 paintings' in lab)
 with game(painted=True, w=1280, h=720) as g:
     g.wait(2500)
-    v = g.js("(()=>{ var V=ZVOICE.V, n=0; Object.keys(ZVOICE143).forEach(k=>{ Object.keys(ZVOICE143[k]).forEach(s=>{ n+=ZVOICE143[k][s].length; }); }); return {n:n, tilda:(V.tilda.stage||{})['1'].length, oswin:V.oswin.stage['3'].length, pip1:!!(V.pip.stage||{})['1']}; })()")
-    check('The villagers\' new lines are in, by stage; the children only after the end (%s)' % v, v['n'] >= 400 and v['tilda'] >= 3 and v['oswin'] >= 5 and not v['pip1'], v)
+    v = g.js("(()=>{ var V=ZVOICE.V, n=0; Object.keys(ZVOICE_LINES).forEach(k=>{ var o=ZVOICE_LINES[k]; ['talk','shop','bark','gossip'].forEach(p=>{ n+=(o[p]||[]).length; }); Object.keys(o.stage||{}).forEach(s=>{ n+=o.stage[s].length; }); }); return {n:n, tilda:(V.tilda.stage||{})['1'].length, pip1:!!(V.pip.stage||{})['1']}; })()")
+    check('The villagers\' lines are in, by stage; the children only after the end (%s)' % v, v['n'] >= 1800 and v['tilda'] >= 3 and not v['pip1'], v)
     t = g.js("""(()=>{ var ws=%s; ZDLG.on=true; ZTALK.on=true; ZDLG.say('Elder Runa','First words.',{}); ZMSG.say('Tob','Short one.'); var b=document.getElementById('zbub'); var on=!!(b&&/\\bon\\b/.test(b.className)); var q=ZDLG._q.length; for(var i=0;i<6&&ZDLG.cur;i++){ ZDLG._q=[]; ZDLG.cur.close(); } return {bubble:on, queued:q}; })()""" % WS)
     check('While someone speaks in the box, a second line waits its turn (no bubble at the same time) (%s)' % t, not t['bubble'] and t['queued'] >= 1, t)
     c = g.js("""(()=>{ var ws=%s; (ws.worldMonsters||[]).forEach(m=>{ if(m._m)m._m.aggro=false; }); ZMSG.say('Tob','Hello there.'); var o=ZDLG.open; for(var i=0;i<6&&ZDLG.cur;i++){ ZDLG._q=[]; ZDLG.cur.close(); } return {open:o, calm:ZTALK.calm()}; })()""" % WS)

@@ -46,10 +46,10 @@ var ZESC={ on:true,
     ZESC.hud(true); ZESC.spirits(sc); sc.cameras.main.shake(600,0.006); var tt=document.getElementById('dng-title'); if(tt)tt.textContent='🌋 Muspelheim falls — floor '+(sc.floor+1)+' / '+ZESC.FLOORS;
     showNotif('🌋 '+ZESC.HALLS[sc.floor]+' — floor '+(sc.floor+1)+' / '+ZESC.FLOORS+(sc.floor===0?' · the way up is ahead':''),'#ff8040'); },
   // the freed spirits of Muspelheim follow you up (six of them, their own pictures)
-  spirits:function(sc){ var E=sc._esc, ps=sc.worldScene.playerState, L=(ps.muspFreed||[]).slice(0,6), pics=[];
+  spirits:function(sc){ var E=sc._esc, ps=sc.worldScene.playerState, L=(ps.muspFreed||[]).slice(0,3), pics=[];      /* round 144 (Kris: the floors were slow to load with all the spirits following — three now) */
     for(var h=0;h<4;h++)ZMUSP.spiritsFor(h).forEach(function(S){ if(L.indexOf(S.id)>=0&&S.pic)pics.push(S.pic); });
-    if(!pics.length&&typeof ZSPIRIT40!=='undefined')pics=ZSPIRIT40.slice(0,4).map(function(r){ return r[0]; });
-    pics.slice(0,6).forEach(function(p,i){ var o=typeof ZSPM!=='undefined'?ZSPM.make(sc,'sp_u_'+p+'_free',sc.px-20-i*14,sc.py+6,'free',{depth:sc.py/1e4+5}):null;
+    if(!pics.length&&typeof ZSPIRIT40!=='undefined')pics=ZSPIRIT40.slice(0,3).map(function(r){ return r[0]; });
+    pics.slice(0,3).forEach(function(p,i){ var o=typeof ZSPM!=='undefined'?ZSPM.make(sc,'sp_u_'+p+'_free',sc.px-20-i*14,sc.py+6,'free',{depth:sc.py/1e4+5}):null;
       if(!o){ o=sc.add.circle(sc.px-20-i*14,sc.py,6,0x9fe8ff,0.8).setBlendMode(Phaser.BlendModes.ADD); }
       o.setAlpha(0.85); E.sp.push(o); }); },
   hud:function(on){ var el=document.getElementById('esc-hud'); if(!on){ if(el)el.remove(); return; }

@@ -62,7 +62,7 @@ function villagePlan(stage,ok,water){
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
-    H.pier1=pierFrom(A.x,A.y,8);
+    H.pier1=pierFrom(A.x,A.y,16);      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
     VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
@@ -201,10 +201,13 @@ function villagePlan(stage,ok,water){
     if(st>=3){ if(H.stilt){ pc(H.stiltWalk); P('stilthouse',H.stilt[0],H.stilt[1],4,3,{roof:'#3f6a3a'},true); plan.landmarks.push({x:H.stilt[0],y:H.stilt[1],w:4,h:3,text:'The Lake House — built on stilts over Mirror Lake. Fishers swear the lake glows beneath it on quiet nights.'}); }
       if(H.pier2)pc(H.pier2.cells); }
     if(st>=4)H.quay.forEach(function(c){ setK(c[0],c[1],'vquay'); });
-    if(st>=5&&H.pier1.end){ var e=H.pier1.end; P('lighthouse',e[0],e[1],1,1,{},true); for(var li=2;li<p1.length;li+=4)P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); }
+    // round 144 (Kris: "the notch needs to not be covered by anything. currently i can't see it"): the lighthouse no longer stands on the pier's end — it
+    // stands in the water beside the pier, a third of the way out; no lantern, boat or board-side prop within three boards of the end
+    if(st>=5&&H.pier1.end){ var e=H.pier1.end, dvl=H.pier1.dir, lk=Math.max(2,Math.round(p1.length*0.18)), lc=null; for(var lj=lk;lj<p1.length-4&&!lc;lj++){ var b0=p1[lj]; [[-dvl[1],dvl[0]],[dvl[1],-dvl[0]]].forEach(function(o){ if(lc)return; [3,4].forEach(function(m){ if(lc)return; var x=Math.round(b0[0]+o[0]*m), y=Math.round(b0[1]+o[1]*m); if(WA(x,y)&&WA(x,y+1)&&WA(x,y-1)&&!plan.walk.some(function(c){ return Math.abs(c[0]-x)<=1&&Math.abs(c[1]-y)<=1; })&&![H.boathouse,H.stilt].some(function(r){ return r&&x>=r[0]-1&&x<=r[0]+4&&y>=r[1]-1&&y<=r[1]+3; }))lc=[x,y]; }); }); }
+      if(lc)P('lighthouse',lc[0],lc[1],1,1,{},true); for(var li=2;li<p1.length;li+=4){ if(Math.hypot(p1[li][0]-e[0],p1[li][1]-e[1])<3.5)continue; P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); } }
     // boats moored beside the piers
     var boatSpots=[], taken={}; plan.walk.forEach(function(c){ taken[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)taken[(r[0]+i)+','+(r[1]+j)]=1; });
-    [H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).forEach(function(pr){ if(!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(i%3!==2)return; var put=false; [2,3,4].forEach(function(k){ if(put)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(put)return; var x=Math.round(c[0]+o[0])-1, y=Math.round(c[1]+o[1]);
+    [H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).forEach(function(pr){ if(!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(i%3!==2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return; var put=false; [2,3,4].forEach(function(k){ if(put)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(put)return; var x=Math.round(c[0]+o[0])-1, y=Math.round(c[1]+o[1]);
           // round 44 (Kris: "The boats in the village should rest in the water, not on the grass"): the painted boat stands about three tiles tall, so the whole
           // 3 × 4 box it covers (and the row under its hull) must be open water — no pier, no quay, no shore
           var ok=true; for(var j=-2;j<=1&&ok;j++)for(var i=-1;i<=3&&ok;i++){ if(!WA(x+i,y+j)||taken[(x+i)+','+(y+j)])ok=false; }

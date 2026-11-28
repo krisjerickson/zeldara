@@ -2,44 +2,44 @@
 
 Round 114. Kris: *"start by creating entire backstories for each character, and making sure all these narratives work within the overall saga. From that the character's lines with their personality can come forth."*
 
-Each villager has a backstory that fits the Saga (docs/agent-context/zeldara-saga.md), and about three lines for every time you meet them, at least 40 each: 168 lines for 34 villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game's lines and the Lab's "Meet the villagers" panel from it.
+Each villager has a backstory that fits the Saga (docs/agent-context/zeldara-saga.md), and about three lines for every time you meet them, at least 40 each: 1855 lines for 34 villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game's lines and the Lab's "Meet the villagers" panel from it.
 
 | Villager | Met | Lines (target) |
 |---|---|---|
-| Master Oswin | 62 | 168 (186) |
-| Benno the Baker | 44 | 0 (132) |
-| Morwen the Sorcerer | 40 | 0 (120) |
-| Your twin | 30 | 0 (90) |
-| Tilda the Merchant | 28 | 0 (84) |
-| Garrick the Blacksmith | 26 | 0 (78) |
-| Sergeant Brask | 18 | 0 (54) |
-| Mira the Mechanic | 16 | 0 (48) |
-| Coral the Island Trader | 15 | 0 (45) |
-| Sólveig the Glasswright | 14 | 0 (42) |
-| Rolf the Bartender | 12 | 0 (40) |
-| Iva the Jeweler | 11 | 0 (40) |
-| Elder Runa | 10 | 0 (40) |
-| Harbormaster Quill | 9 | 0 (40) |
-| Sister Mael | 8 | 0 (40) |
-| Hana the Stable Master | 8 | 0 (40) |
-| Old Nell the Fisher | 7 | 0 (40) |
-| Ranger Holt | 6 | 0 (40) |
-| Pell the Tailor | 6 | 0 (40) |
-| Tumbler Pia | 5 | 0 (40) |
-| Bram the Builder | 4 | 0 (40) |
-| Dunn the Dwarf Forger | 4 | 0 (40) |
-| Captain Vela | 4 | 0 (40) |
-| Odin | 3 | 0 (40) |
-| Freya | 3 | 0 (40) |
-| Watchman Corr | 3 | 0 (40) |
-| Marta the Cart Vendor | 3 | 0 (40) |
-| Tob the Farmer | 2 | 0 (40) |
-| Greta the Miller | 2 | 0 (40) |
-| Hesk the Boatwright | 2 | 0 (40) |
-| Old Fenwick | 2 | 0 (40) |
-| Ilsa the Lighthouse Keeper | 2 | 0 (40) |
-| Pip | 2 | 0 (40) |
-| Wren | 2 | 0 (40) |
+| Master Oswin | 62 | 186 (186) |
+| Benno the Baker | 44 | 132 (132) |
+| Morwen the Sorcerer | 40 | 124 (120) |
+| Your twin | 30 | 90 (90) |
+| Tilda the Merchant | 28 | 88 (84) |
+| Garrick the Blacksmith | 26 | 78 (78) |
+| Sergeant Brask | 18 | 54 (54) |
+| Mira the Mechanic | 16 | 48 (48) |
+| Coral the Island Trader | 15 | 45 (45) |
+| Sólveig the Glasswright | 14 | 42 (42) |
+| Rolf the Bartender | 12 | 45 (40) |
+| Iva the Jeweler | 11 | 40 (40) |
+| Elder Runa | 10 | 40 (40) |
+| Harbormaster Quill | 9 | 40 (40) |
+| Sister Mael | 8 | 40 (40) |
+| Hana the Stable Master | 8 | 40 (40) |
+| Old Nell the Fisher | 7 | 40 (40) |
+| Ranger Holt | 6 | 40 (40) |
+| Pell the Tailor | 6 | 40 (40) |
+| Tumbler Pia | 5 | 40 (40) |
+| Bram the Builder | 4 | 43 (40) |
+| Dunn the Dwarf Forger | 4 | 40 (40) |
+| Captain Vela | 4 | 40 (40) |
+| Odin | 3 | 40 (40) |
+| Freya | 3 | 40 (40) |
+| Watchman Corr | 3 | 40 (40) |
+| Marta the Cart Vendor | 3 | 40 (40) |
+| Tob the Farmer | 2 | 40 (40) |
+| Greta the Miller | 2 | 40 (40) |
+| Hesk the Boatwright | 2 | 40 (40) |
+| Old Fenwick | 2 | 40 (40) |
+| Ilsa the Lighthouse Keeper | 2 | 40 (40) |
+| Pip | 2 | 40 (40) |
+| Wren | 2 | 40 (40) |
 
 ## Master Oswin
 

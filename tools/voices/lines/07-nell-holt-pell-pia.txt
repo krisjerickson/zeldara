@@ -1,0 +1,175 @@
+@nell
+#talk
+I hooked the World Serpent once. Ox head for bait. Bit clean through my line. Rude.
+See that ripple? Grandfather pike. Older than the village. Owes me a hook.
+The lake gives when it wants to. The trick is to want less than it does.
+Caught a pike the size of a longship last spring. Threw it back. It was embarrassed for me.
+An eel that could whistle. I swear on my net. It whistled a jig. Badly.
+Sixty years off the end of this pier. I've seen the lake angry, the lake sad, and the lake asleep. Never the lake boring.
+A net's a net and a lake's a lake. That's all the philosophy you need.
+Caught a trout that bit Oswin. Proudest day of my life.
+Throw your line where the water looks bored. That's where the big ones hide.
+My Eyvind worked the water and my sister Dagny mended the nets. I told everyone how it went. Still do.
+The fish thinned with the gate. They're coming back now. Little by little. Like everybody.
+Sit on the pier a while. You don't have to fish. Just sit. The lake likes company.
+The lake used to give us fish. One dawn it gave us something else. You know the story. I tell it small, that one.
+Every fish I catch is the biggest. Every fish I lose is bigger.
+Patience, dear. The lake has more of it than either of us.
+#bark
+Shh. Fish are listening.
+Patience, dear.
+Bah, nibbles.
+Big one!
+Mind the net!
+#gossip
+Oswin. On this pier with me the dawn of the storm. He went white as a gull. Never seen him quiet before or since.
+Hesk builds my boats. I say they sing like gulls. He says gulls can't sing. We've been arguing forty years.
+Runa says it wasn't a whale. Runa's right. I like saying whale.
+#stage1
+The Silverrun's running clearer. The fish noticed before I did. They always do.
+#stage2
+Fernheim water tastes of lilies. The fish are confused but happy.
+Saw a heron fish better than me today. Didn't speak to it. Professional jealousy.
+#stage3
+A trout jumped clean over my boat. Showing off, I said. It did it again. Point taken.
+When the wind comes off Cragland, the lake goes quiet. Listening, I think.
+#stage4
+The lake's warm as a bath this year. Fish come up to complain.
+Bring me back something that swims in fire. Just to say I've seen one. Then put it back.
+#stage5
+Eyvind's home. Dagny too. Dagny looked at my net and said it needed mending. Twenty-eight years. It does need mending.
+Grandfather pike came up and looked at me. Smiled, I swear. Then took my bait. Some things never change.
+Ilsa watches the lake from the lighthouse end, I watch from the pier. Between us, nothing gets past.
+
+@holt
+#talk
+Keep your voice down. The bushes have ears. …Well, that one does. It's a rabbit.
+Never sleep with your boots off. Never eat a red berry. Never trust a quiet forest.
+Always know two ways out. Three if you can. Four if you're me.
+You walk too loud. Toe first. Like a cat with something to hide.
+I sleep in a tree. Because you don't.
+Something moved in the tree line. Probably a squirrel. Probably.
+I've rebuilt my hide three times. Each time better. Each time more exits.
+Food, rope and a knife in every stash. I've got nine stashes. Maybe ten. I don't trust my own count.
+The weather's lying. It's always lying. Bring a cloak.
+Torvi loved the marsh trees. She said they whispered. Nobody listened. I listen now. To everything.
+If it's quiet, something's waiting. If it's loud, something's coming. Either way: ready.
+A good ranger's a dull ranger. Dull rangers live.
+Mark your trail. Not for you — for whoever comes looking.
+Fire smoke tells everyone where you are. Cook at dawn, eat cold at dusk.
+Don't stand on the skyline. Ever.
+#bark
+Shh.
+Down!
+Who's there?
+Keep moving.
+Watch the trees.
+#gossip
+Coral's being followed. I'm sure of it. I've seen footprints. Big, clumsy, ledger-carrying footprints.
+Sister Mael has stitched me eleven times. I've thanked her none. I will. When it's safe.
+Quill tried to sell me a plot. Wide open. No cover. Death trap with sea views.
+#stage1
+The roads are busy. Busy's dangerous. Too many footprints to read.
+#stage2
+In Fernheim, the reeds hide things. Usually frogs. Sometimes not frogs.
+The marsh lights move against the wind. I don't like things that move against the wind.
+#stage3
+Cragland has caves with eyes. I counted them. Then I stopped counting and ran.
+Ropes for the high passes. Check every knot twice. Then once more.
+#stage4
+The ash out there gets in your lungs. Wet cloth over the mouth. I've tried everything else.
+If you see a shadow without anything casting it, don't stop to ask.
+#stage5
+Torvi's home. She says the trees whisper happy names now. I believe her. First time I've trusted a tree in twenty years.
+I took down half my traps. Kept the other half. Very good habits.
+Taught a little one to sleep in a tree. Wren. She's a natural. Dangerous kid.
+
+@pell
+#talk
+That cape is a cry for help. I hear it. I'm helping.
+Wool, again? Darling, there are other fabrics. There are COLOURS.
+A hero should be seen. Preferably in something that doesn't look like a sack.
+Your tunic's torn. Your belt's too low. Your cape's… brave. Let me help.
+Mud is a colour, not a lifestyle.
+Old Asa taught me to weave. She had the finest eye in Gildenmark and no patience for fools. I inherited one of those.
+If the world must be grey and grieving, it will at least be well-dressed.
+Thirty years trying to stop this village looking like a pile of wet sacks. I fail. I keep trying.
+(He sighs.) Stand still. Arms out. Don't breathe.
+Hem, cuff, collar, shame. In that order.
+Every outfit tells a story. Yours is a tragedy in three acts.
+Colour is courage you can wear.
+I've measured everyone in the village. I know things. Mostly about inseams.
+A good coat outlives its owner. Asa's still keeps me warm.
+Your boots and your belt are arguing. I can hear it from here.
+#shop
+Cloaks, tunics, gloves, regrets. I only sell the first three.
+That colour does nothing for you. This colour does everything. Buy this colour.
+Tailored, lined, pressed and judged.
+Skysilk! If you ever find it, bring it to me. I'll make you something the sky will envy.
+#bark
+(He sighs.)
+That cape…
+Stand up straight, darling.
+Colour!
+Oh no. No, no, no.
+#gossip
+Brask has a red cloak from the Guard in a chest. A RED CLOAK. In a CHEST. I'll get it out of there if it kills me.
+Iva says teal is green. Iva is wrong. We've shouted about it. Twice.
+Tilda's shop is aggressively beige. Tilda is aggressively Tilda. We disagree about everything, especially Tilda.
+Captain Vela's coat is the only coat in Runeheim I approve of. I've told her. She narrated it.
+#stage1
+People are buying travelling cloaks again. Ugly ones, but still. Travel! Movement! Style, next.
+#stage2
+Fernheim green is the new everything. Marsh-silk! It even smells faintly of lily.
+I made Bram a tunic. He said the seams were out by a hair. They were. I hate that man.
+#stage3
+Cragland grey with a touch of sky-blue. Rugged but thoughtful. Like you, almost.
+Mountain wool! Itchy, warm and stubborn. Perfect for heroes.
+#stage4
+Fire-cloth is so last season. But it doesn't burn. So. It's back.
+If you must go to the fire lands, at least scorch in style.
+#stage5
+Asa wove twenty birth-shawls the year the gate shut. Little white ones with blue runes. This spring I gave the first one away. I had to sit down.
+I dressed a goddess for the feast. She wanted pockets. For cats. I made pockets for cats.
+Your outfit is finally right. Don't touch anything. Don't sit. Don't breathe too hard.
+
+@pia
+#talk
+Hi-hi-hi! Watch this — flip! — and that — flip! — and THIS — oof. Ignore that one.
+Cartwheel! Handstand! …Can you hold my legs? Just for a bit? Thanks!
+Roll! Roll! Rolling's the best way to not get hit. Also the best way to get dizzy!
+I'm going to tumble round the whole Green without stopping. Watch! …Okay, one stop.
+I was six, the youngest in the Fair-Folk. We had a painted wagon and a bear called Sir. Sir was very polite.
+I practise the whole troupe routine every day. All the parts. The flyer, the base, the bear. I'm a very good bear.
+Upside down everything makes more sense. Try it!
+Auntie Footnote — that's Morwen — sat with me nine nights when I had the fever. I tumble for her every morning.
+Roll away when they crouch, roll towards when they swing! That's my rule. It rhymes in my head.
+Hana taught me to ride standing up! Bramble hated it! I loved it!
+Mord was my best friend in the troupe. He was seven. He did the best cartwheels. I do them for both of us now.
+Juggling pins! Three colours! I've lost two. Have you seen them?
+Ten rolls in a row! Wait — nine — the last one was more of a flop.
+#bark
+Hi-hi!
+Flip!
+Watch this!
+Roll!
+Wheee!
+#gossip
+Oswin barked at me when I dropped from the rafters onto his desk. He'll get used to it. He's had thirty years.
+Morwen pretends she doesn't watch me practise. She watches every day. She claps when she thinks I can't see.
+Hana's the best rider in the world. Standing up, even! Upside down, almost!
+#stage1
+You learned the roll! You're a natural! Well, a natural faller. Same thing, nearly!
+#stage2
+I did a backflip off the new bridge! Bram yelled! Bram yells at everything!
+Frog jump! Frogs are the best tumblers in Fernheim. I'm second best.
+#stage3
+The lift is the best ride ever! I rode it six times! Mira says I owe her a turn!
+Mountain goats can jump SO high. I'm practising. I'm up to small-goat height.
+#stage4
+It's too hot to tumble! …I'm going to tumble anyway!
+Roll through the fire, not into it. That's important. That's very important.
+#stage5
+Mord's home! He did a cartwheel on the Green and it was perfect and I cried upside down!
+I taught a god to cartwheel! He fell over! Then he did it perfectly! Gods learn fast!
+I'm teaching the little ones the troupe routine. Pip asks why. Wren just jumps.

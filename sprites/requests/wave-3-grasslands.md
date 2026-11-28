@@ -1,4 +1,4 @@
-# Grasslands — 151 requests
+# Grasslands — 153 requests
 
 Save each result as `sprites/incoming/<request id>.png`.
 
@@ -3637,6 +3637,52 @@ Layout: exactly 8 poses in a grid of 4 columns × 2 rows, evenly spaced, in this
 6. movement cycle frame 4: limbs passing the other way.
 7. melee wind-up: weapon / claw / jaw drawn back, body coiled — used for: fights back when cornered.
 8. melee strike: full extension at the moment of impact, with a short teal-white swing arc.
+View: three-quarter view facing down-and-RIGHT, camera slightly above, like the attached centaur reference turned to face right (the game mirrors it for left).
+Art style (match the attached reference images exactly): bold hand-drawn cartoon game sprite, NOT pixel art and NOT 3D. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise. Chunky chibi proportions: big head, compact body, oversized hands, boots and weapons, strong readable silhouette. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of hair, fur, cloth and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Magic, eyes of magical creatures, runes and enchanted weapons glow white-cyan with a soft teal halo. Saturated but limited palette. Light comes from the upper left.
+Rules: the same character in every pose — identical proportions, outfit, colours and line weight. Every pose drawn at the same scale with the feet (or lowest point) on the same ground line in each cell. Each pose sits fully inside its own cell with clear empty space on all sides; nothing crosses into a neighbouring cell. No ground shadow, no floor, no scenery, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel). If you cannot produce real transparency, use one flat solid green #00FF00 background with no texture, no gradient and no checkerboard pattern.
+```
+
+## animal_sheep.core.q
+
+Sheep · Idle, Move · 6 poses, 3 × 2 · 1536x1024 · core
+
+Attach: style_hero, style_centaur
+
+```
+Create ONE sprite sheet image for a 2D top-down action RPG called The Quests of Zola and Zoldor.
+Reference image 1 = the hero boy (art style, proportions, outline weight, teal highlights). Reference image 2 = the teal-maned centaur (art style for creatures: teal highlight shapes, magenta rim light, glowing eyes and weapon).
+Subject: Sheep — A round fluffy cream-white sheep with a black face and black legs, soft and friendly, in the same look as the painted sheep already in the game.  Size: about 0.75× the height of the hero.
+Layout: exactly 6 poses in a grid of 3 columns × 2 rows, evenly spaced, in this order (left to right, top row first):
+1. standing at rest, relaxed and alert.
+2. the same stance with a small breathing motion (chest raised, weight shifted).
+3. movement cycle frame 1: leading limb forward, weight landing — used for: wanders, and flees when you come close.
+4. movement cycle frame 2: limbs passing, body at its highest.
+5. movement cycle frame 3: the other limb forward, weight landing.
+6. movement cycle frame 4: limbs passing the other way.
+View: three-quarter view facing down-and-RIGHT, camera slightly above, like the attached centaur reference turned to face right (the game mirrors it for left).
+Art style (match the attached reference images exactly): bold hand-drawn cartoon game sprite, NOT pixel art and NOT 3D. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise. Chunky chibi proportions: big head, compact body, oversized hands, boots and weapons, strong readable silhouette. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of hair, fur, cloth and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Magic, eyes of magical creatures, runes and enchanted weapons glow white-cyan with a soft teal halo. Saturated but limited palette. Light comes from the upper left.
+Rules: the same character in every pose — identical proportions, outfit, colours and line weight. Every pose drawn at the same scale with the feet (or lowest point) on the same ground line in each cell. Each pose sits fully inside its own cell with clear empty space on all sides; nothing crosses into a neighbouring cell. No ground shadow, no floor, no scenery, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel). If you cannot produce real transparency, use one flat solid green #00FF00 background with no texture, no gradient and no checkerboard pattern.
+```
+
+## animal_lamb.core.q
+
+Lamb · Idle, Move · 6 poses, 3 × 2 · 1536x1024 · core
+
+Attach: style_hero, style_centaur
+
+```
+Create ONE sprite sheet image for a 2D top-down action RPG called The Quests of Zola and Zoldor.
+Reference image 1 = the hero boy (art style, proportions, outline weight, teal highlights). Reference image 2 = the teal-maned centaur (art style for creatures: teal highlight shapes, magenta rim light, glowing eyes and weapon).
+Subject: Lamb — A small fluffy white lamb with a black face and black legs, big eyes, wobbly and sweet — the young of the sheep.  Size: about 0.5× the height of the hero (tiny).
+Layout: exactly 6 poses in a grid of 3 columns × 2 rows, evenly spaced, in this order (left to right, top row first):
+1. standing at rest, relaxed and alert.
+2. the same stance with a small breathing motion (chest raised, weight shifted).
+3. movement cycle frame 1: leading limb forward, weight landing — used for: wanders, and flees when you come close.
+4. movement cycle frame 2: limbs passing, body at its highest.
+5. movement cycle frame 3: the other limb forward, weight landing.
+6. movement cycle frame 4: limbs passing the other way.
 View: three-quarter view facing down-and-RIGHT, camera slightly above, like the attached centaur reference turned to face right (the game mirrors it for left).
 Art style (match the attached reference images exactly): bold hand-drawn cartoon game sprite, NOT pixel art and NOT 3D. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise. Chunky chibi proportions: big head, compact body, oversized hands, boots and weapons, strong readable silhouette. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of hair, fur, cloth and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Magic, eyes of magical creatures, runes and enchanted weapons glow white-cyan with a soft teal halo. Saturated but limited palette. Light comes from the upper left.
 Rules: the same character in every pose — identical proportions, outfit, colours and line weight. Every pose drawn at the same scale with the feet (or lowest point) on the same ground line in each cell. Each pose sits fully inside its own cell with clear empty space on all sides; nothing crosses into a neighbouring cell. No ground shadow, no floor, no scenery, no frame, no grid lines, no numbers, no labels, no text, no watermark.

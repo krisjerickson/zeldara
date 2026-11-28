@@ -1,0 +1,181 @@
+@tilda
+#talk
+Oh. It's you. Buying, or just admiring my shelves with your mouth open?
+You again. Good. Stand there. Don't touch anything.
+I don't say please. I don't say dear. I say "you", and I say the right price.
+That was the worst haggling I've heard since the Ash Night. Fine. It's still full price.
+Your outfit? Four out of ten. The boots are carrying it.
+Arrows, rope, sensible things. You could use more sensible things.
+Come back when you've got coin, or at least a better face. Kidding. Mostly.
+My father ran this shop with an iron ledger. I run it with an iron ledger and an iron tongue. Improvement.
+I won't sell you rope if you look like you'll do something stupid with it. You look like you'll do something stupid with it. Here's rope.
+Most honest shop in Runeheim. Ask anyone. Then ask them why they're limping. It's not my fault.
+You're scruffier every time you come back. Adventure looks terrible on you. Keep doing it.
+That key on the nail? Not for sale. Not for anything. Stop looking at it.
+A tall man in a grey cloak bought three days of supplies on credit the night the sky went red. He left that key. He'll be back. Twenty-eight years. Any day now.
+Twenty-eight years I've run this shop through the bad times. The prices never changed. That's called principles.
+Stop leaning on the counter. It's old. Like my patience.
+You've stopped walking like a goose. Good for you. Buy something.
+I don't do discounts. I do fair prices. They feel like discounts if you've shopped anywhere else.
+Most people come in here with lists. You come in here with a hole in your bag. Fix the bag. Then buy things.
+I've got a mended lantern, two good knives and a hat I bought by mistake. Make me an offer for the hat.
+Don't thank me. Pay me. Then thank me, if you must.
+Heroes have expenses. Like me. Mostly me.
+I keep a list of the regulars. It's short. You're not on it. Yet.
+#shop
+What'll it be? Speak up, I'm busy being right about something.
+Arrows by the bundle. Rope by the coil. Common sense, not stocked.
+Full price because you're a hero. Heroes have expenses. Like me.
+New stock in. Rope, lamp oil and an attitude. The attitude's free.
+Two coins more than last time. Inflation. Also I don't like your hat.
+That's a fine trade. Don't let it go to your head.
+You want to sell me that? Hm. It's ugly. I'll buy it. Ugly sells.
+Ammunition, bandages, tools — things that keep you alive and keep me in business.
+Pay at the counter. Don't count it out loud, it's vulgar.
+Mind the barrels. They're older than you and twice as solid.
+If it's broken, Garrick fixes it. If it's missing, I sell it. If it's you, Mael patches it.
+Good choice. Rare from you. Don't get used to the compliment.
+Buy two. You'll lose one. You always lose one.
+Fine. Sold. Get out before I raise the price.
+That's the last of it. I'll have more next week. Or never. Depends on the roads. Depends on you.
+I've seen worse customers. I've seen better. You're about average. Congratulations.
+#bark
+Don't loiter.
+Buying or browsing?
+Mind the door.
+Hm.
+You again.
+Shop's open. Unfortunately.
+Wipe your feet.
+I'm watching you.
+#gossip
+Benno thinks he's the village's real merchant. Benno sells buns. I sell things that don't go stale. Discussion over.
+Morwen can out-talk me. She's the only one. I lend her the good scales so she owes me. She doesn't know it's a strategy.
+Corr buys ink from me for his poems. I charge extra for the damage they do.
+Pell says my shop is "aggressively beige". Pell's shop looks like a peacock fell into a dye vat. We don't speak.
+Oswin owes me for a lantern from nine years ago. He says he paid. He didn't. I have the ledger.
+Rolf tried to flyte me once. He ran out of words before I ran out of prices. He still doesn't talk about it.
+Garrick sends people to me for rope and I send them to him for knives. That's the only partnership I trust.
+Sister Mael's patients come in for bandages looking cheerful. That woman's frightening.
+Hana pays in goat's cheese. I accept. It's excellent cheese. Don't tell her I said so.
+Iva asked me to stock velvet gem pouches. I said gems don't need pouches. She looked at me like I'd kicked a cat.
+Your twin reads the labels on everything I sell. Out loud. With corrections.
+Brask polishes his armour in my doorway because "the light is better". It isn't. He just likes talking.
+#stage1
+Hunters back on the Gildenmark roads. They buy arrows like they eat bread. I'm doubling the order.
+You brought something rare home. Good. I'll tell people I sold you the bag you carried it in.
+Spirits on the Green, freed. Some of them used to shop here. I nod at them. Professional courtesy.
+The roads are open, so prices go down. Don't get excited. A little down.
+Grudging respect. That's what you've earned. Don't frame it.
+You've stopped asking where things are. You've learned my shelves. That's almost loyalty.
+#stage2
+Travellers over the bridge now. Rude ones, mostly. I like them. They don't haggle, they just complain.
+Fernheim boots, waterproof. Well — water-resistant. Well — they get wet slower.
+A man from the marsh tried to pay me in frogs. I took the frogs. Business is business.
+Benno's selling Fernheim rye and calling it "the trade of the year". It's bread, Benno.
+Fernheim folk want rope that doesn't rot. I've got some. It costs. Rot costs more.
+I've started stocking two of everything. It's either optimism or bad stock control.
+#stage3
+Climbing gear for Cragland! Hooks, rope, and a stern talking-to about not falling.
+I've raised the prices. I've also raised my standards. Only one of those was for you.
+That key on my nail — you're going west eventually. I've seen this kind of lock before. Somewhere in Cinderheim, I'd bet.
+Marta's carts are back on the square. Competition. Good. Keeps me sharp. I was already sharp.
+Mountain folk pay in silver bits. I bite every one. Mostly they're silver.
+The shop's busier than it's been since I was nineteen. I hate it. I love it. Don't tell anyone the second part.
+#stage4
+Fire-cloth for Cinderheim. Doesn't burn. Smells like a wet dog when warm. Fair trade.
+If you die out there, who'll buy my overpriced lantern? Exactly. Come back.
+Take the key. The grey-cloak man's key. If his lock's still standing, open it. Then come and tell me what was worth twenty-eight years.
+I'm not worried. I've reorganised the whole shop twice this week for no reason. That's different.
+Everyone's buying supplies for the hot lands and nobody's paying on credit. Except you. You get credit. Don't make me regret it.
+I've put your name on a little board behind the counter. It doesn't mean anything. Ignore it.
+#stage5
+The gods shop here now. One of them tried the "I'm a god" discount. There's no such discount.
+I wrote your name on the REGULARS board. In ink. Permanent. Congratulations, you're a regular.
+Fine. FINE. You're my favourite customer. Tell anyone and I'll deny it.
+The key's off the nail. First time in twenty-eight years I've looked at a bare nail. Strange. Good strange.
+Little ones come in now asking for sweets. I don't sell sweets. I've started selling sweets.
+I said please yesterday. By accident. To Benno. We've both agreed to never mention it.
+
+@garrick
+#talk
+Let me see that blade. …Hm. Honest steel. Badly treated, but honest.
+Sharpen after every fight. A dull blade makes a dead hero, and dead heroes don't pay.
+Steel rings true or it doesn't. Same with people.
+One rule in this forge: no chains. Don't ask. Don't argue. No chains.
+My sister Thora was the best smith in three valleys. I'm the second best. I'm all right with that.
+Hammer, tongs, fire, patience. That's the whole trade. The rest is sweat.
+I can tell bad steel by its ring and a lie by its pause. You paused.
+A forgery's just a lie with a hilt on it. I've seen a lot of lies.
+Some trader tried to sell me "dragon steel" yesterday. It was a painted horseshoe. I keep it to remind me.
+Keep your edge oiled and your mouth shut. Both last longer.
+I don't talk much. The hammer does it for me.
+Your armour's got a dent shaped like a goblin's head. Souvenir, or warning?
+The forge is the warmest place in the village. Sit. Don't touch. Get warm.
+I walked out of Cragland with a hammer and an anvil-horn. Everything else I've made since.
+Metal remembers every blow. So do I.
+A good blade's balanced on one finger. A good life too. Mostly I'm off balance.
+Bring me ore. Honest ore. I'll make you something honest.
+Fire's not angry. Fire's just hungry. Feed it right and it'll do anything for you.
+That sword you carry — I made it. Don't lose it in a troll.
+#shop
+Upgrades. Repairs. No chains. What do you need?
+Leave it on the anvil. I'll tell you what's wrong with it, and you won't like it.
+Good steel costs. Bad steel costs more, later.
+That's a fair price. I don't haggle. The steel doesn't either.
+New blade's cooling. Give it an hour. Or a day. Good steel won't be rushed.
+Bring me gems and coin, and I'll make your weapon sing.
+I'll fix it. I'll grumble about it. Both are included in the price.
+That axe has seen things. I'll make sure it sees more.
+Six lumps of coal, honest ones, and I'll forge you something worth carrying.
+Done. Swing it. …Not in here.
+#bark
+Hm.
+Mind the sparks.
+Sharp?
+Good steel.
+No chains.
+Get out of the light.
+Back again.
+Swing straighter.
+#gossip
+Dunn the dwarf. Two hundred years of grudges and the best quenching I've ever seen. Don't tell him I said the second part.
+Brask's axe — I made it over again from the broken old one. He thinks it's the original. Let him.
+Bram argues about rivets. Bram's right about rivets. Don't tell him I said that either.
+Mira takes my scrap. I pretend I don't see. She builds miracles out of my mistakes.
+Tilda sends me her customers and I send her mine. That's the only deal in this village that's never gone wrong.
+Morwen asked for a cauldron. I made her one. She called it "adequate". I'll take adequate from her.
+Oswin sharpens his own sword. Badly. I fix it when he's asleep.
+Benno asked if I could forge a bread knife "with personality". I made it ugly. He loves it.
+Iva sets her stones in my settings. She listens to them first. I've started listening too. Nothing yet.
+Hana's horses won't let me near their shoes. Hana does the shoeing. I just make the iron and stay out of the way.
+#stage1
+Ore's coming in from the Gildenmark hills again. Poor stuff. Better than none.
+You freed someone at a bindstone. Broke the chain. Good. I hate chains.
+Bring me the broken links. I'll melt them into something useful. Horseshoes. Anything but chains.
+You hit harder than when you started. I can tell from the dents. In the monsters, I mean.
+#stage2
+Bog-iron from the islands — ugly as sin, strong as stubbornness. My favourite kind of metal.
+Someone in Fernheim is stamping my mark on bad swords. When I find them, I'll stamp them on the forehead.
+Fernheim smiths quench in marsh water. Gives the steel a green shine. Weak, though. Pretty and weak.
+Your armour's holding. Good. I'll make it hold better.
+#stage3
+Cragland ore rings true when you strike it. Hear that? That's honesty in metal form.
+Dunn the dwarf? I've heard of him. They say he holds grudges like I hold hammers. Firmly.
+My wife Ingrid was a cooper. Cragland. The Stone-Fall. …Hand me the tongs.
+The mines up there dug toward a voice in the stone. Fools. You don't follow a voice into a mountain.
+Forged a blade so true this morning I almost didn't want to sell it. Almost.
+Dunn's here. In my forge. Criticising. We're having a forge-off. I'm going to win.
+#stage4
+Dunn and I argued an hour about quenching. He was wrong. I was also wrong. We've agreed to be wrong together.
+My sister wrote that strangers with red gold wanted chains from the Cinderheim forges. Heavy chains. She refused. Then the letters stopped.
+Fire-bronze for Cinderheim — it laughs at heat. Mind it doesn't laugh at you.
+Dunn and I made you a blade together. The best thing either of us ever made. Don't you dare break it.
+If you find the forges where they made those chains — break them. Every link. For Thora.
+I've never forged a chain. I never will. Now you know why.
+#stage5
+I beat a sword into a ploughshare for the new hamlets. First time in my life I've done it backwards. Felt good.
+No forgeries left in the land. I checked. I've run out of villains. Strange feeling.
+Thora's home. On the Green, with the others. She said my welds are still lumpy. She's right.
+Every blade I make now, I make for peace. Mostly decorative peace. Sharp, though.
+I made a little wooden sword for one of the new kids. Wren, she's called. Said it was an accident. It wasn't.

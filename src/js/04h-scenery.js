@@ -19,8 +19,17 @@ var ZScn={
   GRASS:0.27,      // how strongly a ground texture shows over the generated colour
   set:function(k,v){ try{ if(v===null)localStorage.removeItem(k); else localStorage.setItem(k,String(v)); }catch(e){} },
   // fetch every page and texture now (small: the pilot is 1.5 MB); the world waits for it briefly (whenReady)
+  // round 144 (Kris ✓ L1 "load the paintings when they are needed"): the logo candidates (Lab-only) are never fetched by the game; the pictures
+  // only sites, cut-scenes, ceremonies and the end use (LATER) are fetched in the background once the world is up (ZScn.loadLater), and a
+  // site's loading screen waits for them; the village and the land (everything else) come first.
+  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit'], SKIPPG:/^logo-/, LATER:/^(frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|interior|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch)/,
+  _later:[], doneLater:false,
+  loadLater:function(){ if(ZScn._lStarted)return; ZScn._lStarted=true; var L=ZScn._later; ZScn._later=[]; var n=L.length; if(!n){ ZScn.doneLater=true; return; }
+    var i=0, go=function(){ if(i>=L.length)return; var e=L[i++], im=new Image(); im.onload=function(){ ZScn.img[e[1]]=im; if(--n<=0)ZScn.doneLater=true; go(); }; im.onerror=function(){ if(--n<=0)ZScn.doneLater=true; go(); }; im.src=e[2]; };
+    go(); go(); go(); },      /* three at a time, so the world's own fetches keep the line */
   load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[];
-    (M.pages||[]).forEach(function(p){ if(/^seas_/.test(p))return; L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
+    var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
+    (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if(ZScn.LATER.test(p)){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
     L.forEach(function(e){ var im=new Image(), end=function(ok){ if(ok)e[0][e[1]]=im; if(--ZScn._n<=0)ZScn._fin(); }; im.onload=function(){ end(true); }; im.onerror=function(){ end(false); }; im.src=e[2]; }); },
   // Stand-ins for every object and texture that has not been painted yet: a labelled box of the ordered size (07zt ZSCN). For checking the wiring before the sheets arrive:
@@ -34,7 +43,7 @@ var ZScn={
       g.fillStyle='hsla('+hue+',55%,55%,0.92)'; g.fillRect(x+3,y+3,w-6,h-6); g.strokeStyle='#1a1420'; g.lineWidth=5; g.strokeRect(x+3,y+3,w-6,h-6); g.fillStyle='#fff'; g.font='bold '+Math.max(9,Math.min(22,w/id.length*1.5))+'px sans-serif'; g.textAlign='center'; g.fillText(id,x+w/2,y+h/2+5,w-8);
       var flat=S.kind==='flat'; M.items[id]=['fake'+pg,x,y,w,h,w/2,flat?h/2:h,0.5]; x+=w+2; rowH=Math.max(rowH,h); n++; }); });
     ZScn.faked=n; return n; },
-  _fin:function(){ try{ if(/[?&]scenery=fake/.test(location.search))ZScn.fake(); }catch(e){} ZScn.done=true; var L=ZScn._cb; ZScn._cb=[]; L.forEach(function(f){ try{ f(); }catch(e){} }); },
+  _fin:function(){ try{ if(/[?&]scenery=fake/.test(location.search))ZScn.fake(); }catch(e){} ZScn.done=true; setTimeout(function(){ ZScn.loadLater(); },1500); var L=ZScn._cb; ZScn._cb=[]; L.forEach(function(f){ try{ f(); }catch(e){} }); },
   // how much has arrived: [files in, files in all]
   progress:function(){ return [(ZScn._tot||0)-Math.max(0,ZScn._n||0),ZScn._tot||0]; },
   whenReady:function(f,ms){ if(ZScn.done||ZScn.off)return f(); var fired=false, go=function(){ if(!fired){ fired=true; f(); } }; ZScn._cb.push(go); setTimeout(go,ms||2500); ZScn.load(); },

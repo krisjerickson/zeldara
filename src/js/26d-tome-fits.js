@@ -11,7 +11,7 @@
 (function(){ if(typeof Tome==='undefined'||typeof ZEL==='undefined')return;
   TOME_CATS.push({k:'fits',n:'How it all fits',i:'✨',page:1});
   var _list=Tome.list; Tome.list=function(cat){ return cat==='fits'?[]:_list.call(Tome,cat); };
-  var F={pg:'stars',sel:null,el:'fire'}, QN=['','Gildenmark','Fernheim','Cragland','Cinderheim'], REL={1:'grass',2:'water',3:'earth',4:'fire'};
+  var F={pg:'compass',sel:null,el:'fire'}, QN=['','Gildenmark','Fernheim','Cragland','Cinderheim'], REL={1:'grass',2:'water',3:'earth',4:'fire'};
   var PAGES=[['stars','Stars','✦','Everything you can learn or win, one constellation per realm. Lit stars are yours; the next one in each line twinkles; the rest wait as "?".'],
     ['compass','Compass','🧭','The six elements. Inside: what you carry of each. Outside: the foes of each you have met. A red edge means nothing of yours beats that element yet.'],
     ['grid','Matchups','▦','Everything you carry, against each element of foe. Pick a column to see the foes of that element you have met.'],
@@ -19,6 +19,8 @@
     ['journey','Journey','🛤️','The road through the four realms, milestone by milestone. The marker shows where you are and what comes next.'],
     ['glass','Glass road','💠','What the freed spirits\' Soulglass becomes, realm by realm — lattice, tray, Heartglass — and at the end the Lodestar. A step shows its name once you have reached the one before it.'],
     ['web','Web','🕸️','Pick an element and follow its threads: its weapons, spells, familiar, gem, realm, the foes it beats and the guardians who wield it.']];
+  /* round 144 (Kris: "for how it all fits, we need to remove: the realms - it reveals too much; the stars - it doesn't add anything; web - doesn't add much") */
+  PAGES=PAGES.filter(function(p){ return ['stars','realms','web'].indexOf(p[0])<0; });
   var E=ZEL.E, L=ZEL.LIST, esc=function(s){ return String(s==null?'':s).replace(/[<>&"]/g,function(c){ return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]; }); };
   function ps(){ return Tome.ps()||{}; }
   function book(){ return Tome.book()||{}; }
@@ -75,6 +77,8 @@
     monList().forEach(function(m){ m.els.forEach(function(e){ if(!D[e])return; D[e].foesAll++; if(has('monster',m.id))D[e].foes++; }); });
     L.forEach(function(d){ D[d].beat=L.some(function(a){ return ZEL.rel(a,d)>0&&D[a].mine.length; }); });
     return D; }
+  function ZFITS_EL(e,x,y){ var h=typeof ZIcon!=='undefined'?ZIcon.html(E[e].ic,'',1.6):'';
+    return '<foreignObject x="'+(x-18)+'" y="'+(y-18)+'" width="36" height="36"><div xmlns="http://www.w3.org/1999/xhtml" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center">'+h+'</div></foreignObject>'; }
   function pageCompass(){ var D=compassData(), S=640, C=S/2, ANG={}, s='<svg class="zfit-svg" viewBox="0 0 '+S+' '+S+'" width="100%">'; s+='<rect width="'+S+'" height="'+S+'" rx="12" fill="#efe4c8"/>';
     L.forEach(function(e,i){ ANG[e]=-90+i*60; });
     var pol=function(d,r){ var a=d*Math.PI/180; return [C+Math.cos(a)*r,C+Math.sin(a)*r]; };
@@ -85,7 +89,7 @@
       s+='<path d="'+arc(a0,a1,132,218)+'" fill="'+E[e].col+'" fill-opacity="'+(sel?0.38:0.22)+'" stroke="#6a5030" stroke-opacity=".4"/>';
       s+='<path d="'+arc(a0,a1,222,290)+'" fill="'+E[e].col+'" fill-opacity="'+(sel?0.24:0.12)+'" stroke="#6a5030" stroke-opacity=".4"/>';
       if(x.foes&&!x.beat)s+='<path d="'+arc(a0+1,a1-1,286,294)+'" fill="#d02020" class="zfit-gap"/>';
-      var p=pol(ANG[e],92); s+='<text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="22">'+E[e].em+'</text><text x="'+p[0]+'" y="'+(p[1]+24)+'" text-anchor="middle" class="zfit-t">'+E[e].n+'</text>';
+      var p=pol(ANG[e],92); s+=ZFITS_EL(e,p[0],p[1]-14)+'<text x="'+p[0]+'" y="'+(p[1]+24)+'" text-anchor="middle" class="zfit-t">'+E[e].n+'</text>';
       p=pol(ANG[e],176); s+='<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" class="zfit-b">'+x.mine.length+'</text><text x="'+p[0]+'" y="'+(p[1]+20)+'" text-anchor="middle" class="zfit-t">yours</text>';
       p=pol(ANG[e],256); s+='<text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" class="zfit-b">'+x.foes+'</text><text x="'+p[0]+'" y="'+(p[1]+20)+'" text-anchor="middle" class="zfit-t">foes met</text></g>'; });
     s+='<circle cx="'+C+'" cy="'+C+'" r="54" fill="#f7efdc" stroke="#6a5030" stroke-opacity=".35"/><text x="'+C+'" y="'+(C-4)+'" text-anchor="middle" class="zfit-t">you</text><text x="'+C+'" y="'+(C+14)+'" text-anchor="middle" class="zfit-t">vs. them</text>';

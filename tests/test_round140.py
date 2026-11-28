@@ -160,7 +160,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('The new paintings play: Oswin walks, sheep and lamb are animals, both cauldrons loop (%s; sheep %s)' % (mv, sh), mv['oswin'] == 4 and mv['sheep'] and mv['lamb'] and mv['caul'] == 4 and mv['camp'] == 4 and mv['tex'] and sh['drawn'] >= 2, [mv, sh])
     # the fair greeter walks up and tells you about the fair
     fg = g.js("""(()=>{ var ws=%s, ps=ws.playerState; ps.walk='done'; ps.firstWin=4; ps.seasNow='sp'; ps.seasStart=Math.floor(ps.gday||0); ps.festGreet={}; ZFEST.dress(ws,'sp'); var C=ZFEST.centre(ws); ws.player.x=C.x+TILE*3; ws.player.y=C.y+TILE*6; ws.player.cont.setPosition(ws.player.x,ws.player.y);
-        (ws.worldMonsters||[]).forEach(m=>{ if(m._m)m._m.aggro=false; }); ZR140._hurtT=0; window.__said=null; var d0=ZDLG.say; ZDLG.say=function(n,t){ if(!window.__said)window.__said=n+': '+t; return d0.apply(ZDLG,arguments); }; return {f:ZDAY.fest(ps)}; })()""" % WS)
+        (ws.worldMonsters||[]).forEach(m=>{ if(m._m)m._m.aggro=false; }); ZR140._hurtT=0; ZDLG._closedAt=0; window.__said=null; var d0=ZDLG.say; ZDLG.say=function(n,t){ if(!window.__said)window.__said=n+': '+t; return d0.apply(ZDLG,arguments); }; return {f:ZDAY.fest(ps)}; })()""" % WS)
     for _ in range(14):
         g.wait(1000)
         if g.js("!!window.__said"): break

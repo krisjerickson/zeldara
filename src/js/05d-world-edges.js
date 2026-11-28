@@ -195,7 +195,9 @@ var ZWE={
     var used={}, ox=D.tx0*LT, oy=D.ty0*LT, feats=[], X0=out?(out.cx*WCH-D.tx0)*LT:-1e9, Y0=out?(out.cy*WCH-D.ty0)*LT:-1e9, IW=WCH*LT;      // painted pieces are bigger: keep them apart (on a world grid, so neighbouring chunks agree)
     var mine=function(X,Y){ return X>=X0&&X<X0+IW&&Y>=Y0&&Y<Y0+IW; };
     // one painted piece: flat into the ground, a depth-sorted sprite, or a swaying sprite (see TALL / ANIM above). foot = where it stands. false = not painted
-    var put=function(id,X,foot,h,r){ h*=1+(LK.size||0)*(2*r-1); var an=ZWE.ANIM[id], tall=ZWE.TALL[id], sway=out&&(LK.sway||0)>0&&an&&(ZWE.SWAYCODE[id]||ZWE.frames(an)>1);
+    // round 144 (Kris: "there shouldn't be these painted images on top of the roads"): no painted piece whose picture would cover a road or paving
+    var onRoad=function(X,foot,w,h){ for(var j=0;j<3;j++)for(var i=-2;i<=2;i++){ var sx=Math.floor((X+i*w/4)/sp), sy=Math.floor((foot-2-j*h/3)/sp); if(sx<0||sy<0||sx>=SW||sy>=SW)continue; var kk=kb[sy*SW+sx]; if(KT.road[kk]||KT.pat[kk])return true; } return false; };
+    var put=function(id,X,foot,h,r){ h*=1+(LK.size||0)*(2*r-1); try{ var zz=ZScn.size(id,0); if(zz&&onRoad(X,foot,h*zz.w/Math.max(1,zz.h),h))return true; }catch(e){} var an=ZWE.ANIM[id], tall=ZWE.TALL[id], sway=out&&(LK.sway||0)>0&&an&&(ZWE.SWAYCODE[id]||ZWE.frames(an)>1);
       if(out&&(sway||tall)){ if(!mine(X,foot))return true;      // the chunk it stands in shows it
         if(sway){ (out.live||(out.live=[])).push({id:id,an:an,x:X+ox,y:foot+oy,h:h,tall:!!tall,r:r}); return true; }
         var n0=out.sprites.length; if(ZScn.sprite({sprites:out.sprites},id,X,foot,h,{shw:0.4,sha:0.3,sp:{zed:id}})){ for(var q=n0;q<out.sprites.length;q++){ out.sprites[q].x+=ox; out.sprites[q].y+=oy; } return true; } return false; }

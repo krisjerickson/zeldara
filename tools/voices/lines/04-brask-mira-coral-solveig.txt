@@ -1,0 +1,193 @@
+@brask
+#talk
+Armour! Good armour. Not as good as in Miklagard, where the armour polishes itself, but good.
+Stand straight, recruit! Not you — the shield. Shields slouch if you let them.
+In Miklagard the guards wear gold. Here I wear wool. Wool is warmer. Gold is shinier. I miss shiny.
+A three-month job, they said. Guard a caravan north. That was forty years ago. Long three months.
+The Emperor's guard can stand still for nine hours. I stood the village wall for nine years. I am very good at standing.
+Good armour is like a good friend: heavy, loyal, and it creaks when you hug it.
+A shield wall is just friends standing close on purpose. Remember that.
+I salute everyone. It is polite, and it keeps the arm limber.
+In my country we have a song for polishing armour. It has forty verses. I know thirty-nine.
+The domes in the Great City are gold. The bread is better. The baths are warm. I say this daily so I do not forget.
+Never let them see your back unless it's armoured. Never let them see your front unless it's smiling.
+I am the sergeant of a militia that has never once mustered. It is the best-drilled militia that has never mustered.
+The red cloak in my chest? Ceremonial. From the Guard. I'll wear it when I go home. Or never. One of those.
+A soldier's first duty is to come back. Second duty: bring back the others. Third: polish everything.
+Hold your sword like a handshake — firm, honest, ready to let go if it turns out to be a troll.
+Varangians fought with axes. I teach with stories. The stories are heavier.
+#shop
+Welcome to the armoury! Everything here has been tested. On me. Mostly in a good way.
+This helm will stop an arrow. That helm will stop two. That one stopped a cow once. Long story.
+Leather for speed, mail for nerve, plate for people who've given up on running.
+Try it on! Walk around! Fall over! If you fall over, it's too heavy.
+A fine choice. The Emperor would approve. The Emperor approves of very little.
+I'll fit it for you myself. Hold still. Breathe in. Breathe out. Don't breathe like that.
+Armour doesn't make you brave. It makes being brave less painful.
+Polished, oiled and ready. Like me, on a good morning.
+#bark
+Ha! Hero!
+Stand straight!
+For the Emperor! And the village!
+Good morning, recruit!
+Polish your boots!
+Hup, hup!
+#gossip
+Morwen and I came north on the same caravan. We play chess on Fridays. We both cheat. It is a very fair game.
+Garrick made my axe again from the broken old one. I know. I have always known. I pretend not to know, for his pride.
+Corr — I took him in when he was eight. Taught him to stand a watch. Did not teach him to write poems. I take no responsibility for the poems.
+Oswin is not my captain. I salute him anyway. Some men are captains without the paper.
+Pell wants me to wear the red cloak. Pell wants everyone to wear something. Pell wants the goats in waistcoats.
+Benno's bread is good. Not Miklagard good. But good. I tell him this every morning. He throws a roll at me.
+#stage1
+The roads are open again! Soon I will hear news of the south. Soon. Any year now.
+You fight better than my recruits. You also fight better than my sergeant. I am my sergeant.
+#stage2
+The Emperor's guard trained in marshes. We marched in to our knees. Fernheim? Ankles. You'll be fine.
+I've started teaching the village lads drill. They march in step. Mostly into the duck pond.
+#stage3
+Cragland reminds me of the mountains outside Miklagard. Colder. Fewer emperors.
+My mother's fig cakes. I dream of them. There are no figs here. I tried with turnips. Tob is offended.
+#stage4
+Captain Vela's sky-ships fly south, they say. I have written a letter. Forty years of news. Would she carry it? Would you ask her?
+The Varangians fought fire with fire. It went badly. Fight fire with water. And patience. And water.
+When you come back from the fire lands, I will polish your armour myself. Proudest job I'll have had all year.
+#stage5
+The sea roads are open. I could go home. I keep finding reasons to stay. The reasons have names. And bread.
+I told my mother I guard a village where gods buy armour. She'll think I've had too much mead. She'll be half right.
+A soldier's job is to make peace boring. Look at this village. Wonderfully boring. My finest work.
+I wore the red cloak at the feast. Pell cried. I may have cried. It was very good cloth.
+
+@mira
+#talk
+It exploded! In the RIGHT direction! Do you know how rare that is?
+Every great machine starts as a small fire. Mine usually stay small fires. Usually.
+Hand me that — no, the other — no, the one that's smoking. Perfect!
+I'm the youngest grown woman in Runeheim. Which means I'm the one who gets to break things first.
+I was born in a Cragland forge town. I learned to walk in a playpen of scrap. Explains a lot.
+The Brass Bird sings near treasure. Mostly. Sometimes it sings near soup. It's learning.
+Gears, levers, counterweights — the world's just a big machine with bad maintenance.
+Don't touch that. Do touch that. Wait — not that one. That one bites.
+A wheel, a rope, and an idea. That's all a lift is. Plus nine hundred bolts and a lot of hoping.
+If it doesn't work, it's a prototype. If it does work, it's also a prototype. Everything's a prototype.
+My hands have already moved on to the next thing and my mouth hasn't caught up. Story of my life.
+I fixed Rolf's tap. Now it pours ale and occasionally sparks. People come for the sparks.
+Fernheim mill-towns raised me. Wheels, sluices, lifts. I was the only child anyone had seen in years. Very spoiled. Very curious.
+Every disaster is just an interesting design problem with smoke.
+#shop
+Bring me a realm's metal and its soul gem and I'll make a hearth tray that laughs at any forge.
+Sea-silver, bog-iron, rime-steel, fire-bronze — one for each realm. Coral sells them. Overcharges for them. Worth it.
+A tray holds the lattice in the forge's heat. Without it, the heart of the glass cracks. With it — light.
+Gem? Check. Metal? Check. Me? Very check. Give me an hour.
+#bark
+Mind the sparks!
+Ooh! Idea!
+Not now — it's about to work!
+Hi! Bye! Busy!
+Have you seen my wrench?
+#gossip
+Garrick pretends he doesn't see me take his scrap. I pretend I don't see him leave the good bits out.
+Bram and Dunn and I have been arguing about rivets since two realms ago. Nobody has won. Rivets are winning.
+Benno's self-stirring pot has never stopped. I may have overbuilt it. It's stirring right now. Forever.
+Coral answers every question about alloys with "found it on a beach". Nobody finds rime-steel on a beach.
+Sólveig and I argue about temperatures like old friends. She's warmer. I'm hotter. We both make glass sing.
+#stage3
+My lift's running perfectly! Only two small fires this week. Small ones.
+The forges were built to melt light into chains. We'll melt it back. Bring me the metals.
+Joreid was the little one next door. A week younger. We shared a playpen of scrap. He didn't get off the mountain. …Bolts. Need more bolts.
+I'm designing a cart that drives itself. It drove itself into the pond. Progress!
+My workshop's open — I need a castle's tools from the islands first. Clear one, and I can make you anything.
+#stage4
+Fire-bronze from the Ember Isle is the best metal I've ever worked. Bring me more. Please. Look, I'm begging.
+Dunn says my forging is "creative". He doesn't mean it as a compliment. I'm taking it as one anyway.
+Every tray I make holds a realm's heart against the hottest fire there is. No pressure.
+#stage5
+I built a mechanical raven. It insulted me. It's perfect.
+The lift's a tourist ride now. Pia's the guide. Mostly it's Pia shouting "woo!"
+Joreid's home. On the Green. Still a kid, still curious. He asked how the lift works. I talked for two hours. He loved it.
+Next project: a machine that makes machines. What could go wrong? Lots. Exciting!
+
+@coral
+#talk
+Everything here is definitely not stolen. Look, I even scratched off the old names. Very honest.
+Logistics. That's what I do. Quill calls it smuggling. We're both right.
+Thirty years my black sails have run between the realms. Cheese one way, news the other.
+I once carried a goat to a wedding in Cinderheim. Before the wall. The goat was the best man.
+A closed border is just a business opportunity with a fence round it.
+Legal, mostly. Found on a beach. Both of those are true, depending on the beach.
+I've never told a lie that hurt anybody. I've told a lot of lies. Just not those kind.
+Night crossings are best. The sea's quieter, and so are the harbourmasters.
+Want to know a secret? Every island has a cove nobody watches. I own all four.
+My father fished these waters. I fish them for profit instead. Same nets, different catch.
+Prices go up in storms. Also in calm weather. Also on Tuesdays. Supply and demand, sweetheart.
+#shop
+Sea-silver, bog-iron, rime-steel, fire-bronze — one for each realm, and Mira wants them all.
+The prices are fair. I know this because I set them. Very fairly.
+Island specials! Ask about the island specials. They're the same as the normal things, but special.
+Supplies for the crossing: rope, rations, a lantern that only smokes a little.
+Pay in gold, pay in gems, pay in favours. I keep a very long list of favours.
+#bark
+Psst. Over here.
+Everything's legal!
+Fresh off the boat!
+Don't tell Quill.
+Bargains!
+Shh.
+#gossip
+Quill's my nemesis. Also my business partner for twenty years. He doesn't know I know he knows.
+Iva knows which beaches my "beach silver" came from. She hasn't told. I've started bringing her shells.
+Oswin bought silver "from a beach" from me. He knew. He bought it anyway. That's a gentleman.
+Holt guards my landing coves and swears I'm being followed. I am. By Quill. He's very bad at it.
+Mira asks me about alloys. I answer with prices. She's starting to understand both.
+#stage2
+Bog-iron! Fresh from the bog. Totally legal bog. Fully licensed bog.
+Mira sends her regards and a long list. Island metals are in demand. Prices are… adjusting.
+#stage3
+Rime-steel from the Frost Isle. Cold to the touch, colder to the wallet.
+The castle guards don't bother me. We have an arrangement. The arrangement is me running away.
+#stage4
+Fire-bronze! Hot off the Ember Isle. Literally. Gloves, please.
+Everything on this table is legitimate. Except the table. The table was a door.
+#stage5
+Trade's booming! The gods buy souvenirs. I'm selling "genuine Asgard rocks". They're from here.
+I've gone mostly honest. It's going surprisingly well. Don't tell my old crew.
+Sea-silver for a hero? Discount! Small discount. Fine — medium.
+
+@solveig
+#talk
+(She hums low, a joik that is not about the glass — it is the glass.) …Each shard has its own song.
+Glass remembers the fire that made it. Hum to it right, and it hums the memory back.
+My teacher Oddny fired urns for the dead. She said they never cooled. Something was keeping them from rising.
+Glerhavn was a glass-town on the sand flats, where the Silverrun met the sea. It is under the water now. It still sings, a little, at low tide.
+Six shards of one land make one lattice. Six voices, one song.
+The freed ones leave a piece of their song behind. That is what you carry. Handle it gently.
+Don't hurry glass. It hears hurry. It cracks out of spite.
+I hum, and it hums back. Iva says stones do the same. We sit together sometimes and just listen.
+Every colour in my windows is a person. I don't know their names. The glass does.
+Twenty-two years in a shack on the isles, singing to sand. Now a hall. The sand is very impressed.
+The lattice alone is a song with no voice. In the heart of the forge, it will sing.
+Glass is patient. I learned it from the glass.
+#shop
+Bring me the shards. Six of one realm. I will weave them, and the forge will finish what I begin.
+Gildenmark sings gold, Fernheim sings green, Cragland sings like wind on stone, Cinderheim sings angry. All of them are beautiful.
+Not six yet. Five voices waiting for the sixth. Find them. They are waiting too.
+A lattice. Take it to Mira's tray, and the tray to the forge's hearth. It will become Heartglass there.
+#bark
+(She hums.)
+The glass is listening.
+Gently, now.
+Do you hear it?
+#gossip
+Iva and I can sit in silence for an hour, listening. People think we're asleep. We're very busy.
+Mira and I argue about temperatures. Her trays hold my lattices in the fire. We need each other. We pretend we don't.
+Hesk hears music in wood. I hear it in glass. We have never agreed on a single note. It's wonderful.
+#stage2
+This shard is from the marsh. It remembers lilies, and water, and a name I can't quite hear.
+#stage3
+This one is from the high crags. It sings like wind over stone. Thin and true.
+#stage4
+Ember shards are angry. Not at you. At the chains they remember.
+#stage5
+(She hums, and the whole Glimmerhall hums with her.) …They are all home. Every voice.
+I made a window for the feast hall. Every colour a freed one. Look closely — you'll see faces.
+Oddny's home. She held one of my lattices and said it was "nearly right". Highest praise she ever gave.

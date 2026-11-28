@@ -13,7 +13,7 @@
 (function(){
   var _bf=_buildSiteFloor; _buildSiteFloor=function(spec){ if(spec&&spec.kind==='trial')return _trialBuild(spec.run); return _bf(spec); };
   var P=DungeonScene.prototype;
-  var _pd=P._playerDied; P._playerDied=function(){ if(this._trialRun&&!this._trialOver){ var ps=this.worldScene.playerState; ps.hp=Math.max(1,Math.round(ps.maxHp*0.3)); TrialRealm.end(this,false,'You were knocked out of the realm.'); return; } return _pd.call(this); };
+  var _pd=P._playerDied; P._playerDied=function(){ if(this._trialRun&&!this._trialOver){ var ps=this.worldScene.playerState; ps.hp=ps.maxHp;      /* round 144 (Kris): after a fall, always full health */ TrialRealm.end(this,false,'You were knocked out of the realm.'); return; } return _pd.call(this); };
   var _int=P._interact; P._interact=function(){ if(this._trialRun){ if(TrialRealm.interact(this))return; var self=this, near=this.interactables.find(function(i){ return i.type==='stairs_up'&&Math.hypot(self.px-i.x,self.py-i.y)<TILE*1.8; }); if(near){ TrialRealm.end(this,false,'You left the trial.'); } return; } return _int.call(this); };
 })();
 var TrialRealm={

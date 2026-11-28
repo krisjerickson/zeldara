@@ -1,0 +1,143 @@
+@quill
+#talk
+Welcome to Sunny Paradise Isle! Ignore the snow. That's decorative snow.
+A charming cove, sea views, only the occasional kraken. Interested?
+Thirty years harbourmaster and every year closer to selling a plot. This could be the year!
+Land stays put. That's why it's worth owning. …Mostly stays put. Fernheim was an exception.
+I escaped the Black Tide with a single ledger. I've kept it dry ever since. It's my most valuable possession. It's mostly blank.
+Development opportunity! That's what I call a rock. It's what I call most things.
+Every island's a bargain. Some are bargains because they're mostly rocks. Lovely rocks.
+One day the realms will open and everyone will want a summer home. I'll be ready. I'll be very ready.
+My signal flags say "welcome", "bargains", and "please stop climbing the mast".
+The boats run daily, weather and sea serpents permitting.
+Have you considered investing? You look like a person who invests. In swords, mostly. Diversify!
+I keep the harbour tidy, the ledgers neat and the prospects bright. Two out of three, on a bad day.
+Corsair Isle: sunny, friendly and only slightly piratical. Ideal for families.
+Bog Isle: misty, mysterious and very moist. A spa experience!
+Frost Isle: bracing! Invigorating! The cold is very good for the complexion.
+Ember Isle: warm all year. A little too warm. Pack water. And a fire ward.
+I was a clerk in a Fernheim land office once. Every deed I filed went under the water. I still remember the plot numbers.
+Paradise is a state of mind. And a state of the market. Mostly the market.
+#shop
+Passage to any isle! Fair prices! Small print available on request!
+Boats, lines, berths and sound advice. The advice is optional and expensive.
+Sign here, here and here. That's just the waiver. Nothing to worry about. Mostly.
+Each island has its castle and each castle its treasures. And its guards. Minor detail.
+#bark
+Bargains!
+Welcome aboard!
+Mind the plank!
+Sea views!
+Lovely weather for it!
+#gossip
+Coral! My nemesis. My business partner of twenty years. She thinks I don't know she knows. I know.
+Hesk builds my boats and haggles like a wrong note. We both leave unhappy. That's a fair deal.
+Sister Mael stared at me once when I tried to charge for well water. I stopped. I'll never try it again. Never.
+Holt thinks Coral's being followed. She is. By me. I'm doing market research.
+#stage1
+Harbour's busy again! Somebody asked for a crossing to the islands just to look. Just to LOOK! Paradise!
+#stage2
+The islands' traders sell metals you won't find anywhere else. Ask about the island specials.
+Mira's buying up island metals. Says she's making trays. Odd sort of tray, if you ask me.
+#stage3
+Frost Isle bookings are up. Well, one booking. Well, you. Still up!
+#stage4
+If you need a boat to the Ember Isle, I've got one that only catches fire a little.
+#stage5
+Tourism is booming! Gods visit the islands now. One complained about the seagulls. I've named a gull after him.
+I sold a plot in the new hamlets today. A real one. With a real person living on it. I may need a moment.
+The ledger's full at last. Every page. I've started a second ledger. Optimism!
+
+@mael
+#talk
+Oh, that gash! Lovely depth. You can nearly see your… never mind! Drink.
+Ooh, a splinter! Hold still. This will hurt beautifully.
+Rest is medicine. So is soup. So is not getting stabbed. Try the last one.
+I've seen more wounds than anyone alive. I've decided the only sane way to talk about them is cheerfully.
+Ooh, that's nearly an artery! Lucky you!
+My sister Nanna was the midwife and I was the nurse. She brought people into the world; I patched up the ones who'd been in it a while.
+The island wells are clean and the water is free. Don't let Quill tell you otherwise.
+Infections are just tiny monsters. I fight them with boiling water and a very stern face.
+You've broken three ribs at some point and never mentioned it. I can tell by how you breathe.
+A bandage, a stitch and a talking-to. That's the treatment. The talking-to is the important part.
+Stitches out in a week. Don't pick them. I'll know.
+Bruises tell stories. Yours tell long ones.
+I keep a jar of everyone's lost teeth. For sentimental reasons. Don't look at me like that.
+Drink this. It tastes of moss and regret. It works.
+I've stitched Holt up eleven times. He's thanked me none. I've started stitching him in colours.
+Whatever you've done to yourself, I've seen worse. Usually on Holt.
+#shop
+Healing at the wells! Sit, drink, and let me look at that.
+Herbs for wounds, herbs for fevers, herbs for people who won't sit still.
+The bleeding waits for no one. Neither do I. Sit.
+#bark
+Ooh, nasty!
+Sit down, dear!
+Drink water!
+Wash that!
+Lovely bruise!
+#gossip
+Morwen and I write each other long, rude letters about each other's methods. Best friendship in Runeheim.
+Quill tried to charge for the well water once. I stared at him. He stopped. Staring is underrated.
+Holt sleeps in a tree and wonders why his back hurts. Eleven stitches. Zero thank-yous. One very bad back.
+#stage1
+The first realm open — more cuts, more burns, more customers. Busy hands are happy hands.
+#stage2
+Marsh fever! Shivers, sweats, a strong desire to complain. You've had worse.
+Leeches from Fernheim. Excellent workers. Very dedicated. Like me.
+#stage3
+Frostbite from Cragland: your toes will tingle, then complain, then forgive you.
+That bruise is shaped like a mountain! A very small, purple mountain.
+#stage4
+Burns! My favourite. They're so honest about how much they hurt.
+Come back from the fire lands with all your fingers. I've counted them. I'll know.
+#stage5
+Nanna's home. Her hands were empty for so long. Now there are cradles in the village. I've sailed over to help the midwives.
+I patched a god's knee. He said "thank you, healer". I said "stop jumping off things". He won't.
+Nobody's been badly hurt in a month. I'm thrilled. I'm bored. I'm thrilled.
+
+@hana
+#talk
+Bramble says you're late. Bramble also says you smell of trolls. Bramble's never wrong.
+Bramble's decided you're tolerable. That's horse for "I'd share an apple with you".
+Brush a horse daily and it'll carry you anywhere. Brush it weekly and it'll carry you to the nearest puddle.
+Bramble thinks your boots are muddy. Bramble's boots are always muddy. Bramble's a hypocrite.
+My brother Ketil talked to the goats. I talked to the horses. Neither of us talked much to people. Still don't.
+Kid. Sit. Bramble wants a word.
+Give your mount a rest after a long ride. Bramble says to tell you he's tired just hearing about it.
+Horses don't care how brave you are. They care if you've got an apple.
+The goats remember everything. The horses forgive everything. People do neither.
+Bramble wants to know why you never ride him. I told him you're scared. He agrees.
+Feed, water, brush, talk. That's horses. Same for kids, mostly.
+Ketil's goats are still on the hill. Their great-great-grandkids, anyway. Same attitude.
+I've been up since before the birds. The horses don't know what a lie-in is.
+#shop
+Need a mount? Bramble will pick one for you. He's very judgemental.
+Feed, a saddle, a brush. Everything a horse needs except your undivided attention.
+That one's fast. That one's gentle. That one bites. Bramble says take the one that bites.
+#bark
+Hm.
+Kid.
+Bramble says hello.
+Mind the hooves.
+Walk, don't run.
+#gossip
+Oswin. Bramble's never forgiven him the Ash Night. Neither have I. Neither of us will say why.
+Runa and I share a bench and a silence. Best company in the village.
+Tob's crows bother my horses. His turnips are acceptable.
+#stage1
+The roads are open again. Bramble wants to go everywhere. Bramble's old. Bramble doesn't care.
+#stage2
+Bramble doesn't like the bridge. Doesn't like water. Doesn't like most things, honestly.
+Fernheim's soft ground — keep your mount at a walk there, or you'll both be wearing the marsh.
+#stage3
+Mountain ponies have hooves like hammers and tempers to match. Bramble's impressed. Bramble's never impressed.
+Bramble says the lift is undignified. Bramble also rode it twice.
+#stage4
+Bramble won't go near Cinderheim. Bramble has standards. Mostly about hooves and lava.
+Bring your mount home safe. Bramble will want to sniff it and judge it.
+#stage5
+A horse with eight legs came to the stables. Bramble has not stopped staring. Neither have I.
+Ketil's home. He went straight up the hill to the goats. They cried for a week when he went. They cried for a week when he came back.
+I'm teaching the little ones to ride. Bramble's teaching them to fall off gracefully.
+Milked the goats this morning. Thought about two babes in a basket, sixteen years ago. Don't make a fuss.

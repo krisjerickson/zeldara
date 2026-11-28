@@ -1,0 +1,202 @@
+@bram
+#talk
+That roof's out by a finger's width. I can tell from here. I'm always right about roofs.
+Your house's chimney leans a hair to the east. I'll fix it. You'll thank me. Eventually.
+Hakon taught me every builder should know where the middle is. I always know where the middle is. It's here. Roughly. Exactly.
+Measure twice, cut once, complain three times. That's building.
+I built their siege ramps in the tower. Slightly wrong. On purpose. Every one of them sagged. You're welcome.
+Twenty-two years I drew the bridge I'd build if anyone let me near the river again. Then someone did. You.
+A good wall is a quiet wall. A bad wall talks all night.
+Stone doesn't lie. Wood sometimes lies. Mortar always lies. Watch the mortar.
+Oswin's doorframe was crooked. I told him. He didn't believe me. I brought a plumb line. He believes me now.
+I'm calm because I'm correct. It's very restful.
+Every rune in the mountains was carved toward the lake, Hakon said. As if it was the middle of everything. Maybe it is.
+Five logs and a little patience, and I'll make a bench that lasts a hundred years.
+The village needs straightening. Not the people. The fences. Well. Some people.
+A bridge is just a promise in stone. I keep my promises.
+Level, plumb, true. Three words. Most of my vocabulary.
+I don't argue. I explain. Repeatedly. Until it's level.
+You walk lopsided. It's your pack. Shift the weight left. There. Isn't that better? It's better.
+Never build on sand. Never build on bog. Never build on Oswin's advice.
+#bark
+Crooked.
+That's out by a hair.
+Level!
+Hm. Plumb enough.
+Mind the scaffold.
+I'm always right.
+#gossip
+Mira's lift is clever. Too clever. I've checked every bolt. They're all right. It's infuriating.
+Dunn says iron's better than stone. Dunn is wrong. We'll find out in a hundred years.
+Marta finds my bridge "adequate". Her Magni built the old dikes. I worked with him once. He was right about everything too. It runs in good builders.
+Garrick argues about rivets. Garrick is wrong about rivets. In a very well-made way.
+Pell made me a tunic with a seam out by a hair. I told him. He's never forgiven me. The seam's still out.
+#stage2
+The bridge is straight to the finger's width. I measured. Twice. I was right both times.
+For the first time in years, Gildenmark and Fernheim touch again. I built that. I'll mention it occasionally. Hourly.
+Fernheim folk build with reeds. Reeds! It's a miracle anything stands out there.
+Marta was first across with a cart. She said "adequate". I've had it carved on the keystone.
+#stage3
+A good builder can hear when a wall's unhappy. The wall by the well is very unhappy.
+I'd build a bridge to the moon if someone found me the stone. And a plan. And a very long ladder.
+Hakon came from Cragland. When you go up there, look at the runes. See which way they point.
+#stage4
+Cinderheim needs a bridge that won't melt. Dunn's building it. I'm checking his measurements. He hates that.
+Whatever's behind the fire wall, it was built by someone. Look for the crooked bits. That's where it'll break.
+#stage5
+The feast hall's roof is perfect. I checked it from three angles. And from the roof. I'm always right about roofs.
+Hakon's home. He looked at my bridge for an hour and said nothing. Then he said "level". Best day of my life.
+I built a bench for Oswin. He says it's too comfortable. I've never been so proud.
+Every building in this village is level now. Every single one. I can finally sleep.
+New hamlets! New houses! I've measured every one. Twice. Some of them twice twice.
+
+@dunn
+#talk
+(He opens a heavy book.) Volume two, page four. "The incident." I won't read it to you. You haven't earned it.
+Two hundred and eleven years, and I've kept the Book of Grudges since I was forty. Three volumes. Indexed.
+The man who bent my best chisel — paid. The troll who ate my lunch — unpaid. I remember.
+Dwarves don't forget. Dwarves don't forgive. Dwarves do, occasionally, admit they were wrong. In writing. Rarely.
+Iron's honest. Stone's patient. People are neither. I prefer iron.
+The mine-lords dug toward "the singing in the stone". Against every dwarf's advice. Unpaid. Underlined three times.
+A decade cut off under the mountain after the Stone-Fall. You learn patience. You also learn to hate mushrooms.
+My friend Dalla mended the rope-nets on the deep-mine lifts. She saw a chamber where light was chained like hounds. I wrote it down.
+Good forging is mostly waiting. Bad forging is mostly shouting. I do both.
+Never quench in anger. The steel knows.
+You're young. Everyone's young. I'm two hundred and eleven. You're all very young.
+I'll make you something. It'll outlast you. Don't take it personally.
+Your armour has seven flaws. I'll fix five. The other two give it character.
+A grudge is a promise to remember. I keep my promises.
+Rivets. Don't get me started on rivets. …Fine. Sit down. This will take a while.
+The deep halls had a sound in the stone, before. Like a hum. It stopped. I'd like it back.
+I've written your name in the Book. In the other column. The good column. Don't make me cross it out.
+#bark
+Hmph.
+Noted.
+Another one for the Book.
+Iron!
+Out of my light.
+Grudge.
+#gossip
+Garrick. Human pride against dwarf pride. We had a forge-off. I won. He says he won. It's in the Book.
+Oswin is on page four of volume two. He knows why. He won't say. Neither will I.
+Bram and Mira and I have argued about rivets since two realms ago. I've given it its own volume.
+#stage4
+That bridge across the Cinder Chasm will stand till the sun goes cold. Bram says it'll rust. Bram gets a page.
+Garrick and I made you a blade together. Best thing either of us ever made. I've written that down too. In the good column.
+The forges ahead — they made chains there. Out of light. I knew. Dalla told me. I wrote it down and waited twenty-eight years for someone to do something about it.
+If you meet the one who sits in the fire, I want his name for the Book. Spelled correctly.
+#stage5
+I crossed out a grudge today. First one in a hundred and seventy years. Felt strange. Felt good.
+Dalla's home. She read the Book. She said I'm a petty old fool. She's in the good column now. Permanently.
+Surtharn gets the biggest entry. Bold. Underlined. Never paid. Never forgiven. Some grudges are earned.
+
+@vela
+#talk
+Captain's log: the hero finally visits. Weather fair. Captain magnificent, as usual.
+And then Captain Vela, unbowed, said hello. The crowd gasped. Well, Corr gasped. He was reading.
+I was eleven on the Ash Night. My mother strapped me in a glider and threw me off the sea cliffs. I flew over the fire. I've been flying since.
+I came down in a Gildenmark barley field with a broken arm and a story. The arm healed. The story got better.
+Three small sky-ships out of the harbour islands. The smallest fleet in the world. The bravest. Obviously.
+My aunt Alfhild was a skald. She sang that when the cycle breaks, two will come from the water to mend it. I thought it was about me.
+The wind's a horse you can't see. Ride it gently and it'll take you anywhere.
+Captain Vela does not fall. Captain Vela descends rapidly with style.
+Every saga needs a captain. I volunteered.
+My spyglass sees further than anyone's in Runeheim. I've named every star it can find. Most of them after me.
+Wind-kites, sky-sailing, gliders and nerve. That's my whole trade.
+Captain's log: hero looking well. Captain looking better. Morale excellent.
+Sky-ships sing in a strong wind. Hesk says it's the rigging. I say it's applause.
+Never look down. Unless you're steering. Then always look down.
+In the third person, everything sounds braver. Try it. "And then the hero bought a sandwich." See? Epic.
+#bark
+Ahoy!
+Captain on deck!
+Fair winds!
+Ha! Splendid!
+Make way!
+#gossip
+Brask asked me to carry a letter to Miklagard. Forty years of news. It's very heavy. I'll carry it anyway. Captains do.
+Pell approves of my coat. Pell approves of nothing. I've added it to my legend.
+Oswin tells bigger stories than me. Mine are true. That's why I win.
+#stage4
+Captain's log: freed from my tower. Captain was very patient. Captain was very, very patient.
+The passes through the Ember Wall are open. And then Captain Vela said: "Go on, then." And the hero went.
+My sky-ships sail where birds fear to flap. The sky ports are open, hero. Fly if you dare.
+#stage5
+Captain's log: the gods are home. Captain met them. Captain was magnificent. Gods were also fine.
+Alfhild's home. She heard my saga. She said it needs a better ending. Then she said I already wrote one. Then she sang it.
+Hesk's boats sing on the water. Mine sing in the clouds. We've agreed to a duet.
+I carried Brask's letter south. The Emperor's guard sent one back. Brask hasn't stopped saluting since.
+
+@corr
+#talk
+"Ilsa, your light's the brightest light, it shines on ships by day and… night." Hmm. Close.
+Watchman's duty: watch. Also, sometimes, write poems while watching. It's allowed. I checked.
+All quiet on the road. Too quiet for a poem. Need some drama. Not too much drama.
+I joined the gate watch at sixteen. I wanted to be standing at the gate when somebody came back.
+My brother Njal went home ahead of me to fetch the cart. The Ember Wall rose that night. I was on this side. He was on that one.
+"O lily of the lighthouse, white upon the… bog." No. She'll think I'm calling her a frog.
+I've written four hundred poems. Brask has read three. Rolf has read all of them. Aloud. At the bar.
+Love poems are hard. Everything rhymes with "light" except the things you mean.
+The gate's my post, the lighthouse is my muse, and the ink is my enemy.
+Halt! Who goes — oh, it's you. Pass, friend. Want to hear a poem? No? Pass quickly, then.
+I found a rhyme for "lighthouse". "Fight-house". It's not a word. I'm making it one.
+A watchman sees everyone come and go. Mostly go. You always come back. I like that.
+Brask took me in when I was eight. He taught me to stand a watch for nine hours. I use the hours for rhymes.
+#bark
+Halt! …Oh, hello.
+All quiet!
+Rhyme for "harbour"?
+Gate's open!
+Evening!
+#gossip
+Rolf reads my poems at the tavern. With feeling. I've asked him to stop. I haven't asked very firmly.
+Tilda sells me ink "at the poetry rate". It's double. She says it's for the damage.
+Brask cannot bear my poems. He salutes me after each one anyway.
+#stage1
+Travellers on the road again! Someone came back! Not the someone I wanted, but someone!
+#stage2
+The bridge brings strangers. I nod at them. They nod back. Very professional nodding.
+#stage3
+"Your hair is like the mountains — tall, and full of goats." I'm keeping the goats. I like the goats.
+Saw a lantern on the lake last night. It was the lighthouse. It was love. It was me needing sleep.
+#stage4
+"Brave hero, go to Cinderheim, and come back home in good time." That one's for you. It's terrible.
+If you see a stonemason past the wall — tall, laughs like a door slamming — his name is Njal. Tell him I'm still at the gate.
+#stage5
+Njal's home. On the Green. He said, "you waited at the gate the whole time?" I said yes. He said that's the worst poem I ever wrote. Then he hugged me.
+She read my poem! She said it was dreadful! She said yes to supper anyway!
+I've stopped writing about lighthouses. I'm writing about suppers now. Much easier rhymes.
+
+@marta
+#talk
+Turnips, cabbages, onions with opinions! Fresh from the gardens!
+Magni and I ran a flat-bottomed boat up and down the Silverrun. Cheese up, eels down, gossip both ways.
+Two coppers a bunch! One copper if you tell me a good story.
+I judge vegetables like a river pilot judges water. That cabbage is shallow. That one runs deep.
+A cart's just a boat that's given up on water. I gave up on water too, after the Tide.
+The current's always stronger than it looks. Same with prices. Same with people.
+Market's best at dawn. The vegetables are honest before the sun gets to them.
+Carrots for your mount, apples for your pack, onions for your enemies.
+I sold the boat and bought a cart. Haven't looked back. Mostly haven't looked back.
+Prices go up and down like the river used to. I know every eddy.
+You look hungry. Everyone who passes my cart looks hungry. Funny that.
+#bark
+Fresh from the gardens!
+Two coppers!
+Turnips!
+Mind the cart!
+Morning, dear!
+#gossip
+Tob names his vegetables. I refuse to learn the names. We do not discuss it.
+Bram's bridge is adequate. Magni would've said so too. Adequate's high praise from a river woman.
+Oswin says he sailed with Magni and Ulf once, with a hold full of cheese. I tell it differently. My version has more cheese.
+#stage3
+Back on the square with the cart. Feels like the old trading days. Without the river. With more turnips.
+Mountain cheese! Hard as rock and twice as tasty.
+#stage4
+Fire-peppers from the far south. One bite and you'll be fighting the fire lands for heat.
+Take an apple for the road. Apples are good luck. Mine are very good luck.
+#stage5
+Magni's home. He looked at the river and said "it came up through, just like I said". Then he laughed. I'd forgotten his laugh.
+A feast every week! My cart's never been so empty or my purse so full!
+Back on the river one day, maybe. With a cart full of this village's stories.

@@ -1,4 +1,4 @@
-# Character survey — 540 characters, 1191 sheets (830 core), 8269 poses
+# Character survey — 542 characters, 1194 sheets (833 core), 8289 poses
 
 Made by build.mjs from the game data. Kit modules with no animation mapping: none.
 
@@ -8,11 +8,11 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | rider | 22 | 22 | 22 | 176 |
 | monster | 252 | 642 | 398 | 4049 |
 | boss | 97 | 274 | 157 | 2042 |
-| npc | 109 | 147 | 147 | 1176 |
+| npc | 109 | 148 | 148 | 1184 |
 | mount | 11 | 11 | 11 | 88 |
 | familiar | 4 | 4 | 4 | 32 |
 | fairy | 23 | 23 | 23 | 184 |
-| animal | 16 | 16 | 16 | 112 |
+| animal | 18 | 18 | 18 | 124 |
 | vehicle | 4 | 4 | 4 | 28 |
 
 | Id | Name | Group | Facings | Moves it must show | Sheets |
@@ -393,7 +393,7 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | npc_tavern | Rolf the Bartender | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: pour ×4 (Polishes a mug, then pours a frothy ale when you walk up.) | 1 |
 | npc_shop | Tilda the Merchant | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Waves you in and pats the sack of goods.) | 1 |
 | npc_forge | Garrick the Blacksmith | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Strikes the anvil — sparks fly on every blow.) | 1 |
-| npc_guild | Master Oswin | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: read ×4 (Unrolls a scroll and scribbles your next bounty.) | 1 |
+| npc_guild | Master Oswin | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: read ×4 (Unrolls a scroll and scribbles your next bounty.); Move ×4 (walks around the village) | 2 |
 | npc_stables | Hana the Stable Master | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Tips her hat and points you to the horses.) | 1 |
 | npc_armory | Sergeant Brask | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Stamps the spear and salutes.) | 1 |
 | npc_clothing | Pell the Tailor | Village shops | f | Idle ×2; Talk ×2 (when you speak to them); Work: sew ×4 (Snips the air with bright scissors.) | 1 |
@@ -551,6 +551,8 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | animal_swamp_bear | Swamp Bear | Large animals · Wetlands | q | Idle ×2; Move ×4 (wanders, and flees when you come close); Melee attack ×2 (fights back when cornered) | 1 |
 | animal_highland_ram | Highland Ram | Large animals · Highlands | q | Idle ×2; Move ×4 (wanders, and flees when you come close); Melee attack ×2 (fights back when cornered) | 1 |
 | animal_cave_bear | Cave Bear | Large animals · Highlands | q | Idle ×2; Move ×4 (wanders, and flees when you come close); Melee attack ×2 (fights back when cornered) | 1 |
+| animal_sheep | Sheep | Small animals · Grasslands | q | Idle ×2; Move ×4 (wanders, and flees when you come close) | 1 |
+| animal_lamb | Lamb | Small animals · Grasslands | q | Idle ×2; Move ×4 (wanders, and flees when you come close) | 1 |
 | animal_lava_wyrm | Lava Wyrm | Large animals · Ashlands | q | Idle ×2; Move ×4 (wanders, and flees when you come close); Melee attack ×2 (fights back when cornered) | 1 |
 | animal_ash_titan | Ash Titan | Large animals · Ashlands | q | Idle ×2; Move ×4 (wanders, and flees when you come close); Melee attack ×2 (fights back when cornered) | 1 |
 | veh_m_boat | Zoldor (the boy) in the sailing boat | Vehicles | x | Idle ×2; Move ×4 | 1 |

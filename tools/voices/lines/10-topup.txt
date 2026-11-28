@@ -1,0 +1,371 @@
+@oswin
+#append
+#talk
+You came back. Good. I keep a count of who comes back. It's my favourite list.
+Sit. Rest your legs. Tell me one thing that went right today. Just one. That's the whole report.
+Wipe that blade before you sheathe it. A Raven never puts a dirty sword to bed.
+The guild's walls have seen better heroes. Not many. Don't let it go to your head.
+You remind me of me. Fewer scars. More sense. Give it time.
+Eat. Sleep. Train. Repeat. That's all the secret there is. The rest is luck and nerve.
+I've got a scar for every lesson I didn't listen to. Listen to this one: roll.
+The bench outside the guild is mine. Thirty years. The moss knows my shape.
+#stage1
+The first realm's quiet again in places. Quiet is good. Quiet means you did your job.
+Bindstones, eh? Chains on the dead. In my day we'd have had words with whoever did that. Long words. With swords.
+#stage2
+Fernheim! My Ravens crossed the marsh once on a raft made of shields. It sank. We walked. Don't tell anyone.
+#stage3
+The Scar. We camped on its lip once. Ulf dropped his helmet in. We listened for it to land. We're still listening.
+#stage4
+The fire lands. I won't tell you a story about them. I'll tell you to come back. That's the whole story.
+I sharpened your old practice sword today. Don't know why. Old men sharpen things when they can't sleep.
+#stage5
+The Ravens are home. On the Green, loud as ever. Ulf asked if I'd kept his seat. I had. Twenty-eight years.
+Little ones in the guild asking for swords. I give them wooden ones. And the troll story. The troll's the size of a mountain now.
+I've retired. Third time this year. The bench keeps calling me back.
+I'm proud of you. There. I said it. Don't make me say it again, it's bad for my reputation.
+@twin
+#talk
+I've reorganised the library. By colour. No — by smell. Old books smell like secrets.
+You're the brave one and I'm the clever one. Some days I'd like to swap. Most days I'd like you to come home in one piece.
+I made a list of everything that could go wrong out there. Then I burned it. Then I made another one. Don't ask.
+Hana says we were both born kicking. I stopped kicking when I learned to read. You never stopped.
+There's a rune on the waystone that doesn't match the others. I've drawn it eleven times. It's not my handwriting that's wrong.
+I tried to lift your sword once. It's heavy. How do you swing it all day? Don't answer. You'll just show off.
+I've been sleeping in the library. The books don't snore. Unlike some people.
+#stage1
+Every spirit you free makes a mark on my map. Little blue dots. They're making a shape. I don't know what shape yet.
+#stage2
+The marsh spirits remember a skald called Vigdis. She wrote a saga with a missing verse. I want that verse more than I want breakfast.
+#stage3
+I've pinned every bindstone, every spirit, every line. The shape's nearly done. I'm afraid of finishing it.
+#stage4
+I found the verse. Vigdis's missing verse. It's a word. An old word. I'll tell you when you need it. Not before.
+I've packed you a bag. Bandages, a map I corrected, and a note. Don't read the note until you need it.
+#stage5
+I've finished the saga. Nine hundred pages. You're in every one. I'm in most of them. The goat's in three.
+Pip asked me why we came out of the lake. I said, so we could go into the sky. Pip asked why. I'm still working on that one.
+@garrick
+#talk
+Every hammer blow's a word. Most of mine are swearing.
+Rust is just neglect you can see. Oil your gear.
+I've no patience for fancy hilts. A hilt's for holding. Hold it.
+#stage2
+Fernheim swords bend if you look at them sideways. Don't look at them sideways.
+#stage3
+My wife was a cooper. She said a good barrel and a good blade both need a true hoop. I think about that every day.
+#stage5
+Ingrid's home. She looked at my forge and said "you never could keep a tidy bench". I'll never tidy it now. Not ever.
+@brask
+#talk
+Miklagard has a wall so long it takes a day to walk. Our wall takes four minutes. I have walked it ten thousand times.
+Shine your boots and the world shines back. Mostly at your boots.
+#stage1
+Ha! The militia has finally mustered! It was you. You are the militia.
+#stage3
+Corr has written a poem about my armour. It rhymes "breastplate" with "best state". I am deeply moved and deeply ashamed.
+#stage4
+I have put on the red cloak. Just to look. Pell nearly fainted. Then I put it back. Not yet.
+@mira
+#talk
+A lever long enough and a place to stand, and I'll move anything. Mostly I move my own thumb. Ow.
+I learned to swim in a sluice. Not on purpose. Great way to learn.
+My father carried me down the mountain on his back. I was three. I remember the sound of the stone breaking. That's why I fix things.
+#stage3
+Bram says my lift's "adequate". Bram's never said anything nicer. I've had it painted on the cage.
+The lift's foot is on the low side of the Scar. Tab at the cage and up you go. Mind your fingers. And your mount's fingers.
+#stage4
+Four trays, four realms, four Heartglasses. Then whatever you make out of all of them. I can't wait to see it.
+#stage5
+I'm teaching Joreid to build things. He's seven forever but he's very fast.
+Pip asked me why gears turn. I said "because they want to". Pip accepted it. I think I've broken Pip.
+@dunn
+#talk
+The Book has an index. The index has an index. Volume three is mostly index.
+I don't laugh. Dwarves don't laugh. I make a low noise in my chest that sounds like laughing. It isn't.
+You've got good hands. Wasted on swords. You'd make a fair smith in a hundred years.
+#stage4
+The iron bridge took me nine days. A human would take nine months. A Bram would take nine years and be insufferable about it.
+Mira asked me to teach her quenching. I've added her to the good column. Tentatively. In pencil.
+#stage5
+Garrick and I opened a forge together for the new hamlets. Ploughs, hinges, pots. No chains. No grudges. Well. Small grudges.
+The hum in the deep stone is back. I went down and listened for a day. It sounds like the mountain breathing out.
+@vela
+#talk
+Captain's log: rain again. Captain unbothered. Captain's hair magnificent regardless.
+I've crashed eleven gliders. Each crash was an advanced landing technique I invented on the spot.
+A sky-ship's sail is like a lung. Fill it wrong and it coughs you into a cloud.
+The trick to flying is believing you won't fall. The trick to landing is remembering you will.
+Captain Vela recommends you never fight a storm. Captain Vela recommends you dance with it, and steer.
+#stage4
+The sky docks, I'm calling them. Defend them, and my ships will carry you between them. A captain's promise.
+Captain's log: the hero crossed the Ember Wall. Captain wept. Captain claims it was smoke.
+#stage5
+The ports are busy! Sky-ships loading cheese, honey and Pip, who keeps stowing away. Pip asks why we fly. Because we can, Pip.
+Alfhild sings my saga every night now. Third person and everything. Family tradition.
+I'm going to fly to the top of the Tree. Odin says no. Captain Vela says "watch me".
+@solveig
+#talk
+Hold this shard to your ear. Quietly. …There. Did you hear? A kitchen. A fire. Someone laughing.
+I sing to the glass in the old way, the joik way. Not a song about a thing — the song of the thing.
+Glass is sand that has been through fire and decided to be clear. I admire it.
+Oddny's urns never cooled. I couldn't understand it then. I understand it now. I wish I didn't.
+The furnace must breathe slowly. Like sleep. Like the tide.
+I hear the sea in every pane. Glerhavn's sea. It is still in there.
+Some shards sing the same note. Those come from the same family. I set them side by side in the lattice. They like it.
+#shop
+Bring them to me as you find them. One or six, it doesn't matter. Each one rests better here than in your pack.
+#stage1
+A Gildenmark shard. It sings of hay and bees and a kitchen door left open. Five more like it, and I can weave them.
+#stage2
+Glerhavn's voices are in the marsh shards. I know some of them. I am singing back.
+#stage3
+Mira's trays will hold my lattices in the forge. We argue about temperatures. She is wrong by a little. I am wrong by a little too. Together we are right.
+#stage4
+The forge is where the lattice becomes Heartglass. The fire that made the chains will unmake them. Glass understands this. Glass was made in fire too.
+#stage5
+Every window in the Glimmerhall is singing. All day. People come and sit. Nobody speaks. Everyone listens.
+@coral
+#talk
+Every boat I own is painted black. Not for smuggling. For style. Mostly for smuggling.
+Quill's tried to buy my coves for twenty years. I've tried to sell him his own harbour twice. We're even.
+Cheese, medicine, letters, metal. Thirty years, four realms, one little boat at a time.
+Ask me no questions, I'll tell you no lies. Ask me lots of questions, I'll tell you very entertaining lies.
+The sea's the only road that never shut. Rough, wet, dangerous, and always open.
+#shop
+Need passage, supplies, or a metal Mira can't find? I've got all three. And a goat, if you're interested.
+#stage1
+The roads are open, so my night crossings are losing their thrill. I'll miss the thrill. I won't miss the guards.
+#stage3
+Mira's paying top silver for rime-steel. I've raised the price. Then I lowered it. She looked at me. Mira has a look.
+#stage5
+I've a legal licence now. Quill wrote it out. It's framed. It's very boring. I'm very proud of it.
+@quill
+#talk
+Every rock's a cornerstone if you squint and believe.
+@mael
+#talk
+Hold still. This won't hurt. That was a lie. It'll hurt. It'll also heal.
+Clean hands, clean water, clean bandages, and a cheerful voice. In that order.
+The well water's the best medicine on the isles. It's cold, it's clean, and Quill can't charge for it.
+@holt
+#talk
+The best hide is the one nobody finds. I've got one nobody's ever found. Not even me, some days.
+Moss grows on the north side. Mostly. Trust it. Then check twice.
+Torvi said the trees whispered a name, a name like a sun going out. I didn't listen then. I listen to everything now.
+Carry a whistle. Not for music. For being found.
+#stage2
+The marsh trees are whispering again. I'm not going near them. Torvi would've.
+#stage3
+Coral's coves are quiet this season. Too quiet. I've doubled the watch. The watch is me. Twice.
+#stage4
+Fire lands. No trees. Nowhere to hide. Worst place in the world. Be careful. Be quick. Be home.
+@pia
+#talk
+I can walk on my hands for a hundred steps! Ninety-nine! Ninety — oof.
+Sir the bear could dance a jig. I can too! Not as well. He had more legs.
+Somersault, roll, flip, landing! The landing's the hard bit. The landing's always the hard bit.
+Want to learn the troupe's secret greeting? It's a handstand! Do it! Do it! …You're upside-down-bad at it! It's great!
+I practise the parts for the whole troupe. When I do the bear part I'm very growly.
+#stage1
+Rolling saves lives! You rolled out of the way of that wolf! I saw! I was in a tree! Long story!
+#stage3
+I did a cartwheel on the lift! Mira screamed! It was the good kind of scream! Probably!
+#stage4
+I've packed you a juggling pin. For luck. Throw it at something if you get scared. It works on Oswin.
+#stage5
+The Fair-Folk are home! All of them! Sir the bear too! He's a spirit bear now! He still dances!
+@odin
+#talk
+Do not trust a god who never laughs. Do not trust one who never stops, either. I am working on the middle.
+@freya
+#talk
+Love is a field you plant every spring. You don't get to skip a year.
+Grief and joy are sisters. They hold hands. Let them.
+Come and see the orchard! Everything's in blossom! Even the old dead apple tree. Especially the old dead apple tree.
+@runa
+#talk
+Sit by the stone with me a while. It's warmer than it looks. It remembers being loved.
+The old lore says the dead walk home up the Tree. I'm in no hurry. I'll walk slowly. Very slowly.
+Eighty-eight years old and I've never once lost at hnefatafl to anyone who wasn't cheating. I count my own cheating separately.
+Children used to play on this Green. Twenty-eight years of quiet. I want it noisy again before I go.
+#stage1
+The Runestone was warm this morning. I put my hand on it and it hummed. First time in years.
+@nell
+#talk
+Mending a net is like mending a heart. Small knots, patience, and a lot of muttering.
+That pike I caught last week? Bigger than a boat. Bigger than two boats. It apologised and swam off.
+I tell every story big but one. You know the one.
+Sixty years of dawns on this pier. Every one's different. Every one's worth getting up for.
+Bait's the secret. Mine's a secret too. Don't ask. It's mostly cheese.
+#stage2
+Eels coming up from the marsh again. Whistling ones? Not yet. I live in hope.
+#stage4
+I've kept a spot on the pier for you. When you're back, we'll fish. You'll catch nothing. I'll catch a whale. Deal.
+@corr
+#talk
+A good watch is a quiet watch. A quiet watch is a poem waiting to happen.
+I've counted every star from this gate. Four thousand and eleven. Ilsa has seen them all from the point. I wonder which ones she likes.
+Rhymes for Ilsa: tinsel, pencil, wise owl. None of them work. I keep trying.
+Brask says a watchman should never sit down. I write standing up. My knees have filed a complaint.
+I wait at the gate because one day someone will come back. Today it was you. That's something.
+#stage2
+"O bridge so strong, O road so long, O lighthouse… wrong." I'll fix it tomorrow.
+#stage3
+I sent a poem up the hill. By goat. The goat ate it. I've taken it as a sign. A goat-shaped sign.
+#stage4
+Brask says the wall is coming down. I've written a poem about it. About Njal. I won't read it. It's the only good one.
+#stage5
+I walked up the hill. With a poem. She opened the door before I knocked. She'd been waiting twenty years, she said. I'd been waiting twenty-eight.
+@marta
+#talk
+The Silverrun used to sing at the Gildenmark ford. Every boatwoman knew the song. I still hum it at the cart.
+Magni built the dikes higher every year. "If it ever comes," he said, "it'll come up through." It came up through.
+Fresh cheese up the river, fresh eels down, gossip both ways. Now it's turnips and gossip. The gossip's the same.
+I can tell a cabbage's mood by its leaves. That one's sulking. Half price.
+Apples, plums, pears and a sermon on ripeness. Free sermon.
+A good trader knows her water. A great trader knows her customers. You, for instance, always buy apples.
+Don't squeeze the plums. I can see you thinking about it.
+Every coin I take goes into a jar. The jar's for a boat. One day. When the river's kind again.
+#stage3
+Mountain folk drive a hard bargain. I drive a harder one. We get on famously.
+I was first across Bram's bridge with a cart. Did I tell you? I tell everyone. Adequate bridge.
+#stage4
+The carts from the west have stopped. Too hot, they say. I've got water by the barrel. Buy some. You'll need it.
+#stage5
+The river's kind again. I've bought a boat. Flat-bottomed, like the old one. Magni helped me tar her. Spirits make good tar-hands.
+@tob
+#talk
+That's Ingrid the onion. Very strong personality. Makes everyone cry.
+I talk to the fields every morning. They don't talk back. They grow. That's their answer.
+A row of beans is a row of promises. Keep them watered and they keep their word.
+My knees and my turnips both come up crooked. We're a matched set.
+#stage2
+Fernheim beans! I've planted a row. They're already taller than Sigurd. He's taking it well.
+#stage4
+The fields are dry this season. I've carried water from the lake every morning. The cabbages have noticed. They're very grateful.
+@greta
+#talk
+Red sky at dawn means rain by noon. Red sky at night means Oswin's cooking.
+A cat on the mill steps means visitors. Two cats means trouble. Three cats means Hana's lost her cats again.
+Flour, wind, luck. That's milling. Two of them you can't control. I spit at the third.
+The sails are the mill's hands. The stones are its teeth. The wind is its breath. I'm its nag.
+If your ears itch, someone's talking about you. If your nose itches, the wind's changing. Mine's itching now.
+The millstones are older than the village. They've ground every grain since. They have opinions.
+#stage2
+The Fernheim folk crossing the bridge bring water-mill talk. I've told them all. Wind. Trust the wind.
+#stage3
+A Cragland wind blew the mill door open this morning. North-east. Means a visitor with good news. Was it you? It was you.
+#stage4
+I've stopped spitting west. Too much smoke over there. Spitting won't help. Coming home will.
+@hesk
+#talk
+Every plank has a note. Every boat's a song. Every bad boat's a song you'd rather not hear.
+I won't launch a boat that sings off-key. The lake deserves better. So do the fish.
+I've built more boats than anyone on Mirror Lake. I've torn down nearly as many. The lake's very picky.
+A keel is the boat's spine. Get it right and the boat stands tall in any weather.
+Tar's sticky, wood's stubborn, rope's moody. Boats are a family argument.
+Some nights I sit in the boathouse and just listen. The new hulls tune themselves in the dark.
+Bodil carved little ships on every rock up in the peaks. Ships for a sea she'd never reach. She'd be glad you're going so far.
+#stage1
+A Gildenmark oak came down the road on a cart today. It's a cello. I'll make it a boat.
+#stage3
+The mountain pines up there sing like Bodil did. High and sure.
+#stage4
+I've built a little boat for the fire lake. Don't laugh. Iron hull. Sings like a bell. Probably melts.
+@fenwick
+#talk
+I light the lamps at dusk. The dark arrives anyway. We have an arrangement. It wins; I keep trying.
+My wife used to say I was the cheerful one. I don't remember that. I'm told it was unbearable.
+A lamp-pole is long because the dark is tall.
+There are two hundred and twelve lamps in this village. I've named none of them. Naming things is for Tob.
+Rain puts out three lamps a night. I relight them. The rain wins. I relight them again.
+You walk the wild lands; I walk the lamp-posts. We both come home tired.
+Dusk is the honest hour. Everyone stops pretending the day was good.
+Don't thank me for the lamps. Thank the oil. And the wick. And my stubbornness.
+#stage4
+They say there's a forge past the wall that eats light. Typical. Something always eats the light.
+The lamps burn brighter this season. I don't know why. I don't like not knowing why.
+#stage5
+Odin asked me if I believed in the gods. I said I believe in the dark. He laughed. We get on famously.
+My wife's home. She said "you've let yourself go, Fenwick". I said "the lamps are lit". She said "they always were".
+@ilsa
+#talk
+The point is cold in the mornings and warm in the evenings. Like most people.
+I've lit this lamp every night since I was fourteen. The flame and I understand each other.
+The lake reflects the stars so well that sometimes I can't tell which way is up. I like that.
+Some nights I sing to the water. It doesn't sing back. It doesn't need to.
+I used to count the ships that didn't come. I stopped at ten thousand. It seemed rude to keep going.
+A lighthouse keeper's job is to stay. I'm very good at staying.
+On still nights I've seen a second Green in the water. Lights where there were none. I wrote it down. I never told.
+Fenwick lights the village; I light the lake. Between us, the dark has to be very determined.
+I like the hour just before dawn. Everything's waiting. Nothing's decided yet.
+The sea-chest's nearly full. Twenty-eight years of poems. Maybe I'll read one to you. Maybe.
+Corr walks past every evening. Twenty years. One day he'll come up the hill.
+Fog is just the lake being shy.
+#bark
+The lamp's trimmed.
+Mind the rocks.
+Lovely night.
+#stage5
+I read him one of my poems. Just one. He cried. He said it was dreadful. He's a terrible liar.
+Nell and I watch the lake from either end now. We wave. It's become a tradition.
+@pip
+#talk
+Why do fish swim? Why don't they walk? Why don't they want to?
+Why is Bramble named Bramble? Why isn't he named Horse?
+Why do we sleep? Why do we wake up? Why can't I stay up like Fenwick?
+Why does Tilda say "you" instead of my name? Why does she give me a sweet anyway?
+Why does the Runestone hum? Why does it only hum for you?
+Why is Oswin's bench his? Why can't I sit on it? Why does he let me anyway?
+Why do the boats sing? Hesk says they do. Why can't I hear it? …Oh. Oh! I can!
+Why do grown-ups cry at happy things? Why do I?
+Why is Wren braver than me? Why are you braver than everyone? Why?
+Why don't monsters come any more? Where did they go? Why there?
+Why do you keep looking at the sky? What's up there? Why?
+Why does Benno make so many puns? Why do they make Rolf groan? Why is groaning funny?
+#stage5
+Why did the gods come down? Why did they stay? Why do they eat so much cake?
+@wren
+#talk
+I've mapped every road around the market. Next week: every road around everything.
+The windmill's the second tallest thing I've climbed. The tallest is a secret. It's the lighthouse. Don't tell Ilsa.
+I'm going to fight a troll. A small one. To start.
+I've got rope, a lantern, a map and an apple. That's an expedition kit. That's everything.
+Holt says always know two ways out. I always know three. Up, down and run.
+When I grow up I'm going to be exactly as brave as you. Plus a bit.
+I raced Pia round the Green. She cartwheeled the whole way. She still won. I'm practising cartwheels.
+Every day I go a little further. Today I went past the windmill. Tomorrow, past the stables.
+Oswin says I swing a wooden sword like a Raven. I don't know what that means. It sounds good.
+I've named my sword. It's called Further.
+Marta lets me sit on the cart and pretend it's a boat. I steer it to the end of the world. Then she sells a turnip.
+#stage5
+Vela's taking me up in a sky-ship next spring. She promised. Captains keep promises.
+@corr
+#talk
+Ink on my fingers, ink on my sleeve, ink on the gate. Brask says I'm a menace to timber.
+@marta
+#talk
+I priced a cabbage at a copper and a half. Nobody's got half a copper. That's the joke. Nobody laughs.
+Sit on the cart a moment. It's the closest thing to a boat on this square.
+@fenwick
+#talk
+Some nights the wind blows a lamp out just as I turn away. I think it waits for me to turn. Petty, the wind.
+Oil for tonight, oil for tomorrow, oil for the night after. Hope is just a well-stocked shed.
+@wren
+#talk
+I tried to dig to the other side of the world behind the mill. I got as far as a worm. The worm was very surprised.
+@iva
+#talk
+A ring is a promise you can see. Choose the stone carefully. Promises are heavy.
+@hana
+#talk
+Ketil could call a goat down off a cliff with one whistle. I can't. I just wait. Goats come to waiting.
+The stables smell of hay, horse and honesty. Best smell in the village.
+Don't walk behind a horse. Don't walk behind Bramble especially. Bramble kicks for fun.
+A horse knows a liar. Bramble bit three of them last year. He was right every time.
+Ride light, ride straight, and say thank you when you get off.
+@pell
+#talk
+Every stitch is an apology to the cloth for what you'll do to it.
+I keep Asa's shears in velvet. They cut like they're thinking. I still can't match her hem.
