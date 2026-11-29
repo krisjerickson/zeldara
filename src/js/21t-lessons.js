@@ -45,7 +45,7 @@ var ZLES={ on:true, NAME:'Master Oswin', ID:'npc_guild',
    ['crafts','The forge, the jeweler, the apothecary','Tab at the keeper',0,'the first of them you walk into','The blacksmith forges weapons up a tree of tiers — more opens as the realms open. The jeweler sets gems. The apothecary sells potions and works staffs up to the Sovereign staff.'],
    ['ward','Bosses ward off spells from afar','—',1,'your first boss','Bosses shrug off much of what you cast from far away. Fight them close.'],
    ['sky','Sky ports','Tab at the sky port',0,'your first sky port','Captain Vela\'s sky ports send you up to defend a city in the clouds, wave after wave. Win and the port\'s flying mount is yours.'],
-   ['forges','The forges','? Rules on the heat bar',1,'the forges rising','Four forges rise off the coasts, each opening the next. Heat climbs as you go down — cool it at the troughs. At each forge\'s hearth, the realm\'s lattice in its tray becomes its Heartglass.'],
+   ['forges','The forges','? Rules on the heat bar',1,'the forges rising','A realm\'s forge rises off its coast once its tower and dungeon bosses fall — four in all, each opening the next. Heat climbs as you go down — cool it at the troughs. At each forge\'s hearth, the realm\'s lattice in its tray becomes its Heartglass.'],
    ['hearth','The great hearth','—',1,'your first forge won','At Muspelheim\'s great hearth you will need the Sovereign staff from the apothecary — six thousand gold, start saving — and all four Heartglasses. Together they make the Lodestar.'],
    ['godsbane','Godsbane','V — touch: ✦',1,'your twin finds the word','V speaks Godsbane through the Lodestar. Only it can break what the golden mask made.'],
    ['asgard','The Bifröst and Asgard','Tab at the notch',1,'Asgard coming down','Asgard rests on the lake now. The Lodestar fits the notch at the end of the pier — once it knows its word.'],
@@ -126,7 +126,7 @@ var ZLES={ on:true, NAME:'Master Oswin', ID:'npc_guild',
       case 'spell': return !!(ps.equip&&ps.equip.spell);
       case 'mount': return (ps.ownedMounts||[]).length>0;
       case 'mira': return typeof ZMIRA!=='undefined'&&ZMIRA.open(ps);
-      case 'forges': return typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps);
+      case 'forges': return typeof ZFR146!=='undefined'&&ZFR146.on?ZFR146.any(ps):(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps));
       case 'hearth': return (ps.forgesDone||[]).length>=1;
       case 'godsbane': return !!ps.godsbane;
       case 'asgard': return !!ps.asgardDown;

@@ -54,7 +54,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('All six multi-arena bosses have their fleeing frames (%s)' % ch, all(x[1] for x in ch), ch)
     # respawn by progress: a site finished brings back a share of the realm's slain, as groups
     rs = g.js("""(()=>{ var ws=%s; var L=(ws.worldMonsters||[]).filter(m=>(m.section===1)&&!m.alpha&&m.cont&&m.cont.scene).slice(0,20); L.forEach(m=>{ m.dead=true; }); var before=L.filter(m=>m.dead).length;
-        ZRESP146.world(ws,['s1_tower']); var back=L.filter(m=>!m.dead).length; L.forEach(m=>{ if(m.dead)ZRESP146.revive(ws,m); }); return {before:before, back:back}; })()""" % WS)
+        ZRESP146.world(ws,['s1_b_elven_library']); var back=L.filter(m=>!m.dead).length; L.forEach(m=>{ if(m.dead)ZRESP146.revive(ws,m); }); return {before:before, back:back}; })()""" % WS)
     check('Finishing a Gildenmark site brings back about a quarter of its slain (%s)' % rs, rs['before'] >= 8 and 0 < rs['back'] <= rs['before'] * 0.4, rs)
     el = g.js("""(()=>{ var out={sites:{},camps:{}}; var rng={next:Math.random};
         var share=function(q,seg,th){ var w=ZELT146.weight(th,q,seg), a=0, b=0, N=3000; for(var i=0;i<N;i++){ var R=monPick(rng,q,seg,w).R, E=ZELT146.els(R); if(E.indexOf(th[0])>=0)a++; else if(E.indexOf(th[1])>=0)b++; } return [Math.round(a/N*100),Math.round((a+b)/N*100)]; };
@@ -64,6 +64,11 @@ with game(painted=True, w=1280, h=720) as g:
     allv = list(el['sites'].values()) + list(el['camps'].values())
     avg = sum(v[1] for v in allv) / len(allv)
     check('Camps and sites lean to their elements: about half to two thirds themed on average, none all one element (avg %d%%, max %d%%, min %d%%)' % (avg, max(v[1] for v in allv), min(v[1] for v in allv)), 48 <= avg <= 68 and max(v[1] for v in allv) <= 82, el)
+    fr = g.js("""(()=>{ var ws=%s, ps=ws.playerState; ps.completedQuests=(ps.completedQuests||[]).concat(['s1_tower','s1_dungeon']); ws._zfrLock=false; _openOverlays().forEach(function(k){ var el=document.getElementById(k)||document.querySelector('.'+k); if(el)el.style.display='none'; }); try{ FairyTalk.close(); FairyTalk.show=function(){}; if(ZSPIRIT)ZSPIRIT.talk=function(){}; }catch(e){} if(game.scene.isActive('Building'))game.scene.stop('Building'); game.scene.wake('World'); game.scene.resume('World'); return _openOverlays(); })()""" % WS); g.wait(9000)
+    fr = g.js("""(()=>{ var ws=%s, ps=ws.playerState, ids=(ws.wd.sites||[]).filter(s=>/^volcano/.test(s.id)).map(s=>s.id); var N=ZQMAP.next(ws); return {ids:ids, next:N&&N.t, follow:!!ws.cameras.main._follow, carved:Object.keys(ws.wd._volcCarvedIds||{}), dbg:{risen:ZFR146.ids(ps), calm:ZFR146.calm(ws), busy:ZFR146._busy, have:ws.wd._volcIds, ov:_openOverlays(), paused:ws.sys.isPaused(), active:ws.sys.isActive(), so:!!ws.siteObjs, seen:ps._forgeSeen, lock:ws._zfrLock}}; })()""" % WS)
+    check('One forge per realm: the Ember Forge rises after the Gildenmark bosses, alone, and is next on the path (%s)' % fr, fr['ids'] == ['volcano_n'] and 'Ember Forge' in (fr['next'] or '') and fr['follow'] and fr['carved'] == ['volcano_n'], fr)
+    hl = g.js("""(()=>{ var ps=%s.playerState; var all=Object.keys(ZECO.RELIC||ZECO.relics()).filter(id=>ITEMS[id]).slice(0,8); all.forEach(id=>ps.inventory.push(id)); var T=ZHOME2.shown(ps); return T.map(L=>L.length); })()""" % WS)
+    check('Your artifacts stand on the hall tables by themselves, six to a table (%s)' % hl, hl[0] == 6 and hl[1] >= 2, hl)
     E = [x for x in g.errs if 'Failed to load resource' not in x and 'decode audio' not in x and 'test fault' not in x and 'frame fault' not in x]
     check('No game errors', not E, E[:3])
 print('%d/%d passed' % (sum(res), len(res)))

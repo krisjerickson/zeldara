@@ -91,7 +91,12 @@ ZVIT.geo=function(id){ if(ZVIT._geo[id]!==undefined)return ZVIT._geo[id]; var u=
       var mid=Math.round((best.a+best.b)/2), l=cx, r2=cx; while(l>x0&&A(l-1,mid)<40)l--; while(r2<x1&&A(r2+1,mid)<40)r2++;
       var sock=run.filter(function(r){ return r.a>best.b+4; }).sort(function(a,b){ return (b.b-b.a)-(a.b-a.a); })[0];
       var bw=x1-x0, bh=y1-y0, f=function(v,o,s){ return (v-o)/s; };
-      ZVIT._geo[id]={u:u,ar:bw/bh,crop:[x0/W,y0/H,bw/W,bh/H],slot:[f(l,x0,bw),f(best.a,y0,bh),f(r2+1,x0,bw),f(best.b+1,y0,bh)],sock:sock?[0.5,f((sock.a+sock.b)/2,y0,bh),f(sock.b-sock.a,y0,bh)]:[0.5,0.93,0.07],plaque:[0.5,f(y0+(best.a-y0)/2,y0,bh)]};
+      /* round 146 (Kris: the numbers must not sit on the carving): the plaque is the widest solid band above the slot, not the halfway point — a
+         pointed or gem-capped top no longer pulls the numbers up onto the spire */
+      var wid=function(j){ var n=0; for(var i=x0;i<=x1;i+=2)if(A(i,j)>40)n++; return n; }, WS=[], mw=0; for(var j3=y0;j3<best.a;j3++){ var w3=wid(j3); WS.push(w3); if(w3>mw)mw=w3; }
+      var pb=null, pc=null; WS.forEach(function(w3,k){ if(w3>=mw*0.8){ if(!pc)pc={a:k,b:k}; else pc.b=k; } else if(pc){ if(!pb||pc.b-pc.a>pb.b-pb.a)pb=pc; pc=null; } }); if(pc&&(!pb||pc.b-pc.a>pb.b-pb.a))pb=pc;
+      var plq=pb?y0+(pb.a+pb.b)/2:y0+(best.a-y0)/2;
+      ZVIT._geo[id]={u:u,ar:bw/bh,crop:[x0/W,y0/H,bw/W,bh/H],slot:[f(l,x0,bw),f(best.a,y0,bh),f(r2+1,x0,bw),f(best.b+1,y0,bh)],sock:sock?[0.5,f((sock.a+sock.b)/2,y0,bh),f(sock.b-sock.a,y0,bh)]:[0.5,0.93,0.07],plaque:[0.5,f(plq,y0,bh)]};
       if(ZVIT._tick)ZVIT._tick(); }catch(e){ ZVIT._geo[id]=false; } };
   im.src=u; return null; };
 ZVIT.paintGauge=function(v,id){ var G=ZVIT.geo('gauge_'+id); if(!G)return false; v.className='zvs-pt'; var H=parseFloat(v.style.height)||400, h=H-24, w=h*G.ar;

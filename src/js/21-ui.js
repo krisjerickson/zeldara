@@ -54,7 +54,7 @@ function renderQuestList(unlockedSections,completed,active,scene){
   // Volcano Lord chain (global) — pinned at top once unlocked
   var psRef=scene&&scene.playerState;
   if(psRef&&typeof ZROLL!=='undefined')h+=ZROLL.questHTML(psRef);      // round 45: the early roll quest
-  if(psRef && _finalQuestUnlocked(psRef)){
+  if(psRef && (typeof ZFR146!=='undefined'&&ZFR146.on?ZFR146.any(psRef):_finalQuestUnlocked(psRef))){      /* round 146: from the first forge to rise */
     var keysHeld=_volcanoKeysHeld(psRef);
     var keysDone=keysHeld>=4;
     var bossDone=psRef.completedQuests&&psRef.completedQuests.includes('volcano_lord');

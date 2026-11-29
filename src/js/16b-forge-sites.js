@@ -160,7 +160,7 @@ setTimeout(function(){
   var rs=D._spawnRosterMonster; D._spawnRosterMonster=function(mx,my){ var F=ZFORGE.of(this); if(!F||!ZFORGE.MONS[F.k])return rs.apply(this,arguments);
     var r=Math.random(), own=ZFORGE.MONS[F.k], all=[].concat.apply([],Object.keys(ZFORGE.MONS).map(function(k){ return ZFORGE.MONS[k]; })), id=null;
     if(r<0.55||this.floor===0)id=own[Math.floor(Math.random()*own.length)]; else if(r<0.75)id=all[Math.floor(Math.random()*all.length)];
-    if(!id||!MON_BY_ID[id])return rs.apply(this,arguments); var mon=MX.spawn(this,id,mx,my,{q:4}); if(mon){ mon.isBoss=false; mon.maxHp=Math.round(mon.maxHp*1.35); mon.hp=mon.maxHp; if(mon._hp!==undefined)mon._hp=mon.maxHp; this.monsters.push(mon); } return mon; };
+    if(!id||!MON_BY_ID[id])return rs.apply(this,arguments); var mon=MX.spawn(this,id,mx,my,{q:(typeof ZFR146!=='undefined'&&ZFR146.on&&F.q)?F.q:4});      /* round 146: a forge at its realm's level */ if(mon){ mon.isBoss=false; mon.maxHp=Math.round(mon.maxHp*1.35); mon.hp=mon.maxHp; if(mon._hp!==undefined)mon._hp=mon.maxHp; this.monsters.push(mon); } return mon; };
 },0);
 
 // ── the journal: each open forge — its spirits freed, its Heartglass, its key ──

@@ -62,7 +62,12 @@ var ZScn={
   // a depth-sorted object in a map model (07-site-art addSprite): its own canvas, bottom centre at (cx, footY); a soft shadow under it
   // Sizes go in steps of 6 % and the finished canvas is kept (the last 260): a forest of the same tree is one picture in memory and in the chunk's atlas, not one per tree.
   _sc:{}, _scq:[],
-  sprite:function(m,id,cx,footY,h,o){ if(!ZScn.has(id)||typeof addSprite!=='function')return false; o=o||{}; var it=ZScn.META.items[id], q;
+  /* round 146 (Kris ✓ doc 105 §5, scenery variety): a piece with painted varieties (<id>_x2 … <id>_x6) shows one of them, chosen by a stable hash
+     of its spot, so the world does not shimmer from one visit to the next; the first variety is the piece itself. */
+  _V:null, VARY:true,
+  vary:function(id,x,y){ if(!ZScn.VARY||!ZScn.META||!ZScn.META.items)return id; var V=ZScn._V; if(!V||V._n!==Object.keys(ZScn.META.items).length){ V={}; Object.keys(ZScn.META.items).forEach(function(k){ var m=/^(.+)_x(\d)$/.exec(k); if(m)(V[m[1]]||(V[m[1]]=[])).push(k); }); V._n=Object.keys(ZScn.META.items).length; ZScn._V=V; }
+    var L=V[id]; if(!L)return id; L=L.filter(ZScn.has); if(!L.length)return id; var h=(Math.imul(Math.floor(x)|0,73856093)^Math.imul(Math.floor(y)|0,19349663))>>>0, k=h%(L.length+1); return k?L[k-1]:id; },
+  sprite:function(m,id,cx,footY,h,o){ id=ZScn.vary(id,cx,footY); if(!ZScn.has(id)||typeof addSprite!=='function')return false; o=o||{}; var it=ZScn.META.items[id], q;
     if(o.w){ q=it[3]*it[7]*0.06; o=Object.assign({},o,{w:Math.max(q,Math.round(o.w/q)*q)}); } else if(h){ q=it[4]*it[7]*0.06; h=Math.max(q,Math.round(h/q)*q); }
     var Z=ZScn.size(id,h,o), half=Math.ceil(Math.max(Z.ax,Z.w-Z.ax))+3, W=half*2, H=Math.ceil(Z.ay)+5, RS=ZScn.RES;
     var key=id+'|'+Math.round(Z.w*8)+'|'+Math.round(Z.h*8)+'|'+(o.shadow===false?'n':(o.shw||0)+'/'+(o.sha||0))+'|'+(o.alpha===undefined?'':o.alpha), c=ZScn._sc[key];
@@ -95,7 +100,7 @@ var ZScn={
       var t=scene.textures.addCanvas(key,c); try{ t.setFilter(Phaser.Textures.FilterMode.LINEAR); }catch(e){} }
     return {key:key,w:Z.w,h:Z.h,scale:1/RS}; },
   // a painted object as a scene image standing on (x, footY); mult scales its designed size (ZScn.K for objects, ZScn.KB for buildings); null when the picture is not there
-  image:function(scene,id,x,footY,mult,depth,o){ if(!ZScn.has(id))return null; var t=ZScn.texture(scene,id,ZScn.size(id,0).h*(mult||1),o); if(!t)return null; var im=scene.add.image(x,footY+5,t.key).setOrigin(0.5,1).setScale(t.scale); im._zh=t.h; im._zw=t.w; if(depth!==undefined)im.setDepth(depth); return im; },
+  image:function(scene,id,x,footY,mult,depth,o){ id=ZScn.vary(id,x,footY); if(!ZScn.has(id))return null; var t=ZScn.texture(scene,id,ZScn.size(id,0).h*(mult||1),o); if(!t)return null; var im=scene.add.image(x,footY+5,t.key).setOrigin(0.5,1).setScale(t.scale); im._zh=t.h; im._zw=t.w; if(depth!==undefined)im.setDepth(depth); return im; },
   // a repeating ground texture, one repeat = px world pixels (default 128); cached per id + size
   _pat:{}, tile:function(id,px){ var im=ZScn.timg[id]; if(!im||ZScn.off)return null; px=px||128; var k=id+'|'+px, c=ZScn._pat[k]; if(c)return c;
     c=document.createElement('canvas'); c.width=px; c.height=px; var x=c.getContext('2d'); x.imageSmoothingEnabled=true; x.imageSmoothingQuality='high'; x.drawImage(im,0,0,px,px); return (ZScn._pat[k]=c); },

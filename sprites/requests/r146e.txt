@@ -1,0 +1,12 @@
+sc_var_trees_1_1
+sc_var_trees_1_2
+sc_var_trees_3_1
+sc_var_plants_1_1
+sc_var_plants_1_2
+sc_var_rocks_1_1
+sc_var_rocks_1_2
+sc_var_edge_3_1
+sc_var_plants_2_1
+sc_var_vprops_2_1
+sc_var_trees_2_1
+sc_var_trees_4_1

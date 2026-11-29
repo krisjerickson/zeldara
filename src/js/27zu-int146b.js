@@ -29,3 +29,20 @@ var ZINT146B={ on:true, STALLS:[[1,2],[3,2],[9,2],[11,2],[1,4],[11,4]],
     }catch(e){ console.warn('int146b',e); } return r; };
   if(typeof ZHOME2!=='undefined'){ var ob=ZHOME2.objects; ZHOME2.objects=function(sc){ var L=ob.apply(this,arguments); try{ if(ZINT146B.on&&sc.building.type==='house_hall'&&sc._imap&&sc._imap.hallDoor){ var d=sc._imap.hallDoor; L.unshift({x:d.x+LT*0.5,y:d.y+LT*0.4,label:'[Tab] Back to the bedroom',act:function(){ ZHOME2.go(sc,'house'); }}); } }catch(e){} return L; };
     var g0=ZHOME2.go; ZHOME2.go=function(sc,to){ if(ZINT146B.on&&to==='house_hall'){ var b=sc.building, home=b._home||b; return sc.scene.restart({building:{type:'house_hall',_home:home,x:home.x,y:home.y,_arrive:{x:2.6*LT,y:4.5*LT}},worldScene:sc.worldScene}); } return g0.apply(this,arguments); }; } })();
+// ── your hall's tables (Kris: "your relics and artifacts in your house's hall should be shown on the tables, not like currently" — the old [Tab]
+//    panel came up as loose icons over the room). Now every artifact you own simply stands on the tables, six to a table in two rows of three
+//    (eighteen in all, in the order you won them); nothing has to be laid down. [Tab] at a table names what is on it. Anything laid on a
+//    table the old way goes back into your pack, so it is shown with the rest.
+if(typeof ZHOME2!=='undefined'){ ZHOME2.PER=6;
+  ZHOME2.TB2=[[4,4],[10,4],[7,6]];      // the middle of each painted table, in tiles (its top at y+0.2 and y+0.5)
+  ZHOME2.shown=function(ps){ var T=ps.homeTables; if(T&&T.some(function(L){ return L&&L.length; })){ T.forEach(function(L){ (L||[]).forEach(function(id){ (ps.inventory||(ps.inventory=[])).push(id); }); }); ps.homeTables=[[],[],[]]; }
+    var R=ZHOME2.relics(ps).slice(0,18), out=[[],[],[]]; R.forEach(function(id,i){ out[Math.floor(i/6)].push(id); }); return out; };
+  ZHOME2.spot=function(ti,j){ var c=ZHOME2.TB2[ti]; return {x:(c[0]-1+(j%3))*LT, y:(c[1]+(j<3?0.2:0.5))*LT}; };
+  var _d146=ZHOME2.dress; ZHOME2.dress=function(sc){ var t0=ZHOME2.tables; ZHOME2.tables=function(){ return [[],[],[]]; }; try{ _d146.apply(this,arguments); }finally{ ZHOME2.tables=t0; }
+    try{ if(!ZINT146B.on||sc.building.type!=='house_hall')return; var ps=sc.worldScene.playerState, Zs=_scn(); ZHOME2.shown(ps).forEach(function(L,ti){ L.forEach(function(id,j){ var P=ZHOME2.spot(ti,j), pid=Zs&&(Zs.has('ic_'+id)?'ic_'+id:Zs.has(id)?id:null); if(!pid)return;
+          var pic=Zs.image(sc,pid,P.x,P.y,0.16,(ZHOME2.TB2[ti][1]+1)*LT+3+(j<3?0:0.5)); if(pic){ pic.setScale(17/Math.max(1,pic.height)); sc._hmObjs.push(pic); } }); }); }catch(e){ console.warn('hall146',e); } };
+  ZHOME2.tablePanel=function(ti){ var ws=ZHOME2.ws(), ps=ws.playerState, L=ZHOME2.shown(ps)[ti]||[], nm=function(id){ return ITEMS[id]?ITEMS[id].name:id; };
+    var txt=L.length?'On this table: '+L.map(nm).join(', ')+'.':(ti===0?'An empty table. Every artifact you win — the rings from the towers, the Binders\' and the named Alphas\' prizes, the Sovereign pieces — will stand here, by itself.':'An empty table, for when the first one is full.');
+    if(typeof ZDLG!=='undefined'&&ZDLG.on)ZDLG.say('Your hall',txt,{icon:'🏺'}); else showNotif('🏺 '+txt,'#ffe9a8'); };
+  var _ob146=ZHOME2.objects; ZHOME2.objects=function(sc){ var L=_ob146.apply(this,arguments); try{ if(sc.building.type==='house_hall'){ L=L.filter(function(o){ return o.kind!=='relic'; }); if(sc._twinUp){ var ps=sc.worldScene.playerState; ZHOME2.shown(ps).forEach(function(T,ti){ T.forEach(function(id,j){ var P=ZHOME2.spot(ti,j); L.push({x:P.x,y:P.y+LT*0.9,kind:'relic',a:id,label:'[Tab] Ask about '+ITEMS[id].name}); }); }); } } }catch(e){} return L; };
+  ZHOME2.say=ZHOME2.say||{}; var _st=ZHOME2.say.table; if(_st)ZHOME2.say.table=function(ps,i){ var n=(ZHOME2.shown(ps)[i]||[]).length; return [n?'Your table. Each thing on it you carried home through a realm that did not want to let it go.':'An empty table. It is waiting for the first thing you think is worth keeping.']; }; }

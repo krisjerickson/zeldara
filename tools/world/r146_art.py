@@ -85,7 +85,35 @@ S.append({'id': 'sc_wt_ocean', 'wave': 146, 'fam': 'r146', 'kind': 'obj', 'cols'
                     ['oc_isle_a', 'Grassy islet', "A tiny grassy islet with two pine trees and a few rocks, a ring of foam at its edge, seen from a slight three-quarter top-down view, alone and centered on a transparent background, " + WT + ".", 300, 300],
                     ['oc_isle_b', 'Seal rocks', "A cluster of flat sea rocks with three sleeping seals on them, foam around, seen from a slight three-quarter top-down view, alone and centered on a transparent background, " + WT + ".", 300, 240]]})
 
+# ── r146e: scenery variety (Kris ✓ doc 105 §5) — new shapes of the commonest pieces, picked by a stable hash of the spot (04h ZScn.vary) ──
+import json as _j
+VB = {"tr_round_a": {"sheet": "sc_trees_1", "fam": "trees", "title": "Round oak", "w": 120, "h": 160}, "tr_round_b": {"sheet": "sc_trees_1", "fam": "trees", "title": "Round oak, tall", "w": 110, "h": 190}, "tr_pine_a": {"sheet": "sc_trees_3", "fam": "trees", "title": "Pine", "w": 100, "h": 190}, "tr_pine_b": {"sheet": "sc_trees_3", "fam": "trees", "title": "Pine, short", "w": 100, "h": 150}, "pl_bush": {"sheet": "sc_plants_1", "fam": "plants", "title": "Bush", "w": 64, "h": 50}, "rk_rock": {"sheet": "sc_rocks_1", "fam": "rocks", "title": "Rock", "w": 64, "h": 54}, "rk_rock_moss": {"sheet": "sc_rocks_1", "fam": "rocks", "title": "Mossy rock", "w": 64, "h": 54}, "rk_boulder": {"sheet": "sc_rocks_1", "fam": "rocks", "title": "Large boulder", "w": 110, "h": 96}, "pl_tuft": {"sheet": "sc_plants_1", "fam": "plants", "title": "Grass tuft", "w": 26, "h": 20}, "pl_tallgrass": {"sheet": "sc_plants_1", "fam": "plants", "title": "Tall grass", "w": 64, "h": 60}, "tr_stump": {"sheet": "sc_trees_1", "fam": "trees", "title": "Tree stump", "w": 44, "h": 34}, "ed_log_fallen": {"sheet": "sc_edge_3", "fam": "edges", "title": "Fallen log", "w": 96, "h": 40}, "pl_mushrooms": {"sheet": "sc_plants_2", "fam": "plants", "title": "Mushrooms", "w": 32, "h": 30}, "pl_reeds": {"sheet": "sc_plants_2", "fam": "plants", "title": "Reeds", "w": 50, "h": 70}, "vp_barrels": {"sheet": "sc_vprops_2", "fam": "vprops", "title": "Barrels", "w": 56, "h": 52}, "vp_crates": {"sheet": "sc_vprops_2", "fam": "vprops", "title": "Crates and sacks", "w": 56, "h": 50}, "tr_willow_a": {"sheet": "sc_trees_2", "fam": "trees", "title": "Willow", "w": 130, "h": 170}, "tr_pine_snow": {"sheet": "sc_trees_3", "fam": "trees", "title": "Snowy pine", "w": 100, "h": 190}, "tr_dead_a": {"sheet": "sc_trees_4", "fam": "trees", "title": "Dead tree", "w": 110, "h": 160}, "tr_ash_a": {"sheet": "sc_trees_4", "fam": "trees", "title": "Ash tree", "w": 110, "h": 160}}      # the base pieces (from 07zt-scenery.js)
+VAR = [('tr_round_a', 3), ('tr_round_b', 2), ('tr_pine_a', 3), ('tr_pine_b', 2), ('pl_bush', 5), ('rk_rock', 5), ('rk_rock_moss', 3), ('rk_boulder', 3), ('pl_tuft', 5), ('pl_tallgrass', 3),
+       ('tr_stump', 5), ('ed_log_fallen', 3), ('pl_mushrooms', 3), ('pl_reeds', 3), ('vp_barrels', 3), ('vp_crates', 3), ('tr_willow_a', 3), ('tr_pine_snow', 3), ('tr_dead_a', 3), ('tr_ash_a', 3)]
+HINT = ['leaning a little to the left, its outline lumpier and less even', 'wider and lower, with a gap or a broken part on one side', 'narrower and taller, with one feature that sets it apart (a split, a knot, a nest, a crack, a patch of moss — whatever suits it)', 'smaller and rounder, a slightly lighter shade', 'older and more weathered, with a different silhouette from every other one']
+pieces = []
+for base, n in VAR:
+    b = VB.get(base)
+    if not b: continue
+    for k in range(2, n + 1):
+        pieces.append((b['sheet'], b['fam'], base, b, k))
+from collections import OrderedDict
+groups = OrderedDict()
+for sh, fam, base, b, k in pieces:
+    groups.setdefault((sh, fam), []).append((base, b, k))
+R146E = []
+for (sh, fam), L in groups.items():
+    for i in range(0, len(L), 6):
+        chunk = L[i:i + 6]; sid = 'sc_var_%s_%d' % (sh[3:], i // 6 + 1)
+        S.append({'id': sid, 'wave': 146, 'fam': fam, 'kind': 'obj', 'cols': 3, 'rows': 2, 'size': '1536x1024', 'refs': [sh],
+                  'title': 'New varieties of common pieces from the reference sheet — each alone in its cell on a transparent background, same style, scale and viewpoint as the reference.',
+                  'items': [['%s_x%d' % (base, k), '%s — variety %d' % (b['title'], k),
+                             "A new variety of the reference's \"%s\" — the same kind of thing in exactly the same hand-painted storybook style, the same size, colors, outline weight and slight three-quarter top-down view as in the reference, but a clearly DIFFERENT shape: %s. Alone and centered in its cell on a transparent background, its base at the bottom of the cell, no ground, no shadow, no text, no pixel art." % (b['title'], HINT[(k - 2) % len(HINT)]),
+                             b['w'], b['h']] for base, b, k in chunk]})
+        R146E.append(sid)
+
 open(os.path.join(R, 'src', 'js', '07zt43-art-r146.js'), 'w', encoding='utf-8').write('// 07zt43-art-r146.js — round 146 (made by tools/world/r146_art.py).\n(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[146]=ZSCN.WAVES[146]||"Round 146"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' + json.dumps(S) + '); })();\n')
 open(os.path.join(R, 'sprites', 'requests', 'r146b.txt'), 'w').write('sc_notif_nums\nsc_guild_chair\n')
 open(os.path.join(R, 'sprites', 'requests', 'r146c.txt'), 'w').write('\n'.join(x['id'] for x in S if x['id'].startswith(('sc_sit_', 'sc_flee_'))) + '\n')
 open(os.path.join(R, 'sprites', 'requests', 'r146d.txt'), 'w').write('\n'.join(x['id'] for x in S if x['id'] in ('sc_sit_f_v2', 'sc_glimmer_pieces', 'sc_site_outside_2', 'sc_site_outside_4', 'sc_wt_isle', 'sc_wt_rise', 'sc_wt_rise2', 'sc_wt_rise3', 'sc_wt_boat', 'sc_wt_ocean')) + '\n')
+open(os.path.join(R, 'sprites', 'requests', 'r146e.txt'), 'w').write('\n'.join(R146E) + '\n')

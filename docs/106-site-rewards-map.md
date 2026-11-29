@@ -1,8 +1,8 @@
-# 106 — What every adventure site gives you (from the game's code), and a proposal
+# 106 — What every place gives you (from the game's code), and a proposal
 
-Round 146.
+Round 146, take 2. Kris on take 1: "this was not a holistic proposal, as it didn't consider things on island. remake this considering the harbors and things on islands". Take 1 was wrong in a second way: five of its "new" skills (Shield Bash, Time Slow, Sprint, War Stomp, Meteor) already come from the island castles.
 
-## Today
+## Today: the mainland sites
 
 | Site group | Count | Needed to finish? | What finishing it gives |
 |---|---|---|---|
@@ -13,31 +13,74 @@ Round 146.
 | Sky ports | 4 | No | That port's mount; all four together give the Sky Eagle |
 | Muspelheim forges, Surtharn, Asgard | — | **Yes** | The story's end |
 
-**Not from any site:**
-- the Horse (bought at the stables);
-- familiars (from the spirits and fairies);
-- skills (from the teachers).
 
-**The gap Kris spotted is real:** the twelve bonus sites hand out only a relic and gold.
+## Today: the harbors and the islands
 
-## Proposal: every bonus site gives one thing you want
+Every realm has four harbors. Each takes a boat to an island with a small harbor village (a trader, a healing well, a waystone), two monster camps and one adventure.
 
-| Bonus site | New unique reward |
+| Island | Count | Adventure | What it gives |
+|---|---|---|---|
+| **The familiar island** (Corsair, Bog, Ember, Frost Isle) | 4 | A cave or spire with the island's guardian | **The realm's familiar** (grass, water, earth, fire). Finishing it completes the realm's harbor quest, and the first one brings the Glimmerhall. The trader sells the island's gear and **the metal and soul gem for Mira's hearth tray**. |
+| **The castle islands** (Thornwood, Sunflower, Millwind, Lotus, Abbey, Tangle, Anvil, Glacier, Eyrie, Obsidian, Cinder, Bonefall) | 12 | A castle with a warden holding a captive teacher | **A skill** each: Sprint, Petal Step, Whirlwind, Smoke Bomb, Shield Bash, Blink, War Stomp, Second Wind, Berserker, Phantom, Time Slow, Meteor. Some wardens also give a **rare material** (the phoenix ember and its kin). |
+
+## Today: everything else
+
+| Place or thing | Count | What it gives |
+|---|---|---|
+| Mage towers | 16 | **A spell** each (the only source of spells) |
+| Sky ports | 4 | **A flying mount** each; all four together give the **Sky Eagle** |
+| The fairies | by realm | **The familiar's skills** |
+| The bound spirits | 40 | **Soulglass**, for Sólveig's lattices |
+| The forges | 4 | **The realm's Heartglass** and the key to the next forge |
+| Alphas | 80 | **Trophies**, the named Alpha's gear, rare materials |
+| Camps | 60 | Food, gems, potions, wells, chests (renewable) |
+| Stables | — | The Horse (bought), saddles and barding |
+| Everything above together | — | The **Dragon** mount |
+
+**What's wrong today:**
+- **The twelve bonus sites hand out only a relic and gold.** They are the only kind of place with no reward of its own.
+- **Nothing ties what a place gives to what it is.** Its elements (doc 107) say nothing about its reward.
+
+## Proposal (take 2): one kind of reward per kind of place, and the bonus sites get theirs
+
+**The rule:** every kind of place gives its own kind of thing, so nothing comes from two places.
+
+| Kind of place | Its own reward |
 |---|---|
-| Leafbound Library | A spell tome found in its reading room |
-| Meadow Keep | A skill: Shield Bash, taught by the keep's last guard |
-| Mushroom Hollow | A familiar: the grass familiar's second form |
-| Moonglass Halls | A spell: Spirit Drain |
-| Crystal Grotto | A skill: Time Slow, sung from the crystals |
-| Root Hollow | A familiar: the earth familiar's second form |
-| Sky Cloister | A mount: the Cloud Glider |
-| Hidden Vale | A skill: Sprint |
-| Pillared Hall | A skill: War Stomp |
-| Reflecting Hall | A spell: Void Rift |
-| Boulder Field | A skill: Meteor |
-| Spiral Chasm | A familiar: the fire familiar's second form |
+| Realm towers | the builder and the way on |
+| Realm dungeons | mounts |
+| Mage towers | spells |
+| Castle islands | skills |
+| Familiar islands | the familiar |
+| Fairies | the familiar's skills |
+| Sky ports | flying mounts |
+| Forges | the Heartglass |
+| Spirits | soulglass |
+| Alphas | trophies and Alpha keys |
+| **Bonus sites (new)** | **the realm's armor** |
 
-- **Relics stay as extras.**
-- **Spells and skills move, they don't double.** Each one handed out here is taken out of where it comes from today (teachers, mage towers), so nothing comes from two places.
-- **The Tome** lists each site's reward before you go in, once you've heard of it.
-- **Next step:** check every spell and skill's current source against this table before building.
+**The bonus sites: a realm's armor set, piece by piece.**
+- Each realm's three bonus sites each give **one named piece of that realm's set**: a helm, a chest piece and boots. The piece is in the **site's own elements** (doc 107), as a resistance to its main element and a small bonus of its second.
+- All three together give a **set bonus**:
+  - Gildenmark: +10 % health;
+  - Fernheim: +10 % mana;
+  - Cragland: +1 armor per hit taken, up to 5;
+  - Cinderheim: burning ground does not hurt you.
+- The pieces sit in the realm's attack/defense band (doc 105 §4), a step above what the realm's shops sell, so they are worth the detour without breaking the balance.
+- **The relic stays**, as the vault's extra, for the hall.
+
+| Realm | Bonus site → piece |
+|---|---|
+| Gildenmark | Leafbound Library → helm (grass/storm), the Pale Keep → chest (earth/shadow), the Toadstool Deep → boots (grass/shadow) |
+| Fernheim | Moonglass Spire → helm (water/shadow), Glimmerdeep → chest (water/earth), Root Hollow → boots (grass/earth) |
+| Cragland | Sky Cloister → helm (storm/water), the Dusk Hall → chest (water/grass), the Hundred Pillars → boots (earth/shadow) |
+| Cinderheim | the Still Hall → helm (shadow/earth), Tumblestone → chest (earth/fire), the Winding Deep → boots (fire/storm) |
+
+**The islands, made part of the road:**
+- The familiar island's trader names, the first time, which forge its tray metal is for. The metal then shows on the map's "Next on your path" once that realm's forge has risen, so the tray isn't missed.
+- The castle islands keep the skills. A castle's warden is in the castle's elements, like the sites.
+- **The harbor villages:** each sells one thing found nowhere else in its realm — the island's own gear, as today.
+
+**The Tome:** every place's page names its reward before you go in, once you've heard of it.
+
+**Paintings needed:** 12 armor pieces (icons), and the three set looks on the hero would come later, if wanted.

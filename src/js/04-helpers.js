@@ -106,9 +106,10 @@ function _volcanoSiteDefs(){
 // is ringed by the same rampart. Seeded, so it comes out the same every time; carved only once the forges are unlocked.
 var VOLC_NAMES={volcano_n:'Ember Forge',volcano_e:'Cinder Forge',volcano_s:'Clinker Forge',volcano_w:'Ash Forge',volcano_main:'Muspelheim'};
 var VOLC_ORDER=['volcano_n','volcano_e','volcano_s','volcano_w'];      // his card: region order, each forge's key opens the next
-function _carveBigVolcanoTerrain(ws){
+function _carveBigVolcanoTerrain(ws,ids){      /* round 146 (Kris ✓ "one per realm"): ids = the forges to raise now (all when left out); each has its own seed */
   if(!ws||!ws.wd||!ws.wd.tiles||ws.wd._volcCarved)return;
-  var wd=ws.wd, tiles=wd.tiles, defs=_volcanoSiteDefs(), changed=[], R=rngOf(51051), mine=new Uint8Array(WORLD_W*WORLD_H);
+  var wd=ws.wd, tiles=wd.tiles, CV=wd._volcCarvedIds||(wd._volcCarvedIds={}), defs=_volcanoSiteDefs().filter(function(d){ return (!ids||ids.indexOf(d.id)>=0)&&!CV[d.id]; }), changed=[], R=rngOf(51051), mine=new Uint8Array(WORLD_W*WORLD_H);
+  if(!defs.length)return;
   var sea=function(t){ return t===T.OCEAN||t===T.REEF; }, wet=function(t){ return sea(t)||t===T.SHALLOW_WATER||t===T.BEACH; };
   var KD={}; KD[T.DEEP_MAGMA]=WSK.lava; KD[T.THIN_MAGMA]=WSK.crust; KD[T.CLIFF]=WSK.ridge;
   // the islands' ground: Cinderheim's own dark-rock ground (the commonest kind on dark rock round Muspelheim's shore), scree for the rubble
@@ -126,7 +127,7 @@ function _carveBigVolcanoTerrain(ws){
       for(var w=-hw-1;w<=hw+1;w++){ var x=Math.round(bx+px*w), y=Math.round(by+py*w); if(!tiles[y]||tiles[y][x]===undefined)continue; var t=tiles[y][x];
         if(Math.abs(w)<=hw){ if(wet(t)||mine[y*WORLD_W+x]||!canPassTile(t))put(x,y,T.DARK_ROCK,WSK.crust); }
         else if(sea(t))put(x,y,T.DEEP_MAGMA); } } }
-  defs.forEach(function(d){ var big=d.type==='volcano_main', cx=d.tx+1.5, cy=d.ty+1.5; island(cx,cy,big?28:8,big);
+  defs.forEach(function(d){ R=rngOf(51051+(['volcano_main','volcano_n','volcano_e','volcano_s','volcano_w'].indexOf(d.id)+1)*7919); CV[d.id]=1; var big=d.type==='volcano_main', cx=d.tx+1.5, cy=d.ty+1.5; island(cx,cy,big?28:8,big);
     var an=wd.volcanoAnchors&&wd.volcanoAnchors[d.id]; if(an)causeway(an.x,an.y,cx,cy,big?2:1);
     for(var py=0;py<3;py++)for(var px=0;px<3;px++)put(d.tx+px,d.ty+py,T.DARK_ROCK,WSK.plaza);      // the door plaza
     // a walkable ring round the door, so it can be reached from every side
@@ -134,7 +135,7 @@ function _carveBigVolcanoTerrain(ws){
   // the rampart: every bit of sea touching what was carved becomes a basalt wall
   var wall=[]; changed.slice().forEach(function(p){ for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){ var x=p[0]+dx, y=p[1]+dy; if(!tiles[y]||mine[y*WORLD_W+x])continue; if(sea(tiles[y][x]))wall.push([x,y]); } });
   wall.forEach(function(p){ if(sea(tiles[p[1]][p[0]]))put(p[0],p[1],T.CLIFF,WSK.ridge); });
-  wd._volcCarved=true;
+  if(_volcanoSiteDefs().every(function(d){ return CV[d.id]; }))wd._volcCarved=true;
   if(changed.length)wd.baseVer=(wd.baseVer||0)+1;   // the world map redraws the new islands
   // repaint only the painted chunks that exist now (on screen or parked); the rest are painted from the new ground when first visited
   if(ws._refreshChunkAt&&changed.length&&ws._wr){ var seen={}, todo=[], C=typeof WCH!=='undefined'?WCH:32; changed.forEach(function(p){ var key=Math.floor(p[0]/C)+'_'+Math.floor(p[1]/C); if(seen[key])return; seen[key]=1;
@@ -143,10 +144,10 @@ function _carveBigVolcanoTerrain(ws){
 }
 function _volcanoSiteLabel(s){ var n=VOLC_NAMES[s.id]; return n?(s.type==='volcano_main'?'🌋 '+n:'🔥 '+n):s.type; }
 // Spawn the forges and Muspelheim into a live World scene (safe to call again: existing ids are skipped)
-function _spawnVolcanoVisuals(ws){
+function _spawnVolcanoVisuals(ws,ids){
   if(!ws||!ws.wd)return;
-  _carveBigVolcanoTerrain(ws);
-  _volcanoSiteDefs().forEach(function(vs){
+  _carveBigVolcanoTerrain(ws,ids);
+  _volcanoSiteDefs().filter(function(d){ return !ids||ids.indexOf(d.id)>=0; }).forEach(function(vs){
     if(ws.wd.sites.find(function(s){return s.id===vs.id;}))return;
     ws.wd.sites.push(vs);
     var ico=typeof _wsSiteArt==='function'?_wsSiteArt(ws,vs):ws.add.text(vs.tx*TILE+TILE*1.5,vs.ty*TILE+TILE*1.5,vs.type==='volcano_main'?'🌋':'🔥',{fontSize:'22px',fontFamily:'serif'}).setOrigin(.5).setDepth(3);

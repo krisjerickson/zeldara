@@ -112,7 +112,7 @@ var ZECO={ on:true,
     var mins=[10,25,50,75][sec-1], maxs=[50,75,100,150][sec-1], base=mins+Math.random()*(maxs-mins)+fl*maxs*0.1, kind=ZECO.chestRoll(), got=[], g=0;
     if(kind==='common'){ if(Math.random()<0.6)g=base*0.5; else { scene._dropItem(sec); return showNotif('📦 Chest: something useful inside','#ffaa44'); } }
     else if(kind==='rare'){ g=base*1.2; var gem=ZLoot.realmGem(sec,0.15); ps.inventory.push(gem); got.push(gem); if(Math.random()<0.5){ var gi=ZECO.gearDrop(sec); if(gi){ ps.inventory.push(gi); got.push(gi); } } }
-    else { g=base*3; var gm=ZLoot.realmGem(sec,0.4); ps.inventory.push(gm); got.push(gm); var rf=ZECO.rareMat(sec); if(rf){ ps.inventory.push(rf); got.push(rf); } }
+    else { g=base*3; var gm=ZLoot.realmGem(sec,0.4); ps.inventory.push(gm); got.push(gm); var rf=(typeof ZPOT146!=='undefined'&&ITEMS[ZPOT146.tier(sec)])?ZPOT146.tier(sec):'raw_iron'; ps.inventory.push(rf,'raw_iron'); got.push(rf,'raw_iron'); }      /* round 146 (Kris: chests never hold the things that have their own source — spell tomes, skill scrolls, soulglass, the trays' metals, the rare materials): a golden chest's extra is a potion of the realm's tier and forge iron */
     var n=g?ZECO.gold(ps,g,'chest',scene):0; var B=ZECO.BANDS[kind==='golden'?'legend':kind]||ZECO.BANDS.common;
     if(scene._floatText)scene._floatText(scene.px,scene.py-40,(kind==='golden'?'★ GOLDEN CHEST ★':kind==='rare'?'Rare chest':'Chest')+(n?'  +'+n+'g':''),B[1]);
     showNotif((kind==='golden'?'🌟 A GOLDEN chest! ':kind==='rare'?'💎 A rare chest: ':'📦 ')+(n?n+' gold':'')+(got.length?(n?', ':'')+got.map(function(id){ return ITEMS[id].name; }).join(', '):''),B[1]);

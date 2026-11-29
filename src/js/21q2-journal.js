@@ -37,7 +37,7 @@ var ZJOUR={ on:true,
     add({id:'castle',t:'Clear any island castle — it opens Mira\'s workshop in the village',done:!!mOpen});
     for(var q=1;q<=4;q++){ (function(q){ var metal=M&&ITEMS[M.METAL[q]], gem=M&&ITEMS[M.GEM[q]];
       add({id:'tray'+q,t:'Mira\'s '+ZJOUR.RS[q]+' hearth tray — '+(metal?metal.name:'the metal')+' from '+(M?M.ISLE[q]:'the island')+'\'s trader and '+(gem?gem.name:'the soul gem'),done:I(M?M.TRAY(q):'hearth_tray_'+q)||hg(q)}); })(q); }
-    var forges=typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps), fd=ps.forgesDone||[], FN=typeof VOLC_ORDER!=='undefined'?VOLC_ORDER:[];
+    var forges=typeof ZFR146!=='undefined'&&ZFR146.on?ZFR146.any(ps):(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps)), fd=ps.forgesDone||[], FN=typeof VOLC_ORDER!=='undefined'?VOLC_ORDER:[];
     add({id:'sov',t:'The Sovereign staff from the apothecary (6,000 gold; it can be made once the forges rise)',done:I('sov_staff')||lode});
     ['Ember','Cinder','Clinker','Ash'].forEach(function(F,i){ var vid=FN[i]; add({id:'forge'+(i+1),t:'The '+F+' Forge — win its key, and make '+ZJOUR.RS[i+1]+' Heartglass at its hearth',done:(vid&&fd.indexOf(vid)>=0&&hg(i+1))||lode,S:vid?(wd.sites||[]).find(function(s){ return s.id===vid; }):null}); });
     add({id:'musp',t:'Muspelheim — defeat Surtharn',done:has('volcano_lord')||lode});
