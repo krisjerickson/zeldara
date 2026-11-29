@@ -1,0 +1,8 @@
+sc_sit_m
+sc_sit_f
+sc_flee_swamp_witch
+sc_flee_storm_mage
+sc_flee_rock_dragon
+sc_flee_iron_sentinel
+sc_flee_lava_titan
+sc_flee_shadow_lord
