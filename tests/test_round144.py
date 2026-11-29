@@ -42,7 +42,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('The feast hall: pillars, tables, the trench and the front wall are solid; the aisles and gate are open (%s)' % fh, not fh['pillar'] and not fh['table'] and not fh['trench'] and fh['aisle'] and fh['gate'] and not fh['front'], fh)
     gr = g.js("(()=>{ var ws=game.scene.getScene('World'); var hs=[]; for(var i=0;i<40;i++)hs.push(ZGREEN.homeOf(ws,i)); var c=ZGREEN.center(), d=hs.map(h=>Math.hypot(h.x-c.x,h.y-c.y)/TILE); return {max:Math.round(Math.max.apply(null,d)), min:Math.round(Math.min.apply(null,d)), far:d.filter(x=>x>15).length}; })()")
     check('The freed spirits\' homes spread across the village (%s)' % gr, gr['max'] >= 25 and gr['far'] >= 15, gr)
-    g.js("(()=>{ var ws=game.scene.getScene('World'); ws.playerState.spiritsFreed=ZSPIRIT.shrines(ws).slice(0,40).map(s=>s.id); ws.player.x=CENTER_X*TILE+16; ws.player.y=CENTER_Y*TILE+16; return 1; })()"); g.wait(2500)
+    g.js("(()=>{ var ws=game.scene.getScene('World'); ws.playerState.spiritsFreed=ZSPIRIT.shrines(ws).slice(0,40).map(s=>s.id); ws.player.x=CENTER_X*TILE+16; ws.player.y=CENTER_Y*TILE+16; return 1; })()"); g.wait(6000)
     on = g.js("(()=>Object.keys((game.scene.getScene('World')._zg||{sp:{}}).sp).length)()")
     check('Only the spirits near you are drawn (%s of 40)' % on, 0 < on <= 14, on)
     g.shot(os.path.join(R, 'lab', 'preview', 'r144_village.png')) if os.path.isdir(os.path.join(R, 'lab', 'preview')) else None

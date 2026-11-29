@@ -23,7 +23,7 @@ var ZTOUCH={ el:null, held:{}, dirs:{}, shown:false, force:null,
   stick:function(v){ var want={}; if(v&&Math.hypot(v.x,v.y)>0.28){ var a=Math.atan2(v.y,v.x), s=Math.PI/8; if(a>-3*s&&a<3*s)want.d=1; if(a>5*s||a<-5*s)want.a=1; if(a>s&&a<7*s)want.s=1; if(a<-s&&a>-7*s)want.w=1; }
     ['w','a','s','d'].forEach(function(k){ if(want[k]&&!ZTOUCH.held[k])ZTOUCH.key(k,true); else if(!want[k]&&ZTOUCH.held[k])ZTOUCH.key(k,false); }); },
   BTN:[['atk','⚔','space',1,'Attack'],['tab','✋','tab',0,'Talk / open'],['roll','🤸','alt',0,'Roll'],['bow','🏹','ctrl',0,'Bow'],['spell','✨','x',0,'Spell'],['skill','💥','z',0,'Skill'],['def','🛡','shift',2,'Defend (hold)']],
-  MORE:[['m','🐎','Mount'],['n','🐾','Familiar'],['p','🧪','Potion'],['o','🍞','Food'],['v','✦','Godsbane'],['b','🗺','Map'],['q','📜','Quests'],['i','🎒','Inventory'],['t','📖','Tome'],['esc','⏸','Pause']],
+  MORE:[['m','🐎','Mount'],['n','🐾','Familiar'],['p','💣','Throw flask'],['v','✦','Godsbane'],['b','🗺','Map'],['q','📜','Quests'],['i','🎒','Inventory'],['t','📖','Tome'],['esc','⏸','Pause']],
   build:function(){ if(ZTOUCH.el||typeof document==='undefined')return; var el=ZTOUCH.el=document.createElement('div'); el.id='ztouch';
     el.innerHTML='<div class="zt-pad"><div class="zt-base"><div class="zt-knob"></div></div></div><div class="zt-btns">'+ZTOUCH.BTN.map(function(b){ return '<button class="zt-b zt-'+b[0]+'" data-k="'+b[2]+'" data-hold="'+(b[3]===2?1:0)+'" aria-label="'+b[4]+'">'+b[1]+'</button>'; }).join('')+
       '<button class="zt-b zt-more" aria-label="More">≡</button></div><div class="zt-menu">'+ZTOUCH.MORE.map(function(b){ return '<button class="zt-m" data-k="'+b[0]+'"><span>'+b[1]+'</span>'+b[2]+'</button>'; }).join('')+'</div>';

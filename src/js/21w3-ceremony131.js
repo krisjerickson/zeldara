@@ -88,7 +88,7 @@ if(typeof setInterval!=='undefined')setInterval(function(){ try{ ZTEACH.tick(); 
       if(t<D1+D2+R.length*40)requestAnimationFrame(step); else bloom(); };
     var bloom=function(){ R.forEach(function(s){ s.remove(); }); M.classList.remove('zm-wait','zm-hide'); M.classList.add('zm-bloom'); if(typeof ZSFX!=='undefined')try{ ZSFX.play('quest'); }catch(e){}
       var cap=document.createElement('div'); cap.className='zcer-cap'; cap.innerHTML='<i>«Your well of mana. Spend it on the spell — and it fills again, as breath does.»</i><small>— '+(inTower?'the master\'s fading voice':'the tome, as its runes wake')+'</small>'; document.body.appendChild(cap);
-      setTimeout(function(){ M.classList.remove('zm-bloom'); cap.classList.add('out'); dim.classList.add('out'); ZCER.point(M,'✨ Your mana — this arc. Teal when full, violet as it runs low. It fills again as you go; a mana draught (Shift+P) fills it at once.'); },3800);
+      setTimeout(function(){ M.classList.remove('zm-bloom'); cap.classList.add('out'); dim.classList.add('out'); ZCER.point(M,'✨ Your mana — this arc. Teal when full, violet as it runs low. It fills again as you go; a mana draught from your pack fills it at once.'); },3800);
       setTimeout(function(){ cap.remove(); dim.remove(); },4700); try{ var ws=_heroWS(); if(ws&&ws._save)ws._save(); }catch(e){} };
     requestAnimationFrame(step); };
   // ── the ring: a golden flash the first time, then the teacher sends for you ──

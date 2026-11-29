@@ -22,7 +22,7 @@ var ZLOADS={ on:true, MIN:300,      /* round 144 (Kris ✓ L2): as long as the l
     'Below ground, the dark hides the rooms until you walk them. Find the stairs down.',
     'Monsters give chase — if too many come, lead them to a doorway and fight them one at a time.',
     'Water beats fire, fire beats grass, grass beats earth, earth beats water. The Tome shows each foe\'s weakness.',
-    'P drinks a potion at once; O eats food, which heals slowly. Your own bed heals everything.',
+    'Potions and food are in your pack (I) — the world waits while you choose. Your own bed heals everything.',
     'Every realm holds you at its level cap until its master builder is free. Bram, Mira, Dunn and Vela open the way.',
     'Treasure sites unseal their realm\'s boss tower and boss dungeon — clear all three.',
     'Camps guard something: a fire, a chest, a well, a shrine. Beat every guard and it is yours.',

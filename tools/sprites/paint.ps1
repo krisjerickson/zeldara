@@ -11,11 +11,16 @@ param([string]$Ids = '', [string]$List = '', [int]$Passes = 6, [switch]$NewKey)
 # Round 129: -NewKey asks for a fresh key even if this window (or Windows) already holds one; and if OpenAI says the key is expired or wrong,
 # the script asks for a new one once and tries the pass again.
 Set-Location (Join-Path $PSScriptRoot '..\..')
-node build.mjs | Out-Null
+# round 145: the build's warnings are shown (a request list that could not be written used to fail silently: "0 saved, 0 failed")
+$bo = @(node build.mjs 2>&1 | ForEach-Object { "$_" }); $bo | Where-Object { $_ -match '^!' } | ForEach-Object { Write-Host $_ -ForegroundColor Yellow }
 if ($List) { $Ids = ((Get-Content "sprites\requests\$List.txt") | Where-Object { $_ -and -not $_.StartsWith('#') }) -join ',' }
 if (-not $Ids) { Write-Host 'Give -List name or -Ids a,b'; exit 1 }
 $todo = $Ids.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 $missing = { @($todo | Where-Object { -not (Test-Path "sprites\incoming\$_.png") }) }
+# round 145: every picture on the list must be in a request file before any key is asked for
+$known = @{}; foreach ($f in 'sprites/requests/scenery.json','sprites/requests/requests.json') { if (Test-Path $f) { node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).requests.forEach(q=>console.log(q.id))" $f | ForEach-Object { $known[$_] = 1 } } }
+$unknown = @($todo | Where-Object { -not $known.ContainsKey($_) -and -not (Test-Path "sprites\incoming\$_.png") })
+if ($unknown.Count) { Write-Host "$($unknown.Count) picture(s) on the list are not in the request files (first: $($unknown[0])) - nothing was sent. Tell Claude." -ForegroundColor Red; exit 1 }
 $left = @(& $missing)      # round 129: @() so a list of one stays a list (it printed 'first: s')
 Write-Host "$($todo.Count) picture(s) on the list - $($todo.Count - $left.Count) already in, $($left.Count) to paint." -ForegroundColor Cyan
 if (-not $left.Count) { Write-Host 'All in. Tell Claude.' -ForegroundColor Green; exit 0 }

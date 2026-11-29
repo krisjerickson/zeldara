@@ -16,7 +16,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZPOT={
   OILS:{frost:['Frostbite Oil','❄','#9fe0ff','slows'],ember:['Cinder Oil','🔥','#ff9040','burns'],venom:['Nightshade Oil','☠','#9fff70','poisons'],storm:['Thunderhead Oil','⚡','#ffe860','arcs'],root:['Bramble Oil','🌿','#80d060','roots'],shade:['Gloam Oil','🌑','#c090ff','drains']},
-  GROUPS:{heal:'❤ Healing',mana:'💧 Mana',oil:'🧪 Spell oils — your spells gain an effect for 2 minutes (one oil at a time)',coat:'🗡 Weapon coatings — melee and arrows, 2 minutes',flask:'💣 Flasks — hold P to throw the one you ready',boon:'✨ Boons',ward:'🛡 Element wards — 3 minutes',tonic:'🧪 Tonics'},
+  GROUPS:{heal:'❤ Healing',mana:'💧 Mana',oil:'🧪 Spell oils — your spells gain an effect for 2 minutes (one oil at a time)',coat:'🗡 Weapon coatings — melee and arrows, 2 minutes',flask:'💣 Flasks — P throws the one you ready',boon:'✨ Boons',ward:'🛡 Element wards — 3 minutes',tonic:'🧪 Tonics'},
   _lg:null,
   MANA_CD:4000,      // round 83 (B3, Kris: "mana potions reworked"): cheaper, up to 5 of each kind in their own bag, 4 s between drinks; Shift+P drinks one
   head:function(it){ if(!it){ ZPOT._lg=null; return ''; } var g=it.pot&&it.pot.g||(it.ward?'ward':null); if(!g||g===ZPOT._lg)return ''; ZPOT._lg=g;
@@ -43,7 +43,7 @@ var ZPOT={
       case 'gold': B('zp_gold',300000); fx='+30% gold for 5 min'; break;
       case 'xp': B('zp_xp',300000); fx='+30% experience for 5 min'; break;
       case 'phoenix': B('zp_phoenix',600000); fx='if you fall in the next 10 min, you rise again'; break;
-      case 'flask': ps.quick=ps.quick||{}; ps.quick.flask=item._k; showNotif(item.icon+' '+item.name+' readied — hold P (or the 🧪 button) to throw it'+((ps.inventory||[]).some(function(x){ return ZQUICK.isPotion(x); })?'':'; with no potion to drink, a tap throws it too'),'#ffd090'); return false;
+      case 'flask': ps.quick=ps.quick||{}; ps.quick.flask=item._k; showNotif(item.icon+' '+item.name+' readied — P throws it','#ffd090'); return false;
     }
     if(typeof ZSFX!=='undefined')try{ ZSFX.play('potion'); }catch(e){}
     showNotif(item.icon+' '+item.name+' — '+fx,'#44ffaa'); if(ws&&ws._emitUI)ws._emitUI(); ZPOT.hud(); return true; },
@@ -143,10 +143,10 @@ var ZPOT={
    ['storm','Storm Coating','⚡',65,3,'a small tin of violet blade-paste with a lightning mark'],['shadow','Shadow Coating','🌑',70,4,'a small tin of black-purple blade-paste with a crescent mark']].forEach(function(q){
     P('coat_'+q[0],q[1],q[2],'coat','coat',q[3],q[4],'Your melee and arrows strike in '+q[0]+' (+15%, its weakness rules) — 2 minutes',q[5],{e:q[0]}); });
   P('coat_silver','Silvered Edge','🗡','coat','coat',85,3,'Every 5th hit strips a foe\'s armor and front-guard for 4 s — 2 minutes','a small tin of shining silver blade-paste with a whetstone',{e:'silver'});
-  P('flask_fire','Fire Flask','🔥','flask','flask',30,1,'Thrown (hold P): a pool of fire that burns for 4 s','a round glass grenade-flask of orange fire with a burning rag fuse',{f:'fire'});
-  P('flask_frost','Frost Flask','❄','flask','flask',45,1,'Thrown (hold P): freezes everything in a circle for 1.5 s (bosses slowed)','a round glass flask of swirling white-blue frost with ice crystals on it',{f:'frost'});
-  P('flask_smoke','Smoke Pellet','💨','flask','flask',25,1,'Thrown (hold P): the monsters near you lose you for 3 s','a small gray clay ball with a short fuse, wisps of smoke',{f:'smoke'});
-  P('flask_thunder','Thunder Flask','⚡','flask','flask',55,3,'Thrown (hold P): lightning stuns small foes 1 s and chains to three','a round glass flask with a crackling yellow storm cloud inside',{f:'thunder'});
+  P('flask_fire','Fire Flask','🔥','flask','flask',30,1,'Thrown (P): a pool of fire that burns for 4 s','a round glass grenade-flask of orange fire with a burning rag fuse',{f:'fire'});
+  P('flask_frost','Frost Flask','❄','flask','flask',45,1,'Thrown (P): freezes everything in a circle for 1.5 s (bosses slowed)','a round glass flask of swirling white-blue frost with ice crystals on it',{f:'frost'});
+  P('flask_smoke','Smoke Pellet','💨','flask','flask',25,1,'Thrown (P): the monsters near you lose you for 3 s','a small gray clay ball with a short fuse, wisps of smoke',{f:'smoke'});
+  P('flask_thunder','Thunder Flask','⚡','flask','flask',55,3,'Thrown (P): lightning stuns small foes 1 s and chains to three','a round glass flask with a crackling yellow storm cloud inside',{f:'thunder'});
   P('boon_giant','Giant\'s Draught','🗿','boon','giant',90,3,'+25% max health for 3 minutes','a huge stone tankard of frothy brown brew with a giant\'s fist on it');
   P('boon_gold','Gilded Tonic','🪙','boon','gold',75,1,'+30% gold from monsters and chests for 5 minutes','a small bottle of shimmering gold liquid with a coin for a stopper');
   P('boon_xp','Scholar\'s Tea','📜','boon','xp',75,1,'+30% experience for 5 minutes','a porcelain cup of pale tea on a little open book');
@@ -181,7 +181,7 @@ var ZPOT={
     var use0=ZQUICK.use; ZQUICK.use=function(kind){ var ws=ZQUICK.ws(), ps=ws&&ws.playerState; if(kind==='potion'&&ps&&!ZQUICK.cur(ps,'potion')&&ZPOT.curFlask(ps)){ var sc=typeof _activePlayScene==='function'?_activePlayScene(false):null; if(sc&&ZPOT.throwFlask(sc)!==false){ ZQUICK.bar(); return; } }
       if(kind==='potion'&&ps){ var id=ZQUICK.cur(ps,'potion'), I=id&&ITEMS[id]; if(I&&I.pot&&I.pot.k!=='ward'){ window._useItem(ps.inventory.indexOf(id)); ZQUICK.cur(ps,'potion'); ZQUICK.bar(); return; } } return use0.apply(this,arguments); };
     var pan0=ZQUICK.panel; ZQUICK.panel=function(ps){ var h=pan0.apply(this,arguments), F=ZPOT.flasks(ps); if(!F.length)return h; var cur=ZPOT.curFlask(ps);
-      var sel='<label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;color:#cfe">Hold P — throw<select onchange="ZQUICK.setQ(\'flask\',this.value)" style="background:#10202a;color:#e8f6ff;border:1px solid rgba(159,232,255,.35);border-radius:5px;padding:2px 4px;font-size:12px">'+F.map(function(id){ return '<option value="'+id+'"'+(id===cur?' selected':'')+'>'+ITEMS[id].icon+' '+ITEMS[id].name+' ×'+ZQUICK.count(ps,id)+'</option>'; }).join('')+'</select></label>';
+      var sel='<label style="display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:12px;color:#cfe">P — throw<select onchange="ZQUICK.setQ(\'flask\',this.value)" style="background:#10202a;color:#e8f6ff;border:1px solid rgba(159,232,255,.35);border-radius:5px;padding:2px 4px;font-size:12px">'+F.map(function(id){ return '<option value="'+id+'"'+(id===cur?' selected':'')+'>'+ITEMS[id].icon+' '+ITEMS[id].name+' ×'+ZQUICK.count(ps,id)+'</option>'; }).join('')+'</select></label>';
       return h.replace(/<\/div>$/,sel+'</div>'); }; }
   document.addEventListener('keyup',function(e){ if((e.key||'').toLowerCase()==='p')ZPOT.keyUp(); });
   window.addEventListener('blur',function(){ if(ZPOT._pd){ clearTimeout(ZPOT._pd.tm); ZPOT._pd=null; } });

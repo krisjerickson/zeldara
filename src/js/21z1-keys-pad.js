@@ -16,7 +16,7 @@ var ZKEYS={ on:true, map:{},
   // [action, label, the key the game knows: key, code, keyCode]
   A:[['up','Move up','w','KeyW',87],['down','Move down','s','KeyS',83],['left','Move left','a','KeyA',65],['right','Move right','d','KeyD',68],
      ['attack','Attack',' ','Space',32],['talk','Talk / open / enter','Tab','Tab',9],['roll','Roll','Alt','AltLeft',18],['bow','Bow (hold to draw)','Control','ControlLeft',17],
-     ['spell','Spell','x','KeyX',88],['skill','Skill','z','KeyZ',90],['defend','Defend (hold)','Shift','ShiftLeft',16],['potion','Potion','p','KeyP',80],['food','Food','o','KeyO',79],
+     ['spell','Spell','x','KeyX',88],['skill','Skill','z','KeyZ',90],['defend','Defend (hold)','Shift','ShiftLeft',16],['potion','Throw flask','p','KeyP',80],
      ['familiar','Familiar','n','KeyN',78],['mount','Mount','m','KeyM',77],['godsbane','Godsbane','v','KeyV',86],['ammo','Change ammo','c','KeyC',67],
      ['map','Map','b','KeyB',66],['quests','Quests','q','KeyQ',81],['inventory','Inventory','i','KeyI',73],['tome','Tome','t','KeyT',84],['pause','Pause / back','Escape','Escape',27]],
   act:function(id){ return ZKEYS.A.find(function(a){ return a[0]===id; }); },
@@ -70,8 +70,8 @@ if(typeof window!=='undefined'){
 var ZPAD={ on:true, map:{}, held:{}, prev:{}, used:0, lastUse:0, axes:{}, rep:{},
   // standard-mapping button → [label, default action]
   B:[[2,'X','attack'],[0,'A','talk'],[1,'B','roll'],[3,'Y','spell'],[5,'RB','skill'],[7,'RT','bow'],[6,'LT','defend'],[4,'LB','potion'],[10,'LS click','mount'],[11,'RS click','familiar'],
-     [12,'D-pad ↑','inventory'],[13,'D-pad ↓','food'],[14,'D-pad ←','ammo'],[15,'D-pad →','godsbane'],[8,'View / Back','map'],[9,'Menu / Start','pause']],
-  CYCLE:['attack','talk','roll','spell','skill','bow','defend','potion','food','familiar','mount','godsbane','ammo','map','quests','inventory','tome','pause'],
+     [12,'D-pad ↑','inventory'],[13,'D-pad ↓','quests'],[14,'D-pad ←','ammo'],[15,'D-pad →','godsbane'],[8,'View / Back','map'],[9,'Menu / Start','pause']],
+  CYCLE:['attack','talk','roll','spell','skill','bow','defend','potion','familiar','mount','godsbane','ammo','map','quests','inventory','tome','pause'],
   load:function(){ try{ ZPAD.map=JSON.parse(localStorage.getItem('zeldara_pad')||'{}')||{}; }catch(e){ ZPAD.map={}; } },
   save:function(){ try{ localStorage.setItem('zeldara_pad',JSON.stringify(ZPAD.map)); }catch(e){} },
   bind:function(i){ if(ZPAD.map[i])return ZPAD.map[i]; var b=ZPAD.B.find(function(x){ return x[0]===+i; }); return b&&b[2]; },
@@ -83,7 +83,7 @@ var ZPAD={ on:true, map:{}, held:{}, prev:{}, used:0, lastUse:0, axes:{}, rep:{}
     var face={0:ps?'✕':'A',1:ps?'○':'B',2:ps?'□':'X',3:ps?'△':'Y'}, col={0:'#4cba4c',1:'#e04848',2:'#3c8ce8',3:'#e8c03c'};
     if(face[i]!==undefined)return '<i class="zpg" style="background:'+col[i]+'">'+face[i]+'</i>'; return '<i class="zpg zpg-w">'+t.replace(/ click/,'')+'</i>'; },
   // a key written in a lesson → the pad button that does it
-  KEYTXT:{'Space':'attack','Tab':'talk','Alt':'roll','Ctrl':'bow','X':'spell','Z':'skill','Shift':'defend','P':'potion','O':'food','N':'familiar','M':'mount','V':'godsbane','C':'ammo','B':'map','Q':'quests','I':'inventory','T':'tome','Esc':'pause','WASD':'move'},
+  KEYTXT:{'Space':'attack','Tab':'talk','Alt':'roll','Ctrl':'bow','X':'spell','Z':'skill','Shift':'defend','P':'potion','N':'familiar','M':'mount','V':'godsbane','C':'ammo','B':'map','Q':'quests','I':'inventory','T':'tome','Esc':'pause','WASD':'move'},
   padFor:function(act){ if(act==='move')return 'Left stick'; for(var j=0;j<ZPAD.B.length;j++){ var i=ZPAD.B[j][0]; if(ZPAD.bind(i)===act)return ZPAD.B[j][1]; } return null; },
   words:function(s){ if(!ZPAD.active())return s; return String(s).replace(/\b(Space|Tab|Alt|Ctrl|Shift|Esc|WASD|[XZPONMVCBQIT])\b/g,function(m){ var a=ZPAD.KEYTXT[m], p=a&&ZPAD.padFor(a); return p||m; }); },
   active:function(){ return ZPAD.used&&Date.now()-ZPAD.lastUse<120000; },

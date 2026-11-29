@@ -29,3 +29,5 @@ sc_title_full_b
 sc_title_full_c
 sc_title_full_d
 sc_title_full_e
+sc_gauge_roots
+sc_gauge_runic

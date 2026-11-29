@@ -10,7 +10,7 @@ import json, os
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 T = json.load(open(os.path.join(R, 'tools', 'world', 'r145_trophies.json'), encoding='utf-8'))
 CELL = ("Each item alone in its own cell of the grid, well apart, on a transparent background, seen straight on as it hangs on a wall, with a "
-        "soft shadow. Painted in the game's hand-painted Norse storybook style — deep colour, soft painterly shading, warm lantern light. "
+        "soft shadow. Painted in the game's hand-painted Norse storybook style — deep color, soft painterly shading, warm lantern light. "
         "No pixel art. No text, no letters, no numbers.")
 REALM = {1: 'Gildenmark', 2: 'Fernheim', 3: 'Cragland', 4: 'Cinderheim'}
 S = []
@@ -40,7 +40,7 @@ REDO = [('mage_ember_observatory', 'The Nova Dome', 3, "a mage's domed observato
         ('s3_b_sky_cloister', 'Sky Cloister', 3, 'a cloister of white arches and a small bell tower on a crag-top above a sea of clouds, prayer flags and a stone path leading in'),
         ('s3_tower', 'Starlit Observatory', 3, 'a tall stone observatory tower on a crag with a great brass dome open to the stars, telescopes, a winding path up, a starry dusk sky')]
 LOAD = ("A wide cinematic establishing painting for a loading screen, seen from the path as the hero arrives (the hero is NOT in the picture), hand-painted "
-        "in the game's Norse storybook style: deep colour, soft painterly light, atmosphere and depth, the place clearly the subject in the middle of the "
+        "in the game's Norse storybook style: deep color, soft painterly light, atmosphere and depth, the place clearly the subject in the middle of the "
         "picture with space around it. No people, no text, no letters, no numbers, no frame, no pixel art.")
 for i, n, q, d in REDO:
     S.append({'id': 'sc_ld2_%s' % i, 'wave': 145, 'fam': 'backdrops', 'kind': 'room', 'cols': 1, 'rows': 1, 'size': '1536x1024',
@@ -103,7 +103,7 @@ for k, n, d in TITLE:
               'items': [['title_full_%s' % k, 'Title, full screen — %s' % n, "%s. A FULL-SCREEN landscape filling the whole picture edge to edge (no circle, no border, no vignette shape) — a wide "
                          "16:9 scene, with the LEFT HALF kept calm and a little darker so a logo can sit there, and the RIGHT side open sky and water for two buttons. Living details "
                          "to animate later: water that can ripple, aurora ribbons, a few clouds, and little animals half-hidden (a fox in the reeds, an owl on a branch, a hare "
-                         "by a stone, fish just under the water). Hand-painted Norse storybook style — deep colour, glowing rune-blue magic, soft painterly light. No people, no text, "
+                         "by a stone, fish just under the water). Hand-painted Norse storybook style — deep color, glowing rune-blue magic, soft painterly light. No people, no text, "
                          "no letters, no logo, no pixel art." % d, 1536, 1024]]})
 FLOW = {k: "Animate this painting as a seamless 8-second loop (the last frame matches the first): the water ripples gently and the aurora's reflection shimmers in it; "
         "the aurora ribbons drift and fold slowly across the sky; a few clouds move slowly left to right; a fox peeks out of the reeds and ducks back; an owl blinks "
@@ -112,6 +112,55 @@ FLOW = {k: "Animate this painting as a seamless 8-second loop (the last frame ma
 open(os.path.join(R, 'sprites', 'requests', 'r145_title_flow.txt'), 'w', encoding='utf-8').write(
     '\n\n'.join('title_full_%s (%s):\n%s' % (k, n, FLOW[k]) for k, n, d in TITLE) + '\n')
 
+# HEALTH AND MANA, PAINTED, STANDING UP (Kris: "for the health and mana bars, we need to create painted image versions, similar to the previous ones
+# that were on the top of the screen. but take my pick and iterate on size and style, 5 different types, as well as a runic version with 5 different
+# types"). His pick was the World Tree roots frame (bar_roots, round 140); these are tall, narrow gauges beside the inventory: a plaque on top for
+# the numbers, a long empty slot the color rises in, a round socket at the foot for the heart or the drop. One frame serves both gauges.
+GAUGE = ("A painted frame for a game's health or mana gauge, standing UPRIGHT: tall and narrow, about one part wide to six parts tall. At the TOP a small "
+         "blank plaque (a plain flat plate, nothing written on it) where two numbers will be shown. Below it a long, narrow, EMPTY slot running down most of "
+         "the frame's height — the inside of the slot FULLY TRANSPARENT (no fill, no color, no glass shine inside it), with straight parallel sides so a "
+         "colored level can rise inside it like a thermometer. At the BOTTOM a round empty socket, a little wider than the slot, its middle FULLY "
+         "TRANSPARENT, where a heart or a drop will sit. The frame: %s. Alone and centered, seen straight on, nothing else in its cell, on a transparent "
+         "background. Hand-painted in the game's Norse storybook style, crisp edges, soft painterly light. No pixel art. No text, no letters, no numbers, "
+         "no runes that read as letters.")
+ROOTS = [('gauge_roots_slim', 'Roots, slim', "one slender World Tree root, smooth grey-brown bark wrapped tightly round the slot, a few fine rootlets, a small "
+          "mossy knot round the socket — the lightest and narrowest of the set"),
+         ('gauge_roots_braid', 'Roots, braided', "two roots braided round each other all the way up, crossing at the plaque and again at the socket, knots and "
+          "small burls, warm brown bark"),
+         ('gauge_roots_trunk', 'Roots, sturdy', "a thick, sturdy piece of root, deep carved bark, the plaque a flat cut of pale heartwood with growth rings, "
+          "moss and a curl of ivy at the foot — the broadest of the set"),
+         ('gauge_roots_leaf', 'Roots in leaf', "a living root with small green leaves and a few white blossoms twining up its sides, a faint teal glow of "
+          "sap in the cracks of the bark, a leafy wreath round the socket"),
+         ('gauge_roots_old', 'Roots, ancient', "an ancient gnarled root, silver-grey with age, bound by two thin bands of dark iron, small blue-glowing "
+          "runestones set into the knots, roots spreading at the foot like a little tree's base")]
+RUNIC = [('gauge_rune_pillar', 'Runestone pillar', "a grey carved runestone pillar, knotwork bands at top and bottom, a rounded top, chisel marks, "
+          "lichen in the cracks — the plain one of the set"),
+         ('gauge_rune_obelisk', 'Dark obelisk', "a tall dark slate obelisk with a pointed top, thin teal-glowing carved lines running up both edges "
+          "beside the slot, a ring of glowing marks round the socket"),
+         ('gauge_rune_gilded', 'Gilded runestone', "pale carved stone with gold inlay: a gold-edged plaque, thin gold lines down both sides of the slot, a "
+          "gold ring round the socket, small gold studs"),
+         ('gauge_rune_knot', 'Knotwork stone', "a reddish carved stone covered in interlaced Norse knotwork and a coiled serpent winding up one side, the "
+          "serpent's head resting on the plaque, its tail round the socket"),
+         ('gauge_rune_crystal', 'Crystal and stone', "blue-grey stone set with small pale crystals along both sides of the slot, the plaque a slab of "
+          "polished stone, the socket ringed with crystals catching a soft teal glow")]
+for sid, fam_name, L in (('sc_gauge_roots', 'World Tree roots', ROOTS), ('sc_gauge_runic', 'runic', RUNIC)):
+    S.append({'id': sid, 'wave': 145, 'fam': 'icons', 'kind': 'obj', 'cols': 5, 'rows': 1, 'size': '1536x1024', 'refs': ['sc_bar_frames'],
+              'title': 'Five tall, narrow painted gauges for health and mana — %s, each in its own column: a blank plaque on top, a long fully '
+                       'transparent slot, a round transparent socket at the foot, on a transparent background.' % fam_name,
+              'items': [[i, 'Gauge — ' + n, GAUGE % d, 160, 900] for i, n, d in L]})
+
+# a picture asked for again (a cut loading screen, the calmer hearth, Zola on the lift) keeps its old id in the older sheet, so the new one is
+# "<id>_v2" — the game shows the _v2 painting in place of the old one as soon as it is in (27zi-r145c.js). Two sheets may not share an id.
+import glob, re
+OTHER = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(R, 'src', 'js', '07zt*.js')) if '07zt40' not in f)
+for sh in S:
+    for it in sh['items']:
+        if re.search(r'\["' + re.escape(it[0]) + r'"', OTHER):
+            it[0] = it[0] + '_v2'
+for sh in S:
+    for it in sh['items']:
+        if isinstance(it[2], str):
+            it[2] = it[2].replace('colour', 'color')
 js = ('// 07zt40-art-r145.js — round 145: the Alpha trophies as wall mounts, the home\'s inner door and its five rugs (made by tools/world/r145_art.py — edit there).\n'
       '//   .\\tools\\sprites\\paint.ps1 -List r145\n'
       '(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[145]=ZSCN.WAVES[145]||"Round 145"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' +

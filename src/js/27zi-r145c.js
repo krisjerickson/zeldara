@@ -19,7 +19,9 @@ var ZR145C={ on:true, _byName:null,
     return null; } };
 if(typeof ZDLG!=='undefined'){ var _r145cs=ZDLG.say; ZDLG.say=function(name,text,opt){ try{ opt=opt||{}; if(ZR145C.on&&!opt.portrait&&!(opt.id&&typeof ZAtlas!=='undefined'&&ZAtlas.has&&ZAtlas.has(opt.id))){ var p=ZR145C.portrait(name); if(p){ opt=Object.assign({},opt,{portrait:p}); } } }catch(e){} return _r145cs.call(this,name,text,opt); }; }
 // two paintings never made: their nearest painted cousins
-(function(){ try{ if(typeof ZScn==='undefined'||!ZScn.META||!ZScn.META.items)return; var I=ZScn.META.items, A={cp_mushrooms:'pl_mushrooms',wl_vista_silverrun:'title_bg_3'}; Object.keys(A).forEach(function(k){ if(!I[k]&&I[A[k]])I[k]=I[A[k]]; }); }catch(e){} })();
+(function(){ try{ if(typeof ZScn==='undefined'||!ZScn.META||!ZScn.META.items)return; var I=ZScn.META.items, A={cp_mushrooms:'pl_mushrooms',wl_vista_silverrun:'title_bg_3'}; Object.keys(A).forEach(function(k){ if(!I[k]&&I[A[k]])I[k]=I[A[k]]; });
+  /* a picture painted again ("<id>_v2": a cut loading screen, the calmer hearth, Zola on the lift) takes the old one's place */
+  Object.keys(I).forEach(function(k){ if(/_v2$/.test(k))I[k.slice(0,-3)]=I[k]; }); }catch(e){} })();
 // the Relics page: the painted item icons
 if(typeof Tome!=='undefined'&&Tome.pic){ var _r145cp=Tome.pic; Tome.pic=function(cat,id,e,em){ if(cat==='relic'&&typeof ITEMS!=='undefined'&&ITEMS[id]&&typeof ZIcon!=='undefined')return ZIcon.item(id,em); return _r145cp.apply(this,arguments); }; }
 // the Tome, made current: the old Roll scroll (the roll is a move of its own now) leaves the Items page; the sky ports are written as two words
