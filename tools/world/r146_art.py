@@ -12,5 +12,14 @@ V = [('a', 'The slim obelisk', 'A pointed top above the plaque.'), ('b', 'The fl
 S = [{'id': 'sc_gauge_obelisk2', 'wave': 146, 'fam': 'icons', 'kind': 'obj', 'cols': 3, 'rows': 1, 'size': '1536x1024', 'refs': ['sc_gauge_runic'],
       'title': 'Three takes on the dark obelisk gauge, tighter and narrower, each in its own column, on a transparent background.',
       'items': [['gauge_obelisk2_%s' % k, 'Gauge — %s' % n, B % d, 140, 980] for k, n, d in V]}]
+NUM = ("A small round game badge with a painted number, glowing rune-blue (#3fe6f2) numeral carved in a dark slate disc with a thin teal rim, crisp, "
+       "readable at 20 pixels, centered on a transparent background. Hand-painted Norse storybook style. No other text. The number: %s.")
+S.append({'id': 'sc_notif_nums', 'wave': 146, 'fam': 'icons', 'kind': 'obj', 'cols': 4, 'rows': 3, 'size': '1536x1024', 'refs': ['sc_gauge_runic'],
+          'title': 'Eleven small round notification badges with rune-blue numbers 1 to 10 and 10+, each alone in its cell (the twelfth cell empty).',
+          'items': [['ui_num_%s' % (n if n != '10+' else 'more'), 'Notification badge %s' % n, NUM % n, 120, 120] for n in ['1','2','3','4','5','6','7','8','9','10','10+']]})
+S.append({'id': 'sc_guild_chair', 'wave': 146, 'fam': 'interior', 'kind': 'obj', 'cols': 2, 'rows': 1, 'size': '1536x1024', 'refs': [],
+          'title': 'Two chairs for the guild hall, each alone in its cell on a transparent background.',
+          'items': [['if_guild_chair', 'Guild chair', 'A sturdy carved wooden chair with a high back and a guild emblem, seen from a slight three-quarter top-down view, facing the viewer, empty, alone and centered on a transparent background. Hand-painted Norse storybook style. No text, no pixel art.', 120, 160],
+                    ['if_guild_bench', 'Guild bench', 'A long wooden bench with carved ends, seen from a slight three-quarter top-down view, empty, alone and centered on a transparent background. Hand-painted Norse storybook style. No text, no pixel art.', 220, 120]]})
 open(os.path.join(R, 'src', 'js', '07zt43-art-r146.js'), 'w', encoding='utf-8').write('// 07zt43-art-r146.js — round 146 (made by tools/world/r146_art.py).\n(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[146]=ZSCN.WAVES[146]||"Round 146"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' + json.dumps(S) + '); })();\n')
-open(os.path.join(R, 'sprites', 'requests', 'r146.txt'), 'w').write('sc_gauge_obelisk2\n')
+open(os.path.join(R, 'sprites', 'requests', 'r146b.txt'), 'w').write('sc_notif_nums\nsc_guild_chair\n')

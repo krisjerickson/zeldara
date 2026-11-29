@@ -1,0 +1,2 @@
+sc_notif_nums
+sc_guild_chair

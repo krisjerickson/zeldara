@@ -17,7 +17,7 @@ var ZMANA={ always:true,      // round 49 (Kris's card): always on the HUD, in e
     set('dng-mana-bar','w',Math.min(100,mana/mx*100)+'%'); set('dng-mana-txt','t',mana+'/'+mx);
     var dng=game.scene.isActive('Dungeon'); if(dng)return;      // the Dungeon draws its own health, experience and gold
     var hp=Math.max(0,Math.round(ps.hp||0)), mh=ps.maxHp||30, hpPct=Math.min(100,hp/mh*100); set('dng-hp-bar','w',hpPct+'%'); set('dng-hp-bar','bg',hpPct>60?'#44ff88':hpPct>30?'#ffaa00':'#ff3322'); set('dng-hp-txt','t',hp+'/'+mh);
-    var xpPct=Math.min(100,((ps.xp||0)/((ps.level||1)*100))*100); set('dng-xp-bar','w',xpPct+'%'); set('dng-lv-txt','t','Lv '+(ps.level||1)+' ('+Math.floor(xpPct)+'%)'); set('dng-gold-txt','t','💰 '+(ps.gold||0)+'g');
+    var xpPct=Math.min(100,((ps.xp||0)/(typeof _xpNeed==='function'?_xpNeed(ps.level||1):(ps.level||1)*100))*100      /* round 146 (Kris: the bar looked full before a level-up): the real need, 300 × level (400 × from 15) */); set('dng-xp-bar','w',xpPct+'%'); set('dng-lv-txt','t','Lv '+(ps.level||1)+' ('+Math.floor(xpPct)+'%)'); set('dng-gold-txt','t','💰 '+(ps.gold||0)+'g');
     var key=['VolcanoMaze','VolcanoBulletHell','VolcanoPuzzle','VolcanoEscape','VolcanoBossRush'].find(function(k){ return game.scene.isActive(k); });
     if(key){ var sc=game.scene.getScene(key), nm=sc&&sc.site&&typeof VOLC_NAMES!=='undefined'?VOLC_NAMES[sc.site.id]:null; set('dng-title','t',key==='VolcanoBossRush'?'🌋 Muspelheim':'🔥 '+(nm||'The forge')); } } };
 if(typeof setInterval!=='undefined'&&typeof document!=='undefined')setInterval(ZMANA.tick,200);
