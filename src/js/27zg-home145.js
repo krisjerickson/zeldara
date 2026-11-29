@@ -60,6 +60,7 @@ var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
       var rugs=st>=4?[['tf_rug',4.4,4.2,5.2,2.7],['tf_runner',6.45,7.1,1.1,1.9]]:st>=3?[['tf_rug',4.7,4.4,4.6,2.3]]:st>=2?[['tf_rug',5.1,4.7,3.8,1.9]]:[];
       if(type==='house_hall')rugs=st>=4?[['tf_rug',4.2,2.25,5.6,1.5],['tf_runner',6.45,7.4,1.1,1.6]]:st>=2?[['tf_rug',5,2.3,4,1.3]]:[];
       if(Zs.has('hm_rug_'+st))rugs=type==='house'?[['hm_rug_'+st,4.5,4.3,5,2.6]]:[['hm_rug_'+st,3.5,2.4,7,1.5]];      /* the home's own rugs, once painted (r145) */
+      if(typeof ZINT145!=='undefined'&&ZINT145.on&&(Zs.has('rg_house_1')||Zs.has('rg_house_hall_1')))rugs=[];      /* round 146: one rug only — the painted seasonal rug of 27zm (under the table) */
       rugs.forEach(function(r){ if(Zs.has(r[0]))Zs.rect(m,r[0],r[1]*LT,r[2]*LT,r[3]*LT,r[4]*LT,{}); });
       if(st>=3&&Zs.has('iw_realm_banners'))Zs.sprite(m,'iw_realm_banners',(type==='house'?7.9:10.6)*LT,1.9*LT,LT*1.55,{shadow:false,sp:{depth:1.9*LT}});
       if(st>=4&&type==='house_hall'&&Zs.has('iw_tree_panel'))Zs.sprite(m,'iw_tree_panel',3.3*LT,1.9*LT,LT*1.5,{shadow:false,sp:{depth:1.9*LT}});

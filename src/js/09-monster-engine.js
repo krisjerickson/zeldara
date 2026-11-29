@@ -147,7 +147,7 @@ MX.onHp=function(mon,v){ var m=mon._m, old=mon._hp, d=old-v; if(!m||d<=0){ mon._
     else if(D.name==='armor'&&m.armor>0&&!_strip){ m.armor--; d*=1-(p.red||0.7); say(m.armor>0?'armor ('+m.armor+')':'armor breaks!','#ffd080'); if(m.armor<=0)MX.ev(mon,'def_armor_break'); }
     else if(D.name==='dodge'&&m.dodgeCd<=0){ m.dodgeCd=p.cd||4; d*=MX.DODGE_KEEP; say('half-dodged','#ffffff'); MX.ev(mon,'def_dodge'); }      /* round 140 (Kris: "they should always take damage when the swing is on them"): a dodge is a graze, never a clean miss */
     else if(D.name==='tiny'&&Math.random()<(p.c||0.25)){ d*=MX.DODGE_KEEP; say('grazed','#ffffff'); }
-    else if(D.name==='thorns'&&kind==='melee'&&A){ A.hurt(p.d||1,'thorns','#c0e070',true); MX.ev(mon,'def_thorns'); }
+    else if(D.name==='thorns'&&kind==='melee'&&A&&!((mon.def&&mon.def.sec===1)||(mon.sec===1)||((typeof MDEFS!=='undefined'&&MDEFS[mon.type]&&MDEFS[mon.type].sec)===1))){      /* round 146 (Kris: thorns "too difficult for the first realm"): only from Fernheim on */ A.hurt(p.d||1,'thorns','#c0e070',true); MX.ev(mon,'def_thorns'); }
     else if(D.name==='bubble'){ var now=m.t; m.hits=m.hits.filter(function(h){ return now-h<1.5; }); m.hits.push(now); if(m.hits.length>=(p.n||3)){ m.invuln=p.t||2; m.hits=[]; say('shielded!','#9fe8ff'); MX.ev(mon,'def_bubble'); } }
     else if(D.name==='weak'&&p.k===kind){ d*=p.m||2; }
   }

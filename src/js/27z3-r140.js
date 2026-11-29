@@ -155,7 +155,12 @@ if(typeof ZRESP!=='undefined'){ var _back0=ZRESP.back;
   var _dsh=typeof ZDeath!=='undefined'&&ZDeath.show; if(_dsh){ ZDeath.show=function(L,I,done){ var r=_dsh.apply(this,arguments); try{ var b=document.getElementById('zdeath-btn'), b2=document.getElementById('zdeath-door');
       if(b&&b2&&!b2._r140){ b2._r140=1; var row=document.createElement('div'); row.className='zd-btns'; b.parentNode.insertBefore(row,b); row.appendChild(b2); row.appendChild(b);
         var st=document.getElementById('zr140-death'); if(!st){ st=document.createElement('style'); st.id='zr140-death'; st.textContent='#modal-death .zd-btns{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:6px}#modal-death .zd-btns .zd-door{margin-left:0!important;filter:none!important;animation:zdPulse 1.6s ease-in-out infinite!important}#modal-death .zd-btns #zdeath-btn{animation:none;filter:saturate(.7)}'; document.head.appendChild(st); }
-        b2.addEventListener('pointerup',function(e){ e.stopPropagation(); },false); try{ b2.focus(); }catch(e){} } }catch(e){} return r; }; } }
+        b2.addEventListener('pointerup',function(e){ e.stopPropagation(); },false); try{ b2.focus(); }catch(e){}
+        /* round 146 (Kris: "you still can't click the revive at the entrance … it moved now, but it doesn't click"): a press anywhere on the door
+           button is caught first, before anything over the page can take it — the same way the village button is (21c) */
+        var tap2=function(e){ if(!b2.isConnected){ window.removeEventListener('pointerup',tap2,true); window.removeEventListener('click',tap2,true); return; } var R=b2.getBoundingClientRect();
+          if(e.clientX>=R.left-4&&e.clientX<=R.right+4&&e.clientY>=R.top-4&&e.clientY<=R.bottom+4){ e.preventDefault(); e.stopPropagation(); if(!b2._fired){ b2._fired=1; window.removeEventListener('pointerup',tap2,true); window.removeEventListener('click',tap2,true); if(b2.onclick)b2.onclick(); } } };
+        window.addEventListener('pointerup',tap2,true); window.addEventListener('click',tap2,true); } }catch(e){} return r; }; } }
 
 // ── 11. the story first: no village chatter while the story speaks ──
 if(typeof ZVOICE!=='undefined'&&ZVOICE.barks){ var _bk0=ZVOICE.barks; ZVOICE.barks=function(ws){ var ps=ws&&ws.playerState; if(ps&&ps.walk&&ps.walk!=='done')return; if(typeof ZWALK!=='undefined'&&ZWALK._ow)return; if(typeof ZDLG!=='undefined'&&(ZDLG.cur||ZDLG.open))return; return _bk0.apply(this,arguments); }; }
