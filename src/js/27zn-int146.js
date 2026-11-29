@@ -14,6 +14,7 @@ var ZINT146={ on:true, N:[0,0,2,3,5,6] };
       // along the back wall first, then the side walls (the middle of the room stays open)
       var spots=[]; for(var x=1;x<W-1;x++)spots.push([x,2]); for(var y=3;y<H-2;y++){ spots.push([1,y]); spots.push([W-2,y]); }
       var put=function(id,w){ if(!Zs.has(id))return false; for(var i=0;i<spots.length;i++){ var p=spots[i]; if(free(p[0],p[1])&&(w<2||free(p[0]+1,p[1]))){ used[p[0]+','+p[1]]=1; if(w>1)used[(p[0]+1)+','+p[1]]=1; Zs.fit(m,id,(p[0]+(w>1?1:0.5))*LT,(p[1]+0.95)*LT,LT*(w>1?2:1.2),{shw:0.25}); return true; } } return false; };
+      if(b==='guild'){ put('if_guild_chair',1); put('if_guild_bench',2); }      /* round 146 (Kris: Oswin says to sit, but there is no chair) */
       var n=ZINT146.N[Math.max(0,Math.min(5,st))]||0; for(var i=1;i<=n;i++)put('ig_'+b+'_'+i,i%2?2:1);
       put('is_'+b+'_'+se,1);
     }catch(e){ if(!ZINT146._e){ ZINT146._e=1; console.warn('int146',e); } } return m; }; })();

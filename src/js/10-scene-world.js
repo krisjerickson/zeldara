@@ -191,7 +191,9 @@ class WorldScene extends Phaser.Scene{
         }
       });
       // If away >60s, respawn 30% of dead overworld monsters
-      if(elapsed>60000&&sceneRef.worldMonsters){
+      /* round 146 (Kris: "enemies you've killed in the overworld … once you go into a building or adventure site, these enemies are there again … a fully
+         white version"): the old 30 % return after 60 s away is off — the new rules (respawn by realm progress) replace it (27zo ZSPAWN146) */
+      if(typeof ZSPAWN146!=='undefined'&&ZSPAWN146.legacy&&elapsed>60000&&sceneRef.worldMonsters){
         var dead=sceneRef.worldMonsters.filter(function(m){return m.dead;});
         var toRevive=Math.ceil(dead.length*0.3);
         for(var ri=0;ri<toRevive;ri++){
@@ -201,7 +203,7 @@ class WorldScene extends Phaser.Scene{
           /* round 137 (Kris: "monsters are invisible, but still have hit boxes and deal damage … after going into an adventure site and leaving"): the
              fall left the body at alpha 0 and scale 1.4 — this revival made it active again but never visible. It comes back whole, at its spawn. */
           if(rm.spawnX!==undefined){ rm.x=rm.spawnX; rm.y=rm.spawnY; }
-          if(rm.cont){ rm.cont.setActive(true).setVisible(true).setAlpha(1).setScale(1); rm.cont.setPosition(rm.x,rm.y); rm.cont.setDepth(WR_DEPTH(rm.y)); }
+          if(rm.spr&&rm.spr.clearTint)rm.spr.clearTint(); if(rm.cont){ rm.cont.setActive(true).setVisible(true).setAlpha(1).setScale(1); rm.cont.setPosition(rm.x,rm.y); rm.cont.setDepth(WR_DEPTH(rm.y)); }
           if(rm.mx&&typeof MX!=='undefined'&&MX.reset)MX.reset(rm);
           if(rm.hpFill)rm.hpFill.displayWidth=28;
         }

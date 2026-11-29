@@ -22,3 +22,23 @@ setInterval(function(){ try{ var m=document.getElementById('modal-inventory'); i
     var st=document.createElement('style'); st.textContent='#zxp146{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font:700 13px "Segoe UI";color:#e8eef6}#zxp146 i{flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 1px 2px #000}#zxp146 u{display:block;height:100%;background:linear-gradient(90deg,#1e6fd0,#4ff0e0);transition:width .35s}#zxp146 em{font-style:normal;min-width:110px;text-align:right;color:#9ff8f0}'; document.head.appendChild(st); }
   var lv=ps.level||1, need=typeof _xpNeed==='function'?_xpNeed(lv):lv*300, xp=Math.max(0,Math.floor(ps.xp||0)), cap=typeof ZF145!=='undefined'?ZF145.cap(ps):99;
   x.querySelector('b').textContent='Level '+lv; x.querySelector('u').style.width=(lv>=cap?100:Math.min(100,xp/need*100))+'%'; x.querySelector('em').textContent=lv>=cap?'level cap':xp+' / '+need+' XP'; }catch(e){} },300);
+var ZSPAWN146={ legacy:false };      // round 146: the old timed overworld respawn is off; the realm-progress rules (proposal, Lab) replace it
+// (Kris: "when you enter an adventure site, you need to have no enemies that immediately engage with you"): after a floor's foes are placed,
+//   any within 9 tiles of where you arrive is moved away to a free spot beyond 12 tiles (or, if none, left asleep until you come close).
+(function(){ if(typeof DungeonScene==='undefined')return; var P=DungeonScene.prototype, s0=P._spawnMonsters; if(!s0)return;
+  P._spawnMonsters=function(){ var r=s0.apply(this,arguments); try{ var sc=this, M=sc._lab, T=(M&&M.T)||32, px=sc.player?sc.player.x:(M&&M.spawn&&M.spawn.x), py=sc.player?sc.player.y:(M&&M.spawn&&M.spawn.y); if(px===undefined)return r;
+      var free=function(x,y){ var tx=Math.floor(x/T), ty=Math.floor(y/T); return M&&M.solid&&tx>0&&ty>0&&tx<M.w-1&&ty<M.h-1&&!M.solid[ty*M.w+tx]; };
+      (sc.monsters||[]).forEach(function(m){ if(!m||m.dead||m.boss)return; if(Math.hypot(m.x-px,m.y-py)>=9*T)return;
+        for(var k=0;k<40;k++){ var a=Math.random()*Math.PI*2, d=(12+Math.random()*8)*T, x=px+Math.cos(a)*d, y=py+Math.sin(a)*d; if(free(x,y)){ m.x=x; m.y=y; if(m.cont)m.cont.setPosition(x,y); if(m.spawnX!==undefined){ m.spawnX=x; m.spawnY=y; } return; } }
+        m.state='idle'; m.atkTimer=4; }); }catch(e){} return r; }; })();
+// 3 (Kris: "the ? with number of notifications should have the number be rune-blue and be painted icons for 1-10, and then any more just shows
+//   10+"): the painted badges ui_num_1..10 and ui_num_more, the plain number only until they load.
+(function(){ if(typeof ZHELP==='undefined'||!ZHELP.badge)return; var b0=ZHELP.badge; ZHELP.badge=function(){ var r=b0.apply(this,arguments); try{ var i=ZHELP.btn().querySelector('i'), n=ZHELP.unread(); if(!n)return r;
+    var id=n>10?'ui_num_more':'ui_num_'+n, u=typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(id):null; if(u){ i.textContent=''; i.style.background='url("'+u+'") center/contain no-repeat'; i.style.color='transparent'; i.style.minWidth=i.style.height='22px'; i.style.border='0'; i.style.boxShadow='none'; }
+    else { i.textContent=n>10?'10+':String(n); i.style.color='#3fe6f2'; } }catch(e){} return r; }; })();
+// Weapons (Kris: "we are able to 1 or 2 shot most enemies in the first realm by getting the overpowered ice sword"): the forged elemental blades
+//   wait for their realm — the first tier from the start, the second when Fernheim opens, the third with Cragland, the fourth with Cinderheim.
+(function(){ if(typeof ITEMS==='undefined'||typeof ZForge==='undefined')return;
+  var T={flame_iron:1,frost_iron:1,thunder_iron:1,inferno_edge:2,glacier_sword:2,storm_blade:2,magma_cleaver:3,permafrost:3,cyclone_blade:3,volcano_lord:4,absolute_zero:4,thunder_god:4,elemental_sovereign:4};
+  Object.keys(T).forEach(function(k){ if(ITEMS[k])ITEMS[k].secReq=Math.max(ITEMS[k].secReq||1,T[k]); });
+  var c1=ZForge.can; ZForge.can=function(ps,id){ var I=ITEMS[id], m=Math.max.apply(null,(ps&&ps.unlockedSections)||[1]); if(I&&I.secReq&&m<I.secReq)return false; return c1.apply(this,arguments); }; })();
