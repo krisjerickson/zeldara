@@ -24,9 +24,13 @@ var ZOSW={ on:true, NAME:'Master Oswin', ID:'npc_guild', PAY:50,
       L.push('But not with a wooden blade. Start small, and earn your steel: '+(function(){ var C=ZOSW.camp(ws); return C?'the '+C.T.name+', a camp on the road east of the village':'a camp on the road east of the village'; })()+' — its guards took my purse, fifty gold, and it sits in their chest. Beat every guard (some hide until you come close), then Tab at the chest. Keep the gold.');
       L.push('And Old Nell at the pier lost her net to the lake\'s far shore. Two skeletons stand over it. Bring it to her; she will pay you fifty more. The village shop has an iron sword for forty — and a potion or two for the road. Spend it there.');      /* round 137: the shield comes from the wolf at the sheep pen (21v2), so no shield to buy */
       L.push('Everything I tell you is written in your journal. Come back when you are done, and I will tell you what is next. But first — Elder Runa wants you at the Runestone on the Green.'); }      /* round 137: the next step, said where it happens */
-    else { if(T.camp===1||T.net&&T.net<3)L.push(ZOSW.remind(ws));
-      var N=typeof ZQMAP!=='undefined'?ZQMAP.next(ws):null; if(N&&!(T.camp===1||T.net&&T.net<3))L.push('What is next: '+N.t.charAt(0).toLowerCase()+N.t.slice(1)+'.');
-      if(ZOSW.stuck(ws)){ var tg=typeof ZJOUR!=='undefined'?ZJOUR.target(ws):null; if(tg)L.push('You have been circling. Listen: '+tg.t+' — '+Math.round(Math.hypot(tg.x-ws.player.x,tg.y-ws.player.y)/TILE)+' paces to the '+ZOSW.dir(ws,tg.x,tg.y)+'. The gold arrow on your little map points there.'); ps.pathT=0; }
+    /* round 146 (Kris: "master oswin needs to help with the most important aspects of progressing through the game instead of being stuck on quests you
+       decided not to do"): the two starter errands are asked after only until your first adventure site; from then on he leads with the main road,
+       and mentions them once, in passing, as something that can wait */
+    else { var _open=(T.camp===1||T.net&&T.net<3), _sm=_open&&ZOSW.small(ws); if(_sm)L.push(ZOSW.remind(ws));
+      var N=typeof ZQMAP!=='undefined'?ZQMAP.next(ws):null; if(N&&!_sm)L.push('What is next: '+N.t.charAt(0).toLowerCase()+N.t.slice(1)+'.');
+      if(_open&&!_sm&&!ps.oswinAside){ ps.oswinAside=1; L.push('My purse and Old Nell\'s net can wait — they will keep. The road ahead will not.'); if(/^tq:/.test(ps.tracked||''))ps.tracked=null; }
+      if(ZOSW.stuck(ws)){ var tg=!_sm&&N&&N.S?{t:N.t.charAt(0).toLowerCase()+N.t.slice(1),x:(N.S.tx+1.5)*TILE,y:(N.S.ty+1.5)*TILE}:(typeof ZJOUR!=='undefined'?ZJOUR.target(ws):null); if(tg)L.push('You have been circling. Listen: '+tg.t+' — '+Math.round(Math.hypot(tg.x-ws.player.x,tg.y-ws.player.y)/TILE)+' paces to the '+ZOSW.dir(ws,tg.x,tg.y)+'. The gold arrow on your little map points there.'); ps.pathT=0; }
       /* round 102 (Kris ✓ "say early what the end needs … only once you reveal the volcanos"): when the forges rise, Oswin names the staff the great hearth needs */
       if(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps)&&!ps.oswinStaff&&(ps.inventory||[]).indexOf('sov_staff')<0&&!(ps.equip&&ps.equip.mWeapon==='sov_staff')){ ps.oswinStaff=true;
         L.push('The volcanoes have woken — so hear what the old sagas say. The great hearth under Muspelheim takes four Heartglasses and the Sovereign staff. The staff goes to whoever beats all sixteen mage-tower masters — or the apothecary can work an Arcane staff up into one, for six thousand gold and a fistful of gems. Choose your road, and start putting gold aside.'); }
@@ -103,6 +107,7 @@ var ZOSW={ on:true, NAME:'Master Oswin', ID:'npc_guild', PAY:50,
     if(typeof ZDLG!=='undefined'&&ZDLG.on)ZDLG.say('Old Nell the Fisher',line,{id:'vf_fisher'}); else showNotif('Old Nell: "'+line+'"','#cfe8ff'); },
   campDone:function(ws,C){ var ps=ws.playerState, T=ZOSW.tq(ps); if(T.camp!==1||!C||C.id!==T.campId)return; T.camp=3; ps.gold=(ps.gold||0)+ZOSW.PAY; showNotif('💰 Oswin\'s purse — 50 gold, his to give and now yours.','#ffd700'); if(ps.tracked==='tq:camp')ps.tracked=T.net&&T.net<3?'tq:net':null; if(ws._emitUI)ws._emitUI(); },
   // ── stuck: 20 minutes of play without the Saga moving ──
+  small:function(ws){ var ps=ws.playerState, cq=ps.completedQuests||[]; return (ps.oswin||0)<=3&&!cq.some(function(k){ return /^s\d_/.test(k); })&&Math.max.apply(null,ps.unlockedSections||[1])<2; },
   stuck:function(ws){ return (ws.playerState.pathT||0)>=1200; },
   // ── rumours: one thing you have not found, in a realm you can reach ──
   rumour:function(ws){ var ps=ws.playerState, wd=ws.wd||{}, ul=ps.unlockedSections||[1], R=ps.rumours||(ps.rumours=[]), ex=function(S){ return typeof _wmExplored!=='function'||_wmExplored(ps,S.tx+1.5,S.ty+1.5); };

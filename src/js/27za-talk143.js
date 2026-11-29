@@ -8,6 +8,7 @@
 // ║    stays only for a cry in a fight, inside a site, or a shopkeeper's aside over an open shop window (doc 99, "when a brief line is right").
 // ║ Switch: ZTALK.on; ZTALK.ALL (false = the old "long lines only").
 // ═══════════════════════════════════════════════════════════════════════
+var _ZTALK0=typeof ZTALK!=='undefined'?ZTALK:null;      /* round 146: this file used to replace the round-62 ZTALK whole, losing its grid() (the Apothecary's staff-craft and the hall panels broke); its parts are kept below */
 var ZTALK={ on:true, ALL:true,
   calm:function(){ try{ var sc=typeof _activePlayScene==='function'&&_activePlayScene(false), k=sc&&sc.sys.settings.key; if(k!=='World'&&k!=='Building')return false;
       if(typeof ZR140!=='undefined'&&ZR140.calm&&!ZR140.calm())return false;
@@ -18,3 +19,4 @@ if(typeof ZMSG!=='undefined'){ var _zt_say=ZMSG.say; ZMSG.say=function(name,text
     try{ if(typeof ZDLG!=='undefined'&&ZDLG.on&&(ZDLG.open||(ZTALK.ALL&&ZTALK.calm()))){ ZDLG.say(name,text,{}); return; } }catch(e){} return _zt_say.apply(this,arguments); }; }
 if(typeof ZVOICE!=='undefined'){ var _zt_bub=ZVOICE.bubble; ZVOICE.bubble=function(){ if(ZTALK.on&&typeof ZDLG!=='undefined'&&ZDLG.open)return; return _zt_bub.apply(this,arguments); }; }
 if(typeof ZDLG!=='undefined'){ var _zt_dsay=ZDLG.say; ZDLG.say=function(){ if(ZTALK.on)try{ ZTALK.hide(); }catch(e){} return _zt_dsay.apply(this,arguments); }; }
+if(_ZTALK0)for(var _zk in _ZTALK0)if(!(_zk in ZTALK))ZTALK[_zk]=_ZTALK0[_zk];

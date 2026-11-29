@@ -40,9 +40,9 @@ var ZHit={
     return Math.round(Math.max(5,(tome&&tome.atk)||12)*m); },
   // ── the hit ──  kind: 'melee' | 'ranged' | 'spell' | 'familiar' | 'skill'.  o: {el, sub, spell, pure, noProc, rnd}
   dmg:function(scene,mon,raw,kind,o){ o=o||{}; if(!mon)return 0; if(kind!=='familiar'){ var _cps=ZHit._ps(); if(_cps)_cps._cbT=Date.now(); }      /* round 83: you are fighting (ZMREGEN) */ var H=o.el!==undefined?{els:o.el==='all'?'all':ZEL.els(o.el),add:0}:ZHit.hero(kind==='skill'?'melee':kind,o);
-    var def=o.pure?0:ZHit.defOf(mon), d=ZHit.pct(raw+H.add,def);
+    var def=o.pure?0:ZHit.defOf(mon), _ewo=typeof ZWEAP146!=='undefined'&&ZWEAP146.elWeakOnly, d=ZHit.pct(raw+(_ewo?0:H.add),def);      /* round 146 (doc 105 §4): a weapon's element number counts only against foes weak to it */
     if(kind==='familiar'){ d=Math.min(d,Math.max(1,raw-def+1)); }
-    var mel=ZEL.mon(mon), boss=ZEL.monBoss(mon), t=ZEL.tier(H.els,mel,boss), be=ZEL.bestEl(H.els,mel);
+    var mel=ZEL.mon(mon), boss=ZEL.monBoss(mon), t=ZEL.tier(H.els,mel,boss), be=ZEL.bestEl(H.els,mel); if(_ewo&&H.add&&t>0)d+=ZHit.pct(H.add,def);
     if(kind==='familiar'&&t<0&&mon.kit&&mon.kit.def&&mon.kit.def.some(function(D){ return D.name==='resist'&&(D.p.el||'fire')===be; }))t=0;   // its kit already cuts this familiar (07rb) — not twice
     d*=ZEL.mult(t,kind,boss);
     if(typeof ZPOT!=='undefined')d*=ZPOT.mult(kind,o);      // round 61: a coating's +15 %

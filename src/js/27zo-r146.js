@@ -22,7 +22,7 @@ setInterval(function(){ try{ var m=document.getElementById('modal-inventory'); i
     var st=document.createElement('style'); st.textContent='#zxp146{display:flex;align-items:center;gap:10px;margin:2px 0 8px;font:700 13px "Segoe UI";color:#e8eef6}#zxp146 i{flex:1;height:10px;border-radius:5px;background:rgba(0,0,0,.5);overflow:hidden;box-shadow:inset 0 1px 2px #000}#zxp146 u{display:block;height:100%;background:linear-gradient(90deg,#1e6fd0,#4ff0e0);transition:width .35s}#zxp146 em{font-style:normal;min-width:110px;text-align:right;color:#9ff8f0}'; document.head.appendChild(st); }
   var lv=ps.level||1, need=typeof _xpNeed==='function'?_xpNeed(lv):lv*300, xp=Math.max(0,Math.floor(ps.xp||0)), cap=typeof ZF145!=='undefined'?ZF145.cap(ps):99;
   x.querySelector('b').textContent='Level '+lv; x.querySelector('u').style.width=(lv>=cap?100:Math.min(100,xp/need*100))+'%'; x.querySelector('em').textContent=lv>=cap?'level cap':xp+' / '+need+' XP'; }catch(e){} },300);
-var ZSPAWN146={ legacy:false };      // round 146: the old timed overworld respawn is off; the realm-progress rules (proposal, Lab) replace it
+var ZSPAWN146={ legacy:false }, ZWEAP146={ elWeakOnly:true };      // round 146: the old timed overworld respawn is off; the realm-progress rules (proposal, Lab) replace it
 // (Kris: "when you enter an adventure site, you need to have no enemies that immediately engage with you"): after a floor's foes are placed,
 //   any within 9 tiles of where you arrive is moved away to a free spot beyond 12 tiles (or, if none, left asleep until you come close).
 (function(){ if(typeof DungeonScene==='undefined')return; var P=DungeonScene.prototype, s0=P._spawnMonsters; if(!s0)return;

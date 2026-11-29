@@ -1,0 +1,10 @@
+sc_sit_f_v2
+sc_glimmer_pieces
+sc_site_outside_2
+sc_site_outside_4
+sc_wt_isle
+sc_wt_rise
+sc_wt_rise2
+sc_wt_rise3
+sc_wt_boat
+sc_wt_ocean

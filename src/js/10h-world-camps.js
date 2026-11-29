@@ -66,7 +66,7 @@ Object.assign(WorldScene.prototype,{
         if(done[id]){ C.state='spent'; if(C.spr)C.spr.setFrame('2'); if(C.glow)C.glow.setVisible(false); this._camps.push(C); return C; }
         var n=Math.max(2,Math.min(7,3+Math.floor(rng.next()*3)+ZDiff.cur().guards)); for(var i=0;i<n;i++){ var a=i/n*Math.PI*2+rng.next()*0.4, gx=x+Math.cos(a)*(42+rng.next()*14), gy=y+Math.sin(a)*(30+rng.next()*10);
           if(!self._canGoMonster(gx,gy)){ gx=x+Math.cos(a)*24; gy=y+Math.sin(a)*18; }
-          var pick=null; for(var k=0;k<8&&(!pick||MON_LEGACY[pick.R.id]);k++)pick=monPick(rng,sec,'main');
+          var pick=null; for(var k=0;k<8&&(!pick||MON_LEGACY[pick.R.id]);k++)pick=monPick(rng,sec,'main',typeof ZELT146!=='undefined'?ZELT146.weight(ZELT146.campTheme(T0),sec,'main'):null);      /* round 146: the camp leans to its elements */
           if(!pick||MON_LEGACY[pick.R.id])continue;
           if(_campNoGuard(pick.R))pick={R:_campSwapGuard(pick.R,id,i)};      /* round 108: a day-awake stand-in, chosen without the rng (the camps and their ids stay where saves expect them) */
           var mon=this._spawnRosterMon(pick.R.id,gx,gy,sec,rng,{alpha:i===0&&n>=ZDiff.cur().alphaAt}); if(!mon)continue;

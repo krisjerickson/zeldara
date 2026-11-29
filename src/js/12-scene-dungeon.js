@@ -980,7 +980,7 @@ class DungeonScene extends Phaser.Scene{
     for(var t=0;t<2000&&placed<n;t++){ var x=R.i(2,DW-3), y=R.i(2,DH-3); if(this.dtiles[y][x]===DNG.WALL||(this._labReach&&!this._labReach[y*DW+x]))continue; if(Math.hypot(x-en.x,y-en.y)<6||Math.hypot(x-bx,y-by)<2.5)continue;
       var m=this._spawnMonster(base,x*TILE+TILE/2,y*TILE+TILE/2,false,done?1.25:1,true,E._rid); if(m){ m.eliteKin=true; placed++; } } }
   _spawnRosterMonster(mx,my){
-    var q=this.siteSection||1, seg=this.siteType==='tower'?'tow':'dun', pick=monPick({next:Math.random},q,seg), R=pick.R;
+    var q=this.siteSection||1, seg=this.siteType==='tower'?'tow':'dun', pick=monPick({next:Math.random},q,seg,typeof ZELT146!=='undefined'?ZELT146.weight(ZELT146.siteTheme(this),q,seg):null), R=pick.R;      /* round 146: the site leans to its elements */
     if(MON_LEGACY[R.id]){ var key='rs_'+R.id; if(!MDEFS[key]){ var base=MDEFS[MON_LEGACY[R.id]], st=MX.stats(R,q); MDEFS[key]=Object.assign({},base,{boss:false,name:R.name,hp:st.hp,atk:st.atk,def:st.def,xp:st.xp,gMin:st.gMin,gMax:st.gMax,r:Math.min(base.r,13),sec:q}); }
       return this._spawnMonster(key,mx,my,false,1,false,R.id); }
     var mon=MX.spawn(this,R.id,mx,my,{q:q}); if(mon){ mon.isBoss=false; this.monsters.push(mon); } return mon;
