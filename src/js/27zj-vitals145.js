@@ -78,8 +78,8 @@ ZVIT.side=function(){ var m=document.getElementById('modal-inventory'); if(!m||m
 // roots, five runic) take over as soon as their paintings are in. Each painting is measured once in the page — the empty slot (where the level
 // rises), the plaque above it (the numbers) and the socket below (the heart or the drop) are found from its transparent parts — so any of the
 // ten fits without hand-placed numbers. Until they are in, the drawn look stays. ZVIT.PAINT picks the painting; the Lab shows all ten.
-ZVIT.PAINTS=['roots_slim','roots_braid','roots_trunk','roots_leaf','roots_old','rune_pillar','rune_obelisk','rune_gilded','rune_knot','rune_crystal'];
-ZVIT.PAINT='rune_obelisk';      /* round 146: Kris's favorite (a tighter take is being painted: gauge_obelisk2_a..c) */ ZVIT._geo={};
+ZVIT.PAINTS=['obelisk2_a','obelisk2_b','obelisk2_c','roots_slim','roots_braid','roots_trunk','roots_leaf','roots_old','rune_pillar','rune_obelisk','rune_gilded','rune_knot','rune_crystal'];
+ZVIT.PAINT='obelisk2_a';      /* round 146: Kris's favorite (a tighter take is being painted: gauge_obelisk2_a..c) */ ZVIT._geo={};
 ZVIT.geo=function(id){ if(ZVIT._geo[id]!==undefined)return ZVIT._geo[id]; var u=typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(id):null; if(!u)return null; ZVIT._geo[id]=null;
   var im=new Image(); im.onload=function(){ try{ var W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); x.drawImage(im,0,0); var D=x.getImageData(0,0,W,H).data, A=function(i,j){ return D[(j*W+i)*4+3]; };
       // the painted parts' box
