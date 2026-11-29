@@ -8,8 +8,8 @@
 // ║    you point at them; on a narrow (phone, upright) screen the logo sits above the buttons.
 // ║ Until the paintings are in, today's title shows (and switches over by itself once they arrive). Switch: ZT144.on.
 // ═══════════════════════════════════════════════════════════════════════
-var ZT144={ on:true, AUR:false, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_new', RET:'btn_01_ret', LIT:'btn_01_lit',
-  ready:function(){ return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(ZT144.BG)&&ZScn.has(ZT144.LOGO)&&ZScn.has(ZT144.NEW)&&ZScn.has(ZT144.RET); },
+var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 146: Kris ✓ take 2 C ("this is great") — used as soon as its painting is in */ LOGO:'logoz_01', NEW:'btn_01_new', RET:'btn_01_ret', LIT:'btn_01_lit',
+  ready:function(){ if(ZT144.PICK&&typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(ZT144.PICK))ZT144.BG=ZT144.PICK; return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(ZT144.BG)&&ZScn.has(ZT144.LOGO)&&ZScn.has(ZT144.NEW)&&ZScn.has(ZT144.RET); },
   // where things go: {logo:{cx,cy,w}, btns:[{x,y,w,h}…]}
   layout:function(W,H,n){ var nar=W/H<1.2, L={};
     if(!nar){ var lw=Math.min(W*0.48,H*0.95*1.575); L.logo={cx:W*0.32,cy:H*0.5,w:lw}; var bw=Math.min(W*0.25,H*0.2*2.1), bh=bw/2.11;
