@@ -42,3 +42,12 @@ var ZSPAWN146={ legacy:false };      // round 146: the old timed overworld respa
   var T={flame_iron:1,frost_iron:1,thunder_iron:1,inferno_edge:2,glacier_sword:2,storm_blade:2,magma_cleaver:3,permafrost:3,cyclone_blade:3,volcano_lord:4,absolute_zero:4,thunder_god:4,elemental_sovereign:4};
   Object.keys(T).forEach(function(k){ if(ITEMS[k])ITEMS[k].secReq=Math.max(ITEMS[k].secReq||1,T[k]); });
   var c1=ZForge.can; ZForge.can=function(ps,id){ var I=ITEMS[id], m=Math.max.apply(null,(ps&&ps.unlockedSections)||[1]); if(I&&I.secReq&&m<I.secReq)return false; return c1.apply(this,arguments); }; })();
+// 6b (the Tab survey, tests/tab_survey.py: Elder Runa stood 0.9 tiles from the Mirrowby waystone — the case Kris met): village folk keep at least
+//   4 tiles from every waystone, door and gate; one standing closer is moved out along the same line (and its home spot with it).
+setInterval(function(){ try{ var ws=game.scene.getScene('World'); if(!ws||!ws.wd||!ws.sys.isActive())return; var T=TILE, pts=[];
+    (ws.wd.waystones||[]).forEach(function(w){ pts.push([(w.x+0.5)*T,(w.y+0.5)*T]); }); (ws.wd.gates||[]).forEach(function(g){ pts.push([(g.x+0.5)*T,(g.y+0.5)*T]); });
+    (ws.wd.buildings||[]).forEach(function(b){ if(b.worldX!=null)pts.push([b.worldX+(b.w||0)*T/2,b.worldY+(b.h||0)*T]); });
+    (ws._villageNPCs||[]).concat(ws._folk||[]).forEach(function(n){ var o=n.spr||n.cont||n.sprite||n, x=o.x!==undefined?o.x:n.x, y=o.y!==undefined?o.y:n.y; if(x==null)return;
+      pts.forEach(function(p){ var d=Math.hypot(x-p[0],y-p[1]); if(d<4*T){ var k=(4*T-d)+2, ux=(x-p[0])/(d||1), uy=(y-p[1])/(d||1); if(!d){ ux=1; uy=0; }
+          ['x','hx','homeX','sx','spawnX','baseX'].forEach(function(f){ if(typeof n[f]==='number')n[f]+=ux*k; }); ['y','hy','homeY','sy','spawnY','baseY'].forEach(function(f){ if(typeof n[f]==='number')n[f]+=uy*k; });
+          if(o!==n){ o.x+=ux*k; o.y+=uy*k; } x+=ux*k; y+=uy*k; } }); }); }catch(e){} },1000);
