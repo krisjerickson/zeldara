@@ -210,6 +210,7 @@ def pack(J):
             p = os.path.join(OUT, 'items', it['id'] + '.png')
             if q['kind'] == 'room': index.setdefault('rooms', {})[it['id']] = 'rooms/' + it['id'] + '.webp'; continue
             if not os.path.exists(p): continue
+            if q['kind'] == 'tex' and os.path.exists(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) and os.path.getmtime(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) >= os.path.getmtime(p) and '--full' not in sys.argv: index['tex'][it['id']] = None; continue      # round 145g: an unchanged texture is not saved again
             if q['kind'] == 'tex': Image.open(p).convert('RGB').save(os.path.join(ASSETS, 'tex', it['id'] + '.webp'), quality=88); index['tex'][it['id']] = {'file': 'tex/' + it['id'] + '.webp', 'horiz': bool(it.get('horiz'))}
             else: fams.setdefault(q['fam'], []).append((it, p))
     # round 124b — THE GUARD (round 120 wrote an index from a partial copy of the pictures and the game lost 2,300 painted items, its ground
@@ -221,7 +222,24 @@ def pack(J):
         if lost:
             raise SystemExit('STOP: this would drop %d painted pieces the game has now (e.g. %s). The cut pictures for them are not here — run the '
                              'intake on the PC that has all of sprites/out/scenery, or pass --rebuild if dropping them is really meant. Nothing was written.' % (len(lost), ', '.join(lost[:6])))
+    # round 145g (Kris: "try and run python scripts on your own"): only the families with a new or changed picture are packed again — the rest keep
+    # their pages and places from the index as it is (so the intake fits in one short run). --full packs everything.
+    keep = set()
+    if os.path.exists(ip) and '--full' not in sys.argv:
+        cur0 = json.load(open(ip)); im0 = os.path.getmtime(ip)
+        for k, v in cur0.get('tex', {}).items():
+            if index['tex'].get(k, 1) is None: index['tex'][k] = v
+        for fam, L in fams.items():
+            if all(os.path.getmtime(p) < im0 for it, p in L) and all(it['id'] in cur0.get('items', {}) for it, p in L): keep.add(fam)
+        for k, v in cur0.get('items', {}).items():
+            if v[0].rsplit('-', 1)[0] in keep: index['items'][k] = v
+        for pg in cur0.get('pages', []):
+            nm = pg if isinstance(pg, str) else (pg.get('name') or pg.get('id') or '')
+            if str(nm).rsplit('-', 1)[0] in keep: index['pages'].append(pg)
+        print('packing %d famil%s again, keeping %d' % (len(fams) - len(keep), 'y' if len(fams) - len(keep) == 1 else 'ies', len(keep)))
+    index['tex'] = {k: v for k, v in index['tex'].items() if v is not None}
     for fam, L in sorted(fams.items()):
+        if fam in keep: continue
         L.sort(key=lambda e: -e[0]['size'][1]); pages = []; cur = None
         def new_page(): return {'im': Image.new('RGBA', (PAGE, PAGE), (0, 0, 0, 0)), 'x': PAD, 'y': PAD, 'rowh': 0, 'used': 0}
         for it, p in L:
