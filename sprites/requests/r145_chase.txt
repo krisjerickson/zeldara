@@ -1,0 +1,5 @@
+sc_chase_swamp_witch
+sc_chase_storm_mage
+sc_chase_rock_dragon
+sc_chase_iron_sentinel
+sc_chase_lava_titan

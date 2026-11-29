@@ -12,7 +12,7 @@
   LAB_TABS.push({ id:'fit145', name:'Fit & finish (analysis)',
     blurb:'<b>The whole game, arc by arc — and the playthroughs at every difficulty.</b> About 8,600 modeled site and boss runs (estimates from the game\'s real numbers, not recorded play), the rules audit, and twelve game-studied changes. ✓ the changes you want made next round.',
     designs:[{id:'fit145',name:'Fit & finish'}],
-    render:function(){ var POT=[['a','Each realm\'s Apothecary stocks its own healing tier from the day you arrive (Minor in the Gildenmark, Healing in Fernheim, Greater in Cragland, Superior in Cinderheim) — the stronger potion is there when the foes get stronger'],
+    render:function(){ var POT=[['a','There is one Apothecary, in the village. It already adds a stronger tier as each realm opens to you (Minor from the start, Healing with Fernheim, Greater with Cragland, Superior with Cinderheim). Proposal: it stocks a realm\'s tier the day you first set foot in that realm, a little earlier than now'],
         ['b','Chests and drops in a realm give that realm\'s tier, so you find stronger potions where you need them'],
         ['c','Brewing at the Apothecary: three of a lower tier and a few coins make one of the next — your old potions keep their worth'],
         ['d','A healing flask of your own, refilled at any hearth or campfire: one free drink per site, as strong as the best tier you have reached'],
