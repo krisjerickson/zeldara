@@ -1,0 +1,4 @@
+sc_crypt_room_a
+sc_crypt_room_b
+sc_crypt_room_c
+sc_crypt_pieces
