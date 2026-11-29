@@ -9,7 +9,7 @@
 // ║ Switch: ZINT145.on.
 // ═══════════════════════════════════════════════════════════════════════
 var ZINT145={ on:true, type:null, SEAS:{sp:1,su:2,au:3,wi:4,bl:5},
-  stage:function(){ try{ var ws=game.scene.getScene('World'); return (ws&&ws.worldData&&ws.worldData.villageStage)||1; }catch(e){ return 1; } },
+  stage:function(){ try{ var ws=game.scene.getScene('World'); return (ws&&(ws.wd||ws.worldData)&&(ws.wd||ws.worldData).villageStage)||1; }catch(e){ return 1; } },
   season:function(){ try{ return typeof ZSEASON!=='undefined'&&ZSEASON.cur?ZSEASON.cur():'sp'; }catch(e){ return 'sp'; } } };
 if(typeof _intRug==='function'){ var _int145r=_intRug; _intRug=function(){ if(ZINT145.on)return; return _int145r.apply(this,arguments); }; }
 if(typeof buildInterior==='function'){ var _int145b=buildInterior; buildInterior=function(type){ ZINT145.type=type; try{ return _int145b.apply(this,arguments); } finally{ ZINT145.type=null; } }; }
