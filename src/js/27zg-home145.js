@@ -22,6 +22,7 @@
 var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
   stage:function(ws){ try{ return Math.max(1,Math.min(5,(ws&&ws.wd&&ws.wd.villageStage)||1)); }catch(e){ return 1; } },
   season:function(ps){ try{ return typeof ZSEASON!=='undefined'?(ZSEASON.force||ZSEASON.cur||ZSEASON.of(ps)):'su'; }catch(e){ return 'su'; } },
+  OUTDOOR:false,
   SEAS_FLOOR:{sp:'fs_sp_crowns',su:'fs_su_table',au:'fs_au_baskets',wi:'fs_wi_gifts',bl:'fs_bl_garland'},
   ws:function(){ try{ return game.scene.getScene('World'); }catch(e){ return null; } },
   twinName:function(ps){ return typeof ZTWIN!=='undefined'?ZTWIN.other(ps).name:'your twin'; },
@@ -50,9 +51,10 @@ var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
       var free=function(x,y){ return x>0&&x<W-1&&y>=2&&y<H-1&&!(m.solid&&m.solid[y*W+x])&&!(y>=H-2&&INT_DOOR.indexOf(x)>=0); };
       // the season's garland on the back wall, over a window (or the middle of the wall)
       var s=ZHOME2.season(ps), gid='fd_'+s+'_door', L=INTERIOR_LAYOUTS[type]||{}, win=(L.deco||[]).find(function(d){ return d[0]==='window'; }), gx=win?(win[1]+win[2]/2):type==='house_hall'?6.9:3.2;
-      if(Zs.has(gid))Zs.sprite(m,gid,gx*LT,1.86*LT,LT*1.7,{shadow:false,sp:{depth:1.86*LT}});
+      /* round 145c (Kris: "we showed exterior things like trellises, inside, which is bad"): the outdoor garlands and stalls stay outdoors (ZHOME2.OUTDOOR) — each building's own seasonal pieces are being designed (Lab › Interiors) */
+      if(ZHOME2.OUTDOOR&&Zs.has(gid))Zs.sprite(m,gid,gx*LT,1.86*LT,LT*1.7,{shadow:false,sp:{depth:1.86*LT}});
       // one seasonal piece on the floor, in a free corner
-      var fid=ZHOME2.SEAS_FLOOR[s]; if(fid&&Zs.has(fid)){ var spots=[[W-2,H-3],[1,H-3],[W-2,2],[1,2],[W-3,H-3],[2,H-3]], sp=spots.find(function(p){ return free(p[0],p[1]); }); if(sp)Zs.fit(m,fid,(sp[0]+0.5)*LT,(sp[1]+1)*LT-2,LT*1.25,{shw:0.3}); }
+      var fid=ZHOME2.SEAS_FLOOR[s]; if(ZHOME2.OUTDOOR&&fid&&Zs.has(fid)){ var spots=[[W-2,H-3],[1,H-3],[W-2,2],[1,2],[W-3,H-3],[2,H-3]], sp=spots.find(function(p){ return free(p[0],p[1]); }); if(sp)Zs.fit(m,fid,(sp[0]+0.5)*LT,(sp[1]+1)*LT-2,LT*1.25,{shw:0.3}); }
       if(!home)return m;
       // the story's stage: rugs, candles, banners, the World Tree panel
       var rugs=st>=4?[['tf_rug',4.4,4.2,5.2,2.7],['tf_runner',6.45,7.1,1.1,1.9]]:st>=3?[['tf_rug',4.7,4.4,4.6,2.3]]:st>=2?[['tf_rug',5.1,4.7,3.8,1.9]]:[];

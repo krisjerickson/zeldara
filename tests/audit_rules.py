@@ -25,7 +25,7 @@ SETUP = r"""(()=>{
       var host=el.closest('[id]'); out.push({tag:tag,where:host?host.id:el.className,emo:m.join(''),text:t.trim().slice(0,90)}); }
     window.__A.dom=window.__A.dom.concat(out); return out.length; };
   // paintings asked for that were never painted (not in the index at all)
-  var h0=ZScn.has; ZScn.has=function(id){ var r=h0.apply(this,arguments); if(!r&&id&&ZScn.META&&!ZScn.META.items[id]&&!/^(em_|stk_|load_|logo|title_bg|btn_|mv_|tr_wall_|hm_rug_|if_inner_door|lift_|title_full_|room_feast_hall_lit)/.test(id)&&!/_th$|^an_.*_\d+$|_\d+$/.test(id))window.__A.has[id]=(window.__A.has[id]||0)+1; return r; };
+  var h0=ZScn.has; ZScn.has=function(id){ var r=h0.apply(this,arguments); if(!r&&id&&ZScn.META&&!ZScn.META.items[id]&&!/^(em_|stk_|load_|logo|title_bg|btn_|mv_|tr_wall_|hm_rug_|if_inner_door|lift_|title_full_|room_feast_hall_lit|gauge_)/.test(id)&&!/_th$|^an_.*_\d+$|_\d+$/.test(id))window.__A.has[id]=(window.__A.has[id]||0)+1; return r; };
   // the old pixel character frames
   if(typeof chFrames==='function'){ var c0=chFrames; window.chFrames=chFrames=function(R){ try{ var st=(new Error().stack||'').split('\n').slice(2,4).map(function(s){ return s.trim().slice(0,90); }).join(' < '); window.__A.chf.push((R&&R.id||'?')+' @ '+st); }catch(e){} return c0.apply(this,arguments); }; }
   // every message, from every system

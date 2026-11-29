@@ -37,7 +37,7 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_ne
       c.save(); if(hov){ c.shadowColor='rgba(255,226,140,0.85)'; c.shadowBlur=H*0.035; } Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore();
       if(hov){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.18+0.08*Math.sin(t*6); Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore(); } }); } };
 (function(){ if(typeof TitleScene==='undefined')return; var P=TitleScene.prototype, cr0=P.create, pa0=P._paint, up0=P.update;
-  P.create=function(){ var self=this; this._t144=false;
+  P.create=function(){ var self=this; this._t144=false; this._t144wait=false;
     if(ZT144.on&&ZT144.ready()){ var hl=typeof ZBrand!=='undefined'&&ZBrand.homeLayout; this._t144=true;
       var has=typeof ZSave!=='undefined'&&ZSave.players().length>0, W=this.scale.width, H=this.scale.height; this._t144L=ZT144.layout(W,H,has?2:1); this._t144Labels=has?['NEW PLAYER','RETURNING PLAYER']:['NEW PLAYER'];
       if(hl)ZBrand.homeLayout=function(){ return self._t144L.btns.concat(self._t144L.btns.length<2?[self._t144L.btns[0]]:[]); };
@@ -46,9 +46,13 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', LOGO:'logoz_01', NEW:'btn_01_ne
       // the click areas stay invisible (the painting glows instead)
       this.children.list.forEach(function(o){ if(o.type==='Rectangle'&&o.input){ o.on('pointerover',function(){ o.setFillStyle(0x63f2dc,0.001); }); } if(o.type==='Text'&&/THE QUESTS OF/.test(o.text||''))o.setVisible(false); });
       return; }
+    /* round 145c (Kris: "with the new starting screen, we see the old start screen first, and then it snaps to the new painted image version. we
+       need to completely take away the old starting screen"): until the paintings are in, only the dark sky shows — then the painted title.
+       (After 20 s without them, the old screen is the last resort.) */
+    if(ZT144.on&&!ZT144._gaveUp){ this._t144wait=true; try{ this.cameras.main.setBackgroundColor('#05080c'); }catch(e){} var t0=Date.now(), ev0=this.time.addEvent({delay:100,loop:true,callback:function(){ if(ZT144.ready()){ ev0.remove(); self.scene.restart(); return; } if(Date.now()-t0>20000){ ev0.remove(); ZT144._gaveUp=true; self.scene.restart(); } }}); return; }
     cr0.apply(this,arguments);
     // the paintings are still on their way: switch over as soon as they are in (never while a name is being typed)
     if(ZT144.on){ var n=0, ev=this.time.addEvent({delay:400,loop:true,callback:function(){ n++; if(n>40){ ev.remove(); return; } if(!ZT144.ready())return; var dlg=typeof ZProfilesUI!=='undefined'&&ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'; if(dlg)return; ev.remove(); self.scene.restart(); }}); } };
-  P._paint=function(t){ if(this._t144&&this._tex){ var T=this._tex; try{ ZT144.paint(this,T.getContext(),T.width,T.height,t); T.refresh(); return; }catch(e){ console.warn('title144',e); this._t144=false; } } return pa0.apply(this,arguments); };
-  P.update=function(time){ if(this._t144){ if(time-this._lt<33)return; this._lt=time; this._paint(time/1000); return; } return up0.apply(this,arguments); };
+  P._paint=function(t){ if(this._t144wait)return; if(this._t144&&this._tex){ var T=this._tex; try{ ZT144.paint(this,T.getContext(),T.width,T.height,t); T.refresh(); return; }catch(e){ console.warn('title144',e); this._t144=false; } } return pa0.apply(this,arguments); };
+  P.update=function(time){ if(this._t144wait)return; if(this._t144){ if(time-this._lt<33)return; this._lt=time; this._paint(time/1000); return; } return up0.apply(this,arguments); };
 })();

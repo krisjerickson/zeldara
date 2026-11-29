@@ -74,3 +74,37 @@ ZVIT.side=function(){ var m=document.getElementById('modal-inventory'); if(!m||m
   '#zvs.zvs-banner .zvs-bulb{width:36px;height:36px;margin:0 0 22px;background:none}'+
   '@media (max-width:760px){#zvs .zvs-g{width:44px}#zvs .zvs-n b{font-size:17px}}';
   document.head.appendChild(st); })();
+// ── round 145c (Kris: "the health and mana still shows the old pixel art, and not painted art yet"): the painted gauges (r145: five World Tree
+// roots, five runic) take over as soon as their paintings are in. Each painting is measured once in the page — the empty slot (where the level
+// rises), the plaque above it (the numbers) and the socket below (the heart or the drop) are found from its transparent parts — so any of the
+// ten fits without hand-placed numbers. Until they are in, the drawn look stays. ZVIT.PAINT picks the painting; the Lab shows all ten.
+ZVIT.PAINTS=['roots_slim','roots_braid','roots_trunk','roots_leaf','roots_old','rune_pillar','rune_obelisk','rune_gilded','rune_knot','rune_crystal'];
+ZVIT.PAINT='roots_braid'; ZVIT._geo={};
+ZVIT.geo=function(id){ if(ZVIT._geo[id]!==undefined)return ZVIT._geo[id]; var u=typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(id):null; if(!u)return null; ZVIT._geo[id]=null;
+  var im=new Image(); im.onload=function(){ try{ var W=im.naturalWidth, H=im.naturalHeight, c=document.createElement('canvas'); c.width=W; c.height=H; var x=c.getContext('2d'); x.drawImage(im,0,0); var D=x.getImageData(0,0,W,H).data, A=function(i,j){ return D[(j*W+i)*4+3]; };
+      // the painted parts' box
+      var x0=W,x1=0,y0=H,y1=0; for(var j=0;j<H;j+=2)for(var i=0;i<W;i+=2)if(A(i,j)>40){ if(i<x0)x0=i; if(i>x1)x1=i; if(j<y0)y0=j; if(j>y1)y1=j; }
+      var cx=Math.round((x0+x1)/2), run=[], best=null, cur=null;
+      // down the middle: transparent stretches inside the frame (the slot is the longest, the socket the lowest)
+      for(var j2=y0;j2<=y1;j2++){ var t=A(cx,j2)<40; if(t){ if(!cur)cur={a:j2,b:j2}; else cur.b=j2; } else if(cur){ run.push(cur); cur=null; } } if(cur)run.push(cur);
+      run.forEach(function(r){ if(!best||r.b-r.a>best.b-best.a)best=r; }); if(!best){ ZVIT._geo[id]=false; return; }
+      var mid=Math.round((best.a+best.b)/2), l=cx, r2=cx; while(l>x0&&A(l-1,mid)<40)l--; while(r2<x1&&A(r2+1,mid)<40)r2++;
+      var sock=run.filter(function(r){ return r.a>best.b+4; }).sort(function(a,b){ return (b.b-b.a)-(a.b-a.a); })[0];
+      var bw=x1-x0, bh=y1-y0, f=function(v,o,s){ return (v-o)/s; };
+      ZVIT._geo[id]={u:u,ar:bw/bh,crop:[x0/W,y0/H,bw/W,bh/H],slot:[f(l,x0,bw),f(best.a,y0,bh),f(r2+1,x0,bw),f(best.b+1,y0,bh)],sock:sock?[0.5,f((sock.a+sock.b)/2,y0,bh),f(sock.b-sock.a,y0,bh)]:[0.5,0.93,0.07],plaque:[0.5,f(y0+(best.a-y0)/2,y0,bh)]};
+      if(ZVIT._tick)ZVIT._tick(); }catch(e){ ZVIT._geo[id]=false; } };
+  im.src=u; return null; };
+ZVIT.paintGauge=function(v,id){ var G=ZVIT.geo('gauge_'+id); if(!G)return false; v.className='zvs-pt'; var H=parseFloat(v.style.height)||400, h=H-24, w=h*G.ar;
+  [].forEach.call(v.querySelectorAll('.zvs-g'),function(g){ g.style.width=w+'px'; g.style.height=h+'px';
+    g.style.backgroundImage='url("'+G.u+'")'; g.style.backgroundSize=(100/G.crop[2])+'% '+(100/G.crop[3])+'%'; g.style.backgroundPosition=(G.crop[2]<1?G.crop[0]/(1-G.crop[2])*100:0)+'% '+(G.crop[3]<1?G.crop[1]/(1-G.crop[3])*100:0)+'%';
+    var t=g.querySelector('.zvs-t'); t.style.left=(G.slot[0]*100)+'%'; t.style.top=(G.slot[1]*100)+'%'; t.style.width=((G.slot[2]-G.slot[0])*100)+'%'; t.style.height=((G.slot[3]-G.slot[1])*100)+'%';
+    var n=g.querySelector('.zvs-n'); n.style.top=(G.plaque[1]*100)+'%';
+    var b=g.querySelector('.zvs-bulb'); b.style.top=(G.sock[1]*100)+'%'; b.style.width=b.style.height=Math.max(18,G.sock[2]*h*0.9)+'px'; });
+  return true; };
+(function(){ var t1=ZVIT.tick; ZVIT._tick=function(){ try{ ZVIT.tick(); }catch(e){} }; ZVIT.tick=function(){ t1.apply(ZVIT,arguments); var v=document.getElementById('zvs'); if(!v||!ZVIT.SIDE||!ZVIT.PAINT)return; if(!ZVIT.paintGauge(v,ZVIT.PAINT)){ if(v.className==='zvs-pt')v.className='zvs-'+ZVIT.SIDE; } }; })();
+(function(){ if(typeof document==='undefined')return; var st=document.createElement('style'); st.textContent=
+  '#zvs.zvs-pt{background:none;border:0;box-shadow:none;gap:6px;padding:4px}#zvs.zvs-pt .zvs-g{display:block;position:relative;background-repeat:no-repeat;padding:0;clip-path:none;box-shadow:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}'+
+  '#zvs.zvs-pt .zvs-t{position:absolute;flex:none}#zvs.zvs-pt .zvs-t i{border-radius:3px;background:rgba(0,0,0,.35);box-shadow:none;border:0}#zvs.zvs-pt .zvs-t s{display:none}#zvs.zvs-pt .zvs-t::before,#zvs.zvs-pt .zvs-t::after{display:none}'+
+  '#zvs.zvs-pt .zvs-n{position:absolute;left:50%;transform:translate(-50%,-50%);padding:0;background:none;border:0;white-space:nowrap}#zvs.zvs-pt .zvs-n b{font-size:19px}'+
+  '#zvs.zvs-pt .zvs-bulb{position:absolute;left:50%;transform:translate(-50%,-50%);margin:0;background:none;border:0;box-shadow:none}#zvs.zvs-pt .zvs-bulb img{width:72%;height:72%}';
+  document.head.appendChild(st); })();

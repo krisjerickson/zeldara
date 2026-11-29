@@ -69,7 +69,7 @@ S.append({'id': 'sc_lift_ride_empty', 'wave': 145, 'fam': 'anim', 'kind': 'obj',
                      "Frame %s of six; the cage the same size and in the same place in every frame. %s" % (d, n, CELL), 384, 384] for n, d in RIDE]})
 # the feast hall's fire, C (Kris: "let's try both of these and then compare"): the lit hall four times, only the flames different
 for k, f in enumerate(['the flames low and steady', 'the flames leaning a little left, the trench fire rising', 'the flames tall, sparks over the trench', 'the flames leaning a little right'], 1):
-    S.append({'id': 'sc_fh_fire_%d' % k, 'wave': 145, 'fam': 'panels', 'kind': 'room', 'cols': 1, 'rows': 1, 'size': '1536x1024', 'refs': ['sc_room_feast_hall'],
+    S.append({'id': 'sc_fh_fire_%d' % k, 'wave': 145, 'fam': 'panels', 'kind': 'room', 'cols': 1, 'rows': 1, 'size': '1536x1024', 'refs': ['sc_room_feast_lit'],
               'title': "Asgard's feast hall, lit — fire frame %d of 4 (only the flames move)." % k,
               'items': [['room_feast_hall_lit_f%d' % k, 'Feast hall, fire frame %d' % k, "EXACTLY the reference picture of the lit feast hall — the same framing, every pillar, table, banner and "
                          "brazier in the same place, the same light — and ONLY the flames of every brazier and of the fire trench different: %s. Frame %d of a four-frame "

@@ -85,18 +85,17 @@ The game is strongest where the three layers touch: a freed spirit walks into th
   - make ranged weapons the answer to fliers (bonus vs flying).
 
 **Spells and mana.**
-- Base mana is **50 and does not grow with level**. Gear adds +15 to +25 a piece (Mage Hood +15, Arcane Focus +20, Arcane Circlet +25).
+- *Correction (round 145c):* the mana pool **already grows 3 a level** (50 at level 1, 107 at level 20, since round 102); the model read it at level 1. Gear adds +15 to +25 a piece (Mage Hood +15, Arcane Focus +20, Arcane Circlet +25).
 - Regeneration is 1.5/s in a fight and 4/s at rest (plus gear).
 - Spells cost **16–68**, so the top spells need gear just to be castable once.
 - *Finish:*
-  - **+3 max mana per level** (50 → 107 at level 20);
   - show the cast cost on the spell bar, greyed when short.
 
 **Blocking and rolling.**
 - Blocks cut damage (the model credits 10 / 30 / 55 % of hits blocked by skill).
 - The roll is its own move now (the old Roll scroll is out of the Tome).
 - *Finish:*
-  - a **perfect block** in the first 0.15 s refunds 5 mana and staggers the foe — this is the expert's reward;
+  - the **perfect block** already exists (round 103: Shift within 0.2 s of the blow — no damage, the striker staggers, the next swing is a sure critical); round 145c adds 5 mana back;
   - roll i-frames shown by a brief afterimage (already in the sprite set).
 
 **Potions and food.**
@@ -295,3 +294,19 @@ The shared package was run through the same model (`VARIANT=1 python3 tests/sim_
 | 10 | One set piece per site | Large | Sites feel distinct |
 | 11 | A seasonal mechanic per season | Medium | Seasons you play, not only see |
 | 12 | Boss phase-2 music layers | Medium (music lab) | Fights escalate |
+
+---
+
+## 9. Kris's decisions (round 145c)
+
+| # | Change | Verdict | Built |
+|---|---|---|---|
+| 1 | Level caps 5/11/17/23, Ragnarök keeps 5/10/15/20 | ✓ | Yes (`27zl-fit145.js`) |
+| 2 | Potions by share | ? — "stronger potions … needed for higher levels … a minimum of 15 % is OK, but not 30 %" | Floor of 15 % for healing potions; the old Elixir at least 30 %. Five gap-filling ideas re-proposed in the Lab |
+| 3 | Mana per level; cost on the bar | ✓ | The cost on the X slot, dimmed when short (the +3 a level was already in) |
+| 4 | Assist toggles | ✗ | — |
+| 5 | Per-difficulty tuning | ? — "do all this, but see my note for the potions — elixirs at least 30 %" | Hearthside 0.65 from Cragland, Shieldbearer boss HP 1.3 and 1.1 from Cinderheim, Ragnarök count 1.35 |
+| 6 | Forge-masters | ✓ | +35 % health (their three phases already stand) |
+| 7 | Element ▲/▼ and the familiar's word | ✓ | Yes |
+| 8 | Perfect block | ✓ | Already in (round 103); +5 mana back |
+| 9–12 | Gold sinks, set pieces, seasonal mechanics, phase-2 music | ✓ | Next round |
