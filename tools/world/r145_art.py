@@ -19,7 +19,7 @@ for n in range(0, len(T), 10):
     S.append({'id': 'sc_trwall_%d' % (n // 10 + 1), 'wave': 145, 'fam': 'trophies', 'kind': 'obj', 'cols': 5, 'rows': 2, 'size': '1536x1024', 'refs': ['sc_e134_hearth'],
               'title': 'Alpha trophies as wall mounts, sheet %d of %d — each fixed to a small dark-oak shield-board with iron studs, in the order given.' % (n // 10 + 1, (len(T) + 9) // 10),
               'items': [['tr_wall_' + t[0][3:], t[1] + ' (wall mount)', "a hunter's wall trophy: the %s of a %s (%s — %s) fixed to a small dark-oak "
-                         "shield-board with iron studs and a leather hanging strap; the %s is the board's centre and clearly that creature's, in its colours. "
+                         "shield-board with iron studs and a leather hanging strap; the %s is the board's center and clearly that creature's, in its colours. "
                          % (t[1].replace(t[2], '').strip() or 'trophy', t[2], t[3].rstrip('.'), REALM.get(t[4], ''), t[1].replace(t[2], '').strip() or 'trophy') + CELL, 180, 180]
                         for t in part]})
 S.append({'id': 'sc_home_door', 'wave': 145, 'fam': 'interior', 'kind': 'obj', 'cols': 1, 'rows': 1, 'size': '1024x1024', 'refs': ['sc_int_1'],
@@ -111,6 +111,41 @@ FLOW = {k: "Animate this painting as a seamless 8-second loop (the last frame ma
         "part a little snow drifts down; in Fernheim fireflies drift over the reeds; in the Gildenmark the meadow grass sways. The camera does not move. Nothing else changes. Hand-painted storybook look kept exactly." for k, n, d in TITLE}
 open(os.path.join(R, 'sprites', 'requests', 'r145_title_flow.txt'), 'w', encoding='utf-8').write(
     '\n\n'.join('title_full_%s (%s):\n%s' % (k, n, FLOW[k]) for k, n, d in TITLE) + '\n')
+
+# THE TITLE, TAKE 2 (Kris: "mirror lake does not have a village in the middle of it. the grasslands does, that's where the village lives, so keep it
+# there, perhaps expand it a little bit, but mirror lake should have the world tree in it like the previous image made that i liked and is the
+# current title screen. Also, the grasslands is too yellow, it should be more green, like the current grasslands … remake … with 3 options").
+QUAD2 = ("The lake is divided, softly and naturally, into FOUR PARTS, one realm round each part of its shore, matching the world map: BACK RIGHT, the "
+         "Gildenmark — LUSH GREEN grassland (deep fresh green meadows and rolling green hills, NOT yellow, NOT wheat, NOT golden fields), birch and oak groves, "
+         "wildflowers, and THE VILLAGE OF MIRROWBY on its green shore: a cosy cluster of thatched roofs, warm lit windows, a small stone tower and a "
+         "windmill, a little larger than a hamlet, with a pier into the lake; FRONT RIGHT, Fernheim — lush wetlands, ferns, reed beds, willows, lily pads and "
+         "mist; FRONT LEFT, Cragland — grey-blue crags and snowy cliffs, pines, an edge of ice on the water; BACK LEFT, Cinderheim — dark volcanic rock, a "
+         "glowing ember mountain, lava light reflected red-orange on the water. In the MIDDLE OF THE LAKE, on a small island of its own, stands THE WORLD "
+         "TREE exactly as in the first reference picture — huge, ancient, glowing softly, its roots spreading into the water, its reflection in the still "
+         "lake. There is NO village and no houses in the middle of the lake — only the World Tree on its island")
+TITLE2 = [('a', 'The World Tree from the high shore', "Mirror Lake at night from a high shore, the whole lake laid out wide before us. " + QUAD2 + ". Over "
+           "everything a sky of slow green and violet aurora reflected in the water, a few runestones glowing blue at the near shore"),
+          ('b', 'The World Tree from the water\'s edge', "Mirror Lake at the blue hour from low at the water's edge, reeds and runestones in the foreground, the "
+           "World Tree on its island rising tall in the middle distance. " + QUAD2 + ". Aurora rising over the far mountains"),
+          ('c', 'The world round the World Tree, from the sky', "a sweeping bird's-eye view from high above Mirror Lake at twilight, the lake a great round "
+           "mirror in the middle of the world with the World Tree on its island at the very center, the four realms spreading out from its shores to the "
+           "four corners of the picture. " + QUAD2 + ". Thin clouds drifting below us, the aurora's light falling across the land")]
+for k, n, d in TITLE2:
+    S.append({'id': 'sc_title2_%s' % k, 'wave': 145, 'fam': 'backdrops', 'kind': 'room', 'cols': 1, 'rows': 1, 'size': '1536x1024', 'refs': ['sc_title_bg_1', 'sc_title_full_a'],
+              'title': 'Title screen, take 2 — option %s: %s.' % (k.upper(), n),
+              'items': [['title2_%s' % k, 'Title, take 2 — %s' % n, "%s. The FIRST reference picture shows how the World Tree must look; the SECOND shows the painting style and the four realms to "
+                         "keep (but fix it: the village moves from the middle of the lake to the green Gildenmark shore, and the Gildenmark is green, not yellow). A FULL-SCREEN landscape "
+                         "filling the whole picture edge to edge (no circle, no border) — a wide 16:9 scene, the LEFT HALF a little calmer and darker so a logo can sit there. Living details "
+                         "to animate later: rippling water, aurora ribbons, a few clouds, little animals half-hidden (a fox in the reeds, an owl on a branch, a hare by a stone, fish under the "
+                         "water). Hand-painted Norse storybook style — deep color, glowing rune-blue magic, soft painterly light. No people, no text, no letters, no logo, no pixel art." % d, 1536, 1024]]})
+FLOW2 = {k: "Animate this painting as a seamless 8-second loop (the last frame matches the first): the water ripples gently and the aurora's reflection shimmers in "
+         "it; the aurora ribbons drift and fold slowly; the World Tree's glow breathes softly and a few glowing leaves drift down onto the water; a few clouds move "
+         "slowly; a fox peeks out of the reeds and ducks back; an owl blinks and turns its head; a fish jumps once and the rings spread; ember sparks rise in "
+         "Cinderheim; a little snow drifts down over Cragland; fireflies drift over Fernheim's reeds; the green meadow grass of the Gildenmark sways and the "
+         "village windows flicker warmly. The camera does not move. Nothing else changes. Hand-painted storybook look kept exactly." for k, n, d in TITLE2}
+open(os.path.join(R, 'sprites', 'requests', 'r145_title2_flow.txt'), 'w', encoding='utf-8').write(
+    '\n\n'.join('title2_%s (%s):\n%s' % (k, n, FLOW2[k]) for k, n, d in TITLE2) + '\n')
+open(os.path.join(R, 'sprites', 'requests', 'r145_title2.txt'), 'w', encoding='utf-8').write('\n'.join('sc_title2_' + k for k, n, d in TITLE2) + '\n')
 
 # HEALTH AND MANA, PAINTED, STANDING UP (Kris: "for the health and mana bars, we need to create painted image versions, similar to the previous ones
 # that were on the top of the screen. but take my pick and iterate on size and style, 5 different types, as well as a runic version with 5 different
