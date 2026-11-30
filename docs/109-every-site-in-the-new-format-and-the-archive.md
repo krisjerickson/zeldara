@@ -89,6 +89,24 @@ One of the kept layouts (the Lightning Rod) always put its stair inside the hidd
   - `27zzg`: the new pieces drawn until painted, their labels, painted pieces with their marks, the trap kinds (icicles, bog, fire).
 - **Test:** `tests/test_round147.py`, 98 checks, covering all 20 realm sites, the 32 others and the archive.
 
+## The title as a painted series (round 147c)
+
+Kris, on the round-146 frame loop: "this is bad, it needs to be multiple images compiled into a video, not just weird moving things".
+
+**The new approach:**
+- **Twelve full paintings of the title he picked** (`title3_f01`–`f12`, sheets `sc_title3_f01`–`f12`, made by `tools/title/r147c_title_frames.py`).
+- **Each is the same picture,** with only the living things a twelfth of a loop further on:
+  - every waterfall (the lava fall too) and the lava rivers;
+  - the windmill's sails, 7.5° a frame;
+  - the aurora in the sky and in the lake;
+  - the ice floes bobbing;
+  - the hare, the fox and the owl;
+  - a small fish leaping in frames 4–7;
+  - small leaves, and motes round the World Tree.
+- **The game plays them like a film** (`27zzj-title147.js`, ZT147): each frame is held about a third of a second and cross-faded into the next.
+- **The round-146 loop shows until all twelve are in.**
+- **When they arrive,** a video of them goes into the Lab for review.
+
 ## Next
 
 - The layered-depth layers for the sites that use them.

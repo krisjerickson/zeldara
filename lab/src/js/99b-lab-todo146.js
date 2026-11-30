@@ -14,7 +14,6 @@
     ['t146_mark','⭐ Sites: how to tell the realm\'s sites from the bonus sites (A–E)','Rewards map tab → top','rewards146','rewards146-mark_a',['rewards146-mark_a','rewards146-mark_b','rewards146-mark_c','rewards146-mark_d','rewards146-mark_e']],
     ['t146_slim','Gauges: S1 / S2 / S3 slimness (your rune obelisk re-cut)','Health, mana & experience bars tab → top','hud145','hud146-slim_s1',['hud146-slim_s1','hud146-slim_s2','hud146-slim_s3','hud146-slim_orig']],
     ['t146_xp','Gauges: the gold experience gauge','Health, mana & experience bars tab → top','hud145','hud146-xpgauge',['hud146-xpgauge']],
-    ['t146_title','The moving title in frames','Title screen tab → top','title145','title146-frames',['title146-frames']],
     ['t146_fire','The feast hall fire, take 3','To review tab → first card','rev146','rev146-fire3',['rev146-fire3']],
     ['t146_flow','Flow: review every prompt before making the rest','Flow: every prompt tab → top (open each cut-scene)','flow138','flow146-01_opening_both',['flow146-01_opening_both']]];
   A=A.filter(function(a){ return ['t146_len','t146_out','t146_mark'].indexOf(a[0])<0; });      /* round 147: those three are decided */
