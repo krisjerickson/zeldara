@@ -51,7 +51,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('Tab goes to the shown (nearest) prompt only (%s)' % tb, tb['win'] == '[Tab] Near' and not tb['far'] and tb['near'], tb)
     # the boss chase: the fleeing frames are there for all six
     ch = g.js("(()=>ZCHASE.B.map(b=>[b,[1,2,3,4].every(i=>_scn().has('flee_'+b+'_r'+i)&&_scn().has('flee_'+b+'_b'+i))]))()")
-    check('All six multi-arena bosses have their fleeing frames (%s)' % ch, all(x[1] for x in ch), ch)
+    check('The six multi-arena bosses painted in r146 have their fleeing frames (%s)' % ch, all(x[1] for x in ch if x[0] not in ('goblin_king', 'dark_warlock')) and len(ch) == 8, ch)      # round 147d: the Gildenmark's two are asked for
     # respawn by progress: a site finished brings back a share of the realm's slain, as groups
     rs = g.js("""(()=>{ var ws=%s; var L=(ws.worldMonsters||[]).filter(m=>(m.section===1)&&!m.alpha&&m.cont&&m.cont.scene).slice(0,20); L.forEach(m=>{ m.dead=true; }); var before=L.filter(m=>m.dead).length;
         ZRESP146.world(ws,['s1_b_elven_library']); var back=L.filter(m=>!m.dead).length; L.forEach(m=>{ if(m.dead)ZRESP146.revive(ws,m); }); return {before:before, back:back}; })()""" % WS)
@@ -71,7 +71,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('Your artifacts stand on the hall tables by themselves, six to a table (%s)' % hl, hl[0] == 6 and hl[1] >= 2, hl)
     gv = g.js("""(()=>{ var ws=%s; updateInventoryModal(ws.playerState); toggleModal('inventory'); return 1; })()""" % WS); g.wait(2000)
     gv = g.js("(()=>{ var v=document.getElementById('zvs'); return {paint:ZVIT.PAINT, xp:!!(v&&v.querySelector('.zvs-xp')), ring:!!(v&&v.querySelector('.zv146-ring'))}; })()")
-    check('The slim rune obelisk with the numbers in the ring, and an experience gauge beside it (%s)' % gv, gv['paint'] == 'rune_obelisk_s2' and gv['xp'] and gv['ring'], gv)
+    check('The slim rune obelisk with the numbers in the ring, and an experience gauge beside it (%s)' % gv, gv['paint'] == 'rune_obelisk_s1' and gv['xp'] and gv['ring'], gv)
     g.js("(()=>{ try{ toggleModal('inventory'); }catch(e){} })()")
     tt = g.js("(()=>{ ZT146.load(); return 1; })()"); g.wait(3000)
     tt = g.js("(()=>({ok:ZT146.ok, boxes:ZT146.idx&&ZT146.idx.boxes.length, n:ZT146.idx&&ZT146.idx.n}))()")

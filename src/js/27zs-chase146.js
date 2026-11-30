@@ -6,8 +6,8 @@
 // ║ (flee_<boss>_r1..4 across, _b1..4 away) and makes for the way out at the back of the arena; a moment later your hero runs after it on their
 // ║ own (no key); the next arena's pictures load meanwhile; you arrive where its new form waits. Switch: ZCHASE.on.
 // ═══════════════════════════════════════════════════════════════════════
-var ZCHASE={ on:true, B:['swamp_witch','storm_mage','rock_dragon','iron_sentinel','lava_titan','shadow_lord'], T:2.4,
-  tex:function(sc,id){ var key='zc146_'+id; if(sc.textures.exists(key))return key; var Zs=_scn(); if(!Zs||!Zs.has(id))return null; var z=Zs.size(id,0), h=Math.max(40,Math.min(220,z.h)), zz=Zs.size(id,h), c=document.createElement('canvas'); c.width=Math.ceil(zz.w)+4; c.height=Math.ceil(h)+4; Zs.draw(c.getContext('2d'),id,c.width/2,c.height-2,h,{shadow:false}); sc.textures.addCanvas(key,c); return key; } };
+var ZCHASE={ on:true, B:['goblin_king','dark_warlock','swamp_witch','storm_mage','rock_dragon','iron_sentinel','lava_titan','shadow_lord'],      /* round 147d: all eight bosses whose fight moves to a new arena (the Gildenmark's two flee once their frames are painted) */ T:2.4,
+  tex:function(sc,id){ var key='zc146_'+id; if(sc.textures.exists(key))return key; var Zs=_scn(); if(!Zs||!(typeof _zsKnown==='function'?_zsKnown(id):Zs.has(id)))return null; var z=Zs.size(id,0), h=Math.max(40,Math.min(220,z.h)), zz=Zs.size(id,h), c=document.createElement('canvas'); c.width=Math.ceil(zz.w)+4; c.height=Math.ceil(h)+4; Zs.draw(c.getContext('2d'),id,c.width/2,c.height-2,h,{shadow:false}); sc.textures.addCanvas(key,c); return key; } };
 (function(){ if(typeof BossPhases==='undefined')return; var o0=BossPhases.onDefeated;
   BossPhases.onDefeated=function(scene,mon){ try{ var key=scene._bossKey||mon.bossKey||(mon.def&&mon.def._bossKey)||scene._getBossKey(), b=String(key||'').replace(/^boss_/,''), n=BossPhases.count(key), ph=scene._bossPhase||1;
       var alive=(scene._bossGroup||[]).filter(function(m){ return !m.dead&&m!==mon; });

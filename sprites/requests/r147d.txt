@@ -1,0 +1,2 @@
+sc_flee_goblin_king
+sc_flee_dark_warlock

@@ -65,7 +65,7 @@ var ZScn={
   /* round 146 (Kris ✓ doc 105 §5, scenery variety): a piece with painted varieties (<id>_x2 … <id>_x6) shows one of them, chosen by a stable hash
      of its spot, so the world does not shimmer from one visit to the next; the first variety is the piece itself. */
   _V:null, VARY:true,
-  vary:function(id,x,y){ if(!ZScn.VARY||!ZScn.META||!ZScn.META.items)return id; var V=ZScn._V; if(!V||V._n!==Object.keys(ZScn.META.items).length){ V={}; Object.keys(ZScn.META.items).forEach(function(k){ var m=/^(.+)_x(\d)$/.exec(k); if(m)(V[m[1]]||(V[m[1]]=[])).push(k); }); V._n=Object.keys(ZScn.META.items).length; ZScn._V=V; }
+  vary:function(id,x,y){ if(!ZScn.VARY||!ZScn.META||!ZScn.META.items)return id; var V=ZScn._V; if(!V||V._n!==Object.keys(ZScn.META.items).length){ V={}; Object.keys(ZScn.META.items).forEach(function(k){ var m=/^(.+)_x(\d+)$/.exec(k); if(m)(V[m[1]]||(V[m[1]]=[])).push(k); }); V._n=Object.keys(ZScn.META.items).length; ZScn._V=V; }
     var L=V[id]; if(!L)return id; L=L.filter(ZScn.has); if(!L.length)return id; var h=(Math.imul(Math.floor(x)|0,73856093)^Math.imul(Math.floor(y)|0,19349663))>>>0, k=h%(L.length+1); return k?L[k-1]:id; },
   sprite:function(m,id,cx,footY,h,o){ id=ZScn.vary(id,cx,footY); if(!ZScn.has(id)||typeof addSprite!=='function')return false; o=o||{}; var it=ZScn.META.items[id], q;
     if(o.w){ q=it[3]*it[7]*0.06; o=Object.assign({},o,{w:Math.max(q,Math.round(o.w/q)*q)}); } else if(h){ q=it[4]*it[7]*0.06; h=Math.max(q,Math.round(h/q)*q); }
