@@ -251,6 +251,21 @@ ZS147.P={
         var dvx=vx+(vw>>1), dvy=vy+vh; g[dvy*W+dvx]=7; var Dv=ZSP.bfs(F,F.up), tv2=F.down||F.goal, fine=!!(tv2&&Dv[tv2[1]*W+tv2[0]]>=0)&&pz.objs.every(function(o){ return o.t==='gate'||o.t==='block'||Dv[o.y*W+o.x]>=0; });
         if(!fine){ keep.forEach(function(k){ g[k[0]]=k[1]; }); continue; }
         F.secrets.push([dvx,dvy,'room',[dvx,dvy-1]]); F.treasure=[dvx,vy]; pz.treasure=F.treasure; D=Dv; for(var yv3=vy-1;yv3<=vy+vh;yv3++)for(var xv3=vx-1;xv3<=vx+vw;xv3++)res[yv3*W+xv3]=1; break; } }
+    if(!F.secrets.some(function(q){ return q[2]==='room'; })){ // round 148: still none — a smaller vault with a one-cell margin
+      for(var tv=0;tv<3000;tv++){ var vw=R.i(2,3), vh=2, vx=R.i(2,W-vw-3), vy=R.i(2,H-vh-3), okv=true; for(var yv=vy-1;yv<=vy+vh&&okv;yv++)for(var xv=vx-1;xv<=vx+vw;xv++){ var kv=yv*W+xv; if(!(g[kv]===1||g[kv]===5)||res[kv]||!keepClear(xv,yv)){ okv=false; break; } } if(!okv)continue;
+        var keep=[]; for(var yv2=vy-1;yv2<=vy+vh;yv2++)for(var xv2=vx-1;xv2<=vx+vw;xv2++){ keep.push([yv2*W+xv2,g[yv2*W+xv2]]); g[yv2*W+xv2]=(yv2<vy||xv2<vx||yv2>=vy+vh||xv2>=vx+vw)?2:5; }
+        var dvx=vx+(vw>>1), dvy=vy+vh; g[dvy*W+dvx]=7; var Dv=ZSP.bfs(F,F.up), tv2=F.down||F.goal, fine=!!(tv2&&Dv[tv2[1]*W+tv2[0]]>=0)&&pz.objs.every(function(o){ return o.t==='gate'||o.t==='block'||Dv[o.y*W+o.x]>=0; });
+        if(!fine){ keep.forEach(function(k){ g[k[0]]=k[1]; }); continue; }
+        F.secrets.push([dvx,dvy,'room',[dvx,dvy-1]]); F.treasure=[dvx,vy]; pz.treasure=F.treasure; D=Dv; for(var yv3=vy-1;yv3<=vy+vh;yv3++)for(var xv3=vx-1;xv3<=vx+vw;xv3++)res[yv3*W+xv3]=1; break; } }
+    if(!F.secrets.some(function(q){ return q[2]==='room'; })){ // round 148: islands over the void or the sky — a small walled vault built out from the edge of the floor
+      var Dw=ZSP.bfs(F,F.up), cand=[]; for(var kw=0;kw<W*H;kw++){ var xw=kw%W, yw=(kw/W)|0; if(Dw[kw]<4||res[kw]||!keepClear(xw,yw)||!(g[kw]===1||g[kw]===5))continue;
+        [[0,-1],[0,1],[-1,0],[1,0]].forEach(function(d){ var vw=2+(d[1]?1:0), vh=2, dx=xw+d[0], dy=yw+d[1], x0,y0;      /* the door is the cell beyond the floor; the room lies past it */
+          if(d[1]===-1){ x0=dx-(vw>>1); y0=dy-vh; } else if(d[1]===1){ x0=dx-(vw>>1); y0=dy+1; } else if(d[0]===-1){ x0=dx-vw; y0=dy-(vh>>1); } else { x0=dx+1; y0=dy-(vh>>1); }
+          if(x0<2||y0<2||x0+vw>W-2||y0+vh>H-2)return; var okw=g[dy*W+dx]===3; for(var yy=y0-1;yy<=y0+vh&&okw;yy++)for(var xx=x0-1;xx<=x0+vw;xx++){ if(xx===dx&&yy===dy)continue; if(g[yy*W+xx]!==3){ okw=false; break; } } if(okw)cand.push([dx,dy,x0,y0,vw,vh,[xw,yw]]); }); }
+      if(cand.length){ var cw=cand[R.i(0,cand.length-1)], dx=cw[0], dy=cw[1], x0=cw[2], y0=cw[3], vw=cw[4], vh=cw[5];
+        for(var yy=y0-1;yy<=y0+vh;yy++)for(var xx=x0-1;xx<=x0+vw;xx++)g[yy*W+xx]=(yy<y0||xx<x0||yy>=y0+vh||xx>=x0+vw)?2:5; g[dy*W+dx]=7;
+        var inC=[Math.max(x0,Math.min(x0+vw-1,dx)),Math.max(y0,Math.min(y0+vh-1,dy))]; F.secrets.push([dx,dy,'room',inC]); F.treasure=[x0+(vw>>1),y0+(vh>>1)]; pz.treasure=F.treasure; D=ZSP.bfs(F,F.up);
+        for(var yy2=y0-1;yy2<=y0+vh;yy2++)for(var xx2=x0-1;xx2<=x0+vw;xx2++)res[yy2*W+xx2]=1; } }
     var sec=F.secrets[0];
     if(sec){ var door=[sec[0],sec[1]], outC=null; [[0,1],[0,-1],[1,0],[-1,0]].forEach(function(d){ var X=door[0]+d[0], Y=door[1]+d[1]; if(!outC&&D[Y*W+X]>=0&&P.w(g[Y*W+X]))outC=[X,Y]; });
       pz.secret={x:door[0],y:door[1],lock:last&&ok?'main':REC.sub};
@@ -273,14 +288,15 @@ ZS147.P={
     // ── the trap: a run of the way across the floor, its switch at the near end, a hidden chest at the far end ──
     var tgt2=F.down||F.goal; if(tgt2&&REC.trap){ var walkTo=function(tg){ var Dt=ZSP.bfs(F,tg), pa=[], cur=F.up.slice(), guard=0; while(guard++<4000){ pa.push(cur); var k4=cur[1]*W+cur[0]; if(Dt[k4]<=0)break; var nxt=null; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var X=cur[0]+d[0], Y=cur[1]+d[1]; if(!nxt&&Dt[Y*W+X]>=0&&Dt[Y*W+X]<Dt[k4])nxt=[X,Y]; }); if(!nxt)break; cur=nxt; } return pa; };
       var path=walkTo(tgt2); if(path.length<=30){ var Df=ZSP.bfs(F,F.up), fm=0, fk=-1; for(var q5=0;q5<W*H;q5++)if(Df[q5]>fm&&!res[q5]){ fm=Df[q5]; fk=q5; } if(fk>=0)path=walkTo([fk%W,(fk/W)|0]); }      /* the way in to the stair is short: the trap guards the floor's far side */
-      if(path.length>18){ var i0=Math.round(path.length*(0.35+R.f()*0.2)), seg=path.slice(i0,i0+Math.min(9,Math.max(5,Math.round(path.length*0.25)))), cells={}, list=[];
+      var tryTrap=function(path,mL,mC){ if(path.length>mL){ var i0=Math.round(path.length*(0.35+R.f()*0.2)), seg=path.slice(i0,i0+Math.min(9,Math.max(5,Math.round(path.length*0.25)))), cells={}, list=[];
         seg.forEach(function(p){ for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){ var X=p[0]+i, Y=p[1]+j, k5=Y*W+X; if(cells[k5]||!P.w(g[k5])||g[k5]===4||res[k5]||!keepClear(X,Y))continue; cells[k5]=1; list.push([X,Y]); } });
-        if(list.length>=8){ var st=path[Math.max(0,i0-3)], sw=null; for(var r2=1;r2<=4&&!sw;r2++)for(var j2=-r2;j2<=r2&&!sw;j2++)for(var i2=-r2;i2<=r2;i2++){ var X2=st[0]+i2, Y2=st[1]+j2; if(free(X2,Y2)&&!cells[Y2*W+X2]&&P.wallNb(F,X2,Y2)){ sw=[X2,Y2]; break; } }
+        if(list.length>=mC){ var st=path[Math.max(0,i0-3)], sw=null; for(var r2=1;r2<=4&&!sw;r2++)for(var j2=-r2;j2<=r2&&!sw;j2++)for(var i2=-r2;i2<=r2;i2++){ var X2=st[0]+i2, Y2=st[1]+j2; if(free(X2,Y2)&&!cells[Y2*W+X2]&&P.wallNb(F,X2,Y2)){ sw=[X2,Y2]; break; } }
           if(!sw)for(var r3=1;r3<=3&&!sw;r3++)for(var j3=-r3;j3<=r3&&!sw;j3++)for(var i3=-r3;i3<=r3;i3++){ var X3=st[0]+i3, Y3=st[1]+j3; if(free(X3,Y3)&&!cells[Y3*W+X3]){ sw=[X3,Y3]; break; } }
           pz.traps.push({kind:REC.trap,cells:list,sw:sw}); list.forEach(function(p){ res[p[1]*W+p[0]]=1; }); if(sw)add({t:'rune',x:sw[0],y:sw[1],trap:0});
           // the hidden chest: just past the far end, off the way
           var en=seg[seg.length-1], bestC=null, bd=-1; for(var j4=-4;j4<=4;j4++)for(var i4=-4;i4<=4;i4++){ var X4=en[0]+i4, Y4=en[1]+j4, k6=Y4*W+X4; if(!free(X4,Y4)||cells[k6]||!keepClear(X4,Y4))continue; var off=Math.min.apply(null,path.map(function(p){ return Math.abs(p[0]-X4)+Math.abs(p[1]-Y4); })); if(off>bd&&off<=4){ bd=off; bestC=[X4,Y4]; } }
-          if(bestC&&bd>=2){ pz.chest=bestC; mark(bestC[0],bestC[1],1); } } } }
+          if(bestC&&bd>=2){ pz.chest=bestC; mark(bestC[0],bestC[1],1); } return true; } } return false; };
+      if(!tryTrap(path,18,8)){ var Dg=ZSP.bfs(F,F.up), gm=0, gk=-1; for(var q8=0;q8<W*H;q8++)if(Dg[q8]>gm&&!res[q8]){ gm=Dg[q8]; gk=q8; } var p8=gk>=0?walkTo([gk%W,(gk/W)|0]):path; if(!tryTrap(p8,10,5)&&!tryTrap(path,8,5)&&!tryTrap(p8,4,4)&&!tryTrap(path,4,4)){ var Dh=ZSP.bfs(F,F.up), far=[]; for(var q9=0;q9<W*H;q9++)if(Dh[q9]>=12&&!res[q9])far.push(q9); for(var t9=0;t9<60&&far.length;t9++){ var k9=far[R.i(0,far.length-1)]; if(tryTrap(walkTo([k9%W,(k9/W)|0]),6,4))break; } } } }      /* round 148: a shorter trap where the floor has no long way (lattices, islands) */
     F.pz=pz; F.reserve=res; },
   // is the floor still finishable with everything in place? (the gates shut, blocks standing)
   check:function(F){ var pz=F.pz; if(!pz)return true; var W=F.w, g=F.g, saved=[]; pz.objs.forEach(function(o){ if(o.t==='gate')o.cells.forEach(function(p){ saved.push([p[1]*W+p[0],g[p[1]*W+p[0]]]); g[p[1]*W+p[0]]=2; }); if(o.t==='block'){ saved.push([o.y*W+o.x,g[o.y*W+o.x]]); g[o.y*W+o.x]=2; } }); (F.secrets||[]).forEach(function(q){ var k=q[1]*W+q[0]; if(g[k]===7){ saved.push([k,7]); g[k]=1; } });      /* a cracked wall opens by its trick (the cabinet, the plate or the puzzle) */

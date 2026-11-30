@@ -1,0 +1,286 @@
+{
+ "silverwood": {
+  "info": {
+   "n": 3,
+   "name": "Silverwood Palace",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_silverwood_main.png",
+    "\ud83d\udd12 The stair is sealed in shade. Wake the silver birches of this floor"
+   ]
+  ]
+ },
+ "sunken_courtyard": {
+  "info": {
+   "n": 3,
+   "name": "Sunken Courtyard",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_sunken_courtyard_main.png",
+    "\ud83d\udd12 The stair down is chained shut. Free the court's dancers on this floor"
+   ]
+  ]
+ },
+ "elven_library": {
+  "info": {
+   "n": 1,
+   "name": "The Leafbound Library",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_elven_library_main.png",
+    "\ud83d\udd12 The way on waits behind the reading room's words. Find the three lost verses"
+   ],
+   [
+    "shot_elven_library_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "hyrule_keep": {
+  "info": {
+   "n": 1,
+   "name": "The Pale Keep",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_hyrule_keep_main.png",
+    "\ud83d\udd12 The portcullis is down. Its winches are in the gatehouses"
+   ],
+   [
+    "shot_hyrule_keep_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "mushroom_forest": {
+  "info": {
+   "n": 1,
+   "name": "The Toadstool Deep",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_mushroom_forest_main.png",
+    "\ud83d\udd12 The caps here sing in an order. Step on them as they sing: first the lowest note"
+   ],
+   [
+    "shot_mushroom_forest_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "frost_cathedral": {
+  "info": {
+   "n": 3,
+   "name": "Rimehall",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_frost_cathedral_main.png",
+    "\ud83d\udd12 The stair is frozen shut. Ring the cathedral's bells on this floor"
+   ]
+  ]
+ },
+ "lake_ring": {
+  "info": {
+   "n": 3,
+   "name": "The Ringmere",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_lake_ring_main.png",
+    "\ud83d\udd12 The way down is under the witch's mire. Turn the old sluices on this floor"
+   ]
+  ]
+ },
+ "moonglass": {
+  "info": {
+   "n": 1,
+   "name": "Moonglass Spire",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_moonglass_main.png",
+    "\ud83d\udd12 The way on is in one of the mirrors. Find the mirror that shows the way, not your face"
+   ],
+   [
+    "shot_moonglass_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "crystal_grotto": {
+  "info": {
+   "n": 1,
+   "name": "Glimmerdeep",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_crystal_grotto_main.png",
+    "\ud83d\udd12 The grotto's song is broken. Tune its crystals in order: the one with one mark first"
+   ],
+   [
+    "shot_crystal_grotto_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "root_hollow": {
+  "info": {
+   "n": 1,
+   "name": "Root Hollow",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_root_hollow_main.png",
+    "\ud83d\udd12 The stair is bound in gnawed root. Bind the gnaw marks on this floor"
+   ],
+   [
+    "shot_root_hollow_secret.png",
+    "The cracked wall will not move \u2014 not until this floor's puzzle is done"
+   ]
+  ]
+ },
+ "observatory": {
+  "info": {
+   "n": 4,
+   "name": "Starlit Observatory",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_observatory_main.png",
+    "\ud83d\udd12 The sentinel's count holds the stair. Re-align the star lenses on this floor"
+   ]
+  ]
+ },
+ "bone_pit": {
+  "info": {
+   "n": 4,
+   "name": "Bonedeep",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_bone_pit_main.png",
+    "\ud83d\udd12 A bone gate bars the way. Bring back what it lost \u2014 its bones lie on this floor"
+   ]
+  ]
+ },
+ "sky_cloister": {
+  "info": {
+   "n": 2,
+   "name": "Sky Cloister",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_sky_cloister_main.png",
+    "\ud83d\udd12 The storm-bells are silent. Ring them in their order: the one with one mark first"
+   ]
+  ]
+ },
+ "rivendell": {
+  "info": {
+   "n": 2,
+   "name": "The Dusk Hall",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_rivendell_main.png",
+    "\ud83d\udd12 The bridges are pulled up. Lower them with the winches on this floor"
+   ]
+  ]
+ },
+ "pillared_hall": {
+  "info": {
+   "n": 2,
+   "name": "The Hundred Pillars",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_pillared_hall_main.png",
+    "\ud83d\udd12 One pillar here is a lie: its shadow falls the wrong way. Find it"
+   ]
+  ]
+ },
+ "dawn_sanctum": {
+  "info": {
+   "n": 4,
+   "name": "Dawn Sanctum",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_dawn_sanctum_main.png",
+    "\ud83d\udd12 The dark holds the stair. Carry the flame from brazier to brazier on this floor"
+   ]
+  ]
+ },
+ "lava_archipelago": {
+  "info": {
+   "n": 4,
+   "name": "The Molten Isles",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_lava_archipelago_main.png",
+    "\ud83d\udd12 The titan's vein runs under the stair. Close its vents on this floor"
+   ]
+  ]
+ },
+ "reflecting_hall": {
+  "info": {
+   "n": 2,
+   "name": "The Still Hall",
+   "type": "tower"
+  },
+  "shots": [
+   [
+    "shot_reflecting_hall_main.png",
+    "\ud83d\udd12 Your reflection walks a different way. Follow its steps on the mirror tiles: one mark first"
+   ]
+  ]
+ },
+ "boulder_field": {
+  "info": {
+   "n": 2,
+   "name": "Tumblestone",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_boulder_field_main.png",
+    "\ud83d\udd12 The giant's game is unfinished. Push his stones onto their marks on this floor"
+   ]
+  ]
+ },
+ "spiral_chasm": {
+  "info": {
+   "n": 2,
+   "name": "The Winding Deep",
+   "type": "dungeon"
+  },
+  "shots": [
+   [
+    "shot_spiral_chasm_main.png",
+    "\ud83d\udd12 The way down the ledge is dark. Light the ledge beacons on this floor"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,947 @@
+{
+ "R": {
+  "silverwood": {
+   "main": "wake",
+   "obj": "birch",
+   "n": 3,
+   "sub": "cab",
+   "trap": "shade",
+   "key": {
+    "id": "mothlantern",
+    "n": "the moth-lantern"
+   },
+   "say": {
+    "seal": "The stair is sealed in shade. Wake the silver birches of this floor",
+    "wake": "You raise the moth-lantern \u2014 the birch wakes and sings, and the shade draws back",
+    "done": "The last birch sings. The shade lifts to the floor above, and the stair is open",
+    "need": "The birch sleeps in the warlock's shade. It needs light \u2014 the moth-lantern",
+    "key": "The moth-lantern: moths of silver light. The sleeping birches will wake to it"
+   },
+   "light": "#c8b8ff"
+  },
+  "sunken_courtyard": {
+   "main": "wake",
+   "obj": "dancer",
+   "n": 2,
+   "sub": "plate",
+   "trap": "rubble",
+   "key": {
+    "id": "goblinbar",
+    "n": "the goblin's iron bar"
+   },
+   "say": {
+    "seal": "The stair down is chained shut. Free the court's dancers on this floor",
+    "wake": "You pry the shackle open \u2014 the dancer runs free, and the courtyard rises a little",
+    "done": "The last dancer is free. The chains fall from the stair",
+    "need": "The shackle is goblin iron. You need something to pry it with",
+    "key": "The goblin's iron bar \u2014 it will pry a shackle open"
+   },
+   "light": "#ffd890"
+  },
+  "elven_library": {
+   "main": "verse",
+   "obj": "verse",
+   "n": 3,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The way on waits behind the reading room's words. Find the three lost verses",
+    "wake": "A lost verse, its page a living leaf",
+    "done": "You read the three verses aloud. The forest hears \u2014 the reading room opens",
+    "need": "",
+    "key": ""
+   },
+   "light": "#b8f0a0"
+  },
+  "hyrule_keep": {
+   "main": "lever",
+   "obj": "winch",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "The portcullis is down. Its winches are in the gatehouses",
+    "wake": "The winch turns \u2014 chains rattle somewhere in the keep",
+    "done": "The last winch turns. The portcullis rises, and the meadow wind comes in",
+    "need": "",
+    "key": ""
+   },
+   "light": "#fff0c8"
+  },
+  "mushroom_forest": {
+   "main": "order",
+   "obj": "cap",
+   "n": 3,
+   "sub": "cab",
+   "trap": "spores",
+   "key": {
+    "id": "fairylight",
+    "n": "a fairy's light"
+   },
+   "say": {
+    "seal": "The caps here sing in an order. Step on them as they sing: first the lowest note",
+    "wake": "The cap rings",
+    "done": "The caps sing together. The spore-veil over the way on lifts",
+    "need": "",
+    "key": "A fairy's light \u2014 the spore clouds part for it"
+   },
+   "light": "#60f0d0"
+  },
+  "frost_cathedral": {
+   "main": "wake",
+   "obj": "bell",
+   "n": 3,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": {
+    "id": "bellhammer",
+    "n": "the bell-hammer"
+   },
+   "say": {
+    "seal": "The stair is frozen shut. Ring the cathedral's bells on this floor",
+    "wake": "The bell rings out \u2014 the thunder answers and draws down into the stone",
+    "done": "The last bell rings. The ice over the stair cracks and falls away",
+    "need": "The bell is frozen silent. You need something to strike it \u2014 the bell-hammer",
+    "key": "The bell-hammer: iron, wrapped in storm-blue cloth. The frozen bells will ring to it",
+    "wrong": ""
+   },
+   "light": "#bfe8ff"
+  },
+  "lake_ring": {
+   "main": "lever",
+   "obj": "sluice",
+   "n": 2,
+   "sub": "plate",
+   "trap": "bog",
+   "key": null,
+   "say": {
+    "seal": "The way down is under the witch's mire. Turn the old sluices on this floor",
+    "wake": "The sluice turns \u2014 water drains back toward the lake",
+    "done": "The last sluice turns. The mire drains, and the stair is dry",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#9fe0d0"
+  },
+  "moonglass": {
+   "main": "pick",
+   "obj": "mirror",
+   "n": 4,
+   "sub": "cab",
+   "trap": "shade",
+   "key": null,
+   "say": {
+    "seal": "The way on is in one of the mirrors. Find the mirror that shows the way, not your face",
+    "wake": "",
+    "done": "The mirror shows the way \u2014 and the way opens",
+    "need": "",
+    "key": "",
+    "wrong": "Only your own face looks back. Not this mirror"
+   },
+   "light": "#d8e0ff"
+  },
+  "crystal_grotto": {
+   "main": "tune",
+   "obj": "crystal",
+   "n": 3,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The grotto's song is broken. Tune its crystals in order: the one with one mark first",
+    "wake": "The crystal hums",
+    "done": "The crystals sing together \u2014 a hidden way opens in the song",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 the crystals fall silent. Start again from the one with one mark"
+   },
+   "light": "#80f0ff"
+  },
+  "root_hollow": {
+   "main": "wake",
+   "obj": "root",
+   "n": 3,
+   "sub": "cab",
+   "trap": "bog",
+   "key": {
+    "id": "sappot",
+    "n": "the sap-pot"
+   },
+   "say": {
+    "seal": "The stair is bound in gnawed root. Bind the gnaw marks on this floor",
+    "wake": "You seal the gnawed root with sap \u2014 it glows and holds",
+    "done": "The last gnaw mark is sealed. The root loosens from the stair",
+    "need": "The root is gnawed raw. You need sap to seal it \u2014 the sap-pot",
+    "key": "The sap-pot: warm amber sap from the World Tree's own root",
+    "wrong": ""
+   },
+   "light": "#ffd080"
+  },
+  "observatory": {
+   "main": "lever",
+   "obj": "lens",
+   "n": 3,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The sentinel's count holds the stair. Re-align the star lenses on this floor",
+    "wake": "The lens turns to its star",
+    "done": "The last lens finds its star. The count stops, and the stair opens",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffe08a"
+  },
+  "bone_pit": {
+   "main": "verse",
+   "obj": "bone",
+   "n": 2,
+   "sub": "plate",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "A bone gate bars the way. Bring back what it lost \u2014 its bones lie on this floor",
+    "wake": "You take up the lost bone",
+    "done": "The gate has its bones again. It opens",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#d8c8a8"
+  },
+  "sky_cloister": {
+   "main": "tune",
+   "obj": "windbell",
+   "n": 3,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The storm-bells are silent. Ring them in their order: the one with one mark first",
+    "wake": "The wind-bell rings",
+    "done": "The bells ring in their order. The storm is warned of, and the way opens",
+    "need": "",
+    "key": "",
+    "wrong": "The bells jangle out of order. Start again from the one with one mark"
+   },
+   "light": "#e8f4ff"
+  },
+  "rivendell": {
+   "main": "lever",
+   "obj": "sluice",
+   "n": 2,
+   "sub": "cab",
+   "trap": "rubble",
+   "key": null,
+   "say": {
+    "seal": "The bridges are pulled up. Lower them with the winches on this floor",
+    "wake": "A bridge creaks down across the falls",
+    "done": "The last bridge is down. The travelers' way is open",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffc8a0"
+  },
+  "pillared_hall": {
+   "main": "pick",
+   "obj": "pillar",
+   "n": 4,
+   "sub": "cab",
+   "trap": "rubble",
+   "key": null,
+   "say": {
+    "seal": "One pillar here is a lie: its shadow falls the wrong way. Find it",
+    "wake": "",
+    "done": "The lying pillar cracks. Behind it, the way on",
+    "need": "",
+    "key": "",
+    "wrong": "This pillar's deed is true, and its shadow falls true. Not this one"
+   },
+   "light": "#ffd8a0"
+  },
+  "dawn_sanctum": {
+   "main": "wake",
+   "obj": "brazier",
+   "n": 3,
+   "sub": "cab",
+   "trap": "shade",
+   "key": {
+    "id": "livingflame",
+    "n": "the living flame"
+   },
+   "say": {
+    "seal": "The dark holds the stair. Carry the flame from brazier to brazier on this floor",
+    "wake": "The brazier catches \u2014 the dark pulls back",
+    "done": "The last brazier burns. The dark lifts from the stair",
+    "need": "The brazier is cold. You need the living flame",
+    "key": "The living flame, in an iron cup. It does not burn the hand that keeps it",
+    "wrong": ""
+   },
+   "light": "#ffb060"
+  },
+  "lava_archipelago": {
+   "main": "lever",
+   "obj": "vent",
+   "n": 2,
+   "sub": "plate",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The titan's vein runs under the stair. Close its vents on this floor",
+    "wake": "The vent closes \u2014 the vein dims",
+    "done": "The vein goes dark and cold. The stair is safe to take",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ff7a30"
+  },
+  "reflecting_hall": {
+   "main": "order",
+   "obj": "step",
+   "n": 3,
+   "sub": "cab",
+   "trap": "shade",
+   "key": null,
+   "say": {
+    "seal": "Your reflection walks a different way. Follow its steps on the mirror tiles: one mark first",
+    "wake": "The tile answers",
+    "done": "You walk where the reflection walked. The way opens",
+    "need": "",
+    "key": "",
+    "wrong": "You stepped where your own reflection walks. Start again from the one with one mark"
+   },
+   "light": "#c0a0ff"
+  },
+  "boulder_field": {
+   "main": "plates",
+   "obj": "block",
+   "n": 2,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The giant's game is unfinished. Push his stones onto their marks on this floor",
+    "wake": "The stone settles on its mark",
+    "done": "The game is finished. The way opens",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffa050"
+  },
+  "spiral_chasm": {
+   "main": "wake",
+   "obj": "beacon",
+   "n": 3,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The way down the ledge is dark. Light the ledge beacons on this floor",
+    "wake": "The beacon flares \u2014 the hot wind carries its sparks down",
+    "done": "The last beacon burns. The way down the ledge is lit",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ff6a30"
+  },
+  "mage_rime_spire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Rime Spire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#bfe8ff"
+  },
+  "mage_scriptorium": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Scriptorium Tower's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffe0a0"
+  },
+  "mage_hearthfire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by Hearthfire Tower's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#80ff90"
+  },
+  "mage_rootspire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Rootspire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#b0ff80"
+  },
+  "mage_conductor": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Conductor's Spire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#fff080"
+  },
+  "mage_frozen_belfry": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Frozen Belfry's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#bfe8ff"
+  },
+  "mage_mire_tower": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Mire Tower's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#a0ff60"
+  },
+  "mage_drowned_lighthouse": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Drowned Lighthouse's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#60e0ff"
+  },
+  "mage_ember_observatory": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Nova Dome's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#fff0a0"
+  },
+  "mage_hollow_spire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Hollow Spire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#c040ff"
+  },
+  "mage_lightning_rod": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by Stormspike's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#fff080"
+  },
+  "mage_monolith": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Monolith's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#80e0ff"
+  },
+  "mage_frostbitten_crown": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Frostbitten Crown's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#e0c0ff"
+  },
+  "mage_rift_tower": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Rift Tower's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#c040ff"
+  },
+  "mage_crimson_spire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Crimson Spire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ff4060"
+  },
+  "mage_astral_spire": {
+   "main": "wake",
+   "obj": "ward",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spark",
+   "key": null,
+   "say": {
+    "seal": "The stair is bound by The Astral Spire's rune-wards. Break the wards on this floor",
+    "wake": "The ward breaks with a crack of light",
+    "done": "The last ward breaks. The stair is free",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#fff0c0"
+  },
+  "castle_q1_b": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#b8f0a0"
+  },
+  "castle_q1_c": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#b8f0a0"
+  },
+  "castle_q1_d": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#b8f0a0"
+  },
+  "castle_q2_b": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "bog",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#9fe0d0"
+  },
+  "castle_q2_c": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "bog",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#9fe0d0"
+  },
+  "castle_q2_d": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "bog",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#9fe0d0"
+  },
+  "castle_q3_b": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#e8f4ff"
+  },
+  "castle_q3_c": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#e8f4ff"
+  },
+  "castle_q3_d": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#e8f4ff"
+  },
+  "castle_q4_b": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffb060"
+  },
+  "castle_q4_c": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffb060"
+  },
+  "castle_q4_d": {
+   "main": "lever",
+   "obj": "lever",
+   "n": 2,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The warden's portcullis bars the stair. Its levers are on this floor",
+    "wake": "A lever clanks down \u2014 chains run somewhere in the walls",
+    "done": "The last lever falls. The portcullis grinds up",
+    "need": "",
+    "key": "",
+    "wrong": ""
+   },
+   "light": "#ffb060"
+  },
+  "isle_1": {
+   "main": "wake",
+   "obj": "bell",
+   "n": 2,
+   "sub": "cab",
+   "trap": "spikes",
+   "key": null,
+   "say": {
+    "seal": "The sea caves' stair is sealed with the smugglers' bells. Ring them",
+    "wake": "The tide-bell rings over the water",
+    "done": "The tide-bells ring together. The sea door opens",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 start again from the one with one mark"
+   },
+   "light": "#9fe0ff"
+  },
+  "isle_2": {
+   "main": "wake",
+   "obj": "root",
+   "n": 2,
+   "sub": "cab",
+   "trap": "bog",
+   "key": null,
+   "say": {
+    "seal": "The warrens are bound in bog-root. Bind the gnaw marks",
+    "wake": "The root holds",
+    "done": "The roots let go of the way on",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 start again from the one with one mark"
+   },
+   "light": "#c8e070"
+  },
+  "ember_cave": {
+   "main": "wake",
+   "obj": "brazier",
+   "n": 2,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The cave's stair is in the dark. Light its braziers",
+    "wake": "The brazier catches",
+    "done": "The braziers burn. The way down is lit",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 start again from the one with one mark"
+   },
+   "light": "#ffa050"
+  },
+  "isle_3": {
+   "main": "wake",
+   "obj": "brazier",
+   "n": 2,
+   "sub": "cab",
+   "trap": "icicles",
+   "key": null,
+   "say": {
+    "seal": "The crypt sleeps in the dark. Light its grave-lamps",
+    "wake": "The grave-lamp burns",
+    "done": "The lamps burn. The crypt opens",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 start again from the one with one mark"
+   },
+   "light": "#ff8040"
+  },
+  "isle_4": {
+   "main": "tune",
+   "obj": "crystal",
+   "n": 3,
+   "sub": "cab",
+   "trap": "flame",
+   "key": null,
+   "say": {
+    "seal": "The frozen flood's song is broken. Tune its crystals in order",
+    "wake": "The crystal hums",
+    "done": "The ice sings. The way opens",
+    "need": "",
+    "key": "",
+    "wrong": "A wrong note \u2014 start again from the one with one mark"
+   },
+   "light": "#bfe8ff"
+  }
+ },
+ "LAB": {
+  "birch": "Wake the silver birch",
+  "dancer": "Free the dancer",
+  "verse": "Take the lost verse",
+  "lever": "Turn the winch",
+  "bell": "Ring the bell",
+  "sluice": "Turn the sluice",
+  "mirror": "Look into the mirror",
+  "crystal": "Tune the crystal",
+  "root": "Bind the gnawed root",
+  "lens": "Turn the star lens",
+  "bone": "Take up the lost bone",
+  "windbell": "Ring the wind-bell",
+  "pillar": "Read the pillar",
+  "brazier": "Light the brazier",
+  "vent": "Close the vent",
+  "beacon": "Light the beacon",
+  "ward": "Break the rune-ward"
+ },
+ "TR": {
+  "shade": "The warlock's shade bites. Its rune-stone stands near",
+  "bog": "The bog sucks at your feet. A rune-stone close by stills it",
+  "spikes": "Spikes! Somewhere close there is a rune-stone that stills them",
+  "rubble": "Rubble falls from the roof. A rune-stone holds it \u2014 find it",
+  "icicles": "Icicles fall! A rune-stone close by stills them",
+  "spark": "Lightning runes! A rune-stone close by stills them",
+  "spores": "Dream spores! A rune-stone near the cloud stills them",
+  "flame": "Fire vents! A rune-stone close by stills them"
+ }
+}

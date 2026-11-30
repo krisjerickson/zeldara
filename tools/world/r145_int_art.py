@@ -87,7 +87,7 @@ for k, n, d in CR:
     S.append({'id': 'sc_crypt_room_%s' % k, 'wave': 145, 'fam': 'rooms', 'kind': 'room', 'cols': 1, 'rows': 1, 'size': '1536x1024', 'refs': [],
               'title': 'The crypt of echoes as a room — option %s: %s.' % (k.upper(), n),
               'items': [['cr145_room_%s' % k, 'Crypt room — %s' % n, "A whole painted game room, edge to edge: %s. Moody torchlight and teal rune-glow, room to walk on the floor. Hand-painted Norse storybook style. No people, no creatures, no text, no letters, no pixel art." % d, 1536, 1024]]})
-S.append({'id': 'sc_crypt_pieces', 'wave': 145, 'fam': 'rooms', 'kind': 'obj', 'cols': 3, 'rows': 2, 'size': '1536x1024', 'refs': [],
+S.append({'id': 'sc_crypt145_pieces', 'wave': 145, 'fam': 'interior', 'kind': 'obj', 'cols': 3, 'rows': 2, 'size': '1536x1024', 'refs': [],
           'title': 'The crypt of echoes — its pieces, each alone in its cell on a transparent background.',
           'items': [['cr145_alcove_dark', 'Alcove — not yet woken', OBJ + 'A stone alcove with an empty plinth, dark, cobwebs, a faint unlit rune above it.', 200, 260],
                     ['cr145_alcove_lit', 'Alcove — woken', OBJ + 'The same stone alcove, its rune glowing teal, soft light on the empty plinth, ready for an effigy.', 200, 260],

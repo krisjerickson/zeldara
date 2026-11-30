@@ -1,0 +1,963 @@
+{
+"mage_rime_spire": {
+"sec": 1,
+"name": "The Rime Spire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_scriptorium": {
+"sec": 1,
+"name": "The Scriptorium Tower",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_hearthfire": {
+"sec": 1,
+"name": "Hearthfire Tower",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_rootspire": {
+"sec": 1,
+"name": "The Rootspire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_conductor": {
+"sec": 2,
+"name": "The Conductor's Spire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_frozen_belfry": {
+"sec": 2,
+"name": "The Frozen Belfry",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_mire_tower": {
+"sec": 2,
+"name": "The Mire Tower",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_drowned_lighthouse": {
+"sec": 2,
+"name": "The Drowned Lighthouse",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_ember_observatory": {
+"sec": 3,
+"name": "The Nova Dome",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_hollow_spire": {
+"sec": 3,
+"name": "The Hollow Spire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_lightning_rod": {
+"sec": 3,
+"name": "Stormspike",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_monolith": {
+"sec": 3,
+"name": "The Monolith",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_frostbitten_crown": {
+"sec": 4,
+"name": "The Frostbitten Crown",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_rift_tower": {
+"sec": 4,
+"name": "The Rift Tower",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_crimson_spire": {
+"sec": 4,
+"name": "The Crimson Spire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"mage_astral_spire": {
+"sec": 4,
+"name": "The Astral Spire",
+"main": "wake",
+"obj": "ward",
+"trap": "spark",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q1_b": {
+"sec": 1,
+"name": "Thornwood Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "spikes",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q1_c": {
+"sec": 1,
+"name": "Sunflower Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "spikes",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q1_d": {
+"sec": 1,
+"name": "Millwind Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "spikes",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q2_b": {
+"sec": 2,
+"name": "Lotus Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "bog",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q2_c": {
+"sec": 2,
+"name": "Abbey Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "bog",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q2_d": {
+"sec": 2,
+"name": "Tangle Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "bog",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+}
+]
+},
+"castle_q3_b": {
+"sec": 3,
+"name": "Anvil Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "icicles",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q3_c": {
+"sec": 3,
+"name": "Glacier Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "icicles",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q3_d": {
+"sec": 3,
+"name": "Eyrie Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "icicles",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q4_b": {
+"sec": 4,
+"name": "Obsidian Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "flame",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q4_c": {
+"sec": 4,
+"name": "Cinder Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "flame",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"castle_q4_d": {
+"sec": 4,
+"name": "Bonefall Isle",
+"main": "lever",
+"obj": "lever",
+"trap": "flame",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"isle_1": {
+"sec": 1,
+"name": "isle_1",
+"main": "wake",
+"obj": "bell",
+"trap": "spikes",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"isle_2": {
+"sec": 2,
+"name": "isle_2",
+"main": "wake",
+"obj": "root",
+"trap": "bog",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": false,
+"ok": true
+}
+]
+},
+"ember_cave": {
+"sec": 3,
+"name": "ember_cave",
+"main": "wake",
+"obj": "brazier",
+"trap": "icicles",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"isle_3": {
+"sec": 3,
+"name": "isle_3",
+"main": "wake",
+"obj": "brazier",
+"trap": "icicles",
+"fl": [
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 2,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+},
+"isle_4": {
+"sec": 4,
+"name": "isle_4",
+"main": "tune",
+"obj": "crystal",
+"trap": "flame",
+"fl": [
+{
+"need": 3,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 3,
+"seal": true,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+},
+{
+"need": 3,
+"seal": false,
+"traps": 1,
+"secret": true,
+"chest": true,
+"ok": true
+}
+]
+}
+}
