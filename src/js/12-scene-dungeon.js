@@ -48,7 +48,7 @@ class DungeonScene extends Phaser.Scene{
       // multi-phase guardians: phase 2+ is fought in its own arena (09b-boss-phases.js)
       this._bossPhase=(this._initData.bossPhase)||1; this._bossGroup=null; this._bossKey=null; this._bpEv=null; this._phaseLock=false;
       // bonus (treasure-vault) sites: the last floor is one room — the elite's den
-      if(this._isBonus&&this.isLastFloor&&typeof ELITE_ARENAS!=='undefined'&&!(typeof ZS147!=='undefined'&&ZS147.on&&this._site&&ZS147.DONE[this._site.design])){      /* round 147: a remade side adventure keeps its own last floor (the elite waits in its arena by the vault) */
+      if(this._isBonus&&this.isLastFloor&&typeof ELITE_ARENAS!=='undefined'&&!(typeof ZS147!=='undefined'&&ZS147.on&&this._site&&ZS147.DONE[this._site.design]&&!(ZS147.archived&&ZS147.archived(this._site.design)))){      /* round 147: a remade side adventure keeps its own last floor (the elite waits in its arena by the vault) */
          spec={kind:'dungeon',design:ELITE_ARENAS[this.siteSection]||ELITE_ARENAS[1],seed:(spec&&spec.seed||7)+313,last:true}; }
       if(this._bossPhase>1&&this.isLastFloor&&!this._isIsland&&!this._isBonus){ var abk=this._getBossKey(), aspec=BossPhases.arenaSpec(abk,this._bossPhase,(spec&&spec.seed||7)+this._bossPhase*101); if(aspec)spec=aspec; }
       var isTowerTheme=this.siteType==='tower'||this._theme==='tower_island';

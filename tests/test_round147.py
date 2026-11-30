@@ -45,19 +45,29 @@ with game(painted=False, w=900, h=600) as g:
     errs = [(s['id'], f.get('err')) for s in sv for f in s['floors'] if 'err' in f]
     check('every floor of every site builds', not errs, errs[:3])
     # ── the five remade sites ──
-    G = [s for s in sv if s['design'] in ('silverwood', 'sunken_courtyard', 'elven_library', 'hyrule_keep', 'mushroom_forest')]
+    G = sv      # round 147b: all twenty are remade
     for s in G:
         F = [f for f in s['floors'] if 'err' not in f]
-        op = [f['open'] for f in F]
-        check('%s: open %s (target 0.62–0.85)' % (s['design'], op), all(0.62 <= o <= 0.86 for o in op))
+        op = [f['open'] for f in F]; lo = 0.5 if s['design'] in ('spiral_chasm', 'rivendell') else 0.6 if s['design'] in ('lake_ring', 'lava_archipelago', 'crystal_grotto') else 0.62
+        check('%s: open %s (target %.2f–0.86)' % (s['design'], op, lo), all(lo <= o <= 0.86 for o in op))
         check('%s: the way on is reachable with gates shut and blocks standing' % s['design'], all(f['exitReach'] for f in F))
         check('%s: every puzzle piece is reachable and not inside a wall' % s['design'], all(o['reach'] and (o['t'] in ('gate', 'block') or not o['solid']) for f in F for o in f['pz']['objs']), [(o['t'], o['x'], o['y']) for f in F for o in f['pz']['objs'] if not o['reach'] or (o['solid'] and o['t'] not in ('gate', 'block'))][:4])
         check('%s: each floor has its main puzzle (seal on all but the last), a trap, a hidden room' % s['design'], all(f['pz']['need'] >= 2 and f['pz']['seal'] == (i < len(F) - 1) and f['pz']['traps'] and f['pz']['secret'] for i, f in enumerate(F)), [(f['pz']['need'], f['pz']['seal'], f['pz']['traps'], bool(f['pz']['secret'])) for f in F])
-    keyed = [s for s in G if s['design'] in ('silverwood', 'sunken_courtyard', 'mushroom_forest')]
+    keyed = [s for s in G if s['design'] in ('silverwood', 'sunken_courtyard', 'mushroom_forest', 'frost_cathedral', 'root_hollow', 'dawn_sanctum')]
     check('the site key object is on the first floor of the sites that have one', all(any(o['t'] == 'sitekey' for o in s['floors'][0]['pz']['objs']) for s in keyed))
     check('the Sunken Courtyard has a block and a pressure plate', any(o['t'] == 'block' for s in G if s['design'] == 'sunken_courtyard' for f in s['floors'] for o in f['pz']['objs']))
     check('the Pale Keep has a gate and its winch', any(o['t'] == 'gate' for s in G if s['design'] == 'hyrule_keep' for f in s['floors'] for o in f['pz']['objs']))
     check('hidden chests at the end of trap runs', sum(1 for s in G for f in s['floors'] if f['pz']['chest']) >= 4)
+    # ── the 32 other sites: their own layouts, the new format ──
+    oth = g.js(r"""(()=>{ var out={}, q={}; (typeof MAGE_TOWERS!=='undefined'?MAGE_TOWERS:[]).forEach(function(M){ q['mage_'+M.key]=M.q; }); Object.keys(CASTLE_ISLANDS).forEach(function(k){ q['castle_'+k]=CASTLE_ISLANDS[k].sec; }); q.isle_1=1; q.isle_2=2; q.ember_cave=3; q.isle_3=3; q.isle_4=4;
+      Object.keys(q).forEach(function(id){ var nf=ZS147.FLOORS.unique[q[id]-1]; try{ var D=ZSP.design(id,nf); out[id]=D.floors.map(function(F,fi){ var p=F.pz; return p?{need:p.need,seal:!!p.seal,last:fi===nf-1,traps:p.traps.length,secret:!!p.secret,ok:ZS147.P.check(F),n:p.objs.length}:null; }); }catch(e){ out[id]=String(e).slice(0,120); } }); return out; })()""")
+    bad = {k: v for k, v in oth.items() if not isinstance(v, list) or not all(f and f['ok'] and f['need'] >= 2 and f['seal'] == (not f['last']) for f in v)}
+    check('the 32 mage towers, castle isles and familiar isles: a puzzle seals every stair but the last, and every floor is finishable (%d)' % len(oth), not bad, list(bad.items())[:4])
+    nt = sum(1 for v in oth.values() if isinstance(v, list) for f in v if f and f['traps']); ns = sum(1 for v in oth.values() if isinstance(v, list) for f in v if f and f['secret']); nfl = sum(len(v) for v in oth.values() if isinstance(v, list))
+    check('… with traps (%d / %d floors) and hidden rooms (%d / %d)' % (nt, nfl, ns, nfl), nt >= nfl * 0.8 and ns >= nfl * 0.6)
+    # ── the archive: the old sites, playable again ──
+    ar = g.js(r"""(()=>{ ZS147.archive(true); var S=_rosterSitesFor(1)[0], o={floors:S.floors, pz:!!_buildSiteFloor(_siteFloorSpec(S,0,S.floors)).site.pz, old:ZS147.oldFloors(S), T:ZSP.T.silverwood.n}; ZS147.archive(false); var S2=_rosterSitesFor(1)[0]; o.back=S2.floors; o.pz2=!!_buildSiteFloor(_siteFloorSpec(S2,0,S2.floors)).site.pz; o.T2=ZSP.T.silverwood.n; return o; })()""")
+    check('the archive: the old layout and floor count come back, and the remade ones return', ar['floors'] == 5 and not ar['pz'] and ar['T'] != ar['T2'] and ar['back'] == 3 and ar['pz2'], ar)
     # ── the realm's sites are not sealed by the side adventures any more ──
     gate = g.js("(()=>{ var ws=game.scene.getScene('World'); var S=ws.wd.sites.find(function(s){ return s.id==='s1_tower'; }); return _bossSiteGate({completedQuests:[],bonusCleared:[]},S,ws.wd.sites).open; })()")
     check('the realm tower is open without the side adventures', gate)
@@ -97,7 +107,7 @@ with game(painted=False, w=900, h=600) as g:
     check('the Sunken Courtyard: a block pushed onto the plate unlocks the cracked wall; the trap hurts, its rune stills it', r2.get('has') and r2.get('plate') and r2.get('unlocked') and r2.get('hurt') and r2.get('still') and r2.get('max') == 3, r2)
     if MAPS:
         md = os.path.join(OUT, 'r147_maps'); os.makedirs(md, exist_ok=True)
-        for sec, des in [(1, 'silverwood'), (1, 'sunken_courtyard'), (1, 'elven_library'), (1, 'hyrule_keep'), (1, 'mushroom_forest')]:
+        for sec, des in [(s['sec'], s['design']) for s in sv]:
             for i, u in enumerate(g.js(MAP, [sec, des])):
                 open(os.path.join(md, '%s_%d.png' % (des, i)), 'wb').write(base64.b64decode(u.split(',')[1]))
     print('page errors:', [e for e in g.errs][:5])

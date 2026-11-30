@@ -5,10 +5,10 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[
-    ['t147_sites','⭐ Sites: the Gildenmark\'s five remade — play them, ✓ or note each','Adventure sites tab → top box','sites145','sites147-silverwood',['sites147-silverwood','sites147-sunken_courtyard','sites147-elven_library','sites147-hyrule_keep','sites147-mushroom_forest']],
-    ['t147_marks','Sites: A–E built (beacons, markers, words at the door, journal)','Adventure sites tab → top box','sites145','sites147-marks',['sites147-marks']],
+    ['t147b_sites','⭐ Sites: Fernheim, Cragland and Cinderheim remade — play them, ✓ or note each','Adventure sites tab → top box','sites145','sites147b-frost_cathedral',['sites147b-frost_cathedral','sites147b-lake_ring','sites147b-observatory','sites147b-bone_pit','sites147b-dawn_sanctum','sites147b-lava_archipelago']],
+    ['t147b_others','Sites: the 32 mage towers, castles and isles in the new format','Adventure sites tab → top box','sites145','sites147b-others',['sites147b-others']],
+    ['t147b_arch','Sites: the archive of the old sites','Adventure sites tab → top box','sites145','sites147b-archive',['sites147b-archive']],
     ['t147_gate','Sites: the side adventures no longer seal the boss sites — ✓ or ✗','Adventure sites tab → top box','sites145','sites147-sidegate',['sites147-sidegate']],
-    ['t147_stairs','Sites: walk-on stairs','Adventure sites tab → top box','sites145','sites147-stairs',['sites147-stairs']],
     ['t146_len','⭐ Sites: ✓ the lengths by realm and importance','Adventure sites tab → top box, item 1','sites145','sites146-len',['sites146-len']],
     ['t146_out','⭐ Sites: pick an outside-the-walls concept (layered depth / the walls are the world)','Adventure sites tab → top box, item 2','sites145','sites146-out2',['sites146-out2','sites146-out4']],
     ['t146_mark','⭐ Sites: how to tell the realm\'s sites from the bonus sites (A–E)','Rewards map tab → top','rewards146','rewards146-mark_a',['rewards146-mark_a','rewards146-mark_b','rewards146-mark_c','rewards146-mark_d','rewards146-mark_e']],

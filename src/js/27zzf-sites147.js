@@ -40,7 +40,7 @@ var ZS147={ on:true,
       say:{seal:'The stair down is chained shut. Free the court\'s dancers on this floor',wake:'You pry the shackle open — the dancer runs free, and the courtyard rises a little',done:'The last dancer is free. The chains fall from the stair',need:'The shackle is goblin iron. You need something to pry it with',key:'The goblin\'s iron bar — it will pry a shackle open'}},
     elven_library:{main:'verse',n:3,obj:'verse',key:null,sub:'cab',trap:'spark',light:'#b8f0a0',
       say:{seal:'The way on waits behind the reading room\'s words. Find the three lost verses',wake:'A lost verse, its page a living leaf',done:'You read the three verses aloud. The forest hears — the reading room opens',need:'',key:''}},
-    hyrule_keep:{main:'lever',n:2,obj:'lever',key:null,sub:'cab',trap:'spikes',light:'#fff0c8',gates:2,
+    hyrule_keep:{main:'lever',n:2,obj:'winch',lab:'Turn the winch',key:null,sub:'cab',trap:'spikes',light:'#fff0c8',gates:2,
       say:{seal:'The portcullis is down. Its winches are in the gatehouses',wake:'The winch turns — chains rattle somewhere in the keep',done:'The last winch turns. The portcullis rises, and the meadow wind comes in',need:'',key:''}},
     mushroom_forest:{main:'order',n:3,obj:'cap',key:{id:'fairylight',n:'a fairy\'s light',need:0},sub:'cab',trap:'spores',light:'#60f0d0',
       say:{seal:'The caps here sing in an order. Step on them as they sing: first the lowest note',wake:'The cap rings',done:'The caps sing together. The spore-veil over the way on lifts',need:'',key:'A fairy\'s light — the spore clouds part for it'}}
@@ -48,17 +48,23 @@ var ZS147={ on:true,
 };
 // the floors each site has, everywhere the game asks (world entry, islands, the Site Lab, the survey)
 (function(){
-  if(typeof _rosterSitesFor==='function'){ var r0=_rosterSitesFor; _rosterSitesFor=function(sec){ var L=r0.apply(this,arguments); try{ if(ZS147.on)L.forEach(function(s){ var n=ZS147.floors(s); if(n)s.floors=n; }); }catch(e){} return L; }; }
+  if(typeof _rosterSitesFor==='function'){ var r0=_rosterSitesFor; ZS147._r0=r0; _rosterSitesFor=function(sec){ var L=r0.apply(this,arguments); try{ if(ZS147.on)L.forEach(function(s){ var n=ZS147.floors(s); if(n)s.floors=n; }); }catch(e){} return L; }; }
   // the bonus sites no longer seal the realm's tower and dungeon (doc 106: they are side adventures — "needed to finish? no")
   if(typeof _bossSiteGate==='function'){ var g0=_bossSiteGate; _bossSiteGate=function(ps,site,sites){ if(ZS147.on&&site&&site.boss&&(site.type==='tower'||site.type==='dungeon'))return {open:true,need:0,done:0,left:[]}; return g0.apply(this,arguments); }; }
   // a Dungeon launch takes the site's floor count (saved worlds still carry the old counts on their sites)
-  var fix=function(d){ try{ if(!ZS147.on||!d||!d.site||d.inspect)return; var n=ZS147.floors(d.site); if(!n)return; d.site.floors=n; if(!d.floorStates||!Object.keys(d.floorStates).length){ d.maxFloors=n; if((d.floor||0)>n-1)d.floor=n-1; } }catch(e){} };
+  var fix=function(d){ try{ if(!ZS147.on||!d||!d.site||d.inspect)return; var n=ZS147.floors(d.site); if(!n&&ZS147.archived&&ZS147.archived(ZS147.zid(d.site)))n=ZS147.oldFloors(d.site); if(!n)return; d.site.floors=n; if(!d.floorStates||!Object.keys(d.floorStates).length){ d.maxFloors=n; if((d.floor||0)>n-1)d.floor=n-1; } }catch(e){} };
   ZS147._fix=fix;
   if(typeof Phaser!=='undefined'&&Phaser.Scenes&&Phaser.Scenes.ScenePlugin){ var SP=Phaser.Scenes.ScenePlugin.prototype; ['launch','start','run'].forEach(function(m){ var f0=SP[m]; if(!f0)return; SP[m]=function(key,data){ if(key==='Dungeon')fix(data); return f0.apply(this,arguments); }; }); }
   var hook=function(){ if(typeof game==='undefined'||!game.scene||game.scene._zs147)return false; game.scene._zs147=1; var s0=game.scene.start; game.scene.start=function(key,data){ if(key==='Dungeon')fix(data); return s0.apply(this,arguments); }; return true; };
   if(!hook())setTimeout(hook,0);
   // the world's saved site list (the floors shown on the map and in the Site Lab)
-  ZS147.patchWorld=function(wd){ try{ (wd&&wd.sites||[]).forEach(function(s){ var n=ZS147.floors(s); if(n)s.floors=n; }); }catch(e){} };
+  ZS147.patchWorld=function(wd){ try{ (wd&&wd.sites||[]).forEach(function(s){ var n=ZS147.floors(s); if(!n&&ZS147.archived&&ZS147.archived(ZS147.zid(s)))n=ZS147.oldFloors(s); if(n)s.floors=n; }); }catch(e){} };
+  // the floor counts from before round 147 (for the archive)
+  ZS147.oldFloors=function(s){ try{ var id=String(s.id||''), cap=typeof _siteFloorCap==='function'?_siteFloorCap:function(a,n){ return n; };
+    if(s.mage&&typeof MAGE_TOWERS!=='undefined'){ var M=MAGE_TOWERS.filter(function(m){ return m.key===s.mage; })[0]; return M?cap('mage_'+M.key,M.floors):null; }
+    if(s.castle&&typeof CASTLE_ISLANDS!=='undefined'){ var C=CASTLE_ISLANDS[s.castle]; return C?cap('isl_castle_'+s.castle,C.floors):null; }
+    var m=/^isl_adv_(\d)/.exec(id); if(m&&typeof ISL_ADV!=='undefined'){ var A=ISL_ADV[+m[1]]; return A?cap(id,A.floors):null; }
+    if(ZS147._r0&&s.section){ var r=ZS147._r0(s.section).filter(function(x){ return x.id===id; })[0]; return r?r.floors:null; } }catch(e){} return null; };
 })();
 
 // ═══ the layouts ═══════════════════════════════════════════════════════
@@ -130,7 +136,10 @@ ZS147.L={
     c.scatter(6,Math.round(W*H*(o.rocks||0.008)),1,true);
     c.hints.rooms=rooms; c.hints.kind='cave'; c.hints.center=[cx,cy]; c.hints.rim=rim; }
 };
-(function(T){ if(!T)return; var L=ZS147.L, D=function(id,o){ T[id]=Object.assign({},T[id]||{},o); };
+// ── the archive: every layout replaced here is kept as it was (ZS147.ARCH), so the old sites can be played again (27zzi: ZS147.archive) ──
+ZS147.ARCH={T:{},OLD:(typeof ZSP!=='undefined'&&ZSP.OLD)?Object.assign({},ZSP.OLD):{},NEW:{}};
+ZS147.def=function(id,o){ if(typeof ZSP==='undefined'||!ZSP.T)return; var T=ZSP.T; if(!(id in ZS147.ARCH.T))ZS147.ARCH.T[id]=T[id]||null; T[id]=Object.assign({},ZS147.ARCH.T[id]||{},o); ZS147.ARCH.NEW[id]=T[id]; };
+(function(T){ if(!T)return; var L=ZS147.L, D=ZS147.def;
   // ── Silverwood Palace — the great hall of silver trunks; the warlock's shade pools between them (doc 107) ──
   D('silverwood',{n:'The silver hall',d:'A great hall of silver trunks: two colonnades of living birches, a grove at its heart, rooms grown into its long sides. Wake the birches floor by floor; each pushes the shade one floor higher.',built:1,liq:null,secrets:1,near:0.8,arena:[17,13],
     s:function(){ return [48,42]; },
@@ -175,6 +184,7 @@ ZS147.P={
   w:function(v){ return v===1||v===4||v===5; },
   inRoom:function(r,x,y){ return x>=r.x&&y>=r.y&&x<r.x+r.w&&y<r.y+r.h; },
   open8:function(F,x,y){ var g=F.g, W=F.w; for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){ var v=g[(y+j)*W+x+i]; if(!(v===1||v===5))return false; } return true; },
+  nb8:function(F,x,y){ var n=0, g=F.g, W=F.w; for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){ var v=g[(y+j)*W+x+i]; if(v===1||v===5)n++; } return n; },
   wallNb:function(F,x,y){ var g=F.g, W=F.w; return g[(y-1)*W+x]===2||g[(y+1)*W+x]===2||g[y*W+x-1]===2||g[y*W+x+1]===2; },
   place:function(F,R,fi,nf,id){ var REC=ZS147.REC[id]; if(!REC)return; var P=ZS147.P, W=F.w, H=F.h, g=F.g, last=fi===nf-1, rooms=(F.hints&&F.hints.rooms||[]).slice();
     var D=ZSP.bfs(F,F.up), res=new Uint8Array(W*H), pz={objs:[],traps:[],need:0,main:REC.main,obj:REC.obj,id:id,rooms:[],chest:null,last:last};
@@ -191,38 +201,62 @@ ZS147.P={
     // a spot inside a room against its back wall (levers, cabinets, a verse on its lectern)
     var backSpot=function(r){ var c=[]; for(var y=r.y;y<r.y+r.h;y++)for(var x=r.x;x<r.x+r.w;x++){ if(!free(x,y)||!P.wallNb(F,x,y))continue; var dd=Math.min.apply(null,r.door.map(function(d){ return Math.abs(d[0]-x)+Math.abs(d[1]-y); })); if(dd<3)continue; c.push([x,y,dd]); } if(!c.length)return null; c.sort(function(a,b){ return b[2]-a[2]; }); return c[R.i(0,Math.min(2,c.length-1))]; };
     // spots out in the open (things you wake), spread apart
-    var openSpots=function(n,minD){ var C=[]; for(var k=0;k<W*H;k++){ var x=k%W, y=(k/W)|0; if(D[k]<(minD||6)||!free(x,y)||!keepClear(x,y)||!P.open8(F,x,y))continue; if(rooms.some(function(r){ return P.inRoom(r,x,y); }))continue; C.push([x,y]); }
+    var openSpots=function(n,minD){ var C=[]; for(var k=0;k<W*H;k++){ var x=k%W, y=(k/W)|0; if(D[k]<(minD||6)||!free(x,y)||!keepClear(x,y)||!(minD<6?P.nb8(F,x,y)>=5:P.open8(F,x,y)))continue; if(rooms.some(function(r){ return P.inRoom(r,x,y); }))continue; C.push([x,y]); }
       var out=[]; for(var t=0;t<n&&C.length;t++){ var best=null, bd=-1; for(var s=0;s<C.length;s+=Math.max(1,Math.floor(C.length/400))){ var p=C[s], md=out.length?Math.min.apply(null,out.map(function(o){ return Math.hypot(o[0]-p[0],o[1]-p[1]); })):D[p[1]*W+p[0]]+R.f()*4; if(md>bd){ bd=md; best=p; } } if(!best)break; out.push(best); mark(best[0],best[1],2); } return out; };
     var add=function(o){ pz.objs.push(o); mark(o.x,o.y,1); return o; };
     // ── the site's key object, on the first floor, in the farthest room (or out in the open) ──
     if(REC.key&&fi===0){ var kr=rooms[0], ks=kr?backSpot(kr):null; if(ks){ useRoom(kr); add({t:'sitekey',x:ks[0],y:ks[1],key:REC.key.id}); } else { var o0=openSpots(1,10)[0]; if(o0)add({t:'sitekey',x:o0[0],y:o0[1],key:REC.key.id}); } }
     // ── the main puzzle ──
+    // spots against a wall anywhere (when a layout has no rooms), spread apart
+    var wallSpots=function(k){ var C=[]; for(var q=0;q<W*H;q++){ var x=q%W, y=(q/W)|0; if(D[q]<6||!free(x,y)||!keepClear(x,y)||!P.wallNb(F,x,y))continue; C.push([x,y]); }
+      var out=[]; for(var t=0;t<k&&C.length;t++){ var best=null, bd=-1; for(var s2=0;s2<C.length;s2+=Math.max(1,Math.floor(C.length/500))){ var p=C[s2]; if(!free(p[0],p[1]))continue; var md=out.length?Math.min.apply(null,out.map(function(o){ return Math.hypot(o[0]-p[0],o[1]-p[1]); })):D[p[1]*W+p[0]]+R.f()*4; if(md>bd){ bd=md; best=p; } } if(!best)break; out.push(best); mark(best[0],best[1],2); } return out; };
+    var spots=function(k,wall){ var out=[], fr=rooms.filter(function(r){ return used.indexOf(r)<0; }); if(!(F.secrets||[]).some(function(q){ return q[2]==="room"; }))fr=fr.slice(0,Math.max(0,fr.length-1));      /* keep a room back for the hidden room */
+      if(wall)for(var i=0;i<fr.length&&out.length<k;i++){ var sp=backSpot(fr[i]); if(!sp)continue; useRoom(fr[i]); mark(sp[0],sp[1],1); out.push(sp); }
+      if(out.length<k&&!wall)out=out.concat(openSpots(k-out.length,8)); if(out.length<k)out=out.concat(wallSpots(k-out.length)); if(out.length<k)out=out.concat(openSpots(k-out.length,4)); return out.slice(0,k); };
+    // a block and its plate: the block two tiles from the plate, the hero's push spot behind it (near: a walk of lo..hi from a cell, or anywhere)
+    var plateAt=function(D2,lo,hi,main){ for(var t2=0;t2<600;t2++){ var k2=R.i(0,W*H-1), px=k2%W, py=(k2/W)|0; if((D2[k2]<lo||D2[k2]>hi)||!free(px,py)||!keepClear(px,py))continue; var dirs=[[1,0],[-1,0],[0,1],[0,-1]][R.i(0,3)], bx=px-dirs[0]*2, by=py-dirs[1]*2, hx=px-dirs[0]*3, hy=py-dirs[1]*3, mx2=px-dirs[0], my2=py-dirs[1];
+        if(!free(bx,by)||!free(mx2,my2)||!free(hx,hy)||!P.open8(F,bx,by))continue; add({t:'plate',x:px,y:py,main:main?1:0}); add({t:'block',x:bx,y:by,hx:hx,hy:hy,main:main?1:0}); return true; } return false; };
+    ZS147.P._plateAt=plateAt;
     var m=REC.main, ok=false, n=REC.n;
-    if(m==='wake'){ var S=openSpots(n,8); if(S.length===n){ S.forEach(function(p,i){ add({t:'wake',x:p[0],y:p[1],i:i}); }); ok=true; } }
-    else if(m==='lever'||m==='verse'){ var got=0, freeRooms=rooms.filter(function(r){ return used.indexOf(r)<0; }); for(var i=0;i<freeRooms.length&&got<n;i++){ var sp=backSpot(freeRooms[i]); if(!sp)continue; useRoom(freeRooms[i]); add({t:m,x:sp[0],y:sp[1],i:got}); got++; }
-      if(got<n){ var S2=openSpots(n-got,8); S2.forEach(function(p){ add({t:m,x:p[0],y:p[1],i:got++}); }); } ok=got===n; }
+    if(m==='wake'){ var S=spots(n,false); if(S.length===n){ S.forEach(function(p,i){ add({t:'wake',x:p[0],y:p[1],i:i}); }); ok=true; } }
+    else if(m==='lever'||m==='verse'||m==='pick'||m==='tune'){ var S1=spots(n,true); if(S1.length===n){ var ord=[]; for(var q0=0;q0<n;q0++)ord.push(q0); ord.sort(function(){ return R.f()-0.5; }); var right=R.i(0,n-1);
+        S1.forEach(function(p,i){ var o={t:m,x:p[0],y:p[1],i:m==='tune'?ord[i]:i}; if(m==='pick'&&i===right)o.right=1; add(o); }); ok=true; } }
+    else if(m==='plates'){ var got2=0; for(var q1=0;q1<n;q1++)if(plateAt(D,8,1e9,true))got2++; ok=got2===n; if(!ok)pz.objs=pz.objs.filter(function(o){ return !o.main; }); }
     else if(m==='order'){ var fr=rooms.filter(function(r){ return used.indexOf(r)<0&&r.w>=6; })[0], cells=null;
       if(fr){ var my=fr.y+Math.floor(fr.h/2), mx=fr.x+Math.floor(fr.w/2)-2; cells=[[mx,my],[mx+2,my],[mx+4,my]].filter(function(p){ return free(p[0],p[1]); }); if(cells.length===3)useRoom(fr); else cells=null; }
-      if(!cells){ var S3=openSpots(1,10)[0]; if(S3){ for(var j0=-2;j0<=2;j0++)for(var i0=-2;i0<=2;i0++)res[(S3[1]+j0)*W+S3[0]+i0]=0; cells=[[S3[0]-2,S3[1]],[S3[0],S3[1]],[S3[0]+2,S3[1]]].filter(function(p){ return free(p[0],p[1]); }); if(cells.length<3)cells=null; } }
-      if(cells){ var ord=[0,1,2].sort(function(){ return R.f()-0.5; }); cells.forEach(function(p,i){ add({t:'step',x:p[0],y:p[1],i:ord[i]}); }); ok=true; } }
+      if(!cells){ var S3=openSpots(1,10)[0]||openSpots(1,4)[0]; if(S3){ for(var j0=-2;j0<=2;j0++)for(var i0=-2;i0<=2;i0++)res[(S3[1]+j0)*W+S3[0]+i0]=0; cells=[[S3[0]-2,S3[1]],[S3[0],S3[1]],[S3[0]+2,S3[1]]].filter(function(p){ return free(p[0],p[1]); }); if(cells.length<3){ cells=[[S3[0],S3[1]-2],[S3[0],S3[1]],[S3[0],S3[1]+2]].filter(function(p){ return free(p[0],p[1]); }); if(cells.length<3)cells=null; } } }
+      if(cells){ var ord2=[0,1,2].sort(function(){ return R.f()-0.5; }); cells.forEach(function(p,i){ add({t:'step',x:p[0],y:p[1],i:ord2[i]}); }); ok=true; } }
     if(ok){ pz.need=n; pz.seal=!last; }
     // ── the treasure room: its door is a secret wall — a key in a cabinet nearby (or, on the last floor, the main puzzle) opens it ──
-    (F.secrets||[]).filter(function(s){ return s[2]==='short'; }).forEach(function(s){ g[s[1]*W+s[0]]=2; }); F.secrets=(F.secrets||[]).filter(function(s){ return s[2]!=='short'; });
+    if(!REC.keepShort){ (F.secrets||[]).filter(function(s){ return s[2]==='short'; }).forEach(function(s){ g[s[1]*W+s[0]]=2; }); F.secrets=(F.secrets||[]).filter(function(s){ return s[2]!=='short'; }); }
+    F.secrets=(F.secrets||[]).sort(function(a,b){ return (a[2]==='room'?0:1)-(b[2]==='room'?0:1); });
     if(!F.secrets.some(function(q){ return q[2]==='room'; })){ var hr=rooms.filter(function(r){ return used.indexOf(r)<0&&r.door&&r.door.length; })[0];
       if(hr){ var dc=hr.door[0], d2c=hr.door[1]; g[dc[1]*W+dc[0]]=7; if(d2c)g[d2c[1]*W+d2c[0]]=2; var ins=null; [[0,1],[0,-1],[1,0],[-1,0]].forEach(function(d){ var X=dc[0]+d[0], Y=dc[1]+d[1]; if(!ins&&P.inRoom(hr,X,Y))ins=[X,Y]; });
         var Dn=ZSP.bfs(F,F.up), tg=F.down||F.goal; if(tg&&Dn[tg[1]*W+tg[0]]>=0){ useRoom(hr); pz.rooms.pop(); F.secrets.push([dc[0],dc[1],'room',ins||[hr.x,hr.y]]); F.treasure=[hr.x+(hr.w>>1),hr.y+(hr.h>>1)]; pz.treasure=F.treasure; D=Dn; } else { g[dc[1]*W+dc[0]]=1; if(d2c)g[d2c[1]*W+d2c[0]]=1; } } }
     if(!F.secrets.some(function(q){ return q[2]==='room'; })){ // no spare room: a pocket cut into the solid rock beside the floor, its door a cracked wall
-      for(var tp=0;tp<3000;tp++){ var rw2=R.i(4,5), rh2=R.i(3,4), x0=R.i(2,W-rw2-3), y0=R.i(2,H-rh2-3), okp=true; for(var yy=y0-1;yy<=y0+rh2&&okp;yy++)for(var xx=x0-1;xx<=x0+rw2;xx++){ var vv=g[yy*W+xx]; if(vv!==0&&vv!==2){ okp=false; break; } } if(!okp)continue;
+      for(var tp=0;tp<6000;tp++){ var rw2=R.i(3,5), rh2=R.i(2,4), x0=R.i(2,W-rw2-3), y0=R.i(2,H-rh2-3), okp=true; for(var yy=y0-1;yy<=y0+rh2&&okp;yy++)for(var xx=x0-1;xx<=x0+rw2;xx++){ var vv=g[yy*W+xx]; if(vv!==0&&vv!==2){ okp=false; break; } } if(!okp)continue;
         var dsx=x0+(rw2>>1), opts=[[dsx,y0+rh2,0,1],[dsx,y0-1,0,-1]], hit=null; opts.forEach(function(o){ var X=o[0]+o[2], Y=o[1]+o[3]; if(!hit&&X>0&&Y>0&&X<W-1&&Y<H-1&&(g[Y*W+X]===1||g[Y*W+X]===5)&&D[Y*W+X]>=0&&keepClear(X,Y))hit=o; }); if(!hit)continue;
         for(var yy2=y0-1;yy2<=y0+rh2;yy2++)for(var xx2=x0-1;xx2<=x0+rw2;xx2++)g[yy2*W+xx2]=(yy2<y0||xx2<x0||yy2>=y0+rh2||xx2>=x0+rw2)?2:5; g[hit[1]*W+hit[0]]=7;
         F.secrets.push([hit[0],hit[1],'room',[hit[0],hit[1]-hit[3]]]); F.treasure=[x0+(rw2>>1),y0+(rh2>>1)]; pz.treasure=F.treasure; break; } }
+    if(!F.secrets.some(function(q){ return q[2]==='room'; })){ // still none (a maze): the end of a blind passage becomes the hidden room, its mouth a cracked wall
+      var w4=function(x,y){ var L4=[]; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var v=g[(y+d[1])*W+x+d[0]]; if(v===1||v===5||v===4)L4.push([x+d[0],y+d[1]]); }); return L4; }, off=R.i(0,W*H-1), Dd=ZSP.bfs(F,F.up);
+      for(var q6=0;q6<W*H;q6++){ var k7=(q6+off)%(W*H), x7=k7%W, y7=(k7/W)|0; if(Dd[k7]<6||!(g[k7]===1||g[k7]===5)||w4(x7,y7).length!==1||res[k7])continue;
+        var chain=[[x7,y7]], prev=null, cx7=x7, cy7=y7, okc=true; for(var st7=0;st7<14;st7++){ var nb7=w4(cx7,cy7).filter(function(p){ return !prev||p[0]!==prev[0]||p[1]!==prev[1]; }); if(nb7.length!==1)break; var nx7=nb7[0]; if(w4(nx7[0],nx7[1]).length>=3)break; prev=[cx7,cy7]; cx7=nx7[0]; cy7=nx7[1]; chain.push([cx7,cy7]); }
+        if(chain.length<3)continue; chain.forEach(function(p){ if(res[p[1]*W+p[0]]||!keepClear(p[0],p[1])||g[p[1]*W+p[0]]===4)okc=false; }); if(!okc)continue;
+        var dm=chain[chain.length-1]; g[dm[1]*W+dm[0]]=7; var Dn2=ZSP.bfs(F,F.up), tg2=F.down||F.goal; if(!tg2||Dn2[tg2[1]*W+tg2[0]]<0){ g[dm[1]*W+dm[0]]=1; continue; }
+        F.secrets.push([dm[0],dm[1],'room',chain[chain.length-2]]); F.treasure=chain[0]; pz.treasure=F.treasure; D=Dn2; chain.forEach(function(p){ mark(p[0],p[1],0); }); break; } }
+    if(!F.secrets.some(function(q){ return q[2]==='room'; })){ // an open floor (islands, lattices): a small walled vault standing on the floor itself
+      for(var tv=0;tv<1500;tv++){ var vw=R.i(3,4), vh=R.i(2,3), vx=R.i(3,W-vw-4), vy=R.i(3,H-vh-4), okv=true; for(var yv=vy-2;yv<=vy+vh+1&&okv;yv++)for(var xv=vx-2;xv<=vx+vw+1;xv++){ var kv=yv*W+xv; if(!(g[kv]===1||g[kv]===5)||res[kv]||!keepClear(xv,yv)){ okv=false; break; } } if(!okv)continue;
+        var keep=[]; for(var yv2=vy-1;yv2<=vy+vh;yv2++)for(var xv2=vx-1;xv2<=vx+vw;xv2++){ keep.push([yv2*W+xv2,g[yv2*W+xv2]]); g[yv2*W+xv2]=(yv2<vy||xv2<vx||yv2>=vy+vh||xv2>=vx+vw)?2:5; }
+        var dvx=vx+(vw>>1), dvy=vy+vh; g[dvy*W+dvx]=7; var Dv=ZSP.bfs(F,F.up), tv2=F.down||F.goal, fine=!!(tv2&&Dv[tv2[1]*W+tv2[0]]>=0)&&pz.objs.every(function(o){ return o.t==='gate'||o.t==='block'||Dv[o.y*W+o.x]>=0; });
+        if(!fine){ keep.forEach(function(k){ g[k[0]]=k[1]; }); continue; }
+        F.secrets.push([dvx,dvy,'room',[dvx,dvy-1]]); F.treasure=[dvx,vy]; pz.treasure=F.treasure; D=Dv; for(var yv3=vy-1;yv3<=vy+vh;yv3++)for(var xv3=vx-1;xv3<=vx+vw;xv3++)res[yv3*W+xv3]=1; break; } }
     var sec=F.secrets[0];
     if(sec){ var door=[sec[0],sec[1]], outC=null; [[0,1],[0,-1],[1,0],[-1,0]].forEach(function(d){ var X=door[0]+d[0], Y=door[1]+d[1]; if(!outC&&D[Y*W+X]>=0&&P.w(g[Y*W+X]))outC=[X,Y]; });
       pz.secret={x:door[0],y:door[1],lock:last&&ok?'main':REC.sub};
       if(!(last&&ok)&&outC){ var D2=ZSP.bfs(F,outC);
         if(REC.sub==='plate'){ // a pressure plate by the hidden door, and a block to push onto it
-          var done=false; for(var t2=0;t2<400&&!done;t2++){ var k2=R.i(0,W*H-1), px=k2%W, py=(k2/W)|0; if(D2[k2]<3||D2[k2]>12||!free(px,py)||!keepClear(px,py))continue; var dirs=[[1,0],[-1,0],[0,1],[0,-1]][R.i(0,3)], bx=px-dirs[0]*2, by=py-dirs[1]*2, hx=px-dirs[0]*3, hy=py-dirs[1]*3, mx2=px-dirs[0], my2=py-dirs[1];
-            if(!free(bx,by)||!free(mx2,my2)||!free(hx,hy)||!P.open8(F,bx,by))continue; add({t:'plate',x:px,y:py}); add({t:'block',x:bx,y:by,hx:hx,hy:hy}); done=true; }
+          var done=plateAt(D2,3,12,false);
           if(!done)pz.secret.lock='cab'; }
         if(pz.secret.lock==='cab'){ var best=null; for(var k3=0;k3<W*H;k3++){ var cx=k3%W, cy=(k3/W)|0; if(D2[k3]<4||D2[k3]>14||!free(cx,cy)||!P.wallNb(F,cx,cy)||!keepClear(cx,cy))continue; if(!best||R.f()<0.08)best=[cx,cy]; } if(best)add({t:'cab',x:best[0],y:best[1]}); else pz.secret.lock=null; } }
       mark(door[0],door[1],1); }
@@ -237,10 +271,11 @@ ZS147.P={
         var wx=fs[0]+(fs[0]-cl[0][0]>0?1:fs[0]-cl[0][0]<0?-1:0), wy=fs[1]+(fs[1]-cl[0][1]>0?1:fs[1]-cl[0][1]<0?-1:0); if(!free(wx,wy)){ wx=fs[0]; wy=fs[1]; }
         cl.forEach(function(p){ g[p[1]*W+p[0]]=1; }); add({t:'gate',x:cl[0][0],y:cl[0][1],cells:cl,g:gn}); add({t:'winch',x:wx,y:wy,g:gn}); cl.forEach(function(p){ mark(p[0],p[1],1); }); gn++; } }
     // ── the trap: a run of the way across the floor, its switch at the near end, a hidden chest at the far end ──
-    var tgt2=F.down||F.goal; if(tgt2&&REC.trap){ var Dt=ZSP.bfs(F,tgt2), path=[], cur=F.up.slice(), guard=0; while(guard++<4000){ path.push(cur); var k4=cur[1]*W+cur[0]; if(Dt[k4]<=0)break; var nxt=null; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var X=cur[0]+d[0], Y=cur[1]+d[1]; if(!nxt&&Dt[Y*W+X]>=0&&Dt[Y*W+X]<Dt[k4])nxt=[X,Y]; }); if(!nxt)break; cur=nxt; }
-      if(path.length>30){ var i0=Math.round(path.length*(0.35+R.f()*0.2)), seg=path.slice(i0,i0+9), cells={}, list=[];
+    var tgt2=F.down||F.goal; if(tgt2&&REC.trap){ var walkTo=function(tg){ var Dt=ZSP.bfs(F,tg), pa=[], cur=F.up.slice(), guard=0; while(guard++<4000){ pa.push(cur); var k4=cur[1]*W+cur[0]; if(Dt[k4]<=0)break; var nxt=null; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){ var X=cur[0]+d[0], Y=cur[1]+d[1]; if(!nxt&&Dt[Y*W+X]>=0&&Dt[Y*W+X]<Dt[k4])nxt=[X,Y]; }); if(!nxt)break; cur=nxt; } return pa; };
+      var path=walkTo(tgt2); if(path.length<=30){ var Df=ZSP.bfs(F,F.up), fm=0, fk=-1; for(var q5=0;q5<W*H;q5++)if(Df[q5]>fm&&!res[q5]){ fm=Df[q5]; fk=q5; } if(fk>=0)path=walkTo([fk%W,(fk/W)|0]); }      /* the way in to the stair is short: the trap guards the floor's far side */
+      if(path.length>18){ var i0=Math.round(path.length*(0.35+R.f()*0.2)), seg=path.slice(i0,i0+Math.min(9,Math.max(5,Math.round(path.length*0.25)))), cells={}, list=[];
         seg.forEach(function(p){ for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++){ var X=p[0]+i, Y=p[1]+j, k5=Y*W+X; if(cells[k5]||!P.w(g[k5])||g[k5]===4||res[k5]||!keepClear(X,Y))continue; cells[k5]=1; list.push([X,Y]); } });
-        if(list.length>=10){ var st=path[Math.max(0,i0-3)], sw=null; for(var r2=1;r2<=4&&!sw;r2++)for(var j2=-r2;j2<=r2&&!sw;j2++)for(var i2=-r2;i2<=r2;i2++){ var X2=st[0]+i2, Y2=st[1]+j2; if(free(X2,Y2)&&!cells[Y2*W+X2]&&P.wallNb(F,X2,Y2)){ sw=[X2,Y2]; break; } }
+        if(list.length>=8){ var st=path[Math.max(0,i0-3)], sw=null; for(var r2=1;r2<=4&&!sw;r2++)for(var j2=-r2;j2<=r2&&!sw;j2++)for(var i2=-r2;i2<=r2;i2++){ var X2=st[0]+i2, Y2=st[1]+j2; if(free(X2,Y2)&&!cells[Y2*W+X2]&&P.wallNb(F,X2,Y2)){ sw=[X2,Y2]; break; } }
           if(!sw)for(var r3=1;r3<=3&&!sw;r3++)for(var j3=-r3;j3<=r3&&!sw;j3++)for(var i3=-r3;i3<=r3;i3++){ var X3=st[0]+i3, Y3=st[1]+j3; if(free(X3,Y3)&&!cells[Y3*W+X3]){ sw=[X3,Y3]; break; } }
           pz.traps.push({kind:REC.trap,cells:list,sw:sw}); list.forEach(function(p){ res[p[1]*W+p[0]]=1; }); if(sw)add({t:'rune',x:sw[0],y:sw[1],trap:0});
           // the hidden chest: just past the far end, off the way
@@ -248,7 +283,7 @@ ZS147.P={
           if(bestC&&bd>=2){ pz.chest=bestC; mark(bestC[0],bestC[1],1); } } } }
     F.pz=pz; F.reserve=res; },
   // is the floor still finishable with everything in place? (the gates shut, blocks standing)
-  check:function(F){ var pz=F.pz; if(!pz)return true; var W=F.w, g=F.g, saved=[]; pz.objs.forEach(function(o){ if(o.t==='gate')o.cells.forEach(function(p){ saved.push([p[1]*W+p[0],g[p[1]*W+p[0]]]); g[p[1]*W+p[0]]=2; }); if(o.t==='block'){ saved.push([o.y*W+o.x,g[o.y*W+o.x]]); g[o.y*W+o.x]=2; } });
+  check:function(F){ var pz=F.pz; if(!pz)return true; var W=F.w, g=F.g, saved=[]; pz.objs.forEach(function(o){ if(o.t==='gate')o.cells.forEach(function(p){ saved.push([p[1]*W+p[0],g[p[1]*W+p[0]]]); g[p[1]*W+p[0]]=2; }); if(o.t==='block'){ saved.push([o.y*W+o.x,g[o.y*W+o.x]]); g[o.y*W+o.x]=2; } }); (F.secrets||[]).forEach(function(q){ var k=q[1]*W+q[0]; if(g[k]===7){ saved.push([k,7]); g[k]=1; } });      /* a cracked wall opens by its trick (the cabinet, the plate or the puzzle) */
     var D=ZSP.bfs(F,F.up), t=F.down||F.goal, ok=!!(t&&D[t[1]*W+t[0]]>=0)&&pz.objs.every(function(o){ return o.t==='gate'||o.t==='block'||D[o.y*W+o.x]>=0; });
     saved.reverse().forEach(function(s){ g[s[0]]=s[1]; }); return ok; }
 };
@@ -259,7 +294,7 @@ if(typeof ZSP!=='undefined'){ var _zs147d=ZSP.design; ZSP.design=function(id,nfl
 // the painter carries the puzzle onto the floor's map, and keeps its furniture off the puzzle's cells
 if(typeof ZSPP!=='undefined'){ var _zs147p=ZSPP.paint; ZSPP.paint=function(F,site,opt,fi,nf){ var m=_zs147p.apply(this,arguments); try{ if(F.pz){ m.site.pz=F.pz; m.site.rooms=(F.hints&&F.hints.rooms||[]).map(function(r){ return [r.x,r.y,r.w,r.h]; }); m.site.calm=F.hints&&F.hints.calm||null; } }catch(e){} return m; }; }
 // outside the walls (doc 103 §5, Kris's picks): which fill each remade site's floors get
-if(typeof ZVOID!=='undefined'){ var _zs147v=ZVOID.pick; ZVOID.pick=function(site,T,fi,nf){ var V=_zs147v.apply(this,arguments); try{ var id=site&&site.id; if(!V||!ZS147.on||!ZS147.DONE[id])return V;
+if(typeof ZVOID!=='undefined'){ var _zs147v=ZVOID.pick; ZVOID.pick=function(site,T,fi,nf){ var V=_zs147v.apply(this,arguments); try{ var id=site&&site.id; if(!V||!ZS147.on||!ZS147.DONE[id]||(ZS147.archived&&ZS147.archived(id)))return V;
       if(id==='sunken_courtyard'){ V.k='rock'; V.rock='tx_v_roots'; V.world=1; }      // 4: the walls are the world — packed earth, roots and buried statues to the screen's edge
       else if(id==='mushroom_forest'){ V.k='abyss'; V.glow=['#40e0c0','#ff70c8']; }      // 3: the abyss with a glow (teal and pink fungus light)
       else if(id==='elven_library'){ V.k='sea'; V.sea='canopy'; V.depth=1; }      // 2: layered depth — near branches, the canopy, the storm sky far off
