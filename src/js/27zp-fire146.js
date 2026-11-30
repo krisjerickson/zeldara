@@ -4,7 +4,7 @@
 // ║ The lit hall shows its first painted frame; one of the other three fades in over it to at most a quarter, slowly (about 3 s a cycle), then the
 // ║ next — so the fire only glimmers. The drawn flames (fire B) step aside while the painted frames are in. Switch: ZFIRE146.on; ZFIRE146.MAX/PERIOD.
 // ═══════════════════════════════════════════════════════════════════════
-var ZFIRE146={ on:true, MAX:0.6, PERIOD:1.6, F:['room_feast_hall_lit_f1','room_feast_hall_lit_f2','room_feast_hall_lit_f3','room_feast_hall_lit_f4'],
+var ZFIRE146={ on:true, MAX:0.9, PERIOD:1.0,      /* round 146, take 3 (Kris: take 2 "way too subtle … like the previous video with flames moving, but they just can't move quite as much"): the flames swap fully and faster, still only inside the flames */ F:['room_feast_hall_lit_f1','room_feast_hall_lit_f2','room_feast_hall_lit_f3','room_feast_hall_lit_f4'],
   /* round 146 (Kris, again: "the flames moving are way too much. they need to flicker slightly"): the four paintings differ a little everywhere,
      so fading whole pictures made the hall shimmer. Now only the flames change: each frame is cut down to where it is both bright and different
      from the first (the torches, the braziers, the hearth), softened at the edge, and only that is faded in and out. */
@@ -12,8 +12,8 @@ var ZFIRE146={ on:true, MAX:0.6, PERIOD:1.6, F:['room_feast_hall_lit_f1','room_f
           var ca=document.createElement('canvas'); ca.width=w; ca.height=h; var xa=ca.getContext('2d'); xa.drawImage(A,0,0,w,h); var da=xa.getImageData(0,0,w,h).data;
           var cb=document.createElement('canvas'); cb.width=w; cb.height=h; var xb=cb.getContext('2d'); xb.drawImage(B,0,0); var ib=xb.getImageData(0,0,w,h), db=ib.data;
           var cm=document.createElement('canvas'); cm.width=w; cm.height=h; var xm=cm.getContext('2d'), im=xm.createImageData(w,h), dm=im.data;
-          for(var p=0;p<db.length;p+=4){ var d=Math.abs(db[p]-da[p])+Math.abs(db[p+1]-da[p+1])+Math.abs(db[p+2]-da[p+2]), l=Math.max(db[p]+db[p+1]+db[p+2],da[p]+da[p+1]+da[p+2])/3, a=Math.max(0,Math.min(1,(d-90)/90))*Math.max(0,Math.min(1,(l-130)/60)); dm[p+3]=a*255; }
-          xm.putImageData(im,0,0); var cs=document.createElement('canvas'); cs.width=w; cs.height=h; var xs=cs.getContext('2d'); xs.filter='blur(6px)'; xs.drawImage(cm,0,0); xs.drawImage(cm,0,0); xs.filter='none';
+          for(var p=0;p<db.length;p+=4){ var d=Math.abs(db[p]-da[p])+Math.abs(db[p+1]-da[p+1])+Math.abs(db[p+2]-da[p+2]), l=Math.max(db[p]+db[p+1]+db[p+2],da[p]+da[p+1]+da[p+2])/3, a=Math.max(0,Math.min(1,(d-50)/60))*Math.max(0,Math.min(1,(l-110)/60)); dm[p+3]=a*255; }
+          xm.putImageData(im,0,0); var cs=document.createElement('canvas'); cs.width=w; cs.height=h; var xs=cs.getContext('2d'); xs.filter='blur(8px)'; xs.drawImage(cm,0,0); xs.drawImage(cm,0,0); xs.filter='none';
           xb.globalCompositeOperation='destination-in'; xb.drawImage(cs,0,0); sc.textures.addCanvas(mk,cb); }catch(e){ console.warn('fire146 mask',e); mk=keys[i]; } } out.push(mk); } return out; },
   ready:function(){ return typeof ZCUT!=='undefined'&&ZFIRE146.F.every(function(id){ return !!ZCUT.painted(id); }); } };
 (function(){ if(typeof FeastHallScene==='undefined')return; var P=FeastHallScene.prototype, b0=P._bg, u0=P.update;

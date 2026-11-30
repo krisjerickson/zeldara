@@ -246,7 +246,7 @@ try {
   const SKIP = { audio: f => /\.ogg$/i.test(f) || /^mu_home\.(mp3|ogg)$/.test(f) };
   const copyAsset = k => { const from = D('assets', k); if (!fs.existsSync(from)) return; const to = D('dist', 'play', 'assets', k); fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (SKIP[k] && SKIP[k](e.name)) continue; if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name)); else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name)); } };
-  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui'].forEach(copyAsset);   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
+  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title'].forEach(copyAsset);   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
   if (fs.existsSync(D('lab/index.html'))) fs.copyFileSync(D('lab/index.html'), D('dist', 'lab', 'index.html'));
   if (fs.existsSync(D('lab/preview'))) copyDir(D('lab/preview'), D('dist', 'lab', 'preview'));
   // the home page (Next.js, site/): it paints the brand with the game's own brand code

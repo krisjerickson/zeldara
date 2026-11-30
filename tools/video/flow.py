@@ -74,6 +74,7 @@ RULE141 = {'surt1': 'Deep underground in a lava cavern: no sky, no aurora, no st
            'surt4': 'Deep underground in a lava cavern: no sky, no aurora, no stars.', 'surt5': 'Deep underground in a lava cavern: no sky, no aurora, no stars.',
            'surt6': 'Deep underground in a lava cavern: no sky, no aurora, no stars.', 'celebrate': 'Only grown-ups: no children appear (the first child is born in shot 4).',
            'opening': 'The chains are small, human-sized iron chains on the spirits only — none in the sky.'}
+CHAIN_SHOTS = {'opening': (4,)}      # round 146: the opening shots whose painting shows chains
 LODESTAR = 'The Lodestar stays exactly as painted: a white-gold twisted staff whose head is a gold ring of six coloured gems round a glowing lens.'
 CAM = ['slow push-in', 'slow pan to the right', 'slow orbit around the subject', 'gentle crane up', 'slow dolly back to reveal', 'tracking shot to the left']
 
@@ -93,7 +94,13 @@ def prompt(sc, b, who):
          'Camera: ' + cam + '.',
          'Clear, strong motion from the first second. One shot, no cuts, no text, no captions, no speech, no music.']
     if 'Lodestar' in a or sc['id'] == 'escape': L.insert(1, LODESTAR)
-    if sc['id'] in RULE141 and not (sc['id'] == 'celebrate' and b['n'] >= 4): L.insert(1, RULE141[sc['id']])
+    # round 146 (Kris: "I had to take out the reference to chains for this first one, as there shouldn't be any chains in the video"): a scene's
+    # chain rule goes only into the shots whose painting shows chains (the opening's 4th); a shot without chains never hears of them
+    if sc['id'] in RULE141 and not (sc['id'] == 'celebrate' and b['n'] >= 4) and not (sc['id'] == 'opening' and b['n'] not in CHAIN_SHOTS.get('opening', ())): L.insert(1, RULE141[sc['id']])
+    # round 146 (Kris: "it didn't say how long the video should be, but we should for all the videos"): each shot says its length — the time its
+    # line needs on screen (secs(cap), 3–6 s); the intake cuts the clip there
+    n = secs(b.get('cap'))
+    L.insert(len(L) - 1, 'Length: %g seconds. The action starts in the first second and is complete by %g seconds, ending on the moment described above; nothing new happens after that.' % (n, n))
     return '\n\n'.join(L) + '\n'
 
 def pending():
@@ -160,6 +167,8 @@ Skip any shot folder that has a "WAIT ..." file: its painting is being painted a
 
 "both" folders: the same painting in Zoldor's and Zola's versions - make them once. "all": a cut-scene without the twins.
 You do not need to trim: the intake cuts each clip to the time its line needs on screen (3-6 s).
+Round 146: every prompt now ends with its length ("Length: 5 seconds ..."): Flow still makes 8 s, but the action is asked to finish by then,
+so nothing important is cut off. A scene's chain rule is only in the shots that show chains.
 
 When some cut-scenes are complete:
    cd C:\\Claude\\games\\Zeldara-v4

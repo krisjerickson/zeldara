@@ -84,3 +84,15 @@ Every realm has four harbors. Each takes a boat to an island with a small harbor
 **The Tome:** every place's page names its reward before you go in, once you've heard of it.
 
 **Paintings needed:** 12 armor pieces (icons), and the three set looks on the hero would come later, if wanted.
+
+## Telling the realm's own sites from the bonus sites (Kris: "we also need a way to distinguish between the main dungeon and tower, that are needed for the realm, vs. the bonus sites. open to proposals")
+
+Today, only the name in the map's list gets a ★. Five ways, which can be combined (my pick: A + B + C + E):
+
+| | How | Where you see it |
+|---|---|---|
+| **A** | **A beacon.** The realm's tower and dungeon each fly the realm's great banner and send up a soft column of light at night, visible from far across the realm. Bonus sites have neither. | In the world, from afar |
+| **B** | **Map markers.** The two realm sites get a large gold crowned marker. Bonus sites get a small silver rune marker; mage towers a violet one; harbors an anchor. A legend on the map. | The map and minimap |
+| **C** | **Words at the door.** The entry prompt says "[Tab] Enter Silverwood Palace — the realm's tower: needed to go on" or "… — a side adventure". The loading card says the same. | At the entrance |
+| **D** | **Grander entrances.** The eight realm sites get bigger, gilded painted entrances (a paint wave of 8). | In the world |
+| **E** | **The journal.** "Next on your path" only ever points at the realm's sites. Bonus sites are listed apart, under "Side adventures", each with its reward (the armor piece). | The journal and the map's side panel |
