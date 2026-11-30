@@ -94,8 +94,8 @@ var ZSPP={
     (function(){ var n=0,r=0,gg=0,b=0; try{ for(var k0=0;k0<W*H&&n<600;k0+=7){ var v0=g[k0]; if(v0!==1&&v0!==5)continue; var d0=ctx.getImageData((k0%W)*LT+8,((k0/W)|0)*LT+8,16,16).data; for(var p0=0;p0<d0.length;p0+=16){ r+=d0[p0]; gg+=d0[p0+1]; b+=d0[p0+2]; n++; } } }catch(e){}
       if(!n)return; var lf=(r*0.3+gg*0.59+b*0.11)/n/255, L=function(c){ var q=_scnRGB(c); return (q[0]*0.3+q[1]*0.59+q[2]*0.11)/255; }, up=lf<0.45;
       P=Object.assign({},P);
-      for(var i1=0;i1<6&&Math.abs(L(P.wallTop)-lf)<0.18;i1++)P.wallTop=shade(P.wallTop,up?0.18:-0.18);
-      for(var i2=0;i2<6&&Math.abs(L(P.wall)-lf)<0.14;i2++)P.wall=shade(P.wall,-0.2); })();
+      for(var i1=0;i1<8&&Math.abs(L(P.wallTop)-lf)<(typeof ZS147!=='undefined'?0.3:0.18);i1++)P.wallTop=shade(P.wallTop,up?0.18:-0.18);      /* round 147: the floor-and-wall contrast, at least 30 % (doc 103 ✓) */
+      for(var i2=0;i2<8&&Math.abs(L(P.wall)-lf)<(typeof ZS147!=='undefined'?0.24:0.14);i2++)P.wall=shade(P.wall,-0.2); P._lf=lf; })();
     // liquid
     var lq=liq==='lava'?tex('tx_lava',128):liq==='water'?tex('tx_water_deep',128):liq==='swamp'?tex('tx_swamp',128):null;
     for(var y2=0;y2<H;y2++)for(var x2=0;x2<W;x2++){ var v2=g[y2*W+x2]; if(v2!==3&&v2!==4)continue; var px2=x2*LT, py2=y2*LT;
@@ -122,7 +122,7 @@ var ZSPP={
       if(!built){ for(var q=0;q<3;q++){ ctx.fillStyle=rgba(shade(P.wallTop,R.chance(0.5)?0.22:-0.25),0.55); ctx.fillRect(px3+R.f()*27,py3+R.f()*(top-3),4,2); } }
       if(face){ var fg=ctx.createLinearGradient(px3,py3+top,px3,py3+LT); fg.addColorStop(0,P.wall); fg.addColorStop(1,shade(P.wall,-0.35)); ctx.fillStyle=fg; ctx.fillRect(px3,py3+top,LT,LT-top);
         if(wt){ ctx.save(); ctx.globalAlpha=0.45; ctx.fillStyle=wt; ctx.fillRect(px3,py3+top,LT,LT-top); ctx.restore(); }
-        var sg=ctx.createLinearGradient(0,py3+LT,0,py3+LT+10); sg.addColorStop(0,'rgba(0,0,0,.32)'); sg.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=sg; ctx.fillRect(px3,py3+LT,LT,10); }
+        ctx.fillStyle='rgba(255,240,210,0.16)'; ctx.fillRect(px3,py3+LT-2,LT,2); var sg=ctx.createLinearGradient(0,py3+LT,0,py3+LT+10); sg.addColorStop(0,'rgba(0,0,0,.32)'); sg.addColorStop(1,'rgba(0,0,0,0)'); ctx.fillStyle=sg; ctx.fillRect(px3,py3+LT,LT,10); }
       if(v3===7){ // a hidden door: a hairline crack, a breath of light through it (Kris: "come up with ideas of how to find them")
         ctx.strokeStyle=rgba(shade(P.wallTop,0.45),0.75); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(px3+LT*0.5,py3+2); ctx.lineTo(px3+LT*0.42,py3+LT*0.4); ctx.lineTo(px3+LT*0.56,py3+LT*0.66); ctx.lineTo(px3+LT*0.48,py3+LT-2); ctx.stroke();
         m.lights.push({x:px3+16,y:py3+LT-4,r:26,col:th.light,a:0.18,depth:-1,pulse:0.5,period:2600}); } }
@@ -149,15 +149,15 @@ var ZSPP={
       if(!(id6&&Z.fit(m,id6,cx,fy,LT*1.4,{shw:0.36}))){ addSprite(m,cx,fy+4,LT+10,LT+26,function(c2,cw,ch){ rockBlob(c2,cw/2,ch-14,11,P.wallTop,R); }); } }
     // stairs
     var up=F.up, dn=F.down, gl=F.goal;
-    if(up){ var ux=up[0]*LT, uy=up[1]*LT; if(!(Z&&Z.sprite(m,built&&ZSPP.has('tf_stairs')?'tf_stairs':'dg_stairs_up',ux+LT/2,uy+LT,0,{w:LT*2.4,shadow:false}))){ for(var s1=0;s1<4;s1++){ ctx.fillStyle=shade(P.wallTop,0.1-s1*0.08); ctx.fillRect(ux-6,uy+LT-8-s1*6,LT+12,6); } } }
-    if(dn){ var dx2=dn[0]*LT, dy2=dn[1]*LT; if(!(Z&&Z.sprite(m,'dg_stairs_down',dx2+LT/2,dy2+LT-2,0,{w:LT*2.4,shadow:false}))){ for(var s2=0;s2<5;s2++){ ctx.fillStyle=shade(P.floor,-0.15-s2*0.13); ctx.fillRect(dx2-6+s2*2,dy2+2+s2*5.5,LT+12-s2*4,5.5); } }
+    if(up){ var ux=up[0]*LT, uy=up[1]*LT; if(!(Z&&Z.sprite(m,(typeof _zsKnown==='function'&&_zsKnown('st_'+site.id+'_up'))?'st_'+site.id+'_up':built&&ZSPP.has('tf_stairs')?'tf_stairs':'dg_stairs_up',ux+LT/2,uy+LT,0,{w:LT*2.4,shadow:false}))){ for(var s1=0;s1<4;s1++){ ctx.fillStyle=shade(P.wallTop,0.1-s1*0.08); ctx.fillRect(ux-6,uy+LT-8-s1*6,LT+12,6); } } }
+    if(dn){ var dx2=dn[0]*LT, dy2=dn[1]*LT; if(!(Z&&Z.sprite(m,(typeof _zsKnown==='function'&&_zsKnown('st_'+site.id+'_down'))?'st_'+site.id+'_down':'dg_stairs_down',dx2+LT/2,dy2+LT-2,0,{w:LT*2.4,shadow:false}))){ for(var s2=0;s2<5;s2++){ ctx.fillStyle=shade(P.floor,-0.15-s2*0.13); ctx.fillRect(dx2-6+s2*2,dy2+2+s2*5.5,LT+12-s2*4,5.5); } }
       m.lights.push({x:dx2+16,y:dy2+12,r:80,col:th.light,a:0.4,depth:-1,pulse:0.35,period:2200}); }
     if(gl&&F.arena){ var A=F.arena, acx=(A[0]+A[2]/2)*LT, acy=(A[1]+A[3]/2)*LT; if(!(Z&&Z.decal(m,site.el==='fire'?'rn_circle_fire':'rn_circle',acx,acy,{w:Math.min(A[2],A[3])*LT*0.7})))glowSpot(ctx,acx,acy,Math.min(A[2],A[3])*LT*0.4,th.light,0.25);
       m.lights.push({x:acx,y:acy,r:Math.min(A[2],A[3])*LT*0.55,col:th.light,a:0.3,depth:-1,pulse:0.25,period:3000}); }
     // furnishing and set-pieces (keep the way open: a piece only stands where the floor stays joined up)
     var occ=new Uint8Array(W*H), reach0=function(){ var s=floodReach(m,up[0],up[1]), n=0, o=0; for(var k=0;k<W*H;k++){ if(!m.solid[k]){ o++; if(s[k])n++; } } return n>=o-2; };
-    var clearOf=function(x,y){ var t=[up,dn,gl]; for(var i=0;i<t.length;i++)if(t[i]&&Math.abs(t[i][0]-x)<4&&Math.abs(t[i][1]-y)<4)return false; if(F.arena&&x>=F.arena[0]-1&&y>=F.arena[1]-1&&x<=F.arena[0]+F.arena[2]&&y<=F.arena[1]+F.arena[3])return false; return true; };
-    var place=function(x,y,w,h){ for(var j=0;j<h;j++)for(var i=0;i<w;i++){ var k=(y+j)*W+x+i; if(m.solid[k]||occ[k]||g[k]===4)return false; } for(var j2=0;j2<h;j2++)for(var i2=0;i2<w;i2++)m.solid[(y+j2)*W+x+i2]=1; if(!reach0()){ for(var j3=0;j3<h;j3++)for(var i3=0;i3<w;i3++)m.solid[(y+j3)*W+x+i3]=0; return false; } for(var j4=-1;j4<=h;j4++)for(var i4=-1;i4<=w;i4++){ var X=x+i4, Y=y+j4; if(X>=0&&Y>=0&&X<W&&Y<H)occ[Y*W+X]=1; } return true; };
+    var clearOf=function(x,y){ if(F.reserve&&F.reserve[y*W+x])return false; var t=[up,dn,gl]; for(var i=0;i<t.length;i++)if(t[i]&&Math.abs(t[i][0]-x)<4&&Math.abs(t[i][1]-y)<4)return false; if(F.arena&&x>=F.arena[0]-1&&y>=F.arena[1]-1&&x<=F.arena[0]+F.arena[2]&&y<=F.arena[1]+F.arena[3])return false; return true; };
+    var place=function(x,y,w,h){ for(var j=0;j<h;j++)for(var i=0;i<w;i++){ var k=(y+j)*W+x+i; if(m.solid[k]||occ[k]||g[k]===4||(F.reserve&&F.reserve[k]))return false; } for(var j2=0;j2<h;j2++)for(var i2=0;i2<w;i2++)m.solid[(y+j2)*W+x+i2]=1; if(!reach0()){ for(var j3=0;j3<h;j3++)for(var i3=0;i3<w;i3++)m.solid[(y+j3)*W+x+i3]=0; return false; } for(var j4=-1;j4<=h;j4++)for(var i4=-1;i4<=w;i4++){ var X=x+i4, Y=y+j4; if(X>=0&&Y>=0&&X<W&&Y<H)occ[Y*W+X]=1; } return true; };
     // set-pieces: in the most open places
     var nSet=W*H>3000?2:1, tries=0, got=0; while(got<nSet&&tries++<400){ var x6=R.i(4,W-6), y6=R.i(4,H-6), ok=true; if(!clearOf(x6,y6))continue; for(var j6=-2;j6<=2&&ok;j6++)for(var i6=-2;i6<=2;i6++)if(!walk(at(x6+i6,y6+j6))||at(x6+i6,y6+j6)===4){ ok=false; break; } if(!ok)continue;
       var sid=ZSPP.pick(th.set,R); if(!sid)break; if(!place(x6-1,y6-1,2,2))continue; var flat=/^rn_circle|^tf_c_pool|^tf_c_starmap/.test(sid);

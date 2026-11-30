@@ -204,8 +204,9 @@ function _wmDrawView(ctx,cw,ch,ws,v,o){
   (wd.sites||[]).forEach(function(S){ var sx=S.tx+1.5, sy=S.ty+1.5; if(!inV(sx,sy))return; var q=ps.activeQuest&&(typeof ZQMAP!=='undefined'?ZQMAP.siteOf(wd,ps.activeQuest)===S:!S.bonus&&ps.activeQuest==='s'+S.section+'_'+S.type);      /* round 85: only the quest's own site (not every mage tower or castle isle of that type) */
     if(!q&&!_wmExplored(ps,sx,sy))return; var px=X(sx),py=Y(sy), r=(big?8:5);
     if(q){ ctx.fillStyle='rgba(255,255,80,.35)'; ctx.beginPath(); ctx.arc(px,py,r*2,0,Math.PI*2); ctx.fill(); }
+    if(!(typeof ZMARK147!=='undefined'&&ZMARK147.draw(ctx,S,px,py,r,q,big))){      /* round 147: B — the realm's sites, side adventures, mage towers, harbors each their own marker */
     ctx.fillStyle='rgba(0,0,0,.65)'; ctx.beginPath(); ctx.arc(px,py,r,0,Math.PI*2); ctx.fill(); ctx.strokeStyle=q?'#ffff44':S.boss?'#ffd24a':'#c8b8ff'; ctx.lineWidth=q?2.5:1.5; ctx.stroke();
-    ctx.font=(big?10:7)+'px serif'; ctx.fillStyle='#fff'; ctx.fillText(S.mage?'🔮':(_WM_SITE_ICO[S.type]||'•'),px,py+1);
+    ctx.font=(big?10:7)+'px serif'; ctx.fillStyle='#fff'; ctx.fillText(S.mage?'🔮':(_WM_SITE_ICO[S.type]||'•'),px,py+1); }
     if(q&&big)lbl('Quest: '+(S.name||S.type),px,py+r*2+8,'#ffff88',11,700); });
   // round 45: the realm view — what each place you have found gives
   if(realms&&big)(wd.sites||[]).forEach(function(S){ var sx=S.tx+1.5, sy=S.ty+1.5; if(!inV(sx,sy)||!_wmExplored(ps,sx,sy))return; var g=_wmGives(S); if(g)lbl(g,X(sx),Y(sy)+15,'#fff4c8',10,700); });
@@ -341,7 +342,7 @@ function _wmRenderSide(ws){
     var locked=allW.length-allW.filter(function(w){ return act.indexOf(w.id)>=0; }).length;
     if(locked>0)h+='<div class="wm-note">'+locked+' more waystone'+(locked>1?'s':'')+' to find. Touch one with [Tab] to add it to the network.</div>';
   } else {
-    h+='<h4>Legend</h4>'+[['#e9c46a','Village'],['#6fe3f5','Waystone (active)'],['#50606a','Waystone (not yet touched)'],['#ffd24a','★ Boss site'],['#c8b8ff','Tower / dungeon / camp'],['#7fd0ff','Crossing (open)'],['#40404a','Crossing (🔒 not built yet)'],['#ffd24a','Hidden cache (use your mount)'],['#00ffcc','You']].map(function(l){return '<div class="wm-lg"><i style="background:'+l[0]+'"></i>'+l[1]+'</div>';}).join('');
+    h+='<h4>Legend</h4>'+[['#e9c46a','Village'],['#6fe3f5','Waystone (active)'],['#50606a','Waystone (not yet touched)'],['#ffd24a','Gold crown: the realm\'s tower and dungeon — needed to go on'],['#d8e0ec','Silver rune: a side adventure'],['#c080ff','Violet: a mage tower'],['#8ad0ff','Anchor: a harbor'],['#c8b8ff','Camps and other places'],['#7fd0ff','Crossing (open)'],['#40404a','Crossing (🔒 not built yet)'],['#ffd24a','Hidden cache (use your mount)'],['#00ffcc','You']].map(function(l){return '<div class="wm-lg"><i style="background:'+l[0]+'"></i>'+l[1]+'</div>';}).join('');
     h+='<h4>Crossings</h4>';
     WMAP_BORDERS.forEach(function(B){ var gs=wd.gates.filter(function(g){return g.border===B.id;}), open=gs.length&&gs[0].open, C=CRAFTSMEN[B.craftsman];
       h+='<div class="wm-lg"><i style="background:'+(open?_WM_BORDER_COL[B.id]:'#40404a')+'"></i><span><b>'+B.name+'</b> · '+(open?B.icon+' open (3 crossings)':'🔒 free '+(C?C.n:'the craftsman'))+'</span></div>'; });
