@@ -73,8 +73,15 @@ with game(painted=True, w=1366, h=768) as g:
       var hits=[]; for(var i=0;i<R.length;i++)for(var j=i+1;j<R.length;j++){ var a=R[i], b=R[j]; var ix=Math.max(0,Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x)), iy=Math.max(0,Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y)); if(ix*iy>Math.min(a.w*a.h,b.w*b.h)*0.15){ var A_=document.getElementById(a.id), B_=document.getElementById(b.id); if(A_.contains(B_)||B_.contains(A_))continue; hits.push(a.id+' ⨯ '+b.id+' ('+Math.round(ix*iy)+' px²)'); } }
       return {n:R.length, hits:hits}; })()""")
     g.shot(os.path.join(shots, 'audit_overlap.png'))
+    # ── round 149: every talk box shows a painted face (the moments the tour never reaches: the great spirits, the Green, the bound plea, Mira, Sólveig) ──
+    g.js("(()=>{ if(typeof _closeAllOverlays==='function')_closeAllOverlays(); return 1; })()")
+    port = g.js(r"""(async()=>{ var out={talks:[]}; if(typeof ZPORT149==='undefined')return {skip:1}; ZPORT149.drawn=0; ZPORT149.miss={}; ZPORT149.code={};
+      var T=[['Old Grimmar',function(){ return ZSPIRIT._drawSpirit(true); }],['Hildr of the Long Barrow',function(){ return ZSPIRIT._drawSpirit(true); }],['Ulfrun the Tide-Singer',function(){ return ZSPIRIT._drawSpirit(true); }],['Eldis Emberheart',function(){ return ZSPIRIT._drawSpirit(true); }],
+        ['Asa, the weaver of Fernby',function(){ return ZSPIRIT._drawSpirit(true); }],['A bound spirit',function(){ return ZSPIRIT._drawSpirit(false); }],['Sólveig the Glasswright',function(){ return ZSPIRIT._drawSolveig(); }],['Mira the Mechanic',function(){ return typeof ZMIRA!=='undefined'&&ZMIRA._draw?ZMIRA._draw():null; }]];
+      for(var i=0;i<T.length;i++){ ZSPIRIT.talk(T[i][0],'#9fe8ff','…',[{t:'ok'}],T[i][1]()); await new Promise(function(r){ setTimeout(r,450); }); out.talks.push(T[i][0]); if(typeof FairyTalk!=='undefined')FairyTalk.close(); }
+      out.drawn=ZPORT149.drawn; out.code=Object.keys(ZPORT149.code); out.miss=Object.keys(ZPORT149.miss); return out; })()""")
     A = g.js("({dom:__A.dom, has:__A.has, chf:__A.chf.slice(0,200), msg:__A.msg, zrg:(typeof ZRG!=='undefined'?ZRG.log:null), zemo:(typeof ZEMO!=='undefined'?ZEMO.left:null)})")
-out = {'tome': tome, 'overlap': ov, 'floorLoadingCard': load}; out.update(A)
+out = {'tome': tome, 'overlap': ov, 'floorLoadingCard': load, 'portraits': port}; out.update(A)
 # repeated instructions: the same words twice in the tour, from any system
 seen = {}
 for kind, m in A['msg']:
@@ -92,5 +99,6 @@ check('Tome: no story secret before the end (%d)' % len(tome['secret']), not tom
 check('No loading card between floors', not load, load)
 check('Pop-ups do not cover each other (%d overlaps)' % len(ov['hits']), not ov['hits'], ov['hits'][:12])
 check('No instruction said twice (%d)' % len(out['repeats']), not out['repeats'], list(out['repeats'].items())[:8])
+check('Every talk box shows a painted face (%d drawn, missing paintings: %s)' % (port.get('drawn', 0), ', '.join(port.get('miss', []) or ['none'])), port.get('skip') or (not port.get('drawn') and not port.get('code')), port)
 print('%d/%d passed' % (sum(res), len(res)))
 sys.exit(0 if all(res) else 1)

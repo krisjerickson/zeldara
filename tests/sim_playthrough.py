@@ -40,6 +40,9 @@ SIM = r"""(()=>{
         if(hp<H.max*P.potAt&&st.pots>0){ st.pots--; pots++; hp=Math.min(H.max,hp+(H.max>150&&st.eli>0?(st.eli--,V?Math.max(eli.heal,H.max*0.6):eli.heal):(V?Math.max(pot.heal,H.max*0.3):pot.heal))); }
         if(hp<=0)return {t:t,taken:taken,died:true,pots:pots}; }
       st.hp=hp; return {t:t,taken:taken,died:false,pots:pots}; };
+  /* round 149 (BOSS149=1): the proposed harder bosses — guarded 25 % outside the open windows (open 25 % of the fight: damage ×0.4375 on average),
+     and per difficulty: boss health / boss damage — Hearthside unchanged */
+  var B149=__B149__; if(B149){ var K149={hearthside:[1,1],wayfarer:[1.0,1.0],shieldbearer:[1.0,1.1],ragnarok:[1.0,1.25]}; }
   if(V){ ZDIFF=ZDIFF.map(function(d){ d=Object.assign({},d); if(d.id==='hearthside')d.monDmg=0.65; if(d.id==='shieldbearer')d.bossHp=1.3; if(d.id==='ragnarok'){ d.count=1.35; } return d; }); }
   var DL=ZDIFF.map(function(d,i){ return i; });
   DL.forEach(function(di){ var D=ZDIFF[di]; out.runs[D.id]={};
@@ -57,7 +60,7 @@ SIM = r"""(()=>{
             var r=fight(H,ff,n,false,P,D,st); siteT+=r.t; potsUsed+=r.pots; gold+=f.g*n*(D.reward||1); if(r.died){ died=true; deaths++; } if(st.hp<H.max)st.hp=Math.min(H.max,st.hp+H.max*0.08); }
           timeSite+=siteT; sites++;
           // the bosses of the realm
-          B.forEach(function(b){ var st2={hp:H.max,pots:4,eli:rq>=3?2:0}, bb={hp:b.hp*D.bossHp,atk:b.atk*D.bossDmg,def:b.def}; var r=fight(H,bb,1,true,P,D,st2); tries++; bTime.push(r.t); bTaken.push(r.taken/H.max); if(r.died)bossDeaths++; potsUsed+=r.pots; });
+          B.forEach(function(b){ var st2={hp:H.max,pots:4,eli:rq>=3?2:0}, kk=B149&&D.id!=='hearthside'?K149[D.id]:[1,1], gk=B149&&D.id!=='hearthside'?1/0.4375:1, bb={hp:b.hp*D.bossHp*kk[0]*gk,atk:b.atk*D.bossDmg*kk[1],def:b.def}; var r=fight(H,bb,1,true,P,D,st2); tries++; bTime.push(r.t); bTaken.push(r.taken/H.max); if(r.died)bossDeaths++; potsUsed+=r.pots; });
         }
         var avg=function(a){ return a.length?a.reduce(function(s,x){ return s+x; },0)/a.length:0; };
         res.push({realm:QN[q-1],level:L,heroHp:H.max,heroAtk:H.atk,heroDef:H.def,foeLvGap:+lvGap.toFixed(1),siteDeathRate:+(deaths/sites).toFixed(3),siteMinutes:+(timeSite/sites/60).toFixed(1),
@@ -70,9 +73,9 @@ SIM = r"""(()=>{
   return out; })()"""
 with game(painted=False, w=900, h=600) as g:
     g.wait(3000)
-    out = g.js(SIM.replace("__VARIANT__", "1" if os.environ.get("VARIANT") else "0"))
+    out = g.js(SIM.replace("__VARIANT__", "1" if os.environ.get("VARIANT") else "0").replace("__B149__", "1" if os.environ.get("BOSS149") else "0"))
 os.makedirs(os.path.join(R, 'tests', 'out'), exist_ok=True)
-json.dump(out, open(os.path.join(R, 'tests', 'out', 'sim_v.json' if os.environ.get('VARIANT') else 'sim.json'), 'w'), indent=1)
+json.dump(out, open(os.path.join(R, 'tests', 'out', ('sim_b149.json' if os.environ.get('BOSS149') else 'sim_v.json') if os.environ.get('VARIANT') else 'sim.json'), 'w'), indent=1)
 print(json.dumps(out['data'], indent=0)[:1500])
 for d, P in out['runs'].items():
     print('==', d)

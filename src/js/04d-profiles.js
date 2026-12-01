@@ -2,7 +2,7 @@
 // ║ PLAYER PROFILES + SAVE SLOTS (hosting prep, Oct 2026)
 // ║ Up to ~10 players, mostly each on their own device, so saves stay in the
 // ║ browser (no database): New Game asks for your name; "Returning player"
-// ║ lists the names on this device; each name has 3 save slots. A save can
+// ║ lists the names on this device; each name has 6 save slots (round 149; was 3). A save can
 // ║ be exported as a file / code and imported on another device (backup).
 // ║
 // ║ Storage goes through ZSave.store ({get,set,remove,keys}) — today the
@@ -12,7 +12,7 @@
 // ║       zeldara_save_<playerId>_<slot> = one game (the same JSON as before)
 // ║ The old single save (qoz_v2) is moved into "Player 1", slot 1, once.
 // ═══════════════════════════════════════════════════════════════════════
-var ZSave={ SLOTS:3, MAX_PLAYERS:20, PKEY:'zeldara_profiles', LEGACY:'qoz_v2', current:null,
+var ZSave={ SLOTS:6,      /* round 149 (Kris: "up to 6 games per player, and you can scroll down to see them") */ MAX_PLAYERS:20, PKEY:'zeldara_profiles', LEGACY:'qoz_v2', current:null,
   store:{ get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
     set:function(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
     remove:function(k){ try{ localStorage.removeItem(k); }catch(e){} },
@@ -102,7 +102,7 @@ var ZProfilesUI={
       '<div class="zp-row"><button class="zp-btn" id="zp-cancel">Back</button></div>');
     ZProfilesUI.el.querySelectorAll('.zp-pl').forEach(function(b){ b.onclick=function(){ var p=ZSave.load().players.find(function(q){ return q.id===b.dataset.id; }); ZProfilesUI.slots(p,start,false); }; });
     document.getElementById('zp-cancel').onclick=ZProfilesUI.close; },
-  // a player's 3 slots: play / new / export / import / delete
+  // a player's 6 slots (they scroll): play / new / export / import / delete
   slots:function(p,start,isNew,msg){ var rows=''; for(var s=1;s<=ZSave.SLOTS;s++){ var I=ZSave.info(p.id,s);
       rows+='<div class="zp-slot"><div class="zp-sl"><b>Slot '+s+'</b>'+ZProfilesUI.slotLine(I)+'</div><div class="zp-act">'+
         (I&&!I.broken?'<button class="zp-btn zp-go" data-a="play" data-s="'+s+'">Continue</button>':'')+
@@ -110,7 +110,7 @@ var ZProfilesUI={
         (I&&!I.broken?'<button class="zp-btn zp-sm" data-a="export" data-s="'+s+'" title="Download this save as a file (backup / another device)">⤓ Export</button>':'')+
         '<button class="zp-btn zp-sm" data-a="import" data-s="'+s+'" title="Load a .zsave file or code into this slot">⤒ Import</button>'+
         (I?'<button class="zp-btn zp-sm zp-del" data-a="del" data-s="'+s+'">🗑</button>':'')+'</div></div>'; }
-    ZProfilesUI.open('<h2>'+ZProfilesUI.esc(p.name)+(isNew?' — pick a save slot':'')+'</h2>'+(msg?'<p class="zp-ok">'+ZProfilesUI.esc(msg)+'</p>':'')+rows+
+    ZProfilesUI.open('<h2>'+ZProfilesUI.esc(p.name)+(isNew?' — pick a save slot':'')+'</h2>'+(msg?'<p class="zp-ok">'+ZProfilesUI.esc(msg)+'</p>':'')+'<div class="zp-slots">'+rows+'</div>'+
       '<div class="zp-row"><button class="zp-btn" id="zp-back">Back</button><span class="zp-sp"></span><button class="zp-btn zp-sm" id="zp-ren">Rename</button><button class="zp-btn zp-sm zp-del" id="zp-delp">Remove player</button></div>'+
       '<div id="zp-exp" style="display:none"><p>A <b>.zsave</b> file was downloaded. If no download appeared, copy this code instead and keep it somewhere safe:</p><textarea id="zp-xcode" rows="3" readonly></textarea></div>'+
       '<div id="zp-imp" style="display:none"><p>Choose a <b>.zsave</b> file or paste a save code:</p><input type="file" id="zp-file" accept=".zsave,.txt"><textarea id="zp-code" rows="3" placeholder="ZLD1:…"></textarea><div class="zp-row"><button class="zp-btn zp-go" id="zp-impgo">Import</button></div></div>');
@@ -126,10 +126,10 @@ var ZProfilesUI={
     document.getElementById('zp-code').onkeydown=function(e){ e.stopPropagation(); };
     document.getElementById('zp-back').onclick=function(){ ZSave.players().length>1||!isNew?ZProfilesUI.returning(start):ZProfilesUI.close(); };
     document.getElementById('zp-ren').onclick=function(){ var n=prompt('New name for '+p.name+':',p.name); if(n&&ZSave.renamePlayer(p.id,n)){ p=ZSave.load().players.find(function(q){ return q.id===p.id; }); ZProfilesUI.slots(p,start,false,'Renamed.'); } };
-    document.getElementById('zp-delp').onclick=function(){ var b=this; if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Remove '+p.name+' and all 3 saves?'; return; } ZSave.deletePlayer(p.id); ZProfilesUI.returning(start); }; },
+    document.getElementById('zp-delp').onclick=function(){ var b=this; if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Remove '+p.name+' and all '+ZSave.SLOTS+' saves?'; return; } ZSave.deletePlayer(p.id); ZProfilesUI.returning(start); }; },
   css:function(){ var st=document.createElement('style'); st.textContent=
     '#zp-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,6,14,.72);z-index:9000;font-family:"Segoe UI",system-ui,sans-serif}'+
-    '.zp-box{background:#0d1424;border:1px solid #2a4a6a;border-radius:14px;padding:20px 22px;width:min(560px,92vw);max-height:86vh;overflow:auto;color:#dfe8f4;box-shadow:0 10px 40px rgba(0,0,0,.6)}'+
+    '.zp-slots{max-height:min(58vh,560px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;margin:4px 0}.zp-slots::-webkit-scrollbar{width:8px}.zp-slots::-webkit-scrollbar-thumb{background:#2a4a6a;border-radius:4px}'+'.zp-box{background:#0d1424;border:1px solid #2a4a6a;border-radius:14px;padding:20px 22px;width:min(560px,92vw);max-height:86vh;overflow:auto;color:#dfe8f4;box-shadow:0 10px 40px rgba(0,0,0,.6)}'+
     '.zp-hero.on{border-color:#6fe3f5!important;box-shadow:0 0 0 2px rgba(111,227,245,.45),0 0 18px rgba(111,227,245,.35)}.zp-go{background:linear-gradient(#2c6a5a,#1c4a40)!important;border-color:#6fe3f5!important;color:#eafffb!important;font-weight:700}.zp-go:disabled{opacity:.45;cursor:default}'+
     '.zp-heroes{display:flex;gap:14px;justify-content:center;margin:14px 0 8px;flex-wrap:wrap}.zp-hero{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;background:#111c30;border:1px solid #2a4a6a;border-radius:12px;padding:12px 14px 14px;color:#dfe8f4;cursor:pointer;width:190px;box-sizing:border-box;font:inherit}.zp-heroes{align-items:stretch}.zp-hero:hover,.zp-hero:focus{border-color:#3fe6f2;box-shadow:0 0 18px rgba(63,230,242,.35);outline:none}.zp-hero b{font-size:16px;color:#3fe6f2}.zp-hero small{color:#9fb4cc;font-size:12px;line-height:1.35;text-align:center}.zp-note{font-size:12px!important;text-align:center}'+
     '.zp-box h2{margin:0 0 6px;color:#00f5ff;font-size:20px}.zp-box p{margin:6px 0;color:#9fb4cc;font-size:13px}.zp-err{color:#ff9a8a!important}.zp-ok{color:#7fe0a8!important}'+

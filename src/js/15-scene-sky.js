@@ -215,6 +215,7 @@ class SkyScene extends Phaser.Scene{
     var _tk=((ps.skyTaken=ps.skyTaken||{})[sec])||[], _left=rewards.filter(function(r){ return _tk.indexOf(r.id)<0; }); if(_tk.length&&_left.length)rewards=_left;
     self.add.rectangle(W/2,H/2,W*0.7,220,0x050a18,0.95).setStrokeStyle(2,0x88aaff).setDepth(40);
     domText(self,W/2,H/2-86,'The port stands! Choose 1 reward  ·  score '+this.score,{fontSize:'16px',color:'#aaddff',fontFamily:'Segoe UI',fontStyle:'bold'}).setOrigin(.5).setDepth(41);
+    domText(self,W/2,H/2-64,'Yours already: the '+MOUNTS[MT].n+' — a flying mount (choose it at the stables)'+(ps.ownedMounts.indexOf('sky_eagle')>=0?' · all four ports: the Sky Eagle':''),{fontSize:'11px',color:'#ffe9a8',fontFamily:'Segoe UI'}).setOrigin(.5).setDepth(41);      /* round 149 (Kris kept the sky ports' rewards as they are): the card says what the port gave */
     rewards.forEach(function(r,i){ var bx=W/2+(i-(rewards.length-1)/2)*170;
       var btn=self.add.rectangle(bx,H/2+6,140,96,0x112233,0.9).setStrokeStyle(1,0x4488aa).setInteractive({useHandCursor:true}).setDepth(41);
       domText(self,bx,H/2-24,r.icon,{fontSize:'26px',fontFamily:'serif'}).setOrigin(.5).setDepth(42);
