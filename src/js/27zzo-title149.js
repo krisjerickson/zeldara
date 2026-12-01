@@ -29,3 +29,8 @@ var ZTP149={ on:true, HOLD:1.3, FADE:0.7, OUT:1.0 };
     ctx.clearRect(0,0,W,H); try{ ZT146.draw(ctx,W,H); }catch(e){ return p0.apply(this,arguments); } T.refresh(); };
   // the hit areas were made with setInteractive({useHandCursor:true}) in _mkBtn: mark them so they come back the same way
   var mk=P._mkBtn; P._mkBtn=function(){ var b=mk.apply(this,arguments); b._tpHit=1; return b; }; })();
+// ── round 149b (Kris: "12 painted frames is really bad. there are way too many changes between them"): the title is the still painting again —
+// no twelve-frame film (ZT147 off) and none of round 146's moved strips — until the layered loops (the Lab's proposal) are painted ──
+var ZTS149={ still:true };
+if(typeof ZT147!=='undefined')ZT147.on=false;
+(function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ if(!ZTS149.still)return d0.apply(this,arguments); var im=ZT146.img; if(!im)return; var J=ZT146.idx, IW=(J&&J.w)||im.naturalWidth, IH=(J&&J.h)||im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25; c.drawImage(im,dx,dy,IW*s,IH*s); }; })();

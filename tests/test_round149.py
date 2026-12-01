@@ -19,7 +19,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('six saves per player', g.js("ZSave.SLOTS") == 6)
     r = g.js("(()=>{ var d=ZSPIRIT._drawSpirit(true); return {big:!!(d&&d.big)}; })()")
     check('a spirit face away from a bindstone is a painted picture, not the drawing', r['big'], r)
-    check('the inventory gauges show mana before the first spell', g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.spellsLearned=[]; return ZVIT.spell(ps); })()") is True)
+    check('round 149b: the mana gauge waits for the first spell again', g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.spellsLearned=[]; if(ps.equip)ps.equip.spell=null; return ZVIT.spell(ps); })()") is False)
     r = g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.inventory=(ps.inventory||[]).concat(['short_bow','iron_sword','crossbow']); toggleModal('inventory'); ZINV.pickSlot('rHand'); var ids=[].slice.call(document.querySelectorAll('.zv-grid [data-id],.zv-grid [onclick*=\"ZINV.pick(\"]')).map(function(e){ return e.getAttribute('data-id')||(e.getAttribute('onclick').match(/'([^']+)'/)||[])[1]; }); var sl=ids.filter(Boolean).map(function(i){ return ITEMS[i]&&ITEMS[i].slot; }); toggleModal('inventory'); return {only:ZINV.only, slots:sl}; })()")
     check('clicking the ranged slot shows ranged weapons only', r['only'] == 'rHand' and r['slots'] and all(s == 'rHand' for s in r['slots']), r)
     r = g.js("(()=>{ var ps=game.scene.getScene('World').playerState, l=ps.level, x0=ps.xp; var sc={worldScene:{playerState:ps},siteId:'t149',floor:0,px:0,py:0}; var a=ZXP149.give(sc,'puzzle'), b=ZXP149.give(sc,'puzzle'), c=ZXP149.give(sc,'room'); return {a:a,b:b,c:c,need:_xpNeed(l)}; })()")

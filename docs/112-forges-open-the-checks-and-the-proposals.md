@@ -260,3 +260,30 @@ Tool: `tools/world/r149_art.py` → `07zt50-art-r149.js`, list `r149`.
 
 - Each sky port lists its reward.
 - (From round 148) fleeing bosses and one-floor sites.
+
+## Round 149b — Kris's notes on 149
+
+Kris: "go back to only the mana gauge once you get the first spell. 12 painted frames is really bad … we might need to order specific frames for moving items, like the animals, bobbing ice, windmills, and overlay these instead of asking for full images … feast hall fires now hover awkwardly above the braziers … image requests are in".
+
+- **The mana gauge waits for the first spell again.** `ZVIT.THREE149=false`. Health and experience always show; mana appears from the first spell.
+- **The title is the still painting again.**
+  - The 12-frame film is off (`ZT147.on=false`), and so are round 146's moved strips (`ZTS149.still`).
+  - The picture-alone hold from 149 stays.
+- **Proposal: the title moving in layers.** It is in the Lab (round 149 tab), with a map of where each layer would go.
+  - Why the frames failed: every full frame is a new painting of the whole scene, so everything shifts a little each time.
+  - The fix is one still base and only the moving things painted as small pieces, each placed exactly.
+  - The proposed layers:
+    1. A new base painted from the picked title, with the hare, the fox, the owl and the windmill's sails taken out.
+    2. Animal loops: the hare (sit and twitch 4 frames, hop 6), the fox (tail swish 4, trot 6), the owl (blink and turn 4, fly 6).
+    3. The windmill's sails as one piece, turned slowly in code (a rigid thing turning).
+    4. The ice floes as separate pieces, bobbing a pixel or two.
+    5. The waterfalls and the lava fall as 6-frame strips with soft edges. These come after 1–4, with one shown first.
+    6. The aurora as 4 painted bands, cross-faded, masked to the sky and the lake.
+    7. Optional: birds crossing the sky, a leaping fish, a deer.
+- **The feast fire, take 6.**
+  - Each flame now sits a fifth of its height down into its bowl (`ZFIRE147.SINK=0.2`).
+  - Its lowest 28 % fades out (`ZFIRE147.FADE`), so it grows out of the coals instead of standing on the rim.
+- **In: `r149`.** All 53 sites' own cabinets and rune-stones (212 pictures) and the four great spirits.
+  - The game uses them already: `pz_cab_<site>` and `pz_rune_<site>` are looked up before the shared pieces.
+  - Hildr, Ulfrun, Old Grimmar and Eldis now show as themselves when they give their soul gems.
+- **Lab version 228.** "Round 149b" leads the round 149 tab.
