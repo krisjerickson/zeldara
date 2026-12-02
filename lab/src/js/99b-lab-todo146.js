@@ -4,20 +4,16 @@
 (function(){ if(typeof LTODO==='undefined')return;
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
-  var A=[      /* round 149: this round's tab leads */
-    ['t149b_title','⭐ The title moving in layers (one still painting + small painted loops) — pick the parts','Round 149 tab → top, "The title moving in layers"','r149','r149-tl_base',['r149-tl_base','r149-tl_animals','r149-tl_mill','r149-tl_floes','r149-tl_falls','r149-tl_aurora','r149-tl_new']],
-    ['t149b_fire','The feast hall fire, take 6 (rising out of the bowls)','Round 149 tab → top','r149','r149b-fire',['r149b-fire']],
-    ['t149b_cab','In: every site\'s own cabinet and rune-stone, and the great spirits','Round 149 tab → top','r149','r149b-cab_realm',['r149b-cab_realm','r149b-cab_others','r149b-great']],
-    ['t149_boss','⭐ Harder bosses: open windows, per difficulty, the forge-masters, Surtharn and Solmyrk','Round 149 tab → "Harder bosses"','r149','r149-boss_open',['r149-boss_open','r149-boss_diff','r149-boss_pattern','r149-boss_forge','r149-boss_forge_b','r149-boss_surt']],
-    ['t149_arena','⭐ Every phase in its own arena + the great boss stair','Round 149 tab → "Every phase in its own arena"','r149','r149-arena_stair',['r149-arena_stair','r149-arena_build','r149-arena_flee']],
-    ['t149_rise','⭐ Forges: how should they rise? (A / B / C)','Round 149 tab → Check 2','r149','r149-rise_a',['r149-rise_a','r149-rise_b','r149-rise_c']],
-    ['t149_forge','⭐ Forges and Muspelheim in the new format — pick each part','Round 149 tab → "The forges and Muspelheim"','r149','r149-forge_len',['r149-forge_len','r149-forge_layout','r149-forge_trial','r149-forge_secret','r149-musp_halls','r149-forge_ent']],
-    ['t149_toil','⭐ The toiling spirits: their painted look (A / B / C)','Round 149 tab → "The spirits toiling"','r149','r149-toil_a',['r149-toil_a','r149-toil_b','r149-toil_c']],
-    ['t149_trials','⭐ The fairy trials re-proposed (10)','Round 149 tab → "The fairy trials"','r149','r149-trial_f1_1',['r149-trial_f1_1','r149-trial_f1_4','r149-trial_f1_5','r149-trial_f2_3','r149-trial_f2_5','r149-trial_f3_3','r149-trial_f4_2','r149-trial_f4_4','r149-trial_f4_5','r149-trial_mon']],
-    ['t149_flat','2.5D: where else (floor pieces, puzzle tiles, world, shadows)','Round 149 tab → "Where else the 2.5D view"','r149','r149-flat_floor',['r149-flat_floor','r149-flat_pz','r149-flat_world','r149-flat_shadow','r149-flat_title']],
-    ['t149_flee','Retreats for the forge-masters, Surtharn and Solmyrk?','Round 149 tab → Check 3','r149','r149-flee_more',['r149-flee_more']],
-    ['t149_film','The title film: your 12 frames — ✓, or the steadier layered way','Round 149 tab → "The title film"','r149','r149-film',['r149-film','r149-film_b']],
-    ['t149_built','Round 149: try what was built (rugs, keys, map, saves, gauges, slots, title, XP)','Round 149 tab → top','r149','r149-rugs',['r149-nokey','r149-map','r149-toil','r149-rugs','r149-saves','r149-faces','r149-gauges','r149-slotfilter','r149-titlehold','r149-skyport','r149-xp','r149-eco']],
+  var A=[      /* round 150: this round's tab leads */
+    ['t150_fire','⭐ The feast hall fire: all seven takes side by side — say what you like in each','Round 150 tab → "every take side by side"','r150','r150-fire_t7',['r150-fire_t1','r150-fire_t2','r150-fire_t3','r150-fire_t4','r150-fire_t5','r150-fire_t6','r150-fire_t7']],
+    ['t150_site','⭐ The new site screen (Tab) and the replay rewards','Round 150 tab → "The new screen at an adventure site"','r150','r150-site_screen',['r150-site_screen','r150-site_replay','r150-site_lock']],
+    ['t150_glory','⭐ Glory: the marks (A / B / C), the load-screen tally, the Glory room','Round 150 tab → "Glory"','r150','r150-glory_a',['r150-glory_a','r150-glory_b','r150-glory_c','r150-glory_load','r150-glory_room']],
+    ['t150_hard','⭐ Harder sites and puzzles — pick the ideas','Round 150 tab → "harder adventure sites"','r150','r150-hard_alpha',['r150-hard_alpha','r150-hard_multi','r150-hard_combo','r150-hard_state','r150-hard_timed','r150-hard_quiet','r150-hard_wardens']],
+    ['t150_lay','⭐ Layouts: building shapes, the deep, bigger floors','Round 150 tab → "larger, more complex floors"','r150','r150-lay_build',['r150-lay_build','r150-lay_deep','r150-lay_size']],
+    ['t150_stair','⭐ The crowd at the stairs (A / B / C)','Round 150 tab → "The crowd at the stairs"','r150','r150-stair_crowd',['r150-stair_crowd','r150-stair_warden','r150-stair_horn']],
+    ['t150_spd','⭐ Monsters\' speed, sprint and chase','Round 150 tab → "faster monsters"','r150','r150-spd_spread',['r150-spd_spread','r150-spd_sprint','r150-spd_notice','r150-spd_wildkeep']],
+    ['t150_eco','⭐ The economy: XP by realm, falloff, gold A / B / C, new things to buy','Round 150 tab → "The economy looked at again"','r150','r150-eco_xp',['r150-eco_xp','r150-eco_falloff','r150-eco_gold_a','r150-eco_gold_b','r150-eco_gold_c','r150-eco_sinks']],
+    ['t150_built','Round 150: try what was built (stamps, gauges, forges, bodies, the title, the pieces)','Round 150 tab → top','r150','r150-stamps',['r150-stamps','r150-gauges','r150-hold','r150-rise','r150-strength','r150-floors','r150-bodies','r150-pzpaint','r150-title']],
     ['t146_flow','Flow: review every prompt before making the rest','Flow: every prompt tab → top (open each cut-scene)','flow138','flow146-01_opening_both',['flow146-01_opening_both']]];
   var mine=A.map(function(a){ return {id:a[0],label:a[1],where:a[2],done:function(){ return a[5].some(picked); },go:go(a[3],a[4])}; });
   var ids=mine.map(function(o){ return o.id; }); LTODO.L=mine.concat(LTODO.L.filter(function(o){ return ids.indexOf(o.id)<0; }));

@@ -1,0 +1,342 @@
+{
+ "realms": [
+  {
+   "q": 1,
+   "need": 3000,
+   "xpStory": 5942,
+   "xpAll": 11061,
+   "reachStory": 198,
+   "reachAll": 369,
+   "gold": 9100,
+   "goldAll": 9098,
+   "kit": 600,
+   "goldKit": 15.2,
+   "goldKitAll": 15.2,
+   "parts": {
+    "world (one sweep)": [
+     1806,
+     999,
+     23.9
+    ],
+    "realm boss sites": [
+     1240,
+     1356,
+     27.9
+    ],
+    "puzzles, hidden rooms, traps (round 149)": [
+     756,
+     0,
+     0
+    ],
+    "side sites": [
+     1665,
+     2764,
+     49.1
+    ],
+    "puzzles, hidden rooms, traps (side sites)": [
+     1386,
+     0,
+     0
+    ],
+    "castle isles": [
+     886,
+     1401,
+     25.3
+    ],
+    "mage towers": [
+     1182,
+     1868,
+     33.8
+    ],
+    "bosses": [
+     640,
+     110,
+     3.0
+    ],
+    "Binders (10)": [
+     1500,
+     600,
+     8.0
+    ]
+   },
+   "minutes": 171,
+   "xpMult": 0.58,
+   "reachStoryNew": 115,
+   "reachAllNew": 214,
+   "goldA": 0.2,
+   "goldKitA": 3.0,
+   "goldKitAllA": 3.0,
+   "goldB": 0.3,
+   "goldKitB": 4.5,
+   "goldKitAllB": 4.5,
+   "goldC_left": 14.3,
+   "goldB_left": 3.7
+  },
+  {
+   "q": 2,
+   "need": 13500,
+   "xpStory": 13051,
+   "xpAll": 25863,
+   "reachStory": 97,
+   "reachAll": 192,
+   "gold": 23048,
+   "goldAll": 23047,
+   "kit": 1700,
+   "goldKit": 13.6,
+   "goldKitAll": 13.6,
+   "parts": {
+    "world (one sweep)": [
+     3743,
+     2818,
+     23.4
+    ],
+    "realm boss sites": [
+     3033,
+     3364,
+     27.9
+    ],
+    "puzzles, hidden rooms, traps (round 149)": [
+     2016,
+     0,
+     0
+    ],
+    "side sites": [
+     4181,
+     6952,
+     49.8
+    ],
+    "puzzles, hidden rooms, traps (side sites)": [
+     3696,
+     0,
+     0
+    ],
+    "castle isles": [
+     2115,
+     3492,
+     25.3
+    ],
+    "mage towers": [
+     2820,
+     4656,
+     33.8
+    ],
+    "bosses": [
+     1260,
+     165,
+     3.0
+    ],
+    "Binders (10)": [
+     3000,
+     1600,
+     8.0
+    ]
+   },
+   "minutes": 171,
+   "xpMult": 1.19,
+   "reachStoryNew": 115,
+   "reachAllNew": 228,
+   "goldA": 0.22,
+   "goldKitA": 3.0,
+   "goldKitAllA": 3.0,
+   "goldB": 0.33,
+   "goldKitB": 4.5,
+   "goldKitAllB": 4.5,
+   "goldC_left": 12.6,
+   "goldB_left": 3.5
+  },
+  {
+   "q": 3,
+   "need": 27400,
+   "xpStory": 28609,
+   "xpAll": 68212,
+   "reachStory": 104,
+   "reachAll": 249,
+   "gold": 56160,
+   "goldAll": 56160,
+   "kit": 2600,
+   "goldKit": 21.6,
+   "goldKitAll": 21.6,
+   "parts": {
+    "world (one sweep)": [
+     8518,
+     6180,
+     25.9
+    ],
+    "realm boss sites": [
+     8407,
+     8093,
+     38.0
+    ],
+    "puzzles, hidden rooms, traps (round 149)": [
+     4704,
+     0,
+     0
+    ],
+    "side sites": [
+     13619,
+     18074,
+     77.3
+    ],
+    "puzzles, hidden rooms, traps (side sites)": [
+     10584,
+     0,
+     0
+    ],
+    "castle isles": [
+     6600,
+     8725,
+     37.7
+    ],
+    "mage towers": [
+     8800,
+     11633,
+     50.2
+    ],
+    "bosses": [
+     2480,
+     255,
+     3.0
+    ],
+    "Binders (10)": [
+     4500,
+     3200,
+     8.0
+    ]
+   },
+   "minutes": 240,
+   "xpMult": 1.1,
+   "reachStoryNew": 115,
+   "reachAllNew": 274,
+   "goldA": 0.14,
+   "goldKitA": 3.0,
+   "goldKitAllA": 3.0,
+   "goldB": 0.21,
+   "goldKitB": 4.5,
+   "goldKitAllB": 4.5,
+   "goldC_left": 20.4,
+   "goldB_left": 3.3
+  },
+  {
+   "q": 4,
+   "need": 46800,
+   "xpStory": 80118,
+   "xpAll": 152036,
+   "reachStory": 171,
+   "reachAll": 325,
+   "gold": 96910,
+   "goldAll": 96909,
+   "kit": 5000,
+   "goldKit": 19.4,
+   "goldKitAll": 19.4,
+   "parts": {
+    "world (one sweep)": [
+     12043,
+     9080,
+     23.9
+    ],
+    "realm boss sites": [
+     14515,
+     13445,
+     38.0
+    ],
+    "puzzles, hidden rooms, traps (round 149)": [
+     8960,
+     0,
+     0
+    ],
+    "side sites": [
+     25053,
+     30478,
+     79.0
+    ],
+    "puzzles, hidden rooms, traps (side sites)": [
+     20160,
+     0,
+     0
+    ],
+    "castle isles": [
+     11445,
+     14514,
+     37.7
+    ],
+    "mage towers": [
+     15260,
+     19352,
+     50.2
+    ],
+    "bosses": [
+     38600,
+     4440,
+     18.0
+    ],
+    "Binders (10)": [
+     6000,
+     5600,
+     8.0
+    ]
+   },
+   "minutes": 255,
+   "xpMult": 0.67,
+   "reachStoryNew": 115,
+   "reachAllNew": 218,
+   "goldA": 0.15,
+   "goldKitA": 3.0,
+   "goldKitAllA": 3.0,
+   "goldB": 0.23,
+   "goldKitB": 4.5,
+   "goldKitAllB": 4.5,
+   "goldC_left": 18.1,
+   "goldB_left": 3.2
+  }
+ ],
+ "sinks": {
+  "1": 500,
+  "2": 1600,
+  "3": 3200,
+  "4": 6500
+ },
+ "need": [
+  300,
+  600,
+  900,
+  1200,
+  1500,
+  1800,
+  2100,
+  2400,
+  2700,
+  3000,
+  3300,
+  3600,
+  3900,
+  4200,
+  6000,
+  6400,
+  6800,
+  7200,
+  7600,
+  8000,
+  8400,
+  8800,
+  9200,
+  9600,
+  10000,
+  10400,
+  10800,
+  11200,
+  11600,
+  12000
+ ],
+ "caps": [
+  5,
+  11,
+  17,
+  23
+ ],
+ "kitG": {
+  "1": 600,
+  "2": 1700,
+  "3": 2600,
+  "4": 5000
+ }
+}

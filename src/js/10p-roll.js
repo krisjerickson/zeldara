@@ -41,7 +41,7 @@ var ZROLL={ CD:1.85,      // round 46 (Kris: "we need to have a longer cool-down
     var dir=dun?sc.pdir:(sc.player&&sc.player.dir); if(!dx&&!dy){ dx=dir==='left'?-1:dir==='right'?1:0; dy=dir==='up'?-1:dir==='down'||!dir?1:0; }
     var l=Math.hypot(dx,dy)||1; dx/=l; dy/=l;
     var get=function(){ return dun?[sc.px,sc.py]:[sc.player.x,sc.player.y]; }, set=function(x,y){ if(dun){ sc.px=x; sc.py=y; sc.pCont.setPosition(x,y); } else { sc.player.x=x; sc.player.y=y; sc.player.cont.setPosition(x,y); } },
-      ok=function(x,y){ return dun?(sc._heroGoD?sc._heroGoD(x,y):sc._canGoD(x,y)):sc._canGo(x,y,null); };
+      ok=function(x,y){ if(typeof ZMB!=='undefined'&&ZMB.rollStop&&ZMB.rollStop(sc,x,y,get()))return false; return dun?(sc._heroGoD?sc._heroGoD(x,y):sc._canGoD(x,y)):sc._canGo(x,y,null); };
     if(W)sc.worldIFrames=Math.max(sc.worldIFrames||0,ZROLL.IFR); else sc.playerIFrames=Math.max(sc.playerIFrames||0,ZROLL.IFR);
     ZROLL._cdUntil=Date.now()+ZROLL.CD*1000; ZROLL._ui(); if(typeof MX!=='undefined')MX._slip=Date.now()+1100;      /* round 84c: a roll slips any pull for about a second */
     var st=dun?sc.pWalkSt:sc.player; if(st&&typeof ZSPR!=='undefined'){ try{ st.castAnim=ZSPR.HERO.animFor(ps,'skill','sp_roll'); st.cast=st.castT=ZROLL.T+0.08; }catch(e){} }
