@@ -52,6 +52,6 @@ PAINT = [['The puzzle pieces', '3 sheets · 30', 'Each trap\'s tile ×3 states (
 data = dict(B=BL, ECO=ECO, SPEED=SPEED, BUILT=BUILT, FIRE=FIRE, PAINT=PAINT)
 out = ('// 79n9-t-lab-r150.js — round 150 (made by tools/lab/r150_lab.py — edit there): built this round, the feast fire\'s takes side by side, the new site screen and the glory marks, '
        'and the proposals (harder sites, layouts, the stairs, the monsters\' speed, the economy). Picks: r150-<id>.\nvar R150=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n'
-       + open(os.path.join(H, 'r150_lab_render.js'), encoding='utf-8').read())
+       + open(os.path.join(H, 'labzv.js'), encoding='utf-8').read() + '\n' + open(os.path.join(H, 'r150_lab_render.js'), encoding='utf-8').read())
 open(os.path.join(R, 'lab', 'src', 'js', '79n9-t-lab-r150.js'), 'w', encoding='utf-8').write(out)
 print('speeds now', SPEED['now'], 'new', SPEED['new'], 'diff', SPEED['diff'], 'heroRoll', SPEED['heroRoll'])

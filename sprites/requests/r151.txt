@@ -1,0 +1,16 @@
+sc_glory151_a
+sc_glory151_bc
+sc_gs_back_1
+sc_gs_back_2
+sc_gs_back_3
+sc_gs_back_4
+sc_gs_back_5
+sc_glory_room
+sc_glory_props
+sc_tl151_birds
+sc_tl151_fish
+sc_pz151_bridge
+sc_pz151_light
+sc_pz151_grid
+sc_pz151_hint
+sc_deep151

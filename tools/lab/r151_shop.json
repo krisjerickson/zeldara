@@ -1,0 +1,516 @@
+{
+"items": {
+"1|lHand": {
+"n": 2,
+"sum": 75,
+"max": 40
+},
+"2|lHand": {
+"n": 2,
+"sum": 475,
+"max": 270
+},
+"3|lHand": {
+"n": 2,
+"sum": 920,
+"max": 515
+},
+"4|lHand": {
+"n": 2,
+"sum": 1870,
+"max": 1035
+},
+"1|body": {
+"n": 3,
+"sum": 88,
+"max": 50
+},
+"2|body": {
+"n": 4,
+"sum": 1075,
+"max": 435
+},
+"3|body": {
+"n": 3,
+"sum": 1180,
+"max": 435
+},
+"4|body": {
+"n": 2,
+"sum": 1450,
+"max": 750
+},
+"1|shield": {
+"n": 3,
+"sum": 73,
+"max": 40
+},
+"2|shield": {
+"n": 3,
+"sum": 505,
+"max": 205
+},
+"1|misc": {
+"n": 1,
+"sum": 170,
+"max": 170
+},
+"1|pants": {
+"n": 2,
+"sum": 55,
+"max": 40
+},
+"2|pants": {
+"n": 2,
+"sum": 350,
+"max": 205
+},
+"3|pants": {
+"n": 4,
+"sum": 1045,
+"max": 355
+},
+"4|pants": {
+"n": 2,
+"sum": 1085,
+"max": 635
+},
+"1|gauntlets": {
+"n": 2,
+"sum": 33,
+"max": 20
+},
+"2|gauntlets": {
+"n": 3,
+"sum": 605,
+"max": 250
+},
+"3|gauntlets": {
+"n": 4,
+"sum": 1020,
+"max": 290
+},
+"4|gauntlets": {
+"n": 1,
+"sum": 500,
+"max": 500
+},
+"1|?": {
+"n": 1,
+"sum": 4,
+"max": 4
+},
+"2|?": {
+"n": 6,
+"sum": 283,
+"max": 80
+},
+"3|?": {
+"n": 5,
+"sum": 335,
+"max": 95
+},
+"1|rHand": {
+"n": 3,
+"sum": 125,
+"max": 50
+},
+"2|rHand": {
+"n": 2,
+"sum": 605,
+"max": 375
+},
+"3|rHand": {
+"n": 2,
+"sum": 1000,
+"max": 580
+},
+"4|rHand": {
+"n": 2,
+"sum": 1840,
+"max": 970
+},
+"2|mWeapon": {
+"n": 4,
+"sum": 1300,
+"max": 455
+},
+"3|mWeapon": {
+"n": 2,
+"sum": 885,
+"max": 450
+},
+"4|mWeapon": {
+"n": 2,
+"sum": 1535,
+"max": 835
+},
+"1|head": {
+"n": 2,
+"sum": 25,
+"max": 15
+},
+"2|head": {
+"n": 3,
+"sum": 485,
+"max": 205
+},
+"3|head": {
+"n": 3,
+"sum": 905,
+"max": 390
+},
+"4|head": {
+"n": 2,
+"sum": 1155,
+"max": 635
+},
+"1|feet": {
+"n": 3,
+"sum": 83,
+"max": 60
+},
+"2|feet": {
+"n": 2,
+"sum": 320,
+"max": 185
+},
+"3|feet": {
+"n": 2,
+"sum": 530,
+"max": 305
+},
+"4|feet": {
+"n": 3,
+"sum": 1320,
+"max": 485
+},
+"1|neck": {
+"n": 3,
+"sum": 105,
+"max": 55
+},
+"2|neck": {
+"n": 2,
+"sum": 300,
+"max": 175
+},
+"3|neck": {
+"n": 4,
+"sum": 1100,
+"max": 325
+},
+"4|neck": {
+"n": 2,
+"sum": 1085,
+"max": 585
+},
+"1|back": {
+"n": 3,
+"sum": 80,
+"max": 50
+},
+"2|back": {
+"n": 2,
+"sum": 405,
+"max": 250
+},
+"3|back": {
+"n": 4,
+"sum": 1285,
+"max": 390
+},
+"4|back": {
+"n": 2,
+"sum": 1100,
+"max": 600
+},
+"1|food": {
+"n": 7,
+"sum": 91,
+"max": 25
+},
+"2|food": {
+"n": 2,
+"sum": 135,
+"max": 75
+},
+"3|food": {
+"n": 1,
+"sum": 115,
+"max": 115
+},
+"4|food": {
+"n": 1,
+"sum": 235,
+"max": 235
+},
+"3|shield": {
+"n": 3,
+"sum": 970,
+"max": 390
+},
+"4|shield": {
+"n": 3,
+"sum": 2240,
+"max": 1005
+},
+"2|use": {
+"n": 12,
+"sum": 1360,
+"max": 145
+},
+"1|special": {
+"n": 2,
+"sum": 135,
+"max": 85
+},
+"2|special": {
+"n": 3,
+"sum": 705,
+"max": 270
+},
+"3|special": {
+"n": 3,
+"sum": 795,
+"max": 325
+},
+"4|special": {
+"n": 3,
+"sum": 1390,
+"max": 500
+},
+"1|ring": {
+"n": 2,
+"sum": 195,
+"max": 125
+},
+"1|key": {
+"n": 4,
+"sum": 1775,
+"max": 635
+},
+"1|use": {
+"n": 13,
+"sum": 518,
+"max": 65
+},
+"3|use": {
+"n": 11,
+"sum": 1485,
+"max": 225
+},
+"4|use": {
+"n": 6,
+"sum": 2165,
+"max": 750
+},
+"2|ring": {
+"n": 1,
+"sum": 1245,
+"max": 1245
+},
+"3|ring": {
+"n": 1,
+"sum": 1940,
+"max": 1940
+},
+"4|ring": {
+"n": 1,
+"sum": 4015,
+"max": 4015
+}
+},
+"mounts": [
+[
+"horse",
+200,
+1
+],
+[
+"alligator",
+0,
+1
+],
+[
+"boar",
+0,
+2
+],
+[
+"lava_unicorn",
+0,
+3
+],
+[
+"ash_salamander",
+0,
+4
+],
+[
+"dragon",
+0,
+4
+],
+[
+"sky_eagle",
+0,
+4
+],
+[
+"sky_glider",
+0,
+1
+],
+[
+"storm_drake",
+0,
+2
+],
+[
+"ember_phoenix",
+0,
+3
+],
+[
+"void_serpent",
+0,
+4
+]
+],
+"spells": [
+[
+"frost_bolt",
+0,
+0
+],
+[
+"fireball",
+0,
+0
+],
+[
+"chain_lightning",
+0,
+0
+],
+[
+"flame_nova",
+0,
+0
+],
+[
+"ice_shards",
+0,
+0
+],
+[
+"void_orb",
+0,
+0
+],
+[
+"meteor",
+0,
+0
+],
+[
+"thunder_step",
+0,
+0
+],
+[
+"poison_mist",
+0,
+0
+],
+[
+"arcane_burst",
+0,
+0
+],
+[
+"thorn_snare",
+0,
+0
+],
+[
+"tidal_wave",
+0,
+0
+],
+[
+"stone_spikes",
+0,
+0
+],
+[
+"blizzard",
+0,
+0
+],
+[
+"void_rift",
+0,
+0
+],
+[
+"spirit_drain",
+0,
+0
+],
+[
+"starfall",
+0,
+0
+]
+],
+"fams": [],
+"kit": {
+"1": 600,
+"2": 1700,
+"3": 2600,
+"4": 5000
+},
+"keys": [
+"on",
+"CUT",
+"FLOOR",
+"SHARE",
+"REM",
+"BINDER",
+"ALPHA_G",
+"ALPHA_X",
+"KIT",
+"PF",
+"VALOUR",
+"VALOUR_G",
+"PITY",
+"CHEST",
+"_avg",
+"run",
+"BANDS",
+"RELIC",
+"_priced",
+"NAMED_ALPHA",
+"WARDEN_NAMED",
+"CAPTAIN",
+"STALL",
+"QM",
+"TEMPER",
+"FUND",
+"REFRESH",
+"SADDLE"
+],
+"potion": [
+null,
+null,
+null,
+null,
+[
+"potion",
+0,
+null
+]
+]
+}

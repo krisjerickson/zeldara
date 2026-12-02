@@ -79,6 +79,7 @@ if(typeof Tome!=='undefined'&&Tome.entry){ var _r150te=Tome.entry; Tome.entry=fu
 var ZPZ150={ on:true,
   has:function(id){ return typeof _zsKnown==='function'&&_zsKnown(id)&&typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(id); },
   flat:function(sc,id,x,y,w,h,dep){ var t=ZScn.texture(sc,id,0,{shadow:false}); if(!t)return null; var im=sc.add.image(x,y,t.key).setOrigin(0.5,0.5).setDepth(dep===undefined?-5.4:dep); im.setDisplaySize(w,h||w); im._bsx=im.scaleX; im._bsy=im.scaleY; var ss=im.setScale; im.setScale=function(a,b){ return ss.call(this,a*this._bsx,(b===undefined?a:b)*this._bsy); }; return im; },      /* setScale stays relative to the tile's size (the singing steps swell to 1.15 and back) */
+  w:function(id){ var it=typeof ZScn!=='undefined'&&ZScn.META&&ZScn.META.items[id]; return it?it[3]:64; },
   trapReady:function(kind){ return ZPZ150.has('pz_trap_'+kind+'_0')&&ZPZ150.has('pz_trap_'+kind+'_1')&&ZPZ150.has('pz_trap_'+kind+'_2'); } };
 (function(){ if(typeof ZS147G==='undefined')return; var i0=ZS147G.img, t0=ZS147G.tick, m0=ZS147G.mount;
   // plates, steps and the portcullis
@@ -91,9 +92,9 @@ var ZPZ150={ on:true,
   // the traps: a painted tile on every cell of the run, its state from the trap's own beat; the drawn marks only for kinds not painted
   ZS147G.tick=function(sc,dt){ var r=t0.apply(this,arguments); try{ var p=ZS147G.pz(sc); if(!ZPZ150.on||!p||!p.traps||!sc._pzTrapG)return r; var st=ZS147G.st(sc), T=ZS147G.T(), any=false, all=true;
       sc._pz150=sc._pz150||{}; p.traps.forEach(function(Tr,ti){ if(!ZPZ150.trapReady(Tr.kind)){ all=false; return; } any=true; var L=sc._pz150[ti];
-        if(!L){ L=sc._pz150[ti]=Tr.cells.map(function(c){ return ZPZ150.flat(sc,'pz_trap_'+Tr.kind+'_0',c[0]*T+T/2,c[1]*T+T/2,T*1.04,T*1.04,-5.4); }); L.s=0; }
+        if(!L){ L=sc._pz150[ti]=Tr.cells.map(function(c){ return ZPZ150.flat(sc,'pz_trap_'+Tr.kind+'_0',c[0]*T+T/2,c[1]*T+T/2,T*1.04,T*1.04,-5.4); }); L.s=0; L.k=T*1.04/Math.max(1,ZPZ150.w('pz_trap_'+Tr.kind+'_0')); }
         var off=!!st.trapOff[ti], ph=((sc._pzT+ti*0.9)%ZS147G.PERIOD)/ZS147G.PERIOD, s=off?0:ph>0.62&&ph<0.9?2:ph>0.42?1:0;
-        if(L.s!==s||L.off!==off){ L.s=s; L.off=off; var t=ZScn.texture(sc,'pz_trap_'+Tr.kind+'_'+s,0,{shadow:false}); L.forEach(function(im){ if(!im||!t)return; var w=im.displayWidth, h=im.displayHeight; im.setTexture(t.key).setDisplaySize(w,h).setAlpha(off?0.45:1); }); } });
+        if(L.s!==s||L.off!==off){ L.s=s; L.off=off; var id='pz_trap_'+Tr.kind+'_'+s, t=ZScn.texture(sc,id,0,{shadow:false}), it=ZScn.META.items[id]; L.forEach(function(im){ if(!im||!t||!it)return; im.setTexture(t.key).setDisplaySize(it[3]*L.k,it[4]*L.k).setAlpha(off?0.45:1); }); } });      /* each state at the same scale as the quiet tile (a firing tile reaches past its frame) */
       if(any&&all)sc._pzTrapG.clear(); }catch(e){} return r; };
   // the stair's seal, painted
   ZS147G.mount=function(sc){ var r=m0.apply(this,arguments); try{ if(ZPZ150.on&&sc._pzSeal&&ZPZ150.has('pz_seal')&&sc.stairsDownTile){ var T=ZS147G.T(), S=sc.stairsDownTile, im=ZPZ150.flat(sc,'pz_seal',S.x*T+T/2,S.y*T+T/2,T*2.2,T*2.2,-4.5); if(im){ sc._pzSeal.setVisible(false); var g0=sc._pzSeal, d0=g0.destroy.bind(g0); g0.destroy=function(){ try{ im.destroy(); }catch(e){} d0(); }; sc.tweens.add({targets:im,alpha:0.7,duration:1100,yoyo:true,repeat:-1}); } } }catch(e){} return r; }; })();
@@ -104,7 +105,7 @@ var ZPZ150={ on:true,
 // crossing, a fish leaping, a deer stepping out. Each piece joins only when all its frames are painted; until the base is in, the still
 // picked painting shows (the animals are in it). Nothing else moves, so nothing shimmers. The floes wait for their places to be measured
 // on the painted pieces. Switch: ZTL150.on.
-var ZTL150={ on:true, base:null, _b:0, t0:null,
+var ZTL150={ on:true, base:null, _b:0, t0:null, TREE:[770,372,215,170], LIFE:{birds:'tl_birds2_',fish:'tl_fish2_'},      /* the World Tree's crown and isle (painting px: centre, radii); the birds and fish wait for a clean sheet */
   has:function(id){ return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(id); },
   all:function(pre,n){ for(var i=1;i<=n;i++)if(!ZTL150.has(pre+i))return false; return true; },
   load:function(){ if(ZTL150._b)return; var u=typeof ZCUT!=='undefined'&&ZCUT.painted&&ZCUT.painted('tl_base'); if(!u)return; ZTL150._b=1; var im=new Image(); im.onload=function(){ ZTL150.base=im; }; im.src=u; },
@@ -114,7 +115,9 @@ var ZTL150={ on:true, base:null, _b:0, t0:null,
   draw:function(c,W,H){ var im=ZTL150.base, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), P={s:s,dx:(W-IW*s)/2,dy:(H-IH*s)*0.25}, B=ZTL150_BOX, t=performance.now()/1000; if(ZTL150.t0===null)ZTL150.t0=t; t-=ZTL150.t0;
     c.drawImage(im,P.dx,P.dy,IW*s,IH*s);
     // the aurora and its reflection: four frames, each faded into the next
-    [['tl_aurora_',B.aurora],['tl_aurora_r',B.aurora_r]].forEach(function(A){ if(!ZTL150.all(A[0],4))return; var u=t/3, i=Math.floor(u)%4, f=u-Math.floor(u); ZTL150.put(c,A[0]+(i+1),A[1],P,1); ZTL150.put(c,A[0]+((i+1)%4+1),A[1],P,f); });
+    [['tl_aurora_',B.aurora],['tl_aurora_r',B.aurora_r]].forEach(function(A){ if(!ZTL150.all(A[0],4))return; var u=t/3, i=Math.floor(u)%4, f=u-Math.floor(u);
+      c.save(); if(A[0]==='tl_aurora_r'){ var T=ZTL150.TREE; c.beginPath(); c.rect(0,0,W,H); c.ellipse(P.dx+T[0]*s,P.dy+T[1]*s,T[2]*s,T[3]*s,0,0,Math.PI*2); c.clip('evenodd'); }      /* the reflection lies on the water, never over the World Tree */
+      ZTL150.put(c,A[0]+(i+1),A[1],P,0.85); ZTL150.put(c,A[0]+((i+1)%4+1),A[1],P,0.85*f); c.restore(); });
     // the falls: 6-frame strips at about 8 a second, each out of step
     ['fall_1','fall_2','fall_3','fall_4','fall_5','fall_6','fall_7','lava'].forEach(function(k,j){ if(!ZTL150.all('tl_'+k+'_',6))return; ZTL150.put(c,'tl_'+k+'_'+(Math.floor(t*8+j*2)%6+1),B[k],P); });
     // the sails, turning about the hub
@@ -123,8 +126,8 @@ var ZTL150={ on:true, base:null, _b:0, t0:null,
     ['hare','fox','owl'].forEach(function(k,j){ if(!ZTL150.all('tl_'+k+'_i',4))return; var per=9+j*3, ph=t%per, b=B[k], act=ZTL150.all('tl_'+k+'_a',6)&&ph>per-0.75;
       if(act){ var f=Math.min(5,Math.floor((ph-(per-0.75))*8)); var bw=k==='owl'?[b[0]-b[2]/2,b[1],b[2]*2,b[3]]:b; ZTL150.put(c,'tl_'+k+'_a'+(f+1),bw,P); } else ZTL150.put(c,'tl_'+k+'_i'+(Math.floor(t*4+j)%4+1),b,P); });
     // the birds cross the sky every 30 s; a fish leaps every 14 s; the deer steps out every 26 s
-    if(ZTL150.all('tl_birds_',6)){ var bt=t%30; if(bt<12){ var bx=-120+bt/12*(IW+240); ZTL150.put(c,'tl_birds_'+(Math.floor(t*8)%6+1),[bx,120+Math.sin(bt)*10,120,50],P); } }
-    if(ZTL150.all('tl_fish_',6)){ var ft=t%14; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=spots[Math.floor(t/14)%spots.length]; ZTL150.put(c,'tl_fish_'+(Math.min(5,Math.floor(ft*8))+1),[sp[0],sp[1],48,48],P); } }
+    if(ZTL150.LIFE.birds&&ZTL150.all(ZTL150.LIFE.birds,6)){ var bt=t%30; if(bt<12){ var bx=-120+bt/12*(IW+240); ZTL150.put(c,ZTL150.LIFE.birds+(Math.floor(t*8)%6+1),[bx,120+Math.sin(bt)*10,120,50],P); } }
+    if(ZTL150.LIFE.fish&&ZTL150.all(ZTL150.LIFE.fish,6)){ var ft=t%14; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=spots[Math.floor(t/14)%spots.length]; ZTL150.put(c,ZTL150.LIFE.fish+(Math.min(5,Math.floor(ft*8))+1),[sp[0],sp[1],48,48],P); } }
     if(ZTL150.all('tl_deer_',6)){ var dt2=t%26; if(dt2<6){ ZTL150.put(c,'tl_deer_'+(Math.min(5,Math.floor(dt2))+1),[960,800,64,64],P); } } } };
 (function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ try{ if(ZTL150.ready()){ ZTL150.draw(c,W,H); return; } }catch(e){} return d0.apply(this,arguments); }; })();
 // the Tome: the roll and a monster's body

@@ -92,7 +92,7 @@ with game(painted=False, w=900, h=600) as g:
       var W=d._pzO.filter(function(O){ return O.o.t==='wake'; }); ZS147G.use(d,W[0]); res.refused=!ZS147G.st(d).done[W[0].i];
       var K=d._pzO.filter(function(O){ return O.o.t==='sitekey'; })[0]; if(K)ZS147G.use(d,K); W.forEach(function(O){ ZS147G.use(d,O); }); res.solved=ZS147G.st(d).solved;
       // walk onto the stairs now
-      d.px=d.stairsUpTile.x*T+T/2+T*4; d._pzArm=false; ZS147G.stairs(d); res.armed=d._pzArm; d.px=d.stairsDownTile.x*T+T/2; d.py=d.stairsDownTile.y*T+T/2; ZS147G.stairs(d); res.went=!!d._pzGo;
+      d.px=d.stairsUpTile.x*T+T/2+T*4; d._pzArm=false; ZS147G.stairs(d); res.armed=d._pzArm; (d._r151w||[]).forEach(function(m){ m.hp=0; m.dead=true; }); d.monsters.forEach(function(m){ if(m._m)m._m.aggro=false; m._r151crowd=0; });      /* round 151: the wardens down first */ d.px=d.stairsDownTile.x*T+T/2; d.py=d.stairsDownTile.y*T+T/2; ZS147G.stairs(d); res.went=!!d._pzGo;
       await new Promise(function(r){ setTimeout(r,2500); }); var d2=game.scene.getScene('Dungeon'); res.floor=d2.floor; res.key=!!(d2._initData._pzKey||{}).mothlantern; res.errs=(window.__errs||[]).length; return res; })()""")
     check('Silverwood plays: 3 floors, sealed stair holds, the birch needs the lantern, waking opens, walking on the stair goes down', r.get('max') == 3 and r.get('sealedStay') and r.get('refused') and r.get('solved') and r.get('armed') and r.get('went') and r.get('floor') == 1 and r.get('key'), r)
     # ── a block onto its plate (the Sunken Courtyard) and a trap with its switch ──

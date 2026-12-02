@@ -23,7 +23,8 @@ with game(painted=True, w=1280, h=720) as g:
     r = g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.inventory=(ps.inventory||[]).concat(['short_bow','iron_sword','crossbow']); toggleModal('inventory'); ZINV.pickSlot('rHand'); var ids=[].slice.call(document.querySelectorAll('.zv-grid [data-id],.zv-grid [onclick*=\"ZINV.pick(\"]')).map(function(e){ return e.getAttribute('data-id')||(e.getAttribute('onclick').match(/'([^']+)'/)||[])[1]; }); var sl=ids.filter(Boolean).map(function(i){ return ITEMS[i]&&ITEMS[i].slot; }); toggleModal('inventory'); return {only:ZINV.only, slots:sl}; })()")
     check('clicking the ranged slot shows ranged weapons only', r['only'] == 'rHand' and r['slots'] and all(s == 'rHand' for s in r['slots']), r)
     r = g.js("(()=>{ var ps=game.scene.getScene('World').playerState, l=ps.level, x0=ps.xp; var sc={worldScene:{playerState:ps},siteId:'t149',floor:0,px:0,py:0}; var a=ZXP149.give(sc,'puzzle'), b=ZXP149.give(sc,'puzzle'), c=ZXP149.give(sc,'room'); return {a:a,b:b,c:c,need:_xpNeed(l)}; })()")
-    check('XP for the new format: the puzzle pays 8 % of the level once, the hidden room 4 %', r['a'] >= round(r['need'] * 0.08) - 1 and r['b'] == 0 and r['c'] >= round(r['need'] * 0.04) - 1, r)
+    k = g.js("ZR151.XPK[ZR151.q(game.scene.getScene('World'))]") or 1      # round 151: every XP × its realm's share
+    check('XP for the new format: the puzzle pays 8 % of the level once, the hidden room 4 % (× the realm\'s XP share, round 151)', r['a'] >= round(r['need'] * 0.08 * k) - 1 and r['b'] == 0 and r['c'] >= round(r['need'] * 0.04 * k) - 1, [r, k])
     r = g.js("({tones:ZFIRE147.TONGUES, ztp:ZTP149.on&&ZTP149.HOLD>=1})")
     check('the feast fire: no trench tongues over the orbs; the title hold is on', r['tones'] is False and r['ztp'], r)
     check('no page errors', not g.errs, g.errs[:3])

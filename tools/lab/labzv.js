@@ -1,0 +1,55 @@
+// ── LABZV: the zoom-and-comment viewer (round 151, Kris: "i need the feast hall images to be able to be zoomed into and allowed to make
+// comments at same time"). Opens any list of videos or pictures full-screen: zoom (wheel, buttons), drag to pan, play / pause, slow motion,
+// step a frame, ← → between items; beside it the item's ✓ ? ✗, its note, and pins — click "📍 Pin" then click the picture to drop a numbered
+// pin with its own comment. Everything is saved with the item's pick (notes, and pins as regions). Esc closes.
+var LABZV=window.LABZV||(function(){ var Z={ L:[], i:0, z:1, x:0, y:0, pin:false };
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
+  var P=function(k){ return LabApp.picks[k]=LabApp.picks[k]||{}; };
+  var css=document.createElement('style'); css.textContent='#labzv{position:fixed;inset:0;z-index:9999;background:#05080c;display:flex;font:13px system-ui,sans-serif;color:#dde}'+
+    '#labzv .zv-st{flex:1;position:relative;overflow:hidden;cursor:grab}#labzv .zv-st.pin{cursor:crosshair}#labzv .zv-in{position:absolute;left:0;top:0;transform-origin:0 0}#labzv .zv-in video,#labzv .zv-in img{display:block;max-width:none}'+
+    '#labzv .zv-pin{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#ff5a3a;color:#fff;font:700 12px system-ui;display:flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 6px #000;pointer-events:none}'+
+    '#labzv .zv-bar{position:absolute;left:10px;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}#labzv button{background:#1c2430;color:#dde;border:1px solid #3a4658;border-radius:6px;padding:5px 9px;cursor:pointer}#labzv button.on{background:#2a5a3a;border-color:#8fe8a0}'+
+    '#labzv .zv-side{width:360px;max-width:42vw;overflow-y:auto;background:#0d121a;border-left:1px solid #2a3446;padding:14px;box-sizing:border-box}#labzv textarea{width:100%;min-height:90px;background:#141c28;color:#eef;border:1px solid #3a4658;border-radius:6px;padding:6px;box-sizing:border-box}'+
+    '#labzv .zv-pl{display:flex;gap:6px;align-items:flex-start;margin:6px 0}#labzv .zv-pl b{flex:0 0 22px;height:22px;border-radius:50%;background:#ff5a3a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}#labzv .zv-pl input{flex:1;background:#141c28;color:#eef;border:1px solid #3a4658;border-radius:6px;padding:4px 6px}';
+  document.head.appendChild(css);
+  var el=function(){ return document.getElementById('labzv'); }, media=function(){ var o=el(); return o&&o.querySelector('.zv-in video,.zv-in img'); };
+  var dims=function(){ var m=media(); return m?{w:m.videoWidth||m.naturalWidth||960,h:m.videoHeight||m.naturalHeight||640}:{w:960,h:640}; };
+  var apply=function(){ var o=el(); if(!o)return; var inn=o.querySelector('.zv-in'), d=dims(); inn.style.width=d.w+'px'; inn.style.height=d.h+'px'; inn.style.transform='translate('+Z.x+'px,'+Z.y+'px) scale('+Z.z+')'; o.querySelector('.zv-zl').textContent=Math.round(Z.z*100)+' %'; pins(); };
+  var fit=function(){ var o=el(); if(!o)return; var st=o.querySelector('.zv-st').getBoundingClientRect(), d=dims(); Z.z=Math.min(st.width/d.w,(st.height-50)/d.h); Z.x=(st.width-d.w*Z.z)/2; Z.y=(st.height-50-d.h*Z.z)/2; apply(); };
+  var zoomAt=function(f,cx,cy){ var nz=Math.max(0.2,Math.min(12,Z.z*f)); Z.x=cx-(cx-Z.x)*nz/Z.z; Z.y=cy-(cy-Z.y)*nz/Z.z; Z.z=nz; apply(); };
+  var pins=function(){ var o=el(); if(!o)return; var it=Z.L[Z.i], R=(P(it.k).regions||[]), inn=o.querySelector('.zv-in'), d=dims(); [].forEach.call(inn.querySelectorAll('.zv-pin'),function(x){ x.remove(); });
+    R.forEach(function(r,n){ var p=document.createElement('div'); p.className='zv-pin'; p.textContent=n+1; p.style.left=(r.x*d.w)+'px'; p.style.top=(r.y*d.h)+'px'; p.style.transform='scale('+(1/Z.z)+')'; inn.appendChild(p); }); };
+  var side=function(){ var o=el(), it=Z.L[Z.i], p=P(it.k), R=p.regions||[]; var v=p.verdict;
+    o.querySelector('.zv-side').innerHTML='<div style="color:#9aa0b4;font-size:11px">'+(Z.i+1)+' / '+Z.L.length+' · ← → to move between them</div><h3 style="margin:6px 0;color:#ffe9a8">'+esc(it.title)+'</h3><p style="color:#b8c0d0;font-size:12px;line-height:1.45">'+esc(it.desc||'')+'</p>'+
+      '<div class="w4-a"><span class="wl-seg" data-k="'+it.k+'">'+[['pick','✓'],['maybe','?'],['cut','✗']].map(function(b){ return '<button class="vbtn wl-sg'+(v===b[0]?' on '+b[0]:'')+'" data-v="'+b[0]+'">'+b[1]+'</button>'; }).join('')+'</span></div>'+
+      '<div style="margin:10px 0 4px;color:#9aa0b4">Your note</div><textarea class="zv-note" placeholder="What you like / not in this one…">'+esc(p.notes||'')+'</textarea>'+
+      '<div style="margin:12px 0 4px;color:#9aa0b4">Pins '+(R.length?'':'(none yet — press 📍 Pin, then click the picture)')+'</div>'+R.map(function(r,n){ return '<div class="zv-pl"><b>'+(n+1)+'</b><input data-n="'+n+'" value="'+esc(r.note||'')+'" placeholder="Comment for pin '+(n+1)+'…"><button data-del="'+n+'" title="Remove">✕</button></div>'; }).join('')+
+      '<div style="margin-top:14px;color:#6a7488;font-size:11px">Saved as you type. Wheel or + − to zoom (at the mouse), drag to move, Space play/pause, , . step a frame, Esc to close.</div>'; };
+  var save=function(k){ try{ LabApp.persist(k); }catch(e){} };
+  var show=function(){ var o=el(), it=Z.L[Z.i]; var inn=o.querySelector('.zv-in'); inn.innerHTML=it.kind==='img'?'<img src="'+it.src+'">':'<video src="'+it.src+'" autoplay loop muted playsinline></video>'; var m=media(); var go=function(){ fit(); }; if(it.kind==='img')m.onload=go; else m.onloadedmetadata=go; setTimeout(go,60); side(); o.querySelector('.zv-play').style.display=it.kind==='img'?'none':''; };
+  Z.open=function(list,i){ Z.L=list; Z.i=i||0; if(el())el().remove(); var o=document.createElement('div'); o.id='labzv';
+    o.innerHTML='<div class="zv-st"><div class="zv-in"></div><div class="zv-bar"><button data-a="fit">Fit</button><button data-a="z1">100 %</button><button data-a="z2">200 %</button><button data-a="z4">400 %</button><button data-a="zo">−</button><button data-a="zi">+</button><span class="zv-zl" style="color:#9aa0b4;min-width:48px"></span>'+
+      '<span class="zv-play"><button data-a="pp">⏯</button><button data-a="fb">◀ frame</button><button data-a="ff">frame ▶</button><button data-a="s25">¼ speed</button><button data-a="s50">½</button><button data-a="s100">1×</button></span><button data-a="pin">📍 Pin</button><button data-a="prev">← prev</button><button data-a="next">next →</button><button data-a="close" style="margin-left:auto">✕ Close</button></div></div><div class="zv-side"></div>';
+    document.body.appendChild(o); var st=o.querySelector('.zv-st'), drag=null;
+    st.addEventListener('wheel',function(e){ e.preventDefault(); var r=st.getBoundingClientRect(); zoomAt(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top); },{passive:false});
+    st.addEventListener('mousedown',function(e){ if(e.target.closest('.zv-bar'))return; var r=st.getBoundingClientRect(); if(Z.pin){ var d=dims(), x=(e.clientX-r.left-Z.x)/Z.z/d.w, y=(e.clientY-r.top-Z.y)/Z.z/d.h; if(x<0||y<0||x>1||y>1)return; var it=Z.L[Z.i], p=P(it.k); p.regions=(p.regions||[]).concat([{x:+x.toFixed(4),y:+y.toFixed(4),t:(media()&&media().currentTime)?+media().currentTime.toFixed(2):0,note:''}]); save(it.k); side(); pins(); var ins=o.querySelectorAll('.zv-pl input'); if(ins.length)ins[ins.length-1].focus(); return; }
+      drag={x:e.clientX,y:e.clientY,ox:Z.x,oy:Z.y}; st.style.cursor='grabbing'; });
+    window.addEventListener('mousemove',Z._mm=function(e){ if(!drag)return; Z.x=drag.ox+e.clientX-drag.x; Z.y=drag.oy+e.clientY-drag.y; apply(); });
+    window.addEventListener('mouseup',Z._mu=function(){ drag=null; if(el())el().querySelector('.zv-st').style.cursor=''; });
+    o.addEventListener('click',function(e){ var b=e.target.closest('[data-a]'); if(b){ var a=b.dataset.a, m=media(), r=st.getBoundingClientRect(), cx=r.width/2, cy=(r.height-50)/2;
+        if(a==='fit')fit(); else if(a==='z1'||a==='z2'||a==='z4')zoomAt((+a.charAt(1))/Z.z,cx,cy); else if(a==='zi')zoomAt(1.25,cx,cy); else if(a==='zo')zoomAt(0.8,cx,cy);
+        else if(a==='pp'&&m&&m.play){ if(m.paused)m.play(); else m.pause(); } else if((a==='fb'||a==='ff')&&m&&m.pause){ m.pause(); m.currentTime=Math.max(0,m.currentTime+(a==='ff'?1:-1)/30); }
+        else if(/^s\d+/.test(a)&&m)m.playbackRate=(+a.slice(1))/100; else if(a==='pin'){ Z.pin=!Z.pin; b.classList.toggle('on',Z.pin); st.classList.toggle('pin',Z.pin); }
+        else if(a==='prev'||a==='next'){ Z.i=(Z.i+(a==='next'?1:Z.L.length-1))%Z.L.length; show(); } else if(a==='close')Z.close(); return; }
+      var d=e.target.closest('[data-del]'); if(d){ var it=Z.L[Z.i], p=P(it.k); p.regions.splice(+d.dataset.del,1); save(it.k); side(); pins(); }
+      var sg=e.target.closest('.wl-sg'); if(sg)setTimeout(function(){ side(); },0); });
+    o.addEventListener('input',function(e){ var it=Z.L[Z.i], p=P(it.k); if(e.target.classList.contains('zv-note')){ p.notes=e.target.value; clearTimeout(Z._t); Z._t=setTimeout(function(){ save(it.k); },500); }
+      var n=e.target.dataset&&e.target.dataset.n; if(n!==undefined&&p.regions&&p.regions[+n]){ p.regions[+n].note=e.target.value; clearTimeout(Z._t); Z._t=setTimeout(function(){ save(it.k); },500); } });
+    window.addEventListener('keydown',Z._kd=function(e){ if(!el())return; if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'){ if(e.key==='Escape')e.target.blur(); return; } var m=media();
+      if(e.key==='Escape')Z.close(); else if(e.key==='ArrowRight'){ Z.i=(Z.i+1)%Z.L.length; show(); } else if(e.key==='ArrowLeft'){ Z.i=(Z.i+Z.L.length-1)%Z.L.length; show(); }
+      else if(e.key===' '&&m&&m.play){ e.preventDefault(); if(m.paused)m.play(); else m.pause(); } else if((e.key===','||e.key==='.')&&m&&m.pause){ m.pause(); m.currentTime=Math.max(0,m.currentTime+(e.key==='.'?1:-1)/30); }
+      else if(e.key==='+'||e.key==='='){ var r=el().querySelector('.zv-st').getBoundingClientRect(); zoomAt(1.25,r.width/2,r.height/2); } else if(e.key==='-'){ var r2=el().querySelector('.zv-st').getBoundingClientRect(); zoomAt(0.8,r2.width/2,r2.height/2); } });
+    window.addEventListener('resize',Z._rs=function(){ if(el())fit(); }); show(); };
+  Z.close=function(){ var o=el(); if(o)o.remove(); window.removeEventListener('mousemove',Z._mm); window.removeEventListener('mouseup',Z._mu); window.removeEventListener('keydown',Z._kd); window.removeEventListener('resize',Z._rs); Z.pin=false;
+    Z.L.forEach(function(it){ var p=LabApp.picks[it.k]||{}; [].forEach.call(document.querySelectorAll('.wl-n[data-k="'+it.k+'"]'),function(n){ n.value=p.notes||''; }); [].forEach.call(document.querySelectorAll('.wl-seg[data-k="'+it.k+'"] .wl-sg'),function(x){ x.className='vbtn wl-sg'+(x.dataset.v===p.verdict?' on '+p.verdict:''); }); var c=document.querySelector('[data-zvpins="'+it.k+'"]'); if(c)c.textContent=(p.regions||[]).length?('📍 '+(p.regions||[]).length+' pin'+((p.regions||[]).length>1?'s':'')):''; }); };
+  return Z; })();

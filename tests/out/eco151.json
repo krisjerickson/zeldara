@@ -1,0 +1,391 @@
+{
+ "realms": [
+  {
+   "q": 1,
+   "gold": 9100,
+   "story": 4889,
+   "share": 0.54,
+   "kit": 600,
+   "shops": 3630,
+   "fund": 1500,
+   "saddle": 200,
+   "end": 0,
+   "buy": 5330,
+   "buyAll": 5330,
+   "parts": {
+    "world (one sweep)": [
+     999,
+     23.9
+    ],
+    "realm boss sites": [
+     1356,
+     27.9
+    ],
+    "side sites": [
+     2764,
+     49.1
+    ],
+    "castle isles": [
+     1401,
+     25.3
+    ],
+    "mage towers": [
+     1868,
+     33.8
+    ],
+    "bosses": [
+     110,
+     3.0
+    ],
+    "Binders (10)": [
+     600,
+     8.0
+    ]
+   },
+   "gpm": {
+    "world (one sweep)": 42,
+    "realm boss sites": 49,
+    "side sites": 56,
+    "castle isles": 55,
+    "mage towers": 55,
+    "bosses": 37,
+    "Binders (10)": 75
+   },
+   "opt": {
+    "now": {
+     "gold": 9098,
+     "story": 4887,
+     "xBuy": 1.71,
+     "xBuyStory": 0.92,
+     "xKitStory": 8.1
+    },
+    "light": {
+     "gold": 6824,
+     "story": 3666,
+     "xBuy": 1.28,
+     "xBuyStory": 0.69,
+     "xKitStory": 6.1
+    },
+    "mid": {
+     "gold": 5459,
+     "story": 2932,
+     "xBuy": 1.02,
+     "xBuyStory": 0.55,
+     "xKitStory": 4.9
+    },
+    "purse": {
+     "gold": 6374,
+     "story": 3424,
+     "xBuy": 1.2,
+     "xBuyStory": 0.64,
+     "xKitStory": 5.7
+    },
+    "ab": {
+     "gold": 4549,
+     "story": 2444,
+     "xBuy": 0.85,
+     "xBuyStory": 0.46,
+     "xKitStory": 4.1
+    }
+   },
+   "farm": {
+    "perClear": 395,
+    "min": 7.0,
+    "perHourNow": 3378,
+    "capTwice": 592
+   }
+  },
+  {
+   "q": 2,
+   "gold": 23048,
+   "story": 11630,
+   "share": 0.5,
+   "kit": 1700,
+   "shops": 10153,
+   "fund": 6000,
+   "saddle": 800,
+   "end": 0,
+   "buy": 16953,
+   "buyAll": 16953,
+   "parts": {
+    "world (one sweep)": [
+     2818,
+     23.4
+    ],
+    "realm boss sites": [
+     3364,
+     27.9
+    ],
+    "side sites": [
+     6952,
+     49.8
+    ],
+    "castle isles": [
+     3492,
+     25.3
+    ],
+    "mage towers": [
+     4656,
+     33.8
+    ],
+    "bosses": [
+     165,
+     3.0
+    ],
+    "Binders (10)": [
+     1600,
+     8.0
+    ]
+   },
+   "gpm": {
+    "world (one sweep)": 120,
+    "realm boss sites": 121,
+    "side sites": 140,
+    "castle isles": 138,
+    "mage towers": 138,
+    "bosses": 55,
+    "Binders (10)": 200
+   },
+   "opt": {
+    "now": {
+     "gold": 23047,
+     "story": 11630,
+     "xBuy": 1.36,
+     "xBuyStory": 0.69,
+     "xKitStory": 6.8
+    },
+    "light": {
+     "gold": 17285,
+     "story": 8722,
+     "xBuy": 1.02,
+     "xBuyStory": 0.51,
+     "xKitStory": 5.1
+    },
+    "mid": {
+     "gold": 13828,
+     "story": 6978,
+     "xBuy": 0.82,
+     "xBuyStory": 0.41,
+     "xKitStory": 4.1
+    },
+    "purse": {
+     "gold": 16065,
+     "story": 8107,
+     "xBuy": 0.95,
+     "xBuyStory": 0.48,
+     "xKitStory": 4.8
+    },
+    "ab": {
+     "gold": 11524,
+     "story": 5815,
+     "xBuy": 0.68,
+     "xBuyStory": 0.34,
+     "xKitStory": 3.4
+    }
+   },
+   "farm": {
+    "perClear": 993,
+    "min": 7.1,
+    "perHourNow": 8376,
+    "capTwice": 1490
+   }
+  },
+  {
+   "q": 3,
+   "gold": 56160,
+   "story": 23554,
+   "share": 0.42,
+   "kit": 2600,
+   "shops": 15510,
+   "fund": 7000,
+   "saddle": 1500,
+   "end": 0,
+   "buy": 24010,
+   "buyAll": 24010,
+   "parts": {
+    "world (one sweep)": [
+     6180,
+     25.9
+    ],
+    "realm boss sites": [
+     8093,
+     38.0
+    ],
+    "side sites": [
+     18074,
+     77.3
+    ],
+    "castle isles": [
+     8725,
+     37.7
+    ],
+    "mage towers": [
+     11633,
+     50.2
+    ],
+    "bosses": [
+     255,
+     3.0
+    ],
+    "Binders (10)": [
+     3200,
+     8.0
+    ]
+   },
+   "gpm": {
+    "world (one sweep)": 239,
+    "realm boss sites": 213,
+    "side sites": 234,
+    "castle isles": 231,
+    "mage towers": 232,
+    "bosses": 85,
+    "Binders (10)": 400
+   },
+   "opt": {
+    "now": {
+     "gold": 56160,
+     "story": 23554,
+     "xBuy": 2.34,
+     "xBuyStory": 0.98,
+     "xKitStory": 9.1
+    },
+    "light": {
+     "gold": 42120,
+     "story": 17666,
+     "xBuy": 1.75,
+     "xBuyStory": 0.74,
+     "xKitStory": 6.8
+    },
+    "mid": {
+     "gold": 33696,
+     "story": 14133,
+     "xBuy": 1.4,
+     "xBuyStory": 0.59,
+     "xKitStory": 5.4
+    },
+    "purse": {
+     "gold": 38829,
+     "story": 16286,
+     "xBuy": 1.62,
+     "xBuyStory": 0.68,
+     "xKitStory": 6.3
+    },
+    "ab": {
+     "gold": 28080,
+     "story": 11777,
+     "xBuy": 1.17,
+     "xBuyStory": 0.49,
+     "xKitStory": 4.5
+    }
+   },
+   "farm": {
+    "perClear": 2582,
+    "min": 11.0,
+    "perHourNow": 14029,
+    "capTwice": 3873
+   }
+  },
+  {
+   "q": 4,
+   "gold": 96910,
+   "story": 51068,
+   "share": 0.53,
+   "kit": 5000,
+   "shops": 22985,
+   "fund": 14000,
+   "saddle": 3000,
+   "end": 19000,
+   "buy": 39985,
+   "buyAll": 58985,
+   "parts": {
+    "world (one sweep)": [
+     9080,
+     23.9
+    ],
+    "realm boss sites": [
+     13445,
+     38.0
+    ],
+    "side sites": [
+     30478,
+     79.0
+    ],
+    "castle isles": [
+     14514,
+     37.7
+    ],
+    "mage towers": [
+     19352,
+     50.2
+    ],
+    "bosses": [
+     4440,
+     18.0
+    ],
+    "Binders (10)": [
+     5600,
+     8.0
+    ]
+   },
+   "gpm": {
+    "world (one sweep)": 380,
+    "realm boss sites": 354,
+    "side sites": 386,
+    "castle isles": 385,
+    "mage towers": 385,
+    "bosses": 247,
+    "Binders (10)": 700
+   },
+   "opt": {
+    "now": {
+     "gold": 96909,
+     "story": 51068,
+     "xBuy": 1.64,
+     "xBuyStory": 0.87,
+     "xKitStory": 10.2
+    },
+    "light": {
+     "gold": 72682,
+     "story": 38301,
+     "xBuy": 1.23,
+     "xBuyStory": 0.65,
+     "xKitStory": 7.7
+    },
+    "mid": {
+     "gold": 58145,
+     "story": 30641,
+     "xBuy": 0.99,
+     "xBuyStory": 0.52,
+     "xKitStory": 6.1
+    },
+    "purse": {
+     "gold": 68494,
+     "story": 36094,
+     "xBuy": 1.16,
+     "xBuyStory": 0.61,
+     "xKitStory": 7.2
+    },
+    "ab": {
+     "gold": 48454,
+     "story": 25534,
+     "xBuy": 0.82,
+     "xBuyStory": 0.43,
+     "xKitStory": 5.1
+    }
+   },
+   "farm": {
+    "perClear": 4354,
+    "min": 11.3,
+    "perHourNow": 23148,
+    "capTwice": 6531
+   }
+  }
+ ],
+ "opts": [
+  "now",
+  "light",
+  "mid",
+  "purse",
+  "ab"
+ ]
+}
