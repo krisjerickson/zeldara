@@ -4,6 +4,9 @@ painted sheets (sprites/incoming/sc_tl153_<animal>.png: a 4 × 4 grid — rows 1
 the animal was asked to stay the same size in the same place. A small shift (at most 12 px, no scaling) lines each frame's lower body up with
 the resting frame, taking out the painter's drift. Every frame is cropped to one shared box, so the feet sit on the same line.
 Writes assets/title/t155/<animal>_<a|b>.webp (8 frames in a row) and beasts.json (cell size, foot line, the resting frame).
+Round 156: a third movement, when its sheet is in (sc_tl156_<animal>.png, a 4 × 2 grid c1…c8): scaled so its first frame's body is the
+resting frame's height, its feet put on the same line under the same centre, then lined up like the others → <animal>_c.webp, and
+beasts.json marks the animal "c": true (the game then plays it instead of its "glance").
     python3 tools/title/title155_beasts.py <folder with sc_tl153_*.png> assets/title/t155"""
 import sys, os, json, numpy as np, cv2
 from PIL import Image
@@ -41,15 +44,27 @@ for k in ('hare', 'fox', 'owl'):
     A = np.zeros(ref.shape[:2], bool)
     for fr in S.values(): A |= fr[..., 3] > 20
     ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 4), min(ref.shape[1], xs.max() + 5), max(0, ys.min() - 4), min(ref.shape[0], ys.max() + 3)
+    # round 156: the third movement, scaled and placed onto the resting frame's cell
+    cp = os.path.join(SRC, 'sc_tl156_%s.png' % k); hasc = os.path.exists(cp)
+    if hasc:
+        ci = np.asarray(Image.open(cp).convert('RGBA')); h2, w2 = ci.shape[:2]; c_h, c_w = h2 // 2, w2 // 4
+        C = [settle(ci[r * c_h:(r + 1) * c_h, c * c_w:(c + 1) * c_w]) for r in range(2) for c in range(4)]
+        def body(fr):
+            yy, xx = np.nonzero(fr[..., 3] > 60); return yy.min(), yy.max(), xx[yy > yy.max() - 12].mean()
+        r0, r1, rfx = body(ref); q0, q1, qfx = body(C[0]); sc = (r1 - r0) / max(1, q1 - q0)
+        for i, fr in enumerate(C):
+            im2 = Image.fromarray(np.ascontiguousarray(fr)); im2 = im2.resize((max(1, int(fr.shape[1] * sc)), max(1, int(fr.shape[0] * sc))), Image.LANCZOS)
+            cv = Image.new('RGBA', (ref.shape[1], ref.shape[0])); cv.paste(im2, (int(round(rfx - qfx * sc)), int(round(r1 - q1 * sc))), im2)
+            a2 = np.asarray(cv).copy(); dx, dy = shift(ref, a2); S['c' + str(i + 1)] = np.roll(np.roll(a2, dy, 0), dx, 1); print(k, 'c%d' % (i + 1), 'scale %.2f shift' % sc, dx, dy)
     rs = S[REST[k]][..., 3] > 60; ry, rx = np.nonzero(rs)
     CW, CH = x1 - x0, y1 - y0
-    for m in 'ab':
+    for m in ('abc' if hasc else 'ab'):
         strip = Image.new('RGBA', (CW * 8, CH))
         for i in range(1, 9): strip.paste(Image.fromarray(np.ascontiguousarray(S[m + str(i)][y0:y1, x0:x1])), ((i - 1) * CW, 0))
         strip.save(os.path.join(OUT, '%s_%s.webp' % (k, m)), quality=90)
     # the resting frame's own body: its height and the centre of its feet (the game sizes and places the animal by these)
     foot = int(ry.max() - y0); top = int(ry.min() - y0); fx = float(rx[ry > ry.max() - 12].mean() - x0)
-    meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k]}
+    meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k], 'c': hasc}
 # the birds: one 12-frame flight loop on a 4 × 3 sheet, the flock in the same place in every cell
 im = np.asarray(Image.open(os.path.join(SRC, 'sc_tl153_birds.png')).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
 B = [im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] for r in range(3) for c in range(4)]

@@ -10,8 +10,8 @@ Set-Location (Join-Path $PSScriptRoot '..\..')
 $in = 'sprites\frames_pilot\in'; $out = 'sprites\frames_pilot\out'; New-Item -ItemType Directory -Force -Path $out | Out-Null
 $ids = (Get-Content "$in\pilot.json" | ConvertFrom-Json); if ($Only) { $ids = $Only.Split(',') }
 $MOVES = @{
-  idle = 'The character breathes slowly while standing still: a gentle rise and fall of the chest and shoulders, a small blink, hair and cloth stirring slightly. The character stays exactly the same size and in exactly the same place; the camera is locked and does not move or zoom. Keep the flat green background exactly as it is, no shadows on it, no other objects.';
-  walk = 'The character walks in place facing the viewer, one full smooth walk cycle repeating: legs stepping, arms swinging gently, the head bobbing slightly. The character does not move across the frame, stays exactly the same size and in the same place; the camera is locked. Keep the flat green background exactly as it is, no shadows, no other objects.' }
+  idle = 'The character breathes slowly while standing still: a gentle rise and fall of the chest and shoulders, a small blink, hair and cloth stirring slightly. The character stays exactly the same size and in exactly the same place; the camera is locked and does not move or zoom. Keep the flat plain background exactly as it is, the same colour everywhere, no shadows on it, no other objects.';
+  walk = 'The character walks in place facing the viewer, one full smooth walk cycle repeating: legs stepping, arms swinging gently, the head bobbing slightly. The character does not move across the frame, stays exactly the same size and in the same place; the camera is locked. Keep the flat plain background exactly as it is, the same colour everywhere, no shadows, no other objects.' }
 $LUDO = @{ idle = 'idle breathing, standing still, subtle sway, loop'; walk = 'walk cycle in place facing the viewer, loop' }
 if ($Service -eq 'gemini') { $envName = 'GEMINI_API_KEY'; $ask = 'Paste your Gemini API key (it stays in this window only)' } else { $envName = 'LUDO_API_KEY'; $ask = 'Paste your Ludo.ai API key (it stays in this window only)' }
 $key = [Environment]::GetEnvironmentVariable($envName); if ($NewKey -or -not $key) { $key = (Read-Host $ask).Trim(); if (-not $key) { Write-Host 'No key given - stopping.'; exit 1 }; [Environment]::SetEnvironmentVariable($envName, $key, 'Process') }
@@ -21,7 +21,7 @@ foreach ($id in $ids) { foreach ($mv in 'idle','walk') {
   Write-Host "asking $Service for $id / $mv ..." -ForegroundColor Cyan
   try {
     if ($Service -eq 'gemini') {
-      $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path "$in\${id}_green.png")))
+      $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path "$in\${id}_key.png")))
       $body = @{ model = 'gemini-omni-1.2-flash'; input = @(@{ type = 'image'; mime_type = 'image/png'; data = $b64 }, @{ type = 'text'; text = $MOVES[$mv] }); response_format = @{ type = 'video'; duration = '4s'; resolution = '720p'; aspect_ratio = '16:9' } } | ConvertTo-Json -Depth 6
       $r = Invoke-RestMethod -Method Post -Uri 'https://generativelanguage.googleapis.com/v1beta/interactions' -Headers @{ 'x-goog-api-key' = $key } -ContentType 'application/json' -Body $body -TimeoutSec 900
       $vid = $null; foreach ($s in $r.steps) { if ($s.type -eq 'model_output') { foreach ($c in $s.content) { if ($c.type -eq 'video') { $vid = $c.data } } } }

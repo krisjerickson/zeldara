@@ -4,7 +4,7 @@ var game=new Phaser.Game(ZENG.config({
   backgroundColor:'#0a0a0a',
   scene:[TitleScene,BootScene,WorldScene,BuildingScene,DungeonScene,IslandScene,SkyScene,VolcanoMazeScene,VolcanoBulletHellScene,VolcanoPuzzleScene,VolcanoEscapeScene,VolcanoBossRushScene].concat(typeof FeastHallScene!=='undefined'?[FeastHallScene]:[]),
   scale:{mode:Phaser.Scale.RESIZE,parent:document.getElementById('phaser-root'),width:'100%',height:'100%'},
-  render:{antialias:false},
+  render:{antialias:false, maxLights:16},      /* round 156: room for the dungeon's light sources (Phaser's default is the 10 nearest the camera) */
 }));
 if(typeof ZENG!=='undefined'&&ZENG.fixFilter){ if(game.renderer)ZENG.fixFilter(game); else game.events.once(Phaser.Core.Events.READY,function(){ ZENG.fixFilter(game); }); }      /* round 155: Phaser 4's filter change re-uploaded emptied canvases */
 if(typeof ZAtlas!=='undefined')ZAtlas.start(game);   // painted sprites: the sweeper that dresses anything still wearing a pixel sprite (04f)

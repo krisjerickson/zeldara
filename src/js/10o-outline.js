@@ -24,6 +24,7 @@ var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
   _front:function(scene,cont,b){ var d0=cont.depth, L=scene.children.list, out=[];
     for(var i=0;i<L.length;i++){ var o=L[i]; if(o===cont||o.depth<=d0||!o.visible||o.alpha<0.35||!o._zcv||o.blendMode!==0||(o.scrollFactorX!==undefined&&o.scrollFactorX!==1))continue;
       if(o.cameraFilter&&scene.cameras&&(o.cameraFilter&scene.cameras.main.id))continue;
+      if(ZENG.v4&&o.texture&&/^dngdark/.test(o.texture.key))continue;      /* round 156: on Phaser 4 the ring is not cut to shape, so the room's darkness must not count as standing in front */
       var dw=o.displayWidth, dh=o.displayHeight, ox=o.x-o.originX*dw, oy=o.y-o.originY*dh; if(ox+dw<b.x||ox>b.r||oy+dh<b.y||oy>b.bt)continue; out.push(o); }
     if(ZOL.mons)ZOL._monFront(scene,cont,b,d0,out);
     return out; },

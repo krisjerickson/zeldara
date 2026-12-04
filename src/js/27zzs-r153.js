@@ -32,7 +32,7 @@ var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true,
     var Mi=ZT153.mill; if(Mi&&Mi.bg&&Mi.sa&&Mi.j){ var j=Mi.j; c.drawImage(Mi.bg,dx+j.x*s,dy+j.y*s,Mi.bg.width*s,Mi.bg.height*s); c.save(); c.translate(dx+j.hx*s,dy+j.hy*s); c.rotate(-(t%12)/12*Math.PI*2); c.drawImage(Mi.sa,(j.x-j.hx)*s,(j.y-j.hy)*s,Mi.sa.width*s,Mi.sa.height*s); c.restore(); }
     ZT153.more(c,dx,dy,s,t);
     // the fish (Kris: "the only OK thing")
-    if(ZT153.fish&&typeof ZTL150!=='undefined'&&ZTL150.all&&ZTL150.all('tl_fish2_',6)){ var ft=(t+5)%12; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=spots[Math.floor((t+5)/12)%spots.length], fid='tl_fish2_'+(Math.min(5,Math.floor(ft*8))+1), k2=36/(ZTL150.H('tl_fish2_3')||36); ZTL150.at(c,fid,dx+sp[0]*s,dy+sp[1]*s,ZTL150.H(fid)*k2*s,false); } } } };
+    if(ZT153.fish&&typeof ZTL150!=='undefined'&&ZTL150.all&&ZTL150.all('tl_fish2_',6)){ var ft=(t+5)%12, fq=ZT153.leap?ZT153.leap(t):null; if(fq)ft=fq.u; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=fq?spots[fq.k%spots.length]:spots[Math.floor((t+5)/12)%spots.length], fid='tl_fish2_'+(Math.min(5,Math.floor(ft*8))+1), k2=36/(ZTL150.H('tl_fish2_3')||36); ZTL150.at(c,fid,dx+sp[0]*s,dy+sp[1]*s,ZTL150.H(fid)*k2*s,false); } } } };
 // round 154 (Kris on take 3: "we now have none of the fox, hare, or owl moving. can we request an image with them removed and then add in loops
 // with them moving? … the runes on the rune-stones should also be glowing, as well as the runes on the world tree. also great if we can add an
 // exploding ember for the volcano"):
@@ -50,7 +50,7 @@ ZT153.more=function(c,dx,dy,s,t){ var G=ZT153.glowI;
   if(ZT153.EMBER&&J&&J.mouth)ZT153.ember(c,dx,dy,s,t,J.mouth);
   ZT153.beasts(c,dx,dy,s,t); };
 // the volcano's burst: all of it worked out from the time alone, so a recording is the same every time
-ZT153.ember=function(c,dx,dy,s,t,M){ var P=8, k=Math.floor(t/P), u=t-k*P; if(u>2.6)return; var mx=dx+M[0]*s, my=dy+M[1]*s;
+ZT153.ember=function(c,dx,dy,s,t,M){ var P=8, k=Math.floor(t/P), u=t-k*P; if(ZT153.burst){ var Bq=ZT153.burst(t); if(!Bq)return; k=Bq.k; u=Bq.u; }      /* round 156: the bursts at their own times (ZT156) */ if(u>2.6)return; var mx=dx+M[0]*s, my=dy+M[1]*s;
   var rnd=function(i){ var x=Math.sin((k*97+i)*12.9898)*43758.5453; return x-Math.floor(x); };
   c.save(); c.globalCompositeOperation='lighter';
   if(u<0.6){ var fa=(u<0.12?u/0.12:1-(u-0.12)/0.48), r=26*s*(1+u); var g=c.createRadialGradient(mx,my,0,mx,my,r); g.addColorStop(0,'rgba(255,230,150,'+(0.75*fa)+')'); g.addColorStop(0.4,'rgba(255,140,40,'+(0.45*fa)+')'); g.addColorStop(1,'rgba(255,80,20,0)'); c.fillStyle=g; c.beginPath(); c.arc(mx,my,r,0,Math.PI*2); c.fill(); }
@@ -78,12 +78,14 @@ ZT153.beasts=function(c,dx,dy,s,t){ if(typeof ZTL150_BOX==='undefined')return; v
     if(P[k])c.drawImage(P[k],dx+X*s,dy+Y*s,w*s,h*s);
     // which frame: the rest, or a movement there and back (2 s), every per seconds, the two movements in turn
     var A=ZT153.ANIM[k], u=(t+A.ph)%A.per, mv=Math.floor((t+A.ph)/A.per)%2?'b':'a', rest=M.rest, fr=rest, fr2=null, fa=0;
-    if(u<2){ var st=A.start[mv], q=(u<1?u:2-u)*7.999, d=st===1?1:-1, i0=Math.floor(q), i1=Math.min(7,i0+1); fr=mv+(st+d*i0); fr2=mv+(st+d*i1); fa=q-i0; }
+    if(ZT153.pose){ var Po=ZT153.pose(k,t,M,Q); fr=Po.fr; fr2=Po.fr2; fa=Po.fa; }      /* round 156: each animal on its own timetable (ZT156) */
+    else if(u<2){ var st=A.start[mv], q=(u<1?u:2-u)*7.999, d=st===1?1:-1, i0=Math.floor(q), i1=Math.min(7,i0+1); fr=mv+(st+d*i0); fr2=mv+(st+d*i1); fa=q-i0; }
     var kk=b[3]/(M.foot-M.top), cw=M.cw*kk*s, ch=M.ch*kk*s, x0=dx+(b[0]+b[2]/2)*s-M.fx*kk*s, y0=dy+(b[1]+b[3])*s-M.foot*kk*s;
     var cell=function(f,al){ var S=Q.im[k+'_'+f[0]], i=+f.slice(1)-1; c.save(); c.globalAlpha*=al; c.drawImage(S,i*M.cw,0,M.cw,M.ch,x0,y0,cw,ch); c.restore(); };
     cell(fr,1); if(fr2&&fr2!==fr&&fa>0.02)cell(fr2,fa); });
   // the birds: a crossing every 24 s
-  var BJ=Q.j.birds, BI=Q.im.birds; if(BJ&&BI){ var bt=(t+14)%24; if(bt<11){ var bx=-260+bt/11*(1536+520), by=120+Math.sin(bt*0.9)*14, f=Math.floor(t*10)%12, kb=70/BJ.ch;
+  var BJ=Q.j.birds, BI=Q.im.birds; if(BJ&&BI&&ZT153.birds){ ZT153.birds(c,dx,dy,s,t,BJ,BI); BJ=null; }      /* round 156: the flocks at their own times (ZT156) */
+  if(BJ&&BI){ var bt=(t+14)%24; if(bt<11){ var bx=-260+bt/11*(1536+520), by=120+Math.sin(bt*0.9)*14, f=Math.floor(t*10)%12, kb=70/BJ.ch;
       c.drawImage(BI,f*BJ.cw,0,BJ.cw,BJ.ch,dx+bx*s,dy+by*s,BJ.cw*kb*s,BJ.ch*kb*s); } } };
 (function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ if(ZT153.on&&ZT146.img){ ZT153.load(); try{ ZT153.draw(c,W,H,(typeof ZT153.clock==='function'?ZT153.clock():performance.now()/1000)); return; }catch(e){} } return d0.apply(this,arguments); }; })();
 if(typeof ZTL150!=='undefined')ZTL150.on=false;      /* take 2 retired */
