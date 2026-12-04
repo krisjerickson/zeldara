@@ -1,0 +1,74 @@
+{
+ "tome": {
+  "cats": {
+   "monster": 329,
+   "mount": 11,
+   "familiar": 4,
+   "spell": 17,
+   "skill": 12,
+   "item": 401,
+   "place": 203,
+   "character": 187,
+   "quest": 23,
+   "elements": 0,
+   "forge": 0,
+   "paths": 0,
+   "arms": 0,
+   "fits": 0,
+   "trophy": 80,
+   "book": 0,
+   "relic": 50
+  },
+  "bad": [],
+  "stale": [],
+  "secret": [],
+  "nopic": [],
+  "noword": []
+ },
+ "overlap": {
+  "n": 5,
+  "hits": []
+ },
+ "floorLoadingCard": 0,
+ "portraits": {
+  "talks": [
+   "Old Grimmar",
+   "Hildr of the Long Barrow",
+   "Ulfrun the Tide-Singer",
+   "Eldis Emberheart",
+   "Asa, the weaver of Fernby",
+   "A bound spirit",
+   "Sólveig the Glasswright",
+   "Mira the Mechanic"
+  ],
+  "drawn": 0,
+  "code": [],
+  "miss": []
+ },
+ "dom": [],
+ "has": {},
+ "chf": [],
+ "msg": [
+  [
+   "notif",
+   "⚜ This floor's Keeper carries the moth-lantern. Find it — it does not walk alone."
+  ],
+  [
+   "notif",
+   "⚜ This floor's Keeper carries the cabinet's key. Find it — it does not walk alone."
+  ],
+  [
+   "notif",
+   "A test notice to see where it lands"
+  ]
+ ],
+ "zrg": {
+  "txt": {
+   "in words": 1
+  },
+  "cv": {},
+  "hid": {}
+ },
+ "zemo": 473,
+ "repeats": {}
+}

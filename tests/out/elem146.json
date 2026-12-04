@@ -1,0 +1,326 @@
+{
+ "sites": {
+  "silverwood": [
+   38,
+   60
+  ],
+  "sunken_courtyard": [
+   35,
+   53
+  ],
+  "elven_library": [
+   43,
+   59
+  ],
+  "hyrule_keep": [
+   38,
+   57
+  ],
+  "mushroom_forest": [
+   39,
+   57
+  ],
+  "frost_cathedral": [
+   36,
+   57
+  ],
+  "lake_ring": [
+   36,
+   59
+  ],
+  "moonglass": [
+   52,
+   72
+  ],
+  "crystal_grotto": [
+   38,
+   57
+  ],
+  "root_hollow": [
+   30,
+   51
+  ],
+  "observatory": [
+   34,
+   56
+  ],
+  "bone_pit": [
+   38,
+   57
+  ],
+  "sky_cloister": [
+   34,
+   50
+  ],
+  "rivendell": [
+   46,
+   46
+  ],
+  "pillared_hall": [
+   37,
+   55
+  ],
+  "dawn_sanctum": [
+   35,
+   76
+  ],
+  "lava_archipelago": [
+   38,
+   57
+  ],
+  "reflecting_hall": [
+   36,
+   52
+  ],
+  "boulder_field": [
+   36,
+   63
+  ],
+  "spiral_chasm": [
+   47,
+   48
+  ]
+ },
+ "camps": {
+  "goblin_fire": [
+   50,
+   52
+  ],
+  "bandit_stash": [
+   41,
+   63
+  ],
+  "fairy_spring": [
+   43,
+   44
+  ],
+  "wild_beehive": [
+   34,
+   52
+  ],
+  "stolen_picnic": [
+   32,
+   51
+  ],
+  "scarecrow_field": [
+   34,
+   58
+  ],
+  "overturned_cart": [
+   36,
+   55
+  ],
+  "rune_circle": [
+   42,
+   61
+  ],
+  "shepherd_hut": [
+   33,
+   53
+  ],
+  "fairy_ring": [
+   33,
+   58
+  ],
+  "hunter_camp": [
+   35,
+   53
+  ],
+  "mill_sacks": [
+   37,
+   57
+  ],
+  "meadow_shrine": [
+   38,
+   55
+  ],
+  "roc_nest": [
+   39,
+   56
+  ],
+  "moon_stone": [
+   36,
+   37
+  ],
+  "fisher_fire": [
+   43,
+   61
+  ],
+  "sunken_chest": [
+   41,
+   60
+  ],
+  "lily_spring": [
+   42,
+   58
+  ],
+  "frog_feast": [
+   42,
+   59
+  ],
+  "smuggler_raft": [
+   42,
+   60
+  ],
+  "witch_cauldron": [
+   44,
+   62
+  ],
+  "glowcap_grove": [
+   36,
+   56
+  ],
+  "heron_nest": [
+   43,
+   58
+  ],
+  "drowned_shrine": [
+   41,
+   60
+  ],
+  "leech_hollow": [
+   40,
+   60
+  ],
+  "reed_hut": [
+   35,
+   55
+  ],
+  "moon_pool": [
+   43,
+   62
+  ],
+  "eel_rack": [
+   43,
+   59
+  ],
+  "lantern_barge": [
+   30,
+   54
+  ],
+  "croc_den": [
+   44,
+   62
+  ],
+  "miner_fire": [
+   45,
+   46
+  ],
+  "dwarf_strongbox": [
+   37,
+   58
+  ],
+  "mountain_spring": [
+   37,
+   55
+  ],
+  "goat_camp": [
+   36,
+   53
+  ],
+  "crystal_cluster": [
+   37,
+   56
+  ],
+  "old_forge": [
+   45,
+   47
+  ],
+  "eagle_eyrie": [
+   40,
+   56
+  ],
+  "star_obelisk": [
+   40,
+   62
+  ],
+  "supply_mule": [
+   35,
+   53
+  ],
+  "hermit_shrine": [
+   40,
+   59
+  ],
+  "frozen_spring": [
+   39,
+   58
+  ],
+  "ore_cart": [
+   45,
+   47
+  ],
+  "yeti_feast": [
+   38,
+   56
+  ],
+  "harp_stones": [
+   40,
+   60
+  ],
+  "trapper_rack": [
+   38,
+   56
+  ],
+  "cultist_bonfire": [
+   40,
+   60
+  ],
+  "obsidian_coffer": [
+   39,
+   60
+  ],
+  "ember_spring": [
+   49,
+   50
+  ],
+  "salamander_nest": [
+   40,
+   56
+  ],
+  "war_camp": [
+   42,
+   57
+  ],
+  "forge_anvil": [
+   40,
+   56
+  ],
+  "sulfur_cauldron": [
+   41,
+   59
+  ],
+  "bone_hoard": [
+   39,
+   65
+  ],
+  "magma_shrine": [
+   41,
+   56
+  ],
+  "ash_garden": [
+   52,
+   53
+  ],
+  "lava_lamp_well": [
+   49,
+   50
+  ],
+  "supply_wagon": [
+   31,
+   64
+  ],
+  "chained_totem": [
+   42,
+   59
+  ],
+  "brimstone_brazier": [
+   47,
+   48
+  ],
+  "phoenix_roost": [
+   47,
+   47
+  ]
+ }
+}

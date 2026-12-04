@@ -1,0 +1,2906 @@
+[
+ {
+  "id": "s1_tower",
+  "name": "Silverwood Palace",
+  "sec": 1,
+  "type": "tower",
+  "design": "silverwood",
+  "boss": true,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.772,
+    "reach": 1515,
+    "short": 42,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 16,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 39,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 9,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 37,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 22,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 1
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.759,
+    "reach": 1471,
+    "short": 69,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 5,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 37,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 27,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 13,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      29
+     ],
+     "chest": true,
+     "secret": {
+      "x": 21,
+      "y": 33,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.783,
+    "reach": 1531,
+    "short": 56,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 17,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 14,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 25,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      31
+     ],
+     "chest": true,
+     "secret": {
+      "x": 17,
+      "y": 8,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "s1_dungeon",
+  "name": "Sunken Courtyard",
+  "sec": 1,
+  "type": "dungeon",
+  "design": "sunken_courtyard",
+  "boss": true,
+  "floors": [
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.67,
+    "reach": 2741,
+    "short": 72,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 8,
+       "y": 14,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 67,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 10,
+       "y": 49,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 25,
+       "y": 15,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 27,
+       "y": 15,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 17,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 26,
+      "y": 9,
+      "lock": "plate"
+     },
+     "rooms": 1
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.682,
+    "reach": 2787,
+    "short": 96,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 64,
+       "y": 41,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 4,
+       "y": 17,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 62,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 60,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 56,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      26
+     ],
+     "chest": true,
+     "secret": {
+      "x": 58,
+      "y": 41,
+      "lock": "plate"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.704,
+    "reach": 2879,
+    "short": 88,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 22,
+       "y": 4,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 68,
+       "y": 41,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 36,
+       "y": 46,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      31
+     ],
+     "chest": true,
+     "secret": {
+      "x": 11,
+      "y": 26,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "s1_b_elven_library",
+  "name": "The Leafbound Library",
+  "sec": 1,
+  "type": "tower",
+  "design": "elven_library",
+  "boss": false,
+  "floors": [
+   {
+    "w": 50,
+    "h": 42,
+    "open": 0.77,
+    "reach": 1562,
+    "short": 38,
+    "exitReach": true,
+    "pz": {
+     "main": "verse",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "verse",
+       "x": 9,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 17,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 26,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 35,
+       "y": 31,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      30
+     ],
+     "chest": true,
+     "secret": {
+      "x": 7,
+      "y": 32,
+      "lock": "main"
+     },
+     "rooms": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "s1_b_hyrule_keep",
+  "name": "The Pale Keep",
+  "sec": 1,
+  "type": "tower",
+  "design": "hyrule_keep",
+  "boss": false,
+  "floors": [
+   {
+    "w": 48,
+    "h": 39,
+    "open": 0.745,
+    "reach": 1370,
+    "short": 70,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 44,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 3,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "gate",
+       "x": 5,
+       "y": 25,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "winch",
+       "x": 5,
+       "y": 23,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "gate",
+       "x": 10,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "winch",
+       "x": 13,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 8,
+       "y": 26,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      18
+     ],
+     "chest": true,
+     "secret": {
+      "x": 43,
+      "y": 32,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s1_b_mushroom_forest",
+  "name": "The Toadstool Deep",
+  "sec": 1,
+  "type": "dungeon",
+  "design": "mushroom_forest",
+  "boss": false,
+  "floors": [
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.67,
+    "reach": 1988,
+    "short": 43,
+    "exitReach": true,
+    "pz": {
+     "main": "order",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 3,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 37,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 39,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 41,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 24,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 45,
+      "y": 4,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2_tower",
+  "name": "Rimehall",
+  "sec": 2,
+  "type": "tower",
+  "design": "frost_cathedral",
+  "boss": true,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.762,
+    "reach": 1489,
+    "short": 49,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 44,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 12,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 31,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 4,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 44,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 7,
+       "y": 31,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 33,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 1
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.758,
+    "reach": 1486,
+    "short": 63,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 12,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 4,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 18,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 22,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      27
+     ],
+     "chest": true,
+     "secret": {
+      "x": 23,
+      "y": 33,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.766,
+    "reach": 1503,
+    "short": 49,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 17,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 35,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 18,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      29
+     ],
+     "chest": true,
+     "secret": {
+      "x": 38,
+      "y": 8,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2_dungeon",
+  "name": "The Ringmere",
+  "sec": 2,
+  "type": "dungeon",
+  "design": "lake_ring",
+  "boss": true,
+  "floors": [
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.648,
+    "reach": 2643,
+    "short": 66,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 66,
+       "y": 16,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 25,
+       "y": 4,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 48,
+       "y": 49,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 46,
+       "y": 49,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 12,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 55,
+      "y": 43,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.649,
+    "reach": 2653,
+    "short": 87,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 39,
+       "y": 51,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 68,
+       "y": 20,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 36,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 38,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 46,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 33,
+      "y": 9,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.661,
+    "reach": 2703,
+    "short": 83,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 22,
+       "y": 4,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 19,
+       "y": 49,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 30,
+       "y": 44,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      27
+     ],
+     "chest": true,
+     "secret": {
+      "x": 57,
+      "y": 14,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2_b_moonglass",
+  "name": "Moonglass Spire",
+  "sec": 2,
+  "type": "tower",
+  "design": "moonglass",
+  "boss": false,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.771,
+    "reach": 1499,
+    "short": 37,
+    "exitReach": true,
+    "pz": {
+     "main": "pick",
+     "need": 4,
+     "seal": false,
+     "objs": [
+      {
+       "t": "pick",
+       "x": 9,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 17,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 6,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 30,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 36,
+       "y": 31,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 15,
+      "y": 32,
+      "lock": "main"
+     },
+     "rooms": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2_b_crystal_grotto",
+  "name": "Glimmerdeep",
+  "sec": 2,
+  "type": "dungeon",
+  "design": "crystal_grotto",
+  "boss": false,
+  "floors": [
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.647,
+    "reach": 1889,
+    "short": 47,
+    "exitReach": true,
+    "pz": {
+     "main": "tune",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "tune",
+       "x": 56,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 11,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 9,
+       "y": 4,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 19,
+       "y": 34,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 41,
+      "y": 37,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s2_b_root_hollow",
+  "name": "Root Hollow",
+  "sec": 2,
+  "type": "dungeon",
+  "design": "root_hollow",
+  "boss": false,
+  "floors": [
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.666,
+    "reach": 1949,
+    "short": 55,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 3,
+       "y": 23,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 55,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 6,
+       "y": 35,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 42,
+       "y": 42,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 13,
+       "y": 42,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 51,
+      "y": 21,
+      "lock": "main"
+     },
+     "rooms": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "s3_tower",
+  "name": "Starlit Observatory",
+  "sec": 3,
+  "type": "tower",
+  "design": "observatory",
+  "boss": true,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.77,
+    "reach": 1498,
+    "short": 42,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 17,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 29,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 11,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 23,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 38,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 14,
+      "y": 33,
+      "lock": "cab"
+     },
+     "rooms": 3
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.764,
+    "reach": 1505,
+    "short": 57,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 10,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 2,
+       "y": 27,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 22,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 8,
+       "y": 23,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 19,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      23
+     ],
+     "chest": true,
+     "secret": {
+      "x": 7,
+      "y": 15,
+      "lock": "cab"
+     },
+     "rooms": 3
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.772,
+    "reach": 1502,
+    "short": 56,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 30,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 20,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 23,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 2,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 30,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 5,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 3
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.773,
+    "reach": 1511,
+    "short": 56,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 17,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 2,
+       "y": 18,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 13,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 25,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      25
+     ],
+     "chest": true,
+     "secret": {
+      "x": 35,
+      "y": 33,
+      "lock": "main"
+     },
+     "rooms": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "s3_dungeon",
+  "name": "Bonedeep",
+  "sec": 3,
+  "type": "dungeon",
+  "design": "bone_pit",
+  "boss": true,
+  "floors": [
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.669,
+    "reach": 2740,
+    "short": 63,
+    "exitReach": true,
+    "pz": {
+     "main": "verse",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "verse",
+       "x": 7,
+       "y": 15,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 69,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 35,
+       "y": 15,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 35,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 52,
+       "y": 41,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      30
+     ],
+     "chest": true,
+     "secret": {
+      "x": 34,
+      "y": 8,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.666,
+    "reach": 2726,
+    "short": 90,
+    "exitReach": true,
+    "pz": {
+     "main": "verse",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "verse",
+       "x": 3,
+       "y": 26,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 12,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 60,
+       "y": 26,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 60,
+       "y": 24,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 20,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      27
+     ],
+     "chest": true,
+     "secret": {
+      "x": 63,
+      "y": 22,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.669,
+    "reach": 2738,
+    "short": 87,
+    "exitReach": true,
+    "pz": {
+     "main": "verse",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "verse",
+       "x": 37,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 69,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 26,
+       "y": 14,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 28,
+       "y": 14,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 41,
+       "y": 45,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      30
+     ],
+     "chest": true,
+     "secret": {
+      "x": 18,
+      "y": 12,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.689,
+    "reach": 2806,
+    "short": 77,
+    "exitReach": true,
+    "pz": {
+     "main": "verse",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "verse",
+       "x": 25,
+       "y": 50,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "verse",
+       "x": 13,
+       "y": 51,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 38,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 26,
+      "y": 10,
+      "lock": "main"
+     },
+     "rooms": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "s3_b_sky_cloister",
+  "name": "Sky Cloister",
+  "sec": 3,
+  "type": "tower",
+  "design": "sky_cloister",
+  "boss": false,
+  "floors": [
+   {
+    "w": 48,
+    "h": 39,
+    "open": 0.73,
+    "reach": 1333,
+    "short": 66,
+    "exitReach": true,
+    "pz": {
+     "main": "tune",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "tune",
+       "x": 2,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 45,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 3,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 38,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "gate",
+       "x": 39,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "winch",
+       "x": 42,
+       "y": 11,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 40,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      30
+     ],
+     "chest": true,
+     "secret": {
+      "x": 43,
+      "y": 31,
+      "lock": "cab"
+     },
+     "rooms": 3
+    }
+   },
+   {
+    "w": 48,
+    "h": 39,
+    "open": 0.747,
+    "reach": 1366,
+    "short": 40,
+    "exitReach": true,
+    "pz": {
+     "main": "tune",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "tune",
+       "x": 45,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 6,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "tune",
+       "x": 27,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "gate",
+       "x": 40,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "winch",
+       "x": 42,
+       "y": 15,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 15,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      25
+     ],
+     "chest": true,
+     "secret": {
+      "x": 43,
+      "y": 7,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s3_b_rivendell",
+  "name": "The Dusk Hall",
+  "sec": 3,
+  "type": "tower",
+  "design": "rivendell",
+  "boss": false,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.649,
+    "reach": 1284,
+    "short": 90,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 45,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 45,
+       "y": 16,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 44,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 13,
+       "y": 20,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      19
+     ],
+     "chest": true,
+     "secret": {
+      "x": 40,
+      "y": 25,
+      "lock": "cab"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.684,
+    "reach": 1343,
+    "short": 41,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 45,
+       "y": 29,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 2,
+       "y": 29,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 24,
+       "y": 12,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      27
+     ],
+     "chest": true,
+     "secret": {
+      "x": 7,
+      "y": 24,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s3_b_pillared_hall",
+  "name": "The Hundred Pillars",
+  "sec": 3,
+  "type": "dungeon",
+  "design": "pillared_hall",
+  "boss": false,
+  "floors": [
+   {
+    "w": 60,
+    "h": 46,
+    "open": 0.754,
+    "reach": 2038,
+    "short": 56,
+    "exitReach": true,
+    "pz": {
+     "main": "pick",
+     "need": 4,
+     "seal": true,
+     "objs": [
+      {
+       "t": "pick",
+       "x": 44,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 17,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 41,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 32,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 14,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 9,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      24
+     ],
+     "chest": true,
+     "secret": {
+      "x": 7,
+      "y": 37,
+      "lock": "cab"
+     },
+     "rooms": 4
+    }
+   },
+   {
+    "w": 60,
+    "h": 46,
+    "open": 0.762,
+    "reach": 2062,
+    "short": 78,
+    "exitReach": true,
+    "pz": {
+     "main": "pick",
+     "need": 4,
+     "seal": false,
+     "objs": [
+      {
+       "t": "pick",
+       "x": 36,
+       "y": 43,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 25,
+       "y": 42,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 54,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "pick",
+       "x": 22,
+       "y": 43,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 26,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      22
+     ],
+     "chest": true,
+     "secret": {
+      "x": 39,
+      "y": 8,
+      "lock": "main"
+     },
+     "rooms": 4
+    }
+   }
+  ]
+ },
+ {
+  "id": "s4_tower",
+  "name": "Dawn Sanctum",
+  "sec": 4,
+  "type": "tower",
+  "design": "dawn_sanctum",
+  "boss": true,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.773,
+    "reach": 1510,
+    "short": 48,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "sitekey",
+       "x": 10,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 43,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 36,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 31,
+       "y": 33,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 30,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 41,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 16,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 1
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.768,
+    "reach": 1488,
+    "short": 72,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 11,
+       "y": 35,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 27,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 14,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      30
+     ],
+     "chest": true,
+     "secret": {
+      "x": 21,
+      "y": 33,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.793,
+    "reach": 1551,
+    "short": 65,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 33,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 39,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 23,
+       "y": 2,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 25,
+       "y": 31,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 30,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.784,
+    "reach": 1538,
+    "short": 55,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 21,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 44,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 3,
+       "y": 10,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 26,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      24
+     ],
+     "chest": true,
+     "secret": {
+      "x": 31,
+      "y": 33,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "s4_dungeon",
+  "name": "The Molten Isles",
+  "sec": 4,
+  "type": "dungeon",
+  "design": "lava_archipelago",
+  "boss": true,
+  "floors": [
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.651,
+    "reach": 2666,
+    "short": 67,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 13,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 5,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 22,
+       "y": 40,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 22,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 62,
+       "y": 49,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 16,
+      "y": 42,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.674,
+    "reach": 2793,
+    "short": 84,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 5,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 28,
+       "y": 52,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 59,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 61,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 25,
+       "y": 3,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      32
+     ],
+     "chest": true,
+     "secret": {
+      "x": 57,
+      "y": 41,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.664,
+    "reach": 2713,
+    "short": 79,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 68,
+       "y": 34,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 4,
+       "y": 20,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 26,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 24,
+       "y": 39,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 45,
+       "y": 42,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 23,
+      "y": 44,
+      "lock": "plate"
+     },
+     "rooms": 2
+    }
+   },
+   {
+    "w": 74,
+    "h": 56,
+    "open": 0.67,
+    "reach": 2729,
+    "short": 79,
+    "exitReach": true,
+    "pz": {
+     "main": "lever",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "lever",
+       "x": 8,
+       "y": 14,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "lever",
+       "x": 62,
+       "y": 40,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 25,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      25
+     ],
+     "chest": true,
+     "secret": {
+      "x": 61,
+      "y": 23,
+      "lock": "main"
+     },
+     "rooms": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "s4_b_reflecting_hall",
+  "name": "The Still Hall",
+  "sec": 4,
+  "type": "tower",
+  "design": "reflecting_hall",
+  "boss": false,
+  "floors": [
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.761,
+    "reach": 1493,
+    "short": 43,
+    "exitReach": true,
+    "pz": {
+     "main": "order",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "step",
+       "x": 6,
+       "y": 5,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 8,
+       "y": 5,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 10,
+       "y": 5,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 23,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 34,
+       "y": 32,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 18,
+      "y": 8,
+      "lock": "cab"
+     },
+     "rooms": 1
+    }
+   },
+   {
+    "w": 48,
+    "h": 42,
+    "open": 0.773,
+    "reach": 1516,
+    "short": 61,
+    "exitReach": true,
+    "pz": {
+     "main": "order",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "step",
+       "x": 25,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 27,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "step",
+       "x": 29,
+       "y": 37,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 18,
+       "y": 8,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      25
+     ],
+     "chest": true,
+     "secret": {
+      "x": 6,
+      "y": 8,
+      "lock": "main"
+     },
+     "rooms": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "s4_b_boulder_field",
+  "name": "Tumblestone",
+  "sec": 4,
+  "type": "dungeon",
+  "design": "boulder_field",
+  "boss": false,
+  "floors": [
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.671,
+    "reach": 1959,
+    "short": 57,
+    "exitReach": true,
+    "pz": {
+     "main": "plates",
+     "need": 2,
+     "seal": true,
+     "objs": [
+      {
+       "t": "plate",
+       "x": 49,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 49,
+       "y": 7,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 34,
+       "y": 13,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 34,
+       "y": 11,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 4,
+       "y": 24,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 21,
+       "y": 38,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      31
+     ],
+     "chest": true,
+     "secret": {
+      "x": 9,
+      "y": 20,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.683,
+    "reach": 1986,
+    "short": 75,
+    "exitReach": true,
+    "pz": {
+     "main": "plates",
+     "need": 2,
+     "seal": false,
+     "objs": [
+      {
+       "t": "plate",
+       "x": 33,
+       "y": 7,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 35,
+       "y": 7,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "plate",
+       "x": 14,
+       "y": 16,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "block",
+       "x": 16,
+       "y": 16,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 42,
+       "y": 9,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      33
+     ],
+     "chest": true,
+     "secret": {
+      "x": 50,
+      "y": 26,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ },
+ {
+  "id": "s4_b_spiral_chasm",
+  "name": "The Winding Deep",
+  "sec": 4,
+  "type": "dungeon",
+  "design": "spiral_chasm",
+  "boss": false,
+  "floors": [
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.564,
+    "reach": 1650,
+    "short": 91,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": true,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 49,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 4,
+       "y": 28,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 22,
+       "y": 5,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "cab",
+       "x": 53,
+       "y": 11,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 9,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      25
+     ],
+     "chest": true,
+     "secret": {
+      "x": 51,
+      "y": 6,
+      "lock": "cab"
+     },
+     "rooms": 0
+    }
+   },
+   {
+    "w": 62,
+    "h": 48,
+    "open": 0.578,
+    "reach": 1697,
+    "short": 22,
+    "exitReach": true,
+    "pz": {
+     "main": "wake",
+     "need": 3,
+     "seal": false,
+     "objs": [
+      {
+       "t": "wake",
+       "x": 4,
+       "y": 19,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 56,
+       "y": 30,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "wake",
+       "x": 34,
+       "y": 4,
+       "reach": true,
+       "solid": false
+      },
+      {
+       "t": "rune",
+       "x": 37,
+       "y": 6,
+       "reach": true,
+       "solid": false
+      }
+     ],
+     "traps": [
+      12
+     ],
+     "chest": true,
+     "secret": {
+      "x": 10,
+      "y": 6,
+      "lock": "main"
+     },
+     "rooms": 0
+    }
+   }
+  ]
+ }
+]

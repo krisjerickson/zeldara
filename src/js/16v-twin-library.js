@@ -32,8 +32,9 @@ var ZLIB={ TWIN_K:0.55,
     props:[P(1,2,2,1,'if_lib_shelf','bookshelf'),P(3,2,1,1,'if_lib_ladder','rack'),P(4,2,2,1,'if_scroll_rack','shelfunit',{goods:'jars'}),P(10,2,2,1,'if_lib_shelf','bookshelf'),P(12,2,1,1,'if_lib_shelf','bookshelf'),
       P(6,3,2,1,'if_saga_lectern','lectern',{lect:1}),
       P(1,5,3,1,'twin_study_m','desk',{desk:1}),P(9,5,3,1,'if_lib_table','longtable'),P(12,5,1,1,'if_saga_stone','lectern'),
-      P(1,7,2,1,'if_lib_shelf_low','bookshelf'),P(5,7,1,1,'if_lib_candles','candelabra'),P(8,7,1,1,'if_lib_candles','candelabra'),P(10,7,2,1,'if_map_table','maptable'),P(12,7,1,1,'if_rune_tablets','shelfunit')],
-    lights:[[2.5,4.4,100,0.38,{flicker:0.22}],[7,3.2,120,0.42,{pulse:0.3,period:2100,col:'#6fe3f5'}],[12.5,4.4,70,0.4,{pulse:0.35,period:1700,col:'#6fe3f5'}],[5.5,6.2,70,0.32,{flicker:0.25}],[8.5,6.2,70,0.32,{flicker:0.25}],[10.5,4.6,90,0.3,{flicker:0.2}],[8.4,1.4,90,0.35,{pulse:0.25,period:2600,col:'#9fe8ff'}]],
+      P(1,7,2,1,'if_lib_shelf_low','bookshelf'),P(5,3,1,1,'if_lib_candles','candelabra'),P(8,3,1,1,'if_lib_candles','candelabra'),      /* round 154 (Kris: "the candelabras need to be off on the sides of the big open book instead of on the rug"): beside the lectern */
+      P(10,7,2,1,'if_map_table','maptable'),P(12,7,1,1,'if_rune_tablets','shelfunit')],
+    lights:[[2.5,4.4,100,0.38,{flicker:0.22}],[7,3.2,120,0.42,{pulse:0.3,period:2100,col:'#6fe3f5'}],[12.5,4.4,70,0.4,{pulse:0.35,period:1700,col:'#6fe3f5'}],[5.5,2.4,70,0.32,{flicker:0.25}],[8.5,2.4,70,0.32,{flicker:0.25}],[10.5,4.6,90,0.3,{flicker:0.2}],[8.4,1.4,90,0.35,{pulse:0.25,period:2600,col:'#9fe8ff'}]],
     particles:'dust', dark:0.06 };
   if(typeof INTERIOR_TYPES!=='undefined'&&INTERIOR_TYPES.indexOf('library')<0)INTERIOR_TYPES.push('library');
   // the second bed in your Home (by the hearth); the chest moves down beside the first bed

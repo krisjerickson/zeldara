@@ -4,10 +4,11 @@
 (function(){ if(typeof LTODO==='undefined')return;
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
-  var A=[      /* round 151: this round's tabs lead */
-    ['t152_title','⭐ The title, take 2 — switch it on? (and which glory marks stay)','Round 152 tab → top','r152','r152-title',['r152-title','r152-marks']],
-    ['t152_built','Round 152: try the site screen (Tab at a site), the sprint by kind, the wardens, the gold','Round 152 tab','r152','r152-site',['r152-site','r152-sprint','r152-wardens','r152-gold']],
-    ['t150_fire','⭐ The feast hall fire: all seven takes — now 🔍 zoom + comment on each','Round 150 tab → "every take side by side"','r150','r150-fire_t7',['r150-fire_t1','r150-fire_t2','r150-fire_t3','r150-fire_t4','r150-fire_t5','r150-fire_t6','r150-fire_t7']],
+  var A=[      /* round 154: this round's tab leads */
+    ['t154_hall','⭐ The great hall for your glory: pick its name and where it goes','Round 154 tab','r154','r154-name_1',['r154-name_1','r154-name_2','r154-name_3','r154-name_4','r154-name_5']],
+    ['t154_looks','⭐ The looks deep dive: Phaser 4, light, motion, Godot — pick what to do','Round 154 tab → the looks','r154','r154-look_v4',['r154-look_v4','r154-look_light','r154-look_alive','r154-look_frames','r154-look_spine','r154-look_normals','r154-look_godot']],
+    ['t154_title','The title, take 3b — switch it on?','Round 154 tab','r154','r154-title',['r154-title']],
+    ['t154_built','Round 154: the Keeper per floor, the library\'s candelabras','Round 154 tab','r154','r154-keeper',['r154-keeper','r154-library']],
     ['t146_flow','Flow: review every prompt before making the rest','Flow: every prompt tab → top (open each cut-scene)','flow138','flow146-01_opening_both',['flow146-01_opening_both']]];
   var mine=A.map(function(a){ return {id:a[0],label:a[1],where:a[2],done:function(){ return a[5].some(picked); },go:go(a[3],a[4])}; });
   var ids=mine.map(function(o){ return o.id; }); LTODO.L=mine.concat(LTODO.L.filter(function(o){ return ids.indexOf(o.id)<0; }));

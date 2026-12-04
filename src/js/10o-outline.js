@@ -51,7 +51,7 @@ var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
     // cut-out, one for the mask — instead of one per piece (was about 15 passes a frame whenever something stood in front of him)
     var T=rt.texture, B=!ZENG.v4&&T&&T.beginDraw&&T.batchDraw&&T.endDraw;
     // the ring: his shape filled at four small offsets, his own shape taken out of the middle
-    st.setTintFill(ZOL.COL).setAlpha(1);
+    ZENG.tintFill(st,ZOL.COL).setAlpha(1);
     if(B){ T.beginDraw(); parts.forEach(function(c){ [[W,0],[-W,0],[0,W],[0,-W]].forEach(function(o){ place(c,o[0],o[1]); T.batchDraw(st); }); }); T.endDraw(); }
     else parts.forEach(function(c){ [[W,0],[-W,0],[0,W],[0,-W]].forEach(function(o){ place(c,o[0],o[1]); rt.draw(st); }); });
     if(B){ T._eraseMode=true; T.beginDraw(); parts.forEach(function(c){ place(c,0,0); T.batchDraw(st); }); T.endDraw(true); T._eraseMode=false; }

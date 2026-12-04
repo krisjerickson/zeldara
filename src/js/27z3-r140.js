@@ -86,7 +86,7 @@ if(typeof MX!=='undefined'&&MX.tick){ var _mxt0=MX.tick; MX.tick=function(scene,
 if(typeof BMOVE!=='undefined'){ BMOVE.WARN=0.85;
   var _bgo0=BMOVE.go; BMOVE.go=function(A,mon,m,P,side){ var ok=_bgo0.apply(this,arguments); if(!ok||!m._bmv)return ok;
     try{ var to=m._bmv.to, sc=A.scene, spr=mon.spr||mon.body, D=BMOVE.WARN*1000, parts=[];
-      if(spr&&spr.texture&&spr.frame){ var gh=sc.add.image(to.x,to.y+(spr.y||0),spr.texture.key,spr.frame.name).setOrigin(spr.originX,spr.originY).setScale(spr.scaleX,spr.scaleY).setAlpha(0).setTintFill(0xe8d0ff).setDepth(A.depth(to.y)+0.05); parts.push(gh); sc.tweens.add({targets:gh,alpha:0.55,duration:D*0.8}); }
+      if(spr&&spr.texture&&spr.frame){ var gh=ZENG.tintFill(sc.add.image(to.x,to.y+(spr.y||0),spr.texture.key,spr.frame.name).setOrigin(spr.originX,spr.originY).setScale(spr.scaleX,spr.scaleY).setAlpha(0),0xe8d0ff).setDepth(A.depth(to.y)+0.05); parts.push(gh); sc.tweens.add({targets:gh,alpha:0.55,duration:D*0.8}); }
       var col=sc.add.rectangle(to.x,to.y-60,26,120,0xe8d0ff,0.0).setDepth(A.depth(to.y)+0.06); parts.push(col); sc.tweens.add({targets:col,fillAlpha:0.22,duration:D*0.5,yoyo:true});
       var g=sc.add.graphics().setDepth(A.depth(to.y)-0.05); parts.push(g); var t0=Date.now(); var draw=function(){ if(!g.scene)return; var u=Math.min(1,(Date.now()-t0)/D); g.clear(); g.lineStyle(3,0xe8d0ff,0.9); g.strokeEllipse(to.x,to.y,80-34*u,34-14*u); g.lineStyle(2,0xe8d0ff,0.35+0.4*u);
         var n=10; for(var i=0;i<n;i++){ var a=i/n, b=(i+0.5)/n; g.lineBetween(mon.x+(to.x-mon.x)*a,mon.y+(to.y-mon.y)*a,mon.x+(to.x-mon.x)*b,mon.y+(to.y-mon.y)*b); } };

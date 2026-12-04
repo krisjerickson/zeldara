@@ -1,0 +1,20 @@
+(function(){ if(typeof LAB_TABS==='undefined')return;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }, P=function(k){ return LabApp.picks[k]||{}; };
+  var tag=function(k){ var v=P(k).verdict; return '<span class="wl-seg" data-k="'+k+'">'+[['pick','✓'],['maybe','?'],['cut','✗']].map(function(b){ return '<button class="vbtn wl-sg'+(v===b[0]?' on '+b[0]:'')+'" data-v="'+b[0]+'">'+b[1]+'</button>'; }).join('')+'</span>'; };
+  var note=function(k,ph){ return '<input class="tl-n wl-n" data-k="'+k+'" value="'+esc(P(k).notes||'')+'" placeholder="'+(ph||'Note…')+'">'; };
+  var pins=function(k){ var n=(P(k).regions||[]).length; return n?' <span style="color:#ff9a7a;font-size:12px">📍 '+n+' pin'+(n>1?'s':'')+'</span>':''; };
+  var B=R153.B, p=function(t){ return '<p class="w4-p">'+t+'</p>'; }, box=function(inner,bc){ return '<div class="w4-c" style="border-color:'+(bc||'#c8b8ff')+'">'+inner+'</div>'; };
+  var tbl=function(head,rows){ return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;margin:6px 0"><tr style="color:#9aa0b4;text-align:left">'+head.map(function(h){ return '<th style="padding:3px 6px">'+h+'</th>'; }).join('')+'</tr>'+rows.map(function(r){ return '<tr style="border-top:1px solid #2a2f3a">'+r.map(function(c){ return '<td style="padding:3px 6px">'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>'; };
+  var IN=R153.IN, zv=function(i){ return '<button class="vbtn" data-zv153="'+i+'" style="float:right">🔍 Zoom + comment</button>'; };
+  var media=function(it,i){ return '<div data-zv153="'+i+'" style="cursor:zoom-in;clear:both">'+(it.kind==='video'?'<video src="/_blob/'+B[it.b]+'" autoplay loop muted playsinline style="width:100%;border-radius:8px;display:block"></video>':'<img loading="lazy" src="/_blob/'+B[it.b]+'" style="width:100%;border-radius:8px;border:1px solid #333;display:block">')+'</div>'; };
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-zv153]'); if(!t||typeof LABZV==='undefined')return; e.preventDefault(); LABZV.open(IN.map(function(it){ return {k:it.k,title:it.t,desc:it.d,src:'/_blob/'+B[it.b],kind:it.kind}; }),+t.getAttribute('data-zv153')); });
+  LAB_TABS.push({ id:'r153', name:'Round 153: four fires, title take 3, the Glory room',
+    blurb:'<b>This round.</b> Your round-152 notes and the fire notes, built: four new fire options to choose from (each zoomable, with pins), the title\'s third take, the library remade with its door to the Glory room, the Keeper who holds each floor\'s key, and a wrong step that wakes foes. Then the paintings asked for.',
+    designs:[{id:'r153',name:'Round 153'}],
+    render:function(){ var h='';
+      h+=box('<h3>⭐ The feast hall fire — four new options (pick one, or say what to mix)</h3>'+p(R153.COMMON)+'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px">'+IN.slice(0,R153.NF).map(function(it,i){ return '<div style="border:1px solid #2a2f3a;border-radius:8px;padding:8px"><b>'+esc(it.t)+'</b> '+zv(i)+media(it,i)+'<p class="w4-p" style="font-size:12px">'+it.d+'</p><div class="w4-a">'+tag(it.k)+note(it.k,'What you like / not…')+pins(it.k)+'</div></div>'; }).join('')+'</div>','#ffb070');
+      IN.slice(R153.NF).forEach(function(it,j){ var i=j+R153.NF; h+='<div class="w4-c"'+(it.bc?' style="border-color:'+it.bc+'"':'')+'><h3>'+esc(it.t)+' '+zv(i)+'</h3>'+p(it.d)+media(it,i)+'<div class="w4-a">'+tag(it.k)+note(it.k)+pins(it.k)+'</div></div>'; });
+      h+=box('<h3>A wrong step wakes foes — built</h3>'+p(R153.WAKE)+'<div class="w4-a">'+tag('r153-wake')+note('r153-wake')+'</div>','#9fe8a0');
+      h+=box('<h3>Paintings asked for (5 sheets, 62 pictures) — <code>.\\tools\\sprites\\paint.ps1 -List r153</code></h3>'+tbl(['what','pictures','the movements'],R153.PAINT.map(function(r){ return r.map(esc); }))+p('Each animal\'s frames are asked to stay one size in one place (a locked camera), so nothing grows or shrinks; they join the title only when all are in.'),'#9aa0b4');
+      return h; } });
+})();

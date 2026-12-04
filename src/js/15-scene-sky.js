@@ -124,7 +124,7 @@ class SkyScene extends Phaser.Scene{
     if(big&&vis.setTint)vis.setTint(0xfff0a0); this.bullets.push({x:x,y:y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,dmg:dmg,pierce:big?4:0,vis:vis}); }
   _eshot(x,y,a,spd,boss){ var Zb=typeof ZScn!=='undefined'?ZScn:null, bt=!boss&&Zb&&Zb.has('sk_bomb')&&Zb.texture(this,'sk_bomb',24,{shadow:false}), vis=(bt&&this.add.image(x,y,bt.key).setDepth(9))||(typeof ZShot!=='undefined'&&ZShot.make(this,boss?'fireball':'spit',x,y,a,9))||this.add.circle(x,y,4,0xff7040).setDepth(9), st=boss?null:this.add.rectangle(x,y-14,2,26,0xff4030,0.45).setDepth(8);      /* round 102: a red streak shows a bomb is coming */
     this.eshots.push({x:x,y:y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,vis:vis,streak:st}); }
-  _hit(e,d){ if(e.dead)return; e.hp-=d; if(e.im&&e.im.setTintFill){ e.im.setTintFill(0xffffff); this.time.delayedCall(70,function(){ if(e.im&&e.im.clearTint)e.im.clearTint(); }); }
+  _hit(e,d){ if(e.dead)return; e.hp-=d; if(e.im&&e.im.setTintFill){ ZENG.tintFill(e.im,0xffffff); this.time.delayedCall(70,function(){ if(e.im&&e.im.clearTint)e.im.clearTint(); }); }
     if(e.boss&&e.bar)e.bar.width=this.W*0.5*Math.max(0,e.hp/e.maxHp); if(e.hp<=0)this._kill(e); }
   _kill(e){ e.dead=true; var self=this; this._boom(e.cont.x,e.cont.y,e.boss?3:1); e.cont.destroy(); if(e.bar){ e.bar.destroy(); e.barBg.destroy(); }
     this.combo++; this.score+=(e.xp||1)*10*Math.min(5,1+Math.floor(this.combo/5)); this._gainXp(e.boss?20:e.mother?8:(e.xp||1));
