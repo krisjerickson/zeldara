@@ -1,0 +1,63 @@
+"""Round 155 — the title's animals at one size and one place (Kris on take 3b: "the animals are still not moving").
+The intake trims each painted frame and scales it to its own height, which loses the painter's sizes. This cuts the frames straight from the
+painted sheets (sprites/incoming/sc_tl153_<animal>.png: a 4 × 4 grid — rows 1–2 the first movement a1…a8, rows 3–4 the second b1…b8), where
+the animal was asked to stay the same size in the same place. A small shift (at most 12 px, no scaling) lines each frame's lower body up with
+the resting frame, taking out the painter's drift. Every frame is cropped to one shared box, so the feet sit on the same line.
+Writes assets/title/t155/<animal>_<a|b>.webp (8 frames in a row) and beasts.json (cell size, foot line, the resting frame).
+    python3 tools/title/title155_beasts.py <folder with sc_tl153_*.png> assets/title/t155"""
+import sys, os, json, numpy as np, cv2
+from PIL import Image
+SRC, OUT = sys.argv[1], sys.argv[2]
+REST = {'hare': 'b1', 'fox': 'a8', 'owl': 'a1'}      # the frame each animal holds between movements
+def settle(fr):
+    # the painter's cyan/magenta outline fringe goes (the 3 px rim, where it is cyan or magenta), and the animal is dimmed a little and cooled
+    # to sit in the night painting (×0.86, blue +4 %)
+    a = fr[..., 3].astype(np.uint8); inner = cv2.erode((a > 40).astype(np.uint8), np.ones((7, 7), np.uint8)); rim = (a > 0) & (inner == 0)
+    r, g, b = fr[..., 0].astype(int), fr[..., 1].astype(int), fr[..., 2].astype(int)
+    fringe = rim & (((b > r + 25) & (g > r + 10)) | ((r > g + 40) & (b > g + 40)))
+    out = fr.copy(); out[..., 3] = np.where(fringe, 0, a)
+    out[..., :3] = np.clip(fr[..., :3] * np.array([0.84, 0.86, 0.9]), 0, 255).astype(np.uint8); return out
+def cells(k):
+    im = np.asarray(Image.open(os.path.join(SRC, 'sc_tl153_%s.png' % k)).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 4, W // 4; F = {}
+    for r in range(4):
+        for c in range(4):
+            i = r * 4 + c; F[('a' if i < 8 else 'b') + str(i % 8 + 1)] = settle(im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw])
+    return F
+def shift(ref, fr, lim=12):
+    ra = (ref[..., 3] > 60).astype(np.float32); fa = (fr[..., 3] > 60).astype(np.float32); h = ra.shape[0]; y0 = int(h * 0.55)
+    best = (-1, 0, 0)
+    for dy in range(-lim, lim + 1, 2):
+        for dx in range(-lim, lim + 1, 2):
+            m = np.roll(np.roll(fa, dy, 0), dx, 1)[y0:]; r = ra[y0:]
+            iou = (m * r).sum() / max(1.0, ((m + r) > 0).sum())
+            if iou > best[0]: best = (iou, dx, dy)
+    return best[1], best[2]
+os.makedirs(OUT, exist_ok=True); meta = {}
+for k in ('hare', 'fox', 'owl'):
+    F = cells(k); ref = F[REST[k]]; S = {}
+    for f, fr in F.items():
+        dx, dy = (0, 0) if f == REST[k] else shift(ref, fr)
+        S[f] = np.roll(np.roll(fr, dy, 0), dx, 1); print(k, f, 'shift', dx, dy)
+    A = np.zeros(ref.shape[:2], bool)
+    for fr in S.values(): A |= fr[..., 3] > 20
+    ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 4), min(ref.shape[1], xs.max() + 5), max(0, ys.min() - 4), min(ref.shape[0], ys.max() + 3)
+    rs = S[REST[k]][..., 3] > 60; ry, rx = np.nonzero(rs)
+    CW, CH = x1 - x0, y1 - y0
+    for m in 'ab':
+        strip = Image.new('RGBA', (CW * 8, CH))
+        for i in range(1, 9): strip.paste(Image.fromarray(np.ascontiguousarray(S[m + str(i)][y0:y1, x0:x1])), ((i - 1) * CW, 0))
+        strip.save(os.path.join(OUT, '%s_%s.webp' % (k, m)), quality=90)
+    # the resting frame's own body: its height and the centre of its feet (the game sizes and places the animal by these)
+    foot = int(ry.max() - y0); top = int(ry.min() - y0); fx = float(rx[ry > ry.max() - 12].mean() - x0)
+    meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k]}
+# the birds: one 12-frame flight loop on a 4 × 3 sheet, the flock in the same place in every cell
+im = np.asarray(Image.open(os.path.join(SRC, 'sc_tl153_birds.png')).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
+B = [im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] for r in range(3) for c in range(4)]
+A = np.zeros((ch, cw), bool)
+for fr in B: A |= fr[..., 3] > 20
+ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 3), min(cw, xs.max() + 4), max(0, ys.min() - 3), min(ch, ys.max() + 4)
+strip = Image.new('RGBA', ((x1 - x0) * 12, y1 - y0))
+for i, fr in enumerate(B): strip.paste(Image.fromarray(np.ascontiguousarray(fr[y0:y1, x0:x1])), (i * (x1 - x0), 0))
+strip.save(os.path.join(OUT, 'birds.webp'), quality=90); meta['birds'] = {'cw': int(x1 - x0), 'ch': int(y1 - y0), 'n': 12}
+json.dump(meta, open(os.path.join(OUT, 'beasts.json'), 'w'))
+print(meta)

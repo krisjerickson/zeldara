@@ -11,7 +11,7 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Phaser 3.60 UMD build (npm pack phaser@3.60.0) — served in place of the cdnjs URL
 # Engine switch: ZELDARA_ENGINE=4 runs the suites on Phaser 4 (npm pack phaser@4.2.1 into tests/.phaser4)
-ENGINE = os.environ.get('ZELDARA_ENGINE', '3')
+ENGINE = os.environ.get('ZELDARA_ENGINE', '4')      # round 155: Phaser 4 is the game's default (ZELDARA_ENGINE=3 for 3.60)
 PHASER = os.environ.get('PHASER_JS', os.path.join(HERE, '.phaser4' if ENGINE == '4' else '.phaser', 'package', 'dist', 'phaser.min.js'))
 INDEX = os.environ.get('ZELDARA_INDEX', os.path.join(HERE, '..', 'index.html'))
 

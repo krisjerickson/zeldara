@@ -55,6 +55,7 @@ function buildVillage(tiles){
     {dx:10, dy:14, w:6,h:4,type:'apothecary'},
     {dx: 9, dy:-19,w:5,h:4,type:'merchant'}, // moved up, away from shop
     {dx:-15,dy:-3, w:5,h:4,type:'library',name:'The Library'}, // round 80 (Kris): the twin's library, a Norse saga-hall across the street from your Home
+    {dx:-27,dy:-4, w:6,h:5,type:'hall',name:'The Hall of Deeds'}, // round 155 (Kris ✓ the name and place A): the village's great hall for your glory, at the end of the west road beside the library
   ];
   bdefs.forEach(function(b){
     var bx=vx+b.dx,by=vy+b.dy;

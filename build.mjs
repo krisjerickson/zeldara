@@ -75,7 +75,7 @@ const js = 'var ZATLAS_META=' + atlasMeta + ';\nvar ZSTORY_INDEX=' + storyIdx + 
 // Engine switch (round 18): Phaser 3.60 is the default. `node build.mjs --engine=4` (or ZELDARA_ENGINE=4)
 // makes Phaser 4 the default; any built page also accepts ?engine=3 or ?engine=4 in its address.
 const ENGINES = { '3': 'https://cdnjs.cloudflare.com/ajax/libs/phaser/3.60.0/phaser.min.js', '4': 'https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js' };
-const ENGINE_ARG = (process.argv.find(a => a.startsWith('--engine=')) || '').split('=')[1] || process.env.ZELDARA_ENGINE || '3';
+const ENGINE_ARG = (process.argv.find(a => a.startsWith('--engine=')) || '').split('=')[1] || process.env.ZELDARA_ENGINE || '4';      // round 155 (Kris ✓ the move): Phaser 4 is the default; ?engine=3 (or --engine=3) still gives Phaser 3.60 for a while
 if (!ENGINES[ENGINE_ARG]) throw new Error('Unknown engine "' + ENGINE_ARG + '" (use 3 or 4)');
 const engineLoader = def => `<script>(function(){var m=/[?&]engine=([34])(?![0-9])/.exec(location.search),v=m?m[1]:(window.ZELDARA_ENGINE||'${def}');window.ZELDARA_ENGINE=v;document.write('<script src="'+(v==='4'?'${ENGINES['4']}':'${ENGINES['3']}')+'"><\\/script>');})();</script>`;
 const engineStatic = def => `<script src="${ENGINES[def]}"></script>`;   // artifact pages: no document.write

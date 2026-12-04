@@ -12,6 +12,9 @@
 // ║ ZOL.keep / ZOL.mask only mark a picture as one that can stand in front (im._zcv). Switch: ZOL.on (Dev: ZOL.on=false).
 // ═══════════════════════════════════════════════════════════════════════
 var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
+  /* round 155 (Phaser 4): a render texture there buffers its draws until render() and draws each object as it is THEN — the one stamp moved
+     between draws would all land in its last place — so on Phaser 4 each draw is rendered at once */
+  _d:function(t,o,x,y){ if(x===undefined)t.draw(o); else t.draw(o,x,y); if(ZENG.v4&&t.render)t.render(); }, _e:function(t,o,x,y){ if(x===undefined)t.erase(o); else t.erase(o,x,y); if(ZENG.v4&&t.render)t.render(); },
   mask:function(cv){ if(!cv)return null; cv._zm=true; return true; },          // marks a picture that can stand in front (the callers then set im._zcv); nothing is read back any more
   keep:function(im,cv,res,lazy){ if(!im||!cv)return; var h=(cv.height||0)/(res||1); if(cv.width>1&&h<30)return; im._zcv=true; },
   _parts:function(cont){ var L=[]; (cont.list||[]).forEach(function(c){ if(c.type==='Image'&&c.visible&&c.alpha>0.05&&c.texture&&c.texture.key!=='__DEFAULT'&&c.texture.key!=='__MISSING'&&!c._zolSkip)L.push(c); }); return L; },
@@ -39,8 +42,8 @@ var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
     if(!b||!S.front.length){ if(S.rt)S.rt.setVisible(false); return; }
     try{ ZOL._draw(scene,cont,parts,b,S,depth); }catch(e){ if(S.rt)S.rt.setVisible(false); ZOL._err=(ZOL._err||0)+1; if(ZOL._err>30)ZOL.on=false; if(typeof console!=='undefined')console.warn('outline:',e&&e.message); } },
   _draw:function(scene,cont,parts,b,S,depth){ var P=ZOL.PAD, x0=Math.floor(b.x-P), y0=Math.floor(b.y-P), w=Math.ceil(b.r-b.x+2*P), h=Math.ceil(b.bt-b.y+2*P);
-    if(!S.rt||!S.rt.scene){ S.rt=scene.add.renderTexture(0,0,w,h).setOrigin(0,0); S.rt._zolSkip=true; S.mrt=scene.make.renderTexture({x:0,y:0,width:w,height:h,add:false}).setOrigin(0,0);
-      S.stamp=scene.make.image({x:0,y:0,key:parts[0].texture.key,add:false}); S.useMask=!!(S.rt.setMask&&S.mrt.createBitmapMask); S.manual=!!(scene.cameras&&scene.cameras.main&&Math.abs(scene.cameras.main.zoom-1)>0.001); if(S.useMask&&!S.manual){ S.bmask=S.mrt.createBitmapMask(); S.rt.setMask(S.bmask); S.masked=true; } }      /* round 140 (Kris: "on the mobile version the outline is always offset a bit"): a phone's camera is zoomed (0.82), and a bitmap mask does not follow a zoomed camera — there the covered part is cut by drawing instead (S.manual) */
+    if(!S.rt||!S.rt.scene){ S.rt=scene.add.renderTexture(0,0,w,h).setOrigin(0,0); S.rt._zolSkip=true; S.mrt=ZENG.v4?scene.add.renderTexture(0,0,w,h).setOrigin(0,0).setVisible(false):scene.make.renderTexture({x:0,y:0,width:w,height:h,add:false}).setOrigin(0,0); if(ZENG.v4)S.mrt._zolSkip=true;      /* round 155: Phaser 4 — a render texture made off the display list was never drawn into */
+      S.stamp=scene.make.image({x:0,y:0,key:parts[0].texture.key,add:false}); S.useMask=!ZENG.v4&&!!(S.rt.setMask&&S.mrt.createBitmapMask); S.manual=!ZENG.v4&&!!(scene.cameras&&scene.cameras.main&&Math.abs(scene.cameras.main.zoom-1)>0.001);      /* round 155: on Phaser 4 the ring is not cut to the covering picture yet (its masks draw nothing here): the whole ring shows while something stands in front — to finish in the Phaser 4 sweep */ if(!ZENG.v4&&S.useMask&&!S.manual){ S.bmask=S.mrt.createBitmapMask(); S.rt.setMask(S.bmask); S.masked=true; } }      /* round 140 (Kris: "on the mobile version the outline is always offset a bit"): a phone's camera is zoomed (0.82), and a bitmap mask does not follow a zoomed camera — there the covered part is cut by drawing instead (S.manual) */
     if(S.rt.width<w||S.rt.height<h){ S.rt.resize(Math.max(w,S.rt.width),Math.max(h,S.rt.height)); S.mrt.resize(Math.max(w,S.mrt.width),Math.max(h,S.mrt.height)); }
     S.rt.setPosition(x0,y0).setDepth(depth).setVisible(true).setAlpha(ZOL.A); S.mrt.setPosition(x0,y0);
     var rt=S.rt, st=S.stamp, sx=cont.scaleX, sy=cont.scaleY, W=ZOL.W;
@@ -53,22 +56,22 @@ var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
     // the ring: his shape filled at four small offsets, his own shape taken out of the middle
     ZENG.tintFill(st,ZOL.COL).setAlpha(1);
     if(B){ T.beginDraw(); parts.forEach(function(c){ [[W,0],[-W,0],[0,W],[0,-W]].forEach(function(o){ place(c,o[0],o[1]); T.batchDraw(st); }); }); T.endDraw(); }
-    else parts.forEach(function(c){ [[W,0],[-W,0],[0,W],[0,-W]].forEach(function(o){ place(c,o[0],o[1]); rt.draw(st); }); });
+    else parts.forEach(function(c){ [[W,0],[-W,0],[0,W],[0,-W]].forEach(function(o){ place(c,o[0],o[1]); ZOL._d(rt,st); }); });
     if(B){ T._eraseMode=true; T.beginDraw(); parts.forEach(function(c){ place(c,0,0); T.batchDraw(st); }); T.endDraw(true); T._eraseMode=false; }
-    else parts.forEach(function(c){ place(c,0,0); rt.erase(st); });
+    else parts.forEach(function(c){ place(c,0,0); ZOL._e(rt,st); });
     st.clearTint();
     // round 66 (Kris: "the outline shows up elsewhere on the screen, and you still can't see yourself behind the boss"): behind a monster or
     // boss the whole ring shows (no mask to line up with a moving, flipping, scaled boss), with a see-through copy of the hero inside it
     var monFront=S.front.some(function(o){ return o._zolPart; });
-    if(monFront){ if(S.useMask){ S.mrt.clear(); S.mrt.fill(0xffffff,1); }      /* round 66c: the mask is filled whole instead of being taken off and put back */ st.setAlpha(0.6); if(B){ T.beginDraw(); parts.forEach(function(c){ place(c,0,0); T.batchDraw(st); }); T.endDraw(); } else parts.forEach(function(c){ place(c,0,0); rt.draw(st); }); st.setAlpha(1); S.rt.setDepth(Math.max(depth,13.2)); return; }
+    if(monFront){ if(S.useMask){ S.mrt.clear(); S.mrt.fill(0xffffff,1); }      /* round 66c: the mask is filled whole instead of being taken off and put back */ st.setAlpha(0.6); if(B){ T.beginDraw(); parts.forEach(function(c){ place(c,0,0); T.batchDraw(st); }); T.endDraw(); } else parts.forEach(function(c){ place(c,0,0); ZOL._d(rt,st); }); st.setAlpha(1); S.rt.setDepth(Math.max(depth,13.2)); return; }
     // only where he is covered: the mask is the pictures in front of him
-    if(S.useMask){ var m=S.mrt, MT=m.texture, flat=S.front.filter(function(o){ return !o._zolPart; }), parts2=S.front.filter(function(o){ return o._zolPart; }); m.clear(); if(B&&MT&&MT.beginDraw){ MT.beginDraw(); flat.forEach(function(o){ MT.batchDraw(o,o.x-x0,o.y-y0); }); MT.endDraw(); } else flat.forEach(function(o){ m.draw(o,o.x-x0,o.y-y0); });
+    if(S.useMask){ var m=S.mrt, MT=m.texture, flat=S.front.filter(function(o){ return !o._zolPart; }), parts2=S.front.filter(function(o){ return o._zolPart; }); m.clear(); if(B&&MT&&MT.beginDraw){ MT.beginDraw(); flat.forEach(function(o){ MT.batchDraw(o,o.x-x0,o.y-y0); }); MT.endDraw(); } else flat.forEach(function(o){ ZOL._d(m,o,o.x-x0,o.y-y0); });
       // a monster's pictures sit inside its container: each is stamped where it stands in the world
       if(parts2.length){ if(!S.stamp2||!S.stamp2.scene)S.stamp2=scene.make.image({x:0,y:0,key:parts2[0].texture.key,add:false}); var s2=S.stamp2, Mx=S._mx||(S._mx=new Phaser.GameObjects.Components.TransformMatrix());
         parts2.forEach(function(o){ try{ var w=o.getWorldTransformMatrix(Mx), d=w.decomposeMatrix(); if(s2.texture.key!==o.texture.key||s2.frame.name!==o.frame.name)s2.setTexture(o.texture.key,o.frame.name);
-          s2.setOrigin(o.originX,o.originY).setScale(d.scaleX,d.scaleY).setRotation(d.rotation).setFlip(o.flipX,o.flipY).setAlpha(1).setPosition(d.translateX-x0,d.translateY-y0); m.draw(s2); }catch(e){} }); }
+          s2.setOrigin(o.originX,o.originY).setScale(d.scaleX,d.scaleY).setRotation(d.rotation).setFlip(o.flipX,o.flipY).setAlpha(1).setPosition(d.translateX-x0,d.translateY-y0); ZOL._d(m,s2); }catch(e){} }); }
       if(S.manual){ var inv=S.inv; if(!inv||!inv.scene||inv.width<m.width||inv.height<m.height){ try{ if(inv)inv.destroy(); }catch(e){} inv=S.inv=scene.make.renderTexture({x:0,y:0,width:m.width,height:m.height,add:false}).setOrigin(0,0); }
-        inv.clear(); inv.fill(0xffffff,1); inv.erase(m,0,0); rt.erase(inv,0,0); } }
+        inv.clear(); inv.fill(0xffffff,1); ZOL._e(inv,m,0,0); ZOL._e(rt,inv,0,0); } }
   }
 };
 // round 86c (Kris: "in the mobile version, i notice the outlines when you are behind things is offset, slightly above and right compared to

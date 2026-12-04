@@ -48,8 +48,8 @@ class WorldScene extends Phaser.Scene{
     });
 
     // Building labels
-    var bicons={tavern:'🍺',shop:'🛒',house:'🏠',forge:'⚒️',guild:'📜',quest_board:'📋',stables:'🐎',armory:'⚔️',clothing:'🧥',jeweler:'💍',apothecary:'🔮',merchant:'🍞',library:'📚'};
-    var bnames={tavern:'Tavern',shop:'General Shop',house:'Home',forge:'Blacksmith',guild:'Guild',quest_board:'Quest Board',stables:'Stables',armory:'Armory',clothing:'Clothing',jeweler:'Jeweler',apothecary:'Sorcerer\'s Apothecary',merchant:'Merchant',library:'Library'};
+    var bicons={tavern:'🍺',shop:'🛒',house:'🏠',forge:'⚒️',guild:'📜',quest_board:'📋',stables:'🐎',armory:'⚔️',clothing:'🧥',jeweler:'💍',apothecary:'🔮',merchant:'🍞',library:'📚',hall:'🏛'};
+    var bnames={tavern:'Tavern',shop:'General Shop',house:'Home',forge:'Blacksmith',guild:'Guild',quest_board:'Quest Board',stables:'Stables',armory:'Armory',clothing:'Clothing',jeweler:'Jeweler',apothecary:'Sorcerer\'s Apothecary',merchant:'Merchant',library:'Library',hall:'Hall of Deeds'};
     wd.buildings.forEach(function(b){
       var bcx=b.worldX+(b.w*TILE)/2, bcy=b.worldY+(b.h*TILE)/2;
       var _bp0=typeof VB_PAINTED!=='undefined'&&VB_PAINTED[b.type], _bz=typeof _scn==='function'&&_scn();
@@ -2682,7 +2682,7 @@ class WorldScene extends Phaser.Scene{
         if(Math.hypot(px-(s.tx*TILE+TILE*1.5),py-(s.ty*TILE+TILE*1.5))<TILE*2.5){nearSite=s;break;}
       }
     }
-    var bnames={tavern:'Tavern',shop:'General Shop',house:'Home',forge:'Blacksmith',guild:'Guild',quest_board:'Quest Board',stables:'Stables',armory:'Armory',clothing:'Clothing',jeweler:'Jeweler',apothecary:'Sorcerer\'s Apothecary',merchant:'Merchant',library:'Library'};
+    var bnames={tavern:'Tavern',shop:'General Shop',house:'Home',forge:'Blacksmith',guild:'Guild',quest_board:'Quest Board',stables:'Stables',armory:'Armory',clothing:'Clothing',jeweler:'Jeweler',apothecary:'Sorcerer\'s Apothecary',merchant:'Merchant',library:'Library',hall:'Hall of Deeds'};
     if(nearBuilding){
       if(!this._interactPrompt){
         var dCX=nearBuilding.worldX+Math.floor(nearBuilding.w/2)*TILE+TILE/2;

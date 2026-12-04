@@ -16,7 +16,7 @@ with game(painted=True, w=1280, h=720) as g:
       var d=x.getImageData(0,0,640,400).data, n=0; for(var i=0;i<d.length;i+=4)if(d[i+3])n++; return {glow:!!ZT153.glowI, mouth:ZT153.glowJ&&ZT153.glowJ.mouth, err:err, drawn:n>100000}; })()""")
     check('the title: the rune glow loads, the volcano\'s mouth is known, a frame mid-burst draws', r['glow'] and r['mouth'] == [311, 37] and not r['err'] and r['drawn'], r)
     r = g.js("({on:ZLOOK.on, v4:ZLOOK.v4(), g:ZLOOK.v4()?'v4':ZLOOK.grade(game.scene.getScene('World').cameras.main)})")
-    check('the looks stay off until picked, and do nothing on Phaser 3', r['on'] is False and (r['v4'] or r['g'] is None), r)
+    check('round 155: the looks are on (Kris ✓) and do nothing on Phaser 3', r['on'] is True and (r['v4'] or r['g'] is None), r)
     check('the paintings asked for (2 sheets: the title without its animals, the great hall)', g.js("ZSCN.SHEETS.filter(function(s){ return s.wave===154; }).length") == 2)
     check('no page errors', not g.errs, g.errs[:3])
 print('%d/%d' % (sum(ok_all), len(ok_all)))

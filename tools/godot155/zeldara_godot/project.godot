@@ -1,0 +1,20 @@
+; Zeldara — Godot comparison scenes (round 155). Not the game: four scenes built from the game's own pictures, to compare with Phaser 4.
+; Open this folder in Godot 4.7 (Project Manager → Import → this project.godot), press F5, then 1–4 to switch scenes.
+config_version=5
+
+[application]
+config/name="Zeldara — Godot comparison scenes"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/canvas_textures/default_texture_filter=1
+2d/shadow_atlas/size=4096

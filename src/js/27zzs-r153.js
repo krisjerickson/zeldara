@@ -19,17 +19,20 @@
 // ║    The first time after your first cleared site, your twin tells you and walks you in.
 // ═══════════════════════════════════════════════════════════════════════
 // ── the title, take 3 ──
-var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true,
+var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true, RATE:[3,2.4,4,2,3,4,2.4,2],
   load:function(){ if(ZT153._l)return; ZT153._l=1; var M=ZT153.mill={}; ['bg','sa'].forEach(function(k){ var im=new Image(); im.onload=function(){ M[k]=im; }; im.src=ZT153.BASE+'mill/'+(k==='bg'?'mill_bg':'mill_sails')+'.webp'; }); fetch(ZT153.BASE+'mill/mill.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){ M.j=j; }).catch(function(){}); fetch(ZT153.BASE+'index.json').then(function(r){ return r.ok?r.json():null; }).then(function(J){ if(!J)return; ZT153.idx=J; J.boxes.forEach(function(b){ var s=new Image(); s.onload=function(){ ZT153.strips[b.f]=s; }; s.src=ZT153.BASE+b.f; }); }).catch(function(){}); },
   draw:function(c,W,H,t){ var im=ZT146.img, J=ZT153.idx, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25; c.drawImage(im,dx,dy,IW*s,IH*s); if(!J)return;
-    var T=t*J.fps, f0=Math.floor(T)%J.n, f1=(f0+1)%J.n, a=T-Math.floor(T);
-    J.boxes.forEach(function(b){ var S=ZT153.strips[b.f]; if(!S)return; var cc=b.c||J.n, X=dx+b.x*s, Y=dy+b.y*s, w=b.w*s, h=b.h*s;
+    J.boxes.forEach(function(b,bi){ var S=ZT153.strips[b.f]; if(!S)return; var cc=b.c||J.n, X=dx+b.x*s, Y=dy+b.y*s, w=b.w*s, h=b.h*s;
+      /* round 155 (Kris: "at the end of the 12 second loop, things pulse in a weird way … different things on different loop timers, and they go at
+         different rates"): each part of the picture runs its own loop at its own pace — 2, 2.4, 3 or 4 s for its 20 frames — so nothing pulses
+         together; every pace divides 24 s, so the whole title comes round again only after 24 s */
+      var R=ZT153.RATE[bi%ZT153.RATE.length], T=t*J.n/R+bi*3.7, f0=Math.floor(T)%J.n, f1=(f0+1)%J.n, a=T-Math.floor(T);
       c.drawImage(S,(f0%cc)*b.w,Math.floor(f0/cc)*b.h,b.w,b.h,X,Y,w,h); c.save(); c.globalAlpha=a; c.drawImage(S,(f1%cc)*b.w,Math.floor(f1/cc)*b.h,b.w,b.h,X,Y,w,h); c.restore(); });
     // the windmill: its sails turn smoothly about the hub (one turn in 12 s), cut from the painting itself
     var Mi=ZT153.mill; if(Mi&&Mi.bg&&Mi.sa&&Mi.j){ var j=Mi.j; c.drawImage(Mi.bg,dx+j.x*s,dy+j.y*s,Mi.bg.width*s,Mi.bg.height*s); c.save(); c.translate(dx+j.hx*s,dy+j.hy*s); c.rotate(-(t%12)/12*Math.PI*2); c.drawImage(Mi.sa,(j.x-j.hx)*s,(j.y-j.hy)*s,Mi.sa.width*s,Mi.sa.height*s); c.restore(); }
     ZT153.more(c,dx,dy,s,t);
     // the fish (Kris: "the only OK thing")
-    if(ZT153.fish&&typeof ZTL150!=='undefined'&&ZTL150.all&&ZTL150.all('tl_fish2_',6)){ var ft=t%14; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=spots[Math.floor(t/14)%spots.length], fid='tl_fish2_'+(Math.min(5,Math.floor(ft*8))+1), k2=36/(ZTL150.H('tl_fish2_3')||36); ZTL150.at(c,fid,dx+sp[0]*s,dy+sp[1]*s,ZTL150.H(fid)*k2*s,false); } } } };
+    if(ZT153.fish&&typeof ZTL150!=='undefined'&&ZTL150.all&&ZTL150.all('tl_fish2_',6)){ var ft=(t+5)%12; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=spots[Math.floor((t+5)/12)%spots.length], fid='tl_fish2_'+(Math.min(5,Math.floor(ft*8))+1), k2=36/(ZTL150.H('tl_fish2_3')||36); ZTL150.at(c,fid,dx+sp[0]*s,dy+sp[1]*s,ZTL150.H(fid)*k2*s,false); } } } };
 // round 154 (Kris on take 3: "we now have none of the fox, hare, or owl moving. can we request an image with them removed and then add in loops
 // with them moving? … the runes on the rune-stones should also be glowing, as well as the runes on the world tree. also great if we can add an
 // exploding ember for the volcano"):
@@ -39,15 +42,15 @@ var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true,
 //  · the animals: once the painting without them (title3_base) and their two small movements each (tl3_<k>_a/b1…8) are in, each patch of the
 //    painting where an animal sat is laid over from title3_base, and the animal stands there still, now and then playing one of its two
 //    movements (8 frames forward and back, cross-faded). Until then the painted animals stay as they are.
-ZT153.GLOW=true; ZT153.EMBER=true; ZT153.ANIM={hare:{per:11,ph:2}, fox:{per:13,ph:6}, owl:{per:9,ph:4}};
+ZT153.GLOW=true; ZT153.EMBER=true;
 ZT153.more=function(c,dx,dy,s,t){ var G=ZT153.glowI;
   if(!ZT153._gl){ ZT153._gl=1; var im=new Image(); im.onload=function(){ ZT153.glowI=im; }; im.src=ZT153.BASE+'glow/runes.webp'; fetch(ZT153.BASE+'glow/glow.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){ ZT153.glowJ=j; }).catch(function(){}); }
   var J=ZT153.glowJ;
-  if(ZT153.GLOW&&G&&J){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.32+0.22*Math.sin(t*2*Math.PI/4)+0.06*Math.sin(t*2*Math.PI/1.3); c.drawImage(G,dx+J.runes[0]*s,dy+J.runes[1]*s,G.width*s,G.height*s); c.restore(); }
+  if(ZT153.GLOW&&G&&J){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.15+0.09*Math.sin(t*2*Math.PI/6)+0.03*Math.sin(t*2*Math.PI/2);      /* round 155 (Kris: "the runes not glow too much, cut it down some"): about half, breathing over 6 s */ c.drawImage(G,dx+J.runes[0]*s,dy+J.runes[1]*s,G.width*s,G.height*s); c.restore(); }
   if(ZT153.EMBER&&J&&J.mouth)ZT153.ember(c,dx,dy,s,t,J.mouth);
   ZT153.beasts(c,dx,dy,s,t); };
 // the volcano's burst: all of it worked out from the time alone, so a recording is the same every time
-ZT153.ember=function(c,dx,dy,s,t,M){ var P=7, k=Math.floor(t/P), u=t-k*P; if(u>2.6)return; var mx=dx+M[0]*s, my=dy+M[1]*s;
+ZT153.ember=function(c,dx,dy,s,t,M){ var P=8, k=Math.floor(t/P), u=t-k*P; if(u>2.6)return; var mx=dx+M[0]*s, my=dy+M[1]*s;
   var rnd=function(i){ var x=Math.sin((k*97+i)*12.9898)*43758.5453; return x-Math.floor(x); };
   c.save(); c.globalCompositeOperation='lighter';
   if(u<0.6){ var fa=(u<0.12?u/0.12:1-(u-0.12)/0.48), r=26*s*(1+u); var g=c.createRadialGradient(mx,my,0,mx,my,r); g.addColorStop(0,'rgba(255,230,150,'+(0.75*fa)+')'); g.addColorStop(0.4,'rgba(255,140,40,'+(0.45*fa)+')'); g.addColorStop(1,'rgba(255,80,20,0)'); c.fillStyle=g; c.beginPath(); c.arc(mx,my,r,0,Math.PI*2); c.fill(); }
@@ -57,17 +60,31 @@ ZT153.ember=function(c,dx,dy,s,t,M){ var P=7, k=Math.floor(t/P), u=t-k*P; if(u>2
     c.fillStyle='rgba(255,120,40,'+(0.25*(1-q))+')'; c.beginPath(); c.arc(x,y,rr*3,0,Math.PI*2); c.fill(); }
   c.restore(); };
 // the animals, when their painting is in: the patch without them, then each still, now and then moving
-ZT153.beasts=function(c,dx,dy,s,t){ if(typeof ZTL150_BOX==='undefined'||typeof ZCUT==='undefined'||!ZCUT.painted)return; var url=ZCUT.painted('title3_base'); if(!url)return;
-  if(!ZT153.noBeast){ if(!ZT153._nbl){ ZT153._nbl=1; var nb=new Image(); nb.onload=function(){ ZT153.noBeast=nb; }; nb.src=url; } return; } var B=ZTL150_BOX, NB=ZT153.noBeast, fxs=NB.width/1536;
-  ['hare','fox','owl'].forEach(function(k){ var b=B[k]; if(!b)return; var pre='tl3_'+k+'_'; if(!(ZTL150.all(pre+'a',8)&&ZTL150.all(pre+'b',8)))return;
-    var pad=14, X=b[0]-pad, Y=b[1]-pad, w=b[2]+pad*2, h=b[3]+pad*2, P=ZT153._patch=ZT153._patch||{};
+// round 155: the animals from strips cut straight from the painted sheets (tools/title/title155_beasts.py → assets/title/t155): every frame the
+// size and place the painter gave it, so nothing grows, shrinks or slides. The patch of the painting without them (title3_base) is laid where
+// each sat; each holds its resting frame, then now and then plays one movement there and back (ping-pong, 8 frames a second, cross-faded).
+// The birds cross the sky once every 24 s on their 12-frame wingbeat.
+ZT153.ANIM={ hare:{per:8, ph:1.5, start:{a:8,b:1}}, fox:{per:12, ph:4.5, start:{a:8,b:1}}, owl:{per:12, ph:10, start:{a:1,b:8}} };
+ZT153.B5='assets/title/t155/';
+ZT153.beasts=function(c,dx,dy,s,t){ if(typeof ZTL150_BOX==='undefined')return; var Q=ZT153._b5;
+  if(!Q){ Q=ZT153._b5={im:{}}; fetch(ZT153.B5+'beasts.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){ Q.j=j; }).catch(function(){});
+    ['hare_a','hare_b','fox_a','fox_b','owl_a','owl_b','birds'].forEach(function(n){ var im=new Image(); im.onload=function(){ Q.im[n]=im; }; im.src=ZT153.B5+n+'.webp'; });
+    if(typeof ZCUT!=='undefined'&&ZCUT.painted){ var url=ZCUT.painted('title3_base'); if(url){ var nb=new Image(); nb.onload=function(){ Q.nb=nb; }; nb.src=url; } } return; }
+  if(!Q.j||!Q.nb)return; var B=ZTL150_BOX, NB=Q.nb, fxs=NB.width/1536;
+  ['hare','fox','owl'].forEach(function(k){ var b=B[k], M=Q.j[k]; if(!b||!M||!Q.im[k+'_a']||!Q.im[k+'_b'])return;
+    var pad=14, X=b[0]-pad, Y=b[1]-pad, w=b[2]+pad*2, h=b[3]+pad*2, P=Q.patch=Q.patch||{};
     if(!P[k]){ try{ var cv=document.createElement('canvas'); cv.width=w; cv.height=h; var g=cv.getContext('2d'); g.drawImage(NB,X*fxs,Y*fxs,w*fxs,h*fxs,0,0,w,h);
         var m=g.createRadialGradient(w/2,h/2,Math.min(w,h)*0.32,w/2,h/2,Math.max(w,h)*0.55); m.addColorStop(0,'rgba(0,0,0,1)'); m.addColorStop(1,'rgba(0,0,0,0)'); g.globalCompositeOperation='destination-in'; g.fillStyle=m; g.fillRect(0,0,w,h); P[k]=cv; }catch(e){ P[k]=false; } }
     if(P[k])c.drawImage(P[k],dx+X*s,dy+Y*s,w*s,h*s);
-    var A=ZT153.ANIM[k], per=A.per, u=(t+A.ph)%per, mv=Math.floor((t+A.ph)/per)%2?'b':'a', f=1, f2=null, fa=0;
-    if(u<2){ var q=u<1?u*8:(2-u)*8; q=Math.max(0,Math.min(7.999,q)); f=Math.floor(q)+1; f2=Math.min(8,f+1); fa=q-Math.floor(q); } else mv='a';
-    var id=pre+mv+f, H0=ZTL150.H(pre+'a1')||b[3], kk=b[3]/H0, fx=dx+(b[0]+b[2]/2)*s, fy=dy+(b[1]+b[3])*s;
-    ZTL150.at(c,id,fx,fy,ZTL150.H(id)*kk*s,false); if(f2&&fa>0.02)ZTL150.at(c,pre+mv+f2,fx,fy,ZTL150.H(pre+mv+f2)*kk*s,false,fa); }); };
+    // which frame: the rest, or a movement there and back (2 s), every per seconds, the two movements in turn
+    var A=ZT153.ANIM[k], u=(t+A.ph)%A.per, mv=Math.floor((t+A.ph)/A.per)%2?'b':'a', rest=M.rest, fr=rest, fr2=null, fa=0;
+    if(u<2){ var st=A.start[mv], q=(u<1?u:2-u)*7.999, d=st===1?1:-1, i0=Math.floor(q), i1=Math.min(7,i0+1); fr=mv+(st+d*i0); fr2=mv+(st+d*i1); fa=q-i0; }
+    var kk=b[3]/(M.foot-M.top), cw=M.cw*kk*s, ch=M.ch*kk*s, x0=dx+(b[0]+b[2]/2)*s-M.fx*kk*s, y0=dy+(b[1]+b[3])*s-M.foot*kk*s;
+    var cell=function(f,al){ var S=Q.im[k+'_'+f[0]], i=+f.slice(1)-1; c.save(); c.globalAlpha*=al; c.drawImage(S,i*M.cw,0,M.cw,M.ch,x0,y0,cw,ch); c.restore(); };
+    cell(fr,1); if(fr2&&fr2!==fr&&fa>0.02)cell(fr2,fa); });
+  // the birds: a crossing every 24 s
+  var BJ=Q.j.birds, BI=Q.im.birds; if(BJ&&BI){ var bt=(t+14)%24; if(bt<11){ var bx=-260+bt/11*(1536+520), by=120+Math.sin(bt*0.9)*14, f=Math.floor(t*10)%12, kb=70/BJ.ch;
+      c.drawImage(BI,f*BJ.cw,0,BJ.cw,BJ.ch,dx+bx*s,dy+by*s,BJ.cw*kb*s,BJ.ch*kb*s); } } };
 (function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ if(ZT153.on&&ZT146.img){ ZT153.load(); try{ ZT153.draw(c,W,H,(typeof ZT153.clock==='function'?ZT153.clock():performance.now()/1000)); return; }catch(e){} } return d0.apply(this,arguments); }; })();
 if(typeof ZTL150!=='undefined')ZTL150.on=false;      /* take 2 retired */
 
@@ -109,7 +126,7 @@ ZK153.wake=function(sc){ var n=ZK153.WAKE[ZR151.lv()]||0; if(!n||!sc.monsters)re
     try{ if(st&&n0>0&&st.order&&st.order.length===0&&!st.solved)ZK153.wake(sc); if(ZK153.on&&ZS147G.pz(sc)){ if(sc._k153i!==sc.floor+'|'+(sc._site&&sc._site.id)){ sc._k153i=sc.floor+'|'+(sc._site&&sc._site.id); sc._k153=null; sc._k153said=0; ZK153.init(sc); } ZK153.tick(sc); } }catch(e){} return r; }; })();
 
 // ── THE GLORY ROOM ──
-var ZGR153={ on:true, W:1536, H:1024, TAP:[515,58,1025,240], PED:[767,318], DOOR_Y:0.93,
+var ZGR153={ on:true, LIBDOOR:false,      /* round 155 (Kris: "now we are going to have a separate hall for the glory items, not a doorway in the back of the library"): the library's back door is gone — the Hall of Deeds (27zzv) opens onto the Glory room */ W:1536, H:1024, TAP:[515,58,1025,240], PED:[767,318], DOOR_Y:0.93,
   // the walls and pillars of the painted room (painting px): where you cannot walk
   SOLID:[[0,0,1536,300],[0,0,210,1024],[1326,0,1536,1024],[255,250,440,590],[255,490,400,860],[1095,250,1280,590],[1136,490,1281,860],[690,240,845,380],[0,900,660,1024],[876,900,1536,1024]],
   has:function(ps){ return !!(ps&&ps.glory&&Object.keys(ps.glory).some(function(k){ return (ps.glory[k]||[]).length; })); },
@@ -123,7 +140,7 @@ ZGR153.doorTex=function(sc){ if(sc.textures.exists('gr153_door'))return 'gr153_d
   g.strokeStyle='#4a2a14'; g.lineWidth=1.5; g.beginPath(); g.moveTo(18,8); g.lineTo(18,46); g.stroke(); g.fillStyle='#ffd86a'; g.beginPath(); for(var i=0;i<10;i++){ var a=-Math.PI/2+i*Math.PI/5, r=i%2?2.6:6; g.lineTo(18+Math.cos(a)*r,22+Math.sin(a)*r); } g.fill(); g.fillStyle='#e8c060'; g.fillRect(13,32,2,3); g.fillRect(21,32,2,3);
   sc.textures.addCanvas('gr153_door',c); return 'gr153_door'; };
 setTimeout(function(){ if(typeof BuildingScene==='undefined')return; var P=BuildingScene.prototype, c0=P.create, k0=P._checkBuildingInteraction, s0=P._spawnPlayer;
-  P.create=function(){ var r=c0.apply(this,arguments); try{ if(!ZGR153.on||!this.building||this.building.type!=='library')return r; var D=this._gr153=ZGR153.door(this); if(!D)return r;
+  P.create=function(){ var r=c0.apply(this,arguments); try{ if(!ZGR153.on||!ZGR153.LIBDOOR||!this.building||this.building.type!=='library')return r; var D=this._gr153=ZGR153.door(this); if(!D)return r;
       var id=null; try{ var Z=_scn(); if(Z&&Z.has('int_glory_door'))id='int_glory_door'; }catch(e){}
       /* the library remade round its new door (Kris: "remake the library main room as needed … an entry door at the back"): the furniture
          standing against the back wall where the door goes (a tall bookshelf) is taken out, and the door stands in the wall, two tiles tall */
@@ -153,7 +170,7 @@ class GloryRoomScene extends Phaser.Scene{
     cam.startFollow(cont,true,0.12,0.12);
     this.keys=this.input.keyboard.addKeys({UP:'UP',DOWN:'DOWN',LEFT:'LEFT',RIGHT:'RIGHT',W:'W',A:'A',S:'S',D:'D',TAB:Phaser.Input.Keyboard.KeyCodes.TAB}); this.input.keyboard.on('keydown-TAB',function(e){ e.preventDefault(); });
     this.prompt=domText(this,x,y,'',{fontSize:'12px',color:'#ffff88',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3}).setOrigin(0.5).setDepth(9500);
-    domText(this,W/2,H*0.985,'▼ Back to the library',{fontSize:'12px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3}).setOrigin(0.5,1).setDepth(9300);
+    domText(this,W/2,H*0.985,(this.building&&this.building.type==='hall')?'▼ Out to the village':'▼ Back to the library',{fontSize:'12px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3}).setOrigin(0.5,1).setDepth(9300);
     document.getElementById('hud').style.display='';
     if(!ps.gloryShown){ ps.gloryShown=1; var O=ZGR153.twin(ps); try{ var im=this.add.image(W/2-90,H*0.5,'__WHITE').setOrigin(0.5,1); if(typeof ZAtlas!=='undefined'&&ZAtlas.set(im,O.ch,'idle','b',0)){ im.setScale(ZAtlas.heroK()*1.9).setDepth(H*0.5); } else im.destroy(); }catch(e){}
       [['Look — the tapestry. They wove our first quest into it!',600],['Every place we clear goes up here, and the harder the way we take, the brighter its marks.',4200],['One day, if we ever beat a place at Ragnarök… the dragon cup goes on that pedestal.',7800]].forEach(function(L){ self.time.delayedCall(L[1],function(){ try{ showNotif('💬 '+O.name+': "'+L[0]+'"','#ffe9a8'); }catch(e){} }); }); } }
@@ -175,7 +192,7 @@ class GloryRoomScene extends Phaser.Scene{
     this.bCont.setPosition(this.bx,this.by).setDepth(this.by); if(this.bWalkSt){ this.bWalkSt.dir=_heroDirFromVel(vx,vy,this.bWalkSt.dir); _heroAnimate(this,this.bSprite,this.bWalkSt,vx,vy,dt,0,0); }
     var nearT=this.by<400&&this.bx>460&&this.bx<1080; this.prompt.setText(nearT?'[Tab] Look at the tapestry':'').setPosition(this.bx,this.by-70).setVisible(nearT);
     if(nearT&&Phaser.Input.Keyboard.JustDown(k.TAB))ZGR153.view(this.worldScene);
-    if(this.by>ZGR153.H*ZGR153.DOOR_Y){ this.scene.launch('Building',{building:this.building,worldScene:this.worldScene,fromGlory:true}); this.scene.stop('GloryRoom'); } } }
+    if(this.by>ZGR153.H*ZGR153.DOOR_Y&&!this._out){ this._out=1; if(this.building&&this.building.type==='hall'){ ZHALL155.leave(this); return; } this.scene.launch('Building',{building:this.building,worldScene:this.worldScene,fromGlory:true}); this.scene.stop('GloryRoom'); } } }
 // Tab at the tapestry: the whole of it, every site with its marks (and the ones still to weave)
 // a site's name for the tapestry (the island castles have none of their own on the world's list)
 ZGR153.nm=function(s){ if(s.name)return s.name; try{ var C=typeof CASTLE_ISLANDS!=='undefined'&&s.castle&&CASTLE_ISLANDS[s.castle]; if(C)return C.castleName||(C.castle?String(C.castle).split('_').map(function(w){ return w.charAt(0).toUpperCase()+w.slice(1); }).join(' '):String(C.name).replace(' Isle','')+' Castle'); if(s.type==='harbor'&&typeof _islName==='function')return _islName(s.section+(s.isle||'a')); }catch(e){} return (typeof MAIN_QUEST_DEFS!=='undefined'&&MAIN_QUEST_DEFS[s.type]&&MAIN_QUEST_DEFS[s.type].title)||'A site'; };
@@ -188,4 +205,4 @@ ZGR153.view=function(ws){ var ps=ws.playerState, G=ps.glory||{}, S=ZGLORY.sites(
   document.body.appendChild(o); var k=function(e){ if(e.key==='Escape'||e.key==='Tab'){ e.preventDefault(); o.remove(); document.removeEventListener('keydown',k,true); } }; document.addEventListener('keydown',k,true); o.addEventListener('click',function(){ o.remove(); document.removeEventListener('keydown',k,true); }); };
 // add the scene to the running game; the twin's word the first time a site is cleared
 setTimeout(function(){ try{ if(typeof game!=='undefined'&&game.scene&&!game.scene.getScene('GloryRoom'))game.scene.add('GloryRoom',GloryRoomScene,false); }catch(e){ console.warn('gr153 scene',e); } },0);
-setTimeout(function(){ if(typeof WorldScene==='undefined')return; var P=WorldScene.prototype, u0=P.update; P.update=function(){ var r=u0.apply(this,arguments); try{ var ps=this.playerState; if(ps&&!ps.gloryInvite&&ZGR153.has(ps)&&!game.scene.isActive('Dungeon')){ ps.gloryInvite=1; var O=ZGR153.twin(ps); showNotif('💬 '+O.name+': "Our first place cleared! I heard the library has opened a new room — let\'s go and see when we\'re back in the village."','#ffe9a8'); } }catch(e){} return r; }; },0);
+setTimeout(function(){ if(typeof WorldScene==='undefined')return; var P=WorldScene.prototype, u0=P.update; P.update=function(){ var r=u0.apply(this,arguments); try{ var ps=this.playerState; if(ps&&!ps.gloryInvite&&ZGR153.has(ps)&&!game.scene.isActive('Dungeon')){ ps.gloryInvite=1; var O=ZGR153.twin(ps); showNotif('💬 '+O.name+': "Our first place cleared! The elders have woven it into the tapestry in the Hall of Deeds — let\'s go and see when we\'re back in the village!"','#ffe9a8'); } }catch(e){} return r; }; },0);

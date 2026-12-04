@@ -17,3 +17,11 @@ var ZENG={ ver:(typeof Phaser!=='undefined'&&Phaser.VERSION)||'0', major:parseIn
   rtDone:function(rt){ if(ZENG.v4&&rt&&rt.render)rt.render(); return rt; },
   config:function(cfg){ if(ZENG.v4){ cfg.render=cfg.render||{}; if(cfg.render.roundPixels===undefined&&cfg.roundPixels===undefined)cfg.render.roundPixels=true; } return cfg; }
 };
+
+/* round 155 (the Phaser 4 move): Phaser 4's setTextureFilter re-uploads the texture from its source canvas to change the filter. The game empties
+   a canvas once it is on the GPU (round 44's memory saver, 07-site-art gpuTex), so a later filter change (the painted scenery asks for smooth
+   filtering when its first piece is made) re-uploaded an empty canvas and the world's painted pieces vanished. Here the filter is set the way
+   Phaser 3 did — on the GPU texture only, no upload. */
+ZENG.fixFilter=function(game){ try{ var R=game&&game.renderer; if(!ZENG.v4||!R||!R.gl||R._zfilt)return; R._zfilt=1;
+  R.setTextureFilter=function(texture,filter){ var gl=this.gl, f=(filter===0)?gl.LINEAR:gl.NEAREST, U=this.glTextureUnits, cur=U.units[0]; U.bind(texture,0);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f); if(texture){ texture.minFilter=f; texture.magFilter=f; } if(cur)U.bind(cur,0); return this; }; }catch(e){ console.warn('zeng filter',e); } };
