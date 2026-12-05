@@ -30,12 +30,15 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 
     if(ZT144.AUR)ZT144.aurora(c,W,H,t);      /* round 145 (Kris: "we need to take out the digital aurora"): off — the moving title comes as painted frames / a Flow clip (r145) */
     var v=c.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H*0.95); v.addColorStop(0,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,0.4)'); c.fillStyle=v; c.fillRect(0,0,W,H);
     var L=sc._t144L, lz=Z.META.items[ZT144.LOGO], lh=L.logo.w*lz[4]/lz[3], bob=Math.sin(t*0.8)*H*0.004;
-    c.save(); c.shadowColor='rgba(111,227,245,0.35)'; c.shadowBlur=H*0.04; var zl=Z.size(ZT144.LOGO,lh); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh/2+zl.ay+bob,lh,{shadow:false}); c.restore();
+    /* round 162 (Kris: "come up with a way for the zola and zoldor title image to slightly pulse and glow instead of being fully static"): the logo breathes (±0.8 % in size over 5 s), its rune-glow halo swells with it, and a soft light sweeps through it every 9 s (ZT162.logo) */
+    var lp=(typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoK(t):1, lh2=lh*lp;
+    c.save(); c.shadowColor='rgba(111,227,245,'+((typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoGlowA(t):0.35)+')'; c.shadowBlur=H*0.04*(lp>1?1+(lp-1)*25:1); var zl=Z.size(ZT144.LOGO,lh2); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); c.restore();
+    if(typeof ZT162!=='undefined'&&ZT162.on)try{ ZT162.logo(c,Z,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,t); }catch(e){}
     var p=sc.input&&sc.input.activePointer, ids=[ZT144.NEW,ZT144.RET];
     L.btns.forEach(function(b,i){ var id=ids[i]; if(sc._t144Labels&&sc._t144Labels[i]==='RETURNING PLAYER')id=ZT144.RET; else if(sc._t144Labels)id=ZT144.NEW;
       var hov=p&&p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h, k=hov?1.04:1, bh=b.h*k, cx=b.x+b.w/2, zq=Z.size(id,bh), by=b.y+b.h/2-bh/2+(zq?zq.ay:bh);
-      c.save(); if(hov){ c.shadowColor='rgba(255,226,140,0.85)'; c.shadowBlur=H*0.035; } Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore();
-      if(hov){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.18+0.08*Math.sin(t*6); Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore(); } }); } };
+      c.save(); if(hov){ c.shadowColor='rgba(255,226,140,0.85)'; c.shadowBlur=H*0.035; } var bid=(typeof ZT162!=='undefined')?ZT162.btn(c,Z,id,i,b,bh,cx,by,sc):null; if(!bid)Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore();
+      if(hov){ c.save(); c.globalCompositeOperation='lighter'; c.globalAlpha=0.18+0.08*Math.sin(t*6); if(bid)ZT162.btn(c,Z,id,i,b,bh,cx,by,sc,true); else Z.draw(c,id,cx,by,bh,{shadow:false}); c.restore(); } }); } };
 (function(){ if(typeof TitleScene==='undefined')return; var P=TitleScene.prototype, cr0=P.create, pa0=P._paint, up0=P.update;
   P.create=function(){ var self=this; this._t144=false; this._t144wait=false;
     if(ZT144.on&&ZT144.ready()){ var hl=typeof ZBrand!=='undefined'&&ZBrand.homeLayout; this._t144=true;

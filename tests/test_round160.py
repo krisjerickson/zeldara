@@ -9,8 +9,8 @@ def check(name, cond, info=''):
     ok_all.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name + ('  ' + str(info) if info else ''))
 with game(painted=True, w=1280, h=720) as g:
     g.wait(5000); g.js("(()=>{ ZLOOK.watch=function(){}; return 1; })()")
-    r = g.js("({d:ZL159.DEPTH, hooked:ZT153.birds===ZT160.birds&&(ZT153.pose===ZT160.pose||(typeof ZT161!=='undefined'&&ZT153.pose===ZT161.pose)), later:ZScn.LATER.test('light157-0')&&ZScn.LATER.test('light159-0')&&!ZScn.SKIPPG.test('light157-0'), sheets:ZSCN.SHEETS.filter(function(s){ return s.wave===160; }).length})")
-    check('lights breathe 5 %; the title on its round-160 birds and pose; the picked lights load; 6 sheets asked', r['d'] in (0.05, 0.03) and r['hooked'] and r['later'] and r['sheets'] == 6, r)
+    r = g.js("({d:ZL159.DEPTH, hooked:(ZT153.birds===ZT160.birds||(typeof ZT162!=='undefined'&&ZT153.birds===ZT162.birds))&&(ZT153.pose===ZT160.pose||(typeof ZT161!=='undefined'&&ZT153.pose===ZT161.pose)||(typeof ZT162!=='undefined'&&ZT153.pose===ZT162.pose)), later:ZScn.LATER.test('light157-0')&&ZScn.LATER.test('light159-0')&&!ZScn.SKIPPG.test('light157-0'), sheets:ZSCN.SHEETS.filter(function(s){ return s.wave===160; }).length})")
+    check('lights breathe 5 %; the title on its round-160 birds and pose; the picked lights load; 6 sheets asked', r['d'] in (0.05, 0.03, 0.04) and r['hooked'] and r['later'] and r['sheets'] == 6, r)
     r = g.js("""(()=>{ var c=document.createElement('canvas'); c.width=640; c.height=427; var x=c.getContext('2d'), err=null; ZT153.on=true; try{ [2,11,23,47].forEach(function(t){ ZT153.draw(x,640,427,t); ZT160.fog(x,0,0,0.4167,t); ZT160.leaves(x,0,0,0.4167,t); }); }catch(e){ err=String(e); } ZT153.on=false; return {err:err, fog:!!ZT160._fog}; })()""")
     check('the title draws with the fog, the leaves and the birds (no error)', not r['err'] and r['fog'], r)
     if g.js("ZLOOK.v4()"):

@@ -17,7 +17,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
   {dx:-15,dy:-3,w:5,h:4,type:'library'}, {dx:-27,dy:-4,w:6,h:5,type:'hall'}];      /* round 155: the Hall of Deeds (Kris ✓ place A) */      // round 80 (Kris: "the other twin studying needs to be in a separate library building … make space for a library in the town"; L2: near your Home)
 // round 44 (Kris: "The village is too cluttered when at the final stage … look for how to reorganize such that walking paths and roads connect you to all
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
-var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null };      // round 52: what the village plan adds beyond its stage
+var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
 var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
   mills:[0,1,2,2,3], trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
@@ -143,7 +143,7 @@ function villagePlan(stage,ok,water){
   if(st>=4)[[0,-9],[0,9],[9,0],[-9,0]].forEach(function(q){ plan.ley.push({pts:[[q[0]*0.8,q[1]*0.8],[q[0]*3.6,q[1]*3.6]],col:'#6fe3f5'}); });
   // core buildings (enterable) — drawn with the Lab's house painter
   VILLAGE_CORE.forEach(function(b){ var L=VR_CORE_LOOK[b.type]||{}; P('vbuild',b.dx,b.dy,b.w,b.h,Object.assign({doorX:Math.floor(b.w/2),chimney:true,flowers:st>=3,core:b.type},L),false);
-    P('lantern',b.dx+Math.floor(b.w/2)+(b.w>=5?2:1),b.dy+b.h,1,1,{col:'#ffd27a'},false); });
+    if(!VR_EXTRA.r162)P('lantern',b.dx+Math.floor(b.w/2)+(b.w>=5?2:1),b.dy+b.h,1,1,{col:'#ffd27a'},false); });      /* round 162: the door lanterns are placed by district (27zzze) */
   // houses: the first N lots within this stage's radius
   var HW=[]; VR_HOUSE_LOOKS.forEach(function(L,i){ for(var q=0;q<L.w;q++)HW.push(i); });
   // buildings = enterable + houses + fishing hut + craftsmen's halls + boathouse + lake house → VR.total[s]
@@ -151,7 +151,7 @@ function villagePlan(stage,ok,water){
   var nh=0; lots.forEach(function(l,i){ if(nh>=wantH||!inR(l.x,l.y,l.w,l.h))return; nh++;
     var HR=rngOf(7001+i*31), L=VR_HOUSE_LOOKS[HR.pick(HW)], ch=HR.chance(0.75);
     P('vbuild',l.x,l.y,l.w,l.h,{style:L.style,roof:HR.pick(L.roofs),roofPat:L.roofPat,chimney:ch,smoke:ch&&HR.chance(0.72),flowers:HR.chance(st>=3?0.7:0.35),doorX:Math.floor(l.w/2),nl:1,wallH:L.style==='round'?40:44},true);
-    var lx=l.x+Math.floor(l.w/2)+1; if(lx<l.x+l.w)P('lantern',lx,l.y+l.h,1,1,{col:HR.pick(['#ffd27a','#ffc070','#9fe8ff'])},false);
+    var lx=l.x+Math.floor(l.w/2)+1; if(lx<l.x+l.w&&!VR_EXTRA.r162)P('lantern',lx,l.y+l.h,1,1,{col:HR.pick(['#ffd27a','#ffc070','#9fe8ff'])},false);
     if(HR.chance(0.5))P('flowers',l.x-1,l.y+l.h,1,1,{n:6,solid:false},false);
     if((i*7+3)%5<2)P('vdress',l.x-1,l.y+l.h-1,1,1,{id:['vp_woodpile','vp_barrels','vp_crates','vp_haystack','vp_laundry'][i%5]},i%5!==4); });      /* round 86c: woodpiles, barrels, crates and haystacks are solid (the laundry line is not) */
   plan.houses=VILLAGE_CORE.length+nh+extra;

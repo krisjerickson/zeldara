@@ -5,6 +5,9 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t162_districts','⭐ Round 162: the lanterns by district — the thesis and the map; the watchman on his round','Round 162 tab → The lanterns by district','r162','r162-districts',['r162-districts','r162-watch']],
+    ['t162_clips','⭐ The title\'s creatures as Gemini videos — run title_gemini.ps1 (13 clips, ~$3.64)','Round 162 tab → The title\'s creatures','r162','r162-clips',['r162-clips']],
+    ['t162_fixes','Round 162: your round-161 notes done (game speed now, even tree, breath halfway, buttons, logo) — check','Round 162 tab → top','r162','r162-fixes',['r162-fixes','r162-green','r162-village','r162-title']],
     ['t161_boats','⭐ Round 161: the Zola and Zoldor longboats — pick the designs','Round 161 tab → The longboats','r161','r161-b_zola',['r161-b_faering','r161-b_zola','r161-b_zoldor','r161-b_knarr','r161-b_drakkar','r161-b_worldtree','r161-b_build']],
     ['t161_harbour','⭐ The harbour growing each season, and the boat at the end — pick','Round 161 tab → The harbour','r161','r161-h_1',['r161-h_1','r161-h_2','r161-h_3','r161-h_4','r161-h_5','r161-endboat']],
     ['t161_fixes','Round 161: the calmer village at night, the watchman, the title — check','Round 161 tab → top','r161','r161-fixes',['r161-fixes']],

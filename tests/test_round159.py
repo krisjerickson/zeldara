@@ -9,7 +9,7 @@ def check(name, cond, info=''):
     ok_all.append(bool(cond)); print(('PASS ' if cond else 'FAIL ') + name + ('  ' + str(info) if info else ''))
 with game(painted=True, w=1280, h=720) as g:
     g.wait(5000); g.js("(()=>{ ZLOOK.watch=function(){}; return 1; })()")
-    r = g.js("({t:ZQF157.EXPO.target, amb:ZFX156.AMB, hr:ZFX156.HERO.r, hi:ZFX156.HERO.i, skip:ZScn.SKIPPG.test('logo-0')&&!ZScn.SKIPPG.test('light157-0'), later:ZScn.LATER.test('spirit158-0')&&ZScn.LATER.test('light157-0'), flick:typeof ZL159.flick, aw:ZAW159.on, t159:ZT153.pose===ZT159.pose||(typeof ZT160!=='undefined'&&ZT153.pose===ZT160.pose)||(typeof ZT161!=='undefined'&&ZT153.pose===ZT161.pose)})")
+    r = g.js("({t:ZQF157.EXPO.target, amb:ZFX156.AMB, hr:ZFX156.HERO.r, hi:ZFX156.HERO.i, skip:ZScn.SKIPPG.test('logo-0')&&!ZScn.SKIPPG.test('light157-0'), later:ZScn.LATER.test('spirit158-0')&&ZScn.LATER.test('light157-0'), flick:typeof ZL159.flick, aw:ZAW159.on, t159:ZT153.pose===ZT159.pose||(typeof ZT160!=='undefined'&&ZT153.pose===ZT160.pose)||(typeof ZT161!=='undefined'&&ZT153.pose===ZT161.pose)||(typeof ZT162!=='undefined'&&ZT153.pose===ZT162.pose)})")
     check('dungeons halfway (exposure 29, the dark 0.76, your light r 280 i 0.75); the logo takes never loaded, the picked lights and the dancer load later (r160); lights and title hooked', r['t'] == 29 and r['amb'] == 0.76 and r['hr'] == 280 and r['hi'] == 0.75 and r['skip'] and r['later'] and r['flick'] == 'function' and r['aw'] and r['t159'], r)
     # the title: the plan has six movements; the owl's are mostly its head; rest is d1 once d is in
     r = g.js("""(()=>{ var P=ZT159.plan(), c={}; ['hare','fox','owl'].forEach(function(k){ c[k]={}; P[k].forEach(function(e){ c[k][e.mv]=(c[k][e.mv]||0)+1; }); });

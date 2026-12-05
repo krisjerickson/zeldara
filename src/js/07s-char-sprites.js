@@ -234,7 +234,7 @@ CH('npc','Village folk','vf_kid1','Pip',['person','play','#e0a030,#3a4a6a,#ff604
 CH('npc','Village folk','vf_boatwright','Hesk the Boatwright',['person','hammer','#6a5a4a,#3a2a20,#c8a060,#201810,#d8a888,#2a2a2a','bandana,leather,hammer,beard'],
   'The boathouse (stage 2+)','A wiry boat builder in a red bandana and leather apron.','Hammers planks on a hull.');
 CH('npc','Village folk','vf_guard','Watchman Corr',['person','stand','#4a5a7a,#2a2a3a,#e8c040,#201810,#e0b890,#3a2a1a','armor,helmet,spear,shield'],
-  'At the gates (stage 3+)','A gate guard in blue livery and a steel cap, spear upright.','Stands watch; salutes when you pass the gate.');
+  'At the gates by day (stage 3+); on his round of the village by night','A gate guard in blue livery and a steel cap, spear upright.','Stands watch at the gate by day. At night he walks a slow round past every door with his lantern, calling the hour — "Midnight, and all is well!"');
 CH('npc','Village folk','vf_miller','Greta the Miller',['person','carry','#e8dcc0,#6a5a4a,#c8a060,#201810,#f0c8a0,#c8a060','scarf,sack,apron'],
   'By the windmill (stage 2+)','Flour-dusted miller in a pale dress and scarf, a sack over her shoulder.','Hauls sacks of flour from the mill.');
 CH('npc','Village folk','vf_kid2','Wren',['person','play','#60a0e0,#4a3a5a,#ffe060,#201810,#e8c0a0,#1a1a1a','child,pony,rosy'],

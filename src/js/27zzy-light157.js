@@ -57,7 +57,7 @@ var ZQF157={ on:true, _n:0, HERO_UNLIT:true, part:{moon:true, aurora:true, windo
     Q.made1=0; if(ZQF157.part.windows){ (ws._qf157B||[]).forEach(function(im){ if(!im.scene||!im.visible)return; var inV=im.x>V.x-300&&im.x<V.right+300&&im.y>V.y-200&&im.y<V.bottom+500;
         if(!im._qfw&&im._qfw!==false&&n>0.01&&inV&&!Q.made1){ Q.made1=1; var k=ZQF157.winTex(ws,im);      /* at most one new window picture a frame (they were all made at once as night fell — a hitch) */ im._qfw=k?ws.add.image(im.x,im.y,k):false; if(im._qfw){ var T=ws.textures.get(k)._qf, sx=im.scaleX, sy=im.scaleY;
             im._qfw.setOrigin((im.originX*T.W+T.P)/(T.W+T.P*2),(im.originY*T.H+T.P)/(T.H+T.P*2)).setScale(sx,sy).setBlendMode(A).setDepth(im.depth+0.01); im._qfm=ws.make.image({x:0,y:0,key:k,add:false}).setOrigin(im._qfw.originX,im._qfw.originY).setScale(sx,sy); } }
-        if(im._qfw){ im._qfw.setVisible(n>0.01&&inV).setAlpha(ZQF157.WIN.a*n*(0.97+0.03*Math.sin(ws.time.now/2300+im.x))); } }); }
+        if(im._qfw){ im._qfw.setVisible(n>0.01&&inV).setAlpha(ZQF157.WIN.a*n*(0.95+0.05*Math.sin(ws.time.now/1200+im.x))); } }); }
     // the pools of light before the doors
     if(ZQF157.part.windows&&!Q.poolsMade&&ws.wd&&ws.wd.buildings){ Q.poolsMade=1; ws.wd.buildings.forEach(function(b){ var x=b.worldX+Math.floor(b.w/2)*TILE+TILE/2, y=b.worldY+b.h*TILE+TILE*0.5;
         Q.pools.push(ws.add.image(x,y,'qf157_dot').setBlendMode(A).setTint(0xffc070).setDisplaySize(TILE*4.2,TILE*2.2).setDepth(-5).setVisible(false)); }); }
