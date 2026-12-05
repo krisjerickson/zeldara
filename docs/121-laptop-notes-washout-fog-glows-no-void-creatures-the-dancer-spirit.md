@@ -98,3 +98,36 @@ Lab picks `r158-l_*`.
 | `test_round152` | 8/8 |
 
 The Tome: no change.
+
+## More frames — the plan Kris picked: the heroes, companions and bosses
+
+Counted from `assets/atlas/index.json`. One 4 s video per clip at $0.07 a second (third-party figure for `gemini-omni-1.2-flash` at 720p, *to confirm*) = $0.28 a clip. Not financial advice.
+
+| Who | Characters | Clips | Cost | Frames kept |
+|---|---|---|---|---|
+| The heroes — every clip, every facing | 2 | 128 | $36 | 12 |
+| Bosses and phase forms (`boss_*`, `bf_*`) — idle, move, signature attack | 44 | 234 | $66 | 8, at ≤ 200 px |
+| Fairies (float, cast, talk) and familiars (float, cast, ko, ranged) | 24 | 76 | $21 | 8 |
+| The heroes on their mounts (`ride_*`) | 22 | 66 | $18 | 8 |
+| **Total** | 92 | **504** | **≈ $141** (+10 % retakes ≈ $155) | |
+
+- **The original estimate.** It said "~60 characters × ~8 clips ≈ 480 clips, $135". The count from the atlas is 92 characters and 504 clips.
+- **Bosses' second attacks.** +44 clips, about $12, later.
+- **Retakes.** The pilot needed 1 retake in 10.
+
+**Memory** (raw RGBA, *estimate*):
+- **These groups:** today ~60 MB, about 200 MB after.
+- **What is actually loaded at once:** one hero about 40 MB, one boss in its fight about 8 MB, a fairy or mount about 3 MB.
+- **Drawing cost:** unchanged, since each frame is still one picture.
+
+**Time:** not published by Google. *Estimate:* 1–2 min a clip, so 8–17 h one at a time, or 2–4 h four at a time, on Kris's PC with his key.
+
+**Rounds:**
+- **r159:**
+  - batch start pictures (each clip's own painted frame on its own key colour);
+  - a PC runner: 4 at a time, resume, retry, a time and cost log;
+  - the batch cutter;
+  - the game reading the motion frames behind a switch (falling back to today's);
+  - then Kris runs the heroes (128 clips, ~$36).
+- **r160:** review the heroes (Lab side by side, in game) and fix; then the bosses (~$66).
+- **r161:** the fairies, familiars and mounts (~$39).

@@ -42,6 +42,7 @@
       h+=box('<h3>Spine — set aside: our own rig</h3>'+p(R157.SPINE)+p(R157.RIGLAG)+'<div class="w4-a">'+tag('r157-rig')+note('r157-rig','Which positions first?')+'</div>','#ffb070');
       h+=card(find('r157-frames'),'#c8b8ff');
       h+=box('<h3>More frames — cost, time and lag for every character</h3>'+p(R157.FRAMES)+'<div class="w4-a">'+tag('r157-frames_plan')+note('r157-frames_plan','Go ahead with the important ones first?')+'</div>','#c8b8ff');
+      h+=box('<h3>⭐ More frames — the plan you picked: heroes, companions, bosses</h3>'+p(R157.FPLAN)+'<div class="w4-a">'+tag('r158-frames_go')+note('r158-frames_go','Go ahead with r159?')+'</div>','#ffb070');
       h+=box('<h3>⭐ For you to run</h3>'+tbl(['','how'],R157.COMMANDS.map(function(r){ return ['<b>'+esc(r[0])+'</b>',r[1]]; })),'#ffb070');
       h+=card(find('r157-title'),'#c8b8ff');
       h+=box('<h3>Paintings asked for — <code>.\\tools\\sprites\\paint.ps1 -List r157</code></h3>'+p('20 sheets, 212 pictures: light sources to review (10 sheets: street lamps, wall torches, braziers, rune lamps, lanterns, crystals, glowing plants, lava, candles, magic lights); wall fronts (6: stone, ice, ember rock, timber, crystal cave, roots — more realistic); the hare, fox and owl\'s three more movements (each from a resting pose looking away; the owl moving only its head); the birds\' wingbeat redone.'),'#9aa0b4');
