@@ -138,7 +138,7 @@ function villagePlan(stage,ok,water){
   // the runestone green: rune circle, standing stones, well; ley lines grow with the village
   P('runecircle',-3,-3,7,7,{col:'#63f2dc',n:12,solid:false,logo:true,grow:2.12});   // round 14: the Zola logo is set into the plaza floor where the game begins; round 15: as wide as the ring of standing stones (grow)
   var stones=[]; for(var k=0;k<8;k++){ var a=(k/8+1/16)*Math.PI*2, sx=Math.round(Math.cos(a)*7.4), sy=Math.round(Math.sin(a)*7.4); if(Math.abs(sx-4)<=1&&Math.abs(sy-3)<=1)continue; stones.push([sx,sy]); P('stone',sx,sy,1,1,{rune:'#6fe3f5',tall:44+(k%3)*8},true); }
-  P('well',-6,3,1,1,{},true);
+  P('well',-10,3,1,1,{},true);      /* round 161 (Kris: "the city well oddly overlaps with one of the runestones"): moved out of the stone ring */
   if(st>=2)plan.ley.push({pts:stones.concat([stones[0]]),col:'#6fe3f5'});
   if(st>=4)[[0,-9],[0,9],[9,0],[-9,0]].forEach(function(q){ plan.ley.push({pts:[[q[0]*0.8,q[1]*0.8],[q[0]*3.6,q[1]*3.6]],col:'#6fe3f5'}); });
   // core buildings (enterable) — drawn with the Lab's house painter

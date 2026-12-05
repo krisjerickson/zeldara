@@ -5,6 +5,9 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t161_boats','⭐ Round 161: the Zola and Zoldor longboats — pick the designs','Round 161 tab → The longboats','r161','r161-b_zola',['r161-b_faering','r161-b_zola','r161-b_zoldor','r161-b_knarr','r161-b_drakkar','r161-b_worldtree','r161-b_build']],
+    ['t161_harbour','⭐ The harbour growing each season, and the boat at the end — pick','Round 161 tab → The harbour','r161','r161-h_1',['r161-h_1','r161-h_2','r161-h_3','r161-h_4','r161-h_5','r161-endboat']],
+    ['t161_fixes','Round 161: the calmer village at night, the watchman, the title — check','Round 161 tab → top','r161','r161-fixes',['r161-fixes']],
     ['t160_fixes','⭐ Round 160: your round-159 notes done — the village at night, the title; rerun the benchmark (Ctrl+F5 first)','Rounds 157–160 tab → top','r157','r160-fixes',['r160-fixes']],
     ['t160_pick','⭐ Pick from the new paintings: village lanterns, torches, the lighthouse, the shades','Rounds 157–160 tab → Pick','r157','r160-vl159_lamps',['r160-vl159_lamps','r160-vl159_torches','r160-lh159','r160-sh159']],
     ['t159_size','⭐ Round 159: the game\'s download size (~1.06 GB) — keep the rules? which cut-scene quality?','Rounds 157–160 tab → The download size','r157','r159-size',['r159-size','r159-v720av1','r159-v720h264','r159-v1080av1','r159-v1080h264']],
