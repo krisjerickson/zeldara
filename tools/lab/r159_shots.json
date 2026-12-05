@@ -1,0 +1,402 @@
+{
+ "s1_tower": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 3,
+    "y": 3,
+    "median": 28.5
+   },
+   {
+    "t": "wake",
+    "x": 44,
+    "y": 38,
+    "median": 22.6
+   }
+  ]
+ },
+ "s1_dungeon": {
+  "size": [
+   74,
+   56
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 67,
+    "y": 13,
+    "median": 36.6
+   },
+   {
+    "t": "wake",
+    "x": 10,
+    "y": 49,
+    "median": 31.6
+   }
+  ]
+ },
+ "s2_tower": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 12,
+    "y": 3,
+    "median": 31.8
+   },
+   {
+    "t": "wake",
+    "x": 44,
+    "y": 31,
+    "median": 29.4
+   }
+  ]
+ },
+ "s2_dungeon": {
+  "size": [
+   74,
+   56
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 12,
+    "y": 38,
+    "median": 39.4
+   },
+   {
+    "t": "lever",
+    "x": 66,
+    "y": 16,
+    "median": 26.4
+   }
+  ]
+ },
+ "s2_b_moonglass": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 36,
+    "y": 31,
+    "median": 26.6
+   },
+   {
+    "t": "pick",
+    "x": 9,
+    "y": 2,
+    "median": 44.6
+   }
+  ]
+ },
+ "s2_b_crystal_grotto": {
+  "size": [
+   62,
+   48
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 19,
+    "y": 34,
+    "median": 31.5
+   },
+   {
+    "t": "tune",
+    "x": 56,
+    "y": 13,
+    "median": 40.5
+   }
+  ]
+ },
+ "s2_b_root_hollow": {
+  "size": [
+   62,
+   48
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 55,
+    "y": 8,
+    "median": 35.1
+   },
+   {
+    "t": "wake",
+    "x": 6,
+    "y": 35,
+    "median": 23.1
+   }
+  ]
+ },
+ "s3_tower": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 38,
+    "y": 32,
+    "median": 29.9
+   },
+   {
+    "t": "lever",
+    "x": 17,
+    "y": 2,
+    "median": 32.6
+   }
+  ]
+ },
+ "s3_dungeon": {
+  "size": [
+   74,
+   56
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 52,
+    "y": 41,
+    "median": 40.3
+   },
+   {
+    "t": "verse",
+    "x": 7,
+    "y": 15,
+    "median": 25.1
+   }
+  ]
+ },
+ "s3_b_sky_cloister": {
+  "size": [
+   48,
+   39
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 40,
+    "y": 30,
+    "median": 38.8
+   },
+   {
+    "t": "tune",
+    "x": 2,
+    "y": 2,
+    "median": 42.4
+   }
+  ]
+ },
+ "s3_b_rivendell": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 13,
+    "y": 20,
+    "median": 39.0
+   },
+   {
+    "t": "lever",
+    "x": 45,
+    "y": 9,
+    "median": 34.0
+   }
+  ]
+ },
+ "s3_b_pillared_hall": {
+  "size": [
+   60,
+   46
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 9,
+    "y": 36,
+    "median": 31.8
+   },
+   {
+    "t": "pick",
+    "x": 44,
+    "y": 2,
+    "median": 35.7
+   }
+  ]
+ },
+ "s4_tower": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 43,
+    "y": 6,
+    "median": 29.8
+   },
+   {
+    "t": "wake",
+    "x": 3,
+    "y": 36,
+    "median": 21.1
+   }
+  ]
+ },
+ "s4_dungeon": {
+  "size": [
+   74,
+   56
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 62,
+    "y": 49,
+    "median": 30.9
+   },
+   {
+    "t": "lever",
+    "x": 13,
+    "y": 9,
+    "median": 24.1
+   }
+  ]
+ },
+ "s4_b_reflecting_hall": {
+  "size": [
+   48,
+   42
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 34,
+    "y": 32,
+    "median": 26.1
+   },
+   {
+    "t": "step",
+    "x": 6,
+    "y": 5,
+    "median": 24.1
+   }
+  ]
+ },
+ "s4_b_boulder_field": {
+  "size": [
+   62,
+   48
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 21,
+    "y": 38,
+    "median": 43.8
+   },
+   {
+    "t": "plate",
+    "x": 49,
+    "y": 9,
+    "median": 38.7
+   }
+  ]
+ },
+ "s4_b_spiral_chasm": {
+  "size": [
+   62,
+   48
+  ],
+  "shots": [
+   {
+    "t": "wake",
+    "x": 49,
+    "y": 19,
+    "median": 29.8
+   },
+   {
+    "t": "wake",
+    "x": 4,
+    "y": 28,
+    "median": 26.1
+   }
+  ]
+ },
+ "s1_b_elven_library": {
+  "size": [
+   50,
+   42
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 35,
+    "y": 31,
+    "median": 28.2
+   },
+   {
+    "t": "verse",
+    "x": 9,
+    "y": 3,
+    "median": 32.0
+   }
+  ]
+ },
+ "s1_b_hyrule_keep": {
+  "size": [
+   48,
+   39
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 8,
+    "y": 26,
+    "median": 23.5
+   },
+   {
+    "t": "lever",
+    "x": 44,
+    "y": 2,
+    "median": 24.6
+   }
+  ]
+ },
+ "s1_b_mushroom_forest": {
+  "size": [
+   62,
+   48
+  ],
+  "shots": [
+   {
+    "t": "rune",
+    "x": 24,
+    "y": 38,
+    "median": 25.9
+   },
+   {
+    "t": "step",
+    "x": 37,
+    "y": 6,
+    "median": 27.2
+   }
+  ]
+ }
+}

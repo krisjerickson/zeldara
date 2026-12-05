@@ -78,7 +78,7 @@ Object.assign(WorldScene.prototype,{
         if(W.parked.size>WR_PARK){ var oldK=null, oldT=1e18; W.parked.forEach(function(c2,k2){ if(c2._pt<oldT){ oldT=c2._pt; oldK=k2; } }); if(oldK!==null){ self._wrUnmount(W.parked.get(oldK)); W.parked.delete(oldK); } } } });
     // runes near the hero brighten
     if(this.player){ var hx=this.player.x, hy=this.player.y, tt=(this._wrT=(this._wrT||0)+0.016);
-      W.chunks.forEach(function(ch){ ch.react.forEach(function(o,i){ var L=o._base; if(o._flicker&&!L.react){ o.setAlpha(L.a*0.8*(1-o._flicker*0.5+o._flicker*0.5*Math.sin(tt*11+i*1.7)*Math.sin(tt*7.3+i))*(1+0.5*(self._night||0))); return; } var near=Math.max(0,1-Math.hypot(hx-o.x,hy-o.y)/150);
+      W.chunks.forEach(function(ch){ ch.react.forEach(function(o,i){ var L=o._base; if(o._flicker&&!L.react){ if(typeof ZL159!=='undefined'&&ZL159.on){ ZL159.flick(o,L,i,tt,self._night||0,false); return; }      /* round 159: slower, softer, each its own rhythm */ o.setAlpha(L.a*0.8*(1-o._flicker*0.5+o._flicker*0.5*Math.sin(tt*11+i*1.7)*Math.sin(tt*7.3+i))*(1+0.5*(self._night||0))); return; } var near=Math.max(0,1-Math.hypot(hx-o.x,hy-o.y)/150);
         o.setAlpha(Math.min(1,L.a*0.8*(0.72+0.28*Math.sin(tt*1.6+i*0.9))*(1+1.6*near)*(1+0.6*(self._night||0)))); o.setScale((L.r/64)*(1+0.35*near)); }); }); }
   },
   _refreshChunkAt(tx,ty){

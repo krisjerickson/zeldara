@@ -17,7 +17,7 @@ F = ['the chain snapping, links flying, her head lifting', 'rising up from her k
      'floating free, smiling, petals of light round her']
 items = [['pz158_dancer_%d' % (i + 1), 'Dancer spirit — bound %d' % (i + 1), WHO + ', ' + d + '.' + HOLD, 96, 96] for i, d in enumerate(B)] + \
         [['pz158_dancer_free_%d' % (i + 1), 'Dancer spirit — freed %d' % (i + 1), WHO + ', ' + d + ' (the post stays, its chain broken).' + HOLD, 96, 96] for i, d in enumerate(F)]
-S = [{'id': 'sc_pz158_dancer', 'wave': 158, 'fam': 'site', 'kind': 'obj', 'cols': 4, 'rows': 3, 'size': '1536x1024', 'refs': ['sc_pz147_a', 'sc_spirit_opts_a'],
+S = [{'id': 'sc_pz158_dancer', 'wave': 158, 'fam': 'spirit158', 'kind': 'obj', 'cols': 4, 'rows': 3, 'size': '1536x1024', 'refs': ['sc_pz147_a', 'sc_spirit_opts_a'],
       'title': 'The Sunken Courtyard\'s chained dancer as a spirit: 8 frames bound (small movements), 4 frames freed.', 'items': items}]
 open(os.path.join(R, 'src', 'js', '07zt58-art-r158.js'), 'w', encoding='utf-8').write('// 07zt58-art-r158.js — round 158 (made by tools/world/r158_art.py).\n(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[158]=ZSCN.WAVES[158]||"Round 158"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' + json.dumps(S, ensure_ascii=False) + '); })();\n')
 open(os.path.join(R, 'sprites', 'requests', 'r158.txt'), 'w').write('\n'.join(x['id'] for x in S) + '\n')

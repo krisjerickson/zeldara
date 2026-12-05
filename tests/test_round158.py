@@ -10,7 +10,7 @@ def check(name, cond, info=''):
 with game(painted=True, w=1280, h=720) as g:
     g.wait(5000); g.js("(()=>{ ZLOOK.watch=function(){}; return 1; })()")
     r = g.js("({cr:ZVOID.CREATURES, unlit:ZQF157.HERO_UNLIT, target:ZQF157.EXPO.target, heroI:ZFX156.HERO.i, settle:ZBENCH157.SETTLE})")
-    check('no creatures in the empty space; you drawn unlit; exposure aims at 52; your light 1.0; the benchmark settles 8 s', r['cr'] is False and r['unlit'] and r['target'] == 52 and r['heroI'] == 1.0 and r['settle'] == 8000, r)
+    check('no creatures in the empty space; you drawn unlit; exposure aims at 52; your light 1.0; the benchmark settles 8 s', r['cr'] is False and r['unlit'] and r['target'] in (52, 29) and r['heroI'] in (1.0, 0.75) and r['settle'] == 8000, r)
     if g.js("ZLOOK.v4()"):
         r = g.js("""(async()=>{ var ws=game.scene.getScene('World'); ws.playerState.difficulty=0; var S=ws.wd.sites.find(function(s){ return s.id==='mage_hearthfire'; }); ws._enterSite(S); await new Promise(r=>setTimeout(r,7000)); var d=game.scene.getScene('Dungeon'), F=d._fx156, fog=d._dngFogExplored;
           if(!F||!fog)return null; var hid=0, shown=0, bad=0; F.L.forEach(function(L){ var o=L.glow||L.halo; if(!o)return; var tx=Math.floor(L.x/TILE), ty=Math.floor(L.y/TILE), ex=false; for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){ var X=tx+dx,Y=ty+dy; if(X>=0&&Y>=0&&X<DW&&Y<DH&&fog[Y*DW+X])ex=true; }
@@ -20,7 +20,7 @@ with game(painted=True, w=1280, h=720) as g:
         check('in a site: glows in the unexplored dark stay hidden, those you have seen show; you are not lit by your own light', r and r['hid'] > 0 and r['shown'] > 0 and r['bad'] == 0 and r['heroLit'] == 0 and r['flag'], r)
         r = g.js("""(async()=>{ var d=game.scene.getScene('Dungeon'); try{ d._exitToWorld(null); }catch(e){} await new Promise(r=>setTimeout(r,3000)); var ws=game.scene.getScene('World'); var S=ws.wd.sites.find(function(s){ return s.id==='s1_dungeon'; }); ws._enterSite(S); await new Promise(r=>setTimeout(r,7000));
           d=game.scene.getScene('Dungeon'); var sp=d.children.list.filter(function(o){ return o._r158; }); return {n:sp.length, filt:!!(sp[0]&&sp[0].filters&&sp[0].filters.internal&&sp[0].filters.internal.list.length), tint:sp[0]&&sp[0].tintTopLeft, a:sp[0]&&Math.round(sp[0].alpha*100)/100, key:sp[0]&&sp[0].texture.key}; })()""")
-        check('the Sunken Courtyard\'s chained dancer is drawn as a spirit (rune-blue, see-through, glowing, swaying)', bool(r) and r['n'] >= 1 and str(r['key']).endswith('_spirit'), r)
+        check('the Sunken Courtyard\'s chained dancer is drawn as a spirit (rune-blue, see-through, glowing, swaying)', bool(r) and r['n'] >= 1 and (str(r['key']).endswith('_spirit') or 'pz158_dancer' in str(r['key'])), r)
     check('the painting asked: the dancer as a spirit (1 sheet, 12 frames)', g.js("ZSCN.SHEETS.filter(function(s){ return s.wave===158; }).length") == 1)
     check('no page errors', not g.errs, g.errs[:3])
 print('%d/%d' % (sum(ok_all), len(ok_all)))

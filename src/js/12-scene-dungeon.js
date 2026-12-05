@@ -414,7 +414,7 @@ class DungeonScene extends Phaser.Scene{
   _labUpdate(dt){
     var m=this._lab; if(!m)return;
     this._labT+=dt; var tt=this._labT;
-    this._lightObjs.forEach(function(o,i){ if(o._flicker)o.setAlpha(o._base.a*(1-o._flicker*0.5+o._flicker*0.5*Math.sin(tt*11+i*1.7)*Math.sin(tt*7.3+i))); });
+    this._lightObjs.forEach(function(o,i){ if(o._flicker&&typeof ZL159!=='undefined'&&ZL159.on){ ZL159.flick(o,o._base,i,tt,0,true); return; } if(o._flicker)o.setAlpha(o._base.a*(1-o._flicker*0.5+o._flicker*0.5*Math.sin(tt*11+i*1.7)*Math.sin(tt*7.3+i))); });
     if(m.tick){ try{ m.tick(this,dt,tt); }catch(e){} }
     // blinded (a mage's darkness): the room itself goes black — only the master's eyes still glow
     var _bl=this._mxs&&this._mxs.blindT>0;

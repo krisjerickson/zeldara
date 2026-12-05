@@ -31,14 +31,14 @@ L = {
  'candles': ('Candles and candelabras', ['three-branch iron candelabra', 'tall church-style candle stand', 'cluster of melting candles on a stone', 'skull candle holder', 'hanging ring chandelier', 'wall candle bracket', 'lantern of candles in a niche', 'floor candelabra with seven candles']),
  'magic': ('Magic lights', ['floating glowing orb', 'wisp in a glass lamp', 'rune orb on a pedestal', 'floating ring of little lights', 'glowing seed pod', 'star-fragment in an iron cradle', 'moonstone on a plinth glowing pale', 'aurora-coloured crystal lamp'])}
 for k, (title, names) in L.items():
-    sheet('sc_lt157_' + k, 'scenery', 'Light sources to review — ' + title + ' (8 takes).', [('lt7_%s_%d' % (k, i + 1), n.capitalize(), 'A ' + n + '.' + LIT, 96, 128) for i, n in enumerate(names)], 4, 2, ('sc_vill_core_1', 'sc_int_library_grow'))
+    sheet('sc_lt157_' + k, 'light157', 'Light sources to review — ' + title + ' (8 takes).', [('lt7_%s_%d' % (k, i + 1), n.capitalize(), 'A ' + n + '.' + LIT, 96, 128) for i, n in enumerate(names)], 4, 2, ('sc_vill_core_1', 'sc_int_library_grow'))
 WALL = (' A front face of a dungeon wall, seen straight on from the game\'s slight three-quarter top-down view: realistic, solid, with depth — chiselled'
         ' blocks with bevelled edges and mortar, top edge catching the light from above, the foot darker; seamless left and right so pieces tile in a row;'
         ' hand-painted, more realistic than storybook, matching the attached site art; alone on a transparent background, no text, no pixel art.')
 REALM = [('stone', 'grey castle stone'), ('ice', 'blue-white ice blocks with frost'), ('ember', 'dark ember rock with red cracks'), ('timber', 'dark timber planks and beams over a stone base'), ('crystal', 'cave rock with violet crystal veins'), ('roots', 'earth wall woven with old roots')]
 PIECES = ['left end', 'middle', 'middle (variant)', 'middle (cracked)', 'right end', 'inner corner', 'arched doorway', 'pillar']
 for k, look in REALM:
-    sheet('sc_wf157_' + k, 'site', 'Wall fronts — ' + look + ': 8 pieces that tile in a row.', [('wf7_%s_%d' % (k, i + 1), '%s — %s' % (k, p), 'Wall front, %s: %s.%s' % (p, look, WALL), 128, 96) for i, p in enumerate(PIECES)], 4, 2, ('sc_ent_dungeon', 'sc_int_wall'), kind='tile')
+    sheet('sc_wf157_' + k, 'wall157', 'Wall fronts — ' + look + ': 8 pieces that tile in a row.', [('wf7_%s_%d' % (k, i + 1), '%s — %s' % (k, p), 'Wall front, %s: %s.%s' % (p, look, WALL), 128, 96) for i, p in enumerate(PIECES)], 4, 2, ('sc_ent_dungeon', 'sc_int_wall'))
 HOLD = (" STRICT: every cell shows the SAME animal at EXACTLY the same size, in exactly the same place in its cell, its feet (or body) on the same line —"
         " like frames of one animation filmed with a locked camera; only the moving part changes. Match the attached title painting's animal and the attached"
         " sheets' frames (same size, same place). Alone on a transparent background, no ground, no branch, no shadow, no text, no pixel art.")

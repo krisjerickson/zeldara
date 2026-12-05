@@ -5,10 +5,16 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
-    ['t158_bench','⭐ Round 158: run ?bench=1 once more (it now counts hitches) and check the fixes','Rounds 157–158 tab → top','r157','r158-fixes',['r158-fixes']],
-    ['t158_layers','⭐ What takes light and what doesn\'t — one decision per layer','Rounds 157–158 tab → Decisions','r157','r158-l_world',['r158-l_mon','r158-l_part','r158-l_shot','r158-l_loot']],
-    ['t158_scenes','Lighting for interiors, the Hall of Deeds, islands, sky, volcano games — the plan','Rounds 157–158 tab','r157','r158-sc_int',['r158-sc_int','r158-sc_glory','r158-sc_island','r158-sc_sky','r158-sc_volcano']],
-    ['t158_frames','More frames: the plan for the heroes, companions and bosses (504 clips, ~$141) — go?','Rounds 157–158 tab → More frames','r157','r158-frames_go',['r158-frames_go']],
+    ['t159_size','⭐ Round 159: the game\'s download size (~1.06 GB) — keep the rules? which cut-scene quality?','Rounds 157–159 tab → The download size','r157','r159-size',['r159-size','r159-v720av1','r159-v720h264','r159-v1080av1','r159-v1080h264']],
+    ['t159_lights','⭐ Pick the light sources and wall fronts (128 pictures, by number)','Rounds 157–159 tab → Pick the light sources','r157','r159-lt157_lamps',['r159-lt157_lamps','r159-lt157_sconces','r159-lt157_braziers','r159-wf157_stone']],
+    ['t159_village','⭐ The village\'s lights, the northern way — pick the parts','Rounds 157–159 tab → The village\'s lights','r157','r159-vl_homes',['r159-vl_homes','r159-vl_inn','r159-vl_posts','r159-vl_watch','r159-vl_moon']],
+    ['t159_fixes','⭐ Round 159 fixes: wall leaks, aurora in water, dungeons halfway, softer lights, the title','Rounds 157–159 tab → top','r157','r159-fixes',['r159-fixes']],
+    ['t159_sites','Every site\'s layout — ✓ or notes per site','Adventure sites tab → top','sites145','r159-site_s1_tower',['r159-site_s1_tower','r159-site_s1_dungeon','r159-site_s2_tower']],
+    ['t159_prop','Brazier slits, light thieves — proposals','Rounds 157–159 tab → Proposals','r157','r159-p_slits',['r159-p_slits','r159-g_thief']],
+    ['t158_bench','⭐ Round 158: run ?bench=1 once more (it now counts hitches) and check the fixes','Rounds 157–159 tab → top','r157','r158-fixes',['r158-fixes']],
+    ['t158_layers','⭐ What takes light and what doesn\'t — one decision per layer','Rounds 157–159 tab → Decisions','r157','r158-l_world',['r158-l_mon','r158-l_part','r158-l_shot','r158-l_loot']],
+    ['t158_scenes','Lighting for interiors, the Hall of Deeds, islands, sky, volcano games — the plan','Rounds 157–159 tab','r157','r158-sc_int',['r158-sc_int','r158-sc_glory','r158-sc_island','r158-sc_sky','r158-sc_volcano']],
+    ['t158_frames','More frames: the plan for the heroes, companions and bosses (504 clips, ~$141) — go?','Rounds 157–159 tab → More frames','r157','r158-frames_go',['r158-frames_go']],
     ['t157_plan','⭐ The lighting plan: A (light), B (medium) or C (comprehensive)?','Round 157 tab','r157','r157-plan_a',['r157-plan_a','r157-plan_b','r157-plan_c']],
     ['t157_qf','⭐ The lighting quick fixes (built): still too dark or too bright anywhere?','Round 157 tab → top','r157','r157-qf',['r157-qf']],
     ['t157_spine','Spine trial: open the heroes (Import Data) — our rig, Essential or Professional?','Round 157 tab → Spine','r157','r157-spine',['r157-spine']],

@@ -18,7 +18,7 @@ with game(painted=True, w=1280, h=720) as g:
     an = all(r[k]['moves'] == 'abc' and r[k]['rep'] == 0 and r[k]['n'] >= 5 and r[k]['gmin'] >= 3.4 for k in ('hare', 'fox', 'owl'))
     check('the title: one 60 s timetable, the same every run; each animal moves 5+ times in three movements, never the same twice running, 3.5 s+ apart; bursts, leaps and flocks at uneven times', r['same'] and r['loop'] and an and r['burst'] >= 4 and r['leap'] >= 3 and r['birds'] >= 3 and '-1' in r['dirs'], r)
     r = g.js("""(async()=>{ ZT153.on=true; ZT153.load(); for(var i=0;i<40;i++){ if(ZT153.idx&&ZT146.img&&ZT153._b5&&ZT153._b5.j&&ZT153._b5.nb)break; ZT146.load&&ZT146.load(); var c0=document.createElement('canvas'); c0.width=64; c0.height=40; try{ ZT153.draw(c0.getContext('2d'),64,40,1); }catch(e){} await new Promise(r=>setTimeout(r,300)); }
-      var c=document.createElement('canvas'); c.width=640; c.height=400; var x=c.getContext('2d'), err=null; try{ [3.1,17.7,41.2,59.9].forEach(function(t){ ZT153.draw(x,640,400,t); }); }catch(e){ err=String(e); } ZT153.on=false; return {err:err, hooked:ZT153.pose===ZT156.pose&&ZT153.birds===ZT156.birds}; })()""")
+      var c=document.createElement('canvas'); c.width=640; c.height=400; var x=c.getContext('2d'), err=null; try{ [3.1,17.7,41.2,59.9].forEach(function(t){ ZT153.draw(x,640,400,t); }); }catch(e){ err=String(e); } ZT153.on=false; return {err:err, hooked:(ZT153.pose===ZT156.pose||(typeof ZT159!=='undefined'&&ZT153.pose===ZT159.pose))&&(ZT153.birds===ZT156.birds||(typeof ZT159!=='undefined'&&ZT153.birds===ZT159.birds))}; })()""")
     check('the title draws on the new timetable (four moments, no error)', not r['err'] and r['hooked'], r)
     v4 = g.js("ZFX156.v4()")
     if v4:

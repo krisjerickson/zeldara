@@ -71,9 +71,38 @@ for k in ('hare', 'fox', 'owl'):
             im2 = Image.fromarray(np.ascontiguousarray(fr)); im2 = im2.resize((max(1, int(fr.shape[1] * sc)), max(1, int(fr.shape[0] * sc))), Image.LANCZOS)
             cv = Image.new('RGBA', (ref.shape[1], ref.shape[0])); cv.paste(im2, (int(round(rfx - qfx * sc)), int(round(r1 - q1 * sc))), im2)
             a2 = np.asarray(cv).copy(); dx, dy = shift(ref, a2); S['c' + str(i + 1)] = np.roll(np.roll(a2, dy, 0), dx, 1); print(k, 'c%d' % (i + 1), 'scale %.2f shift' % sc, dx, dy)
+    # round 159: three more movements (sc_tl157_<animal>.png: 8 × 3, rows d, e, f). Each starts (frame 1) from a new resting pose looking away
+    # from the viewer (Kris: "should also not look straight at you as the default"). Each row is scaled to the resting frame's body height and
+    # stood on its feet; mirrored if the mirror image overlaps the resting frame better. d1 becomes the pose held between movements.
+    dp = os.path.join(SRC, 'sc_tl157_%s.png' % k); hasd = os.path.exists(dp)
+    if hasd:
+        di = np.asarray(Image.open(dp).convert('RGBA')); h3, w3 = di.shape[:2]; d_h, d_w = h3 // 3, w3 // 8
+        def body2(fr):
+            yy, xx = np.nonzero(fr[..., 3] > 60); return yy.min(), yy.max(), xx[yy > yy.max() - 12].mean()
+        r0, r1, rfx = body2(ref)
+        def place(fr, sc):
+            q0, q1, qfx = body2(fr); im2 = Image.fromarray(np.ascontiguousarray(fr)); im2 = im2.resize((max(1, int(fr.shape[1] * sc)), max(1, int(fr.shape[0] * sc))), Image.LANCZOS)
+            cv = Image.new('RGBA', (ref.shape[1], ref.shape[0])); cv.paste(im2, (int(round(rfx - qfx * sc)), int(round(r1 - q1 * sc))), im2); return np.asarray(cv).copy()
+        for ri, m in enumerate('def'):
+            R = [settle(di[ri * d_h:(ri + 1) * d_h, c * d_w:(c + 1) * d_w]) for c in range(8)]
+            # scale by the body's area (sqrt of the painted pixels), steadier than its height when an ear or a tail pokes up
+            sc = float(np.sqrt((ref[..., 3] > 60).sum() / max(1, np.median([(fr[..., 3] > 60).sum() for fr in R]))))
+            best = None
+            for flip in (False, True):
+                fr = R[0][:, ::-1] if flip else R[0]; a2 = place(fr, sc); mm = a2[..., 3] > 60; rr = ref[..., 3] > 60; iou = (mm & rr).sum() / max(1, (mm | rr).sum())
+                if best is None or iou > best[0]: best = (iou, flip)
+            if best[1]: R = [fr[:, ::-1].copy() for fr in R]
+            # one shift for the whole row (from frame 1), so the movement itself is kept as painted
+            a0 = place(R[0], sc); dx, dy = shift(ref, a0)
+            for i, fr in enumerate(R): S[m + str(i + 1)] = np.roll(np.roll(place(fr, sc), dy, 0), dx, 1)
+            print(k, m, 'scale %.2f%s overlap %.2f shift' % (sc, ' (mirrored)' if best[1] else '', best[0]), dx, dy)
+    # the bounds again, now over every movement, so nothing is clipped
+    A = np.zeros(ref.shape[:2], bool)
+    for fr in S.values(): A |= fr[..., 3] > 20
+    ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 4), min(ref.shape[1], xs.max() + 5), max(0, ys.min() - 4), min(ref.shape[0], ys.max() + 3)
     rs = S[REST[k]][..., 3] > 60; ry, rx = np.nonzero(rs)
     CW, CH = x1 - x0, y1 - y0
-    for m in ('abc' if hasc else 'ab'):
+    for m in ('abc' if hasc else 'ab') + ('def' if hasd else ''):
         strip = Image.new('RGBA', (CW * 8, CH))
         for i in range(1, 9): strip.paste(Image.fromarray(np.ascontiguousarray(S[m + str(i)][y0:y1, x0:x1])), ((i - 1) * CW, 0))
         strip.save(os.path.join(OUT, '%s_%s.webp' % (k, m)), quality=90)
@@ -81,8 +110,11 @@ for k in ('hare', 'fox', 'owl'):
     foot = int(ry.max() - y0); top = int(ry.min() - y0); fx = float(rx[ry > ry.max() - 12].mean() - x0)
     meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k], 'c': hasc}
     if hasc: meta[k]['cs'] = cend + 1      # the third movement starts (rests) at this frame
+    if hasd: meta[k]['def'] = True; meta[k]['rest2'] = 'd1'      # round 159: three more movements; d1 (looking away) is held between them
 # the birds: one 12-frame flight loop on a 4 × 3 sheet, the flock in the same place in every cell
-im = np.asarray(Image.open(os.path.join(SRC, 'sc_tl153_birds.png')).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
+bp = os.path.join(SRC, 'sc_tl157_birds.png')      # round 159: the wingbeat redone (wings clearly up and down)
+if not os.path.exists(bp): bp = os.path.join(SRC, 'sc_tl153_birds.png')
+im = np.asarray(Image.open(bp).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
 B = [im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] for r in range(3) for c in range(4)]
 A = np.zeros((ch, cw), bool)
 for fr in B: A |= fr[..., 3] > 20
