@@ -1,0 +1,76 @@
+{
+ "before": {
+  "village_day": {
+   "median": 106.6,
+   "p10": 47.2,
+   "dark%": 2.8
+  },
+  "village_night": {
+   "median": 51.8,
+   "p10": 28.8,
+   "dark%": 7.5
+  },
+  "cragland_night": {
+   "median": 33.3,
+   "p10": 19.6,
+   "dark%": 24.8
+  },
+  "cinderheim_night": {
+   "median": 29.0,
+   "p10": 17.6,
+   "dark%": 35.2
+  },
+  "s1_dungeon": {
+   "median": 7.0,
+   "p10": 3.0,
+   "dark%": 81.8
+  },
+  "s4_dungeon": {
+   "median": 25.4,
+   "p10": 19.1,
+   "dark%": 44.9
+  },
+  "s2_b_crystal_grotto": {
+   "median": 13.1,
+   "p10": 9.6,
+   "dark%": 73.0
+  }
+ },
+ "after": {
+  "village_day": {
+   "median": 107.3,
+   "p10": 48.5,
+   "dark%": 2.7
+  },
+  "village_night": {
+   "median": 58.6,
+   "p10": 35.7,
+   "dark%": 3.7
+  },
+  "cragland_night": {
+   "median": 47.6,
+   "p10": 27.8,
+   "dark%": 7.6
+  },
+  "cinderheim_night": {
+   "median": 39.3,
+   "p10": 25.9,
+   "dark%": 8.3
+  },
+  "s1_dungeon": {
+   "median": 43.5,
+   "p10": 23.8,
+   "dark%": 12.4
+  },
+  "s4_dungeon": {
+   "median": 64.6,
+   "p10": 43.2,
+   "dark%": 2.9
+  },
+  "s2_b_crystal_grotto": {
+   "median": 52.0,
+   "p10": 39.0,
+   "dark%": 0.9
+  }
+ }
+}

@@ -1,0 +1,45 @@
+(function(){ if(typeof LAB_TABS==='undefined')return;
+  var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }, P=function(k){ return LabApp.picks[k]||{}; };
+  var tag=function(k){ var v=P(k).verdict; return '<span class="wl-seg" data-k="'+k+'">'+[['pick','✓'],['maybe','?'],['cut','✗']].map(function(b){ return '<button class="vbtn wl-sg'+(v===b[0]?' on '+b[0]:'')+'" data-v="'+b[0]+'">'+b[1]+'</button>'; }).join('')+'</span>'; };
+  var note=function(k,ph){ return '<input class="tl-n wl-n" data-k="'+k+'" value="'+esc(P(k).notes||'')+'" placeholder="'+(ph||'Note…')+'">'; };
+  var pins=function(k){ var n=(P(k).regions||[]).length; return n?' <span style="color:#ff9a7a;font-size:12px">📍 '+n+' pin'+(n>1?'s':'')+'</span>':''; };
+  var B=R157.B, p=function(t){ return '<p class="w4-p">'+t+'</p>'; }, box=function(inner,bc){ return '<div class="w4-c" style="border-color:'+(bc||'#c8b8ff')+'">'+inner+'</div>'; };
+  var tbl=function(head,rows){ return '<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px;margin:6px 0"><tr style="color:#9aa0b4;text-align:left">'+head.map(function(h){ return '<th style="padding:3px 6px">'+h+'</th>'; }).join('')+'</tr>'+rows.map(function(r){ return '<tr style="border-top:1px solid #2a2f3a">'+r.map(function(c){ return '<td style="padding:3px 6px;vertical-align:top">'+c+'</td>'; }).join('')+'</tr>'; }).join('')+'</table></div>'; };
+  var IN=R157.IN, zv=function(i){ return '<button class="vbtn" data-zv157="'+i+'" style="float:right">🔍 Zoom + comment</button>'; };
+  var media=function(it,i){ return '<div data-zv157="'+i+'" style="cursor:zoom-in;clear:both">'+(it.kind==='video'?'<video src="/_blob/'+B[it.b]+'" autoplay loop muted playsinline style="width:100%;border-radius:8px;display:block"></video>':'<img loading="lazy" src="/_blob/'+B[it.b]+'" style="width:100%;border-radius:8px;border:1px solid #333;display:block">')+'</div>'; };
+  var card=function(i,bc){ var it=IN[i]; return '<div class="w4-c" style="border-color:'+(bc||'#ffb070')+'"><h3>'+esc(it.t)+' '+zv(i)+'</h3>'+p(it.d)+media(it,i)+'<div class="w4-a">'+tag(it.k)+note(it.k)+pins(it.k)+'</div></div>'; };
+  var row=function(k,t,d,rec,extra){ return '<div style="margin:8px 0;padding:8px 10px;border:1px solid '+(rec?'#9fe8a0':'#2a2f3a')+';border-radius:8px"><b>'+t+(rec?' <span style="color:#9fe8a0;font-weight:400">(recommended)</span>':'')+'</b>'+(extra||'')+'<p class="w4-p" style="margin:4px 0;font-size:12px">'+d+'</p><div class="w4-a">'+tag(k)+note(k)+'</div></div>'; };
+  document.addEventListener('click',function(e){ var t=e.target.closest&&e.target.closest('[data-zv157]'); if(!t||typeof LABZV==='undefined')return; e.preventDefault(); LABZV.open(IN.map(function(it){ return {k:it.k,title:it.t,desc:it.d,src:'/_blob/'+B[it.b],kind:it.kind}; }),+t.getAttribute('data-zv157')); });
+  var find=function(k){ for(var i=0;i<IN.length;i++)if(IN[i].k===k)return i; return -1; };
+  var A=R157.AUD, aud=function(){ var names={village_day:'Village by day',village_night:'Village at night',cragland_night:'Cragland at night',cinderheim_night:'Cinderheim at night',s1_dungeon:'A dungeon, 15 tiles in',s4_dungeon:'Cinderheim dungeon, 15 tiles in',s2_b_crystal_grotto:'Crystal grotto, 15 tiles in'};
+    return tbl(['Place','Before: median · dark %','Now: median · dark %'],Object.keys(names).filter(function(k){ return A.before[k]; }).map(function(k){ var b=A.before[k], a=A.after[k]||{}, ok=a.median>=45&&a['dark%']<=35;
+      return [names[k], b.median+' · '+b['dark%']+' %', '<b style="color:'+(ok?'#9fe8a0':'#ffb070')+'">'+a.median+' · '+a['dark%']+' %</b>']; })); };
+  LAB_TABS.push({ id:'r157', name:'Round 157: the lighting plan',
+    blurb:'<b>This round.</b> The whole-game plan for light and shade now that we\'re on Phaser 4 — every place, gameplay, drama, what needs paint, lag — as three proposals (light, medium, comprehensive), with the quick fixes already built: moonlit nights, the aurora, lit windows, brighter underground, a brightness setting and a benchmark for your laptop. Also: the title animals\' painted third movements, cut.',
+    designs:[{id:'r157',name:'Round 157'}],
+    render:function(){ var h='';
+      h+=box('<h3>⭐ What you asked, and your answers</h3>'+p(R157.ASK),'#ffb070');
+      h+=box('<h3>⭐ Your Round 156 notes — what was done</h3>'+tbl(['Your note','Done'],R157.FB156.map(function(r){ return [esc(r[0]),esc(r[1])]; })),'#9fe8a0');
+      h+=card(find('r157-braziers'),'#9fe8a0'); h+=card(find('r157-village'),'#c8b8ff');
+      h+=box('<h3>⭐ The quick fixes — built, on in the game</h3>'+tbl(['','what'],R157.QF.map(function(r){ return ['<b>'+esc(r[0])+'</b>',r[1]]; }))+'<div class="w4-a">'+tag('r157-qf')+note('r157-qf','Anything still too dark or too bright?')+'</div>','#9fe8a0');
+      ['r157-qf_village','r157-qf_cragland','r157-qf_dungeon'].forEach(function(k){ h+=card(find(k),'#9fe8a0'); });
+      h+=box('<h3>Too dark? The brightness check</h3>'+p('The screen\'s brightness (0–255, as the eye weighs colour): the median (half the screen is darker), and how much of the screen reads as black (below 25). Targets for anywhere you play: median ≥ 45 and black ≤ 35 %; the test checks them every round. Measured on Phaser 4 at 1280 × 720 in the cloud browser.')+aud(),'#9fe8a0');
+      h+=box('<h3>⭐ Pick a plan</h3>'+R157.PLANS.map(function(P){ return row(P[0],esc(P[1]),P[3],P[4],tbl(['Round','What'],P[2].map(function(r){ return [r[0],esc(r[1])]; }))); }).join(''),'#ffb070');
+      h+=box('<h3>How it\'s lit today</h3>'+tbl(['Part','How','Numbers'],R157.TODAY),'#c8b8ff');
+      h+=box('<h3>Every place, and the light it needs</h3>'+tbl(['Place','Sources to light','Too-dark risk','Gameplay','Drama','New paint?'],R157.PLACES),'#c8b8ff');
+      h+=box('<h3>Gameplay from light — pick any</h3>'+R157.IDEAS.map(function(r){ return row(r[0],esc(r[1]),esc(r[2]),0); }).join(''),'#c8b8ff');
+      h+=box('<h3>Drama from light — pick any</h3>'+R157.DRAMA.map(function(r){ return row(r[0],esc(r[1]),esc(r[2]),0); }).join(''),'#c8b8ff');
+      h+=box('<h3>Painted, worked out by code, or new paint</h3>'+tbl(['Need','Painted already','By code (no paint)','New paint'],R157.PAINT),'#c8b8ff');
+      h+=box('<h3>Lag — and the benchmark for your laptop</h3>'+p(R157.LAG)+p('<b>Please run it:</b> open the game with <code>?bench=1</code> on the end of its address (on the laptop, and on your PC), wait about 45 s, press Copy and paste the result to me.'),'#c8b8ff');
+      h+=box('<h3>Things you might not be considering</h3><ol style="font-size:13px;line-height:1.5;margin:6px 0 0 18px">'+R157.CONSIDER.map(function(c){ return '<li>'+c+'</li>'; }).join('')+'</ol>','#c8b8ff');
+      h+=box('<h3>The earlier Phaser 4 follow-ups — all kept</h3>'+tbl(['Doc','Follow-up','Status','Lands in'],R157.KEPT),'#9aa0b4');
+      h+=box('<h3>Light puzzles for the adventure sites — pick any</h3>'+p('Your note: "look into how we can use lighting to create more interesting adventure site puzzles as well as familiar trials". Each uses what is built (real lights, the shadow map, beams) and pieces the sites already have (braziers, mirrors, blocks, crystals).')+R157.PUZ.map(function(r){ return row(r[0],esc(r[1]),esc(r[2]),0); }).join(''),'#c8b8ff');
+      h+=box('<h3>Light in the familiar trials — pick any</h3>'+p('The trials already include Runic Light Alignment, Lights-Out Labyrinth and Beam Gauntlet, drawn without real light.')+R157.TRI.map(function(r){ return row(r[0],esc(r[1]),esc(r[2]),r[0]==='r157-t_rebuild'); }).join(''),'#c8b8ff');
+      h+=box('<h3>Spine — set aside: our own rig</h3>'+p(R157.SPINE)+p(R157.RIGLAG)+'<div class="w4-a">'+tag('r157-rig')+note('r157-rig','Which positions first?')+'</div>','#ffb070');
+      h+=card(find('r157-frames'),'#c8b8ff');
+      h+=box('<h3>More frames — cost, time and lag for every character</h3>'+p(R157.FRAMES)+'<div class="w4-a">'+tag('r157-frames_plan')+note('r157-frames_plan','Go ahead with the important ones first?')+'</div>','#c8b8ff');
+      h+=box('<h3>⭐ For you to run</h3>'+tbl(['','how'],R157.COMMANDS.map(function(r){ return ['<b>'+esc(r[0])+'</b>',r[1]]; })),'#ffb070');
+      h+=card(find('r157-title'),'#c8b8ff');
+      h+=box('<h3>Paintings asked for — <code>.\\tools\\sprites\\paint.ps1 -List r157</code></h3>'+p('20 sheets, 212 pictures: light sources to review (10 sheets: street lamps, wall torches, braziers, rune lamps, lanterns, crystals, glowing plants, lava, candles, magic lights); wall fronts (6: stone, ice, ember rock, timber, crystal cave, roots — more realistic); the hare, fox and owl\'s three more movements (each from a resting pose looking away; the owl moving only its head); the birds\' wingbeat redone.'),'#9aa0b4');
+      return h; } });
+})();

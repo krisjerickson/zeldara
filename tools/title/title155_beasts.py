@@ -51,7 +51,22 @@ for k in ('hare', 'fox', 'owl'):
         C = [settle(ci[r * c_h:(r + 1) * c_h, c * c_w:(c + 1) * c_w]) for r in range(2) for c in range(4)]
         def body(fr):
             yy, xx = np.nonzero(fr[..., 3] > 60); return yy.min(), yy.max(), xx[yy > yy.max() - 12].mean()
-        r0, r1, rfx = body(ref); q0, q1, qfx = body(C[0]); sc = (r1 - r0) / max(1, q1 - q0)
+        r0, r1, rfx = body(ref)
+        # which end of the movement is the resting pose, and which way it faces: the end frame (first or last, as painted or mirrored)
+        # whose shape, scaled to the resting frame's height and stood on its feet, overlaps the resting frame best
+        def fit(fr):
+            q0, q1, qfx = body(fr); sc = (r1 - r0) / max(1, q1 - q0)
+            im2 = Image.fromarray(np.ascontiguousarray(fr)); im2 = im2.resize((max(1, int(fr.shape[1] * sc)), max(1, int(fr.shape[0] * sc))), Image.LANCZOS)
+            cv = Image.new('RGBA', (ref.shape[1], ref.shape[0])); cv.paste(im2, (int(round(rfx - qfx * sc)), int(round(r1 - q1 * sc))), im2)
+            m = np.asarray(cv)[..., 3] > 60; r = ref[..., 3] > 60; return (m & r).sum() / max(1, (m | r).sum()), sc
+        best = None
+        for end in (0, 7):
+            for flip in (False, True):
+                fr = C[end][:, ::-1] if flip else C[end]; iou, sc_ = fit(fr)
+                if best is None or iou > best[0]: best = (iou, end, flip, sc_)
+        _, cend, cflip, sc = best; print(k, 'third movement: rests at c%d%s, overlap %.2f, scale %.2f' % (cend + 1, ' (mirrored)' if cflip else '', best[0], sc))
+        if cflip: C = [fr[:, ::-1].copy() for fr in C]
+        _, _, qfx = body(C[cend]); q0, q1 = body(C[cend])[:2]
         for i, fr in enumerate(C):
             im2 = Image.fromarray(np.ascontiguousarray(fr)); im2 = im2.resize((max(1, int(fr.shape[1] * sc)), max(1, int(fr.shape[0] * sc))), Image.LANCZOS)
             cv = Image.new('RGBA', (ref.shape[1], ref.shape[0])); cv.paste(im2, (int(round(rfx - qfx * sc)), int(round(r1 - q1 * sc))), im2)
@@ -65,6 +80,7 @@ for k in ('hare', 'fox', 'owl'):
     # the resting frame's own body: its height and the centre of its feet (the game sizes and places the animal by these)
     foot = int(ry.max() - y0); top = int(ry.min() - y0); fx = float(rx[ry > ry.max() - 12].mean() - x0)
     meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k], 'c': hasc}
+    if hasc: meta[k]['cs'] = cend + 1      # the third movement starts (rests) at this frame
 # the birds: one 12-frame flight loop on a 4 × 3 sheet, the flock in the same place in every cell
 im = np.asarray(Image.open(os.path.join(SRC, 'sc_tl153_birds.png')).convert('RGBA')); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
 B = [im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw] for r in range(3) for c in range(4)]

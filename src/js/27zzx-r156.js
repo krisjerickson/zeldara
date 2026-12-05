@@ -30,7 +30,7 @@ var ZT156={ on:true, LOOP:60, SEED:156,
   // the frame for one animal at time t: the rest, or one movement out and back (holding at the far end when hold > 0)
   pose:function(k,t,M,Q){ var A=ZT153.ANIM[k], rest=M.rest, q=ZT156.at(ZT156.plan()[k],t); if(!q)return {fr:rest,fr2:null,fa:0};
     var e=q.e, mv=e.mv, glance=false; if(mv==='c'){ if(M.c&&Q){ if(!Q.im[k+'_c']&&!Q['_c'+k]){ Q['_c'+k]=1; var im=new Image(); im.onload=function(){ Q.im[k+'_c']=im; }; im.src=ZT153.B5+k+'_c.webp'; } if(!Q.im[k+'_c'])mv='a'; } else { mv='a'; glance=true; } }
-    var st=mv==='c'?1:A.start[mv], half=e.d/2, u=q.u, x;      // x: 0 (rest end) … 1 (far end)
+    var st=mv==='c'?(M.cs||1):A.start[mv], half=e.d/2, u=q.u, x;      // x: 0 (rest end) … 1 (far end)
     if(u<half)x=u/half; else if(u<half+e.hold)x=1; else x=Math.max(0,1-(u-half-e.hold)/half);
     x=x*x*(3-2*x); if(glance)x*=0.5;
     var qf=x*7.999, d=st===1?1:-1, i0=Math.floor(qf), i1=Math.min(7,i0+1); return {fr:mv+(st+d*i0),fr2:mv+(st+d*i1),fa:qf-i0}; },
@@ -40,10 +40,10 @@ var ZT156={ on:true, LOOP:60, SEED:156,
     var bx=e.dir>0?-260+a*(1536+520):1536+260-a*(1536+520), by=e.y+Math.sin(q.u*0.9)*14, w=BJ.cw*kb*s, h=BJ.ch*kb*s;
     c.save(); c.translate(dx+bx*s+(e.dir<0?w:0),dy+by*s); if(e.dir<0)c.scale(-1,1); c.drawImage(BI,f*BJ.cw,0,BJ.cw,BJ.ch,0,0,w,h); c.restore(); }
 };
-if(ZT156.on&&typeof ZT153!=='undefined'){ ZT153.pose=ZT156.pose; ZT153.burst=ZT156.burst; ZT153.leap=ZT156.leap; ZT153.birds=ZT156.birds; }
+if(ZT156.on&&typeof ZT153!=='undefined'){ ZT153.BSIZE=0.85;      /* round 157 (Kris: "ideally make them a little smaller") */ ZT153.pose=ZT156.pose; ZT153.burst=ZT156.burst; ZT153.leap=ZT156.leap; ZT153.birds=ZT156.birds; }
 
 // ── the feast hall, lighter, the orbs a light ──
-var ZFH156={ on:false, LIFT:1.1, POOL:{r:330, a:0.26, col:0xffe6a8}, ORB:{a:0.75, pulse:0.2, per:4},
+var ZFH156={ on:true,      /* round 157: Kris ✓ r156-feast */ LIFT:1.1, POOL:{r:330, a:0.26, col:0xffe6a8}, ORB:{a:0.75, pulse:0.2, per:4},
   build:function(sc){ if(sc._fh156||!sc._orbIm)return; var o=sc._orbIm, A=Phaser.BlendModes.ADD; ZFX156.tex(sc); var S=sc._fh156={};
     // the room a little brighter (kept today's colours)
     var cam=sc.cameras.main; if(cam.filters){ try{ var cm=cam.filters.internal.addColorMatrix(); cm.colorMatrix.brightness(ZFH156.LIFT); S.cm=cm; }catch(e){} }
@@ -65,9 +65,9 @@ var ZFH156={ on:false, LIFT:1.1, POOL:{r:330, a:0.26, col:0xffe6a8}, ORB:{a:0.75
   P.update=function(time,ms){ var r=u0.apply(this,arguments); try{ if(ZFH156.on){ if(!this._fh156)ZFH156.build(this); ZFH156.tick(this,time/1000); } }catch(e){} return r; }; })();
 
 // ── the village at night: many more lights ──
-var ZV156={ on:false, DOOR:{r:110,i:1.1,col:'#ffc070'}, WIN:{r:70,i:0.7,col:'#ffd890'}, POST_EVERY:5, RING:{n:8,R:9.5}, CLEAR:10,      /* no posts on the green's rune circle (about 8 tiles across) */
+var ZV156={ on:false, DOOR:{r:110,i:1.1,col:'#ffc070'}, WIN:{r:70,i:0.7,col:'#ffd890'}, POST_EVERY:3, RING:{n:0,R:9.5}, CLEAR:10, RUNE:{i:1.8,r:1.4},      /* round 157 (Kris: "i like all the lights from the buildings, but let's make the runes glow enough to not need the braziers, or add more street lamps. i dont' like the outside braziers"): no braziers, a lamp post every 3 tiles (was 5), the rune-stones' light ×1.8 and 1.4× wider */      /* no posts on the green's rune circle (about 8 tiles across) */
   inB:function(B,x,y,m){ m=m||0; return B.some(function(b){ return x>b.worldX-m&&x<b.worldX+b.w*TILE+m&&y>b.worldY-m&&y<b.worldY+b.h*TILE+m; }); },
-  build:function(ws){ if(ws._v156||typeof ZFX156==='undefined'||!ZFX156.v4())return; var S=ws._v156={L:[]}; ZFX156.tex(ws); if(typeof ZLOOK!=='undefined'&&ZLOOK.dusk)ZLOOK.dusk(ws);
+  build:function(ws){ if(ws._v156||typeof ZFX156==='undefined'||!ZFX156.v4())return; var S=ws._v156={L:[]}; ZFX156.tex(ws); if(typeof ZLOOK!=='undefined'&&ZLOOK.dusk)ZLOOK.dusk(ws); (ws._zldL||[]).forEach(function(o){ if(o.w||!o.l)return; o.i*=ZV156.RUNE.i; o.l.radius*=ZV156.RUNE.r; });
     var B=(ws.wd&&ws.wd.buildings)||[], A=Phaser.BlendModes.ADD, Zs=typeof _scn==='function'?_scn():null, hall=B.find(function(b){ return b.type==='hall'; });
     var vx=hall?hall.worldX+27*TILE:ws.player.x, vy=hall?hall.worldY+4*TILE:ws.player.y;
     // no new Phaser lights (a camera draws at most 16, and the dusk's own lamps and rune-stones need theirs): every new light is drawn

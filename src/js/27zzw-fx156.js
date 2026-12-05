@@ -21,13 +21,14 @@
 // ║  · Shadows: a light map (half screen size) — dark everywhere, each light cuts its glow through the shape it can actually see, so walls throw
 // ║    shadows that turn as you walk with your light, and a wall's face is lit only by lights in front of it.
 // ═══════════════════════════════════════════════════════════════════════
-var ZFX156={ on:false, pick:{faces:true, shadows:true, sources:true, sconces:true, heroShadow:true},
+var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick:{faces:true, shadows:true, sources:true, sconces:true, heroShadow:true, hero:true},
   AMB:0.6,            // how dark the light map is where no light reaches (0–1)
   FACE:0.55,          // a wall face's height, in tiles
-  SCONCE_EVERY:8, SCONCE_MAX:14,     // a wall torch at most this often along a wall (tiles), and at most this many on a floor; only on walls 3+ tiles long
-  HERO:{r:300, i:1.0, col:'#ffd8a8'},
+  SCONCE_EVERY:8, SCONCE_MAX:14, WISPS:5,     // a wall torch at most this often along a wall (tiles), and at most this many on a floor; only on walls 3+ tiles long
+  HERO:{r:320, i:1.3, col:'#ffd8a8'},      /* round 157: a little wider and brighter (Kris: "light to follow the hero")*/
+  SOLID:/chest|pillar|column|statue|crate|barrel|cauldron|altar|pedestal|totem|throne|coffin|sarcoph|anvil|boulder|obelisk/,
   KIND:[ ['fire',/brazier|torch|campfire|(^|_)hearth($|_)|soulfire|(^|_)forge|_fire|fire_/], ['candle',/candle|candelabra/], ['rune',/rune|obelisk|glyph|rn_circle|runestone|sl_rune|waystone|pz_stone|pz_rstone|sitekey|_key\b/],
-         ['crystal',/crystal|shard|gem/], ['lava',/lava|magma|ember/], ['glow',/mushroom|shroom|glow|lantern|lamp|orb|wisp/] ],
+         ['crystal',/crystal|shard|gem|icicle|(^|_)ice($|_)|frost_/], ['lava',/lava|magma|ember/], ['glow',/mushroom|shroom|glow|lantern|lamp|orb|wisp/] ],
   kind:function(id){ id=String(id||''); var pz=/^pz_([a-z]+)_/.exec(id); if(pz)id='pz_'+pz[1];      /* a puzzle piece's name carries its site's: only its kind counts */
     for(var i=0;i<ZFX156.KIND.length;i++)if(ZFX156.KIND[i][1].test(id||''))return ZFX156.KIND[i][0]; return null; },
   PROF:{ fire:{col:'#ffa64d',r:150,i:1.25,z:60}, candle:{col:'#ffd08a',r:80,i:0.9,z:40}, rune:{col:'#6fe3f5',r:110,i:0.75,z:50}, crystal:{col:'#a8e0ff',r:120,i:0.8,z:60},
@@ -100,12 +101,18 @@ var ZFX156={ on:false, pick:{faces:true, shadows:true, sources:true, sconces:tru
       [[-1,0],[1,0]].forEach(function(dd){ if(!isW(x+dd[0],y)){ var sx=dd[0]<0?px:px+TL; var sg=g.createLinearGradient(sx,0,sx+dd[0]*TL*0.22,0); sg.addColorStop(0,'rgba(0,0,0,0.32)'); sg.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=sg; g.fillRect(Math.min(sx,sx+dd[0]*TL*0.22),py+(face?TL-FH:0),TL*0.22,face?FH+TL*0.3:TL); } }); }
     var k='fx156_faces_'+(++ZFX156._n||(ZFX156._n=1)); sc.textures.addCanvas(k,cv); S.facesIm=sc.add.image(0,0,k).setOrigin(0,0).setDepth(-4.9);
     // the occluders, merged along each row (fewer edges for the light map)
+    // round 157: chests, and solid painted pieces (pillars, statues, crates…), block light at their foot, so the light moves round them
+    for(var y2=0;y2<H;y2++)for(var x2=0;x2<W;x2++){ var tt=T[y2][x2]; if(tt===DNG.CHEST||tt===DNG.BOSS_CHEST)S.occ.push([x2*TL+TL*0.18,y2*TL+TL*0.35,TL*0.64,TL*0.5]); }
+    ((sc._lab&&sc._lab.sprites)||[]).forEach(function(sp){ if(!sp||!ZFX156.SOLID.test(sp.zid||''))return; var hh=sp.zh||40, w=Math.min(TL*1.6,Math.max(TL*0.4,hh*0.45)); S.occ.push([sp.x-w/2,sp.y-TL*0.45,w,TL*0.32]); });
     S.seg=ZFX156.segments(S.occ); },
   segments:function(R){ var rows={}; R.forEach(function(r){ var k=r[1]+'|'+r[3]; (rows[k]=rows[k]||[]).push(r); }); var M=[];
     Object.keys(rows).forEach(function(k){ var L=rows[k].sort(function(a,b){ return a[0]-b[0]; }), cur=null; L.forEach(function(r){ if(cur&&Math.abs(cur[0]+cur[2]-r[0])<0.5)cur[2]+=r[2]; else { if(cur)M.push(cur); cur=r.slice(); } }); if(cur)M.push(cur); });
-    var S=[]; M.forEach(function(r){ var x=r[0],y=r[1],w=r[2],h=r[3]; S.push([x,y,x+w,y],[x+w,y,x+w,y+h],[x+w,y+h,x,y+h],[x,y+h,x,y]); }); return S; },
+    /* round 157 (Kris: "a weird flashlight effect through a pinhole where the walls meet"): each block grown 1.5 px, so two walls touching only at a
+       corner overlap there and no ray slips between them; each edge remembers its block (a light inside a block ignores that block) */
+    var S=[], G=1.5; M.forEach(function(r,ri){ var x=r[0]-G,y=r[1]-G,w=r[2]+G*2,h=r[3]+G*2; S.push([x,y,x+w,y,ri],[x+w,y,x+w,y+h,ri],[x+w,y+h,x,y+h,ri],[x,y+h,x,y,ri]); }); S.rects=M.map(function(r){ return [r[0]-G,r[1]-G,r[0]+r[2]+G,r[1]+r[3]+G]; }); return S; },
   // what a light at (lx,ly) can see within radius R: the visibility polygon (rays to every corner of every edge near it, ± a hair)
-  vis:function(S,lx,ly,R){ var segs=S.seg.filter(function(s){ var mx=Math.min(s[0],s[2]), Mx=Math.max(s[0],s[2]), my=Math.min(s[1],s[3]), My=Math.max(s[1],s[3]); return Mx>lx-R&&mx<lx+R&&My>ly-R&&my<ly+R; });
+  vis:function(S,lx,ly,R){ var RC=S.seg.rects||[], inside={}; for(var q=0;q<RC.length;q++){ var rc=RC[q]; if(lx>rc[0]&&lx<rc[2]&&ly>rc[1]&&ly<rc[3])inside[q]=1; }      /* round 157: a light standing on a block is not shut in by it */
+    var segs=S.seg.filter(function(s){ if(s[4]!==undefined&&inside[s[4]])return false; var mx=Math.min(s[0],s[2]), Mx=Math.max(s[0],s[2]), my=Math.min(s[1],s[3]), My=Math.max(s[1],s[3]); return Mx>lx-R&&mx<lx+R&&My>ly-R&&my<ly+R; });
     segs.push([lx-R,ly-R,lx+R,ly-R],[lx+R,ly-R,lx+R,ly+R],[lx+R,ly+R,lx-R,ly+R],[lx-R,ly+R,lx-R,ly-R]);
     var ang=[]; segs.forEach(function(s){ [[s[0],s[1]],[s[2],s[3]]].forEach(function(p){ var a=Math.atan2(p[1]-ly,p[0]-lx); ang.push(a-0.0008,a,a+0.0008); }); });
     ang.sort(function(a,b){ return a-b; }); var pts=[];
@@ -118,7 +125,7 @@ var ZFX156={ on:false, pick:{faces:true, shadows:true, sources:true, sconces:tru
     S.map=sc.add.image(0,0,k).setOrigin(0,0).setScrollFactor(0).setDepth(12.45).setDisplaySize(sc.scale.width,sc.scale.height); S.cache={};
     try{ S.map.enableFilters(); S.map.filters.internal.addBlur(1,2,2,1); }catch(e){} },      /* soft shadow edges */
   lightMap:function(sc,S,t){ var g=S.mapCtx, cam=sc.cameras.main, V=cam.worldView, k=0.5*cam.zoom, W=S.mapW, H=S.mapH;
-    g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H); g.fillStyle='rgba(6,8,14,'+ZFX156.AMB+')'; g.fillRect(0,0,W,H); g.globalCompositeOperation='destination-out';
+    g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H); g.fillStyle='rgba(6,8,14,'+(ZFX156.AMB*(S.ambK||1))+')'; g.fillRect(0,0,W,H); g.globalCompositeOperation='destination-out';
     var draw=function(lx,ly,R,inten,key){ if(lx+R<V.x||lx-R>V.right||ly+R<V.y||ly-R>V.bottom)return; var poly=key&&S.cache[key]; if(!poly){ poly=ZFX156.vis(S,lx,ly,R*1.05); if(key)S.cache[key]=poly; }
       g.save(); g.beginPath(); for(var i=0;i<poly.length;i+=2){ var X=(poly[i]-V.x)*k, Y=(poly[i+1]-V.y)*k; if(i)g.lineTo(X,Y); else g.moveTo(X,Y); } g.closePath(); g.clip();
       var cx=(lx-V.x)*k, cy=(ly-V.y)*k, rr=R*k, gr=g.createRadialGradient(cx,cy,0,cx,cy,rr); gr.addColorStop(0,'rgba(0,0,0,'+Math.min(1,inten)+')'); gr.addColorStop(0.55,'rgba(0,0,0,'+Math.min(1,inten*0.6)+')'); gr.addColorStop(1,'rgba(0,0,0,0)'); g.fillStyle=gr; g.fillRect(cx-rr,cy-rr,rr*2,rr*2); g.restore(); };
@@ -136,14 +143,26 @@ var ZFX156={ on:false, pick:{faces:true, shadows:true, sources:true, sconces:tru
       // every painted glow of the floor a real light (skipping the ones already on a piece)
       (m.lights||[]).forEach(function(G){ if(S.L.some(function(L){ return Math.hypot(L.x-G.x,L.y-G.y)<TILE*1.5; }))return; var c=ZFX156.hex(G.col||'#ffd27a'), warm=((c>>16)&255)>(c&255)+30;
         ZFX156.add(sc,S,warm?(G.flicker?'fire':'lava'):'glow',G.x,G.y+20,40,null,{col:G.col,r:Math.max(70,(G.r||60)*1.4),i:0.5+(G.a||0.3),lift:20}); }); }
+    // round 157 (Kris: "things like lava should provide a light source"): lava painted into the floor — found from a small copy of the floor
+    // picture kept when it went to the graphics card — lights where it pools (at most 12)
+    if(P.sources&&sc._fxBase){ var Bs=sc._fxBase, bk=Bs.k, bg=Bs.cv.getContext('2d'), bw=Bs.cv.width, bh=Bs.cv.height, BI=bg.getImageData(0,0,bw,bh).data, cell=Math.max(4,Math.round(TILE*3*bk)), lv=[];
+      for(var cy=0;cy<bh;cy+=cell)for(var cx=0;cx<bw;cx+=cell){ var n=0, sx=0, sy=0; for(var yy=cy;yy<Math.min(bh,cy+cell);yy++)for(var xx=cx;xx<Math.min(bw,cx+cell);xx++){ var o=(yy*bw+xx)*4, r=BI[o], gg=BI[o+1], bb=BI[o+2]; if(r>185&&gg>45&&gg<190&&bb<95&&r-bb>120){ n++; sx+=xx; sy+=yy; } }
+        if(n>cell*cell*0.2)lv.push([sx/n/bk,sy/n/bk,n]); }
+      lv.sort(function(a,b){ return b[2]-a[2]; }).slice(0,12).forEach(function(q){ if(S.L.some(function(L){ return Math.hypot(L.x-q[0],L.y-q[1])<TILE*2.5; }))return; ZFX156.add(sc,S,'lava',q[0],q[1]+10,24,null,{lift:10,k:0.9}); }); }
     if(P.sconces&&S.faceTiles){ var used=[], el=(sc._site&&sc._site.el)||'', cold=/water|ice|frost/.test(el), every=ZFX156.SCONCE_EVERY, FT={}; S.faceTiles.forEach(function(ft){ FT[ft[0]+','+ft[1]]=1; });
       var run=function(x,y){ return FT[(x-1)+','+y]&&FT[(x+1)+','+y]; };
       S.faceTiles.forEach(function(ft){ var x=ft[0], y=ft[1]; if(used.length>=ZFX156.SCONCE_MAX||!run(x,y)||(x+y*3)%3)return; if(used.some(function(u){ return Math.abs(u[0]-x)<every&&Math.abs(u[1]-y)<2; }))return; if(S.L.some(function(L){ return Math.hypot(L.x-(x+0.5)*TILE,L.y-(y+1)*TILE)<TILE*3; }))return;
         used.push([x,y]); var cx=(x+0.5)*TILE, fy=(y+1)*TILE-2, id=cold?'dg_crystal':'cw_torch', hh=cold?26:30;
         var im=typeof ZScn!=='undefined'&&ZScn.has(id)?ZScn.image(sc,id,cx,fy,1,fy+1,{shadow:false}):null; if(im){ var kk=hh/Math.max(1,im.displayHeight); im.setScale(im.scaleX*kk); }
         ZFX156.add(sc,S,cold?'crystal':'fire',cx,fy,hh,im?id:null,{k:cold?0.9:0.85,w:12,bowl:0.92}); }); }
-    if(sc._zlHero){ try{ sc.lights.removeLight(sc._zlHero); }catch(e){} sc._zlHero=null; }      /* the looks' torch gives way to this one */
-    if(ZFX156.v4()){ try{ S.hero=sc.lights.addLight(sc.px,sc.py,ZFX156.HERO.r,ZFX156.hex(ZFX156.HERO.col),ZFX156.HERO.i); S.hero.z=70; }catch(e){} }
+    // round 157 (Kris on the wisp: "wisps are a great way to add light where its needed"): where a stretch of floor is far from every light, a
+    // wisp drifts (at most 5 a floor, 10 tiles apart; its colour by the site's element)
+    if(P.sources&&ZFX156.WISPS){ var Tt=sc.dtiles, ws_=[], el2=(sc._site&&sc._site.el)||'', wcol=/fire|lava|ember/.test(el2)?'#ffb070':/water|ice|frost/.test(el2)?'#a8e0ff':'#b8a8ff';
+      for(var wy=2;wy<Tt.length-2;wy+=5)for(var wx=2;wx<Tt[0].length-2;wx+=5){ if(ws_.length>=ZFX156.WISPS)break; if(Tt[wy][wx]===DNG.WALL)continue; var cxw=(wx+0.5)*TILE, cyw=(wy+0.5)*TILE;
+        if(S.L.some(function(L){ return Math.hypot(L.x-cxw,L.y-cyw)<TILE*7; }))continue; if(ws_.some(function(q){ return Math.hypot(q[0]-cxw,q[1]-cyw)<TILE*10; }))continue; ws_.push([cxw,cyw]); }
+      ws_.forEach(function(q){ ZFX156.wisp(sc,q[0],q[1],36,wcol); }); S.wisps=ws_.length; }
+    if(P.hero!==false&&sc._zlHero){ try{ sc.lights.removeLight(sc._zlHero); }catch(e){} sc._zlHero=null; }      /* the looks' torch gives way to this one (round 157: unless pick.hero is false — the quick fixes keep it) */
+    if(P.hero!==false&&ZFX156.v4()){ try{ S.hero=sc.lights.addLight(sc.px,sc.py,ZFX156.HERO.r,ZFX156.hex(ZFX156.HERO.col),ZFX156.HERO.i); S.hero.z=70; }catch(e){} }
     if(P.heroShadow){ S.hs=sc.add.image(sc.px,sc.py,'fx156_dot').setTint(0x000000).setDepth(-4.3).setOrigin(0.5,0.5); }
     if(P.shadows)ZFX156.mapInit(sc,S);
     // the old darkness picture steps aside (the light map takes its place); the fog of the unexplored floor stays
@@ -160,3 +179,6 @@ ZFX156.wisp=function(sc,cx,cy,R,col){ var S=sc._fx156; if(!S)return null; col=co
   L.orbit={cx:cx,cy:cy,R:R,t0:Math.random()*6}; S.cache={}; return L; };
 (function(){ var t0=ZFX156.tick; ZFX156.tick=function(sc,S,t,dt){ S.L.forEach(function(L,i){ if(!L.orbit)return; var a=L.orbit.t0+t*0.7, x=L.orbit.cx+Math.cos(a)*L.orbit.R, y=L.orbit.cy+Math.sin(a*1.3)*L.orbit.R*0.6; L.x=x; L.y=y-16; L.halo.setPosition(x,y); if(L.em)L.em.setPosition(x,y-16); L.parts.forEach(function(p){ p.o.setPosition(x,y-16); });
     Object.keys(S.cache||{}).forEach(function(k){ if(k.indexOf('L'+i+'|')===0)delete S.cache[k]; }); }); return t0.apply(this,arguments); }; })();
+
+// round 157: a small copy (⅛ size) of a site's floor picture, kept before the game empties it on the graphics card — for finding painted lava
+(function(){ if(typeof gpuTex!=='function')return; var g0=gpuTex; gpuTex=function(scene,key,cv){ try{ if(/^base_dl/.test(key)&&cv&&cv.width>8){ var k=1/8, c=document.createElement('canvas'); c.width=Math.ceil(cv.width*k); c.height=Math.ceil(cv.height*k); c.getContext('2d').drawImage(cv,0,0,c.width,c.height); scene._fxBase={cv:c,k:k}; } }catch(e){} return g0.apply(this,arguments); }; })();

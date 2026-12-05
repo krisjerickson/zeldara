@@ -426,7 +426,7 @@ class DungeonScene extends Phaser.Scene{
     if(this._darkRT&&(_bl||this._labDark>0)){
       var rt=this._darkRT, hole=this._holeImg, v=this.cameras.main.worldView, pad=200;
       var fire=(_heroActiveFamiliars(this.worldScene.playerState).length>0);
-      var heroR=m.trialDark!==undefined?(m.heroLight||70)*(fire?1.5:1):Math.max(230,m.heroLight||0)*(fire?1.3:1);
+      var heroR=m.trialDark!==undefined?(m.heroLight||70)*(fire?1.5:1):Math.max(typeof DNG_HERO_MIN!=='undefined'?DNG_HERO_MIN:230,m.heroLight||0)*(fire?1.3:1);      /* round 157: the least light you carry (ZQF157) */
       if(this._heroGlow)this._heroGlow.setPosition(this.px,this.py-14);
       if(_bl)heroR=64;
       // round 49 (Kris: "It was also laggy in the dungeon"): the darkness was a render texture the size of the whole floor (up to 2560×1920),

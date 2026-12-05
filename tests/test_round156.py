@@ -9,7 +9,7 @@ def check(name, cond, info=''):
 with game(painted=True, w=1280, h=720) as g:
     g.wait(4000)
     r = g.js("({fx:ZFX156.on, fh:ZFH156.on, v:ZV156.on, k:[ZFX156.kind('brazier'),ZFX156.kind('pz_rune_mage_hearthfire'),ZFX156.kind('dg_crystal'),ZFX156.kind('candelabra_tall'),ZFX156.kind('lava_pool'),ZFX156.kind('cw_torch')], ml:game.config.maxLights})")
-    check('the light plan is off in the game until Kris picks; the kinds are right (a rune named after its site is still a rune); 16 lights', r['fx'] is False and r['fh'] is False and r['v'] is False and r['k'] == ['fire', 'rune', 'crystal', 'candle', 'lava', 'fire'] and r['ml'] == 16, r)
+    check('round 157: the light plan and the lighter feast hall on (Kris ✓), the village at night still a prototype; the kinds are right (a rune named after its site is still a rune); 16 lights', r['fx'] is True and r['fh'] is True and r['v'] is False and r['k'] == ['fire', 'rune', 'crystal', 'candle', 'lava', 'fire'] and r['ml'] == 16, r)
     r = g.js("""(()=>{ var P=ZT156.plan(), Q=JSON.stringify(P); ZT156._p=null; var same=JSON.stringify(ZT156.plan())===Q, out={same:same};
       ['hare','fox','owl'].forEach(function(k){ var E=P[k], gaps=[], mv={}, rep=0; E.forEach(function(e,i){ mv[e.mv]=1; if(i){ gaps.push(Math.round((e.t0-E[i-1].t0-E[i-1].d-E[i-1].hold)*10)/10); if(e.mv===E[i-1].mv)rep++; } if(e.t0+e.d+e.hold>60)rep+=100; });
         out[k]={n:E.length, moves:Object.keys(mv).sort().join(''), rep:rep, gmin:Math.min.apply(null,gaps), gmax:Math.max.apply(null,gaps)}; });

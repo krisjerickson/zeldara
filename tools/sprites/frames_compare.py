@@ -8,7 +8,7 @@ AT = json.load(open(os.path.join(R, 'assets', 'atlas', 'index.json'))); pages = 
 def frame(k):
     pg, x, y, w, h, sw, sh, ox, oy = AT['frames'][k][:9]
     if pg not in pages: pages[pg] = Image.open(os.path.join(R, 'assets', 'atlas', pg + '.webp')).convert('RGBA')
-    c = Image.new('RGBA', (sw, sh)); c.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox, oy)); return c.crop(c.getbbox())
+    L, T = min(0, ox), min(0, oy); c = Image.new('RGBA', (max(sw, ox + w) - L, max(sh, oy + h) - T)); c.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox - L, oy - T)); return c.crop(c.getbbox())      # round 157 (Kris: the slime "got cut off on the edges"): a frame may reach past its box (negative offsets) — keep all of it
 TODAY = {'hero_m': {'idle': 'idle/f', 'walk': 'walk/f'}, 'hero_f': {'idle': 'idle/f', 'walk': 'walk/f'}, 'cinder_hounds': {'idle': 'idle/q', 'walk': 'move/q'}, 'clover_slime': {'idle': 'idle/q', 'walk': 'move/q'}, 'cliff_harpy': {'idle': 'idle/q', 'walk': 'float/q'}}
 def today(cid, mv):
     pre = cid + '/' + TODAY[cid][mv] + '/'; n = 0

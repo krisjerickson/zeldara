@@ -11,7 +11,7 @@ AT = json.load(open(os.path.join(R, 'assets', 'atlas', 'index.json'))); pages = 
 def frame(k):
     pg, x, y, w, h, sw, sh, ox, oy = AT['frames'][k][:9]
     if pg not in pages: pages[pg] = Image.open(os.path.join(R, 'assets', 'atlas', pg + '.webp')).convert('RGBA')
-    c = Image.new('RGBA', (sw, sh)); c.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox, oy)); return c
+    L, T = min(0, ox), min(0, oy); c = Image.new('RGBA', (max(sw, ox + w) - L, max(sh, oy + h) - T)); c.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox - L, oy - T)); return c      # round 157: keep what reaches past the frame's box
 S = 4      # shown four times bigger
 def parts(im):
     a = np.asarray(im); ys = np.nonzero(a[..., 3].max(1) > 30)[0]; top, bot = ys.min(), ys.max(); H = bot - top

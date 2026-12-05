@@ -4,12 +4,12 @@
 (function(){ if(typeof LTODO==='undefined')return;
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
-  var A=[      /* round 156: this round's tab leads */
-    ['t156_light','⭐ The light plan: six little scenes, walls with height — switch it on?','Round 156 tab','r156','r156-s_braziers',['r156-fx_on','r156-fx_part']],
-    ['t156_walls','Walls with height — painted fronts, taller, or keep?','Round 156 tab','r156','r156-walls',['r156-wall_paint','r156-wall_tall','r156-wall_keep']],
-    ['t156_title','The title, take 5 (60 s, three movements) — switch it on?','Round 156 tab','r156','r156-title',['r156-title']],
-    ['t156_spine','Spine: wait, Essential or Professional?','Round 156 tab','r156','r156-spine_wait',['r156-spine_wait','r156-spine_ess','r156-spine_pro']],
-    ['t156_built','Round 156: the feast hall lighter, the village at night, the smooth rig, your Gemini frames','Round 156 tab','r156','r156-feast',['r156-feast','r156-village','r156-rig','r156-frames']],
+  var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t157_plan','⭐ The lighting plan: A (light), B (medium) or C (comprehensive)?','Round 157 tab','r157','r157-plan_a',['r157-plan_a','r157-plan_b','r157-plan_c']],
+    ['t157_qf','⭐ The lighting quick fixes (built): still too dark or too bright anywhere?','Round 157 tab → top','r157','r157-qf',['r157-qf']],
+    ['t157_bench','Run ?bench=1 on your laptop and PC and paste the result','Round 157 tab → Lag','r157','r157-qf',['r157-qf']],
+    ['t157_spine','Spine trial: open the heroes (Import Data) — our rig, Essential or Professional?','Round 157 tab → Spine','r157','r157-spine',['r157-spine']],
+    ['t157_ideas','Gameplay and drama from light — pick any','Round 157 tab','r157','r157-g_brazier',['r157-g_brazier','r157-g_hints','r157-g_shades','r157-g_lantern','r157-g_night','r157-g_tele','r157-d_intro','r157-d_solmyrk','r157-d_hall','r157-d_aurora','r157-d_storm','r157-d_beam']],
     ['t146_flow','Flow: review every prompt before making the rest','Flow: every prompt tab → top (open each cut-scene)','flow138','flow146-01_opening_both',['flow146-01_opening_both']]];
   var mine=A.map(function(a){ return {id:a[0],label:a[1],where:a[2],done:function(){ return a[5].some(picked); },go:go(a[3],a[4])}; });
   var ids=mine.map(function(o){ return o.id; }); LTODO.L=mine.concat(LTODO.L.filter(function(o){ return ids.indexOf(o.id)<0; }));

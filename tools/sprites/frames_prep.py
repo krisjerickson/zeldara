@@ -12,7 +12,7 @@ pages = {}; keys = {}
 for cid, fr in PILOT:
     f = AT['frames'][cid + '/' + fr]; pg, x, y, w, h, sw, sh, ox, oy = f[:9]
     if pg not in pages: pages[pg] = Image.open(os.path.join(R, 'assets', 'atlas', pg + '.webp')).convert('RGBA')
-    cell = Image.new('RGBA', (sw, sh)); cell.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox, oy))
+    L, T = min(0, ox), min(0, oy); cell = Image.new('RGBA', (max(sw, ox + w) - L, max(sh, oy + h) - T)); cell.alpha_composite(pages[pg].crop((x, y, x + w, y + h)), (ox - L, oy - T))      # round 157: keep what reaches past the frame's box (the slime was cut at its sides)
     bb = cell.getbbox(); cell = cell.crop(bb)
     k = 520 / max(cell.size); big = cell.resize((round(cell.width * k), round(cell.height * k)), Image.LANCZOS)
     # round 156: the key colour farthest from the character's own colours (the clover slime is green — on green it was keyed away)
