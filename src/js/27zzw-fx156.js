@@ -25,7 +25,7 @@ var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick
   AMB:0.6,            // how dark the light map is where no light reaches (0–1)
   FACE:0.55,          // a wall face's height, in tiles
   SCONCE_EVERY:8, SCONCE_MAX:14, WISPS:5,     // a wall torch at most this often along a wall (tiles), and at most this many on a floor; only on walls 3+ tiles long
-  HERO:{r:320, i:1.3, col:'#ffd8a8'},      /* round 157: a little wider and brighter (Kris: "light to follow the hero")*/
+  HERO:{r:320, i:1.0, col:'#ffd8a8'},      /* round 158: 1.3 washed the floor round you out */      /* round 157: a little wider and brighter (Kris: "light to follow the hero")*/
   SOLID:/chest|pillar|column|statue|crate|barrel|cauldron|altar|pedestal|totem|throne|coffin|sarcoph|anvil|boulder|obelisk/,
   KIND:[ ['fire',/brazier|torch|campfire|(^|_)hearth($|_)|soulfire|(^|_)forge|_fire|fire_/], ['candle',/candle|candelabra/], ['rune',/rune|obelisk|glyph|rn_circle|runestone|sl_rune|waystone|pz_stone|pz_rstone|sitekey|_key\b/],
          ['crystal',/crystal|shard|gem|icicle|(^|_)ice($|_)|frost_/], ['lava',/lava|magma|ember/], ['glow',/mushroom|shroom|glow|lantern|lamp|orb|wisp/] ],
@@ -59,8 +59,15 @@ var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick
     if(kind==='fire'){ var w=Math.max(10,(o.w||h*0.45)); for(var k=0;k<3;k++){ var t=sc.add.image(x+(k-1)*w*0.18,y-h*(o.bowl||0.62),'fx156_tear').setOrigin(0.5,1).setBlendMode(A).setDepth(y+0.5); t.setDisplaySize(w*(k===1?0.62:0.42),h*(k===1?0.62:0.44)); L.parts.push({o:t,sx:t.scaleX,sy:t.scaleY,ph:k*2.1+L.ph,sp:3+k*0.7}); } }
     if(kind!=='candle'){ try{ L.em=sc.add.particles(x,y-h*(kind==='fire'?0.7:0.45),'fx156_dot',{x:{min:-h*0.12,max:h*0.12},lifespan:{min:700,max:1500},speedY:{min:kind==='fire'?-55:-22,max:kind==='fire'?-25:-8},speedX:{min:-8,max:8},scale:{start:kind==='fire'?0.35:0.28,end:0},alpha:{start:0.9,end:0},tint:kind==='fire'?[0xffe080,0xff9040]:[col],frequency:kind==='fire'?140:kind==='lava'?260:520,blendMode:'ADD'}).setDepth(y+0.6); L.em._keep=1; }catch(e){} }
     S.L.push(L); return L; },
+  // round 158 (Kris: "objects that seem to provide light seem to become visible before you've cleared the fog of war … OK to have these add
+  // lighting, but we shouldn't see them until you reveal them"): a source's glow, halo, flames, sparks (and a wall torch's own picture, a
+  // wisp's core) show only once its tile is explored; its light still lights the room
+  fog:function(sc,S){ var F=sc._dngFogExplored; if(!F||typeof DW==='undefined')return; S.L.forEach(function(L){ if(L.seen)return; var tx=Math.floor(L.x/TILE), ty=Math.floor((L.y+(L.lift||0))/TILE), seen=false;
+      for(var dy=-1;dy<=1&&!seen;dy++)for(var dx=-1;dx<=1;dx++){ var X=tx+dx, Y=ty+dy; if(X>=0&&Y>=0&&X<DW&&Y<DH&&F[Y*DW+X]){ seen=true; break; } }
+      if(seen===L._vis)return; L._vis=seen; if(seen&&!L.orbit)L.seen=true;
+      [L.glow,L.halo,L.img].concat(L.parts.map(function(p){ return p.o; })).forEach(function(o){ if(o&&o.setVisible)o.setVisible(seen); }); if(L.em){ try{ L.em.setVisible(seen); if(seen)L.em.start(); else L.em.stop(); }catch(e){} } }); },
   v4:function(){ return typeof ZENG!=='undefined'&&ZENG.v4&&typeof game!=='undefined'&&game.renderer&&game.renderer.type===Phaser.WEBGL; },
-  tick:function(sc,S,t,dt){ var hx=sc.px, hy=sc.py;
+  tick:function(sc,S,t,dt){ var hx=sc.px, hy=sc.py; ZFX156.fog(sc,S);
     S.L.forEach(function(L){ var f=1, k=L.kind, n=ZFX156.fbm(t*(k==='fire'?6:k==='candle'?4:1.2)+L.ph);
       if(k==='fire')f=0.78+0.32*n; else if(k==='candle')f=0.9+0.12*n; else if(k==='rune'){ var near=Math.hypot(hx-L.x,hy-L.y)<TILE*3.2; L.awake+=((near?1:0)-L.awake)*Math.min(1,dt*(near?2.2:0.8)); f=(0.45+0.2*Math.sin(t*2*Math.PI/5+L.ph))*(1-L.awake)+(1.25+0.1*Math.sin(t*9+L.ph))*L.awake;
         if(near&&!L.woke){ L.woke=1; ZFX156.wake(sc,L); } if(!near&&L.awake<0.1)L.woke=0; }
@@ -154,7 +161,7 @@ var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick
       S.faceTiles.forEach(function(ft){ var x=ft[0], y=ft[1]; if(used.length>=ZFX156.SCONCE_MAX||!run(x,y)||(x+y*3)%3)return; if(used.some(function(u){ return Math.abs(u[0]-x)<every&&Math.abs(u[1]-y)<2; }))return; if(S.L.some(function(L){ return Math.hypot(L.x-(x+0.5)*TILE,L.y-(y+1)*TILE)<TILE*3; }))return;
         used.push([x,y]); var cx=(x+0.5)*TILE, fy=(y+1)*TILE-2, id=cold?'dg_crystal':'cw_torch', hh=cold?26:30;
         var im=typeof ZScn!=='undefined'&&ZScn.has(id)?ZScn.image(sc,id,cx,fy,1,fy+1,{shadow:false}):null; if(im){ var kk=hh/Math.max(1,im.displayHeight); im.setScale(im.scaleX*kk); }
-        ZFX156.add(sc,S,cold?'crystal':'fire',cx,fy,hh,im?id:null,{k:cold?0.9:0.85,w:12,bowl:0.92}); }); }
+        var Ls=ZFX156.add(sc,S,cold?'crystal':'fire',cx,fy,hh,im?id:null,{k:cold?0.9:0.85,w:12,bowl:0.92}); if(Ls&&im)Ls.img=im; }); }
     // round 157 (Kris on the wisp: "wisps are a great way to add light where its needed"): where a stretch of floor is far from every light, a
     // wisp drifts (at most 5 a floor, 10 tiles apart; its colour by the site's element)
     if(P.sources&&ZFX156.WISPS){ var Tt=sc.dtiles, ws_=[], el2=(sc._site&&sc._site.el)||'', wcol=/fire|lava|ember/.test(el2)?'#ffb070':/water|ice|frost/.test(el2)?'#a8e0ff':'#b8a8ff';

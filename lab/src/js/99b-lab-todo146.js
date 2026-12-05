@@ -5,9 +5,9 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t158_bench','⭐ Round 158: run ?bench=1 once more (it now counts hitches) and check the fixes','Rounds 157–158 tab → top','r157','r158-fixes',['r158-fixes']],
     ['t157_plan','⭐ The lighting plan: A (light), B (medium) or C (comprehensive)?','Round 157 tab','r157','r157-plan_a',['r157-plan_a','r157-plan_b','r157-plan_c']],
     ['t157_qf','⭐ The lighting quick fixes (built): still too dark or too bright anywhere?','Round 157 tab → top','r157','r157-qf',['r157-qf']],
-    ['t157_bench','Run ?bench=1 on your laptop and PC and paste the result','Round 157 tab → Lag','r157','r157-qf',['r157-qf']],
     ['t157_spine','Spine trial: open the heroes (Import Data) — our rig, Essential or Professional?','Round 157 tab → Spine','r157','r157-spine',['r157-spine']],
     ['t157_ideas','Gameplay and drama from light — pick any','Round 157 tab','r157','r157-g_brazier',['r157-g_brazier','r157-g_hints','r157-g_shades','r157-g_lantern','r157-g_night','r157-g_tele','r157-d_intro','r157-d_solmyrk','r157-d_hall','r157-d_aurora','r157-d_storm','r157-d_beam']],
     ['t146_flow','Flow: review every prompt before making the rest','Flow: every prompt tab → top (open each cut-scene)','flow138','flow146-01_opening_both',['flow146-01_opening_both']]];

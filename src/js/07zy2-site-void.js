@@ -12,7 +12,7 @@
 // ║ so they only ever show in the empty space. Painted pictures (wave 50, tools/sprites/round47.ps1) are used when they are in; until then
 // ║ everything is drawn here.
 // ═══════════════════════════════════════════════════════════════════════
-var ZVOID={ on:true, frameOn:true, VIG:0.5,
+var ZVOID={ on:true, frameOn:true, VIG:0.5, CREATURES:false,
   // the site's element → its sea; the world's ground → its decor
   SEA:{fire:'lava',water:'deep',earth:'clouds',storm:'storm',shadow:'stars',grass:'canopy'},
   TERRAIN:{grass:'tx_grass_wild',water:'tx_marsh',earth:'tx_heath',fire:'tx_ash',storm:'tx_heath',shadow:'tx_moss'},
@@ -145,7 +145,8 @@ var ZVOID={ on:true, frameOn:true, VIG:0.5,
         if(storm)o.setTint(0x7a7890); else if(dim<0.99&&tint)o.setTint(tint);
         S.dr.push({o:o,bx:R.f()*4000,by:R.f()*4000,pf:d[2],vx:d[4]*(0.7+R.f()*0.6),vy:d[5],w:w,h:w*o.height/o.width,a:d[6],pulse:d[7]||0,ph:R.f()*6}); } }); },
   // ── now and then something lives in the empty space ──
-  creature:function(scene){ var S=scene._zv, m=scene._lab, V=m&&m.zvoid; if(!V)return; var kind=ZVOID.kindOf(V); if(kind==='terrain'||kind==='canopy')return; var cam=scene.cameras.main, wv=cam.worldView, LT0=typeof LT!=='undefined'?LT:32;
+  creature:function(scene){ var S=scene._zv, m=scene._lab, V=m&&m.zvoid; if(!V)return; var kind=ZVOID.kindOf(V); if(kind==='terrain'||kind==='canopy')return;
+    if(!ZVOID.CREATURES&&kind!=='stars'){ if(kind==='storm')try{ scene.cameras.main.flash(120,200,200,255,false); }catch(e){} return; }      /* round 158 (Kris: "a weird worm that pops up outside of the walls of the dungeon. let's remove all of the things that pop-up outside of where you can walk as they look like monsters, but they aren't and are distracting"): no creatures in the empty space — only shooting stars and the storm's lightning */ var cam=scene.cameras.main, wv=cam.worldView, LT0=typeof LT!=='undefined'?LT:32;
     // a clear spot in view
     var spot=null; for(var t=0;t<40&&!spot;t++){ var x=wv.x+Math.random()*wv.width, y=wv.y+Math.random()*wv.height, cx=Math.floor(x/LT0), cy=Math.floor(y/LT0), ok=true; for(var dy=-1;dy<=1&&ok;dy++)for(var dx=-1;dx<=1;dx++){ var X=cx+dx, Y=cy+dy; if(X>=0&&Y>=0&&X<m.w&&Y<m.h&&!(m._zclr&&m._zclr[Y*m.w+X])){ ok=false; break; } } if(ok)spot=[x,y]; }
     if(!spot)return; if(kind==='clouds')return;      /* round 64e (Kris: "the flying whales in asgard are weird, we should take these out"): nothing swims through the cloud-sky */

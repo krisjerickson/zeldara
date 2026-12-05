@@ -14,10 +14,12 @@
   var A=R157.AUD, aud=function(){ var names={village_day:'Village by day',village_night:'Village at night',cragland_night:'Cragland at night',cinderheim_night:'Cinderheim at night',s1_dungeon:'A dungeon, 15 tiles in',s4_dungeon:'Cinderheim dungeon, 15 tiles in',s2_b_crystal_grotto:'Crystal grotto, 15 tiles in'};
     return tbl(['Place','Before: median · dark %','Now: median · dark %'],Object.keys(names).filter(function(k){ return A.before[k]; }).map(function(k){ var b=A.before[k], a=A.after[k]||{}, ok=a.median>=45&&a['dark%']<=35;
       return [names[k], b.median+' · '+b['dark%']+' %', '<b style="color:'+(ok?'#9fe8a0':'#ffb070')+'">'+a.median+' · '+a['dark%']+' %</b>']; })); };
-  LAB_TABS.push({ id:'r157', name:'Round 157: the lighting plan',
+  LAB_TABS.push({ id:'r157', name:'Rounds 157–158: the lighting plan',
     blurb:'<b>This round.</b> The whole-game plan for light and shade now that we\'re on Phaser 4 — every place, gameplay, drama, what needs paint, lag — as three proposals (light, medium, comprehensive), with the quick fixes already built: moonlit nights, the aurora, lit windows, brighter underground, a brightness setting and a benchmark for your laptop. Also: the title animals\' painted third movements, cut.',
     designs:[{id:'r157',name:'Round 157'}],
     render:function(){ var h='';
+      h+=box('<h3>⭐ Round 158 — your laptop notes, fixed</h3>'+tbl(['Your note','Done'],R157.R158.map(function(r){ return ['<b>'+esc(r[0])+'</b>',r[1]]; }))+'<div class="w4-a">'+tag('r158-fixes')+note('r158-fixes','Paste the new benchmark here too, if you like')+'</div>','#9fe8a0');
+      h+=card(find('r158-dancer'),'#9fe8a0');
       h+=box('<h3>⭐ What you asked, and your answers</h3>'+p(R157.ASK),'#ffb070');
       h+=box('<h3>⭐ Your Round 156 notes — what was done</h3>'+tbl(['Your note','Done'],R157.FB156.map(function(r){ return [esc(r[0]),esc(r[1])]; })),'#9fe8a0');
       h+=card(find('r157-braziers'),'#9fe8a0'); h+=card(find('r157-village'),'#c8b8ff');

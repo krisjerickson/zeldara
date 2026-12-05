@@ -26,7 +26,7 @@ var ZLOOK={ on:true, pick:{grade:true, hall:false, torch:true, alive:true},     
       if(G.vig)out.vig=cam.filters.external.addVignette(0.5,0.5,0.95,G.vig); }catch(e){ console.warn('zlook grade',e); }
     return out; },
   // every world object of a scene takes light (not the UI above depth 9000, not additive glows)
-  litAll:function(sc,self){ var n=0; (sc.children.list||[]).forEach(function lit(o){ if(!o||o.depth>=9000&&!o._zlForce)return; if(o.type==='Container'){ (o.list||[]).forEach(lit); return; }
+  litAll:function(sc,self){ var n=0; (sc.children.list||[]).forEach(function lit(o){ if(!o||o._zlNoLight||o.depth>=9000&&!o._zlForce)return;      /* round 158: _zlNoLight — e.g. you, so your own light doesn't wash you out */ if(o.type==='Container'){ (o.list||[]).forEach(lit); return; }
       if(o.blendMode===Phaser.BlendModes.ADD||o.blendMode===1)return; if(o.setLighting){ try{ o.setLighting(true); if(self&&o.setSelfShadow)o.setSelfShadow(self[0],self[1],self[2]); n++; }catch(e){} } }); return n; },
   // the feast hall, lit by its fires
   hall:function(sc){ if(!ZLOOK.v4()||sc._zlh)return; sc._zlh=1; var C=ZLOOK.P.hall, W=ZFEAST.W, H=ZFEAST.H, sx=W/1536, sy=H/1024; sc.lights.enable().setAmbientColor(C.amb);

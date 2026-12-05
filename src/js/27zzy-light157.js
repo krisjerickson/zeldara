@@ -15,7 +15,7 @@
 // ║             slow laptop); kept in this browser
 // ║  · ?bench=1 — the light benchmark: 10 s each of the village by day, by night, and a site; it reports the frames per second to copy back
 // ═══════════════════════════════════════════════════════════════════════
-var ZQF157={ on:true, _n:0, part:{moon:true, aurora:true, windows:true, under:true},
+var ZQF157={ on:true, _n:0, HERO_UNLIT:true, part:{moon:true, aurora:true, windows:true, under:true},
   NIGHT_CAP:0.46, MOON:'#1b2a55', MOON_MIX:0.5, NIGHT_HOLE:260,
   AURORA:{1:0.4, 2:0.5, 3:1, 4:0.15, 5:0.85},      // by realm (1 Gildenmark … 5 Asgard)
   WASH:{1:[0x3a8f9a,0.035], 2:[0x3a8f9a,0.04], 3:[0x3a8f9a,0.06], 4:[0xc0502a,0.11], 5:[0x8a90c0,0.05]},      // the light the night sky gives: the aurora's, or Cinderheim's ember glow
@@ -43,7 +43,10 @@ var ZQF157={ on:true, _n:0, part:{moon:true, aurora:true, windows:true, under:tr
       var c=document.createElement('canvas'); c.width=W; c.height=H; var g=c.getContext('2d');
       if(src.getContext)g.drawImage(src,0,0); else { var RS=ZScn.RES||2; g.scale(RS,RS); ZScn.draw(g,im._qfz,W/RS/2,H/RS-4,im._qfh); g.setTransform(1,0,0,1,0,0); }      /* the world is painted in a worker, which hands back only the picture's size: draw it again from its id, exactly where ZScn.sprite drew it */ var I=g.getImageData(0,0,W,H), d=I.data, n=0;
       for(var p=0;p<d.length;p+=4){ var r=d[p],gg=d[p+1],b=d[p+2],a=d[p+3], mx=Math.max(r,gg,b), mn=Math.min(r,gg,b), v=mx/255, s=mx?(mx-mn)/mx:0; if(a>90&&v>0.74&&s>0.4&&r>=gg&&gg>b+10&&r-b>70)n++; else d[p+3]=0; }
-      if(n<8)throw 0; g.putImageData(I,0,0); var P=24, c2=document.createElement('canvas'); c2.width=W+P*2; c2.height=H+P*2; var g2=c2.getContext('2d'); g2.filter='blur(14px)'; g2.drawImage(c,P,P); g2.drawImage(c,P,P); g2.filter='blur(4px)'; g2.drawImage(c,P,P); g2.filter='none'; g2.drawImage(c,P,P);      /* the window itself, and its light spilling round it */
+      if(n<8)throw 0; g.putImageData(I,0,0); var P=24, c2=document.createElement('canvas'); c2.width=W+P*2; c2.height=H+P*2; var g2=c2.getContext('2d');
+      /* round 158 (Kris's laptop: small hitches at night): the wide spill is blurred at a quarter size (16× less work) and drawn back up */
+      var q=document.createElement('canvas'); q.width=Math.ceil(c2.width/4); q.height=Math.ceil(c2.height/4); var gq=q.getContext('2d'); gq.filter='blur(3.5px)'; gq.drawImage(c,P/4,P/4,W/4,H/4); gq.drawImage(c,P/4,P/4,W/4,H/4);
+      g2.drawImage(q,0,0,c2.width,c2.height); g2.drawImage(q,0,0,c2.width,c2.height); g2.drawImage(c,P,P);      /* the window itself, and its light spilling round it */
       sc.textures.addCanvas(key,c2); sc.textures.get(key)._qf={P:P,W:W,H:H}; return key; }
     catch(e){ try{ sc.textures.addCanvas(key+'_none',document.createElement('canvas')); }catch(e2){} return null; } },
   // ── the world at night: windows, door pools, the wider circle, the aurora, the moonlit grade ──
@@ -51,8 +54,8 @@ var ZQF157={ on:true, _n:0, part:{moon:true, aurora:true, windows:true, under:tr
     try{ if(typeof ZHELP!=='undefined')ZHELP.add({icon:'☀',title:'Night falls',text:'Too dark on your screen? Esc → ☀ Display → Brightness. A slow computer: Lighting → Low.'}); }catch(e){} },
   night:function(ws){ var n=ws._night||0; if(n>0.5)ZQF157.tip(); var Q=ws._qf157||(ws._qf157={b:[],pools:[]}), cam=ws.cameras.main, V=cam.worldView, A=Phaser.BlendModes.ADD; ZQF157.tex(ws);
     // the windows (made the first time each building is in view at night)
-    if(ZQF157.part.windows){ (ws._qf157B||[]).forEach(function(im){ if(!im.scene||!im.visible)return; var inV=im.x>V.x-300&&im.x<V.right+300&&im.y>V.y-200&&im.y<V.bottom+500;
-        if(!im._qfw&&n>0.01&&inV){ var k=ZQF157.winTex(ws,im); im._qfw=k?ws.add.image(im.x,im.y,k):false; if(im._qfw){ var T=ws.textures.get(k)._qf, sx=im.scaleX, sy=im.scaleY;
+    Q.made1=0; if(ZQF157.part.windows){ (ws._qf157B||[]).forEach(function(im){ if(!im.scene||!im.visible)return; var inV=im.x>V.x-300&&im.x<V.right+300&&im.y>V.y-200&&im.y<V.bottom+500;
+        if(!im._qfw&&im._qfw!==false&&n>0.01&&inV&&!Q.made1){ Q.made1=1; var k=ZQF157.winTex(ws,im);      /* at most one new window picture a frame (they were all made at once as night fell — a hitch) */ im._qfw=k?ws.add.image(im.x,im.y,k):false; if(im._qfw){ var T=ws.textures.get(k)._qf, sx=im.scaleX, sy=im.scaleY;
             im._qfw.setOrigin((im.originX*T.W+T.P)/(T.W+T.P*2),(im.originY*T.H+T.P)/(T.H+T.P*2)).setScale(sx,sy).setBlendMode(A).setDepth(im.depth+0.01); im._qfm=ws.make.image({x:0,y:0,key:k,add:false}).setOrigin(im._qfw.originX,im._qfw.originY).setScale(sx,sy); } }
         if(im._qfw){ im._qfw.setVisible(n>0.01&&inV).setAlpha(ZQF157.WIN.a*n*(0.92+0.08*Math.sin(ws.time.now/700+im.x))); } }); }
     // the pools of light before the doors
@@ -92,7 +95,7 @@ var ZQF157={ on:true, _n:0, part:{moon:true, aurora:true, windows:true, under:tr
 //    sampled — nine small 24 × 24 patches in a 3 × 3 grid, read straight from the graphics card — its median brightness found, and the room's
 //    ambient light eased over 1.5 s toward the level that puts the median near 58 (between 0x50586c and 0xb4bccc). If even the brightest
 //    ambient leaves it under 40, the old darkness thins further. Not while a mage's blinding darkness is on.
-ZQF157.EXPO={target:58, lo:0x50586c, hi:0xd0d6e0, every:3000, ease:1.5, band:6};
+ZQF157.EXPO={target:52,      /* round 158: 58 read a little washed out on Kris's laptop */ lo:0x50586c, hi:0xd0d6e0, every:3000, ease:1.5, band:6};
 ZQF157.readL=function(){ var gl=game.renderer&&game.renderer.gl; if(!gl)return null; var w=gl.drawingBufferWidth, h=gl.drawingBufferHeight, S=24, px=new Uint8Array(S*S*4), L=[], fb=gl.getParameter(gl.FRAMEBUFFER_BINDING);
   try{ gl.bindFramebuffer(gl.FRAMEBUFFER,null); for(var gy=0;gy<3;gy++)for(var gx=0;gx<3;gx++){ var x0=Math.round(w*(0.18+gx*0.32))-S/2, y0=Math.round(h*(0.18+gy*0.32))-S/2; gl.readPixels(x0,y0,S,S,gl.RGBA,gl.UNSIGNED_BYTE,px);
       for(var i=0;i<px.length;i+=16)L.push(0.2126*px[i]+0.7152*px[i+1]+0.0722*px[i+2]); } } finally { gl.bindFramebuffer(gl.FRAMEBUFFER,fb); }
@@ -107,7 +110,11 @@ ZQF157.adapt=function(sc,dt){ var X=sc._qfx; if(!X||X.cur===X.goal||!sc.lights)r
   X.cur=(m(16)<<16)|(m(8)<<8)|m(0); try{ sc.lights.setAmbientColor(X.cur); }catch(e){} };
 // a site: the old darkness picture lighter where Phaser 4 already dims the room
 (function(){ if(typeof DungeonScene==='undefined')return; var P=DungeonScene.prototype, u0=P.update;
-  P.update=function(){ var r=u0?u0.apply(this,arguments):undefined; try{ var qk=(this._site&&this._site.id)+'|'+this.floor; if(ZQF157.on&&ZQF157.part.under&&this._qfd!==qk&&this._labDark!==undefined&&typeof ZLOOK!=='undefined'&&ZLOOK.v4()&&this._zlt){ this._qfd=qk; if(this._labDark>0)this._labDark*=ZQF157.UNDER.darkK;      /* each site and floor (the scene is reused between visits) */ var a0=(typeof ZFX156!=='undefined'&&ZFX156.on&&ZFX156.v4())?0x9aa0b0:ZQF157.UNDER.amb; this._qfx={n:0,cur:a0,goal:a0,next:this.time.now+1000}; }
+  P.update=function(){ var r=u0?u0.apply(this,arguments):undefined; try{
+      /* round 158 (Kris: "You are also a little overlight and washed out"): you are drawn in your own painted colours, not lit — your light lights the
+         room round you, not you */
+      if(ZQF157.on&&ZQF157.HERO_UNLIT&&this.pCont&&!this.pCont._zlNoLight){ this.pCont._zlNoLight=true; (function off(o){ if(o.list)o.list.forEach(off); else if(o.setLighting)try{ o.setLighting(false); }catch(e){} })(this.pCont); }
+      var qk=(this._site&&this._site.id)+'|'+this.floor; if(ZQF157.on&&ZQF157.part.under&&this._qfd!==qk&&this._labDark!==undefined&&typeof ZLOOK!=='undefined'&&ZLOOK.v4()&&this._zlt){ this._qfd=qk; if(this._labDark>0)this._labDark*=ZQF157.UNDER.darkK;      /* each site and floor (the scene is reused between visits) */ var a0=(typeof ZFX156!=='undefined'&&ZFX156.on&&ZFX156.v4())?0x9aa0b0:ZQF157.UNDER.amb; this._qfx={n:0,cur:a0,goal:a0,next:this.time.now+1000}; }
       if(ZQF157.on&&ZQF157.part.under&&this._qfx&&!(this._mxs&&this._mxs.blindT>0)){ var X=this._qfx; if(this.time.now>=X.next){ X.next=this.time.now+(X.n<4?1000:ZQF157.EXPO.every); ZQF157.expose(this); }      /* quick at first (every second for four looks), then every 3 s */ ZQF157.adapt(this,Math.min(0.1,(arguments[1]||16)/1000)); } }catch(e){} return r; }; })();
 
 // ── the Display tab: brightness and the lighting setting ──
@@ -131,14 +138,14 @@ var ZDISP157={ b:1, q:'auto',
 (function(){ if(typeof ZLOOK==='undefined'||!ZLOOK.watch)return; var w0=ZLOOK.watch; ZLOOK.watch=function(){ if(ZDISP157.q==='high'||ZLOOK._noWatch)return; return w0.apply(this,arguments); }; })();
 
 // ── ?bench=1: the light benchmark (for Kris's laptop and PC) ──
-var ZBENCH157={ STEPS:[['Village by day',function(ws){ ws._forceNight=0; }],['Village at night',function(ws){ ws._forceNight=1; }],['A site (s1 dungeon)',function(ws){ ws._forceNight=undefined; var S=ws.wd.sites.find(function(s){ return s.id==='s1_dungeon'; }); if(S)ws._enterSite(S); }]], SEC:10,
+var ZBENCH157={ SETTLE:8000, STEPS:[['Village by day',function(ws){ ws._forceNight=0; }],['Village at night',function(ws){ ws._forceNight=1; }],['A site (s1 dungeon)',function(ws){ ws._forceNight=undefined; var S=ws.wd.sites.find(function(s){ return s.id==='s1_dungeon'; }); if(S)ws._enterSite(S); }]], SEC:10,
   run:function(){ var out=[], i=0, ws=game.scene.getScene('World'); if(!ws||!ws.player)return setTimeout(ZBENCH157.run,1000);
     var step=function(){ if(i>=ZBENCH157.STEPS.length)return ZBENCH157.show(out); var S=ZBENCH157.STEPS[i++]; try{ S[1](ws); }catch(e){} setTimeout(function(){ var ts=[], last=performance.now(), end=last+ZBENCH157.SEC*1000;
-        (function f(){ var now=performance.now(); ts.push(now-last); last=now; if(now<end)requestAnimationFrame(f); else { ts.sort(function(a,b){ return a-b; }); var avg=ts.reduce(function(a,b){ return a+b; },0)/ts.length, p95=ts[Math.floor(ts.length*0.95)];
-            out.push([S[0],Math.round(1000/avg),Math.round(p95*10)/10]); step(); } })(); },3000); };
+        (function f(){ var now=performance.now(); ts.push(now-last); last=now; if(now<end)requestAnimationFrame(f); else { ts.sort(function(a,b){ return a-b; }); var avg=ts.reduce(function(a,b){ return a+b; },0)/ts.length, p95=ts[Math.floor(ts.length*0.95)], med=ts[ts.length>>1], p99=ts[Math.floor(ts.length*0.99)], hitch=ts.filter(function(x){ return x>34; }).length;
+            out.push([S[0],Math.round(1000/avg),Math.round(p95*10)/10,Math.round(med*10)/10,Math.round(p99*10)/10,hitch,ts.length]); step(); } })(); },ZBENCH157.SETTLE); };
     step(); },
   show:function(out){ var gl=(function(){ try{ var c=game.renderer.gl, e=c&&c.getExtension('WEBGL_debug_renderer_info'); return e?c.getParameter(e.UNMASKED_RENDERER_WEBGL):''; }catch(e){ return ''; } })();
-    var txt='Light benchmark — Phaser '+(ZENG.v4?'4':'3')+', '+window.innerWidth+'×'+window.innerHeight+' @'+(window.devicePixelRatio||1)+'x'+(gl?', '+gl:'')+'\n'+out.map(function(r){ return r[0]+': '+r[1]+' fps (95 % of frames under '+r[2]+' ms)'; }).join('\n');
+    var txt='Light benchmark — Phaser '+(ZENG.v4?'4':'3')+', '+window.innerWidth+'×'+window.innerHeight+' @'+(window.devicePixelRatio||1)+'x'+(gl?', '+gl:'')+'\n'+out.map(function(r){ return r[0]+': '+r[1]+' fps — half the frames under '+r[3]+' ms, 95 % under '+r[2]+', 99 % under '+r[4]+'; '+r[5]+' hitches (over 34 ms) in '+r[6]+' frames'; }).join('\n');
     var d=document.createElement('div'); d.id='zbench'; d.style.cssText='position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:99999;background:#10141c;color:#e8ecf4;border:1px solid #ffb070;border-radius:10px;padding:14px 16px;font:13px system-ui;max-width:90vw;white-space:pre-wrap';
     d.textContent=txt; var b=document.createElement('button'); b.textContent='Copy'; b.style.cssText='display:block;margin-top:8px'; b.onclick=function(){ try{ navigator.clipboard.writeText(txt); b.textContent='Copied — paste it to Claude'; }catch(e){} }; d.appendChild(b); document.body.appendChild(d); ZBENCH157.result=txt; } };
 if(ZQF157.on){ if(ZQF157.part.moon)ZQF157.moon(); ZQF157.gradeNight(); if(ZQF157.part.under)ZQF157.under(); }
