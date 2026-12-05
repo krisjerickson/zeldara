@@ -1,0 +1,6 @@
+sc_tl160_hare
+sc_tl160_fox
+sc_tl160_owl
+sc_sl160_slits
+sc_lw160_lampwight
+sc_ww160_watchman

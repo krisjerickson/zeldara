@@ -96,13 +96,23 @@ for k in ('hare', 'fox', 'owl'):
             a0 = place(R[0], sc); dx, dy = shift(ref, a0)
             for i, fr in enumerate(R): S[m + str(i + 1)] = np.roll(np.roll(place(fr, sc), dy, 0), dx, 1)
             print(k, m, 'scale %.2f%s overlap %.2f shift' % (sc, ' (mirrored)' if best[1] else '', best[0]), dx, dy)
+    # round 160 (Kris: "the animals need to have an in-between pose, where you see both eyes, but they are not looking straight ahead … make that
+    # the default"): sc_tl160_<animal>.png, 4 × 2 — g1 the in-between resting pose, g2…g8 a tiny idle (a slow blink, an ear or feather twitch).
+    gp = os.path.join(SRC, 'sc_tl160_%s.png' % k); hasg = os.path.exists(gp) and hasd
+    if hasg:
+        gi = np.asarray(Image.open(gp).convert('RGBA')); h4, w4 = gi.shape[:2]; g_h, g_w = h4 // 2, w4 // 4
+        R = [settle(gi[(c // 4) * g_h:(c // 4 + 1) * g_h, (c % 4) * g_w:(c % 4 + 1) * g_w]) for c in range(8)]
+        sc = float(np.sqrt((ref[..., 3] > 60).sum() / max(1, np.median([(fr[..., 3] > 60).sum() for fr in R]))))
+        a0 = place(R[0], sc); dx, dy = shift(ref, a0)
+        for i, fr in enumerate(R): S['g' + str(i + 1)] = np.roll(np.roll(place(fr, sc), dy, 0), dx, 1)
+        print(k, 'g scale %.2f shift' % sc, dx, dy)
     # the bounds again, now over every movement, so nothing is clipped
     A = np.zeros(ref.shape[:2], bool)
     for fr in S.values(): A |= fr[..., 3] > 20
     ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 4), min(ref.shape[1], xs.max() + 5), max(0, ys.min() - 4), min(ref.shape[0], ys.max() + 3)
     rs = S[REST[k]][..., 3] > 60; ry, rx = np.nonzero(rs)
     CW, CH = x1 - x0, y1 - y0
-    for m in ('abc' if hasc else 'ab') + ('def' if hasd else ''):
+    for m in ('abc' if hasc else 'ab') + ('def' if hasd else '') + ('g' if hasg else ''):
         strip = Image.new('RGBA', (CW * 8, CH))
         for i in range(1, 9): strip.paste(Image.fromarray(np.ascontiguousarray(S[m + str(i)][y0:y1, x0:x1])), ((i - 1) * CW, 0))
         strip.save(os.path.join(OUT, '%s_%s.webp' % (k, m)), quality=90)
@@ -110,7 +120,8 @@ for k in ('hare', 'fox', 'owl'):
     foot = int(ry.max() - y0); top = int(ry.min() - y0); fx = float(rx[ry > ry.max() - 12].mean() - x0)
     meta[k] = {'cw': int(CW), 'ch': int(CH), 'foot': foot, 'top': top, 'fx': round(fx, 1), 'rest': REST[k], 'c': hasc}
     if hasc: meta[k]['cs'] = cend + 1      # the third movement starts (rests) at this frame
-    if hasd: meta[k]['def'] = True; meta[k]['rest2'] = 'd1'      # round 159: three more movements; d1 (looking away) is held between them
+    if hasd: meta[k]['def'] = True; meta[k]['rest2'] = 'd1'
+    if hasg: meta[k]['g'] = True; meta[k]['rest2'] = 'g1'      # round 160: the in-between pose rests      # round 159: three more movements; d1 (looking away) is held between them
 # the birds: one 12-frame flight loop on a 4 × 3 sheet, the flock in the same place in every cell
 bp = os.path.join(SRC, 'sc_tl157_birds.png')      # round 159: the wingbeat redone (wings clearly up and down)
 if not os.path.exists(bp): bp = os.path.join(SRC, 'sc_tl153_birds.png')
@@ -122,5 +133,21 @@ ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 3), min(cw, xs.max() 
 strip = Image.new('RGBA', ((x1 - x0) * 12, y1 - y0))
 for i, fr in enumerate(B): strip.paste(Image.fromarray(np.ascontiguousarray(fr[y0:y1, x0:x1])), (i * (x1 - x0), 0))
 strip.save(os.path.join(OUT, 'birds.webp'), quality=90); meta['birds'] = {'cw': int(x1 - x0), 'ch': int(y1 - y0), 'n': 12}
+# round 160: ONE bird, its wingbeat in 12 frames with the down-stroke clear (sc_tl159_bird, 4 × 3); the game makes the flock from it, each bird
+# out of step (Kris: "the birds go too fast across the screen, and don't flap their wings enough"). The painter's soft haze (alpha < 48) goes.
+bp1 = os.path.join(SRC, 'sc_tl159_bird.png')
+if os.path.exists(bp1):
+    im = np.asarray(Image.open(bp1).convert('RGBA')).copy(); im[..., 3] = np.where(im[..., 3] < 48, 0, im[..., 3]); H, W = im.shape[:2]; ch, cw = H // 3, W // 4
+    def big(fr):      # only the bird itself: the largest piece (a wing-tip from the next row's cell goes)
+        m = (fr[..., 3] > 20).astype(np.uint8); n, lab, st, _ = cv2.connectedComponentsWithStats(cv2.dilate(m, np.ones((5, 5), np.uint8)))
+        if n <= 2: return fr
+        k = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); out = fr.copy(); out[..., 3] = np.where(lab == k, fr[..., 3], 0); return out
+    B = [big(settle(im[r * ch:(r + 1) * ch, c * cw:(c + 1) * cw])) for r in range(3) for c in range(4)]
+    A = np.zeros((ch, cw), bool)
+    for fr in B: A |= fr[..., 3] > 20
+    ys, xs = np.nonzero(A); x0, x1, y0, y1 = max(0, xs.min() - 3), min(cw, xs.max() + 4), max(0, ys.min() - 3), min(ch, ys.max() + 4)
+    strip = Image.new('RGBA', ((x1 - x0) * 12, y1 - y0))
+    for i, fr in enumerate(B): strip.paste(Image.fromarray(np.ascontiguousarray(fr[y0:y1, x0:x1])), (i * (x1 - x0), 0))
+    strip.save(os.path.join(OUT, 'bird1.webp'), quality=90); meta['bird1'] = {'cw': int(x1 - x0), 'ch': int(y1 - y0), 'n': 12}
 json.dump(meta, open(os.path.join(OUT, 'beasts.json'), 'w'))
 print(meta)

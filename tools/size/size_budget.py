@@ -10,7 +10,7 @@ Every planned figure is an ESTIMATE (marked ~); the measured ones are exact for 
 import os, sys, json, glob, hashlib, re, collections
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 MB = 1024 * 1024
-BUDGET_MB = 1500      # the target for the whole Steam install (game + runtime); see docs/122 §size
+BUDGET_MB = 2500      # the target for the whole Steam install (game + runtime); round 160, Kris: "let's set the target to be under 2.5 GB total"
 def size(paths): return sum(os.path.getsize(p) for p in paths if os.path.isfile(p))
 def files(pat): return [p for p in glob.glob(os.path.join(R, pat), recursive=True) if os.path.isfile(p)]
 L = collections.OrderedDict(); red = collections.OrderedDict()
