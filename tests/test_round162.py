@@ -10,7 +10,7 @@ def check(name, cond, info=''):
 with game(painted=True, w=1280, h=720) as g:
     g.wait(5000); g.js("(()=>{ ZLOOK.watch=function(){}; return 1; })()")
     r = g.js("({d:ZL159.DEPTH, pose:ZT153.pose===ZT162.pose, birds:ZT153.birds===ZT162.birds, w161:ZW161.on, plan:VR_EXTRA.r162, k1:ZT162.logoK(1.25), sheets:ZSCN.SHEETS.filter(function(s){ return s.wave===162; }).length})")
-    check('lights halfway (4 %); the title on round 162 (clips, birds); the spirit watchman retired; the plan\'s door lanterns off; the logo breathes; 10 sheets asked', r['d'] == 0.04 and r['pose'] and r['birds'] and r['w161'] is False and r['plan'] and abs(r['k1'] - 1.008) < 1e-6 and r['sheets'] == 10, r)
+    check('lights halfway (4 %); the title on round 162 (clips, birds); the spirit watchman retired; the plan\'s door lanterns off; the logo breathes; 7 sheets asked', r['d'] == 0.04 and r['pose'] and r['birds'] and r['w161'] is False and r['plan'] and abs(r['k1'] - 1.008) < 1e-6 and r['sheets'] == 7, r)
     r = g.js("""(()=>{ var Q={im:{}}, M={def:true,g:true,vids:{look:48,ears:40}}; ['g','d'].forEach(function(m){ Q.im['fox_'+m]={}; }); Q.im.fox_p={}; Q.im.fox_q={};
       var P=ZT162.plan('fox',[{L:'p',n:48,m:'ears'},{L:'q',n:40,m:'look'}]), seen={}, jumps=0, prev=null; for(var t=0;t<60;t+=1/24){ var p=ZT162.pose('fox',t,M,Q); seen[p.fr[0]]=1; if(p.fr2)seen[p.fr2[0]]=1;
         var f=p.fr[0]==='g'?0:+p.fr.slice(1); if(prev!==null&&Math.abs(f-prev)>2&&p.fr[0]!=='g'&&prev!==0)jumps++; prev=f; } return {n:P.length, seen:Object.keys(seen).sort().join(''), jumps:jumps}; })()""")

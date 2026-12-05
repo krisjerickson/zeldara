@@ -6,8 +6,8 @@
  · The boats Kris picked (r161, all ✓): the rune-fisher faering; Zola's karve "the Wing"; Zoldor's karve "the Stride"; Quill's knarr; the twins'
    two dragonships; the World-Tree longship (moored, and in eight directions to sail); the slipway at four stages; the harbour's crane, sail
    loft, stone quay and mooring posts; each harbour island's dock at three stages and its realm longboat.
- · The end of the game (Kris ✓ r161-endboat): the World Tree isle as it stands in Mirror Lake, three story panels of its rising, and three
-   islets of the open sea (the lighthouse rock, the whale, the shipwreck).
+ · The end of the game (Kris ✓ r161-endboat): one story panel, Dunn's gift at the pier (the isle, its rising and the open sea's islets were
+   all painted in round 146 and are used as they are).
 Writes src/js/07zt61-art-r162.js and sprites/requests/r162.txt."""
 import json, os
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -54,16 +54,11 @@ DIRS = [('e', 'sailing to the right (east), side view'), ('se', 'sailing down an
         ('w', 'sailing to the left (west), side view'), ('nw', 'sailing up and to the left (north-west), seen from behind at an angle'), ('n', 'sailing away from the viewer (north), seen from behind'), ('ne', 'sailing up and to the right (north-east), seen from behind at an angle')]
 sheet('sc_wl162_longship', 'boats162', 'The World-Tree longship in eight directions, sail full, for sailing (the end of the game).',
       [('wl2_%s' % k, 'World-Tree longship — %s' % k, 'The World-Tree longship (pale ash hull carved with the World Tree, tree-crown prow with four small gems round a white star, white sail with a glowing rune ring), %s, sail full of wind, small wake.%s STRICT: the same ship at the same size in every cell.' % (d, ST), 300, 240) for k, d in DIRS], 4, 2, ('sc_wt_boat',))
-# the end of the game: the isle, its rising, the open sea
-sheet('sc_wt162_isle', 'end162', 'The World Tree isle in Mirror Lake (top-down for the world) and three islets of the open sea.',
-      [('wt2_isle', 'The World Tree isle', 'A round green island in a calm lake, seen from the game\'s top-down three-quarter view: the great World Tree growing in its middle, its glowing teal crown and roots, rune-stones in a ring, a small landing stage on one side.' + ST, 640, 560),
-       ('wt2_islet_light', 'Islet — lighthouse rock', 'A small rocky islet in the open sea with a tiny old lighthouse.' + ST, 300, 260), ('wt2_islet_whale', 'Islet — the whale', 'A great grey whale surfacing in the open sea beside a little skerry, its back and spout.' + ST, 320, 220),
-       ('wt2_islet_wreck', 'Islet — the shipwreck', 'An old Viking shipwreck run aground on a sandbar, a half-buried chest by it.' + ST, 320, 240)], 2, 2, ('sc_wt_boat', 'sc_pn_world_tree'))
+# the end of the game. Round 146 already painted the isle (wt_isle, wt_glow), the three panels of its rising (pn_wt_rise_1..3) and the open
+# sea's islets (oc_lighthouse, oc_whale, oc_wreck, oc_isle_a/b) — they are used as they are, nothing asked twice (the size rule). The one
+# picture missing is Dunn's hand-off at the pier, with the World-Tree longship Kris picked (r161).
 PN = ('A wide cinematic story painting (16:9 framing inside the sheet), the game\'s storybook style, light from the upper left, teal rune-light highlights. ')
-for i, d in enumerate(['Mirror Lake at dusk, the water stirring and glowing teal in a great ring; the freed spirits stand along the shore watching; the twins (Zola and Zoldor, the same height) small in the foreground, seen from behind.',
-                       'An island rising out of the middle of the lake, water pouring off its rocks, the first glowing roots of the World Tree breaking the surface; the spirits\' lights reflected in the water.',
-                       'The World Tree standing on its isle in full glowing leaf under the aurora, its reflection in the still lake; Dunn the boatwright at the village pier presenting the pale World-Tree longship to the twins.']):
-    sheet('sc_pn162_rise_%d' % (i + 1), 'panels', 'The World Tree rises — story panel %d of 3.' % (i + 1), [('pn_wt_rise_%d' % (i + 1), 'The rising %d' % (i + 1), PN + d + ' No text.', 1536, 1024)], 1, 1, ('sc_pn_world_tree', 'sc_title2_c'), kind='room', extra={'panel': True})
+sheet('sc_pn162_gift', 'panels', 'Dunn\'s gift — story panel after the rising.', [('pn_wt_gift', 'Dunn\'s gift', PN + 'Night after the feast, the World Tree glowing on its isle far out in Mirror Lake under the aurora; at the village pier in the foreground Dunn the boatwright, a broad old man in a leather apron, presents the pale World-Tree longship (ash hull carved with the World Tree, tree-crown prow with four small gems round a white star, white sail with a glowing rune ring) to the twins Zola and Zoldor (the same height), seen from behind; villager spirits\' lantern-lights along the shore. No text.', 1536, 1024)], 1, 1, ('sc_wt_rise3', 'sc_wt_boat'), kind='room', extra={'panel': True})
 open(os.path.join(R, 'src', 'js', '07zt61-art-r162.js'), 'w', encoding='utf-8').write('// 07zt61-art-r162.js — round 162 (made by tools/world/r162_art.py).\n(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[162]=ZSCN.WAVES[162]||"Round 162"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' + json.dumps(S, ensure_ascii=False) + '); })();\n')
 open(os.path.join(R, 'sprites', 'requests', 'r162.txt'), 'w').write('\n'.join(x['id'] for x in S) + '\n')
 print(len(S), 'sheets,', sum(len(x['items']) for x in S), 'pictures')

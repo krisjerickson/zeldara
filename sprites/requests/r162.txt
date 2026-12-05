@@ -4,7 +4,4 @@ sc_bo162_ships
 sc_sl162_slipway
 sc_dk162_islands
 sc_wl162_longship
-sc_wt162_isle
-sc_pn162_rise_1
-sc_pn162_rise_2
-sc_pn162_rise_3
+sc_pn162_gift

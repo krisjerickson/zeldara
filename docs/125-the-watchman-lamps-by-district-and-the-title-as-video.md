@@ -67,7 +67,7 @@ The fish stays painted for now; kept for later.
 - At night that sprite steps away, and talking to him works on his round (`ZW162.folk`).
 - His Tome entry says so (`07s`).
 
-## Paintings asked — `r162.txt` (10 sheets, 40 pictures)
+## Paintings asked — `r162.txt` (7 sheets, 34 pictures)
 
 Made by `tools/world/r162_art.py` → `src/js/07zt61-art-r162.js`.
 
@@ -79,10 +79,11 @@ Made by `tools/world/r162_art.py` → `src/js/07zt61-art-r162.js`.
 | `sc_sl162_slipway` | 4 slipway stages, loft, quay, posts, flags |
 | `sc_dk162_islands` | jetty, dock, landing, 4 realm longboats |
 | `sc_wl162_longship` | the World-Tree longship, 8 directions |
-| `sc_wt162_isle` | the isle and 3 islets |
-| `sc_pn162_rise_1..3` | end panels: the rising, Dunn's hand-off, setting out |
+| `sc_pn162_gift` | the end panel: Dunn gives the twins the World-Tree longship at the pier |
 
-Families `logo162`, `boats162`, `end162` load later (`04h` LATER).
+Families `logo162` and `boats162` load later (`04h` LATER).
+
+**Fix (round 162b):** the first list asked again for the World Tree isle, its three rising panels and the open-sea islets. All of these were painted in round 146 (`wt_isle`, `wt_glow`, `pn_wt_rise_1..3`, `oc_lighthouse`, `oc_whale`, `oc_wreck`, `oc_isle_a/b`). The repeated id `pn_wt_rise_1` stopped the request export, so `paint.ps1` sent nothing. Those sheets are dropped, and they are used as painted, per the size rule (no redundant files). The one missing picture, Dunn's hand-off, is asked as `pn_wt_gift`. The cloud build now also checks its output for "not exported".
 
 ## The adventure sites — moved to round 163
 

@@ -35,15 +35,14 @@ PAINT = [['sc_bt162_buttons', 'The blank title buttons: the New Player size and 
          ['sc_sl162_slipway', 'The slipway at four stages (keel, ribs, planked, empty), the sail loft, the stone quay, mooring posts, festival flags'],
          ['sc_dk162_islands', 'The harbour islands: a jetty, a dock with a boathouse, a stone landing with lanterns; the four realm longboats (Grovesoul green, Tidesoul sea-blue, Stonesoul amber, Embersoul red)'],
          ['sc_wl162_longship', 'The World-Tree longship sailing, eight directions (the water mount, r163)'],
-         ['sc_wt162_isle', 'The World Tree\'s isle risen from Mirror Lake, and three islets of the open sea'],
-         ['sc_pn162_rise_1 … 3', 'Three room panels for the end: the tree rising from the lake, Dunn at the pier with the finished boat, the boat setting out']]
+         ['sc_pn162_gift', 'The end panel: Dunn at the pier giving the twins the World-Tree longship (the isle, its rising and the open sea\'s islets were painted in round 146 and are used as they are)']]
 KEPT = [['The bigger adventure sites (the generator, the Gildenmark first)', 'r163 (above)'], ['The brazier slits, the Lampwight, the shades', 'r163, with the new floors'],
         ['The end boat: the rising scene, the isle, Dunn\'s hand-off', 'paintings asked now; built r163; the water mount r163–r164; the open sea r164'],
         ['The boats and the harbour by stage; the harbour islands\' docks', 'paintings asked now; built r163–r164'], ['The title fish as a clip', 'after the 13 clips are in'],
         ['The frames batch (heroes, ~$36)', 'r163'], ['Familiars\' light; sun- and moon-position shadows', 'r163–r164'],
         ['Picked puzzles, trials, drama; the layer decisions; interiors and the Hall of Deeds lighting', 'r163–r165'], ['Phaser 4 follow-ups (outline ring, ?engine=3, sweep, test_round151)', 'r163']]
 CMD = [['Push round 162', '<code>cd C:\\Claude\\games\\Zeldara-v4</code> then <code>git push origin main</code>'],
-       ['The paintings', '<code>.\\tools\\sprites\\paint.ps1 -List r162</code> (10 sheets, 40 pictures)'],
+       ['The paintings', '<code>.\\tools\\sprites\\paint.ps1 -List r162</code> (7 sheets, 34 pictures)'],
        ['The title clips (13, about $3.64)', '<code>.\\tools\\title\\title_gemini.ps1</code> — paste your Gemini key when it asks; then tell Claude "the title clips are in" (Claude cuts them into the title)'],
        ['The benchmark (still owed)', 'Ctrl+F5 on the game, then <code>?bench=1</code>; paste the result']]
 D = dict(SITES=SITES, B=B, FIX=FIX, DIST=DIST, CLIPS=CLIPS, GEM=GEM, PAINT=PAINT, KEPT=KEPT, CMD=CMD)
