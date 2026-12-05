@@ -56,6 +56,37 @@ A site (s1 dungeon): 50 fps (95 % of frames under 20.5 ms)
   - The stone post is recoloured with her until her painted frames come.
 - **Asked:** `sc_pz158_dancer` — 8 frames bound (small movements, chained to the post), 4 frames freed (rising as the chain breaks). Paint list `r158`.
 
+## Lighting for every other scene — the plan (Kris: "lets plan to build lighting for all of these")
+
+| Round | Scene | Plan |
+|---|---|---|
+| r159 | Interiors (BuildingScene, 213 painted rooms) | The painting's own light is the base (ambient near white). Painted hearths, candles and forges are found by self-glow and get real flickering lights. Window daylight by day; dimmer, bluer windows and stronger fires at night. ≤ 8 lights a room, no shadow map, no new paint (plan C: ~12 rooms "unlit") |
+| r159 | The Hall of Deeds (GloryRoomScene) | Braziers light in a ring as you enter; earned roundels glow; a cone light on the pedestal and the dragon cup |
+| r160 | Islands (IslandScene) | A light per island theme; camp torches and campfires; the lighthouse cone; sea sparkle; monsters rim-lit in shadow |
+| r160 | The sky port (SkyScene) | Night sky; airship lanterns; shots and spells as small moving glows (PointLight objects, cheap); explosion flashes; glowing eyes |
+| r161 | The five volcano games | Maze: lava light from below. Bullet hell: moving fireball lights. Puzzle: channels glow as they open. Escape: the rising lava's light climbing the walls. Boss rush: arena braziers, the boss's light, red telegraphs |
+
+All at the Medium budget (≤ 12 real lights; many small ones as cheap glows), held to the brightness targets, with Display / Low respected.
+
+## Decisions to make: what takes light (Kris: "prepare for these decisions")
+
+| Layer | Options | Recommended |
+|---|---|---|
+| World pictures | — | Lit (decided) |
+| You | — | Unlit (r158) |
+| Monsters, villagers | A lit · B unlit · C lit + a rim in the dark | C |
+| Particles | — | Fire/magic self-lit; dust, snow, leaves, rain dimmed by the darkness |
+| Glows, halos | — | Self-lit, hidden in fog until seen, softer by day |
+| Shots, spells | — | Self-lit + a small moving light |
+| Chests, pick-ups, drops | — | Lit + a sparkle in the dark |
+| Floating words and numbers | — | Never lit, above the darkness |
+| Labels, prompts, health bars | — | Never lit, above the darkness |
+| HUD, menus, little map | — | Never lit |
+| Weather | — | Dimmed with the night |
+| Soft shadows under things | — | Kept; fade inside dark areas |
+
+Lab picks `r158-l_*`.
+
 ## Tests
 
 | Suite | Result |

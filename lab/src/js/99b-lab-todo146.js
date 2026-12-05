@@ -6,6 +6,8 @@
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
     ['t158_bench','⭐ Round 158: run ?bench=1 once more (it now counts hitches) and check the fixes','Rounds 157–158 tab → top','r157','r158-fixes',['r158-fixes']],
+    ['t158_layers','⭐ What takes light and what doesn\'t — one decision per layer','Rounds 157–158 tab → Decisions','r157','r158-l_world',['r158-l_mon','r158-l_part','r158-l_shot','r158-l_loot']],
+    ['t158_scenes','Lighting for interiors, the Hall of Deeds, islands, sky, volcano games — the plan','Rounds 157–158 tab','r157','r158-sc_int',['r158-sc_int','r158-sc_glory','r158-sc_island','r158-sc_sky','r158-sc_volcano']],
     ['t157_plan','⭐ The lighting plan: A (light), B (medium) or C (comprehensive)?','Round 157 tab','r157','r157-plan_a',['r157-plan_a','r157-plan_b','r157-plan_c']],
     ['t157_qf','⭐ The lighting quick fixes (built): still too dark or too bright anywhere?','Round 157 tab → top','r157','r157-qf',['r157-qf']],
     ['t157_spine','Spine trial: open the heroes (Import Data) — our rig, Essential or Professional?','Round 157 tab → Spine','r157','r157-spine',['r157-spine']],
