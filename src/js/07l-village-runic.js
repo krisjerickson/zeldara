@@ -84,6 +84,15 @@ function villagePlan(stage,ok,water){
     // reserve the land by the water: fishing hut + quay
     H.quay.forEach(function(c){ mark(c[0],c[1],1,1,0,2); });
     H.hut=null; for(var r=2;r<8&&!H.hut;r++)for(var j=-r;j<=r&&!H.hut;j++)for(var i=-r;i<=r;i++){ var x=A.x-Math.round(ux*3)+i, y=A.y-Math.round(uy*3)+j; if(free(x,y,4,4)){ H.hut=[x,y]; mark(x,y,4,4,1,2); break; }      /* round 110 (Kris: "the fishing pier building is oddly smaller than other buildings"): 4 × 4 like the houses (was 3 × 3) */ }
+    /* round 163 (Kris ✓ r161 h_1…h_5: "make the docks and harbor expand with each season, having longer docks and longboats that start to be made and
+       docked at the harbor"): the shipwright's slipway (a keel on its blocks at stage 2 → ribs → planked → the finished ship at stage 5), the sail loft and
+       the crane (stage 4) and a third pier (stage 5) — all reserved now so the houses leave room. The slipway stands on the shore with water before it. */
+    var wn=function(x,y,w,h){ var n=0; for(var j=-1;j<=h;j++)for(var i=-1;i<=w;i++){ if((i<0||i>=w||j<0||j>=h)&&WA(x+i,y+j))n++; } return n; };
+    var landNear=function(w,h,minD,maxD,score){ var best=null, bs=1e9; for(var y=A.y-maxD;y<=A.y+maxD;y++)for(var x=A.x-maxD;x<=A.x+maxD;x++){ var d=Math.hypot(x+w/2-A.x,y+h/2-A.y); if(d<minD||d>maxD||!free(x,y,w,h)||Math.hypot(x+w/2,y+h/2)>42)continue; var sc=score(x,y,d); if(sc<bs){ bs=sc; best=[x,y]; } } if(best)mark(best[0],best[1],w,h,1,2); return best; };
+    H.slip=landNear(3,4,4,18,function(x,y,d){ var n=wn(x,y,3,4); return n<3?1e9:Math.abs(d-9)-n*0.6; });
+    H.loft=landNear(3,3,5,13,function(x,y,d){ return H.slip?Math.abs(Math.hypot(x-H.slip[0],y-H.slip[1])-5):d; });
+    H.crane=landNear(2,2,3,16,function(x,y,d){ var n=wn(x,y,2,2); return n<2?1e9:d-n*0.3; });
+    VR_EXTRA._H=H; H.pier3=null; shore.filter(function(q){ var d=Math.hypot(q.x-A.x,q.y-A.y); return d>=12&&d<=17; }).sort(function(a,b){ return b.a-a.a; }).some(function(q){ var pr=pierFrom(q.x,q.y,9,true); if(pr.cells.length>=8){ H.pier3=pr; return true; } return false; }); if(H.pier3)H.pier3.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
   })();
   var streets=[   // [x0,y0,x1,y1,width,kind,fromStage]
     [1,-9,1,-40,2,'vstreet',1],[-1.5,9,-1.5,40,2.5,'vstreet',1],[9,2,40,2,2,'vstreet',1],[-9,2,-40,2,2,'vstreet',1]];
@@ -212,7 +221,32 @@ function villagePlan(stage,ok,water){
           // 3 × 4 box it covers (and the row under its hull) must be open water — no pier, no quay, no shore
           var ok=true; for(var j=-2;j<=1&&ok;j++)for(var i=-1;i<=3&&ok;i++){ if(!WA(x+i,y+j)||taken[(x+i)+','+(y+j)])ok=false; }
           if(ok){ for(var j2=-2;j2<=1;j2++)for(var i2=-1;i2<=3;i2++)taken[(x+i2)+','+(y+j2)]=1; boatSpots.push([x,y]); put=true; } }); }); }); });
-    boatSpots.slice(0,[1,2,3,4,6][s]).forEach(function(b,i){ P('boatv',b[0],b[1],3,1,{any:true,sail:st>=3&&i%2===0},false); });
+    /* round 163: the boats Kris picked (r161), more and bigger as the village grows — the rune-fisher faerings first, then the twins' karves ("the Wing"
+       and "the Stride") and Quill's knarr, then the dragonships and the World-Tree longship. Each needs a box of open water as long as the ship. */
+    var FLEET=[[['bo2_faering',3]],[['bo2_faering',3],['bo2_faering',3]],[['bo2_zola',5],['bo2_zoldor',5],['bo2_knarr',5],['bo2_faering',3]],
+               [['bo2_zola',5],['bo2_zoldor',5],['bo2_knarr',5],['bo2_faering',3],['bo2_faering',3]],
+               [['bo2_worldtree',6],['bo2_drakkar_zola',6],['bo2_drakkar_zoldor',6],['bo2_zola',5],['bo2_zoldor',5],['bo2_knarr',5],['bo2_faering',3]]][s];
+    if(st>=5&&H.pier3)pc(H.pier3.cells);
+    var piers=[H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).concat(st>=5&&H.pier3?[H.pier3]:[]), fleet=[];
+    var A0=H.pier1&&H.pier1.end?{x:Math.round((H.anchor.x+H.pier1.end[0])/2),y:Math.round((H.anchor.y+H.pier1.end[1])/2)}:H.anchor, tk={}; plan.walk.forEach(function(c){ tk[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)tk[(r[0]+i)+','+(r[1]+j)]=1; });      /* its own reservations (the old boat spots above are not used when ships fit) */
+    FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false, tried=0;
+      piers.forEach(function(pr){ if(done||!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(done||i<2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return;
+        [2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]);
+          tried++; var ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
+          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); });
+      // no room by the piers: moored out in the lake, the nearest open water to the harbour (round 163)
+      if(!done){ var cand=[]; for(var yy=A0.y-20;yy<=A0.y+20;yy++)for(var xx=A0.x-20;xx<=A0.x+20;xx++)cand.push([xx,yy,Math.hypot(xx-A0.x,yy-A0.y)]); cand.sort(function(a,b){ return a[2]-b[2]; });
+        cand.some(function(q){ if(q[2]<5)return false; var x=q[0], y=q[1], ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }
+          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); return true; } return false; }); } });
+    VR_EXTRA._fleet=fleet.length;
+    fleet.forEach(function(b){ P('boat163',b[0],b[1],b[2],1,{id:b[3]},false); });
+    if(!fleet.length)boatSpots.slice(0,[1,2,3,4,6][s]).forEach(function(b,i){ P('boatv',b[0],b[1],3,1,{any:true,sail:st>=3&&i%2===0},false); });      /* the old boats where no ship fits */
+    // the shipwright's slipway, the sail loft, the crane, mooring posts and the festival flags
+    if(st>=2&&H.slip)P('ship163',H.slip[0],H.slip[1],3,4,{id:'sl2_slip_'+Math.min(4,st-1)},true);
+    if(st>=4&&H.loft)P('ship163',H.loft[0],H.loft[1],3,3,{id:'hb2_loft',light:1},true);
+    if(st>=4&&H.crane)P('ship163',H.crane[0],H.crane[1],2,2,{id:'bo2_crane'},true);
+    if(st>=3)piers.forEach(function(pr){ (pr&&pr.cells||[]).forEach(function(c,i){ if(i%5===3&&!(pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<3.5))P('ship163',c[0],c[1],1,1,{id:'hb2_posts',small:1},false); }); });
+    if(st>=5&&H.pier1.end){ var fe=H.pier1.cells; [Math.floor(fe.length*0.35),Math.floor(fe.length*0.6)].forEach(function(fi){ var c=fe[fi]; if(c)P('ship163',c[0],c[1],1,1,{id:'hb2_flags',small:1},false); }); }
     plan.landmarks.push({x:H.anchor.x-1,y:H.anchor.y-1,w:3,h:3,text:st>=4?'Mirror Harbor — stone quay, boathouse and piers. Boats sail from here across the lake.':'The fishing pier — the village\'s way onto Mirror Lake.'});
   }
   // trees, bushes and flowers around the edge; banners & festival lights at the end

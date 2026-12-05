@@ -1,6 +1,6 @@
 # Zeldara: THE TITLE'S CREATURES AS GEMINI VIDEOS (round 162). Kris: "let's make sure to remake all of the title screen sprites as gemini videos instead".
 #   cd C:\Claude\games\Zeldara-v4
-#   .\tools\title\title_gemini.ps1                 all 13 clips (the hare, fox and owl: four small movements each; the bird's wingbeat)
+#   .\tools\title\title_gemini.ps1                 every clip not made yet (round 163: four takes of every movement — 52 in all; 13 were made in round 162)
 #   .\tools\title\title_gemini.ps1 -Only title_fox_look,title_owl_turn      just these (e.g. to redo one)
 # The start pictures and the words are made in the cloud (tools/title/title162_gemini_prep.py) and are in sprites\frames_pilot\in\title\.
 # Each clip: Gemini Omni Flash (gemini-omni-1.2-flash), 4 s at 720p, about $0.28 (a third-party price, to confirm; not financial advice).
@@ -13,11 +13,12 @@ $clips = Get-Content "$in\title.json" -Raw | ConvertFrom-Json; if ($Only) { $wan
 $key = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY'); if ($NewKey -or -not $key) { $key = (Read-Host 'Paste your Gemini API key (it stays in this window only)').Trim(); if (-not $key) { Write-Host 'No key given - stopping.'; exit 1 }; [Environment]::SetEnvironmentVariable('GEMINI_API_KEY', $key, 'Process') }
 $t0 = Get-Date; $n = 0
 foreach ($c in $clips) {
+  if ($c.old) { continue }      # round 163: a clip kept only until its remake is in
   $dst = "$out\$($c.id)_gemini.mp4"
   if (Test-Path $dst) { Write-Host "already in: $dst"; continue }
   Write-Host "asking Gemini for $($c.id) ..." -ForegroundColor Cyan; $t1 = Get-Date
   try {
-    $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path "$in\$($c.id)_key.png")))
+    $kp = if ($c.keypic) { "$in\$($c.keypic)" } else { "$in\$($c.id)_key.png" }; $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path $kp)))
     $body = @{ model = 'gemini-omni-1.2-flash'; input = @(@{ type = 'image'; mime_type = 'image/png'; data = $b64 }, @{ type = 'text'; text = $c.words }); response_format = @{ type = 'video'; duration = '4s'; resolution = '720p'; aspect_ratio = '16:9' } } | ConvertTo-Json -Depth 6
     $r = Invoke-RestMethod -Method Post -Uri 'https://generativelanguage.googleapis.com/v1beta/interactions' -Headers @{ 'x-goog-api-key' = $key } -ContentType 'application/json' -Body $body -TimeoutSec 900
     $vid = $null; foreach ($s in $r.steps) { if ($s.type -eq 'model_output') { foreach ($k in $s.content) { if ($k.type -eq 'video') { $vid = $k.data } } } }

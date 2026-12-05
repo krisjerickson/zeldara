@@ -32,7 +32,9 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 
     var L=sc._t144L, lz=Z.META.items[ZT144.LOGO], lh=L.logo.w*lz[4]/lz[3], bob=Math.sin(t*0.8)*H*0.004;
     /* round 162 (Kris: "come up with a way for the zola and zoldor title image to slightly pulse and glow instead of being fully static"): the logo breathes (±0.8 % in size over 5 s), its rune-glow halo swells with it, and a soft light sweeps through it every 9 s (ZT162.logo) */
     var lp=(typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoK(t):1, lh2=lh*lp;
-    c.save(); c.shadowColor='rgba(111,227,245,'+((typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoGlowA(t):0.35)+')'; c.shadowBlur=H*0.04*(lp>1?1+(lp-1)*25:1); var zl=Z.size(ZT144.LOGO,lh2); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); c.restore();
+    /* round 163 (Kris: "when you hover over the logo, it should slightly glow teal blue"): the glow eases up to a teal-blue halo while the pointer is over the logo */
+    var p0=sc.input&&sc.input.activePointer, lw=L.logo.w||lh2*1.58, lhov=!!(p0&&Math.abs(p0.x-L.logo.cx)<lw/2&&Math.abs(p0.y-L.logo.cy)<lh2/2); sc._lgh=(sc._lgh||0)+((lhov?1:0)-(sc._lgh||0))*0.12; var gh=sc._lgh;
+    c.save(); c.shadowColor='rgba('+Math.round(111-40*gh)+','+Math.round(227-12*gh)+',255,'+Math.min(1,((typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoGlowA(t):0.35)+0.4*gh)+')'; c.shadowBlur=H*0.04*(lp>1?1+(lp-1)*25:1)*(1+0.9*gh); var zl=Z.size(ZT144.LOGO,lh2); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); if(gh>0.02){ c.shadowColor='rgba(70,215,255,'+(0.55*gh)+')'; c.shadowBlur=H*0.07; c.globalAlpha=0.5*gh; Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); } c.restore();      /* the hover: a second, wider teal-blue halo */
     if(typeof ZT162!=='undefined'&&ZT162.on)try{ ZT162.logo(c,Z,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,t); }catch(e){}
     var p=sc.input&&sc.input.activePointer, ids=[ZT144.NEW,ZT144.RET];
     L.btns.forEach(function(b,i){ var id=ids[i]; if(sc._t144Labels&&sc._t144Labels[i]==='RETURNING PLAYER')id=ZT144.RET; else if(sc._t144Labels)id=ZT144.NEW;

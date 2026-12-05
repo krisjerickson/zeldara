@@ -13,7 +13,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('lights halfway (4 %); the title on round 162 (clips, birds); the spirit watchman retired; the plan\'s door lanterns off; the logo breathes; 7 sheets asked', r['d'] == 0.04 and r['pose'] and r['birds'] and r['w161'] is False and r['plan'] and abs(r['k1'] - 1.008) < 1e-6 and r['sheets'] == 7, r)
     r = g.js("""(()=>{ var Q={im:{}}, M={def:true,g:true,vids:{look:48,ears:40}}; ['g','d'].forEach(function(m){ Q.im['fox_'+m]={}; }); Q.im.fox_p={}; Q.im.fox_q={};
       var P=ZT162.plan('fox',[{L:'p',n:48,m:'ears'},{L:'q',n:40,m:'look'}]), seen={}, jumps=0, prev=null; for(var t=0;t<60;t+=1/24){ var p=ZT162.pose('fox',t,M,Q); seen[p.fr[0]]=1; if(p.fr2)seen[p.fr2[0]]=1;
-        var f=p.fr[0]==='g'?0:+p.fr.slice(1); if(prev!==null&&Math.abs(f-prev)>2&&p.fr[0]!=='g'&&prev!==0)jumps++; prev=f; } return {n:P.length, seen:Object.keys(seen).sort().join(''), jumps:jumps}; })()""")
+        var rest=p.fr[0]==='g'||p.fr==='p1'; var f=rest?0:+p.fr.slice(1); if(prev!==null&&Math.abs(f-prev)>2&&!rest&&prev!==0)jumps++; prev=f; }      /* round 163: the rest is the clips' own first frame (p1) */ return {n:P.length, seen:Object.keys(seen).sort().join(''), jumps:jumps}; })()""")
     check('the fox plays its clips frame by frame from its rest and back (no jumps)', r['n'] >= 4 and 'p' in r['seen'] and 'q' in r['seen'] and r['jumps'] == 0, r)
     if g.js("ZLOOK.v4()"):
         r = g.js("""(async()=>{ var ws=game.scene.getScene('World'); ws.player.x=ws.wd.spawnX; ws.player.y=ws.wd.spawnY+200; ws._forceNight=1; await new Promise(r=>setTimeout(r,7000)); for(var k=0;k<15&&!(ws._v160&&ws._v160.placed);k++)await new Promise(r=>setTimeout(r,1000)); var Q=ws._v160||{}, W=ws._w162;

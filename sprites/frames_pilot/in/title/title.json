@@ -1,35 +1,183 @@
 [
  {
-  "id": "title_hare_look",
+  "id": "title_hare_look_1",
   "who": "hare",
   "move": "look",
   "words": "The white snow hare slowly turns its head a little to look to one side, pauses, then turns it back to where it was. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "magenta",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_look_2",
+  "who": "hare",
+  "move": "look2",
+  "words": "The white snow hare slowly looks to its other side, a little further, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_look_3",
+  "who": "hare",
+  "move": "look3",
+  "words": "The white snow hare slowly looks up toward the sky, then back down, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_look_4",
+  "who": "hare",
+  "move": "look4",
+  "words": "The white snow hare slowly looks quickly toward a sound behind it, a short glance only, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_look",
+  "who": "hare",
+  "move": "look",
+  "old": true,
+  "key": "green",
+  "track": true,
+  "words": ""
+ },
+ {
+  "id": "title_hare_ears_1",
+  "who": "hare",
+  "move": "ears",
+  "words": "The white snow hare flicks one ear back, then the other, slowly, as if listening, then both ears settle upright again. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_ears_2",
+  "who": "hare",
+  "move": "ears2",
+  "words": "The white snow hare moves only its ears: both ears turn outward together, then back, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_ears_3",
+  "who": "hare",
+  "move": "ears3",
+  "words": "The white snow hare moves only its ears: only the far ear dips forward and lifts again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_ears_4",
+  "who": "hare",
+  "move": "ears4",
+  "words": "The white snow hare moves only its ears: both ears lower softly flat along its back, then rise again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
   "track": true
  },
  {
   "id": "title_hare_ears",
   "who": "hare",
   "move": "ears",
-  "words": "The white snow hare flicks one ear back, then the other, slowly, as if listening, then both ears settle upright again. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "magenta",
+  "old": true,
+  "key": "green",
+  "track": true,
+  "words": ""
+ },
+ {
+  "id": "title_hare_nose_1",
+  "who": "hare",
+  "move": "nose",
+  "words": "The white snow hare twitches its nose and whiskers, sniffing the air, its head still. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_nose_2",
+  "who": "hare",
+  "move": "nose2",
+  "words": "The white snow hare sniffs, sniffing upward into the air, the head lifting slightly, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_nose_3",
+  "who": "hare",
+  "move": "nose3",
+  "words": "The white snow hare sniffs, sniffing down toward the snow at its paws, then back up, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_nose_4",
+  "who": "hare",
+  "move": "nose4",
+  "words": "The white snow hare sniffs, three quick twitches, a pause, then two more, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
   "track": true
  },
  {
   "id": "title_hare_nose",
   "who": "hare",
   "move": "nose",
-  "words": "The white snow hare twitches its nose and whiskers, sniffing the air, its head still. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "magenta",
+  "old": true,
+  "key": "green",
+  "track": true,
+  "words": ""
+ },
+ {
+  "id": "title_hare_groom_1",
+  "who": "hare",
+  "move": "groom",
+  "words": "The white snow hare lifts one front paw and wipes it once over its face, then puts the paw back down. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_groom_2",
+  "who": "hare",
+  "move": "groom2",
+  "words": "The white snow hare grooms itself, with both front paws together, washing behind its ears, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_groom_3",
+  "who": "hare",
+  "move": "groom3",
+  "words": "The white snow hare grooms itself, licking one front paw, then smoothing the fur on its cheek, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
+  "track": true
+ },
+ {
+  "id": "title_hare_groom_4",
+  "who": "hare",
+  "move": "groom4",
+  "words": "The white snow hare grooms itself, a quick scratch behind one ear with a hind paw, then settling, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_hare_key.png",
   "track": true
  },
  {
   "id": "title_hare_groom",
   "who": "hare",
   "move": "groom",
-  "words": "The white snow hare lifts one front paw and wipes it once over its face, then puts the paw back down. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "magenta",
-  "track": true
+  "old": true,
+  "key": "green",
+  "track": true,
+  "words": ""
  },
  {
   "id": "title_fox_look",
@@ -37,6 +185,34 @@
   "move": "look",
   "words": "The small orange fox slowly turns its head a little to look into the distance on one side, pauses, then turns it back. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_look_2",
+  "who": "fox",
+  "move": "look2",
+  "words": "The small orange fox slowly looks to its other side, a little further, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_look_3",
+  "who": "fox",
+  "move": "look3",
+  "words": "The small orange fox slowly looks up at a bird passing overhead, following it, then back, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_look_4",
+  "who": "fox",
+  "move": "look4",
+  "words": "The small orange fox slowly looks down at something in the grass by its paws, then back up, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
   "track": true
  },
  {
@@ -45,6 +221,34 @@
   "move": "ears",
   "words": "The small orange fox swivels its ears toward a sound, then back. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_ears_2",
+  "who": "fox",
+  "move": "ears2",
+  "words": "The small orange fox moves only its ears: only one ear turns back, then forward again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_ears_3",
+  "who": "fox",
+  "move": "ears3",
+  "words": "The small orange fox moves only its ears: both ears flatten a little then prick up alert, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_ears_4",
+  "who": "fox",
+  "move": "ears4",
+  "words": "The small orange fox moves only its ears: the ears twitch twice quickly as if hearing a mouse, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
   "track": true
  },
  {
@@ -53,6 +257,34 @@
   "move": "yawn",
   "words": "The small orange fox gives a small slow yawn and closes its mouth again. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_yawn_2",
+  "who": "fox",
+  "move": "yawn2",
+  "words": "The small orange fox yawns: a bigger, sleepier yawn with its eyes closing, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_yawn_3",
+  "who": "fox",
+  "move": "yawn3",
+  "words": "The small orange fox yawns: a small yawn followed by licking its nose, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_yawn_4",
+  "who": "fox",
+  "move": "yawn4",
+  "words": "The small orange fox yawns: a yawn and a little shake of the head, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
   "track": true
  },
  {
@@ -61,6 +293,34 @@
   "move": "tail",
   "words": "The small orange fox curls the tip of its tail slowly, then lets it settle. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_tail_2",
+  "who": "fox",
+  "move": "tail2",
+  "words": "The small orange fox moves only its tail: sweeping the whole tail slowly across in front of its paws, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_tail_3",
+  "who": "fox",
+  "move": "tail3",
+  "words": "The small orange fox moves only its tail: the tail tip flicks up twice, then rests, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
+  "track": true
+ },
+ {
+  "id": "title_fox_tail_4",
+  "who": "fox",
+  "move": "tail4",
+  "words": "The small orange fox moves only its tail: wrapping the tail around its feet, then letting it loosen, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_fox_key.png",
   "track": true
  },
  {
@@ -69,6 +329,34 @@
   "move": "turn",
   "words": "The small brown owl slowly turns ONLY its head a little to one side, pauses, then back; its body stays perfectly still. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_turn_2",
+  "who": "owl",
+  "move": "turn2",
+  "words": "The small brown owl turns ONLY its head, its body perfectly still, to its other side, a little further, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_turn_3",
+  "who": "owl",
+  "move": "turn3",
+  "words": "The small brown owl turns ONLY its head, its body perfectly still, a slow look over its shoulder, then back to the front, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_turn_4",
+  "who": "owl",
+  "move": "turn4",
+  "words": "The small brown owl turns ONLY its head, its body perfectly still, a quick turn toward a sound, a pause, then a slow turn back, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
   "track": true
  },
  {
@@ -77,6 +365,34 @@
   "move": "blink",
   "words": "The small brown owl blinks slowly, once, then again. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_blink_2",
+  "who": "owl",
+  "move": "blink2",
+  "words": "The small brown owl blinks: one slow wink with only one eye, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_blink_3",
+  "who": "owl",
+  "move": "blink3",
+  "words": "The small brown owl blinks: eyes half closing, sleepy, then opening wide again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_blink_4",
+  "who": "owl",
+  "move": "blink4",
+  "words": "The small brown owl blinks: three quick blinks in a row, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
   "track": true
  },
  {
@@ -85,6 +401,34 @@
   "move": "tilt",
   "words": "The small brown owl tilts its head slowly to one side, curious, then back upright. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_tilt_2",
+  "who": "owl",
+  "move": "tilt2",
+  "words": "The small brown owl tilts its head: tilting the head to the other side, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_tilt_3",
+  "who": "owl",
+  "move": "tilt3",
+  "words": "The small brown owl tilts its head: tilting one way, then the other, then upright, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_tilt_4",
+  "who": "owl",
+  "move": "tilt4",
+  "words": "The small brown owl tilts its head: a deep, curious tilt almost sideways, then back, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
   "track": true
  },
  {
@@ -93,6 +437,34 @@
   "move": "ruffle",
   "words": "The small brown owl fluffs its feathers up a little and lets them settle. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_ruffle_2",
+  "who": "owl",
+  "move": "ruffle2",
+  "words": "The small brown owl moves its feathers and wings: a gentle shake of the whole body, feathers settling, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_ruffle_3",
+  "who": "owl",
+  "move": "ruffle3",
+  "words": "The small brown owl moves its feathers and wings: stretching one wing out to the side, then folding it back, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
+  "track": true
+ },
+ {
+  "id": "title_owl_ruffle_4",
+  "who": "owl",
+  "move": "ruffle4",
+  "words": "The small brown owl moves its feathers and wings: puffing up round and fluffy, then slimming down, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_owl_key.png",
   "track": true
  },
  {
@@ -101,6 +473,34 @@
   "move": "flap",
   "words": "The dark bird flies in place: one full, strong wingbeat repeating smoothly \u2014 wings fully up, sweeping down below the body, and back up. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "green",
+  "keypic": "title_bird_key.png",
+  "track": false
+ },
+ {
+  "id": "title_bird_flap_2",
+  "who": "bird",
+  "move": "flap2",
+  "words": "The dark bird flies in place, staying in the same spot, with quicker, lighter wingbeats, three in a row, steady in place, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_bird_key.png",
+  "track": false
+ },
+ {
+  "id": "title_bird_flap_3",
+  "who": "bird",
+  "move": "flap3",
+  "words": "The dark bird flies in place, staying in the same spot, with two strong beats and then a short glide with the wings held out, then a beat again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_bird_key.png",
+  "track": false
+ },
+ {
+  "id": "title_bird_flap_4",
+  "who": "bird",
+  "move": "flap4",
+  "words": "The dark bird flies in place, staying in the same spot, with a fast flutter of small beats, as a small bird hovering, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "title_bird_key.png",
   "track": false
  }
 ]

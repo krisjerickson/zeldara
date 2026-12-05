@@ -5,6 +5,10 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t163_sites','⭐ Round 163: the Gildenmark sites made bigger — maps, snapshots, the drawbridge winches','Round 163 tab → The adventure sites','r163','r163-sites',['r163-sites','r163-bridge']],
+    ['t163_harbour','⭐ The harbour by stage and the harbour sites\' docks — built, check','Round 163 tab → The harbour','r163','r163-harbour',['r163-harbour','r163-hsites']],
+    ['t163_clips','⭐ The title: 43 more clips to make (title_gemini.ps1, ~$12); check the buttons and the logo glow','Round 163 tab → The title clips','r163','r163-clips',['r163-clips','r163-title']],
+    ['t163_fixes','Round 163: your round-162 notes done (the hare\'s ear, the watchman\'s lantern…) — check','Round 163 tab → top','r163','r163-fixes',['r163-fixes','r163-watch']],
     ['t162_districts','⭐ Round 162: the lanterns by district — the thesis and the map; the watchman on his round','Round 162 tab → The lanterns by district','r162','r162-districts',['r162-districts','r162-watch']],
     ['t162_clips','⭐ The title\'s creatures as Gemini videos — run title_gemini.ps1 (13 clips, ~$3.64)','Round 162 tab → The title\'s creatures','r162','r162-clips',['r162-clips']],
     ['t162_fixes','Round 162: your round-161 notes done (game speed now, even tree, breath halfway, buttons, logo) — check','Round 162 tab → top','r162','r162-fixes',['r162-fixes','r162-green','r162-village','r162-title']],

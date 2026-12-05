@@ -81,7 +81,7 @@ ZT153.beasts=function(c,dx,dy,s,t){ if(typeof ZTL150_BOX==='undefined')return; v
     if(ZT153.pose){ var Po=ZT153.pose(k,t,M,Q); fr=Po.fr; fr2=Po.fr2; fa=Po.fa; }      /* round 156: each animal on its own timetable (ZT156) */
     else if(u<2){ var st=A.start[mv], q=(u<1?u:2-u)*7.999, d=st===1?1:-1, i0=Math.floor(q), i1=Math.min(7,i0+1); fr=mv+(st+d*i0); fr2=mv+(st+d*i1); fa=q-i0; }
     var kk=b[3]/(M.foot-M.top)*(ZT153.BSIZE||1), cw=M.cw*kk*s, ch=M.ch*kk*s, x0=dx+(b[0]+b[2]/2)*s-M.fx*kk*s, y0=dy+(b[1]+b[3])*s-M.foot*kk*s;
-    var cell=function(f,al){ var S=Q.im[k+'_'+f[0]], i=+f.slice(1)-1; c.save(); c.globalAlpha*=al; c.drawImage(S,i*M.cw,0,M.cw,M.ch,x0,y0,cw,ch); c.restore(); };
+    var cell=function(f,al){ var S=Q.im[k+'_'+f[0]], i=+f.slice(1)-1, p=(S&&S._pad)||0, pt=(S&&S._padT)||0; c.save(); c.globalAlpha*=al; c.drawImage(S,i*(M.cw+2*p),0,M.cw+2*p,M.ch+pt,x0-p*kk*s,y0-pt*kk*s,cw+2*p*kk*s,ch+pt*kk*s); c.restore(); };      /* round 163: a video strip can be wider than the painted cell (_pad each side) */
     cell(fr,1); if(fr2&&fr2!==fr&&fa>0.02)cell(fr2,fa); });
   // the birds: a crossing every 24 s
   var BJ=Q.j.birds, BI=Q.im.birds; if(BJ&&BI&&ZT153.birds){ ZT153.birds(c,dx,dy,s,t,BJ,BI); BJ=null; }      /* round 156: the flocks at their own times (ZT156) */
