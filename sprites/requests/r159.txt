@@ -1,0 +1,5 @@
+sc_vl159_lamps
+sc_vl159_torches
+sc_lh159_lighthouse
+sc_sh159_shades
+sc_tl159_bird
