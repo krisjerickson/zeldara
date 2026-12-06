@@ -1,0 +1,32 @@
+flowchart TB
+  classDef main fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef side fill:#1a2240,stroke:#8f9bd0,color:#d8dcf0
+  classDef chg fill:#10303a,stroke:#6fe3f5,color:#dffaff
+  mD["★ Boss dungeons"]:::main
+  mT["★ Boss towers"]:::main
+  mI["Familiar isles"]:::main
+  mS["Side sites"]:::main
+  mB["Bindstones"]:::main
+  HV["HALLVARD'S BOARD (the town)<br/>slates of visible projects"]:::chg
+  C["CASTLE ISLES ×12<br/>IN: boat · OUT: warden<br/>GETS: skill · the master moves to the village:<br/>practice ring → skill rank 2 and 3"]:::chg
+  FA["FAIRIES + KINGS<br/>IN: a familiar · OUT: the trial<br/>GETS: familiar skill · all of a realm: ELDER look"]:::chg
+  SK["SKY PORTS ×4 (one per tower)<br/>GETS: flying mount (opened realms only)<br/>· its sky-ship visits the harbour"]:::chg
+  CA["CAMPS ×60 · all of a realm's:<br/>an OUTPOST waystone + realm banner"]:::chg
+  AL["ALPHAS ×80 · 5 of a kind: wall trophy<br/>+ barding or cloak · 20: realm cosmetics"]:::chg
+  BO["BOUNTY BOARD · gold + BOUNTY MARKS<br/>marks buy barding, slate pieces"]:::chg
+  VQ["VILLAGERS' QUESTS ≈25 · gold + a visible<br/>touch at the giver's house · counts on a slate"]:::chg
+  CR["CRYPT ECHOES · all gold: echo glow + title<br/>all silver: +1 potion slot"]:::chg
+  RH["RELIC HALL · 12 relics: the Hall's blessing<br/>(once a day a fall is undone)"]:::chg
+  HD["HALL OF DEEDS · 20 clears: title + banner"]:::side
+  mD -->|"guardian"| CR
+  mD -->|"clears"| HD
+  mS -->|"relic"| RH
+  mI -->|"first familiar"| FA
+  mT -->|"tower r"| SK
+  mT -->|"tower r"| HV
+  VQ -->|"counts"| HV
+  BO -->|"marks"| HV
+  AL --> BO
+  mB --> BO
+  C -->|"the first: Mira (Saga step)"| HV
+  CA -->|"outposts"| mT

@@ -77,3 +77,17 @@ Recommendations (Lab ✓):
   - Hallvard, the Planning Board (and finished), the Town Ledger, the seal.
   - Only the two new pages were taken (`harbour167-0`, `fund167-0`); the intake's repack of other families was not.
 - **Next:** the town at size B and funding (Hallvard, the board, the Ledger). It moves to r169 with whatever Kris ✓s here.
+
+## Round 168, second pass (Kris: "slightly remake the table and process diagrams … requirements for entering … entry, exit, and rewards info … inputs in each of these on the recommendations … simplify more … more interesting rewards for things that are not part of the main saga … add anything that is not connected to the main saga")
+
+- **Entering the boss dungeon, checked in the game:** with nothing done (no side sites, no sigil quarters), it lets you in. The rule Kris remembers was the pre-round-147 seal: tower and dungeon both shut until the realm's three side sites were cleared.
+- **Every site's door can be reached on foot:** a path search over the whole map. The mounts make the next realm's ground fast; they don't make it reachable. A site's own keys are always found on its own first floor.
+- **The diagrams:**
+  - each step of the main saga now shows IN (to enter), OUT (inside → exit) and GETS;
+  - a second diagram maps everything off the saga and how it connects to it: castles, fairies, sky ports, camps, Alphas, bounties, villagers' quests, the crypt, the Hall of Deeds, the Relic Hall, the village fund, seasons and the Dragon;
+  - weak rewards (gold only, or nothing more) are marked.
+- **The master table:** has the saga/side split, IN, OUT, GETS and "feeds into", with a ✓ and a note on every row (in Map 2's tables too).
+- **Recommendations, each with ✓ and a note:**
+  - simpler (7): gold by kind; the Heartglass in one step (lattice + soul gem at the forge; no trader metal, trays or forge keys; forges in any order); sky port per realm; the Dragon from the gods; Mira on the Saga; Runa's realm card; retire the old seal's code;
+  - better side rewards (11): realm armor; castle masters come home (skill ranks); elder familiars; camp outposts; Alpha sets; bounty marks; villagers' quests that show in the town; crypt mastery; the Relic Hall's blessing; sky ships at the harbour; the Hall of Deeds' crown.
+- **The remade diagrams and table** apply all of them.

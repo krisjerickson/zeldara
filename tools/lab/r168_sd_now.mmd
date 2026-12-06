@@ -1,0 +1,39 @@
+flowchart TB
+  classDef main fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef side fill:#1a2240,stroke:#8f9bd0,color:#d8dcf0
+  classDef weak fill:#3a1418,stroke:#e8808a,color:#ffd8dc,stroke-dasharray:5 3
+    C["CASTLE ISLES ×12<br/>IN: boat · OUT: beat the warden<br/>GETS: a skill (Z) · some a rare material"]:::side
+    FA["FAIRIES ×16 + FAIRY KINGS<br/>IN: own a familiar · OUT: win the trial<br/>GETS: a familiar skill · King: +1 slot"]:::side
+    SK["SKY PORTS ×4<br/>IN: Tab at the port · OUT: win the defence<br/>GETS: a flying mount"]:::side
+    CA["CAMPS ×60<br/>IN: beat the guards<br/>GETS: chest once · food, wells renew"]:::weak
+    AL["ALPHAS ×80<br/>GETS: trophy · its gear · materials"]:::side
+    BO["BOUNTY BOARD (3 at a time)<br/>GETS: gold only ≈175–1,200 g"]:::weak
+    VQ["VILLAGERS' QUESTS ≈25<br/>GETS: gold, food, items"]:::weak
+    CR["CRYPT ECHOES<br/>IN: a guardian beaten · OUT: beat its echo<br/>GETS: bronze / silver / gold runes"]:::weak
+    HD["HALL OF DEEDS<br/>trophies by difficulty (1, 5, 10, 15, 20)"]:::side
+    RH["RELIC HALL<br/>shows the relics (nothing more)"]:::weak
+    VF["VILLAGE FUND<br/>barn 1,000 · windows 3,000 · crane 5,000<br/>great hall 10,000 · feast 5,000"]:::side
+    DR["DRAGON<br/>IN: all 16 great quests · GETS: 2.2× mount"]:::side
+    SE["SEASONS · FESTIVALS<br/>dress the village"]:::side
+    mD["★ Boss dungeons"]:::main
+    mI["Familiar isles"]:::main
+    mT["★ Boss towers"]:::main
+    mS["Side sites"]:::main
+    mB["Bindstones"]:::main
+    mTR["Mira's trays → Heartglass"]:::main
+    mE["The end"]:::main
+  C -->|"the first castle opens Mira"| mTR
+  mI -->|"first familiar"| FA
+  mT -->|"journal: after tower 4"| SK
+  SK -->|"4 of the 16"| DR
+  mD -->|"4 of the 16"| DR
+  mT -->|"4 of the 16"| DR
+  mI -->|"4 of the 16"| DR
+  mD -->|"each guardian"| CR
+  mS -->|"each relic"| RH
+  mD -->|"each clear"| HD
+  AL -->|"hunts"| BO
+  mB -->|"binders"| BO
+  mT -->|"after tower r"| VF
+  mT -->|"each tower turns the year"| SE
+  mE -->|"spirits home: hamlets"| VQ
