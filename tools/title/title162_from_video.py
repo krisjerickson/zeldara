@@ -76,15 +76,17 @@ for p in sorted(glob.glob(os.path.join(SRC, '*_gemini.mp4'))):
         e = next((i for i in range(m + 1, len(io)) if io[i] >= 0.7), len(io) - 1); frames = frames[:e + 1]
     nmax = 16383 // cw2      # a WebP strip is at most 16,383 px wide: the wide owl keeps every frame but a few, spread evenly
     if len(frames) > nmax: frames = [frames[i] for i in np.linspace(0, len(frames) - 1, nmax).round().astype(int)]
+    SC = 0.5      # round 164: stored at half size (the title draws them about that big) — a full-size strip decodes to ~20 MB of memory
+    frames = [np.asarray(Image.fromarray(np.clip(f, 0, 255).astype(np.uint8)).resize((max(1, round(f.shape[1] * SC)), max(1, round(f.shape[0] * SC))), Image.LANCZOS)).astype(np.float32) for f in frames]
     n = len(frames)
     for j in range(FADE):      # the last frames fade into the first, so the clip ends in the resting pose
         t = (j + 1) / (FADE + 1); i = n - FADE + j; frames[i] = frames[i] * (1 - t) + frames[0] * t
-    strip = Image.new('RGBA', (cw2 * n, ch2))
-    for i, fr in enumerate(frames): strip.paste(Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)), (i * cw2, 0))
+    fw, fh = frames[0].shape[1], frames[0].shape[0]; strip = Image.new('RGBA', (fw * n, fh))
+    for i, fr in enumerate(frames): strip.paste(Image.fromarray(np.clip(fr, 0, 255).astype(np.uint8)), (i * fw, 0))
     if c['who'] == 'bird':
-        strip.save(os.path.join(T, 'bird1v.webp'), quality=88); M['bird1v'] = {'cw': cw2, 'ch': ch2, 'n': n, 'pad': pad, 'fps': BIRD_FPS}
+        strip.save(os.path.join(T, 'bird1v.webp'), quality=88); M['bird1v'] = {'cw': fw, 'ch': fh, 'n': n, 'pad': pad, 'fps': BIRD_FPS}
     else:
-        strip.save(os.path.join(T, '%s_v%s.webp' % (c['who'], c['move'])), quality=88); M[c['who']].setdefault('vids', {})[c['move']] = n; M[c['who']].setdefault('vpad', {})[c['move']] = [pad, padT]
+        strip.save(os.path.join(T, '%s_v%s.webp' % (c['who'], c['move'])), quality=88); M[c['who']].setdefault('vids', {})[c['move']] = n; M[c['who']].setdefault('vpad', {})[c['move']] = [pad, padT, fw / cw2]
     done += 1; print(cid, n, 'frames', 'scale %.3f' % s, 'pad', pad, padT)
 json.dump(M, open(os.path.join(T, 'beasts.json'), 'w'))
 print(done, 'clips cut')

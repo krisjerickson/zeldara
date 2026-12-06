@@ -26,10 +26,10 @@ with game(painted=True, w=1280, h=720) as g:
     check('no page errors', not g.errs, g.errs[:3])
 with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1, 2, 3, 4], "unlockedSections": [1, 2, 3, 4], "gold": 10})) as g:
     g.wait(9000)
-    r = g.js("""(async()=>{ var ws=game.scene.getScene('World'), P=ws.wd.props||[], ids={}; P.forEach(function(p){ if(p.prop==='boat163'||p.prop==='ship163'){ var k=p.o.id; ids[k]=(ids[k]||0)+1; } });
+    r = g.js("""(async()=>{ var ws=game.scene.getScene('World'), P=ws.wd.props||[], ids={}, piers=[], far=0; (ws.wd.vplan&&ws.wd.vplan.walk||[]).forEach(function(c){ piers.push(c); }); P.forEach(function(p){ if(p.prop==='boat163'||p.prop==='ship163'){ var k=p.o.id; ids[k]=(ids[k]||0)+1; } });
       ws._h163=null; ZH163.place(ws); var Q=ws._h163||{s:{}}, k=Object.keys(Q.s); ws._forceNight=1; await new Promise(r=>setTimeout(r,6000)); var W=ws._w162;
-      return {stage:ws.wd.villageStage, ids:ids, docks:k.filter(function(i){ return Q.s[i].dock; }).length, boats:k.filter(function(i){ return Q.s[i].boat; }).length, lant:!!(W&&W.lant&&W.lant.visible)}; })()""")
-    check('the harbour at stage 5: the World-Tree longship, both dragonships, the karves, the knarr, the slipway\'s finished ship, the sail loft, posts and flags', r['stage'] == 5 and all(k in r['ids'] for k in ('bo2_worldtree', 'bo2_drakkar_zola', 'bo2_zola', 'bo2_knarr', 'sl2_slip_4', 'hb2_loft')), r)
+      var jet=VR_EXTRA._fingers||0, Hh=VR_EXTRA._H; P.forEach(function(p){ if(p.prop!=='boat163'||!Hh)return; var bx=p.x+p.w/2-CENTER_X, by=p.y-CENTER_Y, d=Math.min.apply(null,Hh.pier1.cells.map(function(c){ return Math.hypot(c[0]-bx,c[1]-by); })); if(d>9)far++; }); return {stage:ws.wd.villageStage, jetty:jet, far:far, ids:ids, docks:k.filter(function(i){ return Q.s[i].dock; }).length, boats:k.filter(function(i){ return Q.s[i].boat; }).length, lant:!!(W&&W.lant&&W.lant.visible)}; })()""")
+    check('the harbour at stage 5: the World-Tree longship at a berth, jetties grown off the pier, every ship beside a pier or jetty, the slipway\'s finished ship, the sail loft', r['stage'] == 5 and all(k in r['ids'] for k in ('bo2_worldtree', 'sl2_slip_4', 'hb2_loft')) and r['jetty'] >= 2 and r['far'] == 0, r)      # round 164: ships only at berths
     check('every harbour site has its dock and its realm\'s longboat (most of the sixteen)', r['docks'] >= 12 and r['boats'] >= 12, r)
     check('Watchman Corr carries his lantern at night', r['lant'], r)
     check('no page errors', not g.errs, g.errs[:3])

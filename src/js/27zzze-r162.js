@@ -44,11 +44,11 @@ if(typeof ZV160!=='undefined'){
     var free=function(x,y){ var tx=Math.floor(x/TL), ty=Math.floor(y/TL), row=ws.tiles&&ws.tiles[ty]; if(!row)return false; var t=row[tx]; return !(t===T.BUILDING_WALL||t===T.DEEP_WATER||t===T.SHALLOW_WATER||t===T.TREE||t===T.ROCK||t===T.CLIFF||t===T.OCEAN||t===T.LARGE_BOULDER); };
     var add=function(id,x,y,kind,mult,dist,gap){ if(!Z.has(id)||!free(x,y-4))return null; if(Q.lamps.some(function(o){ return Math.hypot(o.x-x,o.y-y)<TL*(gap||1.6); }))return null;
       var im=Z.image(ws,id,x,y,mult||(kind==='post'?0.95:0.6),typeof WR_DEPTH==='function'?WR_DEPTH(y):5); if(!im)return null; im._v160=kind; im._d162=dist; Q.lamps.push(im);
-      var hy=im.y-im.displayHeight*(kind==='post'?0.76:0.62); im._v160g=ws.add.image(im.x,hy,'qf157_dot').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffc070).setDepth(11.21).setVisible(false); im._v160y=hy; im._v160i=Q.lamps.length; return im; };
+      var hy=im.y-im.displayHeight*(kind==='post'?0.76:0.62); im._v160g=ws.add.image(im.x,hy,'qf157_dot').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffc070).setDepth((typeof WR_DEPTH==='function'?WR_DEPTH(y):5)+0.004).setVisible(false);      /* round 164 (Kris: the light "seems to light him up instead of backlighting him"): the glow sits at its lamp's depth, so anyone walking in front of it is drawn over it, backlit */ im._v160y=hy; im._v160i=Q.lamps.length; return im; };
     var n={market:0, civic:0, homes:0, harbour:0};
     ZD162.buildings(ws).sort(function(a,b){ return a.x-b.x||a.y-b.y; }).forEach(function(p){ var d=ZD162.district(p), DD=ZD162.D[d], o=p.o||{}, dxT=p.x+(o.doorX!==undefined?o.doorX:Math.floor(p.w/2));
       var dx=dxT*TL+TL/2, dy=(p.y+p.h)*TL;
-      var did=ZD162.SPECIAL[o.core]||DD.door; [[1.05,6],[-1.05,6],[1.05,TL*0.6],[1.6,6]].some(function(q){ return !!add(did,dx+TL*q[0],dy+q[1],'door',0.6,d,1.1); });      /* to the right of the door (or, where something stands there, the nearest free side) */
+      var did=ZD162.SPECIAL[o.core]||DD.door; [[1.2,6],[-1.2,6],[1.2,TL*0.6],[1.7,6]].some(function(q){ var im=add(did,dx+TL*q[0],dy+q[1],'door',0.38,d,1.1); if(im&&q[0]>0)im.setFlipX(true); return !!im; });      /* round 164 (Kris: "way too big on the buildings … some should be a mirror image to not block the door"): about two thirds the size, set a little further from the door, and turned to face away from it */      /* to the right of the door (or, where something stands there, the nearest free side) */
       if(n[d]++%DD.every===0)add(DD.posts[n[d]%DD.posts.length],p.x*TL-TL*0.6,dy+TL*0.8,'post',0.95,d); });      /* at the building's street corner */
     for(var k=0;k<8;k++){ var a=k/8*Math.PI*2+Math.PI/8; add(k%2?'lt7_lamps_2':'lt7_lanterns_5',ws.wd.spawnX+Math.cos(a)*340,ws.wd.spawnY+Math.sin(a)*310+40,'post',k%2?0.95:0.75,'civic'); }      /* the Green: the old heart — carved wood and stone */
     var S=['lt7_lamps_4','lt7_lamps_5'];
@@ -105,7 +105,7 @@ var ZW162={ on:true, WHO:'vf_guard', SPEED:26, STOP:2.2, CALL_EVERY:3, CALL:3.2,
       im.setPosition(a[0]+(b[0]-a[0])*Q.u,a[1]+(b[1]-a[1])*Q.u); }
     im.setDepth(typeof WR_DEPTH==='function'?WR_DEPTH(im.y):5); var TL=typeof TILE!=='undefined'?TILE:32, nn=Math.min(1,n), lx=im.x+(im.flipX?-1:1)*14, ly=im.y-34;
     if(Q.lant){ var sw=Q.wait>0?0:Math.sin(now/1000*3.2)*0.14; Q.lant.setPosition(lx,im.y-42).setRotation(sw).setDepth(im.depth+0.01); ly=im.y-31; }      /* held out at his side, swinging a little as he walks; hung from the top so it swings from the hand */
-    Q.glow.setPosition(lx,ly).setDisplaySize(150,120).setAlpha(0.62*nn); Q.pool.setPosition(im.x,im.y-2).setDisplaySize(TL*5,TL*2.7).setAlpha(0.44*nn);
+    Q.glow.setPosition(lx,ly).setDisplaySize(150,120).setAlpha(0.62*nn).setDepth(im.depth+0.02); Q.pool.setPosition(im.x,im.y-2).setDisplaySize(TL*5,TL*2.7).setAlpha(0.44*nn);
     var rt=ws._darkRT, hole=ws._holeImg; if(rt&&rt.visible&&hole){ hole.setScale(0.62).setAlpha(0.6*nn); rt.erase(hole,lx-rt.x,ly-rt.y); hole.setScale(1.35,0.8).setAlpha(0.7*nn); rt.erase(hole,im.x-rt.x,im.y-6-rt.y); hole.setScale(1); } ZW162.folk(ws,Q,true); },
   // by day Corr stands at the gate (10g, from stage 3); at night that one steps away and you talk to him on his round
   folk:function(ws,Q,on){ var F=(ws._folk||[]).find(function(f){ return f.F.id===ZW162.WHO; }); if(!F)return; F.im.setVisible(!on); if(on){ F.wait=9; F.npc.x=Q.im.x; F.npc.y=Q.im.y; } else if(Q._fOn){ F.npc.x=F.x; F.npc.y=F.y; } Q._fOn=on; }
@@ -117,8 +117,9 @@ if(typeof ZW161!=='undefined')ZW161.on=false;      /* the spirit watchman retire
 // ── the title: the Gemini clips, the logo, the buttons ──
 var ZT162={ on:true, FPS:12, XF:4, LET:'pqrstuvwxyzPQRSTUVWXYZ',
   // each animal's clips as one-letter strips (the title's cell drawer reads a strip by one letter)
-  vids:function(k,M,Q){ if(!M||!M.vids)return null; var mv=Object.keys(M.vids).sort(), out=[];
-    mv.forEach(function(m,j){ var L=ZT162.LET[j], key=k+'_'+L; if(!Q.im[key]&&!Q['_v'+key]){ Q['_v'+key]=1; var im=new Image(); im.onload=function(){ var P=(M.vpad&&M.vpad[m])||0; im._pad=+(P[0]!==undefined?P[0]:P)||0; im._padT=+(P[1]||0); Q.im[key]=im; }; im.src=ZT153.B5+k+'_v'+m+'.webp'; } if(Q.im[key])out.push({L:L,n:M.vids[m],m:m}); });
+  MAXV:6,      /* round 164: at most six clips per animal are loaded in a session (a random six), to keep the title light */
+  vids:function(k,M,Q){ if(!M||!M.vids)return null; var all=Object.keys(M.vids).sort(), out=[]; if(!Q['_pick'+k]){ var r=all.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)), t0=r[i]; r[i]=r[j]; r[j]=t0; } Q['_pick'+k]=r.slice(0,ZT162.MAXV).sort(); } var mv=Q['_pick'+k];
+    mv.forEach(function(m,j){ var L=ZT162.LET[j], key=k+'_'+L; if(!Q.im[key]&&!Q['_v'+key]){ Q['_v'+key]=1; var im=new Image(); im.onload=function(){ var P=(M.vpad&&M.vpad[m])||0; im._pad=+(P[0]!==undefined?P[0]:P)||0; im._padT=+(P[1]||0); im._k=+(P[2]||1); Q.im[key]=im; }; im.src=ZT153.B5+k+'_v'+m+'.webp'; } if(Q.im[key])out.push({L:L,n:M.vids[m],m:m}); });
     return out.length?out:null; },
   plans:{}, GAP:{hare:[4,8], fox:[3,6.5], owl:[2.5,5.5]},
   plan:function(k,V){ var id=k+V.map(function(v){ return v.L+v.n; }).join(''); if(ZT162.plans[id])return ZT162.plans[id]; var r=ZT156.rng(16200+k.length*7), G=ZT162.GAP[k]||[3,7], t=0.8+r()*2, out=[], last=null;

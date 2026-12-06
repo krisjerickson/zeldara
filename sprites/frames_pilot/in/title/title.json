@@ -475,32 +475,5 @@
   "key": "green",
   "keypic": "title_bird_key.png",
   "track": false
- },
- {
-  "id": "title_bird_flap_2",
-  "who": "bird",
-  "move": "flap2",
-  "words": "The dark bird flies in place, staying in the same spot, with quicker, lighter wingbeats, three in a row, steady in place, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "green",
-  "keypic": "title_bird_key.png",
-  "track": false
- },
- {
-  "id": "title_bird_flap_3",
-  "who": "bird",
-  "move": "flap3",
-  "words": "The dark bird flies in place, staying in the same spot, with two strong beats and then a short glide with the wings held out, then a beat again, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "green",
-  "keypic": "title_bird_key.png",
-  "track": false
- },
- {
-  "id": "title_bird_flap_4",
-  "who": "bird",
-  "move": "flap4",
-  "words": "The dark bird flies in place, staying in the same spot, with a fast flutter of small beats, as a small bird hovering, then comes back to exactly this resting pose. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
-  "key": "green",
-  "keypic": "title_bird_key.png",
-  "track": false
  }
 ]

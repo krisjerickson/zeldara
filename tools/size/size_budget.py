@@ -42,7 +42,7 @@ PLAN = collections.OrderedDict([
  ('~ Flow cut-scenes, 29 min at 720p, AV1/VP9 ~1.5 Mbps', FLOW_MIN * 60 * 1.5e6 / 8),
  ('~ frames plan (heroes, bosses, fairies, familiars, mounts)', 30 * MB),
  ('~ paintings still to come (rooms, light sources, sites, crypt, shades …)', 40 * MB),
- ('~ title creature clips still to come (r163: 39 more takes × ~0.5 MB WebP; the 13 in are counted above)', 20 * MB),
+ ('~ title creature clips still to come (r164: 10 owl takes × ~0.5 MB; the 39 in are counted above; the new birds about 2 MB)', 7 * MB),
  ('~ more music and sound (≈ +15 %)', 22 * MB),
  ('~ desktop runtime (Electron/Chromium, one platform)', 105 * MB)])
 SAVE = collections.OrderedDict([('~ music re-encoded to Opus 96 kbps (from Vorbis ~110 kbps)', -0.13 * L[[k for k in L if k.startswith('music')][0]])])

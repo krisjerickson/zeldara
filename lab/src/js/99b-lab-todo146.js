@@ -5,6 +5,11 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t164_village','⭐ Round 164: the village plan — pick each part (the deep dive is the Village Lab)','Round 164 tab → The village plan','r164','r164-v_layout',['r164-v_layout','r164-v_growth','r164-v_balance','r164-v_landmarks','r164-v_roads','r164-v_night','r164-v_festivals','r164-v_rich']],
+    ['t164_sites','⭐ Every adventure site proposed in one go — layouts, puzzles, sizes','Round 164 tab → Every adventure site','r164','r164-sites',['r164-sites']],
+    ['t164_gate','⭐ Four sites before the next realm — pick one of four ways','Round 164 tab → Four sites','r164','r164-gate_key',['r164-gate_key','r164-gate_sigils','r164-gate_chain','r164-gate_lanterns']],
+    ['t164_birds','⭐ The title\'s birds: greylag goose or common crane','Round 164 tab → The birds','r164','r164-bird_goose',['r164-bird_goose','r164-bird_crane','r164-bird_both']],
+    ['t164_fixes','Round 164: your round-163 notes done — check','Round 164 tab → top','r164','r164-fixes',['r164-fixes']],
     ['t163_sites','⭐ Round 163: the Gildenmark sites made bigger — maps, snapshots, the drawbridge winches','Round 163 tab → The adventure sites','r163','r163-sites',['r163-sites','r163-bridge']],
     ['t163_harbour','⭐ The harbour by stage and the harbour sites\' docks — built, check','Round 163 tab → The harbour','r163','r163-harbour',['r163-harbour','r163-hsites']],
     ['t163_clips','⭐ The title: 43 more clips to make (title_gemini.ps1, ~$12); check the buttons and the logo glow','Round 163 tab → The title clips','r163','r163-clips',['r163-clips','r163-title']],

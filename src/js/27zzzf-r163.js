@@ -20,8 +20,8 @@ var ZH163={ on:true, BOAT:{1:'dk2_boat_grove',2:'dk2_boat_tide',3:'dk2_boat_ston
       var a=S.angle||0, dx=Math.round(Math.cos(a)), dy=Math.round(Math.sin(a)), cx=S.tx+1, cy=S.ty+1, e=null;
       e=[Math.round(cx+dx*3.2),Math.round(cy+dy*3.2),3];      /* over the harbour's own boards (05b harborBuild lays them 3–6 out), so the painted dock is the pier */
       if(!e){ Q.s[S.id]={st:st}; return; }
-      var fx=(e[0]+0.5)*TL, fy=(e[1]+1)*TL+(dy<0?TL*0.6:0),      /* joined to the end of the harbour's boards */ dock=Zs.image(ws,ZH163.DOCK[st],fx,fy,0.62,typeof WR_DEPTH==='function'?WR_DEPTH(fy):5), boat=null;
-      [[-dy,dx],[dy,-dx]].some(function(o){ for(var m=2;m<=4;m++){ var bx=Math.round(e[0]+dx+o[0]*m), by=Math.round(e[1]+dy+o[1]*m); if(ZH163.water(ws,bx,by)&&ZH163.water(ws,bx,by-1)&&ZH163.water(ws,bx+1,by)&&ZH163.water(ws,bx-1,by)){
+      var fx=(e[0]+0.5)*TL, fy=(e[1]+1)*TL+(dy<0?TL*0.6:0),      /* joined to the end of the harbour's boards */ dock=Zs.image(ws,ZH163.DOCK[st],fx,fy,0.8,typeof WR_DEPTH==='function'?WR_DEPTH(fy):5), boat=null;
+      [[-dy,dx],[dy,-dx]].some(function(o){ for(var m=1;m<=3;m++){ var bx=Math.round(e[0]+dx*0.6+o[0]*(m+0.4)), by=Math.round(e[1]+dy*0.6+o[1]*(m+0.4));      /* round 164 (Kris: "the boat should look like it's attached or at least right next to the dock"): the nearest open water beside the dock */ if(ZH163.water(ws,bx,by)&&ZH163.water(ws,bx,by-1)&&ZH163.water(ws,bx+1,by)&&ZH163.water(ws,bx-1,by)){
           var bfy=(by+1)*TL; boat=Zs.image(ws,ZH163.BOAT[S.section]||'dk2_boat_grove',(bx+0.5)*TL,bfy,0.6,typeof WR_DEPTH==='function'?WR_DEPTH(bfy):5); if(boat&&o[0]<0)boat.setFlipX(true); return true; } } return false; });
       Q.s[S.id]={st:st, dock:dock, boat:boat, x:fx, y:fy}; }); }
 };

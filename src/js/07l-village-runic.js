@@ -19,7 +19,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
 var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
-  mills:[0,1,2,2,3], trees:[10,14,18,22,26], wallR:35 };
+  mills:[1,1,2,2,3],      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
   house:{style:'round',roof:'#b8964a'}, forge:{style:'stone',roof:'#4a5060',roofPat:'slate',sign:'#6a6a70',smoke:true},
@@ -229,16 +229,26 @@ function villagePlan(stage,ok,water){
     if(st>=5&&H.pier3)pc(H.pier3.cells);
     var piers=[H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).concat(st>=5&&H.pier3?[H.pier3]:[]), fleet=[];
     var A0=H.pier1&&H.pier1.end?{x:Math.round((H.anchor.x+H.pier1.end[0])/2),y:Math.round((H.anchor.y+H.pier1.end[1])/2)}:H.anchor, tk={}; plan.walk.forEach(function(c){ tk[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)tk[(r[0]+i)+','+(r[1]+j)]=1; });      /* its own reservations (the old boat spots above are not used when ships fit) */
-    FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false, tried=0;
+    /* round 164 (Kris: "the actual docks need to grow, not just added ships. the ships should only be docked where there is space on the dock. also make sure we
+       still have a place for the notch … at the end of the dock"): finger jetties grow off the long pier stage by stage (2 at stage 3, 4 at stage 4, 6 at
+       stage 5), each four boards out into the lake, never within six tiles of the pier's end (the notch stays clear); every ship lies alongside a jetty or
+       the pier itself, and a ship that has no berth is not there (no more anchoring out in the lake). */
+    var fingers=[], tkc=function(x,y){ return tk[x+','+y]; };
+    if(st>=3&&H.pier1&&H.pier1.dir){ var dvp=H.pier1.dir, nvp=[-dvp[1],dvp[0]], pcs=H.pier1.cells, want=[0,0,2,4,6][s];
+      for(var fi=3;fi<pcs.length&&fingers.length<want;fi+=2){ var fcB=pcs[fi]; if(H.pier1.end&&Math.hypot(fcB[0]-H.pier1.end[0],fcB[1]-H.pier1.end[1])<5)continue;
+        [nvp,[-nvp[0],-nvp[1]]].some(function(n){ if(fingers.some(function(f){ return f.n[0]===n[0]&&f.n[1]===n[1]&&Math.hypot(f.base[0]-fcB[0],f.base[1]-fcB[1])<4.2; }))return false; var fc=[], prev=fcB, ok=true; for(var k=1;k<=4&&ok;k++){ var x=Math.round(fcB[0]+n[0]*(k+0.6)), y=Math.round(fcB[1]+n[1]*(k+0.6)); if(!WA(x,y)||tkc(x,y)){ ok=false; break; }
+            if(Math.abs(x-prev[0])===1&&Math.abs(y-prev[1])===1){ if(!WA(x,prev[1]))ok=false; else fc.push([x,prev[1]]); } fc.push([x,y]); prev=[x,y]; }
+          if(!ok||fc.length<4)return false; fingers.push({cells:fc,n:n,base:fcB}); fc.forEach(function(q){ tk[q[0]+','+q[1]]=1; }); return true; }); } }
+    fingers.forEach(function(f){ pc(f.cells); });
+    var boxOk=function(x,y,bw,bh){ for(var j=-bh+2;j<=0;j++)for(var i2=0;i2<bw;i2++){ if(!WA(x+i2,y+j)||tkc(x+i2,y+j))return false; } return true; };
+    var take=function(x,y,bw,bh){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; };
+    FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false;
+      // a berth beside a finger jetty: the ship lies along the jetty, on either side of it
+      fingers.forEach(function(f){ if(done)return; var mid=f.cells[Math.floor(f.cells.length/2)], dv=H.pier1.dir; [1,-1].forEach(function(sd){ if(done)return; for(var g=2;g<=3&&!done;g++){ var x=Math.round(mid[0]+dv[0]*g*sd)-Math.floor(bw/2), y=Math.round(mid[1]+dv[1]*g*sd)+1; if(boxOk(x,y,bw,bh)){ take(x,y,bw,bh); fleet.push([x,y,bw,F[0]]); done=true; } } }); });
+      // or alongside the pier itself (two to four tiles off its side)
       piers.forEach(function(pr){ if(done||!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(done||i<2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return;
-        [2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]);
-          tried++; var ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
-          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); });
-      // no room by the piers: moored out in the lake, the nearest open water to the harbour (round 163)
-      if(!done){ var cand=[]; for(var yy=A0.y-20;yy<=A0.y+20;yy++)for(var xx=A0.x-20;xx<=A0.x+20;xx++)cand.push([xx,yy,Math.hypot(xx-A0.x,yy-A0.y)]); cand.sort(function(a,b){ return a[2]-b[2]; });
-        cand.some(function(q){ if(q[2]<5)return false; var x=q[0], y=q[1], ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }
-          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); return true; } return false; }); } });
-    VR_EXTRA._fleet=fleet.length;
+        [2,3,4].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]); if(boxOk(x,y,bw,bh)){ take(x,y,bw,bh); fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); }); });
+    VR_EXTRA._fleet=fleet.length; VR_EXTRA._fingers=fingers.length;
     fleet.forEach(function(b){ P('boat163',b[0],b[1],b[2],1,{id:b[3]},false); });
     if(!fleet.length)boatSpots.slice(0,[1,2,3,4,6][s]).forEach(function(b,i){ P('boatv',b[0],b[1],3,1,{any:true,sail:st>=3&&i%2===0},false); });      /* the old boats where no ship fits */
     // the shipwright's slipway, the sail loft, the crane, mooring posts and the festival flags

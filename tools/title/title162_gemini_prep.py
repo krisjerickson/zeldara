@@ -77,7 +77,7 @@ for k, clips in CLIPS.items():
     s = 520 / max(src.size); big = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
     g = Image.new('RGBA', (1280, 720), kc + (255,)); g.alpha_composite(big, ((1280 - big.width) // 2, (720 - big.height) // 2 + 20)); g.convert('RGB').save(os.path.join(OUT, 'title_%s_key.png' % k))      # one start picture per creature
     for mv, words in clips:
-        for v in range(1, 5):
+        for v in range(1, 2 if k == 'bird' else 5):      # round 164: the bird's extra takes wait — Kris wants a goose or a crane instead
             if k == 'hare': cid = 'title_hare_%s_%d' % (mv, v)      # every hare clip made again from the whole-eared picture
             else: cid = 'title_%s_%s' % (k, mv) + ('' if v == 1 else '_%d' % v)
             w = words if v == 1 else '%s %s %s, then comes back to exactly this resting pose.' % (SUBJ[k], LEAD[mv], TAKES[k][mv][v - 2])

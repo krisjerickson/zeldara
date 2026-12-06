@@ -1,0 +1,186 @@
+<title>Runeheim Village Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a design proposal for one person to pick from
+   IDEA a town surveyor's charter: the plan of Runeheim, redrawn at each stage of its growth
+   PICTURE the town plan itself, large, with a stage slider (1-5) that grows roads, walls, quarters and lights; a night switch
+   COLOUR parchment ground, iron-gall ink, rune teal leading, wine red for what is new, moss for green spaces
+   TYPE Cinzel (the game's own lettering) + Alegreya Sans
+   LAYOUT laptop: title row, then plan (left 60%) beside the stage card; phone: title, plan, slider, card */
+:root{color-scheme:light dark;--bg:light-dark(#f2e9d4,#14120e);--paper:light-dark(#fbf5e6,#1d1a14);--ink:light-dark(#2a2118,#efe6d2);--soft:light-dark(#6b5d4a,#b3a68e);--rune:light-dark(#1b7f7c,#5fd3cc);--wine:light-dark(#9a2f3f,#ff8a96);--moss:light-dark(#5d7d3a,#9fd07a);--line:light-dark(#d8c9a6,#3a3427);--road:light-dark(#b9a37a,#6d604a);--water:light-dark(#9cc6cf,#24434a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3.4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;letter-spacing:-.01em;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px)}
+h2{font-size:clamp(22px,2.6vw,30px);margin-bottom:10px}
+h3{font-size:18px;margin-bottom:6px}
+p{margin:.4em 0 .8em;max-width:70ch}
+.lede{font-size:18px;color:var(--soft);max-width:74ch}
+.top{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;align-items:start;margin-top:16px}
+.plan{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig{position:relative;aspect-ratio:1/1;max-height:720px;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-family:"Alegreya Sans",sans-serif;font-size:13px;fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px}
+.ctl input[type=range]{flex:1 1 220px;accent-color:var(--rune);height:44px}
+.btn{font:600 15px "Alegreya Sans",sans-serif;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;min-height:44px}
+.btn[aria-pressed=true]{background:var(--rune);color:var(--paper);border-color:var(--rune)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.card .stage{font-family:Cinzel,serif;font-size:28px;color:var(--rune)}
+.card ul{padding-left:18px;margin:.3em 0}
+.card li{margin:.2em 0}
+.new{color:var(--wine);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:7px 8px;border-top:1px solid var(--line)}
+th{font-weight:700;color:var(--soft)}
+.bar{height:12px;border-radius:6px;background:var(--rune)}
+.bal{display:grid;grid-template-columns:9em minmax(0,1fr) 3em;gap:8px;align-items:center;margin:5px 0}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:color-mix(in srgb,var(--rune) 16%,transparent);color:var(--ink);margin:2px 4px 2px 0}
+.pick{font-size:14px;color:var(--soft)}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flex;justify-content:space-between;gap:12px;border:0}.stack td::before{content:attr(data-l);color:var(--soft);font-weight:700}}
+</style>
+
+<div class="band"><div class="wrap">
+<h1>Runeheim, replanned</h1>
+<p class="lede">How the village is laid out, how it grows through the five stages and their seasons, how every quarter earns its place, how it is lit at night and dressed for festivals, and how a fishing hamlet becomes a wealthy walled town by the end. A proposal to pick from: your picks go in the main Lab, tab “Round 164”, box “The village plan”.</p>
+<div class="top">
+ <div class="plan">
+  <div class="fig" id="fig"></div>
+  <div class="ctl">
+   <label for="st" style="font-weight:700">Stage</label>
+   <input id="st" type="range" min="1" max="5" step="1" value="5" aria-label="Village stage">
+   <button class="btn" id="night" aria-pressed="false">Night</button>
+  </div>
+ </div>
+ <div class="card" id="card"></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Six quarters round the Green, each with its own trade, look and light</h2>
+<p>The Green and its rune ring stay the heart. Four axial streets (north, south, east, west) and two ring roads (inner at 15 tiles, outer at 26) divide the town into quarters, each built around one square so every activity has a home and a reason to walk there.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Quarter</th><th>What happens there</th><th>Look</th><th>Its square</th></tr></thead><tbody id="q"></tbody></table></div>
+</div></div>
+
+<div class="band"><div class="wrap grid2">
+<div>
+<h2>Balanced by the end</h2>
+<p>Share of buildings by what they are for at stage 5 (today’s plan in grey, roughly counted). Homes stay the largest part, so it reads as a lived-in town; trade and craft grow most, the sea quarter doubles.</p>
+<div id="bal"></div>
+</div>
+<div>
+<h2>Something to do in every quarter, every stage</h2>
+<div class="scroll"><table><thead><tr><th>Activity</th><th>Where</th><th>From</th></tr></thead><tbody id="act"></tbody></table></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Three new landmarks</h2>
+<div class="grid3" id="lm"></div>
+</div></div>
+
+<div class="band"><div class="wrap grid2">
+<div>
+<h2>Roads: dirt track to paved town</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Stage</th><th>Streets</th><th>Edges and extras</th></tr></thead><tbody id="rd"></tbody></table></div>
+</div>
+<div>
+<h2>The signs of a wealthy town by stage 5</h2>
+<ul id="rich"></ul>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap grid2">
+<div>
+<h2>Lit at night, quarter by quarter</h2>
+<p>Round 162’s district lamps stay; the new places get their own light, and festivals add strung lanterns only while they run.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Place</th><th>Light</th></tr></thead><tbody id="lt"></tbody></table></div>
+</div>
+<div>
+<h2>Festivals and the seasons’ dressing</h2>
+<div class="scroll"><table class="stack"><thead><tr><th>Season</th><th>Festival and where</th><th>Seasonal dressing</th></tr></thead><tbody id="fs"></tbody></table></div>
+</div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>To paint and to build, in order</h2>
+<ol id="todo"></ol>
+<p class="pick">Seasons follow the realm you are in (spring in the Gildenmark, summer in Fernheim, autumn in Cragland, winter in Cinderheim, bloom after the end); stages follow the craftsmen freed. The plan above is a schematic, not the painted map: the real shore, roads and buildings come from the village plan code.</p>
+</div></div>
+
+<script>
+{
+const Q=[
+ ['The Old Heart (north)','Council, lore, faith: the Great Hall, the library, the guild, the temple; the clock tower facing the Green','Carved oak on stone footings, rune-cut lintels, shingled roofs turning to slate','Clock Square, at the north foot of the Green'],
+ ['The Market (east)','Trade: tavern, shops, the merchant, jeweller, apothecary, clothier; Zola and Zoldor’s Relic Hall at the head of the square','Painted timber fronts, iron signs and posts, awnings','Market Square with its stalls and a market cross'],
+ ['The Craft Yards (west)','Making things: forge, armoury, stables, Bram’s builder’s yard, Mira’s workshop, the bakery; the windmill beyond the ring','Smoke, stone and soot, open yards with work in them','Anvil Yard'],
+ ['The Harbour (south-west)','The sea: piers and jetties, boathouse, slipway, sail loft, fish market, lake house, lighthouse','Weathered planks, nets, tarred hulls','The quay'],
+ ['The Homes (south-east)','Home life: houses with gardens, the well, the children (after the end), the herb gardens','Ivy, flower boxes, low fences','Well Square'],
+ ['The Fields (outside the walls)','Farming: the windmill’s fields, orchards, sheep, beehives','Hedgerows and stone walls','The mill green']];
+const BAL=[['Homes',30,38],['Trade',24,20],['Craft',16,12],['Sea',14,7],['Council and lore',11,12],['Faith and festival',5,11]];
+const ACT=[['Fishing, boats, the slipway','Harbour','1'],['Farming, the mill, the bakery','Fields, Craft Yards','1'],['Buying, selling, the merchant','Market','1'],['Forging and fitting gear','Craft Yards','1'],['Seeing your relics and alpha trophies','Relic Hall (Market)','2'],['The guild’s quests, the library’s lore','Old Heart','2'],['The watchman’s round, the hour bell','Clock Square and every street','3'],['Fairs and festivals','Green, Market, quay','2'],['Children at play, the spirits’ return','Homes, Green','5']];
+const ST=[
+ {n:1,s:'Spring',t:'A fishing hamlet',add:['The Green and 8 buildings','Dirt tracks on the four axes','The first pier (8 boards), one faering',['The windmill on the western rise, from the start (it is on the title)',1]],light:'Door lanterns only; braziers at the Green'},
+ {n:2,s:'Summer',t:'A market village',add:['Bram’s yard; gravel axes and the inner ring',['Zola and Zoldor’s Relic Hall opens on the Market Square',1],'Long pier, boathouse, slipway keel','Market stalls; a second house row'],light:'Iron posts on the market axis; householders’ lanterns'},
+ {n:3,s:'Autumn',t:'A busy town',add:['Mira’s workshop; cobbled axes',['The clock tower rises on Clock Square; its bell rings the hours',1],'Gates and watchtowers; the jetties begin','A second mill; the harvest fair'],light:'Carved posts round the Green; the clock face glows'},
+ {n:4,s:'Winter',t:'A walled town',add:['Dunn’s hall; the full stone wall','Dressed stone setts inside the walls, the outer ring','Quay, sail loft, crane; more jetties','The guild hall enlarged; Yule on the Green'],light:'Great stone lamps at the gates; quay lanterns'},
+ {n:5,s:'Bloom',t:'A wealthy town',add:['Grand paving with kerbs and gutters; tree-lined avenues','Fountains in the squares, statues, guild banners','The lighthouse, the dragonships, the World-Tree longship',['The Relic Hall gilded; the clock tower’s rune-gold face',1]],light:'Every street lit; strung lanterns in the squares'}];
+const LM=[
+ ['The windmill','Kris: “we also need to add a windmill to the town, as we have one in the title screen.” It is in the plan today only from stage 2; it moves to stage 1 on the western rise beyond the ring road, its sails turning (painted already), Greta the miller beside it from stage 2. A second mill at stage 3, a third at 5.'],
+ ['The clock tower','A tall stone tower on the north axis, between the Great Hall and the Green: a rune-ring clock face (the World Tree in its middle), a bell in an open belfry. Its bell rings the hours the watchman calls, so the round of the night has a sound; by day it tells the time of the day cycle. Painted: by day and lit at night.'],
+ ['Zola and Zoldor’s Relic Hall','Kris: “a separate building of zola and zoldor’s shop instead of the side-room in their house for seeing your artifacts and alpha trophies.” A two-storey timber hall at the head of the Market Square with twin carved prows on its gables (fern-serpent and stag), Zola’s teal and Zoldor’s moss banners. Inside: the relics in glass cases, the alpha trophies on the walls, the twins behind the counter. The house keeps its rooms; the side room becomes a bedroom.']];
+const RD=[['1','Dirt tracks','Grass verges'],['2','Gravel on the axes and inner ring','Timber edging; a plank bridge'],['3','Cobbles on the axes and squares','Stone kerbs on the market side'],['4','Dressed setts inside the walls; the outer ring gravelled','Gutters; stone bridges; gateways paved'],['5','Grand paving on squares and avenues','Kerbs, drains, trees and lamps along the avenues']];
+const RICH=['Stone ground floors with half-timber above; slate and tile replacing thatch','A full wall with four gatehouses and great stone lamps','Paved squares with fountains, a market cross and statues of the freed gods','Guild banners and shop signs on every trade','A harbour of jetties with longships and a lighthouse','Gardens, orchards and tree-lined avenues','The clock tower and the Relic Hall as the town’s pride'];
+const LT=[['Market','Iron posts and lanterns (round 162)'],['Old Heart','Carved wood-and-stone posts; the clock face glows rune-teal'],['Craft Yards','The forge’s fire through its door; wall torches'],['Harbour','Ship’s lanterns on posts and on every moored ship; the lighthouse at stage 5'],['Homes','A small lantern by each door; ivy posts at every third house'],['Relic Hall','Warm display-case glow in its windows; a teal rune over its door'],['Windmill','Dark sails against the sky, the miller’s lantern at its door'],['Gates','Great stone lamps and cressets (round 161)']];
+const FS=[['Spring','The Blooming: garlands on the Green’s rune stones, a maypole in the Green’s south lawn','Flower boxes on the homes, blossom on the orchards'],['Summer','Midsummer: the maypole, a bonfire on the shore by the quay, boat races between the piers','Bunting on the Market, drying nets at the harbour'],['Autumn','The Harvest Fair: stalls fill the Market Square and Clock Square, lanterns strung between them, a pumpkin race','Sheaves by the mill, apples in carts'],['Winter','Yule: the great log on the Green, a lantern procession from Clock Square round the inner ring','Wreaths on the doors, snow on the roofs, the karves under covers'],['Bloom','The Spirits’ Return: lantern boats on the lake, the twins’ banners, every bell rung','All of it, gilded']];
+const TODO=['Move the windmill to stage 1 (done this round)','Paint the clock tower (day and lit) and the Relic Hall (outside and its room)','Paint three road textures: gravel, cobble, dressed setts (grand paving after)','Re-lay the plan by quarter: squares, the two rings, the wall line; then the roads by stage','Festival pieces (maypole, Yule log, strung lanterns, fair stalls) once the plan is picked'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('q').innerHTML=Q.map(r=>`<tr><td data-l="Quarter"><b>${esc(r[0])}</b></td><td data-l="What">${esc(r[1])}</td><td data-l="Look">${esc(r[2])}</td><td data-l="Square">${esc(r[3])}</td></tr>`).join('');
+document.getElementById('bal').innerHTML=BAL.map(b=>`<div class="bal"><span>${esc(b[0])}</span><span style="position:relative;height:14px"><span class="bar" style="position:absolute;top:0;left:0;width:${b[1]*3}%"></span><span style="position:absolute;top:5px;left:0;width:${b[2]*3}%;height:4px;border-radius:2px;background:var(--soft);opacity:.55"></span></span><span>${b[1]} %</span></div>`).join('');
+document.getElementById('act').innerHTML=ACT.map(a=>`<tr><td>${esc(a[0])}</td><td>${esc(a[1])}</td><td>stage ${esc(a[2])}</td></tr>`).join('');
+document.getElementById('lm').innerHTML=LM.map(l=>`<div class="card"><h3>${esc(l[0])}</h3><p>${esc(l[1])}</p></div>`).join('');
+document.getElementById('rd').innerHTML=RD.map(r=>`<tr><td data-l="Stage">${r[0]}</td><td data-l="Streets">${esc(r[1])}</td><td data-l="Extras">${esc(r[2])}</td></tr>`).join('');
+document.getElementById('rich').innerHTML=RICH.map(x=>`<li>${esc(x)}</li>`).join('');
+document.getElementById('lt').innerHTML=LT.map(r=>`<tr><td data-l="Place"><b>${esc(r[0])}</b></td><td data-l="Light">${esc(r[1])}</td></tr>`).join('');
+document.getElementById('fs').innerHTML=FS.map(r=>`<tr><td data-l="Season"><b>${esc(r[0])}</b></td><td data-l="Festival">${esc(r[1])}</td><td data-l="Dressing">${esc(r[2])}</td></tr>`).join('');
+document.getElementById('todo').innerHTML=TODO.map(x=>`<li>${esc(x)}</li>`).join('');
+const fig=document.getElementById('fig'), st=document.getElementById('st'), nb=document.getElementById('night'); let night=false;
+const card=()=>{ const S=ST[st.value-1]; document.getElementById('card').innerHTML=`<div class="stage">Stage ${S.n} · ${esc(S.s)}</div><h3>${esc(S.t)}</h3><ul>${S.add.map(a=>Array.isArray(a)?`<li class="new">${esc(a[0])}</li>`:`<li>${esc(a)}</li>`).join('')}</ul><p><b>At night:</b> ${esc(S.light)}</p><p class="pick">New this round in red.</p>`; };
+const draw=()=>{ const W=fig.clientWidth, H=fig.clientHeight, c=W/2, k=Math.min(W,H)/84, s=+st.value, P=(x,y)=>[c+x*k,H/2+y*k];
+  const rd=['#c9b48a','#b8a47a','#a39890','#8f8a84','#7f7a76'][s-1], lamp=night?'#ffcf6a':'none';
+  let g=`<rect width="${W}" height="${H}" fill="${night?'#121a20':'var(--paper)'}"/>`;
+  const [lx,ly]=P(-34,30); g+=`<ellipse cx="${lx}" cy="${ly}" rx="${22*k}" ry="${16*k}" fill="var(--water)" opacity="${night?.55:.9}"/>`;
+  const wedge=(a0,a1,r0,r1,col)=>{ const p=(a,r)=>P(Math.cos(a)*r,Math.sin(a)*r); const [x0,y0]=p(a0,r0),[x1,y1]=p(a0,r1),[x2,y2]=p(a1,r1),[x3,y3]=p(a1,r0); return `<path d="M${x0},${y0}L${x1},${y1}A${r1*k},${r1*k} 0 0 1 ${x2},${y2}L${x3},${y3}A${r0*k},${r0*k} 0 0 0 ${x0},${y0}Z" fill="${col}" opacity="${night?.22:.32}"/>`; };
+  const D=Math.PI/180; g+=wedge(-135*D,-45*D,9,30,'#5fd3cc')+wedge(-45*D,40*D,9,30,'#d9a441')+wedge(40*D,115*D,9,30,'#e7a1a8')+wedge(115*D,160*D,9,30,'#6f9fd8')+wedge(160*D,225*D,9,30,'#a7a19a');
+  const R=(r,w,col,dash)=>`<circle cx="${c}" cy="${H/2}" r="${r*k}" fill="none" stroke="${col}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+  if(s>=2)g+=R(15,Math.max(3,1.6*k),rd); if(s>=4)g+=R(26,Math.max(3,1.4*k),rd); if(s>=3)g+=R(35,Math.max(3,1.1*k),'#7a6f66',s>=4?'':'6 5');
+  [[0,-1],[0,1],[1,0],[-1,0]].forEach(d=>{ const [a,b]=P(d[0]*9,d[1]*9),[e,f]=P(d[0]*38,d[1]*38); g+=`<line x1="${a}" y1="${b}" x2="${e}" y2="${f}" stroke="${rd}" stroke-width="${Math.max(3,(s>=3?1.9:1.4)*k)}" stroke-linecap="round"/>`; });
+  const [gx,gy]=P(0,0); g+=`<circle cx="${gx}" cy="${gy}" r="${8*k}" fill="var(--moss)" opacity=".8"/><circle cx="${gx}" cy="${gy}" r="${5.5*k}" fill="none" stroke="var(--rune)" stroke-width="2"/>`;
+  const B=(x,y,w,h,col,lab,from,isNew)=>{ if(s<from)return ''; const [a,b]=P(x,y); let o=`<rect x="${a-w*k/2}" y="${b-h*k/2}" width="${w*k}" height="${h*k}" rx="${k*.6}" fill="${col}" stroke="${isNew?'var(--wine)':'var(--ink)'}" stroke-width="${isNew?2.5:1}"/>`; if(night)o+=`<circle cx="${a}" cy="${b+h*k/2}" r="${2.4*k}" fill="${lamp}" opacity=".35"/>`; if(lab)o+=`<text x="${a}" y="${b-h*k/2-5}" text-anchor="middle">${esc(lab)}</text>`; return o; };
+  g+=B(0,-17,7,4,'#cbbfa8','Great Hall',1)+B(-8,-21,4,3,'#cbbfa8','',2)+B(8,-21,4,3,'#cbbfa8','',2)+B(0,-12,2.6,2.6,'#e5d9be','Clock tower',3,true);
+  g+=B(17,-4,4,3,'#e3c98a','',1)+B(17,4,4,3,'#e3c98a','',1)+B(23,0,5,4,'#e8c25a','Relic Hall',2,true)+B(22,-8,3,3,'#e3c98a','',3)+B(22,8,3,3,'#e3c98a','',4)+B(12,-8,3,2,'#e3c98a','Market',2);
+  g+=B(-17,-4,4,3,'#bdb3a8','Forge',1)+B(-17,5,4,3,'#bdb3a8','',2)+B(-23,-8,4,3,'#bdb3a8','',3)+B(-23,5,3,3,'#bdb3a8','',4);
+  g+=B(-31,-12,3,3,'#efe6d2','Windmill',1,true)+B(-36,-3,3,3,'#efe6d2','',3)+B(30,-24,3,3,'#efe6d2','',5);
+  [[11,15],[16,12],[11,21],[18,18],[24,14],[6,25],[14,27],[24,22]].forEach((h,i)=>{ g+=B(h[0],h[1],3,3,'#ecc0c4',i===0?'Homes':'',i<2?1:i<4?2:i<6?3:4); });
+  g+=B(-15,18,4,3,'#a9c2e0','Harbour',1);
+  const [px,py]=P(-17,21),[qx,qy]=P(-17-(s>=2?16:8)*.7,21+(s>=2?16:8)*.7); g+=`<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="#7a5a3a" stroke-width="${1.6*k}"/>`;
+  if(s>=3)[0.35,0.55,0.75].slice(0,s>=5?3:s>=4?2:1).forEach(f=>{ const x=px+(qx-px)*f, y=py+(qy-py)*f; g+=`<line x1="${x}" y1="${y}" x2="${x-3.2*k}" y2="${y-3.2*k}" stroke="#7a5a3a" stroke-width="${1.1*k}"/>`; });
+  if(s>=5){ const [a,b]=P(-33,36); g+=`<circle cx="${a}" cy="${b}" r="${1.6*k}" fill="#efe6d2" stroke="var(--ink)"/>${night?`<circle cx="${a}" cy="${b}" r="${9*k}" fill="#ffe8a0" opacity=".25"/>`:''}`; }
+  if(night)[[0,-9],[9,0],[0,9],[-9,0],[6,6],[-6,-6],[6,-6],[-6,6]].forEach(p=>{ const [a,b]=P(p[0],p[1]); g+=`<circle cx="${a}" cy="${b}" r="${1.6*k}" fill="${lamp}" opacity=".75"/>`; });
+  g+=`<text x="${c}" y="${H-10}" text-anchor="middle">Stage ${s} · ${esc(ST[s-1].s)} · ${esc(ST[s-1].t)}</text>`;
+  fig.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Town plan at stage ${s}">${g}</svg>`; };
+const ro=new ResizeObserver(draw); ro.observe(fig);
+st.addEventListener('input',()=>{ draw(); card(); });
+nb.addEventListener('click',()=>{ night=!night; nb.setAttribute('aria-pressed',night); draw(); });
+card(); draw();
+}
+</script>
