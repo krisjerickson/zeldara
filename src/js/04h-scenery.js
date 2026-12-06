@@ -22,7 +22,7 @@ var ZScn={
   // round 144 (Kris ✓ L1 "load the paintings when they are needed"): the logo candidates (Lab-only) are never fetched by the game; the pictures
   // only sites, cut-scenes, ceremonies and the end use (LATER) are fetched in the background once the world is up (ZScn.loadLater), and a
   // site's loading screen waits for them; the village and the land (everything else) come first.
-  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch)/,
+  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|title164|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch)/,
   _later:[], doneLater:false,
   loadLater:function(){ if(ZScn._lStarted)return; ZScn._lStarted=true; var L=ZScn._later; ZScn._later=[]; var n=L.length; if(!n){ ZScn.doneLater=true; return; }
     var i=0, go=function(){ if(i>=L.length)return; var e=L[i++], im=new Image(); im.onload=function(){ ZScn.img[e[1]]=im; if(--n<=0)ZScn.doneLater=true; go(); }; im.onerror=function(){ if(--n<=0)ZScn.doneLater=true; go(); }; im.src=e[2]; };

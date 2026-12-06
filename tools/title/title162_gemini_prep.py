@@ -30,6 +30,8 @@ CLIPS = {
          ('blink', 'The small brown owl blinks slowly, once, then again.'),
          ('tilt', 'The small brown owl tilts its head slowly to one side, curious, then back upright.'),
          ('ruffle', 'The small brown owl fluffs its feathers up a little and lets them settle.')],
+ 'goose': [('flap', 'The greylag goose flies in place: one strong, steady wingbeat repeating smoothly — wings up high, sweeping down below the body, and up again — its neck stretched forward. It stays in the same place.')],
+ 'crane': [('flap', 'The common crane flies in place: one slow, deep wingbeat repeating smoothly — wings up, sweeping down, and up again — neck stretched forward, legs trailing straight behind. It stays in the same place.')],
  'bird': [('flap', 'The dark bird flies in place: one full, strong wingbeat repeating smoothly — wings fully up, sweeping down below the body, and back up. It stays in the same place.')],
 }
 # round 163 (Kris: "make sure we make 4 videos for each of their movements, and then we can iterate between them, in an unsequenced manner"):
@@ -56,7 +58,7 @@ def settle(fr):      # as tools/title/title155_beasts.py: the outline fringe off
     r, g, b = fr[..., 0].astype(int), fr[..., 1].astype(int), fr[..., 2].astype(int)
     fringe = rim & (((b > r + 25) & (g > r + 10)) | ((r > g + 40) & (b > g + 40)))
     out = fr.copy(); out[..., 3] = np.where(fringe, 0, a); out[..., :3] = np.clip(fr[..., :3] * np.array([0.84, 0.86, 0.9]), 0, 255).astype(np.uint8); return out
-SUBJ = {'hare': 'The white snow hare', 'fox': 'The small orange fox', 'owl': 'The small brown owl', 'bird': 'The dark bird'}
+SUBJ = {'goose': 'The greylag goose', 'crane': 'The common crane', 'hare': 'The white snow hare', 'fox': 'The small orange fox', 'owl': 'The small brown owl', 'bird': 'The dark bird'}
 LEAD = {'look': 'slowly looks', 'ears': 'moves only its ears:', 'nose': 'sniffs,', 'groom': 'grooms itself,', 'yawn': 'yawns:', 'tail': 'moves only its tail:',
         'turn': 'turns ONLY its head, its body perfectly still,', 'blink': 'blinks:', 'tilt': 'tilts its head:', 'ruffle': 'moves its feathers and wings:', 'flap': 'flies in place, staying in the same spot, with'}
 def cell(strip, cw, ch, i):
@@ -66,7 +68,9 @@ def keycol(im):
     return max(KEYS, key=lambda k: np.percentile(np.linalg.norm(px - np.array(KEYS[k]), axis=1), 2))
 out = []
 for k, clips in CLIPS.items():
-    if k == 'bird':
+    if k in ('goose', 'crane'):      # round 165 (Kris ✓ both birds): the painted bird, wings up (scenery page title164)
+        I = json.load(open(os.path.join(R, 'assets', 'scenery', 'index.json')))['items']['tl_%s_up' % k]; pg = Image.open(os.path.join(R, 'assets', 'scenery', I[0] + '.webp')).convert('RGBA'); src = pg.crop((I[1], I[2], I[1] + I[3], I[2] + I[4]))
+    elif k == 'bird':
         J = M.get('bird1'); src = cell('bird1.webp', J['cw'], J['ch'], 0) if J else None
     elif k == 'hare' and os.path.exists(HS):      # round 163 (Kris: "current hare sprite has 1 ear cut off"): the hare's in-between pose straight from its sheet, both ears whole
         g = np.asarray(Image.open(HS).convert('RGBA')); gh, gw = g.shape[0] // 2, g.shape[1] // 4; c0 = settle(g[:gh, :gw]); c0[..., 3] = np.where(c0[..., 3] > 60, c0[..., 3], 0); src = Image.fromarray(c0)      # the soft dark halo round the painting off
@@ -77,11 +81,11 @@ for k, clips in CLIPS.items():
     s = 520 / max(src.size); big = src.resize((round(src.width * s), round(src.height * s)), Image.LANCZOS)
     g = Image.new('RGBA', (1280, 720), kc + (255,)); g.alpha_composite(big, ((1280 - big.width) // 2, (720 - big.height) // 2 + 20)); g.convert('RGB').save(os.path.join(OUT, 'title_%s_key.png' % k))      # one start picture per creature
     for mv, words in clips:
-        for v in range(1, 2 if k == 'bird' else 5):      # round 164: the bird's extra takes wait — Kris wants a goose or a crane instead
+        for v in range(1, 2 if k in ('bird', 'goose', 'crane') else 5):      # round 164: the bird's extra takes wait — Kris wants a goose or a crane instead
             if k == 'hare': cid = 'title_hare_%s_%d' % (mv, v)      # every hare clip made again from the whole-eared picture
             else: cid = 'title_%s_%s' % (k, mv) + ('' if v == 1 else '_%d' % v)
             w = words if v == 1 else '%s %s %s, then comes back to exactly this resting pose.' % (SUBJ[k], LEAD[mv], TAKES[k][mv][v - 2])
-            out.append({'id': cid, 'who': k, 'move': mv + ('' if v == 1 else str(v)), 'words': w + LOCK, 'key': kn, 'keypic': 'title_%s_key.png' % k, 'track': k != 'bird'})
+            out.append({'id': cid, 'who': k, 'move': mv + ('' if v == 1 else str(v)), 'words': w + LOCK, 'key': kn, 'keypic': 'title_%s_key.png' % k, 'track': k not in ('bird', 'goose', 'crane')})
         if k == 'hare': out.append({'id': 'title_hare_%s' % mv, 'who': k, 'move': mv, 'old': True, 'key': kn, 'track': True, 'words': ''})      # the first hare clips (cut ear): used until their remakes are in
 json.dump(out, open(os.path.join(OUT, 'title.json'), 'w'), indent=1)
 print(len(out), 'clips:', ', '.join(c['id'] for c in out))

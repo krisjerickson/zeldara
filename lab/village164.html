@@ -51,7 +51,7 @@ th{font-weight:700;color:var(--soft)}
 
 <div class="band"><div class="wrap">
 <h1>Runeheim, replanned</h1>
-<p class="lede">How the village is laid out, how it grows through the five stages and their seasons, how every quarter earns its place, how it is lit at night and dressed for festivals, and how a fishing hamlet becomes a wealthy walled town by the end. A proposal to pick from: your picks go in the main Lab, tab “Round 164”, box “The village plan”.</p>
+<p class="lede">Round 165: every part ✓ — with the windmill from halfway, the clock tower keeping the game’s time, the season pieces and the town fund added. How the village is laid out, how it grows through the five stages and their seasons, how every quarter earns its place, how it is lit at night and dressed for festivals, and how a fishing hamlet becomes a wealthy walled town by the end. A proposal to pick from: your picks go in the main Lab, tab “Round 164”, box “The village plan”.</p>
 <div class="top">
  <div class="plan">
   <div class="fig" id="fig"></div>
@@ -112,6 +112,19 @@ th{font-weight:700;color:var(--soft)}
 </div></div>
 
 <div class="band"><div class="wrap">
+<h2>A signature piece for every season</h2>
+<p>Each season brings one great piece to a fixed place, themed on Zola and Zoldor, painted lit for the night. The Twins’ Yule Tree comes with the first real winter.</p>
+<div class="grid3" id="sig"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<h2>Fund the town: the Planner, the board, the ledger</h2>
+<p>Every season the town has a slate of projects. You see them on <b>the Planning Board in the Great Hall</b>, and fund them with <b>Hallvard the Town Planner</b>, a new villager who keeps the hall’s ledger table; the Tome’s new <b>Town Ledger</b> page tracks what is done and what is left, but you pay only at the hall. Each project changes the town where you can see it, so funding more makes the town grander. Round 76’s village fund (the barn, windows, the crane, the hall, the four festivals, the trophy hall, the great feast) folds into these slates.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Season</th><th>Projects (cost in gold)</th><th>Slate</th><th>Share of the realm’s spending</th></tr></thead><tbody id="fund"></tbody></table></div>
+<p class="pick">Budget: each slate is about a fifth of everything you could buy in that realm (Gildenmark 5,330 g, Fernheim 16,953, Cragland 24,010, Cinderheim 58,985, from round 151’s economy). A story player who buys their gear can afford about half a slate; an explorer the whole slate. Nothing in a slate is needed to finish the game; the bloom slate is the long gold sink after the end. Costs are estimates to tune with the economy model.</p>
+</div></div>
+
+<div class="band"><div class="wrap">
 <h2>To paint and to build, in order</h2>
 <ol id="todo"></ol>
 <p class="pick">Seasons follow the realm you are in (spring in the Gildenmark, summer in Fernheim, autumn in Cragland, winter in Cinderheim, bloom after the end); stages follow the craftsmen freed. The plan above is a schematic, not the painted map: the real shore, roads and buildings come from the village plan code.</p>
@@ -129,20 +142,30 @@ const Q=[
 const BAL=[['Homes',30,38],['Trade',24,20],['Craft',16,12],['Sea',14,7],['Council and lore',11,12],['Faith and festival',5,11]];
 const ACT=[['Fishing, boats, the slipway','Harbour','1'],['Farming, the mill, the bakery','Fields, Craft Yards','1'],['Buying, selling, the merchant','Market','1'],['Forging and fitting gear','Craft Yards','1'],['Seeing your relics and alpha trophies','Relic Hall (Market)','2'],['The guild’s quests, the library’s lore','Old Heart','2'],['The watchman’s round, the hour bell','Clock Square and every street','3'],['Fairs and festivals','Green, Market, quay','2'],['Children at play, the spirits’ return','Homes, Green','5']];
 const ST=[
- {n:1,s:'Spring',t:'A fishing hamlet',add:['The Green and 8 buildings','Dirt tracks on the four axes','The first pier (8 boards), one faering',['The windmill on the western rise, from the start (it is on the title)',1]],light:'Door lanterns only; braziers at the Green'},
+ {n:1,s:'Spring',t:'A fishing hamlet',add:['The Green and 8 buildings','Dirt tracks on the four axes','The first pier (8 boards), one faering'],light:'Door lanterns only; braziers at the Green'},
  {n:2,s:'Summer',t:'A market village',add:['Bram’s yard; gravel axes and the inner ring',['Zola and Zoldor’s Relic Hall opens on the Market Square',1],'Long pier, boathouse, slipway keel','Market stalls; a second house row'],light:'Iron posts on the market axis; householders’ lanterns'},
- {n:3,s:'Autumn',t:'A busy town',add:['Mira’s workshop; cobbled axes',['The clock tower rises on Clock Square; its bell rings the hours',1],'Gates and watchtowers; the jetties begin','A second mill; the harvest fair'],light:'Carved posts round the Green; the clock face glows'},
+ {n:3,s:'Autumn',t:'A busy town',add:['Mira’s workshop; cobbled axes',['The clock tower rises on Clock Square; its bell rings the hours',1],'Gates and watchtowers; the jetties begin',['The windmill on the western rise (halfway, your pick); the harvest fair',1]],light:'Carved posts round the Green; the clock face glows'},
  {n:4,s:'Winter',t:'A walled town',add:['Dunn’s hall; the full stone wall','Dressed stone setts inside the walls, the outer ring','Quay, sail loft, crane; more jetties','The guild hall enlarged; Yule on the Green'],light:'Great stone lamps at the gates; quay lanterns'},
  {n:5,s:'Bloom',t:'A wealthy town',add:['Grand paving with kerbs and gutters; tree-lined avenues','Fountains in the squares, statues, guild banners','The lighthouse, the dragonships, the World-Tree longship',['The Relic Hall gilded; the clock tower’s rune-gold face',1]],light:'Every street lit; strung lanterns in the squares'}];
 const LM=[
- ['The windmill','Kris: “we also need to add a windmill to the town, as we have one in the title screen.” It is in the plan today only from stage 2; it moves to stage 1 on the western rise beyond the ring road, its sails turning (painted already), Greta the miller beside it from stage 2. A second mill at stage 3, a third at 5.'],
+ ['The windmill','Kris: “we also need to add a windmill to the town, as we have one in the title screen.” Your pick: from halfway — stage 3 — on the western rise beyond the ring road, its painted sails turning on their hub; a second mill at stage 4, a third at 5.'],
  ['The clock tower','A tall stone tower on the north axis, between the Great Hall and the Green: a rune-ring clock face (the World Tree in its middle), a bell in an open belfry. Its bell rings the hours the watchman calls, so the round of the night has a sound; by day it tells the time of the day cycle. Painted: by day and lit at night.'],
  ['Zola and Zoldor’s Relic Hall','Kris: “a separate building of zola and zoldor’s shop instead of the side-room in their house for seeing your artifacts and alpha trophies.” A two-storey timber hall at the head of the Market Square with twin carved prows on its gables (fern-serpent and stag), Zola’s teal and Zoldor’s moss banners. Inside: the relics in glass cases, the alpha trophies on the walls, the twins behind the counter. The house keeps its rooms; the side room becomes a bedroom.']];
 const RD=[['1','Dirt tracks','Grass verges'],['2','Gravel on the axes and inner ring','Timber edging; a plank bridge'],['3','Cobbles on the axes and squares','Stone kerbs on the market side'],['4','Dressed setts inside the walls; the outer ring gravelled','Gutters; stone bridges; gateways paved'],['5','Grand paving on squares and avenues','Kerbs, drains, trees and lamps along the avenues']];
 const RICH=['Stone ground floors with half-timber above; slate and tile replacing thatch','A full wall with four gatehouses and great stone lamps','Paved squares with fountains, a market cross and statues of the freed gods','Guild banners and shop signs on every trade','A harbour of jetties with longships and a lighthouse','Gardens, orchards and tree-lined avenues','The clock tower and the Relic Hall as the town’s pride'];
 const LT=[['Market','Iron posts and lanterns (round 162)'],['Old Heart','Carved wood-and-stone posts; the clock face glows rune-teal'],['Craft Yards','The forge’s fire through its door; wall torches'],['Harbour','Ship’s lanterns on posts and on every moored ship; the lighthouse at stage 5'],['Homes','A small lantern by each door; ivy posts at every third house'],['Relic Hall','Warm display-case glow in its windows; a teal rune over its door'],['Windmill','Dark sails against the sky, the miller’s lantern at its door'],['Gates','Great stone lamps and cressets (round 161)']];
 const FS=[['Spring','The Blooming: garlands on the Green’s rune stones, a maypole in the Green’s south lawn','Flower boxes on the homes, blossom on the orchards'],['Summer','Midsummer: the maypole, a bonfire on the shore by the quay, boat races between the piers','Bunting on the Market, drying nets at the harbour'],['Autumn','The Harvest Fair: stalls fill the Market Square and Clock Square, lanterns strung between them, a pumpkin race','Sheaves by the mill, apples in carts'],['Winter','Yule: the great log on the Green, a lantern procession from Clock Square round the inner ring','Wreaths on the doors, snow on the roofs, the karves under covers'],['Bloom','The Spirits’ Return: lantern boats on the lake, the twins’ banners, every bell rung','All of it, gilded']];
-const TODO=['Move the windmill to stage 1 (done this round)','Paint the clock tower (day and lit) and the Relic Hall (outside and its room)','Paint three road textures: gravel, cobble, dressed setts (grand paving after)','Re-lay the plan by quarter: squares, the two rings, the wall line; then the roads by stage','Festival pieces (maypole, Yule log, strung lanterns, fair stalls) once the plan is picked'];
+const TODO=['The windmill at halfway, the clock tower and the Relic Hall (done, round 165)','Paint the season pieces and the hands-free clock face (asked, round 165)','Paint the clock tower (day and lit) and the Relic Hall (outside and its room)','Paint three road textures: gravel, cobble, dressed setts (grand paving after)','Re-lay the plan by quarter: squares, the two rings, the wall line; then the roads by stage','Festival pieces (maypole, Yule log, strung lanterns, fair stalls) once the plan is picked'];
+const SIG=[['Spring · the Twins’ Maypole','The Green’s south lawn','A tall birch pole crowned with the World Tree, Zola’s teal and Zoldor’s moss ribbons wound down it, flower garlands, a ring of dancers’ posts.'],
+ ['Summer · the Midsummer Fire Ship','The shore by the quay','A stack of driftwood built as a dragon-prowed boat (fern-serpent and stag at its two ends), lit at dusk; lanterns on the piers.'],
+ ['Autumn · the Harvest Arch','The Market Square’s gate','An arch of wheat sheaves and apples over the market’s way in, two carved figures of the twins holding it up, lanterns strung from it.'],
+ ['Winter · the Twins’ Yule Tree','The Green’s south lawn (where the maypole stood)','A great fir hung with teal and moss ribbons, carved dragon and stag ornaments, rune-lanterns, and the twins’ sigil star on top (the World Tree in a diamond rune); gifts under it; lit at night. From the first real winter.'],
+ ['Bloom · the Spirits’ Lantern Arch','Clock Square','An arch of hundreds of small spirit lanterns over the square, the freed gods’ banners, the clock tower gilded behind it.']];
+const FUND=[['Spring (Gildenmark)','Gravel the four axes 300 · iron posts on the market axis 250 · flower boxes 120 · the barn 200 · the Maypole festival 250','1,120','≈ 21 %'],
+ ['Summer (Fernheim)','The inner ring cobbled 900 · the Relic Hall’s display cases 800 · the boathouse and slipway keel 700 · bunting and signs 400 · Midsummer 600 · windows 600','4,000','≈ 24 %'],
+ ['Autumn (Cragland)','The clock tower’s bell 1,200 · the second mill 900 · the harbour jetties 1,400 · the market cross 900 · the Harvest Fair 800 · the crane 800','6,000','≈ 25 %'],
+ ['Winter (Cinderheim)','The stone wall’s gatehouses 3,000 · setts inside the walls 3,500 · the quay and sail loft 2,500 · the hall enlarged 2,000 · the Twins’ Yule Tree and Yule 1,500 · the trophy hall 1,500','14,000','≈ 24 %'],
+ ['Bloom (after the end)','Grand paving and avenues 6,000 · fountains and statues 5,000 · the lighthouse 3,000 · the gilded clock and Relic Hall 3,000 · the great feast 3,000','20,000','the long sink']];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('q').innerHTML=Q.map(r=>`<tr><td data-l="Quarter"><b>${esc(r[0])}</b></td><td data-l="What">${esc(r[1])}</td><td data-l="Look">${esc(r[2])}</td><td data-l="Square">${esc(r[3])}</td></tr>`).join('');
 document.getElementById('bal').innerHTML=BAL.map(b=>`<div class="bal"><span>${esc(b[0])}</span><span style="position:relative;height:14px"><span class="bar" style="position:absolute;top:0;left:0;width:${b[1]*3}%"></span><span style="position:absolute;top:5px;left:0;width:${b[2]*3}%;height:4px;border-radius:2px;background:var(--soft);opacity:.55"></span></span><span>${b[1]} %</span></div>`).join('');
@@ -152,6 +175,8 @@ document.getElementById('rd').innerHTML=RD.map(r=>`<tr><td data-l="Stage">${r[0]
 document.getElementById('rich').innerHTML=RICH.map(x=>`<li>${esc(x)}</li>`).join('');
 document.getElementById('lt').innerHTML=LT.map(r=>`<tr><td data-l="Place"><b>${esc(r[0])}</b></td><td data-l="Light">${esc(r[1])}</td></tr>`).join('');
 document.getElementById('fs').innerHTML=FS.map(r=>`<tr><td data-l="Season"><b>${esc(r[0])}</b></td><td data-l="Festival">${esc(r[1])}</td><td data-l="Dressing">${esc(r[2])}</td></tr>`).join('');
+document.getElementById('sig').innerHTML=SIG.map(x=>`<div class="card"><h3>${esc(x[0])}</h3><p><b>Where:</b> ${esc(x[1])}</p><p>${esc(x[2])}</p></div>`).join('');
+document.getElementById('fund').innerHTML=FUND.map(r=>`<tr><td data-l="Season"><b>${esc(r[0])}</b></td><td data-l="Projects">${esc(r[1])}</td><td data-l="Slate">${esc(r[2])} g</td><td data-l="Share">${esc(r[3])}</td></tr>`).join('');
 document.getElementById('todo').innerHTML=TODO.map(x=>`<li>${esc(x)}</li>`).join('');
 const fig=document.getElementById('fig'), st=document.getElementById('st'), nb=document.getElementById('night'); let night=false;
 const card=()=>{ const S=ST[st.value-1]; document.getElementById('card').innerHTML=`<div class="stage">Stage ${S.n} · ${esc(S.s)}</div><h3>${esc(S.t)}</h3><ul>${S.add.map(a=>Array.isArray(a)?`<li class="new">${esc(a[0])}</li>`:`<li>${esc(a)}</li>`).join('')}</ul><p><b>At night:</b> ${esc(S.light)}</p><p class="pick">New this round in red.</p>`; };
@@ -169,7 +194,7 @@ const draw=()=>{ const W=fig.clientWidth, H=fig.clientHeight, c=W/2, k=Math.min(
   g+=B(0,-17,7,4,'#cbbfa8','Great Hall',1)+B(-8,-21,4,3,'#cbbfa8','',2)+B(8,-21,4,3,'#cbbfa8','',2)+B(0,-12,2.6,2.6,'#e5d9be','Clock tower',3,true);
   g+=B(17,-4,4,3,'#e3c98a','',1)+B(17,4,4,3,'#e3c98a','',1)+B(23,0,5,4,'#e8c25a','Relic Hall',2,true)+B(22,-8,3,3,'#e3c98a','',3)+B(22,8,3,3,'#e3c98a','',4)+B(12,-8,3,2,'#e3c98a','Market',2);
   g+=B(-17,-4,4,3,'#bdb3a8','Forge',1)+B(-17,5,4,3,'#bdb3a8','',2)+B(-23,-8,4,3,'#bdb3a8','',3)+B(-23,5,3,3,'#bdb3a8','',4);
-  g+=B(-31,-12,3,3,'#efe6d2','Windmill',1,true)+B(-36,-3,3,3,'#efe6d2','',3)+B(30,-24,3,3,'#efe6d2','',5);
+  g+=B(-31,-12,3,3,'#efe6d2','Windmill',3,true)+B(-36,-3,3,3,'#efe6d2','',4)+B(30,-24,3,3,'#efe6d2','',5);
   [[11,15],[16,12],[11,21],[18,18],[24,14],[6,25],[14,27],[24,22]].forEach((h,i)=>{ g+=B(h[0],h[1],3,3,'#ecc0c4',i===0?'Homes':'',i<2?1:i<4?2:i<6?3:4); });
   g+=B(-15,18,4,3,'#a9c2e0','Harbour',1);
   const [px,py]=P(-17,21),[qx,qy]=P(-17-(s>=2?16:8)*.7,21+(s>=2?16:8)*.7); g+=`<line x1="${px}" y1="${py}" x2="${qx}" y2="${qy}" stroke="#7a5a3a" stroke-width="${1.6*k}"/>`;

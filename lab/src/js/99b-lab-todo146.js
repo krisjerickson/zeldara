@@ -5,6 +5,9 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t165_town','⭐ Round 165: the season pieces and funding the town (Village Lab) — pick','Round 165 tab → The season pieces and funding','r165','r165-season',['r165-season','r165-fund']],
+    ['t165_sigil','⭐ The sigil stones — the rules as planned','Round 165 tab → The sigil stones','r165','r165-sigil',['r165-sigil']],
+    ['t165_fixes','Round 165: the clock tower, the Relic Hall, the long pier — check','Round 165 tab → top','r165','r165-fixes',['r165-fixes']],
     ['t164_village','⭐ Round 164: the village plan — pick each part (the deep dive is the Village Lab)','Round 164 tab → The village plan','r164','r164-v_layout',['r164-v_layout','r164-v_growth','r164-v_balance','r164-v_landmarks','r164-v_roads','r164-v_night','r164-v_festivals','r164-v_rich']],
     ['t164_sites','⭐ Every adventure site proposed in one go — layouts, puzzles, sizes','Round 164 tab → Every adventure site','r164','r164-sites',['r164-sites']],
     ['t164_gate','⭐ Four sites before the next realm — pick one of four ways','Round 164 tab → Four sites','r164','r164-gate_key',['r164-gate_key','r164-gate_sigils','r164-gate_chain','r164-gate_lanterns']],

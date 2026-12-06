@@ -49,7 +49,7 @@ if(typeof ZV160!=='undefined'){
     ZD162.buildings(ws).sort(function(a,b){ return a.x-b.x||a.y-b.y; }).forEach(function(p){ var d=ZD162.district(p), DD=ZD162.D[d], o=p.o||{}, dxT=p.x+(o.doorX!==undefined?o.doorX:Math.floor(p.w/2));
       var dx=dxT*TL+TL/2, dy=(p.y+p.h)*TL;
       var did=ZD162.SPECIAL[o.core]||DD.door; [[1.2,6],[-1.2,6],[1.2,TL*0.6],[1.7,6]].some(function(q){ var im=add(did,dx+TL*q[0],dy+q[1],'door',0.38,d,1.1); if(im&&q[0]>0)im.setFlipX(true); return !!im; });      /* round 164 (Kris: "way too big on the buildings … some should be a mirror image to not block the door"): about two thirds the size, set a little further from the door, and turned to face away from it */      /* to the right of the door (or, where something stands there, the nearest free side) */
-      if(n[d]++%DD.every===0)add(DD.posts[n[d]%DD.posts.length],p.x*TL-TL*0.6,dy+TL*0.8,'post',0.95,d); });      /* at the building's street corner */
+      if(n[d]++%((ws.wd.villageStage||1)<=2?1:DD.every)===0)add(DD.posts[n[d]%DD.posts.length],p.x*TL-TL*0.6,dy+TL*0.8,'post',0.95,d); });      /* at the building's street corner */
     for(var k=0;k<8;k++){ var a=k/8*Math.PI*2+Math.PI/8; add(k%2?'lt7_lamps_2':'lt7_lanterns_5',ws.wd.spawnX+Math.cos(a)*340,ws.wd.spawnY+Math.sin(a)*310+40,'post',k%2?0.95:0.75,'civic'); }      /* the Green: the old heart — carved wood and stone */
     var S=['lt7_lamps_4','lt7_lamps_5'];
     [[[-3,-36],[3,-36]],[[-3,35],[3,35]],[[-36,-2],[-36,4]],[[35,-2],[35,4]]].forEach(function(G,gi){ G.forEach(function(p,j){ add(S[(gi+j)%2],(ox+p[0])*TL+TL/2,(oy+p[1])*TL+TL,'post',0.95,'gate'); }); });

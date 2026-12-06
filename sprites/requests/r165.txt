@@ -1,0 +1,11 @@
+sc_vb165_clock
+sc_sg165_stones_1
+sc_sg165_stones_2
+sc_sg165_stones_3
+sc_sg165_stones_4
+sc_sg165_door
+sc_ss165_maypole
+sc_ss165_firewship
+sc_ss165_harvestarch
+sc_ss165_yuletree
+sc_ss165_lanternarch

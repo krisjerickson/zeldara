@@ -19,7 +19,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
 var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
-  mills:[1,1,2,2,3],      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:35 };
+  mills:[0,0,1,2,3],      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
   house:{style:'round',roof:'#b8964a'}, forge:{style:'stone',roof:'#4a5060',roofPat:'slate',sign:'#6a6a70',smoke:true},
@@ -62,7 +62,7 @@ function villagePlan(stage,ok,water){
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
-    H.pier1=pierFrom(A.x,A.y,16);      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
+    H.pier1=pierFrom(A.x,A.y,26);      /* round 165 (Kris: "the overall dock needs to be longer to support the end game situation with multiple jetties"): up to 26 boards (was 16), laid out by stage below */      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
     VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
@@ -94,6 +94,9 @@ function villagePlan(stage,ok,water){
     H.crane=landNear(2,2,3,16,function(x,y,d){ var n=wn(x,y,2,2); return n<2?1e9:d-n*0.3; });
     VR_EXTRA._H=H; H.pier3=null; shore.filter(function(q){ var d=Math.hypot(q.x-A.x,q.y-A.y); return d>=12&&d<=17; }).sort(function(a,b){ return b.a-a.a; }).some(function(q){ var pr=pierFrom(q.x,q.y,9,true); if(pr.cells.length>=8){ H.pier3=pr; return true; } return false; }); if(H.pier3)H.pier3.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
   })();
+  /* round 165 (Kris ✓ the village plan's landmarks): the clock tower on the north axis by the Green (stage 3) and Zola and Zoldor's Relic Hall at the head of
+     the market, east (stage 2) — their lots kept free from the start */
+  var LM165={}; [['clock',3,3,3,-15],['relic',4,3,15,-8]].forEach(function(L){ var best=null; for(var r=0;r<8&&!best;r++)for(var j=-r;j<=r&&!best;j++)for(var i=-r;i<=r;i++){ var x=L[3]+i, y=L[4]+j; if(free(x,y,L[1],L[2]+1)){ best=[x,y]; break; } } if(best){ mark(best[0],best[1],L[1],L[2]+1,1,2); LM165[L[0]]=best; } }); VR_EXTRA._lm165=LM165;
   var streets=[   // [x0,y0,x1,y1,width,kind,fromStage]
     [1,-9,1,-40,2,'vstreet',1],[-1.5,9,-1.5,40,2.5,'vstreet',1],[9,2,40,2,2,'vstreet',1],[-9,2,-40,2,2,'vstreet',1]];
   [45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; streets.push([Math.cos(r)*9.5,Math.sin(r)*9.5,Math.cos(r)*26,Math.sin(r)*26,2,'vlane',3]); });
@@ -200,10 +203,12 @@ function villagePlan(stage,ok,water){
     towers.forEach(function(q){ P('tower',q[0],q[1],2,2,{flag:st>=5?'#6fe3f5':'#c84a3a'},true); });
   } else { // before the wall: dry-stone walls round the sheep pen (runestone)
     P('fence',22,8,7,1,{kind:'stone'},true); for(var sh=0;sh<3;sh++)P('sheep',23+sh*2,10,1,1,{},true); }      /* round 86c (Kris: "you can currently walk through some things that you shouldn't … sheep"): the sheep and their dry-stone wall stop you */
+  if(st>=3&&LM165.clock)P('ship163',LM165.clock[0],LM165.clock[1],3,3,{id:'vb_clocktower',lm:'clock',light:1},true);
+  if(st>=2&&LM165.relic)P('ship163',LM165.relic[0],LM165.relic[1],4,3,{id:'vb_relic_hall',lm:'relic',light:1},true);
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };
-    var p1=H.pier1.cells.slice(0,st>=2?99:8); pc(p1);
+    var p1=H.pier1.cells.slice(0,[8,32,32,42,999][s]); pc(p1);
     if(H.hut)P('vbuild',H.hut[0],H.hut[1],4,4,{style:'wood',roof:'#4f7a44',roofPat:'shingle',sign:'#4a9ad0',doorX:2,chimney:true,smoke:true,nl:1,pid:'vb_fishing_hut'},true);
     if(H.hut){ P('vdress',H.hut[0]+4,H.hut[1]+3,1,1,{id:'vp_fish_rack'},true); P('vdress',H.hut[0]-1,H.hut[1]+3,1,1,{id:'vp_nets'},false); }
     if(st>=2){ pc(H.walk); if(H.boathouse){ P('boathouse',H.boathouse[0],H.boathouse[1],4,3,{},true); P('vdress',H.boathouse[0]+4,H.boathouse[1]+2,1,1,{id:'hb_cargo'},true); } }

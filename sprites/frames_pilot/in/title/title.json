@@ -468,6 +468,24 @@
   "track": true
  },
  {
+  "id": "title_goose_flap",
+  "who": "goose",
+  "move": "flap",
+  "words": "The greylag goose flies in place: one strong, steady wingbeat repeating smoothly \u2014 wings up high, sweeping down below the body, and up again \u2014 its neck stretched forward. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "blue",
+  "keypic": "title_goose_key.png",
+  "track": false
+ },
+ {
+  "id": "title_crane_flap",
+  "who": "crane",
+  "move": "flap",
+  "words": "The common crane flies in place: one slow, deep wingbeat repeating smoothly \u2014 wings up, sweeping down, and up again \u2014 neck stretched forward, legs trailing straight behind. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "title_crane_key.png",
+  "track": false
+ },
+ {
   "id": "title_bird_flap",
   "who": "bird",
   "move": "flap",

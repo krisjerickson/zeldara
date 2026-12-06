@@ -35,7 +35,7 @@ for k, d in [('vt_gravel', 'packed gravel with a few flat stones, timber-edged')
     sheet('sc_vt164_' + k[3:], 'tex', 'Road surface: ' + d + ' (a ground texture, made to repeat).', [(k, 'Road — ' + d, 'A seamless top-down ground texture of ' + d + ', even light, the game\'s painted storybook style, no objects, no text.', 1024, 1024)], 1, 1, (), kind='tex')
 # the title's birds (Kris: "a different bird … like a goose … migratory birds that fly in a v shape … in scandinavia … propose 2 different types")
 for k, d in [('goose', 'a greylag goose (grey-brown body, pale grey forewings, orange bill and pink legs, white under the tail)'), ('crane', 'a common crane (slate-grey body, long black-and-white neck with a small red crown, a bushy tail of drooping feathers, long dark legs trailing)')]:
-    sheet('sc_tl164_' + k, 'title', 'The title\'s V of migrating birds: ' + d + ', in flight.',
+    sheet('sc_tl164_' + k, 'title164', 'The title\'s V of migrating birds: ' + d + ', in flight.',
           [('tl_' + k + '_up', d + ' — wings up', 'One ' + d + ' flying to the right, seen from the side and a little below, wings raised high.' + ST, 340, 300),
            ('tl_' + k + '_down', d + ' — wings down', 'The same bird, wings swept fully down below the body.' + ST, 340, 300)], 2, 1, ('sc_tl157_birds',))
 open(os.path.join(R, 'src', 'js', '07zt62-art-r164.js'), 'w', encoding='utf-8').write('// 07zt62-art-r164.js — round 164 (made by tools/world/r164_art.py).\n(function(){ if(typeof ZSCN==="undefined")return; ZSCN.WAVES[164]=ZSCN.WAVES[164]||"Round 164"; ZSCN.SHEETS=ZSCN.SHEETS.concat(' + json.dumps(S, ensure_ascii=False) + '); })();\n')
