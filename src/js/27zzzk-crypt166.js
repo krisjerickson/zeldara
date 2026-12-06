@@ -42,11 +42,14 @@ class CryptRoomScene extends Phaser.Scene{
     document.getElementById('hud').style.display='';
     if(!ps.cryptIn){ ps.cryptIn=1; this.time.delayedCall(500,function(){ try{ var O=typeof ZTWIN!=='undefined'?ZTWIN.other(ps):{name:'Zola',ch:'hero_f'}; if(typeof ZDLG!=='undefined')ZDLG.say(O.name,'Every guardian we beat waits down here as an echo. Walk up to one and it will wake — if you want it to.',{id:O.ch}); }catch(e){} }); } }
   _alcoves(){ var self=this, ws=this.worldScene, ps=ws.playerState, Z=typeof _scn==='function'?_scn():null, K=ZCRYPT.order(ws), beaten=ps.bossSites||{}, M=ps.medals||{}; this._al=[];
-    ZCRYPT.AL.forEach(function(p,i){ var k=K[i], has=!!(k&&beaten[k]); var o={x:p[0],y:p[1],k:k,has:has}; self._al.push(o);
+    var AL=ZCRYPT.als?ZCRYPT.als(ps):ZCRYPT.AL;      /* round 167: each stage's painting has its own windows (ZCRYPT.ALS: x, sill, figure size) */
+    AL.forEach(function(p,i){ var k=K[i], has=!!(k&&beaten[k]); var o={x:p[0],y:p[1],k:k,has:has,box:p[2]||104}; if(p[3])o.sx=p[3][0],o.sy=p[3][1]; self._al.push(o);
       /* the chamber's painting has its eight alcoves: a guardian's stands in its own; an empty one is left dark */
-      if(!has){ var dk=self.add.ellipse(p[0],p[1]-10,64,90,0x000000,0.35).setDepth(p[1]); }
+      if(!has){ var dk=self.add.ellipse(p[0],p[1]+14-(p[2]||104)*0.45,(p[2]||104)*0.62,(p[2]||104)*0.9,0x000000,0.35).setDepth(p[1]); }
       if(has){ var s=((ws.wd&&ws.wd.sites)||[]).filter(function(x){ return x.id===k; })[0], u=s&&typeof ZSS152!=='undefined'?ZSS152.pic(ws,s):null;
-        if(u){ var tk='cr166_e_'+k, put=function(){ var im=self.add.image(p[0],p[1]+14,tk).setOrigin(0.5,1).setDepth(p[1]+2); var sc=64/Math.max(im.width,im.height); im.setScale(sc); im.setAlpha(0.95); o.im=im; };      /* greyed to stone on a canvas of its own */
+        /* round 167 (Kris: "it should be the boss, not the site that shows in each window"): the guardian itself, greyed to stone; the site's picture only while its figure is not in */
+        if(typeof ZCRYPT.boss==='function')ZCRYPT.boss(self,o,p,beaten[k],u);
+        else if(u){ var tk='cr166_e_'+k, put=function(){ var im=self.add.image(p[0],p[1]+14,tk).setOrigin(0.5,1).setDepth(p[1]+2); var sc=64/Math.max(im.width,im.height); im.setScale(sc); im.setAlpha(0.95); o.im=im; };      /* greyed to stone on a canvas of its own */
           if(self.textures.exists(tk))put(); else { var img=new Image(); img.onload=function(){ try{ if(!self.sys||!self.sys.isActive())return; if(!self.textures.exists(tk)){ var cv=document.createElement('canvas'); cv.width=img.width; cv.height=img.height; var gx=cv.getContext('2d'); gx.filter='grayscale(1) brightness(0.95) contrast(1.1)'; gx.drawImage(img,0,0); self.textures.addCanvas(tk,cv); } put(); }catch(e){} }; img.src=u; } }
         var md=M[k]||0; if(md&&Z){ var pid=['','crypt_plaque_bronze','crypt_plaque_silver','crypt_plaque_gold'][md]; if(Z.has(pid)){ var pl=Z.image(self,pid,p[0],p[1]+48,1,p[1]+3,{shadow:false}); if(pl){ var k2=34/(pl._zw||pl.displayWidth); pl.setScale(pl.scaleX*k2); } } }
         domText(self,p[0],p[1]+64,beaten[k],{fontSize:'10px',color:'#cfe6ee',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3}).setOrigin(0.5,0).setDepth(9200); } }); }
@@ -56,7 +59,7 @@ class CryptRoomScene extends Phaser.Scene{
   update(_,ms){ if(typeof ZDLG!=='undefined'&&ZDLG.open)return; var dt=Math.min(0.05,ms/1000), k=this.keys, spd=190, vx=0, vy=0; if(k.LEFT.isDown||k.A.isDown)vx=-spd; if(k.RIGHT.isDown||k.D.isDown)vx=spd; if(k.UP.isDown||k.W.isDown)vy=-spd; if(k.DOWN.isDown||k.S.isDown)vy=spd; if(vx&&vy){ vx*=.707; vy*=.707; }
     var nx=this.bx+vx*dt, ny=this.by+vy*dt; if(ZCRYPT.floor(nx,this.by))this.bx=nx; if(ZCRYPT.floor(this.bx,ny))this.by=ny;
     this.bCont.setPosition(this.bx,this.by).setDepth(this.by); if(this.bWalkSt){ this.bWalkSt.dir=_heroDirFromVel(vx,vy,this.bWalkSt.dir); _heroAnimate(this,this.bSprite,this.bWalkSt,vx,vy,dt,0,0); }
-    var self=this, near=null, nd=1e9; this._al.forEach(function(a){ var d=Math.hypot(a.x-self.bx,(a.y+70)-self.by); if(d<95&&d<nd){ nd=d; near=a; } });
+    var self=this, near=null, nd=1e9; this._al.forEach(function(a){ var d=Math.hypot((a.sx!==undefined?a.sx:a.x)-self.bx,(a.sy!==undefined?a.sy:a.y+70)-self.by); if(d<95&&d<nd){ nd=d; near=a; } });
     var well=Math.hypot(ZCRYPT.WELL[0]-this.bx,ZCRYPT.WELL[1]+20-this.by)<90, txt='';
     if(near)txt=near.has?'[Tab] Wake the echo of '+this.worldScene.playerState.bossSites[near.k]:'An empty alcove — a guardian not yet beaten';
     else if(well)txt='[Tab] The rune well: every echo, best times, a friend\'s challenge';

@@ -60,7 +60,7 @@ function villagePlan(stage,ok,water){
     // harbour boards out of reach). Every diagonal step now gets a board beside it, so each walk is joined edge to edge.
     var join=function(prev,c,out,bad){ if(prev&&Math.abs(c[0]-prev[0])===1&&Math.abs(c[1]-prev[1])===1){ var a=[c[0],prev[1]], b=[prev[0],c[1]]; out.push(isW(a[0],a[1])&&!(bad&&bad(a[0],a[1]))?a:b); } };      // round 52: never the board under a house
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
-        if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
+        if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv,s:[sx0,sy0]}; };
     H={anchor:A,dir:[ux,uy]};
     H.pier1=pierFrom(A.x,A.y,26);      /* round 165 (Kris: "the overall dock needs to be longer to support the end game situation with multiple jetties"): up to 26 boards (was 16), laid out by stage below */      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
     VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 166: the quay (the summer fire ship stands on the shore by it) */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
@@ -208,12 +208,12 @@ function villagePlan(stage,ok,water){
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };
-    var p1=H.pier1.cells.slice(0,[8,32,32,42,999][s]); pc(p1);
+    var p1=H.pier1.cells.slice(0,[8,32,32,42,999][s]); pc(p1); VR_EXTRA.pier2=null; VR_EXTRA.pierCells=p1.map(function(c){ return [c[0],c[1]]; }); VR_EXTRA.pierDir1=H.pier1.dir;      /* round 167: the painted pier pieces are laid along these */
     if(H.hut)P('vbuild',H.hut[0],H.hut[1],4,4,{style:'wood',roof:'#4f7a44',roofPat:'shingle',sign:'#4a9ad0',doorX:2,chimney:true,smoke:true,nl:1,pid:'vb_fishing_hut'},true);
     if(H.hut){ P('vdress',H.hut[0]+4,H.hut[1]+3,1,1,{id:'vp_fish_rack'},true); P('vdress',H.hut[0]-1,H.hut[1]+3,1,1,{id:'vp_nets'},false); }
     if(st>=2){ pc(H.walk); if(H.boathouse){ P('boathouse',H.boathouse[0],H.boathouse[1],4,3,{},true); P('vdress',H.boathouse[0]+4,H.boathouse[1]+2,1,1,{id:'hb_cargo'},true); } }
     if(st>=3){ if(H.stilt){ pc(H.stiltWalk); P('stilthouse',H.stilt[0],H.stilt[1],4,3,{roof:'#3f6a3a'},true); plan.landmarks.push({x:H.stilt[0],y:H.stilt[1],w:4,h:3,text:'The Lake House — built on stilts over Mirror Lake. Fishers swear the lake glows beneath it on quiet nights.'}); }
-      if(H.pier2)pc(H.pier2.cells); }
+      if(H.pier2){ pc(H.pier2.cells); VR_EXTRA.pier2={c:H.pier2.cells.map(function(c){ return [c[0],c[1]]; }),d:H.pier2.dir,s:H.pier2.s}; } }
     if(st>=4)H.quay.forEach(function(c){ setK(c[0],c[1],'vquay'); });
     // round 144 (Kris: "the notch needs to not be covered by anything. currently i can't see it"): the lighthouse no longer stands on the pier's end — it
     // stands in the water beside the pier, a third of the way out; no lantern, boat or board-side prop within three boards of the end
@@ -244,7 +244,7 @@ function villagePlan(stage,ok,water){
         [nvp,[-nvp[0],-nvp[1]]].some(function(n){ if(fingers.some(function(f){ return f.n[0]===n[0]&&f.n[1]===n[1]&&Math.hypot(f.base[0]-fcB[0],f.base[1]-fcB[1])<4.2; }))return false; var fc=[], prev=fcB, ok=true; for(var k=1;k<=4&&ok;k++){ var x=Math.round(fcB[0]+n[0]*(k+0.6)), y=Math.round(fcB[1]+n[1]*(k+0.6)); if(!WA(x,y)||tkc(x,y)){ ok=false; break; }
             if(Math.abs(x-prev[0])===1&&Math.abs(y-prev[1])===1){ if(!WA(x,prev[1]))ok=false; else fc.push([x,prev[1]]); } fc.push([x,y]); prev=[x,y]; }
           if(!ok||fc.length<4)return false; fingers.push({cells:fc,n:n,base:fcB}); fc.forEach(function(q){ tk[q[0]+','+q[1]]=1; }); return true; }); } }
-    fingers.forEach(function(f){ pc(f.cells); });
+    fingers.forEach(function(f){ pc(f.cells); }); VR_EXTRA.fingerSet=fingers.map(function(f){ return {c:f.cells.map(function(q){ return [q[0],q[1]]; }),n:f.n}; });
     var boxOk=function(x,y,bw,bh){ for(var j=-bh+2;j<=0;j++)for(var i2=0;i2<bw;i2++){ if(!WA(x+i2,y+j)||tkc(x+i2,y+j))return false; } return true; };
     var take=function(x,y,bw,bh){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; };
     FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false;

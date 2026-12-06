@@ -252,7 +252,7 @@ def pack(J):
             index['items'][it['id']] = [name, cur['x'], cur['y'], w, h, round(it['ax'], 1), round(it['ay'], 1), round(it['k'], 4)]
             cur['x'] += w + PAD; cur['rowh'] = max(cur['rowh'], h); cur['used'] = max(cur['used'], cur['y'] + h + PAD)
         for i, pg in enumerate(pages):
-            name = '%s-%d' % (fam, i); pg['im'].crop((0, 0, PAGE, min(PAGE, pg['used']))).save(os.path.join(ASSETS, name + '.webp'), quality=88, method=4); index['pages'].append(name)
+            name = '%s-%d' % (fam, i); pg['im'].crop((0, 0, PAGE, min(PAGE, pg['used']))).save(os.path.join(ASSETS, name + '.webp'), quality=84, method=4); index['pages'].append(name)      # round 167 (l_small ✓): new pages at q84 (was 88), about 10 % smaller; existing pages are not re-saved
     json.dump(index, open(os.path.join(ASSETS, 'index.json'), 'w'))
     return index
 

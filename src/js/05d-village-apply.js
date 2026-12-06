@@ -32,7 +32,10 @@ function villageApply(wd,stage){
     if(!okCls(wd.cls[k]))return; wd.kind[k]=vg; wd.tiles[y][x]=T.VILLAGE_FLOOR; });
   Object.keys(plan.kinds).forEach(function(key){ var q=key.split(','), dx=+q[0], dy=+q[1]; if(Math.hypot(dx+0.5,dy+0.5)>plan.disk+0.5||coreSet[key])return; var x=cx+dx, y=cy+dy, k=y*W+x; if(!okCls(wd.cls[k]))return;
     var kid=plan.kinds[key]; if(kid==='vpier')return; var K=kid==='vgrass'?WSK.vgrass:(VR_KINDS[kid]||WSK.vgrass); wd.kind[k]=G(K); if(kid==='vstreet'||kid==='vlane'||kid==='vpave')wd.tiles[y][x]=T.PATH; });
-  (plan.walk||[]).forEach(function(q){ var x=cx+q[0], y=cy+q[1]; if(Math.hypot(q[0]+0.5,q[1]+0.5)>RM)return; wd.tiles[y][x]=T.BRIDGE; wd.kind[y*W+x]=G(VR_KINDS.vpier); });
+  /* round 167 (Kris: "the painted image for the dock"): where the painted pier is laid (27zzzm ZR167.pier), the ground under its boards stays the water it was,
+     so only the painted pier shows; still walkable (BRIDGE). Without the painting the boards are painted in the ground as before. */
+  var pp=typeof ZR167!=='undefined'&&ZR167.on&&typeof ZScn!=='undefined'&&!ZScn.off&&ZScn.has&&ZScn.has('hb3_pier_mid')&&typeof VR_EXTRA!=='undefined'?ZR167.cellSet(VR_EXTRA):null;
+  (plan.walk||[]).forEach(function(q){ var x=cx+q[0], y=cy+q[1]; if(Math.hypot(q[0]+0.5,q[1]+0.5)>RM)return; wd.tiles[y][x]=T.BRIDGE; var b=pp&&pp[q[0]+','+q[1]]&&baseT[q[0]+','+q[1]]; wd.kind[y*W+x]=b?b[3]:G(VR_KINDS.vpier); });
   plan.solid.forEach(function(q){ if(coreSet[q[0]+','+q[1]])return; var x=cx+q[0], y=cy+q[1]; if(Math.hypot(q[0]+0.5,q[1]+0.5)>RM)return; wd.tiles[y][x]=T.PROP; });
   // props, landmarks, ley lines
   wd.props=wd.props.filter(function(p){ return !p.vill; });

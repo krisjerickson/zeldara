@@ -5,6 +5,8 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t167_props','⭐ Round 167: re-save the pages? the road pieces, the town at size B with funding','Round 167 tab → This round\'s proposals','r167','r167-roads',['r167-resave','r167-roads','r167-town']],
+    ['t167_fixes','Round 167: the docks, the crypt\'s guardians, the Yule Tree, the loads — check','Round 167 tab → top','r167','r167-fixes',['r167-fixes','r167-pier','r167-docks','r167-crypt1','r167-yule','r167-loads']],
     ['t166_loads','⭐ Round 166: the load audit — faster still (✓ the proposals)','Round 166 tab → Faster still','r166','r166-l_area',['r166-l_area','r166-l_boss','r166-l_logo','r166-l_site','r166-l_cache','r166-l_small']],
     ['t166_size','⭐ The town\'s size: as planned, a quarter wider, or half again','Round 166 tab → The town\'s size','r166','r166-v_b',['r166-v_a','r166-v_b','r166-v_c']],
     ['t166_sigil','⭐ The sigil stones — the video','Round 166 tab → The sigil stones','r166','r166-sigil',['r166-sigil']],

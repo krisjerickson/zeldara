@@ -22,14 +22,23 @@ var ZScn={
   // round 144 (Kris ✓ L1 "load the paintings when they are needed"): the logo candidates (Lab-only) are never fetched by the game; the pictures
   // only sites, cut-scenes, ceremonies and the end use (LATER) are fetched in the background once the world is up (ZScn.loadLater), and a
   // site's loading screen waits for them; the village and the land (everything else) come first.
-  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|title164|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch)/,
+  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|title164|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch|interior|trophies|glory166|sigil165|roads166)/,      /* round 167 (l_area ✓): the rooms' pictures (interior, trophies, the Hall's altar, the sigil stones, the road trial) come in the background too */
+  KEEP:['hero_portrait_m','hero_portrait_f'],      /* their pages come at boot all the same (the profile picker and the pack show them) */
+  SITEX:/^(end162|title164|village160|spirit158|spirit40_|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|furnish|bifrost|fa_|notch|interior|trophies|glory166|sigil165|roads166)/,      /* background pages a site does not wait for (l_site) */
+
   _later:[], doneLater:false,
-  loadLater:function(){ if(ZScn._lStarted)return; ZScn._lStarted=true; var L=ZScn._later; ZScn._later=[]; var n=L.length; if(!n){ ZScn.doneLater=true; return; }
-    var i=0, go=function(){ if(i>=L.length)return; var e=L[i++], im=new Image(); im.onload=function(){ ZScn.img[e[1]]=im; if(--n<=0)ZScn.doneLater=true; go(); }; im.onerror=function(){ if(--n<=0)ZScn.doneLater=true; go(); }; im.src=e[2]; };
+  /* round 167 (l_site ✓): the background pages are a queue (_lq) a place can move its own pages to the front of (promote); inLater(re) says whether
+     every background page matching re is in (fetched or failed) */
+  _lq:null, _lgot:{},
+  promote:function(re){ if(!ZScn._started||ZScn.off)return; if(!ZScn._lStarted)ZScn.loadLater(); var Q=ZScn._lq; if(!Q||!Q.length)return; var t=typeof re==='function'?re:function(p){ return re.test(p); }, a=[], b=[]; Q.forEach(function(e){ (t(e[1])?a:b).push(e); }); ZScn._lq=a.concat(b); },
+  inLater:function(re){ if(ZScn.doneLater||ZScn.off)return true; var M=ZScn.META, P=(M&&M.pages)||[], t=typeof re==='function'?re:function(p){ return re.test(p); }; for(var i=0;i<P.length;i++){ var p=P[i]; if(t(p)&&ZScn.LATER.test(p)&&!ZScn._keep[p]&&!ZScn._lgot[p]&&!/^seas_/.test(p))return false; } return true; },
+  _keep:{},
+  loadLater:function(){ if(ZScn._lStarted)return; ZScn._lStarted=true; var L=ZScn._lq=ZScn._later.slice(); ZScn._later=[]; var n=L.length; if(!n){ ZScn.doneLater=true; return; }
+    var go=function(){ var e=ZScn._lq.shift(); if(!e)return; var im=new Image(), fin=function(){ ZScn._lgot[e[1]]=1; if(--n<=0)ZScn.doneLater=true; go(); }; im.onload=function(){ ZScn.img[e[1]]=im; fin(); }; im.onerror=fin; im.src=e[2]; };
     go(); go(); go(); },      /* three at a time, so the world's own fetches keep the line */
   load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[];
-    var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
-    (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if(ZScn.LATER.test(p)){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
+    var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; }); (ZScn.KEEP||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)ZScn._keep[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
+    (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if(ZScn.LATER.test(p)&&!ZScn._keep[p]){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
     /* round 166 (the load audit): the title's own pages come alone first, so the painted title shows within a second or two and the old
        title never has to stand in; then the rest, six at a time, the ground textures first. Before, all 190 started at once and the title

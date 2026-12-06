@@ -14,6 +14,7 @@
 //                             They share one global scope exactly as the old single file did.
 //   assets/manifest.json      hero sprite arrays -> generated as src/js/01-sprite-data.js
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -247,6 +248,19 @@ try {
   const copyAsset = k => { const from = D('assets', k); if (!fs.existsSync(from)) return; const to = D('dist', 'play', 'assets', k); fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (SKIP[k] && SKIP[k](e.name)) continue; if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name)); else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name)); } };
   ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title'].forEach(copyAsset);   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
+  // round 167 (l_cache ✓): the hosted game keeps its pictures between visits — a service worker answers /play/assets/ from the browser's
+  // cache first. Its cache is named for the assets' version (every file's name, size and first and last 64 KB), so a new build's files
+  // are fetched fresh and the old cache is dropped. Sounds and clips (fetched in ranges) are left to the browser.
+  { const h = crypto.createHash('sha1'), walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) { const f = path.join(d, e.name); if (e.isDirectory()) { walk(f); continue; }
+        const st = fs.statSync(f), fd = fs.openSync(f, 'r'), n = Math.min(65536, st.size), b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, 0); h.update(e.name + ':' + st.size); h.update(b); if (st.size > n) { fs.readSync(fd, b, 0, n, st.size - n); h.update(b); } fs.closeSync(fd); } };
+    walk(D('dist', 'play', 'assets')); const V = 'zeldara-' + h.digest('hex').slice(0, 12);
+    fs.writeFileSync(D('dist', 'play', 'sw.js'), `const V=${JSON.stringify(V)};
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('zeldara-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/play/assets/')||r.headers.has('range')||!/\.(webp|png|jpg|jpeg|json)$/i.test(u.pathname))return;
+  e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(n=>{ if(n.status===200)c.put(r,n.clone()).catch(()=>{}); return n; }))).catch(()=>fetch(r))); });
+`);
+    console.log('✓ dist/play/sw.js — assets version ' + V); }
   if (fs.existsSync(D('lab/index.html'))) fs.copyFileSync(D('lab/index.html'), D('dist', 'lab', 'index.html'));
   if (fs.existsSync(D('lab/preview'))) copyDir(D('lab/preview'), D('dist', 'lab', 'preview'));
   // the home page (Next.js, site/): it paints the brand with the game's own brand code
