@@ -5,6 +5,8 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t168_sites','⭐ Round 168: the sites and the whole road to the end — today, the recommendations, remade','Round 168 tab → Map 1','r168','r168-s_armor',['r168-s_armor','r168-s_gold','r168-s_sky','r168-s_castle','r168-s_heart','r168-s_runa','r168-s_end']],
+    ['t168_first','⭐ Round 168: the first ten minutes and every place — the recommendations','Round 168 tab → Map 2','r168','r168-f_wolf',['r168-f_wolf','r168-f_errands','r168-f_twin','r168-f_goal','r168-f_pia','r168-f_stable','r168-f_places','r168-f_hallvard']],
     ['t167_props','⭐ Round 167: re-save the pages? the road pieces, the town at size B with funding','Round 167 tab → This round\'s proposals','r167','r167-roads',['r167-resave','r167-roads','r167-town']],
     ['t167_fixes','Round 167: the docks, the crypt\'s guardians, the Yule Tree, the loads — check','Round 167 tab → top','r167','r167-fixes',['r167-fixes','r167-pier','r167-docks','r167-crypt1','r167-yule','r167-loads']],
     ['t166_loads','⭐ Round 166: the load audit — faster still (✓ the proposals)','Round 166 tab → Faster still','r166','r166-l_area',['r166-l_area','r166-l_boss','r166-l_logo','r166-l_site','r166-l_cache','r166-l_small']],

@@ -1,0 +1,19 @@
+flowchart TB
+  classDef les fill:#10303a,stroke:#6fe3f5,color:#dffaff
+  classDef gold fill:#3a2a10,stroke:#f0b44c,color:#ffe9a8
+  classDef place fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef gap fill:#3a1418,stroke:#e8808a,color:#ffd8dc,stroke-dasharray:5 3
+  N["0:00 New game<br/>name · twin · difficulty"] --> O["0:00 Opening<br/>(skippable)"]
+  O --> H["Home<br/>leaving it: MAP lesson"]:::les
+  H --> OS["≈1:30 Oswin on the Green<br/>MOVE lesson · walk 3 · swing 3"]:::les
+  OS --> G["≈3:00 Guild (walked there)<br/>GUILD lesson · journal<br/>2 quests: camp 50 g, net 50 g"]:::place
+  G --> RU["≈3:45 Elder Runa · Runestone<br/>WAYSTONE lesson"]:::les
+  RU --> WF["≈4:30 Wolf at the sheep pen<br/>roll · SHIELD lesson · shield<br/>(cannot lose)"]:::les
+  WF --> FR["≈6:00 Free"]
+  FR --> CA["Camp: guards → chest 50 g<br/>CAMP lesson"]:::gold
+  FR --> NE["Nell's net past 2 skeletons<br/>50 g"]:::gold
+  FR --> SH["Shop: iron sword 40 g<br/>SHOP lesson"]:::gold
+  CA --> Q1["First quest done<br/>→ twin: the Hall of Deeds"]:::place
+  NE --> Q1
+  FR -. only if you wander .-> X["Tavern · armory · forge · jeweler<br/>apothecary · clothing · merchant<br/>stables · library · Pia's meadow"]:::gap
+  Q1 --> SITE["First adventure site<br/>SITES lesson (still the OLD rule)"]:::gap

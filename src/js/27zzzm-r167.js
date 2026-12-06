@@ -121,3 +121,15 @@ ZR167.veil=function(on){ var d=document.getElementById('zr167v'); if(!on){ if(d)
 (function(){ if(typeof Tome==='undefined'||!Tome.entry)return; var e0=Tome.entry;
   Tome.entry=function(cat,id){ var r=e0.apply(this,arguments); try{ if(cat==='place'&&id==='pl_crypt'&&r&&typeof r==='object'){ var ps=(Tome.ps&&Tome.ps())||{}, B=ps.bossSites||{}, ks=Object.keys(B);
         r=Object.assign({},r); r.lines=(r.lines||[]).concat([['In its windows',ks.length?ks.length+' of 8 guardians, greyed to stone: '+ks.map(function(k){ return String(B[k]).split(',')[0]; }).join(', '):'none yet — each guardian you beat takes a window']]); } }catch(e){} return r; }; })();
+
+// ── 8 · round 168 (Kris: "let's make sure that only the main dungeon is required to get the mount for the area") ────────────────────
+// The mount was already the boss dungeon's own prize (BOSS_REWARDS s{r}_dungeon, no other gate: ZS147 opens the dungeon, the sigil
+// gate is the tower's only). Two places still said otherwise or said nothing:
+//  · the first-site lesson still told the old rule ("the boss tower and boss dungeon stay sealed until its three treasure sites are
+//    cleared") — now the sigil rule, and that the dungeon is open from the start and gives the mount;
+//  · the Saga's quarter-1 step did not name the mount — now it does ("… — it wins the alligator, for Fernheim's water").
+(function(){ if(typeof ZLES==='undefined'||!ZLES.L)return; ZLES.L.forEach(function(l){ if(l[0]==='sites'){ l[1]='Adventure sites, the sigil stone and the mount';
+    l[5]='Each realm\'s boss dungeon is open from the start, and beating its guardian wins the realm\'s mount at once — nothing else needed. Its tower stays shut until you hold the four quarters of the realm\'s sigil stone: the dungeon, a mage tower, one side site and the familiar isle. Your journal lists them.'; } }); })();
+(function(){ if(typeof ZSIG==='undefined'||typeof ZJOUR==='undefined'||!ZJOUR.steps)return; var s0=ZJOUR.steps;
+  ZJOUR.steps=function(ws){ var L=s0.apply(this,arguments); try{ L.forEach(function(s){ var m=/^sig(\d)_1$/.exec(s.id||''); if(!m||/wins the/.test(s.t))return; var r=+m[1], rw=typeof BOSS_REWARDS!=='undefined'&&BOSS_REWARDS['s'+r+'_dungeon'], mt=rw&&rw.mount&&typeof MOUNTS!=='undefined'&&MOUNTS[rw.mount];
+      var nx=['','Fernheim\'s water and marsh','Cragland\'s boulders','Cinderheim\'s lava crust','every realm\'s ground'][r]; if(mt)s.t+=' — it wins the '+mt.n.toLowerCase()+', for '+nx; }); }catch(e){} return L; }; })();

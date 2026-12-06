@@ -1,0 +1,34 @@
+flowchart TB
+  classDef gate fill:#3a2a10,stroke:#f0b44c,color:#ffe9a8
+  classDef rew fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef new fill:#10303a,stroke:#6fe3f5,color:#dffaff
+  classDef opt fill:#1a2240,stroke:#6b7496,color:#c8cce0,stroke-dasharray:4 3
+  classDef end1 fill:#2a1638,stroke:#c8b8ff,color:#f0e8ff
+  START([Village · Gildenmark open · cap 5]) --> A
+  subgraph R["Each realm r = 1…4 — one loop, every site with its own reward"]
+    direction TB
+    A["Arrive: the realm's waystone<br/>Runa's card: the 4 quarters + where"]:::new
+    D["★ Boss dungeon — needs nothing<br/>MOUNT for the next realm's ground<br/>+ soul gem · quarter 1 · gold ×1.5"]:::rew
+    M["Mage towers (4) · a spell each<br/>first = quarter 2 · gold ×0.75"]:::rew
+    S["Side sites (3) · one ARMOR piece each<br/>3 = the realm's set bonus<br/>one = quarter 3"]:::new
+    I["Familiar isle · familiar + metal<br/>quarter 4 · first fairy waits at home"]:::rew
+    C["Castle isles (3) · a skill each<br/>realm 1: one is a Saga step (Mira)"]:::new
+    Q{{"Sigil stone: 4 of 4"}}:::gate
+    T["★ Boss tower · the builder · rings<br/>next realm · cap +5<br/>+ THIS realm's Sky Port opens"]:::new
+    HR["The realm's heart (one Saga step):<br/>6 spirits → lattice · Mira's tray<br/>→ the forge rises → Heartglass"]:::new
+    A --> D --> Q
+    A --> M --> Q
+    A --> S --> Q
+    A --> I --> Q
+    Q --> T --> HR
+    C -.-> HR
+  end
+  T -->|"r < 4"| R
+  HR -->|"4 Heartglass + staff"| MU["Great hearth → Muspelheim · Surtharn<br/>the Lodestar · escape"]
+  MU --> W["Twin · library: Godsbane"] --> N["Pier notch → Bifröst"] --> AS["Asgard · citadel · Solmyrk"]
+  AS --> FH["Feast hall: Odin and Freya free"] --> EN["Rune circle: the spirits go home"]:::end1
+  EN --> AF["Asgard and the forges sink · the celebration"]:::end1
+  AF --> WT["The World Tree rises in Mirror Lake<br/>(all 40 spirits free)"]:::new
+  WT --> BO["Dunn's longboat at the pier<br/>sail to the isle: the gods, your twin, rest"]:::new
+  BO --> SEA["The open sea: lighthouse, whale, wreck<br/>+ New Game+"]:::new
+  T -.->|"16 great quests"| DR["Dragon mount (capstone)"]:::opt

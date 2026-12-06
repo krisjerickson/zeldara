@@ -1,0 +1,44 @@
+flowchart TB
+  classDef gate fill:#3a2a10,stroke:#f0b44c,color:#ffe9a8
+  classDef rew fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef opt fill:#1a2240,stroke:#6b7496,color:#c8cce0,stroke-dasharray:4 3
+  classDef end1 fill:#2a1638,stroke:#c8b8ff,color:#f0e8ff
+  classDef nb fill:#3a1418,stroke:#e8808a,color:#ffd8dc,stroke-dasharray:5 3
+  START([Village · Gildenmark open · level cap 5]) --> D & M & S & I
+  subgraph R["Each realm r = 1…4 — the same loop"]
+    direction TB
+    D["★ Boss dungeon<br/>mount + soul gem + gold<br/>= sigil quarter 1"]:::rew
+    M["Mage towers (4)<br/>a spell each<br/>the first = quarter 2"]:::rew
+    S["Side sites (3)<br/>relic (+3 max HP), gem, gear, gold<br/>one, chosen once = quarter 3"]:::rew
+    I["Familiar isle<br/>familiar, trader's metal<br/>= quarter 4 · first: Glimmerhall"]:::rew
+    Q{{"Sigil stone complete"}}:::gate
+    T["★ Boss tower<br/>free the builder · 2 rings<br/>next realm opens · cap +5"]:::rew
+    C["Castle isles (3)<br/>a skill each<br/>first ever: Mira's workshop"]:::rew
+    B["6 bindstones<br/>soulglass → Sólveig's lattice"]:::rew
+    TR["Mira's hearth tray<br/>metal + soul gem"]:::rew
+    FG["The realm's forge rises<br/>(tower + dungeon down)<br/>lattice + tray → Heartglass"]:::gate
+    FA["Fairies · familiar trials<br/>familiar skills · Fairy King: +1 slot"]:::opt
+    D --> Q
+    M --> Q
+    S --> Q
+    I --> Q
+    Q --> T
+    D --> TR
+    I --> TR
+    C --> TR
+    B --> FG
+    TR --> FG
+    T --> FG
+  end
+  T -->|"realm 1–3: the next realm"| R
+  T -->|realm 4| SKY["4 Sky Ports<br/>a flying mount each · all 4: Sky Eagle"]:::opt
+  FG -->|"4 Heartglass"| H{{"Great hearth:<br/>Sovereign staff (6,000 g)<br/>+ 4 Heartglass"}}:::gate
+  H --> MU["Muspelheim · Surtharn<br/>the Lodestar · the escape"]
+  MU --> W["Your twin in the library:<br/>Godsbane, the Lodestar's word"]
+  W --> N["The notch at the pier's end<br/>→ the Bifröst"]
+  N --> AS["Asgard: the city · the citadel<br/>Solmyrk"]
+  AS --> FH["The feast hall:<br/>free Odin and Freya"]
+  FH --> EN["The rune circle: raise the Lodestar<br/>the spirits go home — the ending"]:::end1
+  EN --> AF["After: Asgard and the forges sink,<br/>no more monsters, the celebration"]:::end1
+  AF --> WT["NOT BUILT · the World Tree rises<br/>Dunn's longboat → the isle → the sea"]:::nb
+  T -.->|all 16 great quests| DR["Dragon mount"]:::opt

@@ -1,0 +1,17 @@
+flowchart TB
+  classDef les fill:#10303a,stroke:#6fe3f5,color:#dffaff
+  classDef gold fill:#3a2a10,stroke:#f0b44c,color:#ffe9a8
+  classDef place fill:#123024,stroke:#7fd89a,color:#d8ffe4
+  classDef new fill:#1d2d50,stroke:#c8b8ff,color:#f0e8ff
+  N["0:00 New game"] --> O["Opening"] --> H["Home: MAP (one card,<br/>after Oswin's line)"]:::les
+  H --> OS["1:30 Oswin: walk · swing"]:::les --> WF["2:30 Wolf at the pen<br/>FIRST FIGHT sooner · shield · roll"]:::les
+  WF --> G["4:00 Guild · journal · goal card<br/>3 errands, each to a building"]:::place
+  G --> RU["5:00 Runa: wake the stone yourself"]:::les
+  RU --> E1["Errand 1 · Shop + Armory<br/>iron sword 40 g → armory keeper:<br/>COMBO + PARRY (2 min)"]:::new
+  RU --> E2["Errand 2 · Camp east road<br/>chest 50 g + a gem → jeweler<br/>sets it free once"]:::new
+  RU --> E3["Errand 3 · Nell's net 50 g<br/>→ the tavern: Rolf's cup (free once)"]:::new
+  E1 & E2 & E3 --> TW["≈11:00 Twin at the LIBRARY<br/>Tome + the Saga · the Hall of Deeds after"]:::place
+  TW --> PI["Pia on the meadow (on the way out)<br/>roll-counter"]:::new
+  PI --> SITE["First site: SITES lesson,<br/>the sigil rule (fixed)"]:::les
+  SITE --> ST["200 g: the stablehand waves<br/>horse · M · mounts card"]:::new
+  ST --> LATER["Later, each place at its moment:<br/>crypt · Glimmerhall · Mira · fairies<br/>Relic Hall · forge · apothecary · sky port"]:::place
