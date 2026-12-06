@@ -63,7 +63,7 @@ function villagePlan(stage,ok,water){
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
     H.pier1=pierFrom(A.x,A.y,26);      /* round 165 (Kris: "the overall dock needs to be longer to support the end game situation with multiple jetties"): up to 26 boards (was 16), laid out by stage below */      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
-    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
+    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 166: the quay (the summer fire ship stands on the shore by it) */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
     H.pier1.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
@@ -96,7 +96,7 @@ function villagePlan(stage,ok,water){
   })();
   /* round 165 (Kris ✓ the village plan's landmarks): the clock tower on the north axis by the Green (stage 3) and Zola and Zoldor's Relic Hall at the head of
      the market, east (stage 2) — their lots kept free from the start */
-  var LM165={}; [['clock',3,3,3,-15],['relic',4,3,15,-8]].forEach(function(L){ var best=null; for(var r=0;r<8&&!best;r++)for(var j=-r;j<=r&&!best;j++)for(var i=-r;i<=r;i++){ var x=L[3]+i, y=L[4]+j; if(free(x,y,L[1],L[2]+1)){ best=[x,y]; break; } } if(best){ mark(best[0],best[1],L[1],L[2]+1,1,2); LM165[L[0]]=best; } }); VR_EXTRA._lm165=LM165;
+  var LM165={}; [['clock',3,3,3,-15],['relic',4,3,-7,7]].forEach(function(L){ var best=null; for(var r=0;r<8&&!best;r++)for(var j=-r;j<=r&&!best;j++)for(var i=-r;i<=r;i++){ var x=L[3]+i, y=L[4]+j; if(free(x,y,L[1],L[2]+1)){ best=[x,y]; break; } } if(best){ mark(best[0],best[1],L[1],L[2]+1,1,2); LM165[L[0]]=best; } }); VR_EXTRA._lm165=LM165;
   var streets=[   // [x0,y0,x1,y1,width,kind,fromStage]
     [1,-9,1,-40,2,'vstreet',1],[-1.5,9,-1.5,40,2.5,'vstreet',1],[9,2,40,2,2,'vstreet',1],[-9,2,-40,2,2,'vstreet',1]];
   [45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; streets.push([Math.cos(r)*9.5,Math.sin(r)*9.5,Math.cos(r)*26,Math.sin(r)*26,2,'vlane',3]); });

@@ -5,6 +5,10 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t166_loads','⭐ Round 166: the load audit — faster still (✓ the proposals)','Round 166 tab → Faster still','r166','r166-l_area',['r166-l_area','r166-l_boss','r166-l_logo','r166-l_site','r166-l_cache','r166-l_small']],
+    ['t166_size','⭐ The town\'s size: as planned, a quarter wider, or half again','Round 166 tab → The town\'s size','r166','r166-v_b',['r166-v_a','r166-v_b','r166-v_c']],
+    ['t166_sigil','⭐ The sigil stones — the video','Round 166 tab → The sigil stones','r166','r166-sigil',['r166-sigil']],
+    ['t166_fixes','Round 166: your asks this round — check','Round 166 tab → top','r166','r166-fixes',['r166-fixes']],
     ['t165_town','⭐ Round 165: the season pieces and funding the town (Village Lab) — pick','Round 165 tab → The season pieces and funding','r165','r165-season',['r165-season','r165-fund']],
     ['t165_sigil','⭐ The sigil stones — the rules as planned','Round 165 tab → The sigil stones','r165','r165-sigil',['r165-sigil']],
     ['t165_fixes','Round 165: the clock tower, the Relic Hall, the long pier — check','Round 165 tab → top','r165','r165-fixes',['r165-fixes']],

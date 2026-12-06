@@ -21,7 +21,7 @@ var ZHALL155={ on:true, TAKE:'a', SPEED:150,
     var D=ZHALL155.door(b), vx=b.worldX-(-27)*TILE, vy=b.worldY-(-4)*TILE;      // the village centre from the hall's own place
     // along the road: to the green's west edge, then west along the road to the hall's door
     ws._h155t.path=[[vx-TILE*9,vy+TILE*1.2],[vx-TILE*17,vy+TILE*1.2],[D.x,D.y]];
-    try{ showNotif('💬 '+O.name+': "This way — the Hall of Deeds! They\'ve woven our first quest into the tapestry. Come on!"','#ffe9a8'); }catch(e){} },
+    try{ (typeof ZDLG!=='undefined'?ZDLG.say(O.name,'This way — the Hall of Deeds! They\'ve woven our first quest into the tapestry. Come on!',{id:O.ch}):showNotif('💬 '+O.name+': "This way — the Hall of Deeds! They\'ve woven our first quest into the tapestry. Come on!"','#ffe9a8')); }catch(e){} },
   tick:function(ws,dt){ var T=ws._h155t; if(!T)return; var im=T.im; if(!im.scene){ ws._h155t=null; return; }
     var dep=typeof WR_DEPTH==='function'?WR_DEPTH(im.y):im.y; im.setDepth(dep);
     if(T.wait){ T.t+=dt; ZAtlas.set(im,T.O.ch,'idle','f',Math.floor(T.t*2)%2); var near=Math.hypot(ws.player.x-im.x,ws.player.y-im.y)<TILE*3; if(near&&!T.said){ T.said=1; try{ showNotif('💬 '+T.O.name+': "In here — [Tab] at the door."','#ffe9a8'); }catch(e){} } return; }

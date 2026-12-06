@@ -17,7 +17,7 @@ var R165={"B":{"clock":"a11a298f1acbefb4bb34a97787c63b7f","relic":"eac2a2909ea32
     h+=box('<h3>Kept for the next rounds — nothing dropped</h3>'+tbl(['What','When'],R165.KEPT.map(function(r){ return ['<b>'+esc(r[0])+'</b>',esc(r[1])]; })),'#9aa0b4');
     h+=box('<h3>⭐ For you to run</h3>'+tbl(['','how'],R165.CMD.map(function(r){ return ['<b>'+esc(r[0])+'</b>',r[1]]; })),'#ffb070');
     return h; };
-  LAB_TABS.push({ id:'r165', name:'Round 164: the village plan, every site, four sites per realm',
+  LAB_TABS.push({ id:'r165', name:'Round 165: the clock tower, the Relic Hall, the sigil plan',
     blurb:'<b>This round.</b> Your round-164 notes: the pier made longer for the end game\'s jetties, the harbour sites\' longboats against their docks, the windmill from halfway, the clock tower keeping the game\'s time, the Relic Hall in the market, a lamp at every building while the town is young, and the sigil stones planned with your rules.',
     designs:[{id:'r165',name:'Round 164'}], render:function(){ return r165(); } });
 })();

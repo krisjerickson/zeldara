@@ -31,7 +31,15 @@ var ZScn={
     var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
     (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if(ZScn.LATER.test(p)){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
-    L.forEach(function(e){ var im=new Image(), end=function(ok){ if(ok)e[0][e[1]]=im; if(--ZScn._n<=0)ZScn._fin(); }; im.onload=function(){ end(true); }; im.onerror=function(){ end(false); }; im.src=e[2]; }); },
+    /* round 166 (the load audit): the title's own pages come alone first, so the painted title shows within a second or two and the old
+       title never has to stand in; then the rest, six at a time, the ground textures first. Before, all 190 started at once and the title
+       waited for every one of them (10 s on the test machine, longer on a slow line). */
+    var nNow=0; L.forEach(function(e){ if(e[0]===ZScn.img&&NOW[e[1]])nNow++; }); var A=L.slice(0,nNow), B=L.slice(nNow).sort(function(a,b){ return (a[0]===ZScn.timg?0:1)-(b[0]===ZScn.timg?0:1); }), fired=0, bStarted=false;
+    var one=function(e,after){ var im=new Image(), end=function(ok){ if(ok)e[0][e[1]]=im; if(after)after(); if(--ZScn._n<=0)ZScn._fin(); }; im.onload=function(){ end(true); }; im.onerror=function(){ end(false); }; im.src=e[2]; };
+    var pump=function(){ while(B.length&&fired<ZScn.CONC){ fired++; one(B.shift(),function(){ fired--; pump(); }); } };
+    var goB=function(){ if(bStarted)return; bStarted=true; pump(); };
+    if(!A.length)goB(); else { var left=A.length; A.forEach(function(e){ one(e,function(){ if(--left<=0)goB(); }); }); setTimeout(goB,ZScn.NOW_MS); } },
+  CONC:6, NOW_MS:4000,
   // Stand-ins for every object and texture that has not been painted yet: a labelled box of the ordered size (07zt ZSCN). For checking the wiring before the sheets arrive:
   // open the game with ?scenery=fake. Nothing is saved.
   fake:function(){ if(typeof ZSCN==='undefined'||typeof document==='undefined')return 0; var M=ZScn.META, n=0, PW=2048, x=2, y=2, rowH=0, pg=0, cv=null, g=null, hue=0;

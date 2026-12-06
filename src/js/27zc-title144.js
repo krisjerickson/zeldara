@@ -34,7 +34,12 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 
     var lp=(typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoK(t):1, lh2=lh*lp;
     /* round 163 (Kris: "when you hover over the logo, it should slightly glow teal blue"): the glow eases up to a teal-blue halo while the pointer is over the logo */
     var p0=sc.input&&sc.input.activePointer, lw=L.logo.w||lh2*1.58, lhov=!!(p0&&Math.abs(p0.x-L.logo.cx)<lw/2&&Math.abs(p0.y-L.logo.cy)<lh2/2); sc._lgh=(sc._lgh||0)+((lhov?1:0)-(sc._lgh||0))*0.12; var gh=sc._lgh;
-    c.save(); c.shadowColor='rgba('+Math.round(111-40*gh)+','+Math.round(227-12*gh)+',255,'+Math.min(1,((typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoGlowA(t):0.35)+0.4*gh)+')'; c.shadowBlur=H*0.04*(lp>1?1+(lp-1)*25:1)*(1+0.9*gh); var zl=Z.size(ZT144.LOGO,lh2); Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); if(gh>0.02){ c.shadowColor='rgba(70,215,255,'+(0.55*gh)+')'; c.shadowBlur=H*0.07; c.globalAlpha=0.5*gh; Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); } c.restore();      /* the hover: a second, wider teal-blue halo */
+    var zl=Z.size(ZT144.LOGO,lh2), ga=Math.min(1,((typeof ZT162!=='undefined'&&ZT162.on)?ZT162.logoGlowA(t):0.35)+0.4*gh), ltop=L.logo.cy-lh2/2+bob;
+    if(typeof ZR166!=='undefined'&&ZR166.halo){      /* round 166 (Kris: "just have it glow around the edges, it shouldn't glow on the text"): halos made with the logo cut out of them, drawn behind it */
+      var hl=function(blur,rgb,a){ var Hh=ZR166.halo(Z,ZT144.LOGO,lh,blur,rgb); if(!Hh||a<0.01)return; var dw=Hh.cv.width*lp, dh=Hh.cv.height*lp; c.save(); c.globalAlpha=Math.min(1,a); c.drawImage(Hh.cv,L.logo.cx-dw/2,ltop-Hh.pad*lp,dw,dh); c.restore(); };
+      hl(H*0.04,'111,227,255',ga); if(gh>0.02){ hl(H*0.07,'70,215,255',0.85*gh); hl(H*0.025,'140,240,255',0.6*gh); }
+      Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); }
+    else { c.save(); c.shadowColor='rgba(111,227,255,'+ga+')'; c.shadowBlur=H*0.04; Z.draw(c,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,{shadow:false}); c.restore(); }
     if(typeof ZT162!=='undefined'&&ZT162.on)try{ ZT162.logo(c,Z,ZT144.LOGO,L.logo.cx,L.logo.cy-lh2/2+zl.ay+bob,lh2,t); }catch(e){}
     var p=sc.input&&sc.input.activePointer, ids=[ZT144.NEW,ZT144.RET];
     L.btns.forEach(function(b,i){ var id=ids[i]; if(sc._t144Labels&&sc._t144Labels[i]==='RETURNING PLAYER')id=ZT144.RET; else if(sc._t144Labels)id=ZT144.NEW;
@@ -54,8 +59,13 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 
     /* round 145c (Kris: "with the new starting screen, we see the old start screen first, and then it snaps to the new painted image version. we
        need to completely take away the old starting screen"): until the paintings are in, only the dark sky shows — then the painted title.
        (After 20 s without them, the old screen is the last resort.) */
-    if(ZT144.on&&!ZT144._gaveUp){ this._t144wait=true; try{ this.cameras.main.setBackgroundColor('#05080c'); }catch(e){} var t0=Date.now(), ev0=this.time.addEvent({delay:100,loop:true,callback:function(){ if(ZT144.ready()){ ev0.remove(); self.scene.restart(); return; } if(Date.now()-t0>20000){ ev0.remove(); ZT144._gaveUp=true; self.scene.restart(); } }}); return; }
-    cr0.apply(this,arguments);
+    if(ZT144.on&&!ZT144._gaveUp){ this._t144wait=true; try{ this.cameras.main.setBackgroundColor('#05080c'); }catch(e){} var t0=Date.now(), ev0=this.time.addEvent({delay:100,loop:true,callback:function(){ if(ZT144.ready()){ ev0.remove(); self.scene.restart(); return; } if(Date.now()-t0>60000){ ev0.remove(); ZT144._gaveUp=true; self.scene.restart(); } }});
+      /* round 166 (Kris: "sometimes i've seen the old title screen (with the pixel are world tree) on slower devices"): a quiet rune and a word while the paintings come; the old screen is never shown (after a minute, a plain title) */
+      try{ var W0=this.scale.width, H0=this.scale.height, rn=this.add.text(W0/2,H0/2-8,'ᛉ',{fontSize:'44px',color:'#6fe3f5',fontFamily:'serif'}).setOrigin(0.5).setAlpha(0.5), wt=this.add.text(W0/2,H0/2+40,'The runestones are waking…',{fontSize:'16px',color:'#9ff8f0',fontFamily:'"Eagle Lake","Uncial Antiqua",Georgia,serif'}).setOrigin(0.5).setAlpha(0.75);
+        this.tweens.add({targets:rn,alpha:1,scale:1.12,duration:1100,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }catch(e){}
+      return; }
+    var hm=(ZT144.on&&ZT144._gaveUp&&typeof ZBrand!=='undefined')?ZBrand.HOME:null; if(hm)ZBrand.HOME=null;
+    try{ cr0.apply(this,arguments); } finally{ if(hm)ZBrand.HOME=hm; }
     // the paintings are still on their way: switch over as soon as they are in (never while a name is being typed)
     if(ZT144.on){ var n=0, ev=this.time.addEvent({delay:400,loop:true,callback:function(){ n++; if(n>40){ ev.remove(); return; } if(!ZT144.ready())return; var dlg=typeof ZProfilesUI!=='undefined'&&ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'; if(dlg)return; ev.remove(); self.scene.restart(); }}); } };
   P._paint=function(t){ if(this._t144wait)return; if(this._t144&&this._tex){ var T=this._tex; try{ ZT144.paint(this,T.getContext(),T.width,T.height,t); T.refresh(); return; }catch(e){ console.warn('title144',e); this._t144=false; } } return pa0.apply(this,arguments); };

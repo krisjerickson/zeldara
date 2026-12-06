@@ -230,7 +230,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
         var rate=(W.mv>0||P.a==='float')?7:1.7, cen=!!(o._zo?o._zo.oy<0.7:o.originY<0.7), isHero=W.ch.indexOf('hero_')===0;
         ZAtlas.wear(o,W.ch,P.a,P.f,(W.mv>0||P.a==='float'||P.a==='idle')?Math.floor(W.t*rate)%P.n:0,isHero?ZAtlas.heroK()*Math.abs(ZAtlas.memo(o).sy)*o._zo.h/42:0,cen); }catch(e){} }
     try{ ZAtlas.evict(dt); }catch(e){}
-    L=ZAtlas._an; var fr=game.loop.frame; for(i=L.length-1;i>=0;i--){ o=L[i]; if(!o.scene){ L.splice(i,1); continue; } if(fr-o._zseen>2&&o.visible)o.setVisible(false); } },
+    L=ZAtlas._an; var fr=game.loop.frame; for(i=L.length-1;i>=0;i--){ o=L[i]; if(!o.scene){ L.splice(i,1); continue; } if(fr-o._zseen>2&&o.visible&&!(typeof _gameBlocked==='function'&&_gameBlocked()))o.setVisible(false); } },      /* round 166: not while the game is paused (the sheep vanished) */
   start:function(g){ if(ZAtlas._started||!g||!g.events)return; ZAtlas._started=true;
     try{ var FP=Phaser.GameObjects.GameObjectFactory.prototype; ['image','sprite'].forEach(function(n){ var f=FP[n]; if(typeof f!=='function'||f._z)return; FP[n]=function(x,y,key){ var o=f.apply(this,arguments); if(typeof key==='string'&&/^(mx_|ch_|ba_|spirit_|fairy|hero)/.test(key))ZAtlas._new.push(o); return o; }; FP[n]._z=true; }); }catch(e){}
     g.events.on('poststep',function(t,ms){ try{ ZAtlas.tick(Math.min(0.1,(ms||16)/1000)); }catch(e){} }); },

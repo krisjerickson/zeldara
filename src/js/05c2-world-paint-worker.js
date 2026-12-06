@@ -12,7 +12,7 @@
 // ║ from then on, every chunk) is painted on the main thread exactly as before. Switch: ZWP.on (?wp=1 on, ?wp=0 off).
 // ═══════════════════════════════════════════════════════════════════════
 var ZWP_SCRIPT=(typeof ZWP_IN_WORKER==='undefined'&&typeof document!=='undefined'&&document.currentScript)||null;      /* the game's own script (this file runs inside it) */
-var ZWP={ on:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, imgPend:0, nk:0, stats:{jobs:0,fb:0,wms:0,conv:0,maxConv:0},
+var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, imgPend:0, nk:0, stats:{jobs:0,fb:0,wms:0,conv:0,maxConv:0},
   // ── the stand-ins a worker needs to run the game's script (prepended to it) ──
   PRELUDE:function(){ return 'var ZWP_IN_WORKER=true; self.window=self; var ZWP_WERR=[];\n'+
     '(function(){ var P; var S=function(){ return P; }; P=new Proxy(S,{get:function(t,k){ if(k===Symbol.toPrimitive)return function(h){ return h==="number"?0:""; }; if(k==="then")return undefined; if(k==="prototype")return {}; if(k==="length")return 0; if(k===Symbol.iterator)return function(){ return [][Symbol.iterator](); }; if(k==="toString"||k==="valueOf")return function(){ return ""; }; return P; }, apply:function(){ return P; }, construct:function(){ return P; }, set:function(){ return true; }}); self.__ZS=P;\n'+
@@ -42,15 +42,28 @@ var ZWP={ on:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, 
     try{ var hc=(navigator.hardwareConcurrency||2); n=(typeof ZQUAL!=='undefined'&&ZQUAL.mode==='phone')?1:Math.max(1,Math.min(2,hc-1)); }catch(e){}
     if(ZWP.N)n=ZWP.N;
     for(var i=0;i<n;i++)(function(){ var w; try{ w=new Worker(url); }catch(e){ ZWP.fail('worker: '+e.message); return; } w._busy=0; w._ready=false;
-      w.onmessage=function(e){ var m=e.data; if(m.t==='ready'){ if(!(m.nk>0)){ ZWP.fail('worker could not load the world: '+((m.errs||[])[0]||'?')); return; } w._ready=true; w._nk=m.nk; w._sigs=m.sigs||[]; w._errs=m.errs; if(ZWP.state==='loading'){ ZWP.state='ready'; ZWP.readyMs=Math.round(performance.now()-ZWP.t0); } return; }
+      w.onmessage=function(e){ var m=e.data; if(m.t==='ready'){ if(!(m.nk>0)){ ZWP.fail('worker could not load the world: '+((m.errs||[])[0]||'?')); return; } w._ready=true; w._nk=m.nk; w._sigs=m.sigs||[]; w._errs=m.errs; if(ZWP.LAZY)ZWP.warm(w); if(ZWP.state==='loading'){ ZWP.state='ready'; ZWP.readyMs=Math.round(performance.now()-ZWP.t0); } return; }
         if(m.t==='kinds'){ w._kwait=false; w._miss=new Set(m.miss||[]); return; }
+        if(m.t==='need'){ ZWP.feed(w,m.pages,function(){ w.postMessage({t:'rerun',id:m.id}); }); ZWP.pool.forEach(function(o){ if(o!==w&&o._ready)ZWP.feed(o,m.pages,function(){}); }); ZWP.learn(m.pages); return; }      /* the other workers get them too, ahead of their own need */
         if(m.t==='done'||m.t==='err'){ w._busy=Math.max(0,w._busy-1); var cb=ZWP.cb[m.id]; delete ZWP.cb[m.id]; if(cb)cb(m); } };
       w.onerror=function(ev){ ZWP.fail('worker error: '+(ev&&ev.message)); try{ ev.preventDefault(); }catch(x){} };
       w.postMessage({t:'init',buf:ZWORLD.buf.slice(0)}); ZWP.pool.push(w); })();
     ZWP.sendImgs(); },
+  /* round 166 (the memory audit): a worker gets a scenery page only when a chunk it paints uses it — as an ImageBitmap handed over (not copied).
+     Before, every page that had arrived (190 at the start, 227 in all) was decoded into a bitmap for every worker: about 16 MB each, 3 GB and
+     more, 5–7 s of the main thread at the start, and the late-stage crashes. A page this thread does not have yet is reported absent (the chunk
+     is painted as before without it, and painted again when the later pictures come, ZScn._lateV). */
+  feed:function(w,pages,done){ var P=[]; w._pg=w._pg||{};
+    (pages||[]).forEach(function(p){ if(w._pg[p]){ P.push(w._pg[p]); return; } var im=typeof ZScn!=='undefined'&&ZScn.img[p]; if(!im){ w.postMessage({t:'absent',id:p}); return; }
+      P.push(w._pg[p]=createImageBitmap(im).then(function(b){ ZWP.stats.fed=(ZWP.stats.fed||0)+1; try{ w.postMessage({t:'img',k:'img',id:p,bmp:b},[b]); }catch(e){ w.postMessage({t:'img',k:'img',id:p,bmp:b}); } }).catch(function(){ w.postMessage({t:'absent',id:p}); })); });
+    Promise.all(P).then(done,done); },
+  // the pages workers asked for are remembered on this device, and handed over as soon as the workers are up next time (no second painting)
+  learn:function(P){ try{ var K='zeldara_wp_pages', L=JSON.parse(localStorage.getItem(K)||'[]'); (P||[]).forEach(function(p){ if(L.indexOf(p)<0)L.push(p); }); if(L.length>80)L=L.slice(-80); localStorage.setItem(K,JSON.stringify(L)); }catch(e){} },
+  DEF:['village-0','village-1','village-2','village164-0','village165-0','vprops-0','props-0','plants-0','rocks-0','trees-0','trees-1','runes-0','entrance-1','edges-1','edges-2','bridges-0','anim-2','anim-3','boats162-1'],      /* what the workers asked for on a walk through every realm (round 166's test) */
+  warm:function(w){ try{ var L=JSON.parse(localStorage.getItem('zeldara_wp_pages')||'[]').concat(ZWP.DEF).filter(function(p,i,A){ return A.indexOf(p)===i; }).filter(function(p){ return typeof ZScn!=='undefined'&&ZScn.img[p]; }); if(L.length)ZWP.feed(w,L,function(){}); }catch(e){} },
   fail:function(why){ ZWP.state='failed'; ZWP.why=why; var cbs=ZWP.cb; ZWP.cb={}; Object.keys(cbs).forEach(function(k){ cbs[k]({t:'err',why:why}); }); ZWP.pool.forEach(function(w){ try{ w.terminate(); }catch(e){} }); ZWP.pool=[]; },
   // the painted scenery pages and textures that have arrived on the main thread → the workers (as ImageBitmaps; each one once)
-  sendImgs:function(){ if(typeof ZScn==='undefined'||!ZWP.pool.length)return; ['img','timg'].forEach(function(k){ var O=ZScn[k]||{}; Object.keys(O).forEach(function(id){ var key=k+':'+id, im=O[id]; if(ZWP.sent[key]===im||!im)return; ZWP.sent[key]=im; ZWP.imgPend++;
+  sendImgs:function(){ if(typeof ZScn==='undefined'||!ZWP.pool.length)return; (ZWP.LAZY?['timg']:['img','timg']).forEach(function(k){ var O=ZScn[k]||{}; Object.keys(O).forEach(function(id){ var key=k+':'+id, im=O[id]; if(ZWP.sent[key]===im||!im)return; ZWP.sent[key]=im; ZWP.imgPend++;
       createImageBitmap(im).then(function(b){ ZWP.imgPend--; ZWP.pool.forEach(function(w){ w.postMessage({t:'img',k:k,id:id,bmp:b}); }); }).catch(function(){ ZWP.imgPend--; }); }); }); },
   active:function(wd){ return ZWP.state==='ready'&&!ZWP.hold&&!!wd&&wd===(typeof _worldData!=='undefined'?_worldData:null)&&ZWP.pool.some(function(w){ return w._ready; }); },
   pick:function(){ var b=null; ZWP.pool.forEach(function(w){ if(w._ready&&w._busy<ZWP.QMAX&&(!b||w._busy<b._busy))b=w; }); return b; },
@@ -92,13 +105,16 @@ var ZWP={ on:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, 
   W:{ init:function(m){ var R=ZWORLD.decode(m.buf); if(!R.wd){ postMessage({t:'ready',nk:-1,errs:['world: '+R.bad]}); return; }
       _worldData=R.wd; _WREG=R.wd.region||null; _WZONE=R.wd.zone||null; _WCLS=R.wd.cls||null; try{ generateWorld(); }catch(e){} _wkInit(); _wzSkins();
       try{ if(typeof VR_KINDS!=='undefined')Object.keys(VR_KINDS).forEach(function(k){ _wkReg(VR_KINDS[k]); }); }catch(e){} try{ if(typeof ZASG!=='undefined')ZASG.kinds(); }catch(e){} try{ if(typeof ZCITY!=='undefined')ZCITY.kinds(); }catch(e){}      /* the kinds the game adds as it goes */ _WPW.tried=true; _WPW.pool=[]; _WPW.w=null;      /* the field is painted in this worker itself */
-      if(typeof ZScn!=='undefined'){ ZScn.done=true; ZScn._started=true; }
+      if(typeof ZScn!=='undefined'){ ZScn.done=true; ZScn._started=true; var h0=ZScn.has; ZWP.W._absent={}; ZWP.W._pend={};
+        ZScn.has=function(id){ var r=h0.call(ZScn,id); if(!r&&ZWP.W._col&&!ZScn.off&&!(ZScn.SKIP&&ZScn.SKIP[id])){ var it=ZScn.META.items[id]; if(it&&!ZScn.img[it[0]]&&!ZWP.W._absent[it[0]])ZWP.W._col[it[0]]=1; } return r; }; }
       self.__zst(function(){ self.__zquiet=true; postMessage({t:'ready',nk:WK_REG.list.length,sigs:WK_REG.list.map(ZWP.sig),errs:ZWP_WERR.slice(0,8)}); },250); },      /* the script's own setTimeout(…,0) patches run first */
     kinds:function(m){ var L=WK_REG.list, by={}, used=new Set(), N=[], miss=[]; L.forEach(function(k){ var sg=ZWP.sig(k); (by[sg]=by[sg]||[]).push(k); });
       m.sigs.forEach(function(sg,i){ var c=(by[sg]||[]).find(function(k){ return !used.has(k); }); if(c)used.add(c); else { c=Object.assign({},WSK&&WSK.vgrass||{id:'?'}); delete c._zsig; miss.push(i); } N.push(c); });
       L.forEach(function(k){ if(!used.has(k))N.push(k); }); N.forEach(function(k,i){ k._gi=i; }); WK_REG.list=N; WP_KT=null; _WPISPAT=null; _WPC={};      /* the tables and tiles made with the old numbers */
       postMessage({t:'kinds',miss:miss}); },
-    img:function(m){ var b=m.bmp; b.complete=true; b.naturalWidth=b.width; b.naturalHeight=b.height; if(typeof ZScn!=='undefined')ZScn[m.k][m.id]=b; },
+    absent:function(m){ ZWP.W._absent[m.id]=1; },
+    rerun:function(m){ var j=ZWP.W._pend[m.id]; delete ZWP.W._pend[m.id]; if(j)ZWP.W.job(j); },
+    img:function(m){ var b=m.bmp; if(ZWP.W._absent)delete ZWP.W._absent[m.id]; b.complete=true; b.naturalWidth=b.width; b.naturalHeight=b.height; if(typeof ZScn!=='undefined')ZScn[m.k][m.id]=b; },
     clean:function(v,T,depth){ if(v===null||typeof v!=='object')return typeof v==='function'?undefined:v; if(depth>6)return undefined;
       if(typeof OffscreenCanvas!=='undefined'&&v instanceof OffscreenCanvas){ var c=new OffscreenCanvas(v.width||1,v.height||1); c.getContext('2d').drawImage(v,0,0); var b=c.transferToImageBitmap(); T.push(b); return b; }
       if(typeof ImageBitmap!=='undefined'&&v instanceof ImageBitmap)return {width:v.width,height:v.height};
@@ -107,8 +123,9 @@ var ZWP={ on:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, 
     job:function(m){ var t0=performance.now(), wd=_worldData;
       try{ for(var y=0;y<m.hh;y++){ wd.kind.set(m.kw.subarray(y*m.ww,(y+1)*m.ww),(m.y0+y)*WORLD_W+m.x0); wd.zone.set(m.zw.subarray(y*m.ww,(y+1)*m.ww),(m.y0+y)*WORLD_W+m.x0); }
         wd.propsByChunk=wd.propsByChunk||{}; wd.propsByChunk[m.key]=m.props; wd.stampParts=[]; wd.shafts=[];
-        if(typeof ZScn!=='undefined'){ if((ZWP._so!==undefined&&ZWP._so!==m.cfg.scnOff)||(ZWP._sv!==undefined&&ZWP._sv!==m.cfg.scnV)){ _WPC={}; ZScn._sc={}; ZScn._scq=[]; ZScn._pat={}; } ZWP._so=m.cfg.scnOff; ZWP._sv=m.cfg.scnV; if(typeof ZSEASON!=='undefined'&&m.cfg.season&&ZSEASON.cur!==m.cfg.season){ ZSEASON.set(m.cfg.season); _WPC={}; ZScn._sc={}; ZScn._scq=[]; ZScn._pat={}; }      /* round 115: the season */ ZScn.off=m.cfg.scnOff; }      /* painted scenery switched: the cached tiles were made with the other setting */ if(typeof ZWE!=='undefined')ZWE.on=m.cfg.zwe;
-        var J=_wpChunkJob0(wd,m.cx,m.cy), n=0; while(!J.step(1e9)){ if(++n>1000)throw new Error('the job did not finish'); }
+        if(typeof ZScn!=='undefined'){ if((ZWP._so!==undefined&&ZWP._so!==m.cfg.scnOff)||(ZWP._sv!==undefined&&ZWP._sv!==m.cfg.scnV)){ _WPC={}; ZScn._sc={}; ZScn._scq=[]; ZScn._pat={}; } if(ZWP._sv!==undefined&&ZWP._sv!==m.cfg.scnV)ZWP.W._absent={}; ZWP._so=m.cfg.scnOff; ZWP._sv=m.cfg.scnV; if(typeof ZSEASON!=='undefined'&&m.cfg.season&&ZSEASON.cur!==m.cfg.season){ ZSEASON.set(m.cfg.season); _WPC={}; ZScn._sc={}; ZScn._scq=[]; ZScn._pat={}; }      /* round 115: the season */ ZScn.off=m.cfg.scnOff; }      /* painted scenery switched: the cached tiles were made with the other setting */ if(typeof ZWE!=='undefined')ZWE.on=m.cfg.zwe;
+        ZWP.W._col=ZWP.LAZY?{}:null; var J=_wpChunkJob0(wd,m.cx,m.cy), n=0; while(!J.step(1e9)){ if(++n>1000)throw new Error('the job did not finish'); }
+        var need=ZWP.W._col?Object.keys(ZWP.W._col):[]; ZWP.W._col=null; if(need.length&&!m._again){ m._again=1; ZWP.W._pend[m.id]=m; _WPC={}; if(typeof ZScn!=='undefined'){ ZScn._sc={}; ZScn._scq=[]; } postMessage({t:'need',id:m.id,pages:need}); return; }      /* round 166: ask for the pages, then paint again */
         var o=J.out, T=[], res={};
         Object.keys(o).forEach(function(k){ var v=o[k];
           if((k==='canvas'||k==='atlas'||k==='lavaMask'||k==='ley')&&v&&v.transferToImageBitmap){ var b=v.transferToImageBitmap(); T.push(b); res[k]=b; return; }
@@ -119,7 +136,7 @@ var ZWP={ on:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2, sent:{}, 
 };
 var _wpChunkJob0=wpChunkJob;
 if(typeof ZWP_IN_WORKER!=='undefined'){
-  self.onmessage=function(e){ var m=e.data; if(m.t==='init')ZWP.W.init(m); else if(m.t==='img')ZWP.W.img(m); else if(m.t==='kinds')ZWP.W.kinds(m); else if(m.t==='job')ZWP.W.job(m); };
+  self.onmessage=function(e){ var m=e.data; if(m.t==='init')ZWP.W.init(m); else if(m.t==='img')ZWP.W.img(m); else if(m.t==='kinds')ZWP.W.kinds(m); else if(m.t==='job')ZWP.W.job(m); else if(m.t==='absent')ZWP.W.absent(m); else if(m.t==='rerun')ZWP.W.rerun(m); };
 } else {
   wpChunkJob=function(wd,cx,cy){ return ZWP.active(wd)?ZWP.job(wd,cx,cy):_wpChunkJob0(wd,cx,cy); };
   // the workers start as soon as the baked world is unpacked (while the title shows); the patterns made ahead on this thread are no longer needed
