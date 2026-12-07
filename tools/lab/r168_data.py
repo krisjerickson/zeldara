@@ -6,17 +6,18 @@ ENTRY = [  # what was checked for "can I go in?" (round 168, in the game)
  ['Before round 147', 'Both the boss tower and dungeon were sealed until the realm\'s three side sites were cleared ("Unseal … clear its three treasure sites"). That is the rule you remember; the old wording survived in the first-site lesson until this round.'],
  ['Reaching every site on foot (all realms open)', 'Every site\'s door can be reached on foot — no site needs the previous realm\'s mount to get in (a path search over the whole map). The mounts make the next realm\'s ground fast, not reachable.'],
  ['Keys inside a site', 'Some sites need their own key (the moth-lantern, the goblin\'s iron bar, the bell-hammer …), always found on their own first floor — never from another site.'],
- ['Sky Ports', 'No lock at the port itself; the journal lists them only after realm 4\'s tower.']]
+ ['Sky Ports', 'No lock at the port itself; the journal lists them only after realm 4\'s tower.'],
+ ['The forges (round 168 check)', 'The Cinder Forge goes in with no keys held: no forge locks the next (round 149, ZF149.nokey). Each forge-master\'s chest holds its forge\'s key; only Muspelheim\'s gate wants all four (3 of 4: shut). The forges lesson still said "each opening the next" — fixed.']]
 SITES_NOW = [  # kind, saga?, count, opens, IN (to enter), OUT (inside → exit), GETS, what they do for you, feeds into
  ['★ Boss dungeon', 'main', '4', 'With its realm', 'Nothing', 'Floors → the guardian → the portal home (a fall: wake at the door or the village)', 'The realm\'s mount · soul gem · 150 / 400 / 800 / 1,400 g', 'Mount: the next realm\'s ground at full speed (Alligator water and marsh, Boar boulders, Lava Unicorn lava crust, Ash Dragon all + deep lava). Soul gem: half of Mira\'s tray.', 'Quarter 1 · the forge (with the tower) · Mira\'s tray · crypt echo · Hall of Deeds'],
- ['Mage towers', 'main', '16', 'With its realm', 'Nothing', 'Floors → the master', 'A spell tome · the same gold', 'A spell (X); the first master teaches the rune-weave.', 'The first of a realm = quarter 2'],
+ ['Mage towers', 'main', '16', 'With its realm', 'Nothing', 'Floors → the master', 'A spell tome · the same gold', 'A spell (X); the first master teaches the rune-weave; all 16 = the Sovereign staff.', 'The first of a realm = quarter 2 · all 16: the Sovereign staff'],
  ['Side sites', 'main', '12', 'With its realm', 'Nothing', 'One floor → the elite → the vault', 'Relic (+3 max HP) · gem · gear · the same gold', '+3 max HP each (12 = +36).', 'One = quarter 3 · Relic Hall'],
  ['Familiar isle', 'main', '4', 'With its realm', 'Tab at its harbour (boat)', 'The isle → its dungeon → the guardian → sail back', 'Familiar · harbour quest · the trader sells the metal', 'A familiar (N); metal = the other half of Mira\'s tray; the first raises the Glimmerhall.', 'Quarter 4 · Mira\'s tray · fairies · 16 great quests'],
  ['★ Boss tower', 'main', '4', 'With its realm', 'The 4 sigil quarters', 'Floors → the guardian', 'The builder · 2 rings · the same gold', 'Next realm opens; cap 5 → 10 → 15 → 20; realm 4: the Ember Wall.', 'Next realm · the forge · village fund · seasons'],
  ['Bindstones', 'main', '40 (6 a realm make its lattice)', 'With its realm', 'Find the stone', 'Beat the Binder', 'Soulglass shard · the spirit\'s story', '6 shards → Sólveig\'s lattice.', 'The forge\'s Heartglass · bounties'],
  ['Mira\'s trays', 'main', '4', 'Her workshop (the first castle)', 'Metal + soul gem', 'Tab at Mira', 'A hearth tray', 'Lattice in its tray → Heartglass at the forge.', 'The forge'],
- ['Forges', 'main', '4', 'Realm r\'s tower + dungeon down', 'The previous forge\'s key (the first open)', 'Down to the hearth (heat bar)', 'Heartglass · the next forge\'s key', '4 Heartglass + staff → the Lodestar.', 'The great hearth'],
- ['Muspelheim → Asgard → the ending', 'main', '1', 'Heartglass ×4 + the staff (6,000 g)', 'The great hearth; then the notch (Lodestar + Godsbane)', 'Surtharn, the escape; the Bifröst; Solmyrk; the feast hall', 'The Lodestar; Odin and Freya free; the spirits home', 'The end, and the world after it.', 'After the end (World Tree NOT BUILT)'],
+ ['Forges', 'main', '4', 'Realm r\'s tower + dungeon down (each rises on its own)', 'Nothing — any order (since round 149)', 'Down to the hearth (heat bar) → the forge-master', 'Heartglass (lattice + tray) · the forge\'s key', '4 Heartglass + staff → the Lodestar; the 4 keys open Muspelheim\'s gate.', 'The great hearth · Muspelheim\'s gate'],
+ ['Muspelheim → Asgard → the ending', 'main', '1', 'The 4 forge keys (the gate); Heartglass ×4 + the Sovereign staff (the hearth)', 'The gate; the great hearth; then the notch (Lodestar + Godsbane)', 'Surtharn, the escape; the Bifröst; Solmyrk; the feast hall', 'The Lodestar; Odin and Freya free; the spirits home', 'The end, and the world after it.', 'After the end (World Tree NOT BUILT)'],
  ['Castle isles', 'side', '12', 'With its realm', 'Tab at its harbour', 'The castle → the warden', 'A skill · some a rare material', 'Skills (Z).', 'THE FIRST opens Mira\'s workshop — the end needs it (hidden)'],
  ['Fairies · trials', 'side', '20', 'Once you have a familiar', 'Talk to the fairy', 'A small trial arena (stairs = give up)', 'A familiar skill · Fairy King: +1 slot', 'Familiars grow; up to 4 at once.', '—'],
  ['Sky Ports', 'side', '4', 'Journal: after tower 4', 'Tab at the port', 'Defend the city in the clouds', 'A flying mount · all 4: Sky Eagle', 'Flying — when it hardly matters.', '4 of the 16 great quests → Dragon'],
@@ -35,7 +36,7 @@ SITES_OPT = [  # kind, IN, OUT, GETS (proposed), feeds into, what changed
  ['Side sites', 'Nothing', 'Floor → elite → vault', 'ARMOR piece (3 = set bonus) · relic · gold ×1', 'Quarter 3 · Relic Hall', 'Their own reward'],
  ['Familiar isle', 'Boat', 'Isle → guardian', 'Familiar · gold ×1', 'Quarter 4 · fairies', 'No trader metal needed'],
  ['★ Boss tower', '4 quarters', 'Floors → guardian', 'Builder · rings · gold ×1.5 · THIS realm\'s sky port', 'Next realm · forge · Hallvard', 'Sky port per realm'],
- ['The realm\'s heart (one step)', '6 spirits + the soul gem', 'Sólveig\'s lattice → the forge\'s hearth', 'Heartglass', 'The great hearth', 'Trays and forge keys gone; forges any order'],
+ ['The realm\'s heart (one step)', '6 spirits + the soul gem', 'Sólveig\'s lattice → the forge\'s hearth', 'Heartglass · the forge\'s key', 'The great hearth · Muspelheim\'s gate', 'Trays and trader metal gone'],
  ['Castle isles', 'Boat', 'Castle → warden', 'Skill · the master moves to the village: practice ring → rank 2 and 3', 'Realm 1: one is a Saga step (Mira\'s workshop)', 'Ranks; Mira on the Saga'],
  ['Fairies · trials', 'A familiar', 'Trial arena', 'Familiar skill · a realm\'s fairies all: the familiar\'s ELDER look', '—', 'A visible goal'],
  ['Sky Ports', 'Tower r down', 'Defence', 'Flying mount (over opened realms) · the ship visits the harbour', '—', 'One per realm, in time'],
@@ -49,7 +50,7 @@ SITES_OPT = [  # kind, IN, OUT, GETS (proposed), feeds into, what changed
  ['Dragon', '—', '—', 'Given by the gods at the ending', '—', 'No 16-quest checklist']]
 SIMP = [  # id, title, why, change
  ['p_gold', 'One gold rule: by kind of site', 'Every kind pays the same (150 / 400 / 800 / 1,400 g).', 'Boss ×1.5 · side and isle ×1 · mage and castle ×0.75 (same total within about 5 %, estimate).'],
- ['p_heart', 'The Heartglass in one step', 'Four separate chains: 6 spirits → lattice; trader metal + soul gem → Mira\'s tray; forge keys in order; the hearth.', 'Lattice + the dungeon\'s soul gem at the realm\'s forge; no trader metal, no tray, forges in any order. Mira keeps the castles\' materials and upgrades.'],
+ ['p_heart', 'The Heartglass in one step', 'Three separate chains: 6 spirits → lattice; trader metal + soul gem → Mira\'s tray; the hearth. (The forges already open in any order since round 149.)', 'Lattice + the dungeon\'s soul gem at the realm\'s forge; no trader metal, no tray. Mira keeps the castles\' materials and upgrades.'],
  ['p_sky', 'Each realm\'s sky port with its tower', 'All four come after realm 4.', 'Port r with tower r; flying only over opened realms.'],
  ['p_dragon', 'The Dragon from the gods', 'A 16-quest checklist after it no longer matters.', 'Odin and Freya give it at the ending; it carries you to the World Tree\'s isle.'],
  ['p_mira', 'Mira on the Saga', 'The first castle opens her workshop; nothing says so.', 'Realm 1 Saga step: free a castle\'s master (if p_heart is ✓, Mira is no longer needed for the end and this becomes optional).'],
@@ -68,8 +69,8 @@ SIDE = [  # id, title, why, change
  ['x_sky', 'Sky ships at the harbour', 'Sky Ports leave nothing in the world.', 'Each won port\'s ship moors at the village harbour.'],
  ['x_deeds', 'Hall of Deeds crown', 'Trophies stop at 20.', '20 clears at a difficulty: a title + a banner.']]
 END_ROWS = [  # step, needs, gives, built?
- ['The four forges', 'Realm r\'s tower + dungeon; the previous forge\'s key', 'Heartglass ×4 (lattice + tray each)', 'Built'],
- ['The Sovereign staff', '6,000 g at the apothecary', 'Half the Lodestar', 'Built'],
+ ['The four forges', 'Realm r\'s tower + dungeon (any order — no key between forges since round 149)', 'Heartglass ×4 (lattice + tray each) · the 4 forge keys', 'Built'],
+ ['The Sovereign staff', 'All 16 mage towers beaten — or, once the forges rise, the apothecary: Arcane staff + 2 rubies, 2 sapphires, 2 emeralds, a skystone + 6,000 g', 'Half the Lodestar', 'Built'],
  ['The great hearth · Muspelheim', '4 Heartglass + staff', 'Surtharn; the Lodestar; the escape (Muspelheim sinks)', 'Built'],
  ['Godsbane', 'Your twin in the library', 'The Lodestar\'s word (V)', 'Built'],
  ['The Bifröst', 'The Lodestar in the notch at the pier\'s end', 'The road to Asgard on the lake', 'Built'],
