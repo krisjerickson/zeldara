@@ -1,0 +1,560 @@
+[
+{
+"id": "silverwood",
+"site": "s1_tower",
+"name": "Silverwood Palace",
+"q": 1,
+"type": "tower",
+"floors": 3,
+"A": "aef0132b4fe7a91eac8213380ffbf2f6",
+"Awalk": [
+2625,
+2561,
+2608
+],
+"B": "7ff35f936e046cc3eb6ca4550cc8e3a9",
+"BL": "A",
+"Bname": "Wings and long halls",
+"Bwalk": [
+3285,
+4291,
+3529
+],
+"C": "eefff1377f6dd0a6ace9f55dd5f6b189",
+"CL": "L",
+"Cname": "Hub, spokes and the loop back",
+"Cwalk": [
+2018,
+2399,
+2582
+]
+},
+{
+"id": "sunken_courtyard",
+"site": "s1_dungeon",
+"name": "Sunken Courtyard",
+"q": 1,
+"type": "dungeon",
+"floors": 3,
+"A": "83d7835e99b293ceb2a10dcb42b121d5",
+"Awalk": [
+5081,
+5155,
+5274
+],
+"B": "f7596d34626c0686acc9b8a371123bdd",
+"BL": "E",
+"Bname": "Ant-hill warren",
+"Bwalk": [
+6996,
+6773,
+7253
+],
+"C": "b6c96d739651385877ed247cfc62947d",
+"CL": "I",
+"Cname": "The ruin fallen into the earth",
+"Cwalk": [
+7202,
+6893,
+7462
+]
+},
+{
+"id": "elven_library",
+"site": "s1_b_elven_library",
+"name": "The Leafbound Library",
+"q": 1,
+"type": "tower",
+"floors": 1,
+"A": "7241cae657547a9dd66afb63a7d6856c",
+"Awalk": [
+2610
+],
+"B": "402d508602a9480b8487638c5d94bb3e",
+"BL": "B",
+"Bname": "Galleries and raised walkways",
+"Bwalk": [
+3823
+],
+"C": "4e7a20a64d421af5f92b330a6a7bacc2",
+"CL": "Q",
+"Cname": "The stacks",
+"Cwalk": [
+3640
+]
+},
+{
+"id": "hyrule_keep",
+"site": "s1_b_hyrule_keep",
+"name": "The Pale Keep",
+"q": 1,
+"type": "tower",
+"floors": 1,
+"A": "d2fd4152878c1ddeb22a8c8c1b42058f",
+"Awalk": [
+2565
+],
+"B": "1a243638bb1d52359525de21faa9e33c",
+"BL": "C",
+"Bname": "Keep and courtyards",
+"Bwalk": [
+3728
+],
+"C": "4123219476aa0a6d04672d2dc7059123",
+"CL": "O",
+"Cname": "Terraces and switchbacks",
+"Cwalk": [
+3689
+]
+},
+{
+"id": "mushroom_forest",
+"site": "s1_b_mushroom_forest",
+"name": "The Toadstool Deep",
+"q": 1,
+"type": "dungeon",
+"floors": 1,
+"A": "771c3b3f879d68916a0d64f26e334264",
+"Awalk": [
+4405
+],
+"B": "f2fa52c53f2267183a3bf219ed0b04f9",
+"BL": "F",
+"Bname": "Hill in the cave",
+"Bwalk": [
+7277
+],
+"C": "30478a0e3b0fa7ffe786f485d1aa5674",
+"CL": "J",
+"Cname": "The spiral descent",
+"Cwalk": [
+7491
+]
+},
+{
+"id": "frost_cathedral",
+"site": "s2_tower",
+"name": "Rimehall",
+"q": 2,
+"type": "tower",
+"floors": 3,
+"A": "548a83b8c63f00a890c6c6175e6712ec",
+"Awalk": [
+2463,
+2536,
+2453
+],
+"B": "cf3b295cd2e69b2080b85728b837ecc3",
+"BL": "B",
+"Bname": "Galleries and raised walkways",
+"Bwalk": [
+3734,
+3741,
+3807
+],
+"C": "5389a7d3d8867cfa719a0129ba31c72a",
+"CL": "N",
+"Cname": "The mirrored halves",
+"Cwalk": [
+3903,
+3716,
+3919
+]
+},
+{
+"id": "lake_ring",
+"site": "s2_dungeon",
+"name": "The Ringmere",
+"q": 2,
+"type": "dungeon",
+"floors": 3,
+"A": "51c1b348cd63f9e7fe03da997ee3bda5",
+"Awalk": [
+4859,
+4879,
+4971
+],
+"B": "76aae3420e6f09d1c6105a1693eadb35",
+"BL": "H",
+"Bname": "Flooded halls",
+"Bwalk": [
+7736,
+7746,
+7753
+],
+"C": "46998c8f98577053793e2217499724b4",
+"CL": "M",
+"Cname": "The underground river",
+"Cwalk": [
+7062,
+7203,
+7319
+]
+},
+{
+"id": "moonglass",
+"site": "s2_b_moonglass",
+"name": "Moonglass Spire",
+"q": 2,
+"type": "tower",
+"floors": 1,
+"A": "58af6c09fb72f6bf08df8ee7e588161b",
+"Awalk": [
+2513
+],
+"B": "e42a63562ee4a888f884e8d2e56fcdc2",
+"BL": "D",
+"Bname": "Tower round a shaft",
+"Bwalk": [
+3827
+],
+"C": "5478a91cbc0b60ebaee1ed733042920d",
+"CL": "K",
+"Cname": "Towers and sky-bridges",
+"Cwalk": [
+2674
+]
+},
+{
+"id": "crystal_grotto",
+"site": "s2_b_crystal_grotto",
+"name": "Glimmerdeep",
+"q": 2,
+"type": "dungeon",
+"floors": 1,
+"A": "07619cf53f9aa97df6f1cda468528fd5",
+"Awalk": [
+3578
+],
+"B": "1084299444ce544144bb66b273a4418e",
+"BL": "E",
+"Bname": "Ant-hill warren",
+"Bwalk": [
+6874
+],
+"C": "bcf27280add5aa9755f84d4e59a42609",
+"CL": "P",
+"Cname": "Sinkholes and the far caverns",
+"Cwalk": [
+7409
+]
+},
+{
+"id": "root_hollow",
+"site": "s2_b_root_hollow",
+"name": "Root Hollow",
+"q": 2,
+"type": "dungeon",
+"floors": 1,
+"A": "b96ae27074b1c01f6850fb021aac311a",
+"Awalk": [
+3587
+],
+"B": "337fb5627a765ae64d9fd0609b286368",
+"BL": "F",
+"Bname": "Hill in the cave",
+"Bwalk": [
+7234
+],
+"C": "eb297765a6152c9a800752db52ecfe25",
+"CL": "R",
+"Cname": "The root web",
+"Cwalk": [
+4260
+]
+},
+{
+"id": "observatory",
+"site": "s3_tower",
+"name": "Starlit Observatory",
+"q": 3,
+"type": "tower",
+"floors": 4,
+"A": "af83b4c745e1d779320a345d8e68729e",
+"Awalk": [
+2455,
+2410,
+2456,
+2428
+],
+"B": "a657087bb8dcd053fe067dff93dfa746",
+"BL": "D",
+"Bname": "Tower round a shaft",
+"Bwalk": [
+3836,
+3821,
+3818,
+3912
+],
+"C": "bef36b35f9c92f5b6d038f670c5a70ee",
+"CL": "L",
+"Cname": "Hub, spokes and the loop back",
+"Cwalk": [
+2162,
+2418,
+2396,
+2576
+]
+},
+{
+"id": "bone_pit",
+"site": "s3_dungeon",
+"name": "Bonedeep",
+"q": 3,
+"type": "dungeon",
+"floors": 4,
+"A": "8a23fc325add26d234979288ed877d37",
+"Awalk": [
+5175,
+5173,
+5189,
+5353
+],
+"B": "6c02fb7a01ee1b090cba1417b884d6bc",
+"BL": "G",
+"Bname": "Chasm and bridges",
+"Bwalk": [
+4591,
+4824,
+4642,
+5288
+],
+"C": "a6c207bcc140aee52976cd90950944c4",
+"CL": "P",
+"Cname": "Sinkholes and the far caverns",
+"Cwalk": [
+7938,
+7353,
+7379,
+7179
+]
+},
+{
+"id": "sky_cloister",
+"site": "s3_b_sky_cloister",
+"name": "Sky Cloister",
+"q": 3,
+"type": "tower",
+"floors": 2,
+"A": "2a994a297634461a8361954bfc786345",
+"Awalk": [
+1372,
+1319
+],
+"B": "8c3a93745385aadf6edc898e059d8f2d",
+"BL": "A",
+"Bname": "Wings and long halls",
+"Bwalk": [
+3299,
+4388
+],
+"C": "22c22f0c7a5d8fb1ccf88328b8c52d4d",
+"CL": "K",
+"Cname": "Towers and sky-bridges",
+"Cwalk": [
+2298,
+2585
+]
+},
+{
+"id": "rivendell",
+"site": "s3_b_rivendell",
+"name": "The Dusk Hall",
+"q": 3,
+"type": "tower",
+"floors": 2,
+"A": "dc6c910fa905a4a3ddb32bd606f3ba84",
+"Awalk": [
+2115,
+2167
+],
+"B": "210b0841f4880758a57237f68c005209",
+"BL": "C",
+"Bname": "Keep and courtyards",
+"Bwalk": [
+3658,
+3703
+],
+"C": "d765291241efaaaa7ff5df87b8080422",
+"CL": "O",
+"Cname": "Terraces and switchbacks",
+"Cwalk": [
+3672,
+3599
+]
+},
+{
+"id": "pillared_hall",
+"site": "s3_b_pillared_hall",
+"name": "The Hundred Pillars",
+"q": 3,
+"type": "dungeon",
+"floors": 2,
+"A": "d537683fbf9e80b1101c82c9d8aaed85",
+"Awalk": [
+3754,
+3804
+],
+"B": "2a9c51869f06ea16101dc2406f10c8f3",
+"BL": "B",
+"Bname": "Galleries and raised walkways",
+"Bwalk": [
+7640,
+7713
+],
+"C": "7e0680de57ed685eeebdb991616569df",
+"CL": "Q",
+"Cname": "The stacks",
+"Cwalk": [
+7469,
+7573
+]
+},
+{
+"id": "dawn_sanctum",
+"site": "s4_tower",
+"name": "Dawn Sanctum",
+"q": 4,
+"type": "tower",
+"floors": 4,
+"A": "ac4ca78cf9266b4cdf9f0f47a89d53cc",
+"Awalk": [
+2498,
+2486,
+2515,
+2481
+],
+"B": "1eeef8cc66d55d94edfa17a7276217d6",
+"BL": "A",
+"Bname": "Wings and long halls",
+"Bwalk": [
+3280,
+4279,
+3340,
+4565
+],
+"C": "5a77023501678baa8f977e50b888e04b",
+"CL": "N",
+"Cname": "The mirrored halves",
+"Cwalk": [
+3929,
+3744,
+3757,
+3745
+]
+},
+{
+"id": "lava_archipelago",
+"site": "s4_dungeon",
+"name": "The Molten Isles",
+"q": 4,
+"type": "dungeon",
+"floors": 4,
+"A": "a8dc0ef694c86268f56f5c0133433613",
+"Awalk": [
+5103,
+5116,
+5150,
+5217
+],
+"B": "1f09d5ec6b8fd8f2abc85e9d991f1a26",
+"BL": "G",
+"Bname": "Chasm and bridges",
+"Bwalk": [
+4755,
+4736,
+4776,
+4989
+],
+"C": "02adaa439d5409ee1abbe98e767b6001",
+"CL": "M",
+"Cname": "The underground river",
+"Cwalk": [
+7129,
+7007,
+7052,
+7400
+]
+},
+{
+"id": "reflecting_hall",
+"site": "s4_b_reflecting_hall",
+"name": "The Still Hall",
+"q": 4,
+"type": "tower",
+"floors": 2,
+"A": "a192800790aaf4f6d7ef2fe2db107273",
+"Awalk": [
+2422,
+2481
+],
+"B": "293121d12d2f760f5cc6a7c02fb3f68e",
+"BL": "H",
+"Bname": "Flooded halls",
+"Bwalk": [
+3308,
+3490
+],
+"C": "c566b0f57c2b9c844240159eb8c7065b",
+"CL": "I",
+"Cname": "The ruin fallen into the earth",
+"Cwalk": [
+3950,
+3860
+]
+},
+{
+"id": "boulder_field",
+"site": "s4_b_boulder_field",
+"name": "Tumblestone",
+"q": 4,
+"type": "dungeon",
+"floors": 2,
+"A": "226c2af25b8d1c661079d10272eb68aa",
+"Awalk": [
+3632,
+3624
+],
+"B": "80123dca2229700d6bc8bca784f67990",
+"BL": "F",
+"Bname": "Hill in the cave",
+"Bwalk": [
+7249,
+7519
+],
+"C": "b70cebc469d5eb0d7c1ec1d3f2753aed",
+"CL": "O",
+"Cname": "Terraces and switchbacks",
+"Cwalk": [
+7713,
+7730
+]
+},
+{
+"id": "spiral_chasm",
+"site": "s4_b_spiral_chasm",
+"name": "The Winding Deep",
+"q": 4,
+"type": "dungeon",
+"floors": 2,
+"A": "500afef8d436c645cac2322a9b3a983b",
+"Awalk": [
+3086,
+3210
+],
+"B": "a3da23e4d6ffdeee926def37d0474ffa",
+"BL": "G",
+"Bname": "Chasm and bridges",
+"Bwalk": [
+4849,
+5063
+],
+"C": "cd87014b7b775b164dd7dff303a7b9ee",
+"CL": "J",
+"Cname": "The spiral descent",
+"Cwalk": [
+7425,
+7578
+]
+}
+]

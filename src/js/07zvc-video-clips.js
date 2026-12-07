@@ -23,6 +23,9 @@ var ZVCLIP={
     pn_world_tree:'A very slow descent toward the lake; the glowing World Tree under the water pulses gently, light flowing along its roots and branches like breath; ripples cross the glassy surface; village lights twinkle.',
     pn_saga_orbs:'A slow push-in toward the two orbs; the pale light inside them breathes slowly; the golden chains of light shimmer; the twins stand still, their cloaks stirring.',
     // ── the opening (the saga, act 0) ──
+    pn_saga_cradles:'A very slow push-in along the row of empty cradles; candlelight flickers; dust drifts in a thin shaft of grey light; a curtain stirs in a draught. Quiet and still.',      /* round 170: the opening, whole (Kris ✓ r169 video) */
+    pn_saga_raised:'The villagers gather round the two small children with warm smiles; firelight flickers on faces; a slow, gentle drift sideways; the youngest villagers lean in.',
+    pn_saga_eyes:'The twins\' eyes glow softly as the runes on the old stones answer, lighting one after another with a pale blue glow; mist curls round the stones; a slow push-in.',
     pn_saga_storm_b:'Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in.',
     pn_saga_basket:'The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly.',
     pn_saga_sendoff:'The villagers wave; cloaks and banners stir in the wind; the morning light grows; a slow pull-back.',
@@ -38,9 +41,10 @@ var ZVCLIP={
     pn_cel_children:'The children run and play in the sunlight; grass and flowers sway; a slow, warm drift.'
   },
   // the order to make them in — wave 1 is the pilot (5 clips): judge the look before paying for more
-  WAVES:{1:['pn_forges_lodestar','pn_binders_free','pn_build_bram','pn_fh_cast_twins','pn_world_tree'],
+  WAVES:{4:['pn_saga_cradles','pn_saga_storm_b','pn_saga_basket','pn_saga_raised','pn_saga_eyes'],      /* round 170: the opening as one whole cut-scene — the test (Kris ✓ r169 video) */
+         1:['pn_forges_lodestar','pn_binders_free','pn_build_bram','pn_fh_cast_twins','pn_world_tree'],
          2:['pn_lines_life','pn_build_mira','pn_build_dunn','pn_twin_teach_m','pn_twin_teach_f','pn_saga_orbs'],
-         3:['pn_saga_storm_b','pn_saga_basket','pn_saga_sendoff','pn_saga_ashnight_b','pn_saga_stonefall_b','pn_saga_blacktide_b','pn_fh_shards','pn_fh_gods','pn_end_gods_lead','pn_cel_feast','pn_cel_children']},
+         3:['pn_saga_sendoff','pn_saga_ashnight_b','pn_saga_stonefall_b','pn_saga_blacktide_b','pn_fh_shards','pn_fh_gods','pn_end_gods_lead','pn_cel_feast','pn_cel_children']},
   // where each one plays (for the Lab and the doc): the cut-scene set that shows the panel
   WHERE:{pn_forges_lodestar:'the moment the Lodestar is first made at the great hearth (when it first comes into your hands)',
     pn_binders_free:'the first spirit you free (then the line of light)', pn_lines_life:'the first spirit you free, after the chains fall',
