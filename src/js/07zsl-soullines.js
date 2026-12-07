@@ -70,7 +70,7 @@ var ZSL=(function(){
       own.push(Math.hypot(p.x-G.C.x,p.y-G.C.y)<60?-1:b); cut.push(bd<S.HAM.ring-0.2||Math.hypot(p.x-G.C.x,p.y-G.C.y)<29?1:0); }); return {id:ri,pts:P,owner:own,cut:cut}; });
     var CH=src.CH||32, cb={}, put=function(x0,y0,x1,y1,kind,id){ for(var cx=Math.floor(x0/CH);cx<=Math.floor(x1/CH);cx++)for(var cy=Math.floor(y0/CH);cy<=Math.floor(y1/CH);cy++){ var k=cx+'_'+cy, e=cb[k]||(cb[k]={st:[],z:[],ru:[],rd:[]}); if(e[kind].indexOf(id)<0)e[kind].push(id); } };
     roads.forEach(function(r){ r.pts.forEach(function(p){ put(p.x-2,p.y-2,p.x+2,p.y+2,'rd',r.id); }); });
-    St.forEach(function(s){ for(var i=0;i<s.pts.length;i++){ var p=s.pts[i]; put(p.x-2,p.y-2,p.x+2,p.y+2,'st',s.id); } });
+    St.forEach(function(s){ for(var i=0;i<s.pts.length;i++){ var p=s.pts[i], M=S.BLEED||10; put(p.x-M,p.y-M,p.x+M,p.y+M,'st',s.id); } });      /* round 169 (Kris: "an awkward cut-off between the world tree and the lake"): a line's glow reaches well past it — every chunk its glow can touch paints it (was 2 tiles, so the glow stopped dead at a chunk's edge) */
     Zs.forEach(function(z,i){ var R=S.HAM.ring+2; put(z.x-R,z.y-R,z.x+R,z.y+R,'z',i); });
     runes.forEach(function(r,i){ put(r.x-1,r.y-1,r.x+1,r.y+1,'ru',i); });
     return {St:St,X:X,G:G,runes:runes,reach:reach,cb:cb,CH:CH,roads:roads}; };

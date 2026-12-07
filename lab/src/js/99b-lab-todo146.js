@@ -5,6 +5,8 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t169_sites','⭐ Round 169: all twenty realm sites on bigger floors — every floor mapped','Round 169 tab → top','r169','r169-sites',['r169-sites']],
+    ['t169_video','⭐ Round 169: a whole cut-scene with the Gemini video API — go?','Round 169 tab → the cut-scene plan','r169','r169-video',['r169-video']],
     ['t168_sites','⭐ Round 168: the sites and the whole road to the end — simpler, better side rewards (✓ each)','Round 168 tab → Map 1','r168','r168-p_gold',['r168-entry','r168-p_gold','r168-p_heart','r168-p_sky','r168-p_dragon','r168-p_mira','r168-p_runa','r168-p_clean','r168-x_armor','r168-x_castle','r168-x_fairy','r168-x_camp','r168-x_alpha','r168-x_bounty','r168-x_villager','r168-x_crypt','r168-x_relic','r168-x_sky','r168-x_deeds']],
     ['t168_first','⭐ Round 168: the first ten minutes and every place — the recommendations','Round 168 tab → Map 2','r168','r168-f_wolf',['r168-f_wolf','r168-f_errands','r168-f_twin','r168-f_goal','r168-f_pia','r168-f_stable','r168-f_places','r168-f_hallvard']],
     ['t167_props','⭐ Round 167: re-save the pages? the road pieces, the town at size B with funding','Round 167 tab → This round\'s proposals','r167','r167-roads',['r167-resave','r167-roads','r167-town']],

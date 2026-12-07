@@ -140,3 +140,53 @@ ZR167.veil=function(on){ var d=document.getElementById('zr167v'); if(!on){ if(d)
 // the Sovereign staff has two roads (Kris asked where else it comes from): the journal's step and the great-hearth lesson named only the apothecary's
 (function(){ if(typeof ZLES!=='undefined'&&ZLES.L)ZLES.L.forEach(function(l){ if(l[0]==='hearth')l[5]='At Muspelheim\'s great hearth you will need the Sovereign staff and all four Heartglasses — together they make the Lodestar. The staff is yours when all sixteen mage-tower masters are beaten; or, once the forges rise, the apothecary works an Arcane staff up into one (6,000 gold, two rubies, two sapphires, two emeralds and a skystone).'; });
   if(typeof ZJOUR==='undefined'||!ZJOUR.steps)return; var s0=ZJOUR.steps; ZJOUR.steps=function(ws){ var L=s0.apply(this,arguments); try{ L.forEach(function(s){ if(s.id==='sov')s.t='The Sovereign staff: beat all sixteen mage towers — or the apothecary works an Arcane staff up into one once the forges rise (6,000 gold and gems)'; }); }catch(e){} return L; }; })();
+
+// ── 10 · round 169 (Kris, the end over Mirror Lake: "i like the idea of the world tree being below the water, let's keep this, but make it more
+// subtle and seeming below the water … an old piece of asgard … if this is the planned tops of the buildings … they need to seem more like
+// they are below the water"):
+//  · the World-Tree tattoo where it crosses water is laid UNDER the water: its light there is cut to about a third and washed with the lake's
+//    blue (on land it stays as it is — the paths of grass and stone after the end);
+//  · Asgard's sunken spires (16t ZAFTER.spires — the planned tops of the citadel's crown and four wall towers) sit lower in the water,
+//    paler, tinted by the lake and half see-through, with the water's band over their foot — drowned, not standing on the lake.
+ZR167.UNDER={ keep:0.32, tint:'rgba(20,70,110,0.55)' };
+(function(){ if(typeof ZSL==='undefined'||!ZSL.paint)return; var p0=ZSL.paint;
+  ZSL.paint=function(ctx,D,V,o){ var r=p0.apply(this,arguments); try{ var ws=game.scene.getScene('World'); if(!ws||!ws.tiles||!V||!(V.k>0))return r; var k=V.k, N=WCH, wt={}; [T.DEEP_WATER,T.SHALLOW_WATER,T.OCEAN].forEach(function(t){ if(t!==undefined)wt[t]=1; });
+      var any=false; for(var j=0;j<N&&!any;j++)for(var i=0;i<N;i++){ var row=ws.tiles[V.y0+j]; if(row&&wt[row[V.x0+i]]){ any=true; break; } } if(!any)return r;
+      ctx.save(); for(var y=0;y<N;y++){ var row2=ws.tiles[V.y0+y]; if(!row2)continue; for(var x=0;x<N;x++){ if(!wt[row2[V.x0+x]])continue;
+          ctx.globalCompositeOperation='destination-out'; ctx.fillStyle='rgba(0,0,0,'+(1-ZR167.UNDER.keep)+')'; ctx.fillRect(x*k,y*k,k,k);
+          ctx.globalCompositeOperation='source-atop'; ctx.fillStyle=ZR167.UNDER.tint; ctx.fillRect(x*k,y*k,k,k); } } ctx.restore(); }catch(e){} return r; }; })();
+(function(){ if(typeof ZAFTER==='undefined'||!ZAFTER.spires)return; var s0=ZAFTER.spires;
+  ZAFTER.spires=function(ws){ var r=s0.apply(this,arguments); try{ (ws._zaSp||[]).forEach(function(o){ if(!o||!o.scene)return;
+        if(o.type==='Image'&&o.setCrop&&o.texture&&o.texture.key!=='__WHITE'){ var f=0.3, H=o.height; o.setCrop(0,0,o.width,H*f); o.y=o.y+o.displayHeight*0.12; o.setTint(0x7fa6bf); o.setAlpha(0.55); }
+        else if(o.type==='Graphics'){ o.setAlpha(0.45); }
+        else if(o.type==='Ellipse'){ o.setFillStyle(0x0d3a52,0.55); o.setScale(1.25,1.4); } }); }catch(e){} return r; }; })();
+
+// ── 11 · round 169 (Kris: "you should also be able to click on 'next tip' while loading to see another tip"): every loading screen's tip line
+// gets a "Next tip ›" button; it shows another tip at once (and the screen's own 7-second turn carries on from there).
+(function(){ if(typeof document==='undefined')return; var st=document.createElement('style');
+  st.textContent='.zl-tip{pointer-events:auto}.zl-next{margin-left:10px;background:rgba(20,30,48,.85);border:1px solid #6fe3f5;color:#dffaff;border-radius:7px;padding:2px 10px;font:12px "Segoe UI",sans-serif;cursor:pointer;vertical-align:1px}.zl-next:hover{background:#1d3550}';
+  document.head.appendChild(st);
+  var next=function(){ try{ if(typeof ZR166!=='undefined'&&ZR166.one&&ZR166.one.tip)return ZR166.one.tip(); return typeof ZLOADS!=='undefined'&&ZLOADS.tip?ZLOADS.tip():null; }catch(e){ return null; } };
+  var dress=function(){ var L=document.querySelectorAll('.zl-tip'); for(var i=0;i<L.length;i++){ var el=L[i]; if(el.querySelector('.zl-next'))continue;
+      var sp=el.querySelector('span'); if(!sp){ sp=document.createElement('span'); var n=el.firstChild; var move=[]; while(n){ if(!(n.nodeType===1&&n.tagName==='B'))move.push(n); n=n.nextSibling; } move.forEach(function(m){ sp.appendChild(m); }); el.appendChild(sp); }
+      var b=document.createElement('button'); b.type='button'; b.className='zl-next'; b.textContent='Next tip ›'; b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); var s=this.parentNode.querySelector('span'), t=next(); if(s&&t)s.textContent=' '+t; }); el.appendChild(b); } };
+  setInterval(dress,400); })();
+
+// ── 12 · round 169 (Kris: "there shouldn't be other structures on top of passageways between realms"): no camp (or anything that asks
+// _nearSafeSpot) is set within 9 tiles of a border crossing — the bridges, lifts and passes stay clear. (A camp that stood on one moves
+// elsewhere; the rest keep their places.)
+(function(){ if(typeof WorldScene==='undefined')return; var P=WorldScene.prototype, n0=P._nearSafeSpot; if(!n0)return;
+  P._nearSafeSpot=function(tx,ty,r){ if(n0.apply(this,arguments))return true; var G=(this.wd&&this.wd.gates)||[];
+    for(var i=0;i<G.length;i++){ var g=G[i]; if(Math.hypot(tx-g.x,ty-g.y)<(g.dir==='v'?9:9)+((g.cells&&g.cells.length)?Math.min(14,g.cells.length/10):6))return true; } return false; }; })();
+
+// ── 13 · round 169 (Kris: "the effect i'm seeing also could be from the aurora reflecting on the water … this is weird, and not adding value.
+// let's remove the aurora reflecting feature"): the aurora is no longer drawn in the water (round 159's ZAW159) — and there is none in the sky
+// either since round 159, so night skies are plain.
+if(typeof ZAW159!=='undefined')ZAW159.on=false;
+if(typeof ZQF157!=='undefined'&&ZQF157.part)ZQF157.part.aurora=false;
+
+// ── 14 · the loading tips brought up to date (found while adding "Next tip"): the old seal rule, and three more things worth knowing
+if(typeof ZLOADS!=='undefined'&&ZLOADS.TIPS){ ZLOADS.TIPS=ZLOADS.TIPS.map(function(t){ return /Treasure sites unseal/.test(t)?'Each realm\'s boss dungeon is open from the start and wins its mount. Its tower wants the four quarters of the sigil stone — your journal lists them.':t; });
+  ZLOADS.TIPS.push('The forges rise one by one as each realm\'s tower and dungeon fall — go in any order. Muspelheim\'s gate wants all four forge keys.',
+    'The Sovereign staff: beat all sixteen mage-tower masters — or have the apothecary work an Arcane staff up into one once the forges rise.',
+    'Gems come from chests and camps (each realm its own), a guardian\'s first defeat, elites and Alphas — and the jeweler, for gold and Dungeon Coins.'); }

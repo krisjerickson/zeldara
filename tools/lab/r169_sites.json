@@ -1,0 +1,228 @@
+[
+{
+"id": "s1_tower",
+"name": "Silverwood Palace",
+"type": "tower",
+"q": 1,
+"floors": 3,
+"walk": [
+2625,
+2561,
+2608
+]
+},
+{
+"id": "s1_dungeon",
+"name": "Sunken Courtyard",
+"type": "dungeon",
+"q": 1,
+"floors": 3,
+"walk": [
+5081,
+5155,
+5274
+]
+},
+{
+"id": "s1_b_elven_library",
+"name": "The Leafbound Library",
+"type": "tower",
+"q": 1,
+"floors": 1,
+"walk": [
+2610
+]
+},
+{
+"id": "s1_b_hyrule_keep",
+"name": "The Pale Keep",
+"type": "tower",
+"q": 1,
+"floors": 1,
+"walk": [
+2565
+]
+},
+{
+"id": "s1_b_mushroom_forest",
+"name": "The Toadstool Deep",
+"type": "dungeon",
+"q": 1,
+"floors": 1,
+"walk": [
+4405
+]
+},
+{
+"id": "s2_tower",
+"name": "Rimehall",
+"type": "tower",
+"q": 2,
+"floors": 3,
+"walk": [
+2463,
+2536,
+2453
+]
+},
+{
+"id": "s2_dungeon",
+"name": "The Ringmere",
+"type": "dungeon",
+"q": 2,
+"floors": 3,
+"walk": [
+4859,
+4879,
+4971
+]
+},
+{
+"id": "s2_b_moonglass",
+"name": "Moonglass Spire",
+"type": "tower",
+"q": 2,
+"floors": 1,
+"walk": [
+2513
+]
+},
+{
+"id": "s2_b_crystal_grotto",
+"name": "Glimmerdeep",
+"type": "dungeon",
+"q": 2,
+"floors": 1,
+"walk": [
+3578
+]
+},
+{
+"id": "s2_b_root_hollow",
+"name": "Root Hollow",
+"type": "dungeon",
+"q": 2,
+"floors": 1,
+"walk": [
+3587
+]
+},
+{
+"id": "s3_tower",
+"name": "Starlit Observatory",
+"type": "tower",
+"q": 3,
+"floors": 4,
+"walk": [
+2455,
+2410,
+2456,
+2428
+]
+},
+{
+"id": "s3_dungeon",
+"name": "Bonedeep",
+"type": "dungeon",
+"q": 3,
+"floors": 4,
+"walk": [
+5175,
+5173,
+5189,
+5353
+]
+},
+{
+"id": "s3_b_sky_cloister",
+"name": "Sky Cloister",
+"type": "tower",
+"q": 3,
+"floors": 2,
+"walk": [
+1372,
+1319
+]
+},
+{
+"id": "s3_b_rivendell",
+"name": "The Dusk Hall",
+"type": "tower",
+"q": 3,
+"floors": 2,
+"walk": [
+2115,
+2167
+]
+},
+{
+"id": "s3_b_pillared_hall",
+"name": "The Hundred Pillars",
+"type": "dungeon",
+"q": 3,
+"floors": 2,
+"walk": [
+3754,
+3804
+]
+},
+{
+"id": "s4_tower",
+"name": "Dawn Sanctum",
+"type": "tower",
+"q": 4,
+"floors": 4,
+"walk": [
+2498,
+2486,
+2515,
+2481
+]
+},
+{
+"id": "s4_dungeon",
+"name": "The Molten Isles",
+"type": "dungeon",
+"q": 4,
+"floors": 4,
+"walk": [
+5103,
+5116,
+5150,
+5217
+]
+},
+{
+"id": "s4_b_reflecting_hall",
+"name": "The Still Hall",
+"type": "tower",
+"q": 4,
+"floors": 2,
+"walk": [
+2422,
+2481
+]
+},
+{
+"id": "s4_b_boulder_field",
+"name": "Tumblestone",
+"type": "dungeon",
+"q": 4,
+"floors": 2,
+"walk": [
+3632,
+3624
+]
+},
+{
+"id": "s4_b_spiral_chasm",
+"name": "The Winding Deep",
+"type": "dungeon",
+"q": 4,
+"floors": 2,
+"walk": [
+3086,
+3210
+]
+}
+]
