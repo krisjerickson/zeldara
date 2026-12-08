@@ -1,0 +1,290 @@
+{
+ "now": [
+  {
+   "boss": "Grubnash (Gildenmark boss)",
+   "T": 1436,
+   "hit": 18,
+   "hits": 80,
+   "secs": 36,
+   "bossHit": 6,
+   "armorOnly": 6.3,
+   "hitsToFall": 8.5
+  },
+  {
+   "boss": "Granny Greenteeth (Fernheim)",
+   "T": 3478,
+   "hit": 47,
+   "hits": 74,
+   "secs": 67,
+   "bossHit": 10,
+   "armorOnly": 7.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Brokkrun (Cragland)",
+   "T": 6156,
+   "hit": 80,
+   "hits": 77,
+   "secs": 70,
+   "bossHit": 17,
+   "armorOnly": 9.0,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Malgorath (Cinderheim)",
+   "T": 11232,
+   "hit": 155,
+   "hits": 73,
+   "secs": 65,
+   "bossHit": 26,
+   "armorOnly": 10.7,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Krag, forge-master",
+   "T": 8910,
+   "hit": 55,
+   "hits": 162,
+   "secs": 146,
+   "bossHit": 26,
+   "armorOnly": 11.5,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Surtharn",
+   "T": 20400,
+   "hit": 365,
+   "hits": 56,
+   "secs": 50,
+   "bossHit": 26,
+   "armorOnly": 12.0,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Solmyrk",
+   "T": 12060,
+   "hit": 361,
+   "hits": 33,
+   "secs": 30,
+   "bossHit": 26,
+   "armorOnly": 12.7,
+   "hitsToFall": 10.0
+  }
+ ],
+ "now2": [
+  {
+   "boss": "Grubnash (Gildenmark boss)",
+   "T": 1436,
+   "hit": 18,
+   "hits": 80,
+   "secs": 36,
+   "bossHit": 6,
+   "armorOnly": 6.3,
+   "hitsToFall": 8.5
+  },
+  {
+   "boss": "Granny Greenteeth (Fernheim)",
+   "T": 3478,
+   "hit": 47,
+   "hits": 74,
+   "secs": 67,
+   "bossHit": 10,
+   "armorOnly": 7.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Brokkrun (Cragland)",
+   "T": 6156,
+   "hit": 80,
+   "hits": 77,
+   "secs": 70,
+   "bossHit": 17,
+   "armorOnly": 9.1,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Malgorath (Cinderheim)",
+   "T": 11232,
+   "hit": 134,
+   "hits": 84,
+   "secs": 76,
+   "bossHit": 26,
+   "armorOnly": 11.7,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Krag, forge-master",
+   "T": 8910,
+   "hit": 47,
+   "hits": 188,
+   "secs": 169,
+   "bossHit": 26,
+   "armorOnly": 12.5,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Surtharn",
+   "T": 20400,
+   "hit": 322,
+   "hits": 63,
+   "secs": 57,
+   "bossHit": 26,
+   "armorOnly": 13.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Solmyrk",
+   "T": 12060,
+   "hit": 318,
+   "hits": 38,
+   "secs": 34,
+   "bossHit": 26,
+   "armorOnly": 14.0,
+   "hitsToFall": 10.0
+  }
+ ],
+ "cut30": [
+  {
+   "boss": "Grubnash (Gildenmark boss)",
+   "T": 1436,
+   "hit": 16,
+   "hits": 90,
+   "secs": 40,
+   "bossHit": 7,
+   "armorOnly": 6.8,
+   "hitsToFall": 7.9
+  },
+  {
+   "boss": "Granny Greenteeth (Fernheim)",
+   "T": 3478,
+   "hit": 39,
+   "hits": 88,
+   "secs": 79,
+   "bossHit": 10,
+   "armorOnly": 7.9,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Brokkrun (Cragland)",
+   "T": 6156,
+   "hit": 59,
+   "hits": 104,
+   "secs": 93,
+   "bossHit": 17,
+   "armorOnly": 10.6,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Malgorath (Cinderheim)",
+   "T": 11232,
+   "hit": 133,
+   "hits": 84,
+   "secs": 76,
+   "bossHit": 26,
+   "armorOnly": 13.3,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Krag, forge-master",
+   "T": 8910,
+   "hit": 47,
+   "hits": 189,
+   "secs": 170,
+   "bossHit": 26,
+   "armorOnly": 14.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Surtharn",
+   "T": 20400,
+   "hit": 301,
+   "hits": 68,
+   "secs": 61,
+   "bossHit": 26,
+   "armorOnly": 14.8,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Solmyrk",
+   "T": 12060,
+   "hit": 297,
+   "hits": 41,
+   "secs": 37,
+   "bossHit": 26,
+   "armorOnly": 15.7,
+   "hitsToFall": 10.0
+  }
+ ],
+ "cut30lv": [
+  {
+   "boss": "Grubnash (Gildenmark boss)",
+   "T": 1436,
+   "hit": 15,
+   "hits": 95,
+   "secs": 43,
+   "bossHit": 7,
+   "armorOnly": 6.8,
+   "hitsToFall": 7.9
+  },
+  {
+   "boss": "Granny Greenteeth (Fernheim)",
+   "T": 3478,
+   "hit": 33,
+   "hits": 105,
+   "secs": 95,
+   "bossHit": 10,
+   "armorOnly": 7.9,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Brokkrun (Cragland)",
+   "T": 6156,
+   "hit": 44,
+   "hits": 140,
+   "secs": 126,
+   "bossHit": 17,
+   "armorOnly": 10.7,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Malgorath (Cinderheim)",
+   "T": 11232,
+   "hit": 90,
+   "hits": 125,
+   "secs": 113,
+   "bossHit": 26,
+   "armorOnly": 14.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Krag, forge-master",
+   "T": 8910,
+   "hit": 32,
+   "hits": 281,
+   "secs": 253,
+   "bossHit": 26,
+   "armorOnly": 15.2,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Surtharn",
+   "T": 20400,
+   "hit": 213,
+   "hits": 96,
+   "secs": 86,
+   "bossHit": 26,
+   "armorOnly": 16.1,
+   "hitsToFall": 10.0
+  },
+  {
+   "boss": "Solmyrk",
+   "T": 12060,
+   "hit": 211,
+   "hits": 57,
+   "secs": 52,
+   "bossHit": 26,
+   "armorOnly": 17.1,
+   "hitsToFall": 10.0
+  }
+ ]
+}

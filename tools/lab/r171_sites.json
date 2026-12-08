@@ -1,0 +1,1088 @@
+[
+{
+"id": "silverwood",
+"name": "Silverwood Palace",
+"q": 1,
+"type": "tower",
+"floors": 3,
+"img": "018936fc075263a923237993adfe9906",
+"pick": "B",
+"L": "A",
+"walk": [
+3416,
+4446,
+3571
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"sitekey": 1,
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "tune",
+"types": {
+"tune": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"A",
+"maybe",
+"i like having more interaction elements"
+],
+[
+"B",
+"maybe",
+"i like this design best, but we need bigger and fewer rooms, and we need to come up with reasons to go into the different rooms, with different rewards, traps, and things needed to complete the level or overall adventure site"
+],
+[
+"C",
+"cut",
+""
+]
+]
+},
+{
+"id": "sunken_courtyard",
+"name": "Sunken Courtyard",
+"q": 1,
+"type": "dungeon",
+"floors": 3,
+"img": "a60a4e44aadb8f07b242e54ea44e887d",
+"pick": "A+",
+"L": null,
+"walk": [
+5329,
+5360,
+5558
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"sitekey": 1,
+"wake": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"A",
+"maybe",
+"this is the best, but it would be great to have some elements from the B option with some smaller side caverns attached on the sides"
+],
+[
+"B",
+"maybe",
+"overall not the best, but i like some of the extra side-caverns"
+]
+]
+},
+{
+"id": "elven_library",
+"name": "The Leafbound Library",
+"q": 1,
+"type": "tower",
+"floors": 1,
+"img": "1cce860829fec05a9c2506b2453a27f2",
+"pick": "B",
+"L": "B",
+"walk": [
+3895
+],
+"pz": [
+{
+"main": "verse",
+"types": {
+"verse": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"best, but we need to have larger and fewer rooms, probably not all the pillars, and then more interaction spaces in the level"
+]
+]
+},
+{
+"id": "hyrule_keep",
+"name": "The Pale Keep",
+"q": 1,
+"type": "tower",
+"floors": 1,
+"img": "7b9c389506a87af502846847c1b5f436",
+"pick": "B",
+"L": "C",
+"walk": [
+3731
+],
+"pz": [
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"gate": 2,
+"winch": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"A",
+"maybe",
+""
+],
+[
+"B",
+"pick",
+"yes, but we need to keep the interaction spots"
+],
+[
+"C",
+"maybe",
+"this is a nice design that we could use later"
+]
+]
+},
+{
+"id": "mushroom_forest",
+"name": "The Toadstool Deep",
+"q": 1,
+"type": "dungeon",
+"floors": 1,
+"img": "64b4cd780223183c1d58f71499ea0abd",
+"pick": "B",
+"L": "F",
+"walk": [
+7285
+],
+"pz": [
+{
+"main": "order",
+"types": {
+"sitekey": 1,
+"step": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"B",
+"pick",
+"this is best, but we need to have interaction areas"
+],
+[
+"C",
+"maybe",
+"fun concept! we could use this later"
+]
+]
+},
+{
+"id": "frost_cathedral",
+"name": "Rimehall",
+"q": 2,
+"type": "tower",
+"floors": 3,
+"img": "29e1cd9b9e52e330e59845b76b1290e5",
+"pick": "C",
+"L": "N",
+"walk": [
+3901,
+3724,
+3917
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"sitekey": 1,
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"B",
+"cut",
+"we already had something very similar"
+],
+[
+"C",
+"pick",
+"yes, but need to have interaction spaces"
+]
+]
+},
+{
+"id": "lake_ring",
+"name": "The Ringmere",
+"q": 2,
+"type": "dungeon",
+"floors": 3,
+"img": "3766da2a82cfbc65145d93f114dfd833",
+"pick": "HM",
+"L": "HM",
+"walk": [
+7979,
+8104,
+8092
+],
+"pz": [
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"like it, combine with C. also need interaction spaces"
+],
+[
+"C",
+"maybe",
+"i like this concept, maybe combine with B"
+]
+]
+},
+{
+"id": "moonglass",
+"name": "Moonglass Spire",
+"q": 2,
+"type": "tower",
+"floors": 1,
+"img": "bd4d88835c95a379332939da18697051",
+"pick": "B",
+"L": "D",
+"walk": [
+3827
+],
+"pz": [
+{
+"main": "pick",
+"types": {
+"pick": 4,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"B",
+"pick",
+"like it, add in interaction spaces"
+],
+[
+"C",
+"maybe",
+"i like this for a future design!"
+]
+]
+},
+{
+"id": "crystal_grotto",
+"name": "Glimmerdeep",
+"q": 2,
+"type": "dungeon",
+"floors": 1,
+"img": "549e02045d8588177a9880bbc7c78dbf",
+"pick": "C",
+"L": "P",
+"walk": [
+7421
+],
+"pz": [
+{
+"main": "tune",
+"types": {
+"tune": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"nice design to consider for future"
+],
+[
+"C",
+"pick",
+""
+]
+]
+},
+{
+"id": "root_hollow",
+"name": "Root Hollow",
+"q": 2,
+"type": "dungeon",
+"floors": 1,
+"img": "db445d22456a3b675984c25646a1999e",
+"pick": "C",
+"L": "R",
+"walk": [
+4270
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"sitekey": 1,
+"wake": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+}
+],
+"kris": [
+[
+"C",
+"pick",
+"great, add in interactions"
+]
+]
+},
+{
+"id": "observatory",
+"name": "Starlit Observatory",
+"q": 3,
+"type": "tower",
+"floors": 4,
+"img": "fdd2f1f6ee4cac52fc38d44d1b68fb12",
+"pick": "A",
+"L": null,
+"walk": [
+2455,
+2410,
+2456,
+2428
+],
+"pz": [
+{
+"main": "lever",
+"types": {
+"lever": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+},
+{
+"main": "lever",
+"types": {
+"lever": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+},
+{
+"main": "lever",
+"types": {
+"lever": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+},
+{
+"main": "lever",
+"types": {
+"lever": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+}
+],
+"kris": [
+[
+"A",
+"pick",
+""
+]
+]
+},
+{
+"id": "bone_pit",
+"name": "Bonedeep",
+"q": 3,
+"type": "dungeon",
+"floors": 4,
+"img": "34d9cc99ec1fb11b616196403d974d08",
+"pick": "C",
+"L": "P",
+"walk": [
+7908,
+7332,
+7354,
+7245
+],
+"pz": [
+{
+"main": "verse",
+"types": {
+"verse": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+},
+{
+"main": "verse",
+"types": {
+"verse": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+},
+{
+"main": "verse",
+"types": {
+"verse": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+},
+{
+"main": "verse",
+"types": {
+"verse": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"C",
+"pick",
+"good, add interactions and the bones from option A"
+]
+]
+},
+{
+"id": "sky_cloister",
+"name": "Sky Cloister",
+"q": 3,
+"type": "tower",
+"floors": 2,
+"img": "daa77d601a484efcfab3544c409903fb",
+"pick": "A",
+"L": null,
+"walk": [
+1372,
+1319
+],
+"pz": [
+{
+"main": "tune",
+"types": {
+"tune": 3,
+"cab": 1,
+"gate": 1,
+"winch": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 3
+},
+{
+"main": "tune",
+"types": {
+"tune": 3,
+"gate": 1,
+"winch": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"A",
+"pick",
+""
+]
+]
+},
+{
+"id": "rivendell",
+"name": "The Dusk Hall",
+"q": 3,
+"type": "tower",
+"floors": 2,
+"img": "0737fe75a618e5524741043244ed8785",
+"pick": "A",
+"L": null,
+"walk": [
+2115,
+2167
+],
+"pz": [
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"A",
+"pick",
+""
+]
+]
+},
+{
+"id": "pillared_hall",
+"name": "The Hundred Pillars",
+"q": 3,
+"type": "dungeon",
+"floors": 2,
+"img": "184418000e1923d598cba4d14812b2a2",
+"pick": "A",
+"L": null,
+"walk": [
+3754,
+3804
+],
+"pz": [
+{
+"main": "pick",
+"types": {
+"pick": 4,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 4
+},
+{
+"main": "pick",
+"types": {
+"pick": 4,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 4
+}
+],
+"kris": [
+[
+"A",
+"pick",
+""
+]
+]
+},
+{
+"id": "dawn_sanctum",
+"name": "Dawn Sanctum",
+"q": 4,
+"type": "tower",
+"floors": 4,
+"img": "77dfa1896114761825a3d75a7725d523",
+"pick": "B",
+"L": "A",
+"walk": [
+3435,
+4447,
+3404,
+4544
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"sitekey": 1,
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"yes, but fewer, bigger and different size of rooms. also add interactions"
+]
+]
+},
+{
+"id": "lava_archipelago",
+"name": "The Molten Isles",
+"q": 4,
+"type": "dungeon",
+"floors": 4,
+"img": "3583fc6dca737854d61572a276a3e36e",
+"pick": "A+",
+"L": null,
+"walk": [
+4590,
+4543,
+4408,
+4862
+],
+"pz": [
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"plate": 1,
+"block": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "lever",
+"types": {
+"lever": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 2
+}
+],
+"kris": [
+[
+"A",
+"pick",
+"like it, but add in some of the islands and bridges  in between "
+],
+[
+"B",
+"maybe",
+""
+]
+]
+},
+{
+"id": "reflecting_hall",
+"name": "The Still Hall",
+"q": 4,
+"type": "tower",
+"floors": 2,
+"img": "49f1d056615a28cf735f285681b09d44",
+"pick": "C",
+"L": "I",
+"walk": [
+4048,
+3954
+],
+"pz": [
+{
+"main": "order",
+"types": {
+"step": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+},
+{
+"main": "order",
+"types": {
+"step": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 1
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"like it overall"
+],
+[
+"C",
+"maybe",
+"best, build from this. but make larger and less rooms, add interactions."
+]
+]
+},
+{
+"id": "boulder_field",
+"name": "Tumblestone",
+"q": 4,
+"type": "dungeon",
+"floors": 2,
+"img": "e7324aa901aa1fa9a9428089d5820820",
+"pick": "B",
+"L": "F",
+"walk": [
+7247,
+7302
+],
+"pz": [
+{
+"main": "plates",
+"types": {
+"plate": 2,
+"block": 2,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "plates",
+"types": {
+"plate": 2,
+"block": 2,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"B",
+"maybe",
+"like it, but add in some rooms like in A"
+]
+]
+},
+{
+"id": "spiral_chasm",
+"name": "The Winding Deep",
+"q": 4,
+"type": "dungeon",
+"floors": 2,
+"img": "b70e72e78ee6a12b36266d69d002a4ed",
+"pick": "C",
+"L": "J",
+"walk": [
+7425,
+7578
+],
+"pz": [
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"cab": 1,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+},
+{
+"main": "wake",
+"types": {
+"wake": 3,
+"rune": 1
+},
+"trap": true,
+"chest": true,
+"sec": 1,
+"rooms": 0
+}
+],
+"kris": [
+[
+"A",
+"maybe",
+""
+],
+[
+"C",
+"pick",
+""
+]
+]
+}
+]

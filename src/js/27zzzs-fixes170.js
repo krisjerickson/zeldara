@@ -55,3 +55,24 @@ setTimeout(function(){ if(typeof WorldScene==='undefined')return; var P=WorldSce
       if(M&&M.goal&&M.goal.call&&Pm&&p){ M._t170=(M.stuck>1.0)?(M._t170||0)+dt:0;
         if(M._t170>2.5){ M._t170=0; var s=null, tx0=Math.floor(p.x/TILE), ty0=Math.floor(p.y/TILE); for(var rr=1;rr<=12&&!s;rr++)for(var a=0;a<rr*8&&!s;a++){ var an=a/(rr*8)*Math.PI*2, x=(tx0+Math.round(Math.cos(an)*rr))*TILE+16, y=(ty0+Math.round(Math.sin(an)*rr))*TILE+16; if(this._canGo(x,y,Pm.id)&&!(_inVillagePx&&!this.islKey&&_inVillagePx(x,y,0.5)))s={x:x,y:y}; }
           if(s){ Pm.x=s.x; Pm.y=s.y; M.stuck=0; } } } }catch(e){} return r; }; },500);
+// ── 4 · Asgard after a load (Kris: "when you load and are in asgard, somehow the bifrost disappeared, asgard only loaded pixel art for the buildings,
+//      and you are effectively stuck on the asgard island"). Asgard and the Bifröst are re-made on every load (ZASG.watch) — but the Bifröst is laid
+//      from the end of the village pier, which is only known once the village's harbour has been planned, and Asgard's and the Bifröst's paintings
+//      come in the background after the world is up (ZScn LATER), so a load far out on Asgard could dress the city before its paintings were in
+//      (the drawn stand-ins stayed) and find no pier end to lay the bridge from. Now: the pier's end is kept in the save the first time it is known
+//      and used when the village has not been planned yet; Asgard's and the Bifröst's paintings are fetched first when Asgard is standing; the city
+//      is dressed again, and the Bifröst's light drawn again, once they arrive; and if the bridge still cannot be laid within a few seconds while you
+//      stand on Asgard, you are set down at the notch at the end of the pier with a word of why. ──
+ZX170.ASG=/^(asg_|asc-|bifrost)/;
+ZX170.asg=function(){ try{ if(typeof ZASG==='undefined'||typeof game==='undefined')return; var ws=game.scene.getScene('World'); if(!ws||!ws.wd||!ws.playerState||!ws.player||!ws.sys||!ws.sys.isActive())return; var ps=ws.playerState, wd=ws.wd;
+    if(typeof VR_EXTRA!=='undefined'){ if(VR_EXTRA.pierEnd&&!ps._pierEnd)ps._pierEnd=VR_EXTRA.pierEnd.slice(); else if(!VR_EXTRA.pierEnd&&ps._pierEnd){ VR_EXTRA.pierEnd=ps._pierEnd.slice(); console.warn('round 170b: the pier end restored from the save'); } }
+    if(!ps.asgardDown||ps.spiritsHome)return; var Z=typeof ZScn!=='undefined'?ZScn:null;
+    if(Z&&!ZX170._asgPro){ ZX170._asgPro=1; try{ Z.promote(ZX170.ASG); }catch(e){} }
+    var ready=!Z||!Z.inLater||Z.inLater(ZX170.ASG);
+    if(ws._asgDress&&!ws._asgDressOK){ if(ready){ ws._asgDressOK=1; if(ws._asgDressEarly){ try{ ZASG.dress(ws); if(ps.bifrost&&wd._bifDone)ZASG.rainbow(ws); }catch(e){} } } else ws._asgDressEarly=1; }
+    // the bridge: laid, or you are taken off the island
+    if(ps.bifrost&&wd._asgDone&&!wd._bifDone){ ZX170._bifT=(ZX170._bifT||0)+1; if(ZX170._bifT>=6){ ZX170._bifT=0; var P=ZASG.plan(ws), tx=Math.floor(ws.player.x/TILE), ty=Math.floor(ws.player.y/TILE), N=ZASG.pierEnd();
+        var to=N?{x:N[0]*TILE+16,y:N[1]*TILE+16}:{x:wd.spawnX,y:wd.spawnY};
+        if(P.isl&&P.isl[ty*WORLD_W+tx]){ ws.player.x=to.x; ws.player.y=to.y; ws.player.cont.setPosition(ws.player.x,ws.player.y); ws.cameras.main.centerOn(ws.player.x,ws.player.y); showNotif(N?'🌈 The Bifröst flickered — you are set down at the notch at the end of the pier.':'🌈 The Bifröst flickered — the runes carry you home to the Green.','#fff2b0'); } } } else ZX170._bifT=0;
+  }catch(e){ if(!ZX170._asgErr){ ZX170._asgErr=1; console.warn('asgard170',e); } } };
+setInterval(ZX170.asg,700);
