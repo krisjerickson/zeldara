@@ -170,7 +170,7 @@ setTimeout(function(){ if(!ZF170.on)return;
   if(typeof ZECO!=='undefined'&&ZECO.prize){ var pz0=ZECO.prize; ZECO.KIND170={boss:1.5,vault:1,island:1,castle:0.75,mage:0.75}; ZECO.prize=function(scene,kind,first){ var g=pz0.apply(this,arguments); var k=ZECO.KIND170[kind]; return k?Math.round(g*k/5)*5:g; }; }
   // Mira's workshop opens when Mira is freed (realm 2's tower); a save that already used it keeps it
   if(typeof ZMIRA!=='undefined'&&ZMIRA.open){ var mo0=ZMIRA.open; ZMIRA.freed=function(ps){ return (ps&&ps.completedQuests||[]).indexOf('s2_tower')>=0; };
-    ZMIRA.open=function(ps){ if(!ps)return false; if(ZMIRA.freed(ps))return true; return mo0.apply(this,arguments)&&!!((ps.traysMade||[]).length); }; }
+    ZMIRA.open=function(ps){ if(!ps)return false; if(ZMIRA.freed(ps))return true; return mo0.apply(this,arguments)&&!!Object.keys(ps.traysMade||{}).length; }; }
 },300);
 setInterval(ZF170.tick,500);
 // the docks (Kris, r168: "2nd one is terrible as the dock goes over an island. put it off to the right at 0 degrees … it doesn't need to be touching the

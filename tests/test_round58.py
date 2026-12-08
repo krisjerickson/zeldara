@@ -17,7 +17,7 @@ with game(new=True, painted=True) as g:
     r = g.js("""(async()=>{ %s var ws=game.scene.getScene('World'), ps=ws.playerState; ps.godMode=true; ps.soulGems={1:1,2:1,3:1,4:1};
       ps.completedQuests=['s1_dungeon','s2_dungeon','s3_dungeon','s4_dungeon','s1_tower','s2_tower','s3_tower','s4_tower']; ps.rescued=[1,2,3,4]; ps.unlockedSections=[1,2,3,4]; _wgApplyGates(ws.wd,ps); await w(2500); if(typeof FairyTalk!=='undefined')FairyTalk.close();
       var site=ws.wd.sites.find(function(s){ return s.type==='volcano_main'; }); ws._enterSite(site); await w(600); var locked=!game.scene.isActive('Dungeon');
-      ps.inventory.push('volcano_key_n','volcano_key_e','volcano_key_s','volcano_key_w'); ws._enterSite(site); await w(5500);
+      ps.inventory.push('volcano_key_n','volcano_key_e','volcano_key_s','volcano_key_w'); var KIT=['sov_staff','heartglass_1','heartglass_2','heartglass_3','heartglass_4']; KIT.forEach(function(k){ ps.inventory.push(k); });      /* round 170b: the gate wants the staff and the four Heartglasses too */ ws._enterSite(site); await w(5500); ps.inventory=ps.inventory.filter(function(i){ return KIT.indexOf(i)<0; });
       var D=game.scene.getScene('Dungeon'); return {locked:locked, run:game.scene.isActive('Dungeon'), musp:D._musp, floor:D.floor, title:document.getElementById('dng-title').textContent}; })()""" % W)
     check('The gate of Muspelheim stays shut without the four keys; with them it opens onto the first hall ("%s")' % r['title'], r['locked'] and r['run'] and r['musp'] and r['floor'] == 0, r)
     # ── 1 the Chain Lifts ──

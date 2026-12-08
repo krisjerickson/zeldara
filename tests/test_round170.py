@@ -13,7 +13,7 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
     r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState; %s ZWALK.on=true; ZFWIN.on=true; ps.f170={}; ps.firstWin=undefined; ps.equip.shield=null; ps.inventory=(ps.inventory||[]).filter(function(i){ return i!=='wood_shield'; }); ps.oswin=0; ps.tq={camp:0,net:0};
       ps.walk='attack'; ZWALK._hits=3; ZWALK.tick(); shut(); var a={walk:ps.walk, fw:ps.firstWin, n:ps.f170.n};
       ps.firstWin=4; ZF170.tick(); var b={walk:ps.walk};
-      ZWALK.unspawn(ws); ps.walk='guild'; ZOSW.talk(ws); shut(); try{ closeModal('quests'); }catch(e){} return new Promise(function(res){ setTimeout(function(){ try{ if(ws.sys.isPaused())ws.sys.resume(); }catch(e){} ZF170.tick(); var hl=(typeof ZHELP!=='undefined'?ZHELP.L:[]).find(function(x){ return x.title==='Free the Gildenmark'; }), card=(ps.f170.goal?'shown · ':'')+(hl?hl.text:'');
+      ZWALK.unspawn(ws); ps.walk='guild'; ZOSW.talk(ws); shut(); try{ closeModal('quests'); }catch(e){} return new Promise(function(res){ setTimeout(function(){ try{ var ft=document.getElementById('fairy-talk'); if(ft)ft.style.display='none'; if(ws.sys.isPaused())ws.sys.resume(); }catch(e){} var due=ps.f170.goalDue; if(due&&!ps.f170.goal)ZF170.goal(ws); var hl=(typeof ZHELP!=='undefined'?ZHELP.L:[]).find(function(x){ return x.title==='Free the Gildenmark'; }), card=(due?'due · ':'')+(ps.f170.goal?'shown · ':'')+(hl?hl.text:'');
       var c={err:ps.f170.err, camp:ps.tq.camp, net:ps.tq.net, card:card.slice(0,160)};
       var R=ws._villageNPCs.find(function(n){ return n.id==='vf_elder'; }); ZWALK.runa(ws,R); shut(); var d={walk:ps.walk};
       ws.player.x=R.x+20; ws.player.y=R.y+10; var tabbed=ZF170.stoneTab(ws); shut(); d.tab=tabbed; d.after=ps.walk;
@@ -22,7 +22,7 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
     check('Oswin\'s first words give the three errands, and the first goal card names the four quarters', r['c']['err'] == 1 and r['c']['camp'] == 1 and r['c']['net'] == 1 and 'four quarters' in r['c']['card'], r['c'])
     check('Runa: after her words you wake the stone yourself (Tab beside her ends the walk)', r['d']['walk'] == 'stone' and r['d']['tab'] and r['d']['after'] == 'done', r['d'])
     r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ps.f170; %s var out={};
-      ps.inventory.push('iron_sword'); ZF170.tick(); shut(); out.sw=S.sw; out.tgArm=(ZF170.target(ws)||{}).t;
+      ps.inventory.push('iron_sword'); for(var q=0;q<20&&ZDLG.cur;q++)ZDLG.cur.close(); try{ var ft=document.getElementById('fairy-talk'); if(ft)ft.style.display='none'; if(ws.sys.isPaused())ws.sys.resume(); }catch(e){} ZF170.tick(); shut(); out.sw=S.sw; out.tgArm=(ZF170.target(ws)||{}).t;
       ZF170.enter(ws,{type:'armory'}); out.arm=S.arm;
       ZOSW.campDone(ws,{id:ps.tq.campId}); out.gem=S.gem; out.tgJew=(ZF170.target(ws)||{}).t; ZF170.enter(ws,{type:'jeweler'}); out.jew=S.jew; out.emerald=ps.inventory.indexOf('gem_emerald')>=0;
       ps.tq.net=2; ZOSW.nell(ws); out.cup=S.cup; out.tgTav=(ZF170.target(ws)||{}).t; ZF170.enter(ws,{type:'tavern'}); out.tav=S.tav; out.filled=ps.inventory.indexOf('cup_filled')>=0;
