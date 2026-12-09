@@ -1,4 +1,4 @@
-# 134 · The layouts with their puzzles, the fixes, the opening as video, and the rebalance
+# 134 · The layouts with their puzzles, the fixes, the opening as video, the boss bars and the rebalance
 
 Rounds 170b and 171 (December 2026). Lab tab: **Round 171**.
 
@@ -39,7 +39,7 @@ Measured in the game on Wayfarer: the best gear you can own at the end of each r
 
 A real fight runs two to four times the pure swinging time (estimate).
 
-## The rebalance (proposals, each on its own pick)
+## The rebalance (round 171, superseded by 171b below)
 
 - **B1 · Your 30 % (every weapon, armor piece, ring and amulet past the starters).** The starters keep their numbers: wooden sword, short bow, and the first shop set (iron sword, hunting bow, leather armor, wood shield, cloth and leather caps, ragged and leather boots, wool and travel cloaks, leather pants and gloves, bronze amulet, copper pendant). Everything else, the Sovereign set included: attack, defence and element ×0.7. What it does: your blows 7–16 % weaker by realm; bosses exactly as dangerous as now (the floor); ordinary monsters a quarter more painful late. Good, but not enough alone.
 - **B2 · Levels give half the attack (recommended).** Attack per level halved (rounded), health per level kept: level 23 gives 47 attack, not 80. With B1 and two rings your blows are about a third weaker by Cragland (81 → 52) and 43 % weaker at the end of Cinderheim (166 → 94) and with the Sovereign set (201 → 115). This is the cut that makes your 30 % land.
@@ -51,7 +51,7 @@ A real fight runs two to four times the pure swinging time (estimate).
 - **B8 · Every late boss asks for every tool (recommended).** From Cragland on, each boss fight has at least one moment for each: a SHIELD moment (a blow you cannot roll through, only block; a perfect block staggers him and bares a weak point); a ROLL moment (a ring, a charge or a gale too heavy to block: a blocked hit lands in full); a RANGED moment (he takes to the high seat, the air or a far ledge, and only arrows and bolts reach him); a SPELL moment (a ward bar only spells break, and spells from far are still warded, so you close in); a MELEE moment (armor plates only heavy blows crack, axes best); a SKILL moment (a stagger bar the war stomp and the shield bash break fast); a FAMILIAR moment (totems or eggs your familiars must hold while you fight). The pattern pieces mostly exist in the boss plan (stances, wardens, totems, weak points, shields); this makes them a rule.
 - **B9 · The last six bosses play their whole list on Wayfarer.** The four forge-masters, Surtharn and Solmyrk play 100 % of their ranked lists on Wayfarer (Hearthside 70 %), so nothing you picked for them falls away.
 
-## Solmyrk: harder, with a host that mobs you
+## Solmyrk (round 171, superseded by 171b below)
 
 - **S1 · The Host of the Black Sun (the mob).** The throne room has four doors and two balconies. Every 12 s (first form), 9 s (second) and 7 s (third) a wave walks in, 2–4 at a time, and they never leave: Einherjar shield-maidens (a shield wall: blows from the front glance off; hit them from the side or with spells), berserkers (they charge: a perfect block fells them in one), archers on the balconies (only arrows and spells reach them) and Valkyrie ravens (fliers: arrows, spells, familiars). The room holds up to 6 / 9 / 12. Ignore them and they swarm you.
 - **S2 · Sun-bound: his host shields him.** Each living foe of his host ties a gold thread of light to him: 8 % less damage to him per thread (up to 60 %). You must thin the host to hurt him; the threads make it plain who to kill first.
@@ -59,7 +59,109 @@ A real fight runs two to four times the pure swinging time (estimate).
 - **S4 · Second form: two faces.** The Cracked Mask splits into the gold half (on the high seat, out of reach: arrows and spells) and the black half (on the floor, melee; it drags you in). Bring both down within 12 s of each other, or the other heals to full.
 - **S5 · Third form: the storm closes.** The storm walls close in a ring every 30 s (the room shrinks to half), the host comes from all sides, and at his last 15 % only Godsbane (V) on the cracked mask finishes him: a perfect block or a shield bash opens it for 4 s.
 - **S6 · His numbers.** Health 12,060 → 18,000 (forms 5,400 / 5,900 / 6,700), attack 36 → 44, defence 15 → 30. With B1–B5 that is about 90 s of pure swinging with the Sovereign axe (was 30), and with his host, the threads and the shrinking storm, perhaps 5–7 minutes (estimate). Seven or eight plain hits fell you.
-- **S7 · And everything already made for him comes back.** His Einherjar, the spears of light, the feather fans, the blink and the pull, the white beam, the charge and the gale (cut by the 70 % rule on Wayfarer today; B9).
+- **S7 · And everything already made for him comes back.** His Einherjar, the spears of light, the feather fans, the blink and the pull, the white beam, the charge and the gale (cut by the 70 % rule on Wayfarer today;## Round 171b: the boss bars, Godsbane for Solmyrk, the rebalance reproposed
+
+## Round 171b: the boss bars, Godsbane for Solmyrk, the rebalance reproposed
+
+This replaces round 171's B and S proposals (Lab tab **Round 171b**).
+
+### How the bars work today
+
+Yes, it is built and in the game. Three bars: ✨ Ward, broken by spells (and familiars), 🏹 Guard, broken by arrows and bolts, 🛡 Plate, broken by the sword and the axe (the crossbow's bolt counts as a blow on plate). Each bar is a share of its form's health and wakes at a set point (from the start, or at 60 %, 50 %, 30 % …). While a bar is awake it takes every blow and his health takes nothing; the right tool hits the bar in full, the wrong tool does 15 % to it ("Use arrows! (resisted)"). Broken, the bar flashes and his health takes blows again. 41 bars on 23 of the 53 boss forms: none in Gildenmark, 4 forms in Fernheim, 6 in Cragland, 13 in Cinderheim, the forges, Muspelheim and Asgard.
+
+| Boss | Form | Bars | On Wayfarer |
+|---|---|---|---|
+| Granny Greenteeth, the Swamp Witch | 2 | ✨ Ward (spells), 35 % of the form's health, from the start of the form | all play |
+| Granny Greenteeth, the Swamp Witch | 3 | ✨ Ward (spells), 30 % of the form's health, from the start of the form; 🏹 Guard (arrows), 30 % of the form's health, at 50 % health | all play |
+| Tharnwald, the Storm Mage | 2 | 🏹 Guard (arrows), 35 % of the form's health, from the start of the form | all play |
+| Tharnwald, the Storm Mage | 3 | ✨ Ward (spells), 30 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 50 % health | all play |
+| Grauldr, the Rock Dragon | 2 | 🛡 Plate (sword, axe), 35 % of the form's health, from the start of the form | all play |
+| Grauldr, the Rock Dragon | 3 | 🛡 Plate (sword, axe), 30 % of the form's health, from the start of the form; ✨ Ward (spells), 25 % of the form's health, at 50 % health | cut on Wayfarer: ✨ Ward |
+| Grauldr, the Rock Dragon | 4 | 🏹 Guard (arrows), 25 % of the form's health, from the start of the form; 🛡 Plate (sword, axe), 25 % of the form's health, at 60 % health; ✨ Ward (spells), 25 % of the form's health, at 30 % health | cut on Wayfarer: ✨ Ward |
+| Brokkrun, the Iron Sentinel | 2 | 🛡 Plate (sword, axe), 35 % of the form's health, from the start of the form | all play |
+| Brokkrun, the Iron Sentinel | 3 | 🛡 Plate (sword, axe), 30 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 50 % health | cut on Wayfarer: 🏹 Guard |
+| Brokkrun, the Iron Sentinel | 4 | 🛡 Plate (sword, axe), 25 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 60 % health; ✨ Ward (spells), 25 % of the form's health, at 30 % health | cut on Wayfarer: ✨ Ward |
+| Surtvald, the Lava Titan | 2 | 🛡 Plate (sword, axe), 35 % of the form's health, from the start of the form | cut on Wayfarer: 🛡 Plate |
+| Surtvald, the Lava Titan | 3 | 🛡 Plate (sword, axe), 30 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 50 % health | all play |
+| Surtvald, the Lava Titan | 4 | ✨ Ward (spells), 22 % of the form's health, from the start of the form; 🛡 Plate (sword, axe), 22 % of the form's health, at 66 % health; 🏹 Guard (arrows), 22 % of the form's health, at 33 % health | cut on Wayfarer: 🏹 Guard |
+| Surtvald, the Lava Titan | 5 | ✨ Ward (spells), 25 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 60 % health; 🛡 Plate (sword, axe), 25 % of the form's health, at 30 % health | all play |
+| Malgorath, the Shadow Lord | 2 | ✨ Ward (spells), 35 % of the form's health, from the start of the form | all play |
+| Malgorath, the Shadow Lord | 3 | 🛡 Plate (sword, axe), 30 % of the form's health, from the start of the form; 🏹 Guard (arrows), 25 % of the form's health, at 50 % health | cut on Wayfarer: 🏹 Guard |
+| Malgorath, the Shadow Lord | 4 | ✨ Ward (spells), 22 % of the form's health, from the start of the form; 🏹 Guard (arrows), 22 % of the form's health, at 66 % health; 🛡 Plate (sword, axe), 22 % of the form's health, at 33 % health | all play |
+| Malgorath, the Shadow Lord | 5 | 🛡 Plate (sword, axe), 25 % of the form's health, from the start of the form; ✨ Ward (spells), 25 % of the form's health, at 60 % health; 🏹 Guard (arrows), 25 % of the form's health, at 30 % health | all play |
+| Krag, the Slag Troll | 3 | 🛡 Plate (sword, axe), 35 % of the form's health, from the start of the form | all play |
+| Sinda, the Chainmistress | 3 | ✨ Ward (spells), 30 % of the form's health, from the start of the form | all play |
+| Surtharn, Tyrant of Muspelheim | 3 | ✨ Ward (spells), 30 % of the form's health, from the start of the form | cut on Wayfarer: ✨ Ward |
+| Surtharn, Tyrant of Muspelheim | 5 | 🛡 Plate (sword, axe), 35 % of the form's health, from the start of the form | cut on Wayfarer: 🛡 Plate |
+| Solmyrk, the Black Sun | 2 | ✨ Ward (spells), 30 % of the form's health, from the start of the form | all play |
+
+### What I found
+
+- **The difficulty cut takes nine of them away.** The boss plan plays 70 % of each form's ranked list on Wayfarer (Hearthside half, Shieldbearer 85 %), and bars sit near the end of the lists. On Wayfarer 32 of the 41 bars play (Hearthside 3). Surtharn loses both of his (the Ward of form 3 and the Plate of form 5: they play only on Ragnarök), so on Wayfarer he has none. Also cut: Grauldr's two Wards, Brokkrun's Guard and Ward, Surtvald's Plate and Guard, Malgorath's Guard.
+- **The wrong tool still breaks a bar.** The 15 % leak grows with your gear. Solmyrk's one bar (the Ward of his second form, 1,188) falls to 22 blows of the Sovereign axe (54 a blow from 361). So the bar does not ask for spells at all late in the game.
+- **On the warded bosses the spell bar punishes spells.** Against Muspelheim's ward (the forge-masters, Surtharn, Solmyrk) everything but a Sovereign weapon does ×0.35. Your best spell with the Lodestar (Inferno, 190) does 54 to Solmyrk's Ward bar, 33 from far off: no more than the axe's leak. Sinda's Ward (her forge) and Surtharn's Ward have the same problem.
+- **Familiars count as spells on the Ward.** Four familiars chew the Ward bar on their own, so you can break it without casting.
+- **Skills and Godsbane are the wrong tool on every bar.** War stomp, whirlwind, shield bash and meteor, and Godsbane itself, count as "skill", which no bar lists, so they do 15 %.
+- **Solmyrk has one bar in his whole fight.** Only his second form (the Ward). Godsbane is just a big blow: 484 a cast with the Sovereign axe in hand, ×3 in his last form (1,386, a third of that form), once every 20 s. Your other spells hurt him (×0.35).
+
+### The bars, reproposed
+
+- **C1 · No leak: the wrong tool does nothing to a bar (recommended).** On Wayfarer and up the wrong tool does 0 to a bar (the bar flashes its hint and the right slot on the action bar glows). Hearthside keeps 15 %. Then a bar truly asks for its tool.
+- **C2 · The right tool bites in full on its bar (recommended).** Muspelheim's ward (×0.35 for anything not Sovereign) and the Sovereign ×2 do not reach the bars: a bar is its own thing. Your Inferno does 157 to a Ward bar on Surtharn, not 55; the Sovereign axe does its plain 180 to a Plate, not 361.
+- **C3 · Familiars do a quarter to a Ward.** They still help (and they own the adds), but the Ward is broken by your casting.
+- **C4 · Skills count.** War stomp, whirlwind and shield bash count as blows on Plate; meteor counts as a spell on Ward. Godsbane has its own bar (Solmyrk's Light, below).
+- **C5 · Every bar plays from Wayfarer up (recommended).** Bars are no longer in the ranked list that the difficulty cuts: all 41 play on Wayfarer, Shieldbearer and Ragnarök. Surtharn gets his two back. Hearthside plays one bar a form.
+- **C6 · Bars in every late form, and a first lesson in Gildenmark.** Gildenmark: the last form of Grubnash and Morvane gets one bar at 30 % health (Grubnash a Guard, "Use arrows!"; Morvane a Ward), so the idea is taught before Fernheim. Cragland on: every form has at least two different bars; Cinderheim, the forges and Surtharn: all three in each later form. A boss's first form (on the dungeon's last floor) stays plain; the arena forms carry the bars.
+- **C7 · Bars in order, with a short window.** A woken bar that is not hit for 6 s heals 10 % of itself a second, so you switch tools when it wakes, not after you finish the health.
+- **C8 · Sizes stay (22–35 % of a form's health each).** They grow with the form. Today a late Guard (a quarter of a Cinderheim form, about 650) is 4–5 s of arrows; after B1–B2 about 7 s, and the form's own health about 30 s (estimates). With C1 you cannot skip them, so each late form becomes three or four tool changes.
+
+### Solmyrk: Light that only Godsbane breaks
+
+| Tool | Its job against Solmyrk |
+|---|---|
+| Sword or axe | his Health; the Plate bars; the black half |
+| Bow or crossbow | the Guard bars; the gold half on the high seat; archers and ravens |
+| Godsbane | his Light: 5, 5 and 7 casts |
+| Other spells | his host: shield walls, motes, archers and ravens (nothing on him) |
+| Shield | perfect blocks: berserkers fall, the cracked mask opens |
+| Roll | the gale, the charge, the rings of light, the closing storm |
+| Skills | Plate (stomp, whirlwind, bash), the mask (bash) |
+| Familiars | ravens, motes, the host |
+
+- **G1 · Two kinds of health: ❤ Health and ✦ Light (your ask).** Each of his forms has ❤ Health, hurt by blows, arrows, bolts and skills (the Sovereign weapons still ×2), and ✦ Light, his magic health, which only Godsbane touches. No other spell does anything to him at all ("the Black Sun drinks the spell", in grey). A form falls only when both are empty; with Health gone first he kneels, wreathed in light, and only Godsbane goes on.
+- **G2 · Godsbane takes one pip a cast: 5 in each of his first two forms, 7 in the last (your ask).** Light is pips, not a number, so the count holds whatever you wear: five casts that land in the Golden Mask and the Cracked Mask, seven in the Storm. The last form's ×3 goes (the pips do its job). Each pip that breaks flashes the screen and staggers him 1 s.
+- **G3 · The recharge sets the pace: 20 s.** Godsbane recharges in 20 s, so the Light alone takes at least 1:20, 1:20 and 2:00: 4:40 for the fight with perfect aim. With his host, the bars and dodging, about 6–9 minutes (estimate). (If that is too long, 15 s in the throne room makes it 3:30 at least.)
+- **G4 · His host shields him from the beam.** An Einherjar shield-maiden in the beam's line catches Godsbane on her shield: she falls, the pip is not taken, and the 20 s start again. Clear a lane before you cast.
+- **G5 · His bars: arrows and blades, not spells.** Golden Mask: a 🏹 Guard of 25 % at 60 % health (he rises to the high seat; only arrows reach). Cracked Mask: the two halves, the gold one on the high seat (🏹 Guard) and the black one on the floor (🛡 Plate), both brought down within 12 s of each other (the Ward he has today goes: spells no longer touch him). The Storm: 🛡 Plate 25 % from the start, 🏹 Guard 25 % at 50 %.
+- **G6 · His numbers.** Health 3,600 / 3,960 / 4,500 today → 4,500 / 5,000 / 7,000, defence 15, attack 36 → 44. With B1–B2 your Sovereign axe does about 211 a blow to his Health and your Sovereign bow about 73 an arrow to a Guard (bars without the ×2): roughly 35 s of pure damage in the first form, under the 80 s its five casts need, so Godsbane sets the pace and the blades and arrows fill the gaps (estimates).
+- **G7 · The host that mobs you (from round 171, kept).** Every 12 s / 9 s / 7 s a wave of 2–4 walks in from four doors and two balconies and stays: shield-maidens (a shield wall in front; spells and blows from the side break it; they block Godsbane), berserkers (a perfect block fells one), archers on the balconies (arrows, spells), Valkyrie ravens (fliers: arrows, spells, familiars). Up to 6 / 9 / 12. Each living one ties a gold thread to him: 8 % less damage to his Health per thread, up to 60 %. A slain Einherjar leaves a mote: step on it or burn it with a spell within 6 s or it rises as a Light-draugr (once). So your other spells have a job: his host.
+- **G8 · The last pip through the cracked mask.** In the Storm the storm walls close in a ring every 30 s, and the seventh Godsbane lands only on the cracked mask, open for 4 s after a perfect block or a shield bash.
+- **G9 · Everything made for him comes back.** His Einherjar summons, the spears of light, the feather fans, the blink and the pull, the white beam, the charge and the gale, cut by the 70 % rule on Wayfarer today.
+
+### The rebalance, reproposed
+
+- **B1 · Your 30 %: gear past the starters ×0.7.** As in round 171: the starters keep their numbers (wooden sword, short bow and the first shop set); every other weapon, armor piece, ring and amulet, the Sovereign set included: attack, defence and element ×0.7. With the bars it matters more than it did: each bar is fought with one tool, so a weak bow or staff is felt.
+- **B2 · Levels give half the attack (recommended).** Health per level kept. Level 23 gives 47 attack, not 80. With B1 and two rings: about a third weaker by Cragland, 43 % at the end of Cinderheim and with the Sovereign set. Spells: your level adds 3 % spell power a level (+66 % at 23); halve it to 1.5 % too, so all three tools fall alike.
+- **B3 · Rings: two slots, one more per realm boss (max 6).** As in round 171.
+- **B4 · Cooldown cut capped at 40 % (was 80 %).** As in round 171. Godsbane's 20 s is not cut by gear.
+- **B5 · Boss hits cost more, and armor counts against them again.** Floor 12 % of your health in Gildenmark and Fernheim, 16 % from Cragland on (Shieldbearer +2, Ragnarök +4); every 25 defence takes 1 point off, never below 10 %. 7–8 plain hits fell you at the end of Cinderheim, not 10.
+- **B6 · Familiars in a boss arena: one heal or ward at a time, heals halved.** And a quarter on a Ward bar (C3). Their damage is unchanged.
+- **B7 · Potions in a boss arena: 3 s between drinks, 0.6 s to drink.** As in round 171.
+- **B8 · The shield and roll moments.** The bars (C1–C6) now carry the "every tool" rule for blades, arrows and spells. What is left from round 171's B8: from Cragland on each boss has one blow you cannot roll through, only block (a perfect block staggers him), and one too heavy to block (a blocked hit lands in full).
+
+### Before and after
+
+| | Today | Reproposed |
+|---|---|---|
+| Bars on Wayfarer | 32 of 41 | 41 of 41 (C5) + 4 new in Gildenmark and more late (C6) |
+| Wrong tool on a bar | 15 % | 0 (C1); Hearthside 15 % |
+| Your Inferno on Surtharn's Ward (on Ragnarök only, today) | 55 (×0.35), 33 from far | 157 on every level (C2, C5) |
+| Sovereign axe on Solmyrk's Ward | 54 a blow (leak): 22 blows break it | 0; the Ward is gone (G5) |
+| Godsbane on Solmyrk | 484 a cast, 1,386 in the last form | one pip a cast: 5 / 5 / 7 (G2) |
+| Solmyrk, least time | about 30 s of swinging | 4:40 of casting at the least; 6–9 min in all (estimate) |
+
+
+ B9).
 
 ## Built and fixed
 

@@ -1,0 +1,835 @@
+{
+ "rows": [
+  [
+   "goblin_king",
+   "Grubnash the Great, the Goblin King",
+   1,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "goblin_king",
+   "Grubnash the Great, the Goblin King",
+   1,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:charge,s,n:grab,n:use,n:feint,k,n:roar,s,d,k",
+   "bf_goblin_king_2"
+  ],
+  [
+   "dark_warlock",
+   "Morvane, the Dark Warlock",
+   1,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "dark_warlock",
+   "Morvane, the Dark Warlock",
+   1,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:hook,s,n:snare,n:eggs,n:light,d,s,k,n:curse,k",
+   "bf_dark_warlock_2"
+  ],
+  [
+   "swamp_witch",
+   "Granny Greenteeth, the Swamp Witch",
+   2,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "swamp_witch",
+   "Granny Greenteeth, the Swamp Witch",
+   2,
+   2,
+   "ward:0.35@1",
+   [
+    "",
+    "ward",
+    "ward",
+    "ward"
+   ],
+   "s,n:trail,s,n:minions,n:totems,n:curse,b0,e,s",
+   "bf_swamp_witch_2"
+  ],
+  [
+   "swamp_witch",
+   "Granny Greenteeth, the Swamp Witch",
+   2,
+   3,
+   "ward:0.3@1 guard:0.3@0.5",
+   [
+    "ward",
+    "ward+guard",
+    "ward+guard",
+    "ward+guard"
+   ],
+   "s,n:dive,s,n:geysers,n:split,n:rhythm,b0,b1,d,e,k,k,k",
+   "bf_swamp_witch_3"
+  ],
+  [
+   "storm_mage",
+   "Tharnwald, the Storm Mage",
+   2,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "storm_mage",
+   "Tharnwald, the Storm Mage",
+   2,
+   2,
+   "guard:0.35@1",
+   [
+    "",
+    "guard",
+    "guard",
+    "guard"
+   ],
+   "s,n:cross,s,n:totems,n:minions,n:use,b0,k,e,s",
+   "bf_storm_mage_2"
+  ],
+  [
+   "storm_mage",
+   "Tharnwald, the Storm Mage",
+   2,
+   3,
+   "ward:0.3@1 guard:0.25@0.5",
+   [
+    "",
+    "ward+guard",
+    "ward+guard",
+    "ward+guard"
+   ],
+   "s,n:swoop,s,n:roar,n:mark,n:gravity,b0,b1,d,s,k,e",
+   "bf_storm_mage_3"
+  ],
+  [
+   "rock_dragon",
+   "Grauldr, the Rock Dragon",
+   3,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "rock_dragon",
+   "Grauldr, the Rock Dragon",
+   3,
+   2,
+   "plate:0.35@1",
+   [
+    "",
+    "plate",
+    "plate",
+    "plate"
+   ],
+   "s,n:scatter,s,n:splitter,n:slick,n:eggs,b0,s,k,e",
+   "bf_rock_dragon_2"
+  ],
+  [
+   "rock_dragon",
+   "Grauldr, the Rock Dragon",
+   3,
+   3,
+   "plate:0.3@1 ward:0.25@0.5",
+   [
+    "",
+    "plate",
+    "plate+ward",
+    "plate+ward"
+   ],
+   "s,n:charge,s,n:stomp,n:sweep,n:event,b0,b1,k,s",
+   "bf_rock_dragon_3"
+  ],
+  [
+   "rock_dragon",
+   "Grauldr, the Rock Dragon",
+   3,
+   4,
+   "guard:0.25@1 plate:0.25@0.6 ward:0.25@0.3",
+   [
+    "",
+    "guard+plate",
+    "guard+plate+ward",
+    "guard+plate+ward"
+   ],
+   "s,n:swoop,s,n:firelines,n:minions,n:roar,b0,b1,b2,d,k",
+   "bf_rock_dragon_4"
+  ],
+  [
+   "iron_sentinel",
+   "Brokkrun, the Iron Sentinel",
+   3,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "iron_sentinel",
+   "Brokkrun, the Iron Sentinel",
+   3,
+   2,
+   "plate:0.35@1",
+   [
+    "",
+    "plate",
+    "plate",
+    "plate"
+   ],
+   "s,n:combo,s,n:roll,n:totems,n:weak,b0,k,e",
+   "bf_iron_sentinel_2"
+  ],
+  [
+   "iron_sentinel",
+   "Brokkrun, the Iron Sentinel",
+   3,
+   3,
+   "plate:0.3@1 guard:0.25@0.5",
+   [
+    "",
+    "plate",
+    "plate+guard",
+    "plate+guard"
+   ],
+   "s,n:orbit,s,n:orbit,n:lance,n:use,b0,b1,e,k",
+   "bf_iron_sentinel_3"
+  ],
+  [
+   "iron_sentinel",
+   "Brokkrun, the Iron Sentinel",
+   3,
+   4,
+   "plate:0.25@1 guard:0.25@0.6 ward:0.25@0.3",
+   [
+    "",
+    "plate+guard",
+    "plate+guard+ward",
+    "plate+guard+ward"
+   ],
+   "s,n:meteor,s,n:wardens,n:wardens,n:rhythm,b0,b1,b2,d,e",
+   "bf_iron_sentinel_4"
+  ],
+  [
+   "lava_titan",
+   "Surtvald, the Lava Titan",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "lava_titan",
+   "Surtvald, the Lava Titan",
+   4,
+   2,
+   "plate:0.35@1",
+   [
+    "",
+    "",
+    "plate",
+    "plate"
+   ],
+   "s,n:trail,s,n:geysers,n:meteor,n:slick,b0,e",
+   "bf_lava_titan_2"
+  ],
+  [
+   "lava_titan",
+   "Surtvald, the Lava Titan",
+   4,
+   3,
+   "plate:0.3@1 guard:0.25@0.5",
+   [
+    "",
+    "plate+guard",
+    "plate+guard",
+    "plate+guard"
+   ],
+   "s,n:scatter,s,n:ricochet,n:firelines,n:weak,b0,b1,e,k,s",
+   "bf_lava_titan_3"
+  ],
+  [
+   "lava_titan",
+   "Surtvald, the Lava Titan",
+   4,
+   4,
+   "ward:0.22@1 plate:0.22@0.66 guard:0.22@0.33",
+   [
+    "",
+    "ward+plate",
+    "ward+plate+guard",
+    "ward+plate+guard"
+   ],
+   "s,n:charge,s,n:crumble,n:columns,n:roar,b0,b1,b2,k,e",
+   "bf_lava_titan_4"
+  ],
+  [
+   "lava_titan",
+   "Surtvald, the Lava Titan",
+   4,
+   5,
+   "ward:0.25@1 guard:0.25@0.6 plate:0.25@0.3",
+   [
+    "ward",
+    "ward+guard+plate",
+    "ward+guard+plate",
+    "ward+guard+plate"
+   ],
+   "s,n:safe,s,n:minions,n:weak,n:rhythm,b0,b1,b2,d,k,e,s",
+   "bf_lava_titan_5"
+  ],
+  [
+   "shadow_lord",
+   "Malgorath, the Shadow Lord",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "(no plan)",
+   null
+  ],
+  [
+   "shadow_lord",
+   "Malgorath, the Shadow Lord",
+   4,
+   2,
+   "ward:0.35@1",
+   [
+    "",
+    "ward",
+    "ward",
+    "ward"
+   ],
+   "s,n:light,s,n:gravity,n:hide,n:mark,b0,k,k,s,k",
+   "bf_shadow_lord_2"
+  ],
+  [
+   "shadow_lord",
+   "Malgorath, the Shadow Lord",
+   4,
+   3,
+   "plate:0.3@1 guard:0.25@0.5",
+   [
+    "",
+    "plate",
+    "plate+guard",
+    "plate+guard"
+   ],
+   "s,n:ride,s,n:ride,n:echoes,n:mark,b0,b1,k,e",
+   "bf_shadow_lord_3"
+  ],
+  [
+   "shadow_lord",
+   "Malgorath, the Shadow Lord",
+   4,
+   4,
+   "ward:0.22@1 guard:0.22@0.66 plate:0.22@0.33",
+   [
+    "",
+    "ward+guard+plate",
+    "ward+guard+plate",
+    "ward+guard+plate"
+   ],
+   "s,n:spiral,s,n:swoop,n:feint,n:gravity,b0,b1,b2,k,s,e",
+   "bf_shadow_lord_4"
+  ],
+  [
+   "shadow_lord",
+   "Malgorath, the Shadow Lord",
+   4,
+   5,
+   "plate:0.25@1 ward:0.25@0.6 guard:0.25@0.3",
+   [
+    "plate",
+    "plate+ward+guard",
+    "plate+ward+guard",
+    "plate+ward+guard"
+   ],
+   "s,n:cross,s,n:mirror,n:split,n:slow,b0,b1,b2,d,k,k,s",
+   "bf_shadow_lord_5"
+  ],
+  [
+   "forge_glodr",
+   "Brokk, the Bellows-Wyrm",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:tail,s,n:scatter,n:fan,n:sweep",
+   "fm_glodr_1"
+  ],
+  [
+   "forge_glodr",
+   "Brokk, the Bellows-Wyrm",
+   4,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:geysers,s,n:firelines,n:meteor,n:minions,k",
+   "fm_glodr_2"
+  ],
+  [
+   "forge_glodr",
+   "Brokk, the Bellows-Wyrm",
+   4,
+   3,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:firelines,s,n:use,n:weak,n:roar,d",
+   "fm_glodr_3"
+  ],
+  [
+   "forge_eisa",
+   "Hissa, the Quench-Hag",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:mortar,s,n:hook,n:seekers,n:tide,e",
+   "fm_eisa_1"
+  ],
+  [
+   "forge_eisa",
+   "Hissa, the Quench-Hag",
+   4,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:drift,s,n:safe,n:minions,n:totems,e",
+   "fm_eisa_2"
+  ],
+  [
+   "forge_eisa",
+   "Hissa, the Quench-Hag",
+   4,
+   3,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:safe,s,n:weak,n:use,n:curse,d,k,k",
+   "fm_eisa_3"
+  ],
+  [
+   "forge_gjallr",
+   "Krag, the Slag Troll",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:charge,s,n:grab,n:combo,n:mortar,e",
+   "fm_gjallr_1"
+  ],
+  [
+   "forge_gjallr",
+   "Krag, the Slag Troll",
+   4,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:trail,s,n:pillars,n:quake,n:minions,k",
+   "fm_gjallr_2"
+  ],
+  [
+   "forge_gjallr",
+   "Krag, the Slag Troll",
+   4,
+   3,
+   "plate:0.35@1",
+   [
+    "",
+    "plate",
+    "plate",
+    "plate"
+   ],
+   "s,n:weak,s,n:use,n:weak,n:roar,b0,d,k,e",
+   "fm_gjallr_3"
+  ],
+  [
+   "forge_eimyrja",
+   "Sinda, the Chainmistress",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:whirl,s,n:grab,n:hook,n:hook,e",
+   "fm_eimyrja_1"
+  ],
+  [
+   "forge_eimyrja",
+   "Sinda, the Chainmistress",
+   4,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:boomer,s,n:snare,n:cross,n:cross",
+   "fm_eimyrja_2"
+  ],
+  [
+   "forge_eimyrja",
+   "Sinda, the Chainmistress",
+   4,
+   3,
+   "ward:0.3@1",
+   [
+    "",
+    "ward",
+    "ward",
+    "ward"
+   ],
+   "s,n:wardens,s,n:minions,n:weak,n:roar,b0,d,e",
+   "fm_eimyrja_3"
+  ],
+  [
+   "musp_g1",
+   "Guards of The Chain Lifts",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:stampede,s,n:mortar,n:fan",
+   "boss_vr_ember_wraith"
+  ],
+  [
+   "musp_g2",
+   "Guards of The Lava Rafts",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:swoop,s,n:cross,n:tide",
+   "boss_vr_obsidian_golem"
+  ],
+  [
+   "musp_g3",
+   "Guards of The Ash-warden Fortress",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:bash,s,n:wardens,n:split,k",
+   "boss_vr_lava_wyrm"
+  ],
+  [
+   "musp_g4",
+   "Guards of The Falling Bridges",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:event,s,n:weak,n:roar,n:slow,d,e",
+   "boss_vr_pyrokraken"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:combo,s,n:trail,n:meteor",
+   "surt_1"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   2,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:sweep,s,n:quake,n:meteor",
+   "surt_2"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   3,
+   "ward:0.3@1",
+   [
+    "",
+    "",
+    "",
+    "ward"
+   ],
+   "s,n:tide,s,n:safe,n:wardens,n:raise,b0",
+   "surt_3"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   4,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:charge,s,n:columns,n:crumble,n:sweep",
+   "surt_4"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   5,
+   "plate:0.35@1",
+   [
+    "",
+    "",
+    "",
+    "plate"
+   ],
+   "s,n:minions,s,n:weak,n:weak,n:mirror,b0",
+   "surt_5"
+  ],
+  [
+   "surtharn",
+   "Surtharn, Tyrant of Muspelheim",
+   4,
+   6,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:safe,s,n:stance,n:roar,n:rhythm,d",
+   "surt_6"
+  ],
+  [
+   "grimnir",
+   "Solmyrk, the Black Sun",
+   4,
+   1,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:safe,s,n:checker,n:echoes,n:minions,e",
+   "grim_1"
+  ],
+  [
+   "grimnir",
+   "Solmyrk, the Black Sun",
+   4,
+   2,
+   "ward:0.3@1",
+   [
+    "",
+    "ward",
+    "ward",
+    "ward"
+   ],
+   "s,n:mirror,s,n:light,n:stance,n:feint,b0,k,k,k",
+   "grim_2"
+  ],
+  [
+   "grimnir",
+   "Solmyrk, the Black Sun",
+   4,
+   3,
+   "",
+   [
+    "",
+    "",
+    "",
+    ""
+   ],
+   "s,n:weak,s,n:gravity,n:rhythm,n:gravity,d,k,k,k,e",
+   "grim_3"
+  ]
+ ],
+ "info": {
+  "ward": {
+   "n": "Ward",
+   "ic": "\u2728",
+   "col": "#c080ff",
+   "only": [
+    "spell",
+    "familiar"
+   ],
+   "hint": "Use spells!"
+  },
+  "guard": {
+   "n": "Guard",
+   "ic": "\ud83c\udff9",
+   "col": "#ffd060",
+   "only": [
+    "ranged"
+   ],
+   "hint": "Use arrows!"
+  },
+  "plate": {
+   "n": "Plate",
+   "ic": "\ud83d\udee1",
+   "col": "#a8b0c0",
+   "only": [
+    "melee"
+   ],
+   "hint": "Use your sword!"
+  }
+ },
+ "f": [
+  0.5,
+  0.7,
+  0.85,
+  1
+ ]
+}
