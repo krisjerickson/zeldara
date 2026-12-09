@@ -4,7 +4,7 @@
 // ║ landmarks and ley lines. Re-run whenever a craftsman is freed; the
 // ║ enterable buildings keep their tiles (doors) at every stage.
 // ═══════════════════════════════════════════════════════════════════════
-var VILLAGE_RMAX=48;
+var VILLAGE_RMAX=57;      /* round 172: the town at size B */
 function villageStageOf(ps){ return Math.min(5,1+((ps&&ps.rescued)||[]).length); }
 function villageApply(wd,stage){
   _wkInit();
@@ -31,7 +31,7 @@ function villageApply(wd,stage){
     if(coreSet[dx+','+dy]){ wd.kind[k]=vg; return; }
     if(!okCls(wd.cls[k]))return; wd.kind[k]=vg; wd.tiles[y][x]=T.VILLAGE_FLOOR; });
   Object.keys(plan.kinds).forEach(function(key){ var q=key.split(','), dx=+q[0], dy=+q[1]; if(Math.hypot(dx+0.5,dy+0.5)>plan.disk+0.5||coreSet[key])return; var x=cx+dx, y=cy+dy, k=y*W+x; if(!okCls(wd.cls[k]))return;
-    var kid=plan.kinds[key]; if(kid==='vpier')return; var K=kid==='vgrass'?WSK.vgrass:(VR_KINDS[kid]||WSK.vgrass); wd.kind[k]=G(K); if(kid==='vstreet'||kid==='vlane'||kid==='vpave')wd.tiles[y][x]=T.PATH; });
+    var kid=plan.kinds[key]; if(kid==='vpier')return; var K=kid==='vgrass'?WSK.vgrass:(VR_KINDS[kid]||WSK.vgrass); wd.kind[k]=G(K); if(kid==='vstreet'||kid==='vlane'||kid==='vpave'||kid.indexOf('vrd_')===0)wd.tiles[y][x]=T.PATH; });
   /* round 167 (Kris: "the painted image for the dock"): where the painted pier is laid (27zzzm ZR167.pier), the ground under its boards stays the water it was,
      so only the painted pier shows; still walkable (BRIDGE). Without the painting the boards are painted in the ground as before. */
   var pp=typeof ZR167!=='undefined'&&ZR167.on&&typeof ZScn!=='undefined'&&!ZScn.off&&ZScn.has&&ZScn.has('hb3_pier_mid')&&typeof VR_EXTRA!=='undefined'?ZR167.cellSet(VR_EXTRA):null;

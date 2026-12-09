@@ -1450,7 +1450,7 @@ class DungeonScene extends Phaser.Scene{
     if(ps.xp>=needed){
       ps.xp-=needed;ps.level++;
       var hpGain=5+Math.floor((ps.level-1)/2);
-      var atkGain=1+Math.floor((ps.level-1)/4);
+      var atkGain=typeof ZB172!=='undefined'?ZB172.gain(ps.level):1+Math.floor((ps.level-1)/4);      /* round 172 (Kris ✓ B2) */
       ps.maxHp+=hpGain;ps.atk=(ps.atk||3)+atkGain;
       ps.hp=Math.min(ps.hp+hpGain,ps.maxHp);
       var newMaxSec=Math.max.apply(null,ps.unlockedSections||[1]);

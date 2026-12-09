@@ -2485,7 +2485,7 @@ class WorldScene extends Phaser.Scene{
     if(ps.xp>=needed){
       ps.xp-=needed;ps.level++;
       var hpGain=5+Math.floor((ps.level-1)/2); // Lv3=6, Lv5=7, Lv7=8...
-      var atkGain=1+Math.floor((ps.level-1)/4); // Lv5=2, Lv9=3, Lv13=4...
+      var atkGain=typeof ZB172!=='undefined'?ZB172.gain(ps.level):1+Math.floor((ps.level-1)/4);      /* round 172 (Kris ✓ B2): half the attack a level */
       ps.maxHp+=hpGain;ps.atk=(ps.atk||3)+atkGain;
       ps.hp=Math.min(ps.hp+hpGain,ps.maxHp);
       var newCap=this._levelCap(ps);
@@ -2635,7 +2635,7 @@ class WorldScene extends Phaser.Scene{
         if(_it.def&&!_defOnlySlots[_sl])def+=_it.def;
       }
     }
-    cdReduce=Math.min(0.80,cdReduce);
+    cdReduce=Math.min(typeof ZB172!=='undefined'?ZB172.CD_CAP:0.80,cdReduce);      /* round 172 (Kris ✓ B4): 40 % */
     manaRegen=Math.min(2.5,manaRegen);      // round 83 (B2): gear adds at most +2.5 mp/s (was +4)
     // Update maxMana dynamically
     ps.maxMana=50+3*Math.max(0,(ps.level||1)-1)+maxManaBonus;      /* round 102 (Kris: "Similar for mana amount"): the pool grows 3 a level, so the dearer spells stay castable */

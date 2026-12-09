@@ -32,7 +32,7 @@ var ZHit={
     ZHit.SLOTS.forEach(function(s){ var it=ZHit._eq(ps,s); if(!it)return; var k;
       if(it.res)for(k in it.res)res[k]=(res[k]||0)+it.res[k]; if(it.elPow)for(k in it.elPow)pow[k]=(pow[k]||0)+it.elPow[k]; if(it.spellPow)sp+=it.spellPow; });
     ZEL.LIST.forEach(function(e){ if(typeof _heroBuffActive==='function'&&_heroBuffActive(ps,'res_'+e))res[e]=(res[e]||0)+0.45; if(typeof _heroBuffActive==='function'&&_heroBuffActive(ps,'res_all'))res[e]=(res[e]||0)+0.20;      /* round 61: wards +45 %, the Prismatic Ward +20 % to all */ var cap=ZEL.resCap(); if(res[e]>cap)res[e]=cap; });
-    sp+=Math.max(0,(ps.level||1)-1)*0.03;
+    sp+=Math.max(0,(ps.level||1)-1)*(typeof ZB172!=='undefined'?ZB172.SP_LV:0.03);      /* round 172 (Kris ✓ B2): 1.5 % a level */
     return {res:res,pow:pow,spell:sp}; },
   // a spell's power: tome × staff × (level and mage gear) × (the staff's own element)
   spellPow:function(ps,tome,spellMult){ var S=ZHit.sums(ps), m=(spellMult||1)*(1+S.spell), st=ZHit._eq(ps,'mWeapon'), e=tome&&ZEL.SPELL[tome.spellId];

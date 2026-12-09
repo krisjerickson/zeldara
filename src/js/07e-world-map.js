@@ -115,7 +115,7 @@ function buildWorldMap(seed){
   for(var x7=CX-40;x7>=0;x7--){ var yy7=armY(x7), c7=cls[Math.round(yy7)*W+x7]; if(c7===WM.OCEAN||c7===WM.SHALLOW)break; paint(x7,yy7,4+n2(x7/30,5)*2.5,WM.CHASM,true); armEnd.W=x7; }  // west: Cinder Chasm
   for(var y8=CY-40;y8>=0;y8--){ var xx8=armX(y8), c8=cls[y8*W+Math.round(xx8)]; if(c8===WM.OCEAN||c8===WM.SHALLOW)break; paint(xx8,y8,6+n2(3,y8/30)*4,WM.RIDGE,true); armEnd.N=y8; }     // north: Ember Wall
   // ── 4. village on Gildenmark shore of the lake ──
-  var village={x:690,y:520,r:30};
+  var village={x:690,y:520,r:46};      /* round 172: the town at size B */
   for(var y9=village.y-village.r;y9<=village.y+village.r;y9++)for(var x9=village.x-village.r;x9<=village.x+village.r;x9++){ if(Math.hypot(x9-village.x,y9-village.y)<=village.r){ var k9=y9*W+x9; cls[k9]=WM.VILLAGE; region[k9]=0; } }
   // harbour bay: Mirror Lake reaches into the village's south-west quarter (07l VR_BAY)
   if(typeof VR_BAY==='function')for(var yb=village.y-8;yb<=village.y+90;yb++)for(var xb=village.x-80;xb<=village.x+4;xb++){ if(!VR_BAY(xb-village.x,yb-village.y))continue; var kb=yb*W+xb; if(cls[kb]===WM.RIDGE||cls[kb]===WM.RIVER||cls[kb]===WM.CLIFF)continue; cls[kb]=WM.LAKE; region[kb]=0; }

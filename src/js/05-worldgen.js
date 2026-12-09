@@ -57,6 +57,8 @@ function buildVillage(tiles){
     {dx:-15,dy:-3, w:5,h:4,type:'library',name:'The Library'}, // round 80 (Kris): the twin's library, a Norse saga-hall across the street from your Home
     {dx:-27,dy:-4, w:6,h:5,type:'hall',name:'The Hall of Deeds'}, // round 155 (Kris ✓ the name and place A): the village's great hall for your glory, at the end of the west road beside the library
   ];
+  /* round 172: the town re-laid by quarter — the buildings stand where the village plan (07l VILLAGE_CORE) puts them; names kept */
+  if(typeof VILLAGE_CORE!=='undefined'&&VILLAGE_CORE.length){ var _nm={}; bdefs.forEach(function(q){ if(q.name)_nm[q.type]=q.name; }); bdefs=VILLAGE_CORE.map(function(c){ var o={dx:c.dx,dy:c.dy,w:c.w,h:c.h,type:c.type}; if(_nm[c.type])o.name=_nm[c.type]; return o; }); }
   bdefs.forEach(function(b){
     var bx=vx+b.dx,by=vy+b.dy;
     for(var dy2=0;dy2<b.h;dy2++){

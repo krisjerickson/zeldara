@@ -52,8 +52,8 @@ if(typeof ZV160!=='undefined'){
       if(n[d]++%((ws.wd.villageStage||1)<=2?1:DD.every)===0)add(DD.posts[n[d]%DD.posts.length],p.x*TL-TL*0.6,dy+TL*0.8,'post',0.95,d); });      /* at the building's street corner */
     for(var k=0;k<8;k++){ var a=k/8*Math.PI*2+Math.PI/8; add(k%2?'lt7_lamps_2':'lt7_lanterns_5',ws.wd.spawnX+Math.cos(a)*340,ws.wd.spawnY+Math.sin(a)*310+40,'post',k%2?0.95:0.75,'civic'); }      /* the Green: the old heart — carved wood and stone */
     var S=['lt7_lamps_4','lt7_lamps_5'];
-    [[[-3,-36],[3,-36]],[[-3,35],[3,35]],[[-36,-2],[-36,4]],[[35,-2],[35,4]]].forEach(function(G,gi){ G.forEach(function(p,j){ add(S[(gi+j)%2],(ox+p[0])*TL+TL/2,(oy+p[1])*TL+TL,'post',0.95,'gate'); }); });
-    [[-6,-33],[5,-33],[-6,32],[5,32]].forEach(function(p){ add('vl9_lamp_4',(ox+p[0])*TL+TL/2,(oy+p[1])*TL+TL,'post',0.8,'gate'); });
+    [[[-3,-45],[3,-45]],[[-3,44],[3,44]],[[-45,-2],[-45,4]],[[44,-2],[44,4]]]      /* round 172: the gates of the town at size B */.forEach(function(G,gi){ G.forEach(function(p,j){ add(S[(gi+j)%2],(ox+p[0])*TL+TL/2,(oy+p[1])*TL+TL,'post',0.95,'gate'); }); });
+    [[-7,-42],[6,-42],[-7,41],[6,41]].forEach(function(p){ add('vl9_lamp_4',(ox+p[0])*TL+TL/2,(oy+p[1])*TL+TL,'post',0.8,'gate'); });
     add('vl9_lamp_7',(ox-11)*TL+TL/2,(oy+4)*TL+TL*0.6,'post',0.8,'civic');
     Q.lamps.forEach(function(im){ var r=im._v160==='post'?TL*4.4:TL*3; im._v161p=ws.add.image(im.x,im.y-4,'qf157_dot').setBlendMode(Phaser.BlendModes.ADD).setTint(0xffb860).setDisplaySize(r,r*0.55).setDepth(-5).setVisible(false); }); };
   var _lamps=ZV160.lamps; ZV160.lamps=function(ws,n){ var Q=ws._v160; if(!Q||!Q.lamps)return; var t=ws.time.now/1000, TL=typeof TILE!=='undefined'?TILE:32, cam=ws.cameras.main, V=cam.worldView, rt=ws._darkRT, hole=ws._holeImg;

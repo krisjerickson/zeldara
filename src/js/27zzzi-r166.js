@@ -141,7 +141,7 @@ ZR166.SS={ sp:['ss_maypole','lawn',170], su:['ss_firewship','quay',150], au:['ss
 ZR166.night=function(){ try{ var ws=game.scene.getScene('World'); if(typeof WR_DAY==='undefined'||!ws||ws._dayT===undefined)return false; var f=(ws._dayT%WR_DAY.period)/WR_DAY.period, a=WR_DAY.night[0], b=WR_DAY.night[1]; return a<b?(f>=a&&f<b):(f>=a||f<b); }catch(e){ return false; } };
 ZR166.ssSpot=function(ws,where){ var C={x:(typeof CENTER_X!=='undefined'?CENTER_X:690)*TILE+TILE/2,y:(typeof CENTER_Y!=='undefined'?CENTER_Y:520)*TILE+TILE/2}, T;
   if(where==='lawn')T={x:C.x,y:C.y+TILE*8.5};
-  else if(where==='market')T={x:C.x+TILE*13,y:C.y+TILE*1};
+  else if(where==='market')T={x:C.x+TILE*17,y:C.y-TILE*11};      /* round 172: Market Square */
   else if(where==='clock'){ var p=((ws.wd&&ws.wd.props)||[]).filter(function(q){ return q.o&&q.o.lm==='clock'; })[0]; T=p?{x:(p.x+p.w/2)*TILE,y:(p.y+p.h+2.5)*TILE}:{x:C.x,y:C.y-TILE*9}; }
   else { var pe=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.pierStart?VR_EXTRA.pierStart:null; T=pe?{x:(CENTER_X+pe[0])*TILE+TILE/2,y:(CENTER_Y+pe[1])*TILE-TILE*2}:{x:C.x-TILE*15,y:C.y+TILE*15}; }
   if(typeof Z3==='undefined')return T; for(var r=0;r<7;r++)for(var j=-r;j<=r;j++)for(var i=-r;i<=r;i++){ if(Math.max(Math.abs(i),Math.abs(j))!==r)continue; var x=T.x+i*TILE, y=T.y+j*TILE; if(Z3.free(ws,x,y)&&Z3.free(ws,x-TILE*1.5,y)&&Z3.free(ws,x+TILE*1.5,y))return {x:x,y:y}; }

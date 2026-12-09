@@ -15,7 +15,7 @@ with game(new=False, painted=False, save=SAVE) as g:
     r = g.js("""(async()=>{ %s var ws=game.scene.getScene('World'), ps=ws.playerState, o={}; try{ if(ws.sys.isPaused())ws.sys.resume(); }catch(e){}
       ps.equip.rHand='sov_bow'; ps.ammo={arrow_normal:50}; ws.worldAtkTimer=0; ws._playerProj=[]; _fireWorldBow(ws); var a=ws._playerProj[ws._playerProj.length-1]; o.sov=a&&a.dmg; o.pierce=a&&a.pierceN;
       ps.equip.rHand='barrow_warbow'; ws.worldAtkTimer=0; ws._playerProj=[]; _fireWorldBow(ws); var b=ws._playerProj[ws._playerProj.length-1]; o.best=b&&b.dmg; o.atk=ITEMS.sov_bow.atk; return o; })()""" % W)
-    check('the Sovereign bow: 46 (×1.4 the best bow), half your attack on top, its arrows through the first foe', r['atk'] == 46 and r['sov'] and r['best'] and r['sov'] >= r['best'] * 1.4 and r['pierce'] >= 1, r)
+    check('the Sovereign bow: 46 ×0.7 since round 172 (×1.4 the best bow), half your attack on top, its arrows through the first foe', r['atk'] == round(46 * 0.7) and r['sov'] and r['best'] and r['sov'] >= r['best'] * 1.4 and r['pierce'] >= 1, r)
     r = g.js("""(async()=>{ %s var ws=game.scene.getScene('World'), ps=ws.playerState, o={}; ps.siteExitTimes={s1_dungeon:12345};
       ZCRYPT.enter(ws); await w(2500); var C=game.scene.getScene('CryptRoom'); C.scene.stop('CryptRoom'); ZECHO.go('s1_dungeon'); await w(6000);
       ZECHO.cur={k:'s1_dungeon',name:'Grim'}; ZECHO.done({hits:0,t:30}); await w(500); var b=document.querySelector('.zh-on'); if(b)b.click(); await w(3000);

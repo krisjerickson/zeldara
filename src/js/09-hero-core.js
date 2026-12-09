@@ -114,7 +114,7 @@ function _heroHitMonster(scene, mon, raw, opts){
   if(opts.src!=='familiar'){ var _cw=_heroWS(); if(_cw&&_cw.playerState&&typeof _heroCombatMark==='function')_heroCombatMark(_cw.playerState); mon._engT=Date.now(); }      // the hero's own hit: he is fighting, and this monster is one he has engaged (round 33)
   var _zk=opts.src==='familiar'?'familiar':(opts.src==='melee'||opts.src==='ranged'||opts.src==='skill'?opts.src:'spell'), _ze=opts.el?(ZEL.FAM[opts.el]||opts.el):(opts.zel!==undefined?opts.zel:(opts.spell?ZEL.SPELL[opts.spell]||null:(_zk==='spell'?null:undefined)));      // familiar: its element · spell: the spell's · a bare call (chain, burn tick, splash): none
   var dmg=ZHit.dmg(scene,mon,Math.round(raw)+(opts.pure?0:Math.floor(Math.random()*3)),_zk,{pure:opts.pure,el:_ze===undefined?undefined:(_ze||[]),noProc:true});      // one sum for every hit (04j-hit.js)
-  MX._src=opts.src||'spell'; MX._famEl=opts.el||null; MX._famK=opts.fk||null; MX._famId=opts.fid||null; mon.hp-=dmg; MX._src=null; MX._famEl=MX._famK=MX._famId=null;   // spells break ✨ wards; familiars are their own source (07rb counters)
+  MX._src=opts.mxSrc||opts.src||'spell'; MX._famEl=opts.el||null; MX._famK=opts.fk||null; MX._famId=opts.fid||null; mon.hp-=dmg; MX._src=null; MX._famEl=MX._famK=MX._famId=null;   // spells break ✨ wards; familiars are their own source (07rb counters)
   var r=(mon.def&&mon.def.r)||10;
   _heroFloat(scene, mon.x, mon.y-r-10, '-'+dmg+(opts.suffix||''), opts.col||'#aaddff');
   if(mon.body&&mon.body.setFillStyle){
