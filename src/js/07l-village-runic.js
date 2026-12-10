@@ -23,7 +23,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // round 44 (Kris: "The village is too cluttered when at the final stage … look for how to reorganize such that walking paths and roads connect you to all
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
-var VR={ R:[25,30,35,39,41], disk:[30,35,40,46,46],      /* round 172: size B (×1.25) */ total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
+var VR={ R:[25,30,35,39,41], disk:[30,35,40,46,46],      /* round 172: size B (×1.25) */ total:[13,20,29,38,50], houses:[2,9,18,27,39], rings173:true,      /* round 173: the dense town at the end (was total 13,20,28,34,38; houses 2,9,17,23,27) */ carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
   mills:[0,0,1,2,3], K:1.25,      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:44 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
@@ -135,6 +135,12 @@ function villagePlan(stage,ok,water){
   // round 52: the Glimmerhall (Sólveig the Glasswright, 10w-spirits.js) — its ground is kept from the start: the free ground nearest the green, claimed before the house lots, the hall rises once the
   // first familiar island's guardian is beaten (VR_EXTRA.glimmer)
   special.glimmer=null; (function(){ var best=null, bd=1e9; for(var y=-38;y<=33;y++)for(var x=-40;x<=33;x++){ var d=Math.hypot(x+3.5,y+3); if(d>=bd||d>36||d<20||!free(x,y,7,6))continue; best=[x,y]; bd=d; } if(best){ mark(best[0],best[1],7,6,1,2); special.glimmer=best; } })();      // 7×4 hall + two rows kept clear before its door
+  /* round 173 (Kris on the town at size B: "more streets in between, like 2 diameters of circular roads around the buildings … final form should be a nice and dense city"):
+     two more rings, so every band of buildings has a street on both sides — 26 between the inner two (stage 3) and 39 inside the wall (stage 5) — and the
+     four diagonal lanes run out to the outer ring once it is there */
+  if(VR.rings173){ ring(26,2,'vlane',3); ring(39,2,'vlane_o',5); if(st>=5)[45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; rast(Math.cos(r)*32,Math.sin(r)*32,Math.cos(r)*39.5,Math.sin(r)*39.5,2,'vlane',5); }); }
+  /* (laid after the Glimmerhall's lot is kept, so the hall keeps its old place; the rings pass round it) */
+  if(VR.rings173)street.forEach(function(v){ occ[id(v.x,v.y)]=Math.max(occ[id(v.x,v.y)],1); });
   /* round 172 (Kris ✓ r170 x_castle: "doesn't need to be near the green, we can have a separate town area for these"): the Masters' Yard — beyond the
      west wall, past the windmills, twelve practice rings kept from the start; one stands for each castle master you have freed (VR_EXTRA.masters) */
   special.yard=[]; (function(){ var T=[]; for(var y=-30;y<=30;y++)for(var x=-56;x<=-40;x++){ var cxr=x+1.5, cyr=y+1.5, d=Math.hypot(cxr,cyr); if(d<46.5||d>53.5||Math.abs(cyr-2)<3)continue; if(Math.abs(Math.atan2(cyr,-cxr))>0.75)continue; T.push([x,y,Math.hypot(cxr+50,cyr-2)]); }
@@ -207,7 +213,9 @@ function villagePlan(stage,ok,water){
     P('lamppost',bg[0]-1,bg[1]+3,1,1,{},false); P('lamppost',bg[0]+7,bg[1]+3,1,1,{},false);
     plan.landmarks.push({x:bg[0],y:bg[1],w:7,h:5,text:'The Glimmerhall — Sólveig the Glasswright fuses the soulglass the freed spirits leave behind.'}); }
   else if(special.glimmer){ var bq=special.glimmer; P('pebbles',bq[0]+2,bq[1]+1,2,2,{},false); }
-  if(st>=5&&special.vela){ var b5=special.vela; P('balloondock',b5[0],b5[1],4,2,{},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Sky Dock — balloons to every corner of the world.'}); }
+  if(st>=5&&special.vela){ var b5=special.vela;
+    if(typeof ZSKY173!=='undefined'&&ZSKY173.cut){ P('tower',b5[0]+1,b5[1],2,2,{flag:'#9fe8ff'},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Lookout — the high tower where Vela watches the weather over all four realms.'}); }      /* round 173: the sky ports are gone (Kris ✓ S4) */
+    else { P('balloondock',b5[0],b5[1],4,2,{},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Sky Dock — balloons to every corner of the world.'}); } }
   // town wall & turrets (the walled harbour town's): gates from stage 3, the full ring from stage 4
   if(st>=3){ var gatesOnly=st===3;
     var GAP=function(c){ return !!(typeof VR_EXTRA!=='undefined'&&VR_EXTRA.roadGaps&&VR_EXTRA.roadGaps[c.x+','+c.y]); };      // round 72g: openings where the hamlets' roads leave the village (10zh)

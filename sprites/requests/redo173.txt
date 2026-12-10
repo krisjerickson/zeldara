@@ -1,0 +1,4 @@
+# Round 173 — the three opening panels painted AGAIN (Kris: extra children in them; keep the cartoon style). Run: .\tools\sprites\redo.ps1 -List redo173
+sc_pn_saga_basket
+sc_pn_saga_raised
+sc_pn_saga_eyes

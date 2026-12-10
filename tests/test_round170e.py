@@ -8,7 +8,7 @@ res = []
 def check(n, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('  ' + str(info)[:600] if info != '' else ''), flush=True)
 W = "var w=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };"
-SAVE = json.dumps({"rescued": [1,2,3,4], "unlockedSections": [1,2,3,4], "gold": 500, "asgardDown":1, "bifrost":1, "godsbane":1, "muspSunk":1, "inventory":["lodestar"]})
+SAVE = json.dumps({"rescued": [1,2,3,4], "unlockedSections": [1,2,3,4], "gold": 500, "asgardDown":1, "bifrost":1, "godsbane":1, "muspSunk":1, "inventory":["lodestar"], "r173runa":{"2":1,"3":1,"4":1}, "ownedMounts":["horse"]})      # round 173: Runa's realm cards seen and the horse owned (their words would pause the scene the test watches)
 with game(new=False, painted=True, save=SAVE) as g:
     g.wait(9000)
     g.js("(()=>{ try{ if(typeof FairyTalk!=='undefined')FairyTalk.close(); }catch(e){} var ft=document.getElementById('fairy-talk'); if(ft)ft.style.display='none'; for(var q=0;q<20&&ZDLG.cur;q++)ZDLG.cur.close(); })()"); g.wait(800)

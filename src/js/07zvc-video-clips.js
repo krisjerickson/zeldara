@@ -8,7 +8,7 @@
 // ║  ZVID         — the player's side: which clips are in (ZVIDEO_INDEX, put in the page by build.mjs)
 // ═══════════════════════════════════════════════════════════════════════
 var ZVCLIP={
-  DEF:'Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. ',
+  DEF:'Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. ',
   CLIPS:{
     // ── round 73: the moments Kris asked for ──
     pn_forges_lodestar:'The camera slowly pushes in toward the anvil. The four glowing heart-glasses circle once around the staff and pour streams of green, blue, amber and red light into the star on its crown; the star flares brilliant white, sparks burst outward, lava glows brighter in the rivers below.',
@@ -24,7 +24,7 @@ var ZVCLIP={
     pn_saga_orbs:'A slow push-in toward the two orbs; the pale light inside them breathes slowly; the golden chains of light shimmer; the twins stand still, their cloaks stirring.',
     // ── the opening (the saga, act 0) ──
     pn_saga_cradles:'A very slow push-in along the row of empty cradles; candlelight flickers; dust drifts in a thin shaft of grey light; a curtain stirs in a draught. Quiet and still.',      /* round 170: the opening, whole (Kris ✓ r169 video) */
-    pn_saga_raised:'The villagers gather round the two small children with warm smiles; firelight flickers on faces; a slow, gentle drift sideways; the youngest villagers lean in.',
+    pn_saga_raised:'The villagers gather round the two small children with warm smiles; firelight flickers on faces; a slow, gentle drift sideways; the grown-ups lean in fondly.',
     pn_saga_eyes:'The twins\' eyes glow softly as the runes on the old stones answer, lighting one after another with a pale blue glow; mist curls round the stones; a slow push-in.',
     pn_saga_storm_b:'Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in.',
     pn_saga_basket:'The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly.',
@@ -59,7 +59,7 @@ var ZVCLIP={
   // round 73b (Kris: "we have few enough videos we don't need to use an api, i can hand place the requests"): made by hand in a video app —
   // the first frame from tools/video/frames.py (sprites\video_frames\<id>.png), the words from the Lab (Cut-scene clips), the download
   // renamed <id>.mp4 or matched by tools/video/intake_video.py. NEG: for the apps with a "negative prompt" box.
-  NEG:'text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker',
+  NEG:'text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker',
   request:function(id){ var m=ZVCLIP.CLIPS[id]; return m?ZVCLIP.DEF+m:null; },
   all:function(){ var out=[]; Object.keys(ZVCLIP.WAVES).forEach(function(w){ ZVCLIP.WAVES[w].forEach(function(id){ out.push({id:id,wave:+w,request:ZVCLIP.request(id),frame:'assets/scenery/rooms/'+id+'.webp',where:ZVCLIP.WHERE[id]||'',neg:ZVCLIP.NEG,motion:ZVCLIP.CLIPS[id]}); }); }); return out; }
 };

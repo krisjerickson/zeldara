@@ -48,7 +48,7 @@
     if(typeof ZForge!=='undefined')ZForge.LANES.filter(function(Ln){ return Ln.el[0]===el; }).forEach(function(Ln){ out.push({n:Ln.n,items:Ln.nodes.slice(1).map(function(id){ var I=ITEMS[id]; return node('item',id,I?I.name:id,I&&I.icon,owns(id)||ZForge.made(P,id)); })}); });
     // mounts won in the realm
     var cq=P.completedQuests||[], mt=[]; try{ var rw=BOSS_REWARDS['s'+q+'_dungeon']; if(rw&&MOUNTS[rw.mount])mt.push(node('mount',rw.mount,MOUNTS[rw.mount].n,MOUNTS[rw.mount].icon,cq.indexOf('s'+q+'_dungeon')>=0)); }catch(e){}
-    var sk={1:'sky_glider',2:'storm_drake',3:'ember_phoenix',4:'void_serpent'}[q]; if(MOUNTS[sk])mt.push(node('mount',sk,MOUNTS[sk].n,MOUNTS[sk].icon,cq.indexOf('s'+q+'_skyport')>=0));
+    var sk={1:'sky_glider',2:'storm_drake',3:'ember_phoenix',4:'void_serpent'}[q]; if(MOUNTS[sk]&&!(typeof ZSKY173!=='undefined'&&ZSKY173.cut))mt.push(node('mount',sk,MOUNTS[sk].n,MOUNTS[sk].icon,cq.indexOf('s'+q+'_skyport')>=0));
     if(mt.length)out.push({n:'Mounts',items:mt});
     return out; }
   function pageStars(){ var W=760, H=620, s='<svg class="zfit-svg" viewBox="0 0 '+W+' '+H+'" width="100%"><defs><radialGradient id="zfG"><stop offset="0" stop-color="#fff6c8" stop-opacity=".9"/><stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient></defs>';
@@ -130,7 +130,7 @@
     if(typeof MAGE_TOWERS!=='undefined')MAGE_TOWERS.filter(function(M){ return M.q===q; }).forEach(function(M){ var I=ITEMS[M.spell]; out.push({ic:'🔮',zi:'mk_mage',n:M.name.replace(/^The /,''),g:'teaches '+(I?I.name:'a spell'),won:(P.mageDone||[]).indexOf(M.key)>=0,found:has('place','site_mage_'+M.key)}); });
     for(var i=0;i<5;i++){ var id='q'+q+'_f'+i, st=(P.fairyQuests||{})[id]; out.push({ic:'🧚',zi:'q_fairy',n:'Fairy lesson '+(i+1),g:'a familiar skill',won:!!(st&&st.st==='done'),found:has('quest',id)}); }
     var kst=(P.fairyQuests||{})['king'+q]; if(typeof FAIRY_KING_OBJECTS!=='undefined'&&FAIRY_KING_OBJECTS[q])out.push({ic:'👑',zi:'q_fairy',n:'Fairy Monarch',g:'the monarch\'s trial',won:!!(kst&&kst.st==='done'),found:has('quest','king'+q)});
-    var sk={1:'sky_glider',2:'storm_drake',3:'ember_phoenix',4:'void_serpent'}[q]; out.push({ic:'🎈',zi:'mk_skyport',n:'Sky Port',g:MOUNTS[sk]?'wins the '+MOUNTS[sk].n:'a flying mount',won:cq.indexOf('s'+q+'_skyport')>=0,found:has('place','site_s'+q+'_skyport')||cq.indexOf('s'+q+'_skyport')>=0});
+    var sk={1:'sky_glider',2:'storm_drake',3:'ember_phoenix',4:'void_serpent'}[q]; if(!(typeof ZSKY173!=='undefined'&&ZSKY173.cut))out.push({ic:'🎈',zi:'mk_skyport',n:'Sky Port',g:MOUNTS[sk]?'wins the '+MOUNTS[sk].n:'a flying mount',won:cq.indexOf('s'+q+'_skyport')>=0,found:has('place','site_s'+q+'_skyport')||cq.indexOf('s'+q+'_skyport')>=0});
     out.forEach(function(m){ if(m.won)m.found=true; }); return out; }
   function pageJourney(){ var P=ps(), ul=P.unlockedSections||[1], youSet=false, h='<div class="zfit-jy">';
     [1,2,3,4].forEach(function(q){ var open=ul.indexOf(q)>=0, M=milestones(q), done=M.filter(function(m){ return m.won; }).length;
