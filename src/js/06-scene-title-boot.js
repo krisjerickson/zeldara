@@ -14,7 +14,7 @@ class TitleScene extends Phaser.Scene{
     var moved=ZSave.migrateLegacy(), start=function(isNew){ ZProfilesUI.close(); self.scene.start('Boot',{newGame:isNew}); };
     this.events.once('shutdown',function(){ ZProfilesUI.close(); });
     var has=ZSave.players().length>0, brand=(typeof ZBrand!=='undefined'&&ZBrand.HOME)?ZBrand.HOMES.find(function(x){ return x.id===ZBrand.HOME; }):null;
-    this._opts={sym:brand?ZBrand.LOGO:null,word:brand?ZBrand.WORDMARK:null,btns:has?['NEW PLAYER','RETURNING PLAYER']:['NEW PLAYER']};
+    this._opts={sym:brand?ZBrand.LOGO:null,word:brand?ZBrand.WORDMARK:null,btns:['NEW PLAYER','RETURNING PLAYER']};      /* round 175 (Kris on the title: "we don't have the returning player button shown here"): both buttons always — with no one saved yet, Returning player opens New player */
     this._brand=null; this._lt=-1e9;
     this.add.rectangle(w/2,h/2,w,h,0x000000);
     if(brand){ try{ if(this.textures.exists('title_bg'))this.textures.remove('title_bg'); this._tex=this.textures.createCanvas('title_bg',Math.max(2,Math.round(w)),Math.max(2,Math.round(h))); this.add.image(0,0,'title_bg').setOrigin(0); this._brand=brand; this._paint(0); }catch(e){ console.error('title brand',e); this._brand=null; } }
@@ -23,9 +23,9 @@ class TitleScene extends Phaser.Scene{
     var newBtn=this._mkBtn(rects[0],'NEW PLAYER');
     newBtn.on('pointerup',function(){ ZProfilesUI.newGame(start); });
     var foot=h-14, note=function(t,col){ self.add.text(w/2,foot,t,{fontSize:'11px',color:col,fontFamily:'Segoe UI'}).setOrigin(.5,1); foot-=16; };
+    var cBtn=rects[1]?this._mkBtn(rects[1],'RETURNING PLAYER'):null;
+    if(cBtn)cBtn.on('pointerup',function(){ ZProfilesUI.returning(start); });
     if(has){
-      var cBtn=this._mkBtn(rects[1],'RETURNING PLAYER');
-      cBtn.on('pointerup',function(){ ZProfilesUI.returning(start); });
       var lp=ZSave.players()[0];
       if(moved)note('Your earlier save is now under “'+moved.name+'”, slot 1 (rename it there).','#7fb08a');
       note('Last played: '+lp.name+'  ·  '+ZSave.players().length+' player'+(ZSave.players().length===1?'':'s')+' on this device','#5f8ea0');

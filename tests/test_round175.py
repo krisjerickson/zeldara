@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""Round 175: the 33 other sites in three layouts (and the forges, Muspelheim and the citadel), the title's two buttons with no save, Oswin's
+sigil-stone line in a new game, the crypt's paint list, the animation requests, the Lab by theme."""
+import sys, os, json, re
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from harness import game
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+ok = 0; bad = 0
+def check(name, cond, info=''):
+    global ok, bad
+    if cond: ok += 1; print('  ✓ ' + name)
+    else: bad += 1; print('  ✗ ' + name + '  ' + str(info)[:300])
+
+IDS = ['mage_rime_spire', 'mage_conductor', 'mage_monolith', 'mage_crimson_spire', 'castle_q2_c', 'castle_q3_d', 'isle_3', 'ember_cave', 'forge_ember', 'muspelheim', 'asgard_citadel']
+with game(painted=False, w=1280, h=720) as g:
+    g.wait(7000)
+    r = g.js("""((ids)=>{ var NF={forge_ember:4,muspelheim:5,asgard_citadel:5}, out={};
+      ids.forEach(function(id){ var o={}; ['A','B','C'].forEach(function(p){ ZS170.force=p; ZSP._d={}; var D=ZSP.design(id,NF[id]||3); o[p]=D?D.floors.map(function(F){ return [F.ok?1:0,F.w,F.h,F.hints&&F.hints.r170||null]; }):null; }); out[id]=o; });
+      ZS170.force=null; ZSP._d={}; var a=ZSP.design('mage_monolith',3);
+      return {out:out, pickA:ZS170.pick('mage_monolith'), aKind:a.floors[0].hints&&a.floors[0].hints.r170||null}; })(%s)""" % json.dumps(IDS))
+    O = r['out']
+    check('every floor of A, B and C has a path from the way in to the way on (%d sites)' % len(IDS), all(all(f[0] for f in O[i][p]) for i in IDS for p in 'ABC'), {i: {p: [f[0] for f in O[i][p]] for p in 'ABC'} for i in IDS})
+    check('B and C are their own shapes (Monolith B = wings, C = the stacks)', O['mage_monolith']['B'][0][3] == 'BA' and O['mage_monolith']['C'][0][3] == 'CQ', O['mage_monolith'])
+    check('per-floor shapes: Muspelheim B = chasm, river, keep, towers, hill', [f[3] for f in O['muspelheim']['B']] == ['BG', 'BM', 'BC', 'BK', 'BF'], [f[3] for f in O['muspelheim']['B']])
+    check('the Monolith is a long rectangle in B (w ≥ 2 × h)', O['mage_monolith']['B'][0][1] >= 2 * O['mage_monolith']['B'][0][2], O['mage_monolith']['B'][0])
+    check('the Crimson Spire narrows as you climb (B)', O['mage_crimson_spire']['B'][2][1] < O['mage_crimson_spire']['B'][0][1], O['mage_crimson_spire']['B'])
+    check('the game keeps today\'s floors (A) until a pick', r['pickA'] == 'A' and r['aKind'] is None, r)
+    print('errs', g.errs[:3])
+
+with game(new=None, painted=False, w=1280, h=720) as g:
+    g.wait(5000)
+    t = g.js("(()=>{ var s=game.scene.getScene('Title'); return {btns:s&&s._opts&&s._opts.btns, saves:ZSave.players().length}; })()")
+    check('the title shows both buttons with no save (%s)' % t, t and t['btns'] == ['NEW PLAYER', 'RETURNING PLAYER'] and t['saves'] == 0, t)
+
+src = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8').read()
+check('a new game\'s first talk with Oswin has the sigil-stone line', 'your true quests begin' in src and 'sigil stone opens it' in src)
+L = [l.strip() for l in open(os.path.join(R, 'sprites', 'requests', 'crypt175.txt')) if l.strip() and not l.startswith('#')]
+art = open(os.path.join(R, 'src', 'js', '07zt68-art-r175.js'), encoding='utf-8').read()
+check('the crypt paint list: 8 guardians, each sheet defined', len(L) == 8 and all(('"' + i + '"') in art for i in L), L)
+P = json.load(open(os.path.join(R, 'sprites', 'anim', 'plan.json')))['requests'] if os.path.isfile(os.path.join(R, 'sprites', 'anim', 'plan.json')) else []
+check('the animation requests: 126 hero moves, 680 in all (or the plan is made on the PC)', (len(P) == 680 and sum(1 for q in P if q['wave'] == 'H') == 126) or not P, len(P))
+th = open(os.path.join(R, 'lab', 'src', 'js', '79t0-lab-themes.js'), encoding='utf-8').read()
+m = re.search(r'var TH175=(\{.*?\});\n', th, re.S); T = json.loads(m.group(1))
+check('the Lab by theme: 19 tabs, short names, every picture has its blob', len(T['T']) == 19 and all(len(t['s']) <= 9 for t in T['T']) and all(i[0] in T['B'] for t in T['T'] for s in t['sec'] for k in ('imgs', 'vids') for i in s.get(k, [])))
+sets = open(os.path.join(R, 'lab', 'src', 'js', '99-lab-sets.js'), encoding='utf-8').read()
+check('the theme tabs are the Lab\'s buttons; the rounds are in the drop-down', "var LAB_NOW=['tRun'" in sets)
+print('\nround 175: %d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

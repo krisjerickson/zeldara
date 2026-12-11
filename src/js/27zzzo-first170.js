@@ -41,6 +41,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
       'One: the village shop has an iron sword for forty gold. Buy it — then go next door to Brask at the armory. He will show you how a blade is really swung, and how a shield turns a blow.',
       'Two: '+cn+' — its guards took my purse, fifty gold, and something else besides. Beat every guard, then Tab at the chest. Keep the gold. Take whatever else is in there to Iva the jeweler.',
       'Three: Old Nell at the pier lost her net to the lake\'s far shore. Two skeletons stand over it. Bring it back to her — she pays, and she has friends.',
+      'When you feel at home with your blade and your kit, your true quests begin. Each realm\'s Tower is sealed, and only that realm\'s sigil stone opens it. No one will hand you one: the stone lies broken in four, and each quarter is won by the realm\'s other challenges. Find them, and the Tower is yours.',      /* round 175: round 174's line (21u ZOSW.talk) never reached a NEW game — this first talk replaces that one */
       'It is all in your journal. And before anything — Elder Runa wants you at the Runestone on the Green.'];
     ZF170.says(ZOSW.NAME,L,{id:ZOSW.ID,icon:'📜'},function(){ S.goalDue=1; ZOSW.journal(ws); }); },
   goal:function(ws){ var ps=ws.playerState, S=ZF170.st(ps); if(S.goal)return; S.goal=1; if(typeof ZCARD==='undefined')return;
