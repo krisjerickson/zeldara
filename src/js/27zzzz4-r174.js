@@ -64,3 +64,7 @@ var ZT174={ on:true, KEEP:{hare:['ears','ears4','groom','groom2','groom4','look'
   st.textContent='#modal-quests{z-index:9500!important}#modal-quests .zj-trk{position:relative;z-index:2}'; document.head.appendChild(st);
   if(typeof ZJOUR!=='undefined'&&ZJOUR.html){ var h0=ZJOUR.html; ZJOUR.html=function(ws){ var h=String(h0.apply(this,arguments)); var n=typeof ALL_MAIN_QUESTS!=='undefined'?ALL_MAIN_QUESTS.length:16;
       return h.replace(/Every tower, dungeon, island and sky port \((\d+) \/ 16\)/,function(m,d){ return 'Every boss tower, boss dungeon and isle ('+d+' / '+n+')'; }); }; } })();
+// ── 6 · The title in the game (Kris: "the title video did not come out right. nothing we worked on previously was shown, and no animated animals
+//      showed up"): the living title (rounds 153–172: the glowing runes, the volcano's bursts, the fish, the animals at rest and playing your
+//      kept Gemini takes, the birds) was still switched off in the game and showed only in the Lab's recordings. It is on now. ──
+if(typeof ZT153!=='undefined')ZT153.on=true;

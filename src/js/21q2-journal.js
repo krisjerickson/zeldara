@@ -67,7 +67,8 @@ var ZJOUR={ on:true,
     if(cq.indexOf('s4_tower')>=0){ var sk=[]; [1,2,3,4].forEach(function(r){ var S=(wd.sites||[]).find(function(s){ return s.section===r&&s.type==='skyport'; }); if(S)sk.push({id:S.id,t:'The sky port of '+ZJOUR.RN[r],sub:'defend the city in the clouds: its flying mount, and a weapon or gems · all four → the Sky Eagle',done:cq.indexOf('s'+r+'_skyport')>=0,S:S,r:r}); }); if(sk.length)G.push({n:'Sky ports',L:sk}); }
     var fam=(ps.ownedFamiliars||[]).length; if(fam)G.push({n:'Fairies',L:[{id:'fairies',t:'The fairies\' errands and trials',sub:'each lesson teaches your familiar a new skill — the Tome\'s quest page shows what they want',done:false},{id:'kings',t:'The Fairy Kings (3)',sub:'their henges in Fernheim, Cragland and Cinderheim — each adds a familiar slot',done:false}]});
     var d=typeof ALL_MAIN_QUESTS!=='undefined'?ALL_MAIN_QUESTS.filter(function(k){ return cq.indexOf(k)>=0; }).length:0;
-    G.push({n:'The Dragon',L:[{id:'dragon',t:'Every tower, dungeon, island and sky port ('+d+' / 16)',sub:'the Dragon flies over all land and deep water',done:(ps.ownedMounts||[]).indexOf('dragon')>=0}]});
+    /* round 174 (Kris: "this first view of the side quests should not show the dragon quest, that's way far off"): the Dragon joins the list once three of the great quests are done (a realm's worth) */
+    if(d>=3||(ps.ownedMounts||[]).indexOf('dragon')>=0)G.push({n:'The Dragon',L:[{id:'dragon',t:'Every boss tower, boss dungeon and isle ('+d+' / '+(typeof ALL_MAIN_QUESTS!=='undefined'?ALL_MAIN_QUESTS.length:12)+')',sub:'the Dragon flies over all land and deep water',done:(ps.ownedMounts||[]).indexOf('dragon')>=0}]});
     if(ps.spiritsHome)G.push({n:'After the end',L:[{id:'tree',t:'All forty spirits free ('+(ps.spiritsFreed||[]).length+' / 40)',sub:'the World Tree under the lake',done:!!ps.worldTree}]});
     return G; },
   // ── tracking: what the arrows point to ──

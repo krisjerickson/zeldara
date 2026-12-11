@@ -17,6 +17,8 @@ with game(new=False, painted=False, w=1000, h=700, save=json.dumps({"rescued": [
     check('the streets wander: the ring at 26 rises and falls round the town (cells off the true circle)', r['organic'] and r['ring26'][1] > r['ring26'][0] * 0.2, r['ring26'])
     check('the title plays only the kept takes (a hare given ears…ears4, groom, groom3 picks only ears, ears4, groom)', r['hare'] and set(r['hare']) <= {'ears', 'ears4', 'groom'}, r['hare'])
     check('the crypt\'s tanks and the title\'s geese and cranes are on', r['tank'] and r['birds'] == 5, r)
+    r = g.js(r"""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, a=/The Dragon/.test(ZJOUR.html(ws)); ps.completedQuests=['s1_tower','s1_dungeon','s1_harbor']; var b=ZJOUR.html(ws); return {early:a, later:/The Dragon/.test(b), line:(b.match(/Every boss tower[^<]*/)||[''])[0]}; })()""")
+    check('the journal leaves the Dragon out at first; it joins once a realm\'s three great quests are done (3 / 12)', not r['early'] and r['later'] and '3 / 12' in r['line'], r)
     check('no page errors', not g.errs, g.errs[:3])
 with game(new=None, painted=True, w=1280, h=720) as g:
     g.wait(6000)
