@@ -1,0 +1,22 @@
+# Round 174 — Kris's notes on the round-173 pictures. Run: .\tools\sprites\paint.ps1 -List r174
+sc_sg174_stones_1
+sc_sg174_stones_2
+sc_sg174_stones_3
+sc_sg174_stones_4
+sc_sg174_door
+sc_bo174_worldtree
+sc_rd174_roads_a
+sc_rd174_roads_b
+sc_vt174_cobble_1
+sc_vt174_cobble_2
+sc_vt174_cobble_3
+sc_vt174_gravel_1
+sc_vt174_gravel_2
+sc_vt174_gravel_3
+sc_vt174_setts_1
+sc_vt174_setts_2
+sc_vt174_setts_3
+sc_hb174_a
+sc_hb174_b
+sc_hb174_c
+sc_vh174_large

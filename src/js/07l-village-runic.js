@@ -23,7 +23,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // round 44 (Kris: "The village is too cluttered when at the final stage … look for how to reorganize such that walking paths and roads connect you to all
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
-var VR={ R:[25,30,35,39,41], disk:[30,35,40,46,46],      /* round 172: size B (×1.25) */ total:[13,20,29,38,50], houses:[2,9,18,27,39], rings173:true,      /* round 173: the dense town at the end (was total 13,20,28,34,38; houses 2,9,17,23,27) */ carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
+var VR={ R:[25,30,35,39,41], disk:[30,35,40,46,46],      /* round 172: size B (×1.25) */ total:[13,20,29,38,50], houses:[2,9,18,27,39], rings173:true, organic:true,      /* round 173: the dense town at the end (was total 13,20,28,34,38; houses 2,9,17,23,27) */ carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
   mills:[0,0,1,2,3], K:1.25,      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:44 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
@@ -111,8 +111,17 @@ function villagePlan(stage,ok,water){
     for(var i=0;i<=n;i++){ var px=x0+(x1-x0)*i/n, py=y0+(y1-y0)*i/n; for(var yy=Math.floor(py-w);yy<=Math.ceil(py+w);yy++)for(var xx=Math.floor(px-w);xx<=Math.ceil(px+w);xx++){
       if(!inb(xx,yy))continue; var tx=xx+0.5-x0, ty=yy+0.5-y0, t=Math.max(0,Math.min(1,(tx*(x1-x0)+ty*(y1-y0))/(L*L||1))), dx=xx+0.5-(x0+(x1-x0)*t), dy=yy+0.5-(y0+(y1-y0)*t);
       if(Math.hypot(dx,dy)>w/2)continue; if(occ[id(xx,yy)]===2||WA(xx,yy))continue; if(Math.hypot(xx+0.5,yy+0.5)>45.5)continue; var key=xx+','+yy, cur=street.get(key); if(!cur||cur.from>from)street.set(key,{k:k,from:from,x:xx,y:yy}); } } };
-  streets.forEach(function(q){ rast(q[0],q[1],q[2],q[3],q[4],q[5],q[6]); });
-  var ring=function(r,w,k,from){ for(var a=0;a<360;a+=0.6){ var t=a*Math.PI/180; rast(Math.cos(t)*r,Math.sin(t)*r,Math.cos(t+0.011)*r,Math.sin(t+0.011)*r,w,k,from); } };
+  /* round 174 (Kris: "too structured, it should look more organic for how the roads have grown, instead of the rigid circular with radial paths"; "the
+     stone paths are too straight"): with VR.organic every street is laid as a gently wandering line — the axes and lanes bow and sway a little
+     along their length, and each ring's radius rises and falls round the town (two slow waves, ±2.5 tiles), as streets that grew from paths do.
+     The same seed every time, so the town is the same every visit. */
+  var wob=function(seed){ var a=Math.sin(seed*12.9898)*43758.5453; return a-Math.floor(a); };
+  var bend=function(q,i){ if(!VR.organic){ rast(q[0],q[1],q[2],q[3],q[4],q[5],q[6]); return; } var x0=q[0], y0=q[1], x1=q[2], y1=q[3], L=Math.hypot(x1-x0,y1-y0), nx=-(y1-y0)/(L||1), ny=(x1-x0)/(L||1);
+    var A=Math.min(3.2,L*0.08)*(wob(i+1)<0.5?-1:1), B=Math.min(1.6,L*0.04)*(wob(i+7)-0.5)*2, N=Math.max(4,Math.ceil(L/2)), px=x0, py=y0;
+    for(var k=1;k<=N;k++){ var u=k/N, off=A*Math.sin(Math.PI*u)+B*Math.sin(2*Math.PI*u), x=x0+(x1-x0)*u+nx*off, y=y0+(y1-y0)*u+ny*off; rast(px,py,x,y,q[4],q[5],q[6]); px=x; py=y; } };
+  streets.forEach(function(q,i){ bend(q,i); });
+  var ring=function(r,w,k,from){ var p1=wob(r)*6.28, p2=wob(r+3)*6.28, R=function(t){ return VR.organic?r+1.5*Math.sin(2*t+p1)+1.0*Math.sin(3*t+p2):r; };
+    for(var a=0;a<360;a+=0.6){ var t=a*Math.PI/180, t2=t+0.011; rast(Math.cos(t)*R(t),Math.sin(t)*R(t),Math.cos(t2)*R(t2),Math.sin(t2)*R(t2),w,k,from); } };
   ring(19,2,'vlane',2); ring(32,2,'vlane_o',4);
   street.forEach(function(v){ occ[id(v.x,v.y)]=Math.max(occ[id(v.x,v.y)],1); });
   /* round 172: every shop door gets its own short lane to the nearest street, kept clear of houses, carts and gardens (the town at size B left the
@@ -129,9 +138,9 @@ function villagePlan(stage,ok,water){
     for(var i2=0;i2<=n2;i2++){ var cx=Math.round(A[0]+(B[0]-A[0])*i2/n2), cy=Math.round(A[1]+(B[1]-A[1])*i2/n2); var gate=(Math.abs(cx)<=3&&Math.abs(cy)>25)||(Math.abs(cy-1.5)<=3&&Math.abs(cx)>25)||WA(cx,cy)||WA(cx,cy+1); wallCells.push({x:cx,y:cy,e:e,gate:gate}); occ[id(cx,cy)]=2; if(inb(cx,cy+1))occ[id(cx,cy+1)]=Math.max(occ[id(cx,cy+1)],1); } }
   W8.forEach(function(q){ mark(q[0]-1,q[1]-1,3,3,1,2); });
   // fixed spots: windmills and the craftsmen's buildings
-  var spots={ mill:[[-38,-19],[-39,-1],[-30,-30]], bram:[-24,4], mira:[-24,-17], dunn:[-33,2], vela:[-6,-38] };      /* round 172: the Craft Yards west, the windmills past them */
-  var claim=function(p,w,h){ for(var r=0;r<6;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; var x=p[0]+dx, y=p[1]+dy; if(free(x,y,w,h)&&Math.hypot(x+w/2,y+h/2)<42){ mark(x,y,w,h,1,2); return [x,y]; } } return null; };
-  var special={ mill:spots.mill.map(function(p){ return claim(p,2,2); }), bram:claim(spots.bram,5,3), mira:claim(spots.mira,4,3), dunn:claim(spots.dunn,5,3), vela:claim(spots.vela,4,2) };
+  var spots={ mill:VR.rings173?[[-32,-13],[-35,0],[-27,-23]]:[[-38,-19],[-39,-1],[-30,-30]], bram:[-24,4], mira:[-24,-17], dunn:[-33,2], vela:[-6,-38] };      /* round 172: the Craft Yards west, the windmills past them; round 174 (Kris: "windmill needs to be inside the walls … another windmill is cut-through by walls"): the mills come in to 35 tiles, well inside the wall's flat sides (40.6) */
+  var claim=function(p,w,h,maxR){ maxR=maxR||42; for(var r=0;r<6;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; var x=p[0]+dx, y=p[1]+dy; if(free(x,y,w,h)&&Math.hypot(x+w/2,y+h/2)<maxR){ mark(x,y,w,h,1,2); return [x,y]; } } return null; };
+  var special={ mill:spots.mill.map(function(p){ return claim(p,2,2,VR.rings173?36:42); }), bram:claim(spots.bram,5,3), mira:claim(spots.mira,4,3), dunn:claim(spots.dunn,5,3), vela:claim(spots.vela,4,2) };
   // round 52: the Glimmerhall (Sólveig the Glasswright, 10w-spirits.js) — its ground is kept from the start: the free ground nearest the green, claimed before the house lots, the hall rises once the
   // first familiar island's guardian is beaten (VR_EXTRA.glimmer)
   special.glimmer=null; (function(){ var best=null, bd=1e9; for(var y=-38;y<=33;y++)for(var x=-40;x<=33;x++){ var d=Math.hypot(x+3.5,y+3); if(d>=bd||d>36||d<20||!free(x,y,7,6))continue; best=[x,y]; bd=d; } if(best){ mark(best[0],best[1],7,6,1,2); special.glimmer=best; } })();      // 7×4 hall + two rows kept clear before its door

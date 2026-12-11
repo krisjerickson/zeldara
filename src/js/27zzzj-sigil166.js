@@ -92,7 +92,7 @@ var ZSIG={ on:true, Q:['the boss dungeon','a mage tower','a side site','the fami
     var won=has('s'+r+'_tower'), RN=ZSIG.RN(r);
     return [{id:'sig'+r+'_1',r:r,t:'Sigil stone, quarter 1: defeat '+(D?ZSIG.nm(D):'the boss dungeon')+'\'s guardian',done:won||!!S.q[0],S:D},
       {id:'sig'+r+'_2',r:r,t:'Quarter 2: win any of '+RN+'\'s mage towers',done:won||!!S.q[1],S:mg},
-      {id:'sig'+r+'_3',r:r,t:'Quarter 3: '+(heard&&side?'it lies in '+ZSIG.nm(side):'one of '+RN+'\'s three side sites holds it — their guardians will tell you which'),done:won||!!S.q[2],S:heard?side:null},
+      {id:'sig'+r+'_3',r:r,t:'Quarter 3: '+(heard&&side?'it lies in '+ZSIG.nm(side):'one of '+RN+'\'s three additional sites holds it — a secret their guardians hold'),done:won||!!S.q[2],S:heard?side:null},
       {id:'sig'+r+'_4',r:r,t:'Quarter 4, the wave quarter: find '+RN+'\'s familiar on '+ZSIG.isle(r),done:won||!!S.q[3],S:(wd.sites||[]).filter(function(s){ return s.type==='harbor'&&s.section===r&&!s.castle; })[0]||null}]; }
 };
 // ── the tower's door: four quarters, or it stays shut ──

@@ -99,7 +99,7 @@ var ZJOUR={ on:true,
     var h='<div class="zj"><div class="zj-col"><h3>📜 The Saga</h3>', later=0;
     L.forEach(function(s){ if(s.state==='later'){ later++; return; } var sid=s.S?s.S.id:null, rq=s.r?ZJOUR.LV[s.r]:0;
       h+='<div class="zj-s zj-'+s.state+'"><span class="zj-n">'+(s.done?'✓':s.n)+'</span><span class="zj-t">'+esc(s.t)+(s.state!=='done'&&rq?' <small class="zj-lv'+(lv<rq?' low':'')+'">Lv '+rq+'+</small>':'')+'</span>'+(s.state==='cur'?trk(sid):'')+'</div>'; });
-    if(later)h+='<div class="zj-s zj-later"><span class="zj-n">…</span><span class="zj-t">??? — '+later+' more steps, told as you reach them</span></div>';
+    if(later)h+='<div class="zj-s zj-later"><span class="zj-n">…</span><span class="zj-t" style="font-style:italic">- '+later+' more steps in your journey</span></div>';
     h+='</div><div class="zj-col"><h3>Side quests</h3>';
     if(!G.length)h+='<p class="zj-none">None yet — Oswin at the guild has work for you.</p>';
     G.forEach(function(g){ h+='<div class="zj-g"><h4>'+esc(g.n)+(g.all?' <small>'+g.L.length+' of '+g.all+' found</small>':'')+'</h4>';

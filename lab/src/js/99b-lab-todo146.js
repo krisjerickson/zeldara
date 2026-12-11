@@ -5,6 +5,8 @@
   var P=function(k){ return (typeof LabApp!=='undefined'&&LabApp.picks&&LabApp.picks[k])||{}; }, picked=function(k){ var v=P(k).verdict; return v==='pick'||v==='cut'; };
   var go=function(tab,k){ return function(){ LTODO.goTo(tab,k.indexOf('flow146-')===0?'.w4-c':'[data-k="'+k+'"]',0); }; };
   var A=[      /* round 157: the lighting plan leads, then round 156's open asks */
+    ['t174_cmp','⭐ Round 174: the opening, Flow vs the Gemini API — and the title with your kept takes','Round 174 tab → top','r174','r174-cmp',['r174-cmp','r174-title']],
+    ['t174_plan','⭐ Round 174: the hero and boss videos (F1–F4) and the town (T1–T4) — go?','Round 174 tab → the videos, the town','r174','r174-frames',['r174-frames','r174-town']],
     ['t173_look','⭐ Round 173: everything to look at — the harbours, the crypt, the town through the seasons, the paintings since round 162','Round 173 tab → top','r173','r173-opening',['r173-opening']],
     ['t173_built','Round 173: the sky ports out, the town\'s ring streets, the Glasswrights\' Tale and the rest — check','Round 173 tab → Built this round','r173','r173-built',['r173-built']],
     ['t172_sky','⭐ Round 172: the sky ports — with or without (S0–S4)','Round 172 tab → top','r172','r172-sky_nofly',["r172-sky_keep", "r172-sky_nofly", "r172-sky_late", "r172-sky_tame", "r172-sky_cut"]],
