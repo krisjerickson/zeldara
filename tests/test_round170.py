@@ -48,7 +48,7 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
         for(var q=0;q<=len;q++)for(var w=-1;w<=1;w++){ var x=Math.round(A[0]+A[2]*q+(A[3]?w:0)), y=Math.round(A[1]+A[3]*q+(A[2]?w:0)), t=ws.tiles[y]&&ws.tiles[y][x]; if(!(ZH163.water(ws,x,y)||t===T.BRIDGE)){ bad.push(k); return; } } });
       return {n:n, bad:bad.filter(function(v,i,a){ return a.indexOf(v)===i; })}; })()""")
     check('every harbour\'s long dock lies over open water along its whole width (none over an island)', r['n'] > 0 and not r['bad'], r)
-    r = g.js("""(()=>{ var out={}, ids=Object.keys(ZS170.B); ['B','C'].forEach(function(p){ ids.forEach(function(id){ ZS170.force=p; ZSP._d={}; var D=ZSP.design(id,ZS170.NF[id]||3); ZS170.force=null; ZSP._d={};
+    r = g.js("""(()=>{ var out={}, ids=Object.keys(ZS170.B).filter(function(k){ return !(typeof ZS175!=='undefined'&&ZS175.T[k]); });      /* round 175: the twenty realm sites (the other 33 are tested in test_round175) */ ['B','C'].forEach(function(p){ ids.forEach(function(id){ ZS170.force=p; ZSP._d={}; var D=ZSP.design(id,ZS170.NF[id]||3); ZS170.force=null; ZSP._d={};
         var bad=0, walk=[]; D.floors.forEach(function(F){ var B=ZSP.bfs(F,F.up), n=0, reach=0; for(var k=0;k<F.w*F.h;k++){ var v=F.g[k]; if(v===1||v===4||v===5){ n++; if(B[k]>=0)reach++; } } walk.push(n); var tgt=F.goal||F.down; if(!tgt||B[tgt[1]*F.w+tgt[0]]<0||reach<n*0.97)bad++; });
         out[p+':'+id]={bad:bad, walk:walk, kind:ZS170[p][id]}; }); }); return out; })()""")
     badk = [k for k, v in r.items() if v['bad']]
