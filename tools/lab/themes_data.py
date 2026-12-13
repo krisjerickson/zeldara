@@ -3,7 +3,8 @@
 later), p / p2 (text, **bold**, `code`), rows (+ head), code (commands), imgs / vids ([blob name, caption]), ask (+ ph), since, up.
 Blob names: tools/lab/themes_blobs.json. Built into lab/src/js/79t0-lab-themes.js by tools/lab/themes.py."""
 UPDATED = 'Dec 11 · round 175'
-S175 = '2026-12-11T12:00:00Z'      # asks opened this round
+S175 = '2026-12-11T12:00:00Z'      # asks opened round 175
+S175D = '2026-12-12T08:00:00Z'     # round 175d
 
 def site(k, name, who, note, B, C, why, nf):
     return {'k': 's_' + k, 'h': name + ' — ' + who, 'st': 'you', 'since': S175,
@@ -251,6 +252,26 @@ THEMES = [
   'ask': 'Go with H first (▶ Run steps 7–8)? Any wave to drop?'},
  {'k': 'starts', 'h': 'The requests — the start pictures', 'st': 'later', 'min': 520, 'imgs': [['a175_hero_m', 'Zoldor: all 63 moves'], ['a175_hero_f', 'Zola: all 63 moves'], ['a175_bosses', 'Every boss (its first move\'s start picture)']]},
  {'k': 'pilot', 'h': 'What the pilot showed (rounds 155–156)', 'st': 'later', 'p': '10 clips (the heroes idle and walking, the clover slime, the cliff harpy, the cinder hounds) cut into loops of 12–24 frames: smooth, on model, the key color came out clean except the green slime on green (fixed: the key color is now chosen per character).'},
+]},
+{'id': 'tRig', 's': 'Rig', 't': 'Our own rig — the bone model and its wire figure', 'b': 'The cut-out rig of rounds 155–157 (your ✓ in round 157), dropped from the lists after round 160 — my miss. Back, with its next step built.', 'sec': [
+ {'k': 'hist', 'h': 'What we built, and where it stopped', 'st': 'built', 'up': 'Dec 12', 'head': ['Round', 'What'],
+  'rows': [['155', '`tools/rig155/rig_pilot.py`: the standing painting cut into head, body and legs; breathing (3.2 s), a head tilt (4.1 s), a weight shift (5.3 s). You: "i like the body movements … but there is some weird choppiness".'],
+           ['156', '`tools/rig156/rig_smooth.py`: the choppiness fixed — worked at ×8 with float transforms, shown at ×4 (frame-to-frame jitter 3.87 → 0.04).'],
+           ['157', 'Spine set aside (the trial cannot save or export; driving it by screen is unreliable); **our own rig** chosen, your ✓. Lag estimate: 40 rigged characters ≈ 0.1 ms of a 16.7 ms frame; a hero pose ≈ 150 kB. Planned next: split the arms and legs; walk, attack, cast, block, hurt, cheer.'],
+           ['158–174', 'Not done — it fell off the "kept" lists after round 160. Now in its own tab so it cannot drop again.']],
+  'vids': [['r156_rig', 'Round 156: today\'s two idle frames · round 155\'s rig · the smooth rig']]},
+ {'k': 'bones', 'h': 'New this round: arms and legs on a bone model, with its wire figure', 'st': 'you', 'since': S175D, 'up': 'Dec 12',
+  'p': '`tools/rig175/rig_bones.py` cuts the side-view painting into **six parts on a bone model** — root → hips → spine → neck → head; hips → front and back leg; spine → front and back arm (the torso\'s width read at the belt; what reaches past it is an arm). Each part turns about its joint and rides its parent, all from ONE painted frame. Six moves: idle, walk, attack (wind-up, strike, follow-through, a step), cast, hurt, cheer. Left: the game today (its painted frames); middle: the bone rig; right: the **wire figure** — the bones (teal) and joints (gold) over the painting.',
+  'vids': [['r175_rig_bones', 'Zoldor and Zola, six moves, 13 s']], 'imgs': [['r175_rig_still', 'Every move, still: the rig (top) and its wire figure (bottom)']],
+  'p2': 'What to look for: the walk (legs and arms swinging against each other) is the strongest; the arms are thin slices of the painting, so a raised arm leaves a gap at the shoulder and can cover the face — the painting was never drawn in parts. The rig also starts from the idle painting, which holds no sword, so its attack is empty-handed. The fix for both is below (R3).',
+  'ask': 'How does the bone rig look?'},
+ {'k': 'use', 'h': 'Where the rig fits beside the Gemini frames (proposals)', 'st': 'you', 'since': S175D, 'head': ['', 'What', 'Cost'],
+  'rows': [['R1 · the living crowd (recommended)', 'The rig gives every character that has no smooth frames a calm life of its own: villagers, NPCs, shopkeepers and the monsters waiting in camps breathe, shift and look about — instead of a 2-frame swap. The Gemini frames stay for the heroes and bosses (Anim tab).', 'code only; ≈ 0.1 ms a frame for 40 (estimate)'],
+           ['R2 · the heroes by rig', 'The heroes\' moves made by the rig instead of Gemini (no video cost), with the painted frames kept for the strikes.', 'code; saves ≈ $35'],
+           ['R3 · painted in parts', 'Each hero (and later each villager) painted once as a parts sheet — head, torso without arms, each arm, each leg — so nothing has a gap when it moves; then the rig does every move cleanly (as Spine-style art is made).', '2 sheets for the heroes (OpenAI), then 1 per character'],
+           ['R4 · elbows and knees', 'Two bones per arm and leg (bend at elbow and knee), and the front and back facings.', 'code; needs R3 to look right']],
+  'ask': 'Which of R1–R4 (any mix)?'},
+ {'k': 'next', 'h': 'Next, once you pick', 'st': 'doing', 'p': 'The game\'s loader behind a switch (`ZRIG.on`): the rig plays where it is picked, today\'s frames everywhere else; before/after here; the lag measured on your PC with `?bench=1`.'},
 ]},
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 {'id': 'tCuts', 's': 'Cuts', 't': 'The cut-scenes', 'b': 'The opening (Flow vs the Gemini API), the repainted panels, the Glasswrights\' Tale, the 34 Flow scenes.', 'sec': [

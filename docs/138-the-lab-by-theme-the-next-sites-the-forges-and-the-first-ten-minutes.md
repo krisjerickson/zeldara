@@ -105,3 +105,9 @@ Also a plan for all bosses at later stages: 16 mage-master tanks round the well 
 ## Tests
 
 `tests/test_round175.py`: every floor of A/B/C has a path (11 sites incl. the forge, Muspelheim, the citadel); the Monolith's rectangle; the Crimson Spire narrowing; A kept until a pick; the title's two buttons with no save; Oswin's line; the crypt list; the animation plan; the Lab's 19 tabs and blobs.
+
+## Round 175c–d: feedback everywhere, US spelling, the rig back
+
+- **Feedback (Kris: "make sure every input has a place for feedback"):** every section of every theme tab has ✓ ? ✗ and a feedback box, every picture in a group has its own note, and every tab ends with "Anything else for this tab". The yellow counts still count only my questions.
+- **US spelling** in the new tabs, tools and this doc (Harbor, color, center, gray). The Harbor tab is renamed.
+- **The rig (Kris: "what about the wire figure improvements and bone model that we developed?")** — our own cut-out rig (rounds 155–157, ✓ round 157) had dropped off the lists after round 160. It has its own **Rig** tab now (20 tabs) with its history and round 156's video, and the next step built: `tools/rig175/rig_bones.py` cuts the side-view painting into six parts on a bone model (root → hips → spine → neck → head; front and back legs; front and back arms) and makes idle, walk, attack, cast, hurt and cheer from one painting, shown beside today's frames and as a **wire figure** (the bones and joints over the painting). The walk is the strongest. Raised arms leave a gap and the idle painting has no sword, because the painting was never drawn in parts. Proposals: R1 the rig for every character without smooth frames (villagers, NPCs, waiting monsters; Gemini stays for heroes and bosses); R2 the heroes by rig instead of Gemini; R3 paint each hero once as a parts sheet so nothing gaps; R4 elbows and knees, and front and back facings.
