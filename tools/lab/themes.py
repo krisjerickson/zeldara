@@ -39,14 +39,17 @@ js = helpers + r"""
     if(s.p)h+='<p class="w4-p">'+md(s.p)+'</p>';
     if(s.rows)h+=tbl(s.head||null,s.rows.map(function(r){ return r.map(function(c,i){ return i===0&&!s.head?'<b>'+md(c)+'</b>':md(c); }); }));
     if(s.code)h+='<pre class="th-code">'+esc(s.code)+'</pre>';
-    var media=(s.imgs||[]).map(function(m){ return '<div><b class="th-cap">'+md(m[1]||'')+'</b>'+img(B[m[0]],m[1])+'</div>'; }).concat((s.vids||[]).map(function(m){ return '<div><b class="th-cap">'+md(m[1]||'')+'</b>'+vid2(B[m[0]])+'</div>'; }));
+    var nm=(s.imgs||[]).length+(s.vids||[]).length, pn=function(i){ return nm>1?'<input class="tl-n wl-n th-pn" data-k="'+key(th,s)+'_p'+i+'" value="'+esc((LabApp.picks[key(th,s)+'_p'+i]||{}).notes||'')+'" placeholder="💬 Note on this picture…">':''; };      /* round 175b (Kris: "make sure every input has a place for feedback"): a note under every picture */
+    var media=(s.imgs||[]).map(function(m,i){ return '<div><b class="th-cap">'+md(m[1]||'')+'</b>'+img(B[m[0]],m[1])+pn(i)+'</div>'; }).concat((s.vids||[]).map(function(m,i){ return '<div><b class="th-cap">'+md(m[1]||'')+'</b>'+vid2(B[m[0]])+pn((s.imgs||[]).length+i)+'</div>'; }));
     if(media.length)h+='<div class="th-g" style="grid-template-columns:repeat(auto-fit,minmax('+(s.min||(media.length>1?300:480))+'px,1fr))">'+media.join('')+'</div>';
     if(s.p2)h+='<p class="w4-p">'+md(s.p2)+'</p>';
     if(s.ask)h+='<div class="th-ask"><span class="th-q">'+(w?'● ':'✓ ')+md(s.ask)+'</span><div class="w4-a">'+tag(key(th,s))+note(key(th,s),s.ph||'Your note…')+'</div></div>';
+    else h+='<div class="th-ask th-fb"><span class="th-q th-fq">💬 Your feedback on this — anything wrong, or anything you like</span><div class="w4-a">'+tag(key(th,s))+note(key(th,s),'Your feedback…')+'</div></div>';      /* round 175b: a place for feedback on every section, not only the asks */
     return h+'</div>'; };
   var page=function(th){ var W=waiting(th), h='<div class="th-top"><b>'+esc(th.t)+'</b><span>Updated '+esc(th.up||TH175.UP)+' · '+(W.length?'<b style="color:#ffd23f">'+W.length+' waiting for you</b>':'nothing waiting for you')+'</span></div>';
-    if(th.id==='tAll')return h+all();
-    return h+th.sec.map(function(s){ return sec(th,s); }).join(''); };
+    var gen=sec(th,{k:'general',h:'Anything else for this tab',st:'later'});      /* round 175b: a general box on every tab */
+    if(th.id==='tAll')return h+all()+gen;
+    return h+th.sec.map(function(s){ return sec(th,s); }).join('')+gen; };
   var all=function(){ var rows=[], byst={you:[],run:[],doing:[],later:[],built:[]};
     TH175.T.forEach(function(th){ if(th.id==='tAll')return; th.sec.forEach(function(s){ var w=s.ask&&!answered(th,s), g=w?'you':(s.st==='you'?'doing':s.st); (byst[g]||byst.later).push([th,s,w]); }); });
     var lab={you:'● Waiting for your input',run:'Waiting on a run of yours (the ▶ Run tab has the commands)',doing:'In progress (me), or answered and being built',later:'Later',built:'Built — to look at'};
@@ -69,7 +72,7 @@ js = helpers + r"""
       '.th-h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font:14px system-ui,sans-serif;color:#ebe6d6;margin-bottom:4px}.th-st{font:600 11px system-ui,sans-serif;border:1px solid;border-radius:10px;padding:1px 8px}.th-up{color:#7f8aa3;font-size:11.5px}'+
       '.th-ask{margin-top:8px;padding:8px;border-top:1px dashed #3a4256}.th-q{display:block;color:#ffe08a;font:13px system-ui,sans-serif;margin-bottom:4px}.th-w .th-q{color:#ffd23f;font-weight:600}'+
       '.th-g{display:grid;gap:10px;margin:6px 0}.th-cap{font:12px system-ui,sans-serif;color:#c8d4e4}.th-code{white-space:pre-wrap;background:#05080e;border:1px solid #2a3458;border-radius:8px;padding:8px 10px;color:#bfe8ff;font:12.5px Consolas,monospace;margin:6px 0}'+
-      '.th-go{background:#1a2240;border:1px solid #6fe3f5;color:#dffaff;border-radius:7px;padding:2px 10px;cursor:pointer}'+
+      '.th-fq{color:#b8c4d8!important;font-weight:400!important}.th-pn{width:100%;box-sizing:border-box;margin:2px 0 8px;font-size:12px}.th-go{background:#1a2240;border:1px solid #6fe3f5;color:#dffaff;border-radius:7px;padding:2px 10px;cursor:pointer}'+
       '#lab-todo-btn{display:none!important}#th-next{position:fixed;right:18px;bottom:18px;z-index:9000;background:#ffd23f;color:#1a1400;border:0;border-radius:22px;padding:10px 18px;font:700 14px system-ui,sans-serif;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.5);display:none}#th-next span{background:#1a1400;color:#ffd23f;border-radius:9px;padding:0 6px;margin-left:4px}#th-next:disabled{opacity:.75;cursor:default}';
     document.head.appendChild(stl);
     var rt=LabApp.renderTabs; LabApp.renderTabs=function(){ var r=rt.apply(this,arguments); try{ badges(); }catch(e){} return r; };

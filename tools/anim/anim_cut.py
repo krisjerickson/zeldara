@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Round 175 — the animated heroes and bosses: each Gemini clip (sprites/anim/requests/<wave>/<char>/<move>_<facing>/clip.mp4) → frames for the game.
-The key colour is taken out (soft edge, spill removed — the round-155 cutter's way), then
+The key color is taken out (soft edge, spill removed — the round-155 cutter's way), then
   · a looping move (idle, walk, run, move, float, block …): the smoothest loop — the two frames most alike at least 1 s apart — 8 to 16 frames;
   · a one-shot move (a blow, a cast, a roll, hurt, death …): from the first frame that moves to the last, 10 to 16 frames;
 every frame trimmed to the character and placed on one shared box, the feet on one line, 160 px high (the game scales it).

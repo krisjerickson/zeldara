@@ -11,7 +11,7 @@ Kris, this round:
 
 ## The Lab by theme (`tools/lab/themes.py`, content in `tools/lab/themes_data.py`)
 
-19 tabs with short names, the round tabs moved to the drop-down: **▶ Run · Fixes · First 10 · Town · Build · Harbour · Sites · Forges · Crypt · Anim · Cuts · Title · Music · Art · Combat · Extras · End · Tech · All**.
+19 tabs with short names, the round tabs moved to the drop-down: **▶ Run · Fixes · First 10 · Town · Build · Harbor · Sites · Forges · Crypt · Anim · Cuts · Title · Music · Art · Combat · Extras · End · Tech · All**.
 - A yellow circle on a tab counts the asks waiting for Kris (an ask is answered by ✓ ? ✗ or a note after the date it was opened).
 - "Next ▸" (bottom right) jumps to the next waiting ask in the tab. "All" lists every open item of every tab, grouped by who it waits on, with Go →.
 - Each tab is updated in place from now on; a section's `since` moves on when it needs Kris again. Picks are stored as `<tab>-<item>`.
@@ -47,7 +47,7 @@ Today's rules written out for each, plus two alternatives with layouts:
 
 ## The town before the redesign (the Town tab)
 
-The round-163 town code (git ed995a0: `07l` and `05d`, radius 48) was run inside today's game and photographed beside round 174's at stages 1, 3 and 5 (the whole town, the market, the west). The comparison table: size, streets (dirt desire paths vs. rings and lanes paved by stage), houses (clustered vs. quarters), wall, mills, harbour. A new proposal T5 keeps today's size and wall with the old feel (dirt paths and clusters until stage 3).
+The round-163 town code (git ed995a0: `07l` and `05d`, radius 48) was run inside today's game and photographed beside round 174's at stages 1, 3 and 5 (the whole town, the market, the west). The comparison table: size, streets (dirt desire paths vs. rings and lanes paved by stage), houses (clustered vs. quarters), wall, mills, harbor. A new proposal T5 keeps today's size and wall with the old feel (dirt paths and clusters until stage 3).
 
 ## The first ten minutes (the First 10 tab)
 

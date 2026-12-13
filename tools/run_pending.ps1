@@ -17,7 +17,7 @@ function AnimDone([int]$need) { $n = @(Get-ChildItem -Path 'sprites\anim\request
   if ($need -gt 0) { return $n -ge $need } else { return ($all -gt 0 -and $n -ge $all) } }
 $steps = @(
   @{ n = 1; what = 'Runa with two arms (redo174, 2 pictures)'; key = 'openai'; done = { Painted 'redo174' }; run = { .\tools\sprites\redo.ps1 -List redo174 } },
-  @{ n = 2; what = 'Round 174''s 21 sheets (r174: sigil stones, door, longship, roads, surfaces, harbour per stage, larger houses)'; key = 'openai'; done = { Painted 'r174' }; run = { .\tools\sprites\paint.ps1 -List r174 } },
+  @{ n = 2; what = 'Round 174''s 21 sheets (r174: sigil stones, door, longship, roads, surfaces, harbor per stage, larger houses)'; key = 'openai'; done = { Painted 'r174' }; run = { .\tools\sprites\paint.ps1 -List r174 } },
   @{ n = 3; what = 'The crypt: 8 guardians in their tanks (crypt175)'; key = 'openai'; done = { Painted 'crypt175' }; run = { .\tools\sprites\paint.ps1 -List crypt175 } },
   @{ n = 4; what = 'Clips of the opening''s 3 repainted panels (look at them in the Lab''s Cuts tab first)'; key = 'gemini'; done = { (Test-Path 'sprites\video_incoming\pn_saga_basket.mp4') -and (Test-Path 'sprites\video_incoming\pn_saga_raised.mp4') -and (Test-Path 'sprites\video_incoming\pn_saga_eyes.mp4') }; run = { .\tools\video\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes } },
   @{ n = 5; what = 'The opening''s Flow shots again, with the new Runa (no key)'; key = ''; done = { -not (Painted 'redo174') -or ((Test-Path 'video_requests\flow\01_opening_both\_runa175.txt')) }; run = { python tools\video\flow.py --scene opening; Set-Content 'video_requests\flow\01_opening_both\_runa175.txt' (Get-Date -Format o) } },

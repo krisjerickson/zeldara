@@ -4,10 +4,10 @@ images, i don't see these requests"). The round-155 pilot (10 clips: the two her
 Flash turns one painted frame into a smooth 4-second move, cut into 8–24 frames (today a move has 2–6). This makes the requests for all of them.
 
 For every move the game draws (the atlas: <char>/<move>/<facing>/<n>), one request folder:
-    sprites/anim/requests/<wave>/<char>/<move>_<facing>/start.jpg    1280×720: the move's first painted frame, centred, on a flat key colour
-                                                                      (the colour farthest from the character's own, as in the pilot)
+    sprites/anim/requests/<wave>/<char>/<move>_<facing>/start.jpg    1280×720: the move's first painted frame, centered, on a flat key color
+                                                                      (the color farthest from the character's own, as in the pilot)
                                                      .../PROMPT.txt   what the move does, the camera locked, the style kept, the loop or not
-and sprites/anim/plan.json (every request: wave, character, move, facing, today's frame count, the key colour, loop or one-shot).
+and sprites/anim/plan.json (every request: wave, character, move, facing, today's frame count, the key color, loop or one-shot).
 tools/anim/anim_run.mjs sends them (anim_run.ps1 asks for the key); tools/anim/anim_cut.py cuts each clip into a strip for the game.
 
 Waves (made in order; each is its own run so you judge a wave before paying for the next):
@@ -50,7 +50,7 @@ WORDS = {
  'roll': 'tumbles forward in one quick dodge-roll and comes up ready, in place', 'hurt': 'flinches back from a blow, then recovers', 'death': 'staggers and falls to the ground, and lies still',
  'cheer': 'raises a fist and cheers', 'drink': 'drinks from a small flask and lowers it', 'eat': 'takes a bite of bread', 'pickup': 'bends down, picks something up and stands',
  'shieldbash': 'drives the shield forward in a hard bash and steps back', 'war_stomp': 'stamps the ground hard; dust bursts out round the feet', 'whirlwind': 'spins once with the blade held out in a full circle',
- 'berserker': 'roars and tenses with fury, a red glow round the body', 'secondwind': 'takes a deep breath, a soft green glow rises round the body', 'smokebomb': 'throws down a small bomb; a puff of grey smoke',
+ 'berserker': 'roars and tenses with fury, a red glow round the body', 'secondwind': 'takes a deep breath, a soft green glow rises round the body', 'smokebomb': 'throws down a small bomb; a puff of gray smoke',
  'timeslow': 'holds up a hand; a ring of pale blue light ripples outward', 'phantom': 'a pale see-through copy of the character steps out sideways and fades', 'meteor': 'points up to the sky and brings the arm down hard',
  'godsbane': 'raises the glowing staff high with both hands; a beam of white-gold light bursts upward', 'lodestar_raise': 'lifts the Lodestar high', 'lodestar_set': 'sets the Lodestar down gently',
  'melee': 'attacks with its main blow (claw, weapon or slam, as its body suggests) and returns to its stance', 'cast': 'casts its spell: its hands, staff or eyes glow and a burst of magic light, then it settles',
@@ -58,7 +58,7 @@ WORDS = {
  'charge': 'lowers itself and lunges forward a short way, then pulls back', 'breath': 'breathes out a gust of fire, frost or smoke as its kind suggests', 'sweep': 'sweeps an arm or tail in a wide arc', 'lunge': 'lunges forward and back',
  'leap': 'crouches and leaps up, and lands in place', 'grab': 'reaches forward and grabs, then pulls back', 'model': None, 'transform': None, 'enrage': None }
 STYLE = ('Keep the flat plain {key} background exactly as it is, with no shadow, floor, scenery or text. Keep the hand-painted storybook-cartoon look of the '
-         'picture: the same face, clothes, colours and proportions, flat painted colours. The character stays exactly the same size and in the same '
+         'picture: the same face, clothes, colors and proportions, flat painted colors. The character stays exactly the same size and in the same '
          'place in the frame; the camera is locked and does not move or zoom. Smooth natural motion, about 4 seconds{loop}. Nothing new appears.')
 FACE = {'f': 'facing the viewer', 'b': 'seen from behind', 's': 'seen from the side, facing the same way as in the picture', 'q': 'in its usual three-quarter view', 'x': ''}
 
