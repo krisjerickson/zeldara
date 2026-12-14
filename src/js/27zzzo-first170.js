@@ -38,8 +38,8 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
   first:function(ws){ var ps=ws.playerState, T=ZOSW.tq(ps), S=ZF170.st(ps); ps.oswin=(ps.oswin||0)+1; if(typeof ZLES!=='undefined')ZLES.teach('guild',true); ZOSW.give(ws); S.err=1; S.t0=Date.now();
     var C=ZOSW.camp(ws), cn=C?'the '+C.T.name+', a camp on the road east of the village':'a camp on the road east of the village';
     var L=['Sit, sit — my knees have done their walking for today. Every road out of this village is shut by something — a tower, a dungeon, a thing in the dark. I keep the list. You will clear it. But first, three small jobs, and each one will show you a part of this village.',
-      'One: the village shop has an iron sword for forty gold. Buy it — then go next door to Brask at the armory. He will show you how a blade is really swung, and how a shield turns a blow.',
-      'Two: '+cn+' — its guards took my purse, fifty gold, and something else besides. Beat every guard, then Tab at the chest. Keep the gold. Take whatever else is in there to Iva the jeweler.',
+      'One: '+cn+' — its guards took my purse, fifty gold, and something else besides. Beat every guard, then Tab at the chest. Keep the gold. Take whatever else is in there to Iva the jeweler.',      /* round 175f play-test: you have 6 gold after the wolf, so the purse comes before the sword */
+      'Two: with that gold, buy the iron sword at the village shop — '+((typeof ITEMS!=='undefined'&&ITEMS.iron_sword&&ITEMS.iron_sword.buy)||35)+' gold. Then cross the Green to Brask at the armory. He will show you how a blade is really swung, and how a shield turns a blow.',
       'Three: Old Nell at the pier lost her net to the lake\'s far shore. Two skeletons stand over it. Bring it back to her — she pays, and she has friends.',
       'And before you go far: Tumbler Pia keeps her meadow just up the north road. Learn her roll — a quick tumble out of harm\'s way. Out there it will save your skin more often than any sword.',      /* round 175e (Kris: "master oswin should just tell you about tumbler pia during his first dialogues with you in the quest hall") */
       'When you feel at home with your blade and your kit, your true quests begin. Each realm\'s Tower is sealed, and only that realm\'s sigil stone opens it. No one will hand you one: the stone lies broken in four, and each quarter is won by the realm\'s other challenges. Find them, and the Tower is yours.',      /* round 175: round 174's line (21u ZOSW.talk) never reached a NEW game — this first talk replaces that one */
@@ -47,7 +47,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
     ZF170.says(ZOSW.NAME,L,{id:ZOSW.ID,icon:'📜'},function(){ S.goalDue=1; ZOSW.journal(ws); }); },
   goal:function(ws){ var ps=ws.playerState, S=ZF170.st(ps); if(S.goal)return; S.goal=1; if(typeof ZCARD==='undefined')return;
     var o={who:'Your first goal',icon:'🗿',title:'Free the Gildenmark',cls:'zc-hint zc-drill',ms:26000,now:true,
-      text:'The Gildenmark\'s sigil stone has four quarters. Win each one: the boss dungeon (its guardian gives the realm\'s mount), one mage tower, one side site, and the familiar isle across the harbour. With all four the realm\'s tower opens — and the builder held inside it.',
+      text:'The Gildenmark\'s sigil stone has four quarters. Win each one: the boss dungeon (its guardian gives the realm\'s mount), one mage tower, one side site, and the familiar isle across the harbor. With all four the realm\'s tower opens — and the builder held inside it.',
       keys:'Q · the journal shows each quarter as you win it'}; ZCARD.show(o); if(typeof ZHELP!=='undefined'&&ZHELP.add)ZHELP.add(o); },      /* shown on screen (a drill-style card skips the Help list), and kept in the Help list (?) too */
   // ── 3 · Runa: you wake the stone yourself ──
   runa:function(ws,R){ var ps=ws.playerState, H=ps.hero==='f'?'Zola':'Zoldor';
@@ -63,7 +63,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
   enter:function(ws,b){ var ps=ws&&ws.playerState; if(!ps||!b)return; var S=ZF170.st(ps), t=b.type, T=ZOSW.tq(ps);
     if(t==='shop'&&S.err&&!S.sw&&!ZF170.has(ps,'iron_sword'))S.inShop=1;
     if(t==='armory'&&S.err&&!S.arm&&(S.sw||ZF170.has(ps,'iron_sword'))){ S.arm=1; S.sw=1; setTimeout(function(){ ZF170.says('Brask the Armorer',['So Oswin sent you. Let me see you hold that iron — no, from the shoulder. Swing, and when the blade comes back a ring of runes shines round you: strike on that ring and the blows chain into a combo.',
-      'And the shield — anyone can hide behind one. Raise it at the very last moment, just as the blow lands, and it turns the blow back into them: a perfect block. Practise on the next wolf you meet.'],{id:'npc_armory'},function(){ ZF170.check(ws); }); },300); }
+      'And the shield — anyone can hide behind one. Raise it at the very last moment, just as the blow lands, and it turns the blow back into them: a perfect block. Practice on the next wolf you meet.'],{id:'npc_armory'},function(){ ZF170.check(ws); }); },300); }
     if(t==='jeweler'&&S.gem===1){ S.gem=2; S.jew=1; ps.inventory=ps.inventory||[]; ps.inventory.push('gem_emerald'); if(ws._emitUI)ws._emitUI();
       setTimeout(function(){ ZF170.says('Iva the Jeweler',['A goblin\'s ring? Bent tin and spit. But the stone… hold still.','There — an emerald, set free. Keep it: the blacksmith works gems into blades, and I cut and sell them here. Every realm has its own stones; elites and Alphas carry them, and sites give them for their first clear.'],{id:'npc_jeweler'},function(){ showNotif('🟢 Iva gives you the Emerald (worth 120 g — or the start of a lightning blade at the forge)','#9fe8a0'); ZF170.check(ws); }); },300); }
     if(t==='tavern'&&S.cup===1){ S.cup=2; S.tav=1; ps.inventory=ps.inventory||[]; ps.inventory.push('cup_filled'); ps.hp=ps.maxHp; if(ws._emitUI)ws._emitUI();
@@ -76,7 +76,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
     // the wolf done → Oswin walks you from the pen to the guild
     if(ps.walk==='wolf'&&(ps.firstWin||0)>=4&&!ZF170.busy(ws)){ ps.walk='follow'; if(typeof ZWALK!=='undefined'){ ZWALK._fsaid=1; ZWALK.spawn(ws); setTimeout(function(){ try{ ZWALK.lead(ws); }catch(e){} },300); } }
     // the sword bought (in the shop: Tilda sends you next door)
-    if(S.err&&!S.sw&&ZF170.has(ps,'iron_sword')){ S.sw=1; ZF170.say('Tilda the Shopkeeper','A fine first blade! Now go next door — Brask at the armory will teach you to swing it properly.',{id:'npc_shop'}); }
+    if(S.err&&!S.sw&&ZF170.has(ps,'iron_sword')){ S.sw=1; ZF170.say('Tilda the Shopkeeper','A fine first blade! Now cross the Green — Brask at the armory, on the west side, will teach you to swing it properly.',{id:'npc_shop'}); }
     if(S.err&&T.camp===3&&!S.gem){ S.gem=1; }
     if(S.err&&T.net===3&&!S.cup){ S.cup=1; }
     ZF170.check(ws);
@@ -102,7 +102,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
     if(!S.pia&&(S.err||S.twin>=2||!S.n)&&ps.walk==='done'&&!ps.canRoll&&!(ps.rollQ>0)&&typeof ZROLL!=='undefined'&&ZROLL.npc){ var far=Math.hypot(ws.player.x/TILE-CENTER_X,ws.player.y/TILE-CENTER_Y);
       if(far>ZF170.VILLAGE_R-4&&Math.hypot(ws.player.x-ZROLL.npc.x,ws.player.y-ZROLL.npc.y)<TILE*30){ S.pia=1; S.piaT=Date.now();
         if(ws._floatText)ws._floatText(ZROLL.npc.x,ZROLL.npc.y-60,'👋','#ffd8a0');
-        ZF170.say('Tumbler Pia','Hoi! You — the one with the new sword! Off on your first adventure? Come here first — I can teach you something that keeps you alive out there. My meadow, just up the road!',{id:ZROLL.NPC}); } }
+        ZF170.say('Tumbler Pia','Hoi! You there — Oswin\'s new adventurer? Over here, on the meadow! Before you go anywhere, I can teach you something that keeps you alive out there.',{id:ZROLL.NPC}); } }
     if(S.pia===1&&(ps.rollQ>0||Date.now()-S.piaT>180000))S.pia=2;
     // the stablehand at 200 gold
     if(!S.stab&&V&&(ps.gold||0)>=200&&!((ps.ownedMounts||[]).indexOf('horse')>=0)){ S.stab=1; S.stabT=Date.now();

@@ -29,7 +29,7 @@ var ZWALK={ on:true,
   target:function(ws){ var ps=ws.playerState; if(!ZWALK.on||!ps)return null;
     if(ps.walk==='guild'||ps.walk==='map'){ var G=ZWALK.guild(ws); if(G)return {x:G.worldX+Math.floor(G.w/2)*TILE+TILE/2,y:G.worldY+G.h*TILE,t:'The Adventurers\' Guild'}; }
     if(ps.walk==='runa'){ var R=(ws._villageNPCs||[]).find(function(n){ return n.id==='vf_elder'; }); if(R)return {x:R.x,y:R.y,t:'Elder Runa, by the Runestone'}; }
-    if(ps.walk==='follow'&&ZWALK._ow)return {x:ZWALK._ow.x,y:ZWALK._ow.y,t:'Master Oswin'};
+    if((ps.walk==='follow'||ps.walk==='hi'||ps.walk==='move'||ps.walk==='attack')&&ZWALK._ow)return {x:ZWALK._ow.x,y:ZWALK._ow.y,t:'Master Oswin'};      /* round 175f: the gold arrow stays on Oswin through the first lessons */
     return null; },
   go:function(ws,step){ var ps=ws.playerState; ps.walk=step; ZWALK._t=Date.now(); if(step==='move'){ ZWALK._p={x:ws.player.x,y:ws.player.y}; } if(step==='attack')ZWALK._hits=0;
     if(step==='done'){ if(typeof ZJOUR!=='undefined')ZJOUR.banner('You\'re on your way','Oswin\'s tasks are in your journal — the arrow on your little map points the way.'); } },

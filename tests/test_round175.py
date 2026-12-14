@@ -59,4 +59,19 @@ m = re.search(r'var TH175=(\{.*?\});\n', th, re.S); T = json.loads(m.group(1))
 check('the Lab by theme: 20 tabs, short names, every picture has its blob', len(T['T']) == 20 and all(len(t['s']) <= 9 for t in T['T']) and all(i[0] in T['B'] for t in T['T'] for s in t['sec'] for k in ('imgs', 'vids') for i in s.get(k, [])))
 sets = open(os.path.join(R, 'lab', 'src', 'js', '99-lab-sets.js'), encoding='utf-8').read()
 check('the theme tabs are the Lab\'s buttons; the rounds are in the drop-down', "var LAB_NOW=['tRun'" in sets)
+# ── round 175f: the play-test and the town audit on the old village ──
+with game(painted=False, w=1280, h=720) as g:
+    g.wait(2500)
+    r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, o={};
+      o.side=ZJOUR.side(ws).map(function(G){ return G.L.map(function(x){ return x.id; }).join(','); }).join('|');
+      ps.unlockedSections=[1,2]; o.s2=ZT172.season(ps); o.n0=ZT172.SEASONS[0][1]; ps.unlockedSections=[1,2,3,4]; ps.grimnirDown=1; o.s4g=ZT172.season(ps); ps.spiritsHome=1; o.s5=ZT172.season(ps); ps.grimnirDown=0; ps.spiritsHome=0; ps.unlockedSections=[1];
+      ps.town172={}; o.f0=ZR175F.funded(ps,'sp'); ps.gold=500; ZT172.fund('sp_fest'); o.f1=ZR175F.funded(ps,'sp'); o.vis=!!ZT172.SLATES.sp.filter(function(P){ return P[0]==='sp_fest'; })[0][3].fest; try{ ZT172.close(); }catch(e){}
+      ws._ss166={s:'au',day:null,lit:null}; ZSEASON.cur='au'; ZR166.ssTick(); o.cleared=ws._ss166===null; ZSEASON.cur='sp';
+      return o; })()""")
+    check('175f: a new game\'s journal has no Tumbler\'s Lesson before Oswin names her (%s)' % r['side'], 'roll' not in r['side'], r)
+    check('175f: Hallvard\'s slate follows the world\'s season and its name (Summer with Fernheim; Winter after Solmyrk; Freya\'s spring with the spirits home)', r['s2'] == 1 and r['n0'] == 'The thaw' and r['s4g'] == 3 and r['s5'] == 4, r)
+    check('175f: a festival\'s set piece waits for its slate; funding it shows in the town', r['f0'] is False and r['f1'] is True and r['vis'] and r['cleared'], r)
+f1 = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8').read(); fw = open(os.path.join(R, 'src', 'js', '21v2-first-win.js'), encoding='utf-8').read(); wk = open(os.path.join(R, 'src', 'js', '21v-first-walk.js'), encoding='utf-8').read()
+check('175f: Oswin sends you for the purse first (you have 6 gold after the wolf), then the sword at the shop\'s real price', "'One: '+cn" in f1 and 'ITEMS.iron_sword.buy' in f1 and 'go next door' not in f1)
+check('175f: the wolf fight no longer asks for a roll you have not learned; the gold arrow stays on Oswin through the first lessons', 'Alt' not in fw.split('ZFWIN.card(')[1][:200] and "ps.walk==='move'||ps.walk==='attack')&&ZWALK._ow" in wk)
 print('\nround 175: %d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

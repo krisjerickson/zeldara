@@ -122,3 +122,57 @@ Also a plan for all bosses at later stages: 16 mage-master tanks round the well 
 - **The invisible hero:** Mira's lift ride (round 173) is the only code that hides the hero; if its timer stopped, the hero stayed hidden. The ride is now guarded, a stuck ride is cleared, and a hero hidden for more than 1.5 s outside a ride is shown again, with a "ZFIX175" console line naming the state.
 - **Oswin and Pia:** the roll lessons were spoken in Oswin's voice and picture; they are Pia's now. Oswin's first talk tells you about her, and she waves the first time you pass her after it.
 - **Side sites:** Kris noted "you get rewards for just defeating a few monsters". The twelve side sites end with a realm elite and its kin, not a boss of their own. Proposals G1 (12 painted guardians), G2 (the elite made a real boss fight now) and G3 (both) are in the Fixes tab.
+
+## Round 175f: the first ten minutes play-tested, the town's growth and seasons audited
+
+Kris: "now that we've gone back to the old village, i want us to play-test as well to make sure we have the first 10 minutes still all lined up, and highlight any potential inconsistencies as well improvement opportunities, and then go through all the current town growth and seasonal mechanics, making sure this all works".
+
+**The play-test.** A script played a new game step by step (opening, first walk and lessons on). It logged every line, card, notice, journal row and gold-arrow target, and measured each walk as a path search on the map (hero 4.7 tiles/s).
+
+- **Timeline:** about 11 minutes for a player who goes straight from step to step:
+  - opening 1:30;
+  - Oswin on the Green;
+  - the wolf at 2:00;
+  - the guild talk at 2:40;
+  - Runa at 4:10;
+  - Pia and the roll at 4:40;
+  - the camp at 5:40 (144 tiles out);
+  - Iva at 7:00 (194 tiles back);
+  - the sword and Brask at 8:00;
+  - the net, Nell and Rolf at 8:50;
+  - the library at 10:30.
+- **Fixed** (`27zzzo-first170.js`, `21v-first-walk.js`, `21q2-journal.js`, `21v2-first-win.js`, `21u-oswin.js`):
+  - **Oswin's errands:** Oswin asked you to buy a 40 g sword while you had 6 g. His errands now run purse first, then the sword, and he reads the shop's price (35 g).
+  - **Gold arrow:** during the first lessons it pointed at a sigil quarter 370 tiles away. It now points at Oswin.
+  - **Journal:** it listed Pia before anyone had named her.
+  - **Wolf's card:** it asked for a roll you had not learned yet.
+  - **Tilda:** she said "next door" for the armory, which is across the Green.
+  - **Pia:** her hail mentioned "the new sword", and she introduced herself twice.
+  - **Spelling:** British spellings in game text (harbour, Practise, greyed) are now US.
+- **Proposals P1–P4 (First 10 tab):**
+  - P1: a camp placed on purpose about 45 tiles out on the east road.
+  - P2: the arrow after the library goes to the nearest open sigil quarter, not the far boss dungeon.
+  - P3: a fixed spot for Pia. Her spot now depends on the window height.
+  - P4: a small meadow for her.
+
+**The town audit.** Stages 1–5 were loaded one by one. At each stage, one builder was freed during play, the season's whole slate was funded, and the town was photographed. Growth, landmarks, the Masters' Yard rings (one per castle), slate effects and set pieces all work, with no errors.
+
+Fixed (`27zzzz7-r175f.js` ZR175F, `27zzzi-r166.js`):
+- **Hallvard's slate** follows the world's season and its names. His "Bloom" had come with Solmyrk while the world stayed in winter.
+- **Festival projects:** each festival's set piece now stands once its project is funded. Before, the pieces stood for free and the projects went only into the Ledger. The switch is `ZR175F.fest`.
+- **The Masters' Yard band** (38–45 tiles west, outside the old town) is now a safe spot. It sat where monsters begin, and a goblin stood beside the rings.
+- **Set pieces and buildings:** set pieces keep out of buildings, their roofs and their doorsteps. The Harvest Arch had stood in the General Shop's door and now spans the east road. The Lantern Arch had covered a house.
+- **Pia and the clock tower:** Pia keeps clear of the clock tower, which rises on her spot at stage 3.
+- **Size-B leftovers:** these were put back to the old town:
+  - the world map's village circle;
+  - the gate lamps;
+  - the market spot;
+  - the quay start for the Fire Ship;
+  - Hallvard's slates now show in the streets by default.
+
+Questions A1–A3 (Build tab):
+- A1: keep the paid festivals?
+- A2: move the Maypole or the Lantern Arch?
+- A3: paint the 14 slate projects that still change nothing visible, or trim the slates?
+
+`tests/test_round175.py` has five new checks for these fixes.

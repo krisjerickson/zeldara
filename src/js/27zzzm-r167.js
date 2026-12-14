@@ -120,7 +120,7 @@ ZR167.veil=function(on){ var d=document.getElementById('zr167v'); if(!on){ if(d)
 // ── 7 · the Tome: the crypt's entry names the guardians standing in its windows ─────────────────────────────────────────────────────
 (function(){ if(typeof Tome==='undefined'||!Tome.entry)return; var e0=Tome.entry;
   Tome.entry=function(cat,id){ var r=e0.apply(this,arguments); try{ if(cat==='place'&&id==='pl_crypt'&&r&&typeof r==='object'){ var ps=(Tome.ps&&Tome.ps())||{}, B=ps.bossSites||{}, ks=Object.keys(B);
-        r=Object.assign({},r); r.lines=(r.lines||[]).concat([['In its windows',ks.length?ks.length+' of 8 guardians, greyed to stone: '+ks.map(function(k){ return String(B[k]).split(',')[0]; }).join(', '):'none yet — each guardian you beat takes a window']]); } }catch(e){} return r; }; })();
+        r=Object.assign({},r); r.lines=(r.lines||[]).concat([['In its windows',ks.length?ks.length+' of 8 guardians, grayed to stone: '+ks.map(function(k){ return String(B[k]).split(',')[0]; }).join(', '):'none yet — each guardian you beat takes a window']]); } }catch(e){} return r; }; })();
 
 // ── 8 · round 168 (Kris: "let's make sure that only the main dungeon is required to get the mount for the area") ────────────────────
 // The mount was already the boss dungeon's own prize (BOSS_REWARDS s{r}_dungeon, no other gate: ZS147 opens the dungeon, the sigil

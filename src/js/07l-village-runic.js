@@ -30,7 +30,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
 var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
-  mills:[0,1,2,2,3], f175:{mills0:false,roads:false,slates:false}, trees:[10,14,18,22,26], wallR:35 };
+  mills:[0,1,2,2,3], f175:{mills0:false,roads:false,slates:true}      /* round 175f: Hallvard's projects show again (they are paid for in gold — a project that changes nothing was the bug) */, trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
   house:{style:'round',roof:'#b8964a'}, forge:{style:'stone',roof:'#4a5060',roofPat:'slate',sign:'#6a6a70',smoke:true},
@@ -74,7 +74,7 @@ function villagePlan(stage,ok,water){
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
     H.pier1=pierFrom(A.x,A.y,16);      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
-    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
+    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 175e (from round 166): the quay — the summer fire ship stands on the shore by it */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
     H.pier1.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
@@ -156,7 +156,9 @@ function villagePlan(stage,ok,water){
   var P=function(prop,x,y,w,h,o,solid){ plan.props.push({prop:prop,x:x,y:y,w:w,h:h,o:o||{}}); if(solid)for(var j=0;j<h;j++)for(var i=0;i<w;i++)plan.solid.push([x+i,y+j]); };
   var Rs=VR.R[s], inR=function(x,y,w,h){ return Math.hypot(x+w/2,y+h/2)<=Rs+0.5; };
   // ground kinds
-  street.forEach(function(v){ if(v.from<=st&&Math.hypot(v.x+0.5,v.y+0.5)<=VR.disk[s]-0.5)setK(v.x,v.y,VR.f175.roads?VR_ROADK(v.k,st):v.k); });
+  /* round 175f: the roads by stage only when picked (VR.f175.roads); a paving project Hallvard was paid for (the axes, the lanes) always shows */
+  var RK175=function(k){ if(VR.f175.roads)return VR_ROADK(k,st); var TF0=VR.f175.slates?(VR_EXTRA.town||{}):{}, f=k==='vstreet'?TF0.axes:(k==='vlane'?TF0.lanes:0); return f?VR_ROADK(k,0):k; };
+  street.forEach(function(v){ if(v.from<=st&&Math.hypot(v.x+0.5,v.y+0.5)<=VR.disk[s]-0.5)setK(v.x,v.y,RK175(v.k)); });
   for(var gy2=-10;gy2<=10;gy2++)for(var gx2=-10;gx2<=10;gx2++){ var dg=Math.hypot(gx2+0.5,gy2+0.5); if(dg<=9.6)setK(gx2,gy2,dg>8.6&&st>=2?'vpave':'vgreen'); }
   VILLAGE_CORE.forEach(function(b){ for(var j=0;j<b.h;j++)for(var i=0;i<b.w;i++)setK(b.dx+i,b.dy+j,'vgrass'); for(var i2=0;i2<b.w;i2++)setK(b.dx+i2,b.dy+b.h,'vpave'); });
   plazas.forEach(function(p){ if(p.from>st)return; for(var j=0;j<p.h;j++)for(var i=0;i<p.w;i++)setK(p.x+i,p.y+j,'vplaza'); P('fountain',p.fx,p.fy,3,3,{rune:'#6fe3f5'},true);

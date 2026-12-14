@@ -2,10 +2,11 @@
 (an ask counts as waiting until he answers after `since`). Section fields: k (id, never reused), h (heading), st (you / run / doing / built /
 later), p / p2 (text, **bold**, `code`), rows (+ head), code (commands), imgs / vids ([blob name, caption]), ask (+ ph), since, up.
 Blob names: tools/lab/themes_blobs.json. Built into lab/src/js/79t0-lab-themes.js by tools/lab/themes.py."""
-UPDATED = 'Dec 11 · round 175'
+UPDATED = 'Dec 14 · round 175f'
 S175 = '2026-12-11T12:00:00Z'      # asks opened round 175
 S175D = '2026-12-12T08:00:00Z'     # round 175d
 S175E = '2026-12-13T08:00:00Z'     # round 175e
+S175F = '2026-12-14T03:00:00Z'     # round 175f
 
 def site(k, name, who, note, B, C, why, nf):
     return {'k': 's_' + k, 'h': name + ' — ' + who, 'st': 'you', 'since': S175,
@@ -39,6 +40,9 @@ THEMES = [
            ['The title: "we don\'t have the returning player button shown here"', 'Both buttons always show now. With no one saved yet, Returning player opens New player (it was hidden when no save existed — as in my recording).'],
            ['Oswin readies you for the sigil stones (round 174)', 'Found while checking the first ten minutes: the line was only in his talk for older saves — a new game uses a different first talk, so you never heard it. It is in the new game\'s talk now.'],
            ['Paintings taken in', 'The Glasswrights\' Tale (5) and the opening\'s basket, raised and eyes panels are in the game.']]},
+ {'k': 'r175f', 'h': 'The play-test and the town audit (Dec 14)', 'st': 'built', 'up': 'Dec 14', 'head': ['Your ask', 'Done'],
+  'rows': [['"play-test as well to make sure we have the first 10 minutes still all lined up"', 'A new game played step by step on the old town (First 10 tab, "Play-tested"): 7 things fixed — the errands\' order and the sword\'s price, the gold arrow, the journal, the wolf\'s card, Tilda\'s and Pia\'s words, US spelling. 4 proposals wait for you there.'],
+           ['"go through all the current town growth and seasonal mechanics, making sure this all works"', 'Stages 1–5 checked one by one (Build tab, "Growth and seasons"): growth, landmarks, the yard, every slate and every set piece. 6 things fixed; 3 questions wait for you there.']]},
  {'k': 'r175e', 'h': 'Your three play notes (Dec 13)', 'st': 'you', 'since': S175E, 'up': 'Dec 13', 'head': ['Your note', 'Cause', 'Fixed'],
   'rows': [['"when you go right next to an adventure site, you don\'t need to click tab anymore, it just auto starts you"', 'A Tab press that nothing used (talking to someone, the Runestone, Hallvard\'s board) was kept by the engine as "just pressed" until something asked — so the next site door or building you stood by took it and walked you in (and skipped the site screen).', 'A Tab now counts only within 0.4 s of the real key press (the phone\'s Tab button too).'],
            ['"there\'s also a glitch where you go invisible now"', 'The only code that hides the hero on purpose is Mira\'s lift ride (round 173). If its timer stopped mid-ride (an error, a scene change), the hero stayed hidden and the lift never took you again.', 'The ride is guarded; a ride that never ended is cleared; and a hero hidden for more than 1.5 s outside a ride is shown again — with a console line saying what state it was in. If it happens again, press F12 → Console and send me the line starting "ZFIX175".'],
@@ -69,6 +73,34 @@ THEMES = [
 ]},
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 {'id': 'tF10', 's': 'First 10', 't': 'The first ten minutes — the plan against the game', 'b': 'A deep look at what a new game does today, step by step, against what we planned; then three ways to fix it.', 'sec': [
+ {'k': 'pt', 'h': 'Play-tested on the old town (Dec 14) — a new game, step by step', 'st': 'built', 'up': 'Dec 14', 'head': ['≈ time', 'Step', 'Walk (path on the map)', 'What you hear and learn'],
+  'rows': [['0:00', 'The opening cut-scene', '—', 'the story (≈ 1:30)'],
+           ['1:30', 'Oswin on the Green: walk, three swings', '—', 'move, attack — **the gold arrow now points at Oswin** (it pointed at a sigil quarter 370 tiles away)'],
+           ['2:00', 'The wolf at the sheep pen', '29 tiles ≈ 6 s', 'the wood shield; the card now says "step aside" (it asked for a roll you did not have yet)'],
+           ['2:40', 'Follow Oswin to the guild; his first talk', '≈ 23 s behind him', '**One:** his purse at the camp (50 g + the goblin ring) · **Two:** with that gold the iron sword (35 g), then Brask across the Green · **Three:** Nell\'s net · Pia\'s roll · the sigil stone · Runa'],
+           ['4:10', 'The first goal card; Runa wakes the Runestone with you', '13 tiles', 'waystones'],
+           ['4:40', 'Tumbler Pia on the north road: three pins, the roll', '22 tiles, pins 8 + 18 + 17', '**the roll (Alt) and the roll-counter — before the first camp**'],
+           ['5:40', '1 · The Overturned Merchant Cart: Oswin\'s purse', '**144 tiles ≈ 31 s**', 'camps; +50 g (56 g)'],
+           ['7:00', '→ Iva the jeweler: the emerald', '**194 tiles ≈ 41 s**', 'gems'],
+           ['8:00', '2 · The iron sword at the shop → Brask at the armory', '29 + 27 tiles', 'the combo, the perfect block'],
+           ['8:50', '3 · Nell\'s net (two skeletons) → Nell → Rolf at the tavern', '79 tiles from the Green · 52 · 33', 'the tavern, Rolf\'s cup; +50 g'],
+           ['10:30', 'Your twin\'s card → the library: the Tome and the Saga → the Hall of Deeds', '8 tiles', 'the Tome, the Saga']],
+  'p2': 'Played by a script on a new game (opening, first walk and lessons on), every line, card, notice, journal row and gold-arrow target logged; walking measured as a path search on the map at the hero\'s 4.7 tiles/s; reading at the dialogue\'s 20 letters/s plus 1.5 s a line; fights estimated (wolf 25 s, camp 35 s, skeletons 30 s). **≈ 11 minutes** for a player who goes straight from step to step — and almost all of the third minute group is walking to and from the camp.',
+  'imgs': [['f175_pia', 'Pia, 22 tiles north of the Green: the roll is learned on the way to the camp now']]},
+ {'k': 'ptfix', 'h': 'What the play-test found — fixed', 'st': 'built', 'up': 'Dec 14', 'head': ['#', 'Found', 'Fixed'],
+  'rows': [['1', 'Oswin sent you to buy a 40-gold sword with the 6 gold the wolf gives; the gold arrow skipped the shop and went to the camp anyway.', 'The errands are in the order you can do them: his purse first (50 g), then the sword with it. Oswin reads the price from the shop (it is 35 g, he said forty).'],
+           ['2', 'The gold arrow pointed at "Sigil stone, quarter 1: Sunken Courtyard" (370 tiles away) while Oswin taught you to walk and swing.', 'It points at Oswin until the wolf.'],
+           ['3', 'The journal listed "The Tumbler\'s Lesson — Pia\'s pins" from the first second, before anyone had named her.', 'It joins Oswin\'s first tasks when he tells you about her.'],
+           ['4', 'The wolf\'s cards: "roll away (Alt) when it crouches" — the roll is Pia\'s, later.', '"when it crouches to leap, step aside".'],
+           ['5', 'Tilda: "go next door to Brask" — the armory is across the Green.', '"cross the Green — Brask at the armory, on the west side".'],
+           ['6', 'Pia hailed "the one with the new sword" (you may not have it yet), then introduced herself a second time.', 'Her hail: "You there — Oswin\'s new adventurer? Over here, on the meadow!"; she gives her name once.'],
+           ['7', 'British spellings in the game\'s own words: "harbour" (the goal card, two of Hallvard\'s projects), "Practise" (Brask), "greyed" (the Hall of Deeds).', 'harbor, Practice, grayed.']]},
+ {'k': 'ptmore', 'h': 'What the play-test found — to improve (your call)', 'st': 'you', 'since': S175F, 'head': ['#', 'What', 'Proposal'],
+  'rows': [['P1', 'The camp is the farthest step: 144 tiles out, then 194 back to Iva — ≈ 1:15 of walking in the first ten minutes, and the words say "the road east" while it lies north-east.', 'Place Oswin\'s camp on purpose, ≈ 45 tiles out on the east road (a guarded cart with its chest; the two other first-realm camps stay where they are). Saves ≈ 50 s.'],
+           ['P2', 'Straight after the library the gold arrow points at "Sigil stone, quarter 1: Sunken Courtyard\'s guardian" — the boss dungeon, 370 tiles away and the hardest of the four.', 'Point at the nearest open quarter instead (usually a mage tower or a side site), with the dungeon last.'],
+           ['P3', 'Where Pia stands depends on the window\'s height (her spot is "a screen north" of the Green) — on a tall screen she stands farther out.', 'A fixed spot on the north road, just past the merchant.'],
+           ['P4', 'Pia has no meadow on the old town: she stands on the Green\'s north lawn, where the clock tower rises at stage 3.', 'Fixed now: she keeps clear of the tower. Would you like a small meadow for her (a painted fence and pin targets)?']],
+  'ask': 'P1, P2, P3, P4 — which?', 'ph': 'e.g. P1 and P2 yes, P3 no'},
  {'k': 'now', 'h': 'What a new game does today (read from the code and measured on the map)', 'st': 'doing', 'up': 'Dec 11', 'head': ['≈ time', 'Step', 'Where', 'What it teaches'],
   'rows': [['0:00', 'The opening cut-scene', '—', 'the story'],
            ['1:30', 'Oswin on the Green: walk, three swings', 'the Green', 'move, attack'],
@@ -86,7 +118,7 @@ THEMES = [
            ['2', 'The journal\'s first group, "Oswin\'s first tasks", lists only the purse and the net (the two outside fights). The three village steps (Brask, Iva, Rolf) never show in it; the quest pop-up and the gold arrow point at the camp first.', 'The pop-up teaches "go and fight", not "get ready".'],
            ['3', 'Pia is silent until your twin\'s library visit — after all three errands or 25 minutes. Her meadow is on the north road, so on the way to the camp you walk right past her (24 tiles from the center) and she says nothing. Her lesson is not in the journal until you meet her.', 'The roll (and B8\'s "roll through it" moments) is learned after the first real fights, if at all. **Dec 13: Oswin now tells you about Pia in his first talk, and she waves the first time you pass her after it.**'],
            ['4', 'Round 174\'s sigil-stone line was only in Oswin\'s talk for older saves; a new game never heard it (fixed this round).', 'The first goal card then names four quarters you were never told about.'],
-           ['5', 'Words that do not match the map: "a camp on the road east of the village" (it is north), and Tilda\'s "next door" for the armory (it is across the Green).', 'You go the wrong way.'],
+           ['5', 'Words that do not match the map: "a camp on the road east of the village" (it is north-east), and Tilda\'s "next door" for the armory (it is across the Green).', 'You go the wrong way. **Dec 14: Tilda now says "cross the Green"; the camp is proposal P1 in "to improve".**'],
            ['6', 'Nobody teaches the two B8 marks (the gold ring: block it; the red ring: roll out) — B8 waits on its lesson.', 'B8 can\'t go in until something teaches it.']],
   'ask': 'Do these match what you saw?'},
  {'k': 'pA', 'h': 'Proposal A — a light touch (keep the order, fix the gaps)', 'st': 'you', 'since': S175,
@@ -166,6 +198,27 @@ THEMES = [
 ]},
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 {'id': 'tBuild', 's': 'Build', 't': 'The town build-out — what grows, stage by stage and season by season', 'b': 'Houses, the seasonal upgrades (Hallvard\'s slates), the training grounds, the larger houses.', 'sec': [
+ {'k': 'audit', 'h': 'Growth and seasons — checked on the old town, stage by stage (Dec 14)', 'st': 'built', 'up': 'Dec 14', 'head': ['Stage', 'Season (world · Hallvard)', 'Growth', 'Landmarks · yard', 'Slate funded → in the town', 'Season piece'],
+  'rows': [['1', 'The thaw · The thaw', '→ 2: "The village has grown!" ✓', '— · 0 rings', 'gravel axes, iron posts, flower boxes ✓ (the barn goes to the Ledger)', 'the Maypole, south edge of the Runestone ✓'],
+           ['2', 'Summer · Summer', '→ 3 ✓ (and the Ember Forge rises)', 'Relic Hall ✓ · 2 rings for 2 castles ✓', 'inner ring cobbled ✓', 'the Midsummer Fire Ship by the quay ✓'],
+           ['3', 'Autumn · Autumn', '→ 4 ✓', 'Relic Hall, clock tower ✓ · 4 for 4 ✓', 'second mill, market cross ✓', 'the Harvest Arch — **was in the General Shop\'s door; fixed**'],
+           ['4', 'Winter · Winter', '→ 5 ✓', 'both ✓ · 6 for 6 ✓', 'setts inside the walls ✓', 'the Yule Tree at 12 o\'clock on the rune (your round-167 pick) ✓'],
+           ['5', 'Freya\'s spring · Freya\'s spring', '— (the last stage)', 'both ✓ · 6 for 6 ✓', 'grand paving, fountains and statues ✓', 'the Lantern Arch — **covered a house under the clock tower; fixed**']],
+  'p2': 'Each stage loaded from a save, one more builder freed while playing (the town re-lays and says so), then the season\'s whole slate funded on Hallvard\'s board, then photographed. No errors on any stage.',
+  'imgs': [['f175_s1_maypole', 'Stage 1, the thaw: the Maypole once its festival is funded'], ['f175_s2_fireship', 'Stage 2, summer: the Fire Ship by the quay'], ['f175_s3_arch', 'Stage 3, autumn: the Harvest Arch, now over the east road'], ['f175_s4_yule', 'Stage 4, winter: the Yule Tree'], ['f175_s5_lantern', 'Stage 5, Freya\'s spring: the Lantern Arch beside the clock tower'], ['f175_s5_all', 'Stage 5, the whole town']]},
+ {'k': 'auditfix', 'h': 'What the audit found — fixed', 'st': 'built', 'up': 'Dec 14', 'head': ['#', 'Found', 'Fixed'],
+  'rows': [['1', 'Hallvard\'s "Bloom" slate came with Solmyrk\'s fall while the world stayed in winter until the spirits were home; and his "Spring" was the world\'s "The thaw".', 'His slate follows the world\'s season and uses its names (The thaw, Summer, Autumn, Winter, Freya\'s spring).'],
+           ['2', 'The festival projects (the Maypole festival 250 g, Midsummer 600 g, the Harvest Fair 800 g, the Yule 1,500 g, the great feast 3,000 g) went only into the Ledger, while their set pieces stood in the town for free.', 'Each set piece stands once its festival is funded; the board says "the work shows in the town". (Switch `ZR175F.fest`.)'],
+           ['3', 'The Masters\' Yard sits outside the old town, 38–45 tiles west — exactly where monsters begin (38 tiles); a goblin stood beside its rings.', 'No monster or camp starts in the yard\'s band now.'],
+           ['4', 'The Harvest Arch stood in the General Shop\'s door; the Lantern Arch over a house below the clock tower (the spot check saw props, not buildings).', 'Set pieces keep out of every building, its roof and its doorstep; the Harvest Arch spans the east road into the market.'],
+           ['5', 'Pia\'s spot on the old town is where the clock tower rises at stage 3.', 'She keeps 6+ tiles clear of it.'],
+           ['6', 'Left from the bigger town (round 172) and found on the old one: the world map\'s village circle (46 → 30 tiles), the gate lamps, the market spot for the Harvest Arch, the quay\'s start for the Fire Ship, and Hallvard\'s slates showing no change in the town.', 'All put back to the old town\'s places; the slates show by default (Town item 3).']],
+  'imgs': [['f175_s2_yard', 'Before: a goblin beside the Masters\' Yard (stage 2)'], ['f175_s4_yard', 'Stage 4: the yard just outside the west wall']]},
+ {'k': 'auditask', 'h': 'From the audit — your call', 'st': 'you', 'since': S175F, 'head': ['#', 'Question'],
+  'rows': [['A1', 'Festivals paid for (fix 2): keep it? The alternative is the old way — the set piece stands every season for free, and the festival slate is only a Ledger entry.'],
+           ['A2', 'The season set pieces: the Maypole stands on the Runestone\'s south edge (like the Yule Tree on its north edge, your round-167 pick); the Lantern Arch beside the clock tower is tight. Move either?'],
+           ['A3', 'Most of each slate still changes nothing you can see: the barn, the Relic Hall\'s cases, the slipway, bunting, glass windows, the bell, the jetties, the crane, the gatehouses, the quay, the hall enlarged, the trophy hall, the lighthouse, the gilded clock. Paint them in (≈ 14 pieces, about $1.70 with OpenAI at today\'s prices; not financial advice), or trim the slates to what shows?']],
+  'ask': 'A1, A2, A3?', 'ph': 'e.g. A1 keep · A2 move the Maypole east · A3 paint them'},
  {'k': 'stages', 'h': 'The town through the stages (round 173\'s pictures)', 'st': 'later', 'min': 360,
   'imgs': [['r173_town_s1_all', 'Stage 1'], ['r173_town_s2_all', 'Stage 2'], ['r173_town_s3_all', 'Stage 3'], ['r173_town_s4_all', 'Stage 4'], ['r173_town_s5_all', 'Stage 5'], ['r173_town_s4_market', 'Stage 4, the market (you liked the fountain)']]},
  {'k': 'season', 'h': 'The seasonal upgrades — Hallvard\'s slates (built round 172)', 'st': 'you', 'since': S175,

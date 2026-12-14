@@ -140,18 +140,21 @@ setTimeout(function(){ if(typeof WorldScene==='undefined'||typeof ZSHEEP==='unde
 ZR166.SS={ sp:['ss_maypole','lawn',170], su:['ss_firewship','quay',150], au:['ss_harvestarch','market',165], wi:['ss_yuletree','lawn',175], bl:['ss_lanternarch','clock',170] };
 ZR166.night=function(){ try{ var ws=game.scene.getScene('World'); if(typeof WR_DAY==='undefined'||!ws||ws._dayT===undefined)return false; var f=(ws._dayT%WR_DAY.period)/WR_DAY.period, a=WR_DAY.night[0], b=WR_DAY.night[1]; return a<b?(f>=a&&f<b):(f>=a||f<b); }catch(e){ return false; } };
 ZR166.ssSpot=function(ws,where){ var C={x:(typeof CENTER_X!=='undefined'?CENTER_X:690)*TILE+TILE/2,y:(typeof CENTER_Y!=='undefined'?CENTER_Y:520)*TILE+TILE/2}, T;
+  var OLD=typeof VILLAGE_RMAX!=='undefined'&&VILLAGE_RMAX<50;
   if(where==='lawn')T={x:C.x,y:C.y+TILE*8.5};
-  else if(where==='market')T={x:C.x+TILE*17,y:C.y-TILE*11};      /* round 172: Market Square */
+  else if(where==='market')T=OLD?{x:C.x+TILE*21,y:C.y+TILE*1.5}:{x:C.x+TILE*17,y:C.y-TILE*11};      /* round 172: Market Square; round 175f: on the old town, over the east road into the market (at the plaza it stood in the shop's door) */
   else if(where==='clock'){ var p=((ws.wd&&ws.wd.props)||[]).filter(function(q){ return q.o&&q.o.lm==='clock'; })[0]; T=p?{x:(p.x+p.w/2)*TILE,y:(p.y+p.h+2.5)*TILE}:{x:C.x,y:C.y-TILE*9}; }
   else { var pe=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.pierStart?VR_EXTRA.pierStart:null; T=pe?{x:(CENTER_X+pe[0])*TILE+TILE/2,y:(CENTER_Y+pe[1])*TILE-TILE*2}:{x:C.x-TILE*15,y:C.y+TILE*15}; }
-  if(typeof Z3==='undefined')return T; for(var r=0;r<7;r++)for(var j=-r;j<=r;j++)for(var i=-r;i<=r;i++){ if(Math.max(Math.abs(i),Math.abs(j))!==r)continue; var x=T.x+i*TILE, y=T.y+j*TILE; if(Z3.free(ws,x,y)&&Z3.free(ws,x-TILE*1.5,y)&&Z3.free(ws,x+TILE*1.5,y))return {x:x,y:y}; }
+  if(typeof Z3==='undefined')return T; for(var r=0;r<7;r++)for(var j=-r;j<=r;j++)for(var i=-r;i<=r;i++){ if(Math.max(Math.abs(i),Math.abs(j))!==r)continue; var x=T.x+i*TILE, y=T.y+j*TILE; if(ZR166.inBld(ws,x,y))continue; if(Z3.free(ws,x,y)&&Z3.free(ws,x-TILE*1.5,y)&&Z3.free(ws,x+TILE*1.5,y))return {x:x,y:y}; }
   return T; };
+ZR166.inBld=function(ws,x,y){ var tx=x/TILE, ty=y/TILE, wd=ws.wd||{}, hit=function(bx,by,w,h){ return tx>bx-2.5&&tx<bx+w+2.5&&ty>by-2&&ty<by+h+3; };      /* round 175f: Z3.free sees a point, not the buildings round it — keep the set piece out of a building, its roof and its doorstep */
+  return (wd.buildings||[]).some(function(b){ return hit(b.worldX/TILE,b.worldY/TILE,b.w||4,b.h||3); })||(wd.props||[]).some(function(p){ return /^(vbuild|windmill|tower|lighthouse|boathouse|stilthouse|fountain|well|statue|vegplot)$/.test(p.prop)&&hit(p.x,p.y,p.w,p.h); }); };
 ZR166.ssTick=function(){ try{ var ws=game.scene.getScene('World'); if(!ws||!ws.player||!ws.wd||!game.scene.isActive('World')||ws.wd.islKey)return; var s=typeof ZSEASON!=='undefined'&&ZSEASON.on?ZSEASON.cur:'su', D=ZR166.SS[s], Q=ws._ss166;
     if(s==='wi'){ var ps=ws.playerState; if(!((ps.unlockedSections||[1]).indexOf(4)>=0||ps.spiritsHome))D=null; }      /* the Yule Tree from the first real winter: Cinderheim's */
     if(Q&&(Q.s!==s||Q.wd!==ws.wd||!Q.day||!Q.day.scene)){ [Q.day,Q.lit].forEach(function(o){ try{ if(o&&o.scene)o.destroy(); }catch(e){} }); Q=ws._ss166=null; }
     if(!D)return; if(!Q){ var P=ZR166.ssSpot(ws,D[1]), day=Z3.img(ws,D[0],P.x,P.y,D[2]), lit=Z3.img(ws,D[0]+'_lit',P.x,P.y,D[2]); if(!day&&!lit)return; Q=ws._ss166={s:s,wd:ws.wd,day:day||lit,lit:lit,P:P}; }
     var n=ZR166.night(); if(Q.lit&&Q.lit!==Q.day){ Q.lit.setVisible(n); Q.day.setVisible(!n); } }catch(e){ if(!ZR166._ssw){ ZR166._ssw=1; console.warn('season piece',e); } } };
-if(typeof setInterval!=='undefined')setInterval(ZR166.ssTick,1000);
+if(typeof setInterval!=='undefined')setInterval(function(){ ZR166.ssTick(); },1000);      /* round 175f: through the name, so 27zzzz7 can wrap it */
 // the World-Tree longship, repainted (asked r166: the dragon at the prow, the five gems on its chest) — used as soon as it is in
 (function(){ if(typeof WPROP==='undefined'||!WPROP.boat163)return; var b0=WPROP.boat163; WPROP.boat163=function(c,ctx,x,y,w,h,o,P){ var Zs=typeof _scn==='function'?_scn():null; if(o&&o.id==='bo2_worldtree'&&Zs&&Zs.has('bo3_worldtree'))o=Object.assign({},o,{id:'bo3_worldtree'}); return b0.call(this,c,ctx,x,y,w,h,o,P); }; })();
 // the windmill in the thaw (Kris: "we need to get rid of the snow melt on the windmill blades, it looks weird"): the thaw keeps the summer

@@ -2,8 +2,8 @@
 // ║ 21v2-first-win.js — round 132: THE FIRST WIN (Kris's pick in "Playing and coming back 2", first_win 'as'; and: "i also played last
 // ║ night and didn't see the shield mini quest at the beginning and the reward" — it was planned for wave 2 and had not been built).
 // ║  · As the first walk ends (Runa's lesson done), a cry from the sheep pen east of the Green: a young bramble wolf has a lamb cornered.
-// ║  · The wolf is weak (three hits), slow and soft-biting. Master Oswin runs up behind you and talks you through it: swing — and roll
-// ║    when it crouches. If it lands two bites he steps in and drives it off: you cannot lose this fight.
+// ║  · The wolf is weak (three hits), slow and soft-biting. Master Oswin runs up behind you and talks you through it: swing — and step aside
+// ║    when it crouches (round 175f: the roll is Pia's to teach, later). If it lands two bites he steps in and drives it off: you cannot lose this fight.
 // ║  · The reward: Oswin hands you your first shield (a Wood Shield, put on at once) — "You stood your ground — now learn to hold it." The
 // ║    shield lesson follows on a second, even weaker wolf. Then the lamb follows you back to the Green, and lives there.
 // ║ ps.firstWin: 1 called · 2 fighting · 3 the shield lesson · 4 done.  Only on a game that has no shield yet. Switch: ZFWIN.on.
@@ -28,9 +28,9 @@ var ZFWIN={ on:true, PEN:{tx:715,ty:529}, W:null, lamb:null,
     if(ps.firstWin===4&&ps.lamb&&!(ZFWIN.lamb&&ZFWIN.lamb.active)){ ZFWIN.lambAt(ws,CENTER_X*TILE+70,CENTER_Y*TILE+60); return; }
     var P=ZFWIN.pen(ws), d=Math.hypot(ws.player.x-P.x,ws.player.y-P.y), W=ZFWIN.W;
     if(ps.firstWin===1&&d<TILE*9){ ps.firstWin=2; var L=ZFWIN.lambAt(ws,P.x+TILE*6,P.y+TILE*3); W=ZFWIN.W={m:ZFWIN.wolf(ws,L.x+70,L.y-10,3),hp0:ps.hp,bites:0,t0:Date.now()};
-      ZFWIN.card('A young one — it is more scared than you are. Swing (Space) when it comes close — and roll away (Alt) when it crouches to leap. Three good hits will send it off.'); return; }
+      ZFWIN.card('A young one — it is more scared than you are. Swing (Space) when it comes close — and when it crouches to leap, step aside. Three good hits will send it off.'); return; }
     if(ps.firstWin===2&&W&&W.m){ var m=W.m; if(m.dead){ ZFWIN.won(ws,false); return; } if(ZFWIN.hit(m)){ ZFWIN.kill(ws,m); ZFWIN.won(ws,false); return; }
-      if(ps.hp<W.hp0){ W.bites++; if(W.bites===1)ZFWIN.card('Shake it off! Watch for the crouch — then roll.'); if(W.bites>=2){ ZFWIN.kill(ws,m); if(ws._floatText)ws._floatText(m.x,m.y-30,'Oswin drives it off!','#ffe9a8'); ZFWIN.won(ws,true); return; } }
+      if(ps.hp<W.hp0){ W.bites++; if(W.bites===1)ZFWIN.card('Shake it off! Watch for the crouch — then step aside.'); if(W.bites>=2){ ZFWIN.kill(ws,m); if(ws._floatText)ws._floatText(m.x,m.y-30,'Oswin drives it off!','#ffe9a8'); ZFWIN.won(ws,true); return; } }
       W.hp0=ps.hp; if(ps.hp<=Math.max(1,ps.maxHp*0.25))ps.hp=Math.round(ps.maxHp*0.25); return; }
     if(ps.firstWin===3&&W&&W.m){ var m2=W.m; if(m2.dead||ZFWIN.hit(m2)){ ZFWIN.kill(ws,m2); ZFWIN.done(ws); return; }
       if(ps.hp<=Math.max(1,ps.maxHp*0.25))ps.hp=Math.round(ps.maxHp*0.25); if(Date.now()-W.t0>45000){ ZFWIN.kill(ws,m2); ZFWIN.done(ws); } return; }
