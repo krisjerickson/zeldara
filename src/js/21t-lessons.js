@@ -71,8 +71,8 @@ var ZLES={ on:true, NAME:'Master Oswin', ID:'npc_guild',
     if(show&&!ZLES.FIGHT[id]&&!ZLES.ready(ps)){ var Q=ps.lesQ||(ps.lesQ=[]); if(Q.indexOf(id)<0)Q.push(id); return false; }
     S[id]=Date.now(); if(ps.lesQ){ var qi=ps.lesQ.indexOf(id); if(qi>=0)ps.lesQ.splice(qi,1); }
     if(!show)return false; ZLES._lastT=Date.now();
-    var who=L[6]&&typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[L[6]]?CHAR_BY_ID[L[6]].name:(L[7]||ZLES.NAME); if(L[0]==='r_counter'&&typeof ZROLL!=='undefined'&&ZROLL.NAME)who=ZROLL.NAME;
-    ZDLG.say(who,L[5],{id:L[6]||(L[7]?undefined:ZLES.ID),icon:L[0].indexOf('r_')===0?'⚔':'📜',extra:[{t:'Got it',f:function(){}},{t:'Don\'t show lessons',f:function(){ ps.lessonsOff=1; showNotif('📚 Lessons off — turn them back on in the pause panel → Training.','#cfe8ff'); }}]});
+    var who=L[6]&&typeof CHAR_BY_ID!=='undefined'&&CHAR_BY_ID[L[6]]?CHAR_BY_ID[L[6]].name:(L[7]||ZLES.NAME); var pia=(L[0]==='r_counter'||L[0]==='roll')&&typeof ZROLL!=='undefined'&&ZROLL.NAME; if(pia)who=ZROLL.NAME;      /* round 175e (Kris: "master oswin popped over to be next to you once you went to tumbler pia"): Pia's own lessons are in her voice and picture, not Oswin's */
+    ZDLG.say(who,L[5],{id:pia?ZROLL.NPC:(L[6]||(L[7]?undefined:ZLES.ID)),icon:L[0].indexOf('r_')===0?'⚔':'📜',extra:[{t:'Got it',f:function(){}},{t:'Don\'t show lessons',f:function(){ ps.lessonsOff=1; showNotif('📚 Lessons off — turn them back on in the pause panel → Training.','#cfe8ff'); }}]});
     return true; },
   // ── the triggers, every ~0.8 s ──
   _hp:null, _t:0,

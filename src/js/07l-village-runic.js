@@ -1,4 +1,15 @@
 // ═══════════════════════════════════════════════════════════════════════
+// ║ ROUND 175e — THE TOWN BACK TO ITS ROUND-163 LAYOUT (Kris: "the old town layout was much better, and i'm worried that we've lost some of the
+// ║ associated mechanics and story lines by going to the new one. Let's revert back to the "before" town, and then we can slowly build in some of
+// ║ the improvements we've been discussing"). This is the round-163 village (git ed995a0), radius 48, with only what the later systems need kept:
+// ║   · the Relic Hall beside your house and the clock tower on the north road (round 165 — the relic blessings and the Relic Keeper use them);
+// ║   · the Masters' Yard (round 172 — the castle masters you free), in a band just outside the old wall, west;
+// ║   · Vela's Lookout in place of the sky dock (round 173, the sky ports gone).
+// ║ Everything else from rounds 164–174 (size B, the quarters, the rings, the organic bends, the roads by stage, the long pier and its jetties,
+// ║ Hallvard's projects in the streets, the windmill from the start) is OFF and waits, one by one, on the Lab's Town tab. The ones already ported
+// ║ here can be switched on as they are picked: VR.f175 = {mills0, roads, slates}.
+// ═══════════════════════════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════════════════════════
 // ║ THE HOME VILLAGE (Phase 3, Kris's pick): Runestone Hamlet, plus
 // ║ borrowed pieces — market carts, windmills, walls with turrets, glowing
 // ║ lanterns by the doors, chimney smoke, many roof types, fountains, harbour
@@ -10,21 +21,16 @@
 // ║ centre; the game (villageApply, 05d) and the Lab (village tab) render it.
 // ═══════════════════════════════════════════════════════════════════════
 var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom centre)
-  /* round 172 (Kris ✓ r164 v_layout, r166 v_b "a quarter wider"): the town re-laid by quarter, the rings at 19 and 32 tiles —
-     the Old Heart north (the Hall of Deeds, the library, the guild; the clock tower on Clock Square), the Market east (the shop, the merchant,
-     the tavern, the jeweler, the clothier, the apothecary round Market Square), the Craft Yards west (the forge, the armoury, the stables; Bram,
-     Mira and Dunn beyond; the windmills past them), the Homes south-east (your house, the Relic Hall beside it, Well Square), the Harbour
-     south-west on the bay */
-  {dx:20,dy:-11,w:5,h:4,type:'tavern'}, {dx:13,dy:-6,w:5,h:4,type:'shop'}, {dx:6,dy:12,w:4,h:4,type:'house'},
-  {dx:-17,dy:-7,w:4,h:4,type:'forge'}, {dx:5,dy:-18,w:4,h:3,type:'guild'}, {dx:-33,dy:-10,w:6,h:5,type:'stables'},
-  {dx:-25,dy:-7,w:5,h:4,type:'armory'}, {dx:21,dy:6,w:5,h:4,type:'clothing'}, {dx:13,dy:6,w:5,h:4,type:'jeweler'},
-  {dx:29,dy:6,w:6,h:4,type:'apothecary'}, {dx:28,dy:-11,w:5,h:4,type:'merchant'},
-  {dx:-12,dy:-19,w:5,h:4,type:'library'}, {dx:-14,dy:-28,w:6,h:5,type:'hall'}];      /* round 155: the Hall of Deeds; round 172: in the Old Heart beside the library */      /* round 155: the Hall of Deeds (Kris ✓ place A) */      // round 80 (Kris: "the other twin studying needs to be in a separate library building … make space for a library in the town"; L2: near your Home)
+  {dx:-12,dy:-12,w:5,h:4,type:'tavern'}, {dx:7,dy:-12,w:5,h:4,type:'shop'}, {dx:-12,dy:6,w:4,h:4,type:'house'},
+  {dx:8,dy:6,w:4,h:4,type:'forge'}, {dx:-4,dy:-14,w:4,h:3,type:'guild'}, {dx:14,dy:-4,w:6,h:5,type:'stables'},
+  {dx:-20,dy:-8,w:5,h:4,type:'armory'}, {dx:-20,dy:4,w:5,h:4,type:'clothing'}, {dx:0,dy:14,w:5,h:4,type:'jeweler'},
+  {dx:10,dy:14,w:6,h:4,type:'apothecary'}, {dx:9,dy:-19,w:5,h:4,type:'merchant'},
+  {dx:-15,dy:-3,w:5,h:4,type:'library'}, {dx:-27,dy:-4,w:6,h:5,type:'hall'}];      /* round 155: the Hall of Deeds (Kris ✓ place A) */      // round 80 (Kris: "the other twin studying needs to be in a separate library building … make space for a library in the town"; L2: near your Home)
 // round 44 (Kris: "The village is too cluttered when at the final stage … look for how to reorganize such that walking paths and roads connect you to all
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
-var VR={ R:[25,30,35,39,41], disk:[30,35,40,46,46],      /* round 172: size B (×1.25) */ total:[13,20,29,38,50], houses:[2,9,18,27,39], rings173:true, organic:true,      /* round 173: the dense town at the end (was total 13,20,28,34,38; houses 2,9,17,23,27) */ carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
-  mills:[0,0,1,2,3], K:1.25,      /* round 164 (Kris: "we also need to add a windmill to the town, as we have one in the title screen"): from the start */ trees:[10,14,18,22,26], wallR:44 };
+var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
+  mills:[0,1,2,2,3], f175:{mills0:false,roads:false,slates:false}, trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
   house:{style:'round',roof:'#b8964a'}, forge:{style:'stone',roof:'#4a5060',roofPat:'slate',sign:'#6a6a70',smoke:true},
@@ -41,7 +47,7 @@ var VR_HOUSE_LOOKS=[ // weights: runestone round cottages first, then the other 
   {w:1,style:'timber',roofPat:'thatch',roofs:['#b8964a','#a88a44']}];
 
 function villagePlan(stage,ok,water){
-  var st=Math.max(1,Math.min(5,stage||1)), s=st-1, N=58, SZ=N*2+1, occ=new Uint8Array(SZ*SZ), R=rngOf(90210);
+  var st=Math.max(1,Math.min(5,stage||1)), s=st-1, N=50, SZ=N*2+1, occ=new Uint8Array(SZ*SZ), R=rngOf(90210);
   ok=ok||function(){ return true; }; var WA=water||function(dx,dy){ return VR_BAY(dx,dy); };
   var land=function(x,y){ return ok(x,y)&&!WA(x,y); };
   var id=function(x,y){ return (y+N)*SZ+x+N; }, inb=function(x,y){ return x>=-N&&y>=-N&&x<=N&&y<=N; };
@@ -65,10 +71,10 @@ function villagePlan(stage,ok,water){
     // harbour boards out of reach). Every diagonal step now gets a board beside it, so each walk is joined edge to edge.
     var join=function(prev,c,out,bad){ if(prev&&Math.abs(c[0]-prev[0])===1&&Math.abs(c[1]-prev[1])===1){ var a=[c[0],prev[1]], b=[prev[0],c[1]]; out.push(isW(a[0],a[1])&&!(bad&&bad(a[0],a[1]))?a:b); } };      // round 52: never the board under a house
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
-        if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv,s:[sx0,sy0]}; };
+        if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
-    H.pier1=pierFrom(A.x,A.y,26);      /* round 165 (Kris: "the overall dock needs to be longer to support the end game situation with multiple jetties"): up to 26 boards (was 16), laid out by stage below */      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
-    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 166: the quay (the summer fire ship stands on the shore by it) */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
+    H.pier1=pierFrom(A.x,A.y,16);      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
+    VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
     H.pier1.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
@@ -99,79 +105,58 @@ function villagePlan(stage,ok,water){
     H.crane=landNear(2,2,3,16,function(x,y,d){ var n=wn(x,y,2,2); return n<2?1e9:d-n*0.3; });
     VR_EXTRA._H=H; H.pier3=null; shore.filter(function(q){ var d=Math.hypot(q.x-A.x,q.y-A.y); return d>=12&&d<=17; }).sort(function(a,b){ return b.a-a.a; }).some(function(q){ var pr=pierFrom(q.x,q.y,9,true); if(pr.cells.length>=8){ H.pier3=pr; return true; } return false; }); if(H.pier3)H.pier3.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
   })();
-  /* round 165 (Kris ✓ the village plan's landmarks): the clock tower on the north axis by the Green (stage 3) and Zola and Zoldor's Relic Hall at the head of
-     the market, east (stage 2) — their lots kept free from the start */
-  var LM165={}; [['clock',3,3,4,-31],['relic',4,3,11,12]].forEach(function(L){ var best=null; for(var r=0;r<8&&!best;r++)for(var j=-r;j<=r&&!best;j++)for(var i=-r;i<=r;i++){ var x=L[3]+i, y=L[4]+j; if(free(x,y,L[1],L[2]+1)){ best=[x,y]; break; } } if(best){ mark(best[0],best[1],L[1],L[2]+1,1,2); LM165[L[0]]=best; } }); VR_EXTRA._lm165=LM165;
+  /* round 165, kept in round 175e: the clock tower on the north road by the Green (stage 3) and Zola and Zoldor's Relic Hall beside your house (stage 2) —
+     their lots kept free from the start (Kris r166: "it should be right next to zola's house") */
+  var LM165={}; [['clock',3,3,3,-24],['relic',4,3,-18,7]].forEach(function(L){ var best=null; for(var r=0;r<9&&!best;r++)for(var j=-r;j<=r&&!best;j++)for(var i=-r;i<=r;i++){ var x=L[3]+i, y=L[4]+j; if(free(x,y,L[1],L[2]+1)){ best=[x,y]; break; } } if(best){ mark(best[0],best[1],L[1],L[2]+1,1,2); LM165[L[0]]=best; } }); VR_EXTRA._lm165=LM165;
   var streets=[   // [x0,y0,x1,y1,width,kind,fromStage]
-    [1,-9,1,-50,2,'vstreet',1],[-1.5,9,-1.5,50,2.5,'vstreet',1],[9,2,50,2,2,'vstreet',1],[-9,2,-50,2,2,'vstreet',1]];
-  [45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; streets.push([Math.cos(r)*9.5,Math.sin(r)*9.5,Math.cos(r)*32,Math.sin(r)*32,2,'vlane',3]); });
+    [1,-9,1,-40,2,'vstreet',1],[-1.5,9,-1.5,40,2.5,'vstreet',1],[9,2,40,2,2,'vstreet',1],[-9,2,-40,2,2,'vstreet',1]];
+  [45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; streets.push([Math.cos(r)*9.5,Math.sin(r)*9.5,Math.cos(r)*26,Math.sin(r)*26,2,'vlane',3]); });
   if(H)streets.push([Math.sign(H.dir[0])*6,Math.sign(H.dir[1])*6,H.anchor.x-H.dir[0],H.anchor.y-H.dir[1],2,'vlane',1]);
   var street=new Map();   // cell -> {kind, stage}
   var rast=function(x0,y0,x1,y1,w,k,from){ var L=Math.hypot(x1-x0,y1-y0), n=Math.ceil(L*2)+1;
     for(var i=0;i<=n;i++){ var px=x0+(x1-x0)*i/n, py=y0+(y1-y0)*i/n; for(var yy=Math.floor(py-w);yy<=Math.ceil(py+w);yy++)for(var xx=Math.floor(px-w);xx<=Math.ceil(px+w);xx++){
       if(!inb(xx,yy))continue; var tx=xx+0.5-x0, ty=yy+0.5-y0, t=Math.max(0,Math.min(1,(tx*(x1-x0)+ty*(y1-y0))/(L*L||1))), dx=xx+0.5-(x0+(x1-x0)*t), dy=yy+0.5-(y0+(y1-y0)*t);
-      if(Math.hypot(dx,dy)>w/2)continue; if(occ[id(xx,yy)]===2||WA(xx,yy))continue; if(Math.hypot(xx+0.5,yy+0.5)>45.5)continue; var key=xx+','+yy, cur=street.get(key); if(!cur||cur.from>from)street.set(key,{k:k,from:from,x:xx,y:yy}); } } };
-  /* round 174 (Kris: "too structured, it should look more organic for how the roads have grown, instead of the rigid circular with radial paths"; "the
-     stone paths are too straight"): with VR.organic every street is laid as a gently wandering line — the axes and lanes bow and sway a little
-     along their length, and each ring's radius rises and falls round the town (two slow waves, ±2.5 tiles), as streets that grew from paths do.
-     The same seed every time, so the town is the same every visit. */
-  var wob=function(seed){ var a=Math.sin(seed*12.9898)*43758.5453; return a-Math.floor(a); };
-  var bend=function(q,i){ if(!VR.organic){ rast(q[0],q[1],q[2],q[3],q[4],q[5],q[6]); return; } var x0=q[0], y0=q[1], x1=q[2], y1=q[3], L=Math.hypot(x1-x0,y1-y0), nx=-(y1-y0)/(L||1), ny=(x1-x0)/(L||1);
-    var A=Math.min(3.2,L*0.08)*(wob(i+1)<0.5?-1:1), B=Math.min(1.6,L*0.04)*(wob(i+7)-0.5)*2, N=Math.max(4,Math.ceil(L/2)), px=x0, py=y0;
-    for(var k=1;k<=N;k++){ var u=k/N, off=A*Math.sin(Math.PI*u)+B*Math.sin(2*Math.PI*u), x=x0+(x1-x0)*u+nx*off, y=y0+(y1-y0)*u+ny*off; rast(px,py,x,y,q[4],q[5],q[6]); px=x; py=y; } };
-  streets.forEach(function(q,i){ bend(q,i); });
-  var ring=function(r,w,k,from){ var p1=wob(r)*6.28, p2=wob(r+3)*6.28, R=function(t){ return VR.organic?r+1.5*Math.sin(2*t+p1)+1.0*Math.sin(3*t+p2):r; };
-    for(var a=0;a<360;a+=0.6){ var t=a*Math.PI/180, t2=t+0.011; rast(Math.cos(t)*R(t),Math.sin(t)*R(t),Math.cos(t2)*R(t2),Math.sin(t2)*R(t2),w,k,from); } };
-  ring(19,2,'vlane',2); ring(32,2,'vlane_o',4);
+      if(Math.hypot(dx,dy)>w/2)continue; if(occ[id(xx,yy)]===2||WA(xx,yy))continue; if(Math.hypot(xx+0.5,yy+0.5)>36.5)continue; var key=xx+','+yy, cur=street.get(key); if(!cur||cur.from>from)street.set(key,{k:k,from:from,x:xx,y:yy}); } } };
+  streets.forEach(function(q){ rast(q[0],q[1],q[2],q[3],q[4],q[5],q[6]); });
+  var ring=function(r,w,k,from){ for(var a=0;a<360;a+=0.6){ var t=a*Math.PI/180; rast(Math.cos(t)*r,Math.sin(t)*r,Math.cos(t+0.011)*r,Math.sin(t+0.011)*r,w,k,from); } };
+  ring(15,2,'vlane',2); ring(26,2,'vlane',4);
   street.forEach(function(v){ occ[id(v.x,v.y)]=Math.max(occ[id(v.x,v.y)],1); });
-  /* round 172: every shop door gets its own short lane to the nearest street, kept clear of houses, carts and gardens (the town at size B left the
-     armoury's door with no way through) */
-  var doorLanes=[]; VILLAGE_CORE.forEach(function(b){ var x=b.dx+Math.floor(b.w/2), y0=b.dy+b.h+1, best=null;
-    [[0,1],[0,-1],[1,0],[-1,0]].forEach(function(dv){ var cells=[], x1=x, y1=y0; for(var k=0;k<14;k++){ if(street.has(x1+','+y1)){ if(!best||cells.length<best.length)best=cells.slice(); return; } if(!inb(x1,y1)||!land(x1,y1)||(occ[id(x1,y1)]===2&&k>1))return; cells.push([x1,y1]); x1+=dv[0]; y1+=dv[1]; } });
-    if(best)best.forEach(function(c){ occ[id(c[0],c[1])]=Math.max(occ[id(c[0],c[1])],1); doorLanes.push(c); }); });
   // plazas with fountains (the harbour town's water fountain)
-  var plazas=[{x:13,y:-15,w:8,h:5,from:2,fx:16,fy:-14,nm:'Market Square'},{x:1,y:-29,w:7,h:5,from:3,fx:4,fy:-28,nm:'Clock Square'},{x:15,y:16,w:7,h:5,from:4,fx:18,fy:17,nm:'Well Square'}];      /* round 172: the three squares of the plan */
+  var plazas=[{x:8,y:-7,w:6,h:4,from:2,fx:10,fy:-6},{x:-15,y:-4,w:6,h:4,from:4,fx:-14,fy:-4}];
   plazas.forEach(function(p){ mark(p.x,p.y,p.w,p.h,1,2); });
   // town wall: an octagon with turrets at the corners and 4 gates
   var W8=[]; for(var v=0;v<8;v++){ var a8=(22.5+v*45)*Math.PI/180; W8.push([Math.round(Math.cos(a8)*VR.wallR),Math.round(Math.sin(a8)*VR.wallR)]); }
   var wallCells=[]; for(var e=0;e<8;e++){ var A=W8[e], B=W8[(e+1)%8], n2=Math.max(Math.abs(B[0]-A[0]),Math.abs(B[1]-A[1]));
-    for(var i2=0;i2<=n2;i2++){ var cx=Math.round(A[0]+(B[0]-A[0])*i2/n2), cy=Math.round(A[1]+(B[1]-A[1])*i2/n2); var gate=(Math.abs(cx)<=3&&Math.abs(cy)>25)||(Math.abs(cy-1.5)<=3&&Math.abs(cx)>25)||WA(cx,cy)||WA(cx,cy+1); wallCells.push({x:cx,y:cy,e:e,gate:gate}); occ[id(cx,cy)]=2; if(inb(cx,cy+1))occ[id(cx,cy+1)]=Math.max(occ[id(cx,cy+1)],1); } }
+    for(var i2=0;i2<=n2;i2++){ var cx=Math.round(A[0]+(B[0]-A[0])*i2/n2), cy=Math.round(A[1]+(B[1]-A[1])*i2/n2); var gate=(Math.abs(cx)<=3&&Math.abs(cy)>20)||(Math.abs(cy-1.5)<=3&&Math.abs(cx)>20)||WA(cx,cy)||WA(cx,cy+1); wallCells.push({x:cx,y:cy,e:e,gate:gate}); occ[id(cx,cy)]=2; if(inb(cx,cy+1))occ[id(cx,cy+1)]=Math.max(occ[id(cx,cy+1)],1); } }
   W8.forEach(function(q){ mark(q[0]-1,q[1]-1,3,3,1,2); });
   // fixed spots: windmills and the craftsmen's buildings
-  var spots={ mill:VR.rings173?[[-32,-13],[-35,0],[-27,-23]]:[[-38,-19],[-39,-1],[-30,-30]], bram:[-24,4], mira:[-24,-17], dunn:[-33,2], vela:[-6,-38] };      /* round 172: the Craft Yards west, the windmills past them; round 174 (Kris: "windmill needs to be inside the walls … another windmill is cut-through by walls"): the mills come in to 35 tiles, well inside the wall's flat sides (40.6) */
-  var claim=function(p,w,h,maxR){ maxR=maxR||42; for(var r=0;r<6;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; var x=p[0]+dx, y=p[1]+dy; if(free(x,y,w,h)&&Math.hypot(x+w/2,y+h/2)<maxR){ mark(x,y,w,h,1,2); return [x,y]; } } return null; };
-  var special={ mill:spots.mill.map(function(p){ return claim(p,2,2,VR.rings173?36:42); }), bram:claim(spots.bram,5,3), mira:claim(spots.mira,4,3), dunn:claim(spots.dunn,5,3), vela:claim(spots.vela,4,2) };
+  var spots={ mill:[[24,-19],[-29,-7],[19,24]], bram:[19,17], mira:[18,-24], dunn:[-27,-11], vela:[-17,-25] };
+  var claim=function(p,w,h){ for(var r=0;r<6;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; var x=p[0]+dx, y=p[1]+dy; if(free(x,y,w,h)&&Math.hypot(x+w/2,y+h/2)<33.5){ mark(x,y,w,h,1,2); return [x,y]; } } return null; };
+  var special={ mill:spots.mill.map(function(p){ return claim(p,2,2); }), bram:claim(spots.bram,5,3), mira:claim(spots.mira,4,3), dunn:claim(spots.dunn,5,3), vela:claim(spots.vela,4,2) };
   // round 52: the Glimmerhall (Sólveig the Glasswright, 10w-spirits.js) — its ground is kept from the start: the free ground nearest the green, claimed before the house lots, the hall rises once the
   // first familiar island's guardian is beaten (VR_EXTRA.glimmer)
-  special.glimmer=null; (function(){ var best=null, bd=1e9; for(var y=-38;y<=33;y++)for(var x=-40;x<=33;x++){ var d=Math.hypot(x+3.5,y+3); if(d>=bd||d>36||d<20||!free(x,y,7,6))continue; best=[x,y]; bd=d; } if(best){ mark(best[0],best[1],7,6,1,2); special.glimmer=best; } })();      // 7×4 hall + two rows kept clear before its door
-  /* round 173 (Kris on the town at size B: "more streets in between, like 2 diameters of circular roads around the buildings … final form should be a nice and dense city"):
-     two more rings, so every band of buildings has a street on both sides — 26 between the inner two (stage 3) and 39 inside the wall (stage 5) — and the
-     four diagonal lanes run out to the outer ring once it is there */
-  if(VR.rings173){ ring(26,2,'vlane',3); ring(39,2,'vlane_o',5); if(st>=5)[45,135,225,315].forEach(function(a){ var r=a*Math.PI/180; rast(Math.cos(r)*32,Math.sin(r)*32,Math.cos(r)*39.5,Math.sin(r)*39.5,2,'vlane',5); }); }
-  /* (laid after the Glimmerhall's lot is kept, so the hall keeps its old place; the rings pass round it) */
-  if(VR.rings173)street.forEach(function(v){ occ[id(v.x,v.y)]=Math.max(occ[id(v.x,v.y)],1); });
-  /* round 172 (Kris ✓ r170 x_castle: "doesn't need to be near the green, we can have a separate town area for these"): the Masters' Yard — beyond the
-     west wall, past the windmills, twelve practice rings kept from the start; one stands for each castle master you have freed (VR_EXTRA.masters) */
-  special.yard=[]; (function(){ var T=[]; for(var y=-30;y<=30;y++)for(var x=-56;x<=-40;x++){ var cxr=x+1.5, cyr=y+1.5, d=Math.hypot(cxr,cyr); if(d<46.5||d>53.5||Math.abs(cyr-2)<3)continue; if(Math.abs(Math.atan2(cyr,-cxr))>0.75)continue; T.push([x,y,Math.hypot(cxr+50,cyr-2)]); }
+  special.glimmer=null; (function(){ var best=null, bd=1e9; for(var y=-30;y<=26;y++)for(var x=-32;x<=26;x++){ var d=Math.hypot(x+3.5,y+3); if(d>=bd||d>29||!free(x,y,7,6))continue; best=[x,y]; bd=d; } if(best){ mark(best[0],best[1],7,6,1,2); special.glimmer=best; } })();      // 7×4 hall + two rows kept clear before its door
+  /* round 172, kept in round 175e: the Masters' Yard — just outside the old wall, west, twelve practice rings kept from the start; one stands for each castle
+     master you have freed (VR_EXTRA.masters) */
+  special.yard=[]; (function(){ var T=[]; for(var y=-26;y<=28;y++)for(var x=-48;x<=-34;x++){ var cxr=x+1.5, cyr=y+1.5, d=Math.hypot(cxr,cyr); if(d<38||d>45.5||Math.abs(cyr-2)<3)continue; if(Math.abs(Math.atan2(cyr,-cxr))>0.8)continue; T.push([x,y,Math.hypot(cxr+41,cyr-2)]); }
     T.sort(function(a,b){ return a[2]-b[2]; }); T.forEach(function(t){ if(special.yard.length<12&&free(t[0],t[1],3,3)){ mark(t[0],t[1],3,3,1,2); special.yard.push([t[0],t[1]]); } }); })();
   // ── house lots: near a street, inner lots first (the same order at every stage) ──
   var near=function(x,y){ for(var dy=0;dy<=3;dy++)for(var dx=-2;dx<=2;dx++){ if(street.has((x+dx)+','+(y+dy)))return true; } return false; };
   // market carts along the east & west streets (claimed first so houses leave room)
-  var carts=[], cartSpots=[]; for(var cx2=11;cx2<=39;cx2+=3){ cartSpots.push([cx2,0],[cx2,3],[-cx2-1,0],[-cx2-1,3]); }
+  var carts=[], cartSpots=[]; for(var cx2=11;cx2<=31;cx2+=3){ cartSpots.push([cx2,0],[cx2,3],[-cx2-1,0],[-cx2-1,3]); }
   cartSpots.sort(function(a,b){ return Math.abs(a[0])-Math.abs(b[0]); });
   cartSpots.forEach(function(q){ if(carts.length<VR.carts[4]&&free(q[0],q[1],2,1)){ mark(q[0],q[1],2,1,0,2); carts.push({x:q[0],y:q[1]}); } });
-  var cand=[]; for(var y=-43;y<=42;y++)for(var x=-43;x<=42;x++){ var d=Math.hypot(x+2,y+1.5); if(d<10||d>41)continue; cand.push({x:x,y:y,d:d+R.f()*3}); }
+  var cand=[]; for(var y=-34;y<=33;y++)for(var x=-34;x<=33;x++){ var d=Math.hypot(x+2,y+1.5); if(d<10||d>32.5)continue; cand.push({x:x,y:y,d:d+R.f()*3}); }
   cand.sort(function(a,b){ return a.d-b.d; });
   var lots=[], gardens=[];
-  cand.forEach(function(c){ if(lots.length>=VR.houses[4]+4)return; var w=R.pick([3,4,4,5]); if(!free(c.x,c.y,w,3)||!near(c.x+Math.floor(w/2),c.y+3))return; if(Math.hypot(c.x+w,c.y+3)>41.5||Math.hypot(c.x,c.y)>41.5)return; mark(c.x,c.y,w,3,1,2); mark(c.x-1,c.y+3,w+2,2,0,2); lots.push({x:c.x,y:c.y,w:w,h:3,d:Math.hypot(c.x+w/2,c.y+1.5)}); });
-  cand.forEach(function(c){ if(gardens.length>=VR.gardens[4]||c.d<21)return; var w=R.pick([4,5]); if(!free(c.x,c.y,w,3))return; if(Math.hypot(c.x+w,c.y+3)>41.5)return; mark(c.x,c.y,w,3,1,2); gardens.push({x:c.x,y:c.y,w:w,h:3,d:Math.hypot(c.x+w/2,c.y+1.5)}); });
+  cand.forEach(function(c){ if(lots.length>=VR.houses[4]+4)return; var w=R.pick([3,4,4,5]); if(!free(c.x,c.y,w,3)||!near(c.x+Math.floor(w/2),c.y+3))return; if(Math.hypot(c.x+w,c.y+3)>33.5||Math.hypot(c.x,c.y)>33.5)return; mark(c.x,c.y,w,3,1,2); mark(c.x-1,c.y+3,w+2,2,0,2); lots.push({x:c.x,y:c.y,w:w,h:3,d:Math.hypot(c.x+w/2,c.y+1.5)}); });
+  cand.forEach(function(c){ if(gardens.length>=VR.gardens[4]||c.d<17)return; var w=R.pick([4,5]); if(!free(c.x,c.y,w,3))return; if(Math.hypot(c.x+w,c.y+3)>33.5)return; mark(c.x,c.y,w,3,1,2); gardens.push({x:c.x,y:c.y,w:w,h:3,d:Math.hypot(c.x+w/2,c.y+1.5)}); });
   // market carts along the east street and the market plaza
   // ── render this stage ──
   var P=function(prop,x,y,w,h,o,solid){ plan.props.push({prop:prop,x:x,y:y,w:w,h:h,o:o||{}}); if(solid)for(var j=0;j<h;j++)for(var i=0;i<w;i++)plan.solid.push([x+i,y+j]); };
   var Rs=VR.R[s], inR=function(x,y,w,h){ return Math.hypot(x+w/2,y+h/2)<=Rs+0.5; };
   // ground kinds
-  street.forEach(function(v){ if(v.from<=st&&Math.hypot(v.x+0.5,v.y+0.5)<=VR.disk[s]-0.5)setK(v.x,v.y,VR_ROADK(v.k,st)); });
-  doorLanes.forEach(function(c){ if(!cellKind[c[0]+','+c[1]])setK(c[0],c[1],VR_ROADK('vlane',st)); });
+  street.forEach(function(v){ if(v.from<=st&&Math.hypot(v.x+0.5,v.y+0.5)<=VR.disk[s]-0.5)setK(v.x,v.y,VR.f175.roads?VR_ROADK(v.k,st):v.k); });
   for(var gy2=-10;gy2<=10;gy2++)for(var gx2=-10;gx2<=10;gx2++){ var dg=Math.hypot(gx2+0.5,gy2+0.5); if(dg<=9.6)setK(gx2,gy2,dg>8.6&&st>=2?'vpave':'vgreen'); }
   VILLAGE_CORE.forEach(function(b){ for(var j=0;j<b.h;j++)for(var i=0;i<b.w;i++)setK(b.dx+i,b.dy+j,'vgrass'); for(var i2=0;i2<b.w;i2++)setK(b.dx+i2,b.dy+b.h,'vpave'); });
   plazas.forEach(function(p){ if(p.from>st)return; for(var j=0;j<p.h;j++)for(var i=0;i<p.w;i++)setK(p.x+i,p.y+j,'vplaza'); P('fountain',p.fx,p.fy,3,3,{rune:'#6fe3f5'},true);
@@ -191,7 +176,7 @@ function villagePlan(stage,ok,water){
   // buildings = enterable + houses + fishing hut + craftsmen's halls + boathouse + lake house → VR.total[s]
   var extra=(H&&H.hut?1:0)+(st>=2&&special.bram?1:0)+(st>=2&&H&&H.boathouse?1:0)+(st>=3&&special.mira?1:0)+(st>=3&&H&&H.stilt?1:0)+(st>=4&&special.dunn?1:0), wantH=Math.max(0,VR.total[s]-VILLAGE_CORE.length-extra);
   var nh=0; lots.forEach(function(l,i){ if(nh>=wantH||!inR(l.x,l.y,l.w,l.h))return; nh++;
-    var HR=rngOf(7001+i*31), L=VR_HOUSE_LOOKS[HR.pick(HW)], ch=HR.chance(0.75), FB=!!(VR_EXTRA.town||{}).flowers;
+    var HR=rngOf(7001+i*31), L=VR_HOUSE_LOOKS[HR.pick(HW)], ch=HR.chance(0.75), FB=VR.f175.slates&&!!(VR_EXTRA.town||{}).flowers;
     P('vbuild',l.x,l.y,l.w,l.h,{style:L.style,roof:HR.pick(L.roofs),roofPat:L.roofPat,chimney:ch,smoke:ch&&HR.chance(0.72),flowers:FB||HR.chance(st>=3?0.7:0.35),doorX:Math.floor(l.w/2),nl:1,wallH:L.style==='round'?40:44},true);
     var lx=l.x+Math.floor(l.w/2)+1; if(lx<l.x+l.w&&!VR_EXTRA.r162)P('lantern',lx,l.y+l.h,1,1,{col:HR.pick(['#ffd27a','#ffc070','#9fe8ff'])},false);
     if(HR.chance(0.5))P('flowers',l.x-1,l.y+l.h,1,1,{n:6,solid:false},false);
@@ -202,12 +187,13 @@ function villagePlan(stage,ok,water){
   // market carts (from the market town)
   carts.filter(function(c){ return Math.abs(c.x)+2<=Rs; }).slice(0,VR.carts[s]).forEach(function(c,i){ P('cart',c.x,c.y,2,1,{col:['#c84a3a','#3a7ac8','#e0a030','#4a9a5a','#b070d0'][i%5]},false); plan.solid.push([c.x,c.y]); });      // round 44: only one tile of a cart blocks (was two)
   // windmills (from the market & grove towns)
-  special.mill.slice(0,Math.min(3,VR.mills[s]+((VR_EXTRA.town||{}).mill2&&VR.mills[s]>0?1:0))).forEach(function(q){ if(q)P('windmill',q[0],q[1],2,2,{rune:'#ffd27a'},true); });
+  var TF=VR.f175.slates?(VR_EXTRA.town||{}):{}, nMill=Math.max(VR.mills[s],VR.f175.mills0?1:0);
+  special.mill.slice(0,Math.min(3,nMill+(TF.mill2&&nMill>0?1:0))).forEach(function(q){ if(q)P('windmill',q[0],q[1],2,2,{rune:'#ffd27a'},true); });
   var nmY=Math.min(special.yard.length,(VR_EXTRA.masters||0)); special.yard.slice(0,nmY).forEach(function(q){ P('runecircle',q[0],q[1],3,3,{col:'#e8c060',n:6,solid:false}); P('stone',q[0]+1,q[1]+1,1,1,{rune:'#ffd27a',tall:34},true); });
   if(nmY){ var yq=special.yard[0]; plan.landmarks.push({x:yq[0]-2,y:yq[1]-2,w:8,h:8,text:'The Masters\' Yard — each castle master you freed keeps a practice ring here ('+nmY+' of 12).'}); } VR_EXTRA.yard=special.yard.slice(0,nmY);
-  // round 172: the town's projects (Hallvard's slates, 27zzzv): the market cross, the squares' statues, iron posts on the market axis, flower boxes
-  var TF=VR_EXTRA.town||{}; if(TF.cross)P('statue',17,-11,1,1,{},true); if(TF.statues){ P('statue',3,-26,1,1,{},true); P('statue',15,19,1,1,{},true); }
-  if(TF.posts)[13,19,25,31,37].forEach(function(xq){ P('lamppost',xq,0,1,1,{},false); });
+  // Hallvard's projects in the streets (round 172) — only when picked again (VR.f175.slates); placed for this layout
+  if(TF.cross)P('statue',11,-9,1,1,{},true); if(TF.statues){ P('statue',-13,-6,1,1,{},true); P('statue',4,12,1,1,{},true); }
+  if(TF.posts)[12,18,24,30].forEach(function(xq){ P('lamppost',xq,0,1,1,{},false); });
   // the craftsmen's buildings
   if(st>=2&&special.bram){ var b2=special.bram; P('vbuild',b2[0],b2[1],5,3,{style:'wood',roof:'#8a6440',roofPat:'shingle',sign:'#c89040',doorX:2,nl:1,pid:'vb_builders_yard'},true); P('pebbles',b2[0]+5,b2[1]+1,2,2,{},false);
     plan.landmarks.push({x:b2[0],y:b2[1],w:5,h:4,text:'Bram\'s Builder\'s Yard — he laid the harbor-stone streets and the ring roads.'}); }
@@ -223,34 +209,34 @@ function villagePlan(stage,ok,water){
     plan.landmarks.push({x:bg[0],y:bg[1],w:7,h:5,text:'The Glimmerhall — Sólveig the Glasswright fuses the soulglass the freed spirits leave behind.'}); }
   else if(special.glimmer){ var bq=special.glimmer; P('pebbles',bq[0]+2,bq[1]+1,2,2,{},false); }
   if(st>=5&&special.vela){ var b5=special.vela;
-    if(typeof ZSKY173!=='undefined'&&ZSKY173.cut){ P('tower',b5[0]+1,b5[1],2,2,{flag:'#9fe8ff'},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Lookout — the high tower where Vela watches the weather over all four realms.'}); }      /* round 173: the sky ports are gone (Kris ✓ S4) */
+    if(typeof ZSKY173!=='undefined'&&ZSKY173.cut){ P('tower',b5[0]+1,b5[1],2,2,{flag:'#9fe8ff'},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Lookout — the high tower where Vela watches the weather over all four realms.'}); }      /* round 173: the sky ports are gone */
     else { P('balloondock',b5[0],b5[1],4,2,{},true); plan.landmarks.push({x:b5[0],y:b5[1],w:4,h:3,text:'Vela\'s Sky Dock — balloons to every corner of the world.'}); } }
   // town wall & turrets (the walled harbour town's): gates from stage 3, the full ring from stage 4
   if(st>=3){ var gatesOnly=st===3;
     var GAP=function(c){ return !!(typeof VR_EXTRA!=='undefined'&&VR_EXTRA.roadGaps&&VR_EXTRA.roadGaps[c.x+','+c.y]); };      // round 72g: openings where the hamlets' roads leave the village (10zh)
-    wallCells.forEach(function(c){ if(c.gate||GAP(c)||WA(c.x,c.y))return; if(gatesOnly&&!(Math.abs(c.x)<=7&&Math.abs(c.y)>25))return; plan.solid.push([c.x,c.y]); });
-    var gt=[[-6,-42],[5,-42],[-6,39],[5,39]], towers=gatesOnly?gt:W8.map(function(q){return [q[0]-1,q[1]-1];}).concat(gt,[[-42,-3],[-42,5],[39,-3],[39,5]]);
+    wallCells.forEach(function(c){ if(c.gate||GAP(c)||WA(c.x,c.y))return; if(gatesOnly&&!(Math.abs(c.x)<=7&&Math.abs(c.y)>20))return; plan.solid.push([c.x,c.y]); });
+    var gt=[[-5,-33],[4,-33],[-5,31],[4,31]], towers=gatesOnly?gt:W8.map(function(q){return [q[0]-1,q[1]-1];}).concat(gt,[[-33,-3],[-33,5],[31,-3],[31,5]]);
     // round 47 (Kris: "there are wall images that overlap the turrets, but the turrets shouldn't be overlapped with these"): no wall picture
     // inside a turret's footprint (a run of wall is split there), and the wall pieces next to a turret are drawn behind it
     var byTower=function(c){ return towers.some(function(q){ return c.x>=q[0]&&c.x<=q[0]+1&&c.y>=q[1]&&c.y<=q[1]+1; }); }, nearTower=function(c){ return towers.some(function(q){ return c.x>=q[0]-2&&c.x<=q[0]+3&&c.y>=q[1]-2&&c.y<=q[1]+3; }); };
-    for(var e2=0;e2<8;e2++){ var cells=wallCells.filter(function(c){ return c.e===e2&&!c.gate&&!GAP(c)&&(!gatesOnly||(Math.abs(c.x)<=7&&Math.abs(c.y)>25)); }), runs=[], cur=[];
+    for(var e2=0;e2<8;e2++){ var cells=wallCells.filter(function(c){ return c.e===e2&&!c.gate&&!GAP(c)&&(!gatesOnly||(Math.abs(c.x)<=7&&Math.abs(c.y)>20)); }), runs=[], cur=[];
       cells.forEach(function(c,ci){ var prev=ci?cells[ci-1]:null; if(byTower(c)){ if(cur.length)runs.push(cur); cur=[]; return; } if(prev&&Math.max(Math.abs(prev.x-c.x),Math.abs(prev.y-c.y))>1&&cur.length){ runs.push(cur); cur=[]; } cur.push(c); }); if(cur.length)runs.push(cur);
       runs.forEach(function(run){ for(var i3=0;i3<run.length;i3+=4){ var seg=run.slice(i3,i3+4), xs=seg.map(function(q){return q.x;}), ys=seg.map(function(q){return q.y;}), x0=Math.min.apply(null,xs), y0=Math.min.apply(null,ys);
         P('vwall',x0,y0,Math.max.apply(null,xs)-x0+1,Math.max.apply(null,ys)-y0+1,{pts:seg.map(function(q){return [q.x-x0,q.y-y0];}),low:seg.some(nearTower)?1:0},false); } }); }
     towers.forEach(function(q){ P('tower',q[0],q[1],2,2,{flag:st>=5?'#6fe3f5':'#c84a3a'},true); });
   } else { // before the wall: dry-stone walls round the sheep pen (runestone)
-    P('fence',33,16,7,1,{kind:'stone'},true); for(var sh=0;sh<3;sh++)P('sheep',34+sh*2,18,1,1,{},true); }      /* round 86c (Kris: "you can currently walk through some things that you shouldn't … sheep"): the sheep and their dry-stone wall stop you */
+    P('fence',22,8,7,1,{kind:'stone'},true); for(var sh=0;sh<3;sh++)P('sheep',23+sh*2,10,1,1,{},true); }      /* round 86c (Kris: "you can currently walk through some things that you shouldn't … sheep"): the sheep and their dry-stone wall stop you */
   if(st>=3&&LM165.clock)P('ship163',LM165.clock[0],LM165.clock[1],3,3,{id:'vb_clocktower',lm:'clock',light:1},true);
   if(st>=2&&LM165.relic)P('ship163',LM165.relic[0],LM165.relic[1],4,3,{id:'vb_relic_hall',lm:'relic',light:1},true);
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };
-    var p1=H.pier1.cells.slice(0,[8,32,32,42,999][s]); pc(p1); VR_EXTRA.pier2=null; VR_EXTRA.pierCells=p1.map(function(c){ return [c[0],c[1]]; }); VR_EXTRA.pierDir1=H.pier1.dir;      /* round 167: the painted pier pieces are laid along these */
+    var p1=H.pier1.cells.slice(0,st>=2?99:8); pc(p1);
     if(H.hut)P('vbuild',H.hut[0],H.hut[1],4,4,{style:'wood',roof:'#4f7a44',roofPat:'shingle',sign:'#4a9ad0',doorX:2,chimney:true,smoke:true,nl:1,pid:'vb_fishing_hut'},true);
     if(H.hut){ P('vdress',H.hut[0]+4,H.hut[1]+3,1,1,{id:'vp_fish_rack'},true); P('vdress',H.hut[0]-1,H.hut[1]+3,1,1,{id:'vp_nets'},false); }
     if(st>=2){ pc(H.walk); if(H.boathouse){ P('boathouse',H.boathouse[0],H.boathouse[1],4,3,{},true); P('vdress',H.boathouse[0]+4,H.boathouse[1]+2,1,1,{id:'hb_cargo'},true); } }
     if(st>=3){ if(H.stilt){ pc(H.stiltWalk); P('stilthouse',H.stilt[0],H.stilt[1],4,3,{roof:'#3f6a3a'},true); plan.landmarks.push({x:H.stilt[0],y:H.stilt[1],w:4,h:3,text:'The Lake House — built on stilts over Mirror Lake. Fishers swear the lake glows beneath it on quiet nights.'}); }
-      if(H.pier2){ pc(H.pier2.cells); VR_EXTRA.pier2={c:H.pier2.cells.map(function(c){ return [c[0],c[1]]; }),d:H.pier2.dir,s:H.pier2.s}; } }
+      if(H.pier2)pc(H.pier2.cells); }
     if(st>=4)H.quay.forEach(function(c){ setK(c[0],c[1],'vquay'); });
     // round 144 (Kris: "the notch needs to not be covered by anything. currently i can't see it"): the lighthouse no longer stands on the pier's end — it
     // stands in the water beside the pier, a third of the way out; no lantern, boat or board-side prop within three boards of the end
@@ -271,26 +257,16 @@ function villagePlan(stage,ok,water){
     if(st>=5&&H.pier3)pc(H.pier3.cells);
     var piers=[H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).concat(st>=5&&H.pier3?[H.pier3]:[]), fleet=[];
     var A0=H.pier1&&H.pier1.end?{x:Math.round((H.anchor.x+H.pier1.end[0])/2),y:Math.round((H.anchor.y+H.pier1.end[1])/2)}:H.anchor, tk={}; plan.walk.forEach(function(c){ tk[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)tk[(r[0]+i)+','+(r[1]+j)]=1; });      /* its own reservations (the old boat spots above are not used when ships fit) */
-    /* round 164 (Kris: "the actual docks need to grow, not just added ships. the ships should only be docked where there is space on the dock. also make sure we
-       still have a place for the notch … at the end of the dock"): finger jetties grow off the long pier stage by stage (2 at stage 3, 4 at stage 4, 6 at
-       stage 5), each four boards out into the lake, never within six tiles of the pier's end (the notch stays clear); every ship lies alongside a jetty or
-       the pier itself, and a ship that has no berth is not there (no more anchoring out in the lake). */
-    var fingers=[], tkc=function(x,y){ return tk[x+','+y]; };
-    if(st>=3&&H.pier1&&H.pier1.dir){ var dvp=H.pier1.dir, nvp=[-dvp[1],dvp[0]], pcs=H.pier1.cells, want=[0,0,2,4,6][s];
-      for(var fi=3;fi<pcs.length&&fingers.length<want;fi+=2){ var fcB=pcs[fi]; if(H.pier1.end&&Math.hypot(fcB[0]-H.pier1.end[0],fcB[1]-H.pier1.end[1])<5)continue;
-        [nvp,[-nvp[0],-nvp[1]]].some(function(n){ if(fingers.some(function(f){ return f.n[0]===n[0]&&f.n[1]===n[1]&&Math.hypot(f.base[0]-fcB[0],f.base[1]-fcB[1])<4.2; }))return false; var fc=[], prev=fcB, ok=true; for(var k=1;k<=4&&ok;k++){ var x=Math.round(fcB[0]+n[0]*(k+0.6)), y=Math.round(fcB[1]+n[1]*(k+0.6)); if(!WA(x,y)||tkc(x,y)){ ok=false; break; }
-            if(Math.abs(x-prev[0])===1&&Math.abs(y-prev[1])===1){ if(!WA(x,prev[1]))ok=false; else fc.push([x,prev[1]]); } fc.push([x,y]); prev=[x,y]; }
-          if(!ok||fc.length<4)return false; fingers.push({cells:fc,n:n,base:fcB}); fc.forEach(function(q){ tk[q[0]+','+q[1]]=1; }); return true; }); } }
-    fingers.forEach(function(f){ pc(f.cells); }); VR_EXTRA.fingerSet=fingers.map(function(f){ return {c:f.cells.map(function(q){ return [q[0],q[1]]; }),n:f.n}; });
-    var boxOk=function(x,y,bw,bh){ for(var j=-bh+2;j<=0;j++)for(var i2=0;i2<bw;i2++){ if(!WA(x+i2,y+j)||tkc(x+i2,y+j))return false; } return true; };
-    var take=function(x,y,bw,bh){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; };
-    FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false;
-      // a berth beside a finger jetty: the ship lies along the jetty, on either side of it
-      fingers.forEach(function(f){ if(done)return; var mid=f.cells[Math.floor(f.cells.length/2)], dv=H.pier1.dir; [1,-1].forEach(function(sd){ if(done)return; for(var g=2;g<=3&&!done;g++){ var x=Math.round(mid[0]+dv[0]*g*sd)-Math.floor(bw/2), y=Math.round(mid[1]+dv[1]*g*sd)+1; if(boxOk(x,y,bw,bh)){ take(x,y,bw,bh); fleet.push([x,y,bw,F[0]]); done=true; } } }); });
-      // or alongside the pier itself (two to four tiles off its side)
+    FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false, tried=0;
       piers.forEach(function(pr){ if(done||!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(done||i<2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return;
-        [2,3,4].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]); if(boxOk(x,y,bw,bh)){ take(x,y,bw,bh); fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); }); });
-    VR_EXTRA._fleet=fleet.length; VR_EXTRA._fingers=fingers.length;
+        [2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]);
+          tried++; var ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
+          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); });
+      // no room by the piers: moored out in the lake, the nearest open water to the harbour (round 163)
+      if(!done){ var cand=[]; for(var yy=A0.y-20;yy<=A0.y+20;yy++)for(var xx=A0.x-20;xx<=A0.x+20;xx++)cand.push([xx,yy,Math.hypot(xx-A0.x,yy-A0.y)]); cand.sort(function(a,b){ return a[2]-b[2]; });
+        cand.some(function(q){ if(q[2]<5)return false; var x=q[0], y=q[1], ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }
+          if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); return true; } return false; }); } });
+    VR_EXTRA._fleet=fleet.length;
     fleet.forEach(function(b){ P('boat163',b[0],b[1],b[2],1,{id:b[3]},false); });
     if(!fleet.length)boatSpots.slice(0,[1,2,3,4,6][s]).forEach(function(b,i){ P('boatv',b[0],b[1],3,1,{any:true,sail:st>=3&&i%2===0},false); });      /* the old boats where no ship fits */
     // the shipwright's slipway, the sail loft, the crane, mooring posts and the festival flags
@@ -345,6 +321,7 @@ var VR_KINDS={
   /* round 172 (Kris ✓ r164 v_roads): the roads by stage — dirt → gravel → cobbles → dressed setts → grand paving (the painted r164 textures) */
   vrd_dirt:WK('vrd_dirt','#9a8660','#aa9670',{sc:0.3,deco:WDECO.dots(['#8a7650','#b8a888'],0.3)}), vrd_gravel:WK('vrd_gravel','#a49c88','#b6ae9a',{sc:0.2,flat:true}),
   vrd_cobble:WK('vrd_cobble','#9a9486','#aea898',{flat:true,nowarp:true}), vrd_setts:WK('vrd_setts','#a09a8c','#b4ae9e',{flat:true,nowarp:true}),
+
   vstreet:WK('vstreet','#9a9486','#b0aa9a',{pattern:'flag',grout:'#5a564e',flat:true,rim:'#7a766c',rimW:1,nowarp:true}),   // harbour stones
   vlane:WK('vlane','#9a8660','#aa9670',{sc:0.3,deco:WDECO.dots(['#8a7650','#b8a888'],0.3)}),
   vgreen:WK('vgreen','#78a058','#90b468',{sc:0.15,deco:WDECO.grass('rgba(60,100,40,.5)',0.4)}),
@@ -360,7 +337,6 @@ var VR_KINDS={
 // round 52 (Kris: "there is a land bridge on the map that blocks off access to the lake. it also has a phalic look. Lets open up the harbor
 // entrance to the lake a bit more, and this is where the bifrost bridge will go through to asgard"): the harbour is now a wide cove that
 // opens into Mirror Lake — a funnel from the harbour pool widening to the lake (was a pool on a narrow channel)
-function VR_ROADK(k,st){ var TF=(typeof VR_EXTRA!=='undefined'&&VR_EXTRA.town)||{}; st=Math.max(st,(k==='vstreet'?TF.axes:TF.lanes)||0);  var M={vstreet:['vrd_dirt','vrd_gravel','vrd_cobble','vrd_setts','vstreet'],vlane:['vlane','vrd_gravel','vrd_gravel','vrd_setts','vrd_setts'],vlane_o:['vrd_gravel','vrd_gravel','vrd_gravel','vrd_gravel','vrd_setts']}; return (M[k]&&M[k][Math.max(1,Math.min(5,st))-1])||k; }
 function VR_BAY(dx,dy){ if(Math.hypot(dx+23,dy-23)<13.5)return true; var ax=-23, ay=23, bx=-44, by=62, t0=((dx-ax)*(bx-ax)+(dy-ay)*(by-ay))/((bx-ax)*(bx-ax)+(by-ay)*(by-ay)), t=Math.max(0,Math.min(1,t0));
   if(t0>1.15)return false; return Math.hypot(dx-(ax+(bx-ax)*t),dy-(ay+(by-ay)*t))<13.5+9*t; }
 // Lab preview: the same plan on an 80×80 sample
@@ -405,3 +381,4 @@ WPROP.lighthouse=function(c,ctx,x,y,w,h,o){ addSprite(c.m,x+w/2,y+h,70,230,funct
   g.fillStyle='#3a3a42'; g.fillRect(cx-15,base-156,30,6); g.fillStyle='#ffe08a'; g.fillRect(cx-9,base-178,18,22); g.fillStyle='#3a3a42'; g.beginPath(); g.moveTo(cx-13,base-178); g.lineTo(cx,base-196); g.lineTo(cx+13,base-178); g.fill();
   drawRune(g,cx,base-100,8,'#6fe3f5',4); });
   addLight(c.m,x+w/2,y+h-190,160,'#ffe8a0',0.5,{pulse:0.35,period:2600}); addLight(c.m,x+w/2,y+h-100,40,'#6fe3f5',0.3,{react:true,rune:true}); };
+function VR_ROADK(k,st){ var TF=(typeof VR_EXTRA!=='undefined'&&VR_EXTRA.town)||{}; st=Math.max(st,(k==='vstreet'?TF.axes:TF.lanes)||0);  var M={vstreet:['vrd_dirt','vrd_gravel','vrd_cobble','vrd_setts','vstreet'],vlane:['vlane','vrd_gravel','vrd_gravel','vrd_setts','vrd_setts'],vlane_o:['vrd_gravel','vrd_gravel','vrd_gravel','vrd_gravel','vrd_setts']}; return (M[k]&&M[k][Math.max(1,Math.min(5,st))-1])||k; }

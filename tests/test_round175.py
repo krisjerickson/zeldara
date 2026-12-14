@@ -32,6 +32,21 @@ with game(new=None, painted=False, w=1280, h=720) as g:
     t = g.js("(()=>{ var s=game.scene.getScene('Title'); return {btns:s&&s._opts&&s._opts.btns, saves:ZSave.players().length}; })()")
     check('the title shows both buttons with no save (%s)' % t, t and t['btns'] == ['NEW PLAYER', 'RETURNING PLAYER'] and t['saves'] == 0, t)
 
+with game(painted=False, w=1280, h=720) as g:
+    g.wait(7000)
+    r = g.js("""(()=>{ var o={}; o.rmax=VILLAGE_RMAX; o.f175=!!VR.f175; var P=villagePlan(5); o.lm=VR_EXTRA._lm165; o.yard=(VR_EXTRA.yard||[]).length; o.yardSpots=(P.props||[]).length;
+      var k={keyCode:9,isDown:true,_justDown:true}; o.stale=Phaser.Input.Keyboard.JustDown(k);
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Tab',bubbles:true})); var k2={keyCode:9,isDown:true,_justDown:true}; o.fresh=Phaser.Input.Keyboard.JustDown(k2);
+      var ws=game.scene.getScene('World'); ws.player.cont.setVisible(false); o.ride=!!ws._p173ride; return o; })()""")
+    check('the town is the round-163 layout again (radius 48), with the Relic Hall and the clock tower kept (%s)' % r.get('lm'), r['rmax'] == 48 and r['f175'] and r['lm'] and r['lm'].get('relic') and r['lm'].get('clock'), r)
+    check('a stale Tab press no longer walks you into a site; a fresh one does', r['stale'] is False and r['fresh'] is True, r)
+    g.wait(2600)
+    v = g.js("game.scene.getScene('World').player.cont.visible")
+    check('a hidden hero (outside a lift ride) is shown again within 2 s', v is True, v)
+    print('errs', g.errs[:3])
+s1 = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8').read(); s2 = open(os.path.join(R, 'src', 'js', '21t-lessons.js'), encoding='utf-8').read()
+check('Oswin tells you about Tumbler Pia in his first talk; her lessons are in her own voice', 'Tumbler Pia keeps her meadow' in s1 and "L[0]==='roll'" in s2)
+
 src = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8').read()
 check('a new game\'s first talk with Oswin has the sigil-stone line', 'your true quests begin' in src and 'sigil stone opens it' in src)
 L = [l.strip() for l in open(os.path.join(R, 'sprites', 'requests', 'crypt175.txt')) if l.strip() and not l.startswith('#')]

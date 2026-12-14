@@ -41,6 +41,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
       'One: the village shop has an iron sword for forty gold. Buy it — then go next door to Brask at the armory. He will show you how a blade is really swung, and how a shield turns a blow.',
       'Two: '+cn+' — its guards took my purse, fifty gold, and something else besides. Beat every guard, then Tab at the chest. Keep the gold. Take whatever else is in there to Iva the jeweler.',
       'Three: Old Nell at the pier lost her net to the lake\'s far shore. Two skeletons stand over it. Bring it back to her — she pays, and she has friends.',
+      'And before you go far: Tumbler Pia keeps her meadow just up the north road. Learn her roll — a quick tumble out of harm\'s way. Out there it will save your skin more often than any sword.',      /* round 175e (Kris: "master oswin should just tell you about tumbler pia during his first dialogues with you in the quest hall") */
       'When you feel at home with your blade and your kit, your true quests begin. Each realm\'s Tower is sealed, and only that realm\'s sigil stone opens it. No one will hand you one: the stone lies broken in four, and each quarter is won by the realm\'s other challenges. Find them, and the Tower is yours.',      /* round 175: round 174's line (21u ZOSW.talk) never reached a NEW game — this first talk replaces that one */
       'It is all in your journal. And before anything — Elder Runa wants you at the Runestone on the Green.'];
     ZF170.says(ZOSW.NAME,L,{id:ZOSW.ID,icon:'📜'},function(){ S.goalDue=1; ZOSW.journal(ws); }); },
@@ -98,7 +99,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
   moments:function(ws){ var ps=ws.playerState, S=ZF170.st(ps), V=ZF170.inVillage(ws), O=ZF170.twinName(ps);
     if(S.hallGo===1&&!(typeof _anyModalOpen==='function'&&_anyModalOpen()))ZF170.hallWalk(ws);
     // Pia, as you leave for the first time after the errands began
-    if(!S.pia&&(S.twin>=2||!S.n)&&ps.walk==='done'&&!ps.canRoll&&!(ps.rollQ>0)&&typeof ZROLL!=='undefined'&&ZROLL.npc){ var far=Math.hypot(ws.player.x/TILE-CENTER_X,ws.player.y/TILE-CENTER_Y);
+    if(!S.pia&&(S.err||S.twin>=2||!S.n)&&ps.walk==='done'&&!ps.canRoll&&!(ps.rollQ>0)&&typeof ZROLL!=='undefined'&&ZROLL.npc){ var far=Math.hypot(ws.player.x/TILE-CENTER_X,ws.player.y/TILE-CENTER_Y);
       if(far>ZF170.VILLAGE_R-4&&Math.hypot(ws.player.x-ZROLL.npc.x,ws.player.y-ZROLL.npc.y)<TILE*30){ S.pia=1; S.piaT=Date.now();
         if(ws._floatText)ws._floatText(ZROLL.npc.x,ZROLL.npc.y-60,'👋','#ffd8a0');
         ZF170.say('Tumbler Pia','Hoi! You — the one with the new sword! Off on your first adventure? Come here first — I can teach you something that keeps you alive out there. My meadow, just up the road!',{id:ZROLL.NPC}); } }

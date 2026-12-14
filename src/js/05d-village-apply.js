@@ -4,7 +4,7 @@
 // ║ landmarks and ley lines. Re-run whenever a craftsman is freed; the
 // ║ enterable buildings keep their tiles (doors) at every stage.
 // ═══════════════════════════════════════════════════════════════════════
-var VILLAGE_RMAX=57;      /* round 172: the town at size B */
+var VILLAGE_RMAX=48;      /* round 175e: the town back to its round-163 size (it was 57, size B, rounds 172–174) */
 function villageStageOf(ps){ return Math.min(5,1+((ps&&ps.rescued)||[]).length); }
 function villageApply(wd,stage){
   _wkInit();
