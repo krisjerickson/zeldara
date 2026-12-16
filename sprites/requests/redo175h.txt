@@ -1,0 +1,3 @@
+# Round 175h — Kris on the Lab's Cuts tab: one baby in the basket had white hair (auburn), and the Glasswrights' Tale frame 5 (Sólveig as in frame 4, Zoldor as he looks). Run: .\tools\sprites\redo.ps1 -List redo175h
+sc_pn_saga_basket
+sc_pn_gt173_5

@@ -1,4 +1,5 @@
 # Round 174 — Kris's notes on the round-173 pictures. Run: .\tools\sprites\paint.ps1 -List r174
+# round 175g: the three whole-harbor-per-stage sheets (sc_hb174_a-c) moved to hb174.txt — Kris now wants ONE long pier painting with side jetties (r175g); paint them only if he asks
 sc_sg174_stones_1
 sc_sg174_stones_2
 sc_sg174_stones_3
@@ -16,7 +17,4 @@ sc_vt174_gravel_3
 sc_vt174_setts_1
 sc_vt174_setts_2
 sc_vt174_setts_3
-sc_hb174_a
-sc_hb174_b
-sc_hb174_c
 sc_vh174_large

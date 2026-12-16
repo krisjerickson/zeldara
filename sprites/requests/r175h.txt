@@ -1,0 +1,4 @@
+# round 175h: Hallvard's projects as painted pieces (12 pictures in 3 sheets). Run: .\tools\sprites\paint.ps1 -List r175h
+sc_sl175_1
+sc_sl175_2
+sc_sl175_3

@@ -30,7 +30,7 @@ var VILLAGE_CORE=[   // the enterable buildings (fixed; doors at the bottom cent
 // the buildings"): the last two stages get fewer houses, carts and gardens (44 → 38 buildings), so every door keeps open ground to a street
 var VR_EXTRA={ glimmer:false, glimmerAt:null, miraAt:null, pierEnd:null, pierDir:null, r162:true };      /* r162: Kris "laterns and village lighting seems to be places randomly" — the plan's door lanterns give way to the district lanterns */      // round 52: what the village plan adds beyond its stage
 var VR={ R:[20,24,28,31,33], disk:[24,28,32,37,37], total:[13,20,28,34,38], houses:[2,9,17,23,27], carts:[1,3,4,5,5], gardens:[2,3,4,5,6],
-  mills:[0,1,2,2,3], f175:{mills0:false,roads:false,slates:true}      /* round 175f: Hallvard's projects show again (they are paid for in gold — a project that changes nothing was the bug) */, trees:[10,14,18,22,26], wallR:35 };
+  mills:[0,1,2,2,3], f175:{mills0:true,roads:true,slates:true,yardWall:true,squares:true}      /* round 175f: Hallvard's projects show again (they are paid for in gold — a project that changes nothing was the bug); round 175g (Kris ✓ Lab Town): the windmill from the start, the roads by stage, the west wall round the Masters' Yard */, trees:[10,14,18,22,26], wallR:35 };
 // looks for the enterable buildings (borrowed from all four styles)
 var VR_CORE_LOOK={ tavern:{style:'timber',roof:'#a8452e',roofPat:'tile',sign:'#c84a3a'}, shop:{style:'timber',roof:'#3d5f9a',roofPat:'tile',awning:'#3a7ac8',sign:'#3a7ac8'},
   house:{style:'round',roof:'#b8964a'}, forge:{style:'stone',roof:'#4a5060',roofPat:'slate',sign:'#6a6a70',smoke:true},
@@ -123,12 +123,20 @@ function villagePlan(stage,ok,water){
   street.forEach(function(v){ occ[id(v.x,v.y)]=Math.max(occ[id(v.x,v.y)],1); });
   // plazas with fountains (the harbour town's water fountain)
   var plazas=[{x:8,y:-7,w:6,h:4,from:2,fx:10,fy:-6},{x:-15,y:-4,w:6,h:4,from:4,fx:-14,fy:-4}];
+  /* round 175g (Kris, Lab Town 8: "the old town's market now [has] the best fountain position, but let's make it a taller square. the monuments is cool,
+     too, but let's find another place to create a separate square for it"; his pick: by the Hall of Deeds): the market square runs from the shop's door
+     to the stables' corner with the fountain in its middle; the monuments get the Heroes' Square in front of the Hall of Deeds (stage 3 on). The second
+     plaza (by the library, stage 4) lay under the library's walls — it goes. */
+  if(VR.f175.squares)plazas=[{x:8,y:-8,w:6,h:7,from:2,fx:10,fy:-6},{x:-30,y:2,w:8,h:5,from:3,fx:-27,fy:3,mon:true}];
   plazas.forEach(function(p){ mark(p.x,p.y,p.w,p.h,1,2); });
   // town wall: an octagon with turrets at the corners and 4 gates
   var W8=[]; for(var v=0;v<8;v++){ var a8=(22.5+v*45)*Math.PI/180; W8.push([Math.round(Math.cos(a8)*VR.wallR),Math.round(Math.sin(a8)*VR.wallR)]); }
-  var wallCells=[]; for(var e=0;e<8;e++){ var A=W8[e], B=W8[(e+1)%8], n2=Math.max(Math.abs(B[0]-A[0]),Math.abs(B[1]-A[1]));
+  /* round 175g (Kris: "extend the wall so the master's yard is inside of it"; his pick: bulge the west wall): the west side swings out round the yard */
+  var WP=VR.f175.yardWall?W8.slice(0,4).concat([[-40,21],[-47,8],[-47,-6],[-40,-20]],W8.slice(4)):W8, NW=WP.length;
+  var inWall=function(px,py){ var c=false; for(var i=0,j=NW-1;i<NW;j=i++){ var xi=WP[i][0], yi=WP[i][1], xj=WP[j][0], yj=WP[j][1]; if(((yi>py)!==(yj>py))&&(px<(xj-xi)*(py-yi)/(yj-yi)+xi))c=!c; } return c; };
+  var wallCells=[]; for(var e=0;e<NW;e++){ var A=WP[e], B=WP[(e+1)%NW], n2=Math.max(Math.abs(B[0]-A[0]),Math.abs(B[1]-A[1]));
     for(var i2=0;i2<=n2;i2++){ var cx=Math.round(A[0]+(B[0]-A[0])*i2/n2), cy=Math.round(A[1]+(B[1]-A[1])*i2/n2); var gate=(Math.abs(cx)<=3&&Math.abs(cy)>20)||(Math.abs(cy-1.5)<=3&&Math.abs(cx)>20)||WA(cx,cy)||WA(cx,cy+1); wallCells.push({x:cx,y:cy,e:e,gate:gate}); occ[id(cx,cy)]=2; if(inb(cx,cy+1))occ[id(cx,cy+1)]=Math.max(occ[id(cx,cy+1)],1); } }
-  W8.forEach(function(q){ mark(q[0]-1,q[1]-1,3,3,1,2); });
+  WP.forEach(function(q){ mark(q[0]-1,q[1]-1,3,3,1,2); });
   // fixed spots: windmills and the craftsmen's buildings
   var spots={ mill:[[24,-19],[-29,-7],[19,24]], bram:[19,17], mira:[18,-24], dunn:[-27,-11], vela:[-17,-25] };
   var claim=function(p,w,h){ for(var r=0;r<6;r++)for(var dy=-r;dy<=r;dy++)for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; var x=p[0]+dx, y=p[1]+dy; if(free(x,y,w,h)&&Math.hypot(x+w/2,y+h/2)<33.5){ mark(x,y,w,h,1,2); return [x,y]; } } return null; };
@@ -138,7 +146,7 @@ function villagePlan(stage,ok,water){
   special.glimmer=null; (function(){ var best=null, bd=1e9; for(var y=-30;y<=26;y++)for(var x=-32;x<=26;x++){ var d=Math.hypot(x+3.5,y+3); if(d>=bd||d>29||!free(x,y,7,6))continue; best=[x,y]; bd=d; } if(best){ mark(best[0],best[1],7,6,1,2); special.glimmer=best; } })();      // 7×4 hall + two rows kept clear before its door
   /* round 172, kept in round 175e: the Masters' Yard — just outside the old wall, west, twelve practice rings kept from the start; one stands for each castle
      master you have freed (VR_EXTRA.masters) */
-  special.yard=[]; (function(){ var T=[]; for(var y=-26;y<=28;y++)for(var x=-48;x<=-34;x++){ var cxr=x+1.5, cyr=y+1.5, d=Math.hypot(cxr,cyr); if(d<38||d>45.5||Math.abs(cyr-2)<3)continue; if(Math.abs(Math.atan2(cyr,-cxr))>0.8)continue; T.push([x,y,Math.hypot(cxr+41,cyr-2)]); }
+  special.yard=[]; (function(){ var T=[]; for(var y=-26;y<=28;y++)for(var x=-48;x<=-34;x++){ var cxr=x+1.5, cyr=y+1.5, d=Math.hypot(cxr,cyr); if(d<(VR.f175.yardWall?36:38)||d>45.5||Math.abs(cyr-2)<3)continue; if(Math.abs(Math.atan2(cyr,-cxr))>0.8)continue; if(VR.f175.yardWall&&!(inWall(x-1,y-1)&&inWall(x+4,y-1)&&inWall(x-1,y+4)&&inWall(x+4,y+4)))continue;      /* round 175g: inside the bulge, a tile clear of the wall */ T.push([x,y,Math.hypot(cxr+41,cyr-2)]); }
     T.sort(function(a,b){ return a[2]-b[2]; }); T.forEach(function(t){ if(special.yard.length<12&&free(t[0],t[1],3,3)){ mark(t[0],t[1],3,3,1,2); special.yard.push([t[0],t[1]]); } }); })();
   // ── house lots: near a street, inner lots first (the same order at every stage) ──
   var near=function(x,y){ for(var dy=0;dy<=3;dy++)for(var dx=-2;dx<=2;dx++){ if(street.has((x+dx)+','+(y+dy)))return true; } return false; };
@@ -161,7 +169,11 @@ function villagePlan(stage,ok,water){
   street.forEach(function(v){ if(v.from<=st&&Math.hypot(v.x+0.5,v.y+0.5)<=VR.disk[s]-0.5)setK(v.x,v.y,RK175(v.k)); });
   for(var gy2=-10;gy2<=10;gy2++)for(var gx2=-10;gx2<=10;gx2++){ var dg=Math.hypot(gx2+0.5,gy2+0.5); if(dg<=9.6)setK(gx2,gy2,dg>8.6&&st>=2?'vpave':'vgreen'); }
   VILLAGE_CORE.forEach(function(b){ for(var j=0;j<b.h;j++)for(var i=0;i<b.w;i++)setK(b.dx+i,b.dy+j,'vgrass'); for(var i2=0;i2<b.w;i2++)setK(b.dx+i2,b.dy+b.h,'vpave'); });
-  plazas.forEach(function(p){ if(p.from>st)return; for(var j=0;j<p.h;j++)for(var i=0;i<p.w;i++)setK(p.x+i,p.y+j,'vplaza'); P('fountain',p.fx,p.fy,3,3,{rune:'#6fe3f5'},true);
+  plazas.forEach(function(p){ if(p.from>st)return; for(var j=0;j<p.h;j++)for(var i=0;i<p.w;i++)setK(p.x+i,p.y+j,'vplaza');
+    if(p.mon){ var TFm=VR.f175.slates?(VR_EXTRA.town||{}):{}; P('statue',p.fx+1,p.fy+1,1,1,{},true); if(TFm.statues){ P('statue',p.x+1,p.fy+1,1,1,{},true); P('statue',p.x+p.w-2,p.fy+1,1,1,{},true); }
+      P('vdress',p.fx-1,p.fy+3,1,1,{id:'vp_bench'},false); P('vdress',p.fx+3,p.fy+3,1,1,{id:'vp_bench'},false); P('vdress',p.x,p.y+p.h-1,1,1,{id:'vp_signpost'},false);
+      plan.landmarks.push({x:p.x,y:p.y,w:p.w,h:p.h,text:'The Heroes\' Square — before the Hall of Deeds, where the village raises a stone to every hero it remembers.'}); return; }
+    P('fountain',p.fx,p.fy,3,3,{rune:'#6fe3f5'},true);
     // painted dressing (round 31): shown only when its picture is there; nothing blocks the way
     if(p.fx-2>=p.x)P('vdress',p.fx-2,p.fy+1,1,1,{id:'vp_bench'},false); if(p.fx+4<p.x+p.w)P('vdress',p.fx+4,p.fy+1,1,1,{id:'vp_bench'},false); P('vdress',p.x,p.y+p.h-1,1,1,{id:'vp_signpost'},false); P('vdress',p.x+p.w-1,p.y,1,1,{id:'vp_notice'},false); });
   // the runestone green: rune circle, standing stones, well; ley lines grow with the village
@@ -194,7 +206,7 @@ function villagePlan(stage,ok,water){
   var nmY=Math.min(special.yard.length,(VR_EXTRA.masters||0)); special.yard.slice(0,nmY).forEach(function(q){ P('runecircle',q[0],q[1],3,3,{col:'#e8c060',n:6,solid:false}); P('stone',q[0]+1,q[1]+1,1,1,{rune:'#ffd27a',tall:34},true); });
   if(nmY){ var yq=special.yard[0]; plan.landmarks.push({x:yq[0]-2,y:yq[1]-2,w:8,h:8,text:'The Masters\' Yard — each castle master you freed keeps a practice ring here ('+nmY+' of 12).'}); } VR_EXTRA.yard=special.yard.slice(0,nmY);
   // Hallvard's projects in the streets (round 172) — only when picked again (VR.f175.slates); placed for this layout
-  if(TF.cross)P('statue',11,-9,1,1,{},true); if(TF.statues){ P('statue',-13,-6,1,1,{},true); P('statue',4,12,1,1,{},true); }
+  if(TF.cross)P('statue',VR.f175.squares?13:11,VR.f175.squares?-3:-9,1,1,{},true);      /* round 175g: the market cross at the foot of the taller square */ if(TF.statues&&!VR.f175.squares){ P('statue',-13,-6,1,1,{},true); P('statue',4,12,1,1,{},true); }      /* round 175g: they stand on the Heroes' Square */
   if(TF.posts)[12,18,24,30].forEach(function(xq){ P('lamppost',xq,0,1,1,{},false); });
   // the craftsmen's buildings
   if(st>=2&&special.bram){ var b2=special.bram; P('vbuild',b2[0],b2[1],5,3,{style:'wood',roof:'#8a6440',roofPat:'shingle',sign:'#c89040',doorX:2,nl:1,pid:'vb_builders_yard'},true); P('pebbles',b2[0]+5,b2[1]+1,2,2,{},false);
@@ -217,11 +229,11 @@ function villagePlan(stage,ok,water){
   if(st>=3){ var gatesOnly=st===3;
     var GAP=function(c){ return !!(typeof VR_EXTRA!=='undefined'&&VR_EXTRA.roadGaps&&VR_EXTRA.roadGaps[c.x+','+c.y]); };      // round 72g: openings where the hamlets' roads leave the village (10zh)
     wallCells.forEach(function(c){ if(c.gate||GAP(c)||WA(c.x,c.y))return; if(gatesOnly&&!(Math.abs(c.x)<=7&&Math.abs(c.y)>20))return; plan.solid.push([c.x,c.y]); });
-    var gt=[[-5,-33],[4,-33],[-5,31],[4,31]], towers=gatesOnly?gt:W8.map(function(q){return [q[0]-1,q[1]-1];}).concat(gt,[[-33,-3],[-33,5],[31,-3],[31,5]]);
+    var gt=[[-5,-33],[4,-33],[-5,31],[4,31]], towers=gatesOnly?gt:WP.map(function(q){return [q[0]-1,q[1]-1];}).concat(gt,VR.f175.yardWall?[[-48,-3],[-48,5],[31,-3],[31,5]]:[[-33,-3],[-33,5],[31,-3],[31,5]]);
     // round 47 (Kris: "there are wall images that overlap the turrets, but the turrets shouldn't be overlapped with these"): no wall picture
     // inside a turret's footprint (a run of wall is split there), and the wall pieces next to a turret are drawn behind it
     var byTower=function(c){ return towers.some(function(q){ return c.x>=q[0]&&c.x<=q[0]+1&&c.y>=q[1]&&c.y<=q[1]+1; }); }, nearTower=function(c){ return towers.some(function(q){ return c.x>=q[0]-2&&c.x<=q[0]+3&&c.y>=q[1]-2&&c.y<=q[1]+3; }); };
-    for(var e2=0;e2<8;e2++){ var cells=wallCells.filter(function(c){ return c.e===e2&&!c.gate&&!GAP(c)&&(!gatesOnly||(Math.abs(c.x)<=7&&Math.abs(c.y)>20)); }), runs=[], cur=[];
+    for(var e2=0;e2<NW;e2++){ var cells=wallCells.filter(function(c){ return c.e===e2&&!c.gate&&!GAP(c)&&(!gatesOnly||(Math.abs(c.x)<=7&&Math.abs(c.y)>20)); }), runs=[], cur=[];
       cells.forEach(function(c,ci){ var prev=ci?cells[ci-1]:null; if(byTower(c)){ if(cur.length)runs.push(cur); cur=[]; return; } if(prev&&Math.max(Math.abs(prev.x-c.x),Math.abs(prev.y-c.y))>1&&cur.length){ runs.push(cur); cur=[]; } cur.push(c); }); if(cur.length)runs.push(cur);
       runs.forEach(function(run){ for(var i3=0;i3<run.length;i3+=4){ var seg=run.slice(i3,i3+4), xs=seg.map(function(q){return q.x;}), ys=seg.map(function(q){return q.y;}), x0=Math.min.apply(null,xs), y0=Math.min.apply(null,ys);
         P('vwall',x0,y0,Math.max.apply(null,xs)-x0+1,Math.max.apply(null,ys)-y0+1,{pts:seg.map(function(q){return [q.x-x0,q.y-y0];}),low:seg.some(nearTower)?1:0},false); } }); }
@@ -243,7 +255,7 @@ function villagePlan(stage,ok,water){
     // round 144 (Kris: "the notch needs to not be covered by anything. currently i can't see it"): the lighthouse no longer stands on the pier's end — it
     // stands in the water beside the pier, a third of the way out; no lantern, boat or board-side prop within three boards of the end
     if(st>=5&&H.pier1.end){ var e=H.pier1.end, dvl=H.pier1.dir, lk=Math.max(2,Math.round(p1.length*0.18)), lc=null; for(var lj=lk;lj<p1.length-4&&!lc;lj++){ var b0=p1[lj]; [[-dvl[1],dvl[0]],[dvl[1],-dvl[0]]].forEach(function(o){ if(lc)return; [3,4].forEach(function(m){ if(lc)return; var x=Math.round(b0[0]+o[0]*m), y=Math.round(b0[1]+o[1]*m); if(WA(x,y)&&WA(x,y+1)&&WA(x,y-1)&&!plan.walk.some(function(c){ return Math.abs(c[0]-x)<=1&&Math.abs(c[1]-y)<=1; })&&![H.boathouse,H.stilt].some(function(r){ return r&&x>=r[0]-1&&x<=r[0]+4&&y>=r[1]-1&&y<=r[1]+3; }))lc=[x,y]; }); }); }
-      if(lc)P('lighthouse',lc[0],lc[1],1,1,{},true); for(var li=2;li<p1.length;li+=4){ if(Math.hypot(p1[li][0]-e[0],p1[li][1]-e[1])<3.5)continue; P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); } }
+      if(lc&&!(VR.f175.slates&&!(VR_EXTRA.town||{}).light))P('lighthouse',lc[0],lc[1],1,1,{},true);      /* round 175h: Hallvard's bloom project — it stands once funded */ for(var li=2;li<p1.length;li+=4){ if(Math.hypot(p1[li][0]-e[0],p1[li][1]-e[1])<3.5)continue; P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); } }
     // boats moored beside the piers
     var boatSpots=[], taken={}; plan.walk.forEach(function(c){ taken[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)taken[(r[0]+i)+','+(r[1]+j)]=1; });
     [H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).forEach(function(pr){ if(!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(i%3!==2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return; var put=false; [2,3,4].forEach(function(k){ if(put)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(put)return; var x=Math.round(c[0]+o[0])-1, y=Math.round(c[1]+o[1]);

@@ -176,3 +176,73 @@ Questions A1–A3 (Build tab):
 - A3: paint the 14 slate projects that still change nothing visible, or trim the slates?
 
 `tests/test_round175.py` has five new checks for these fixes.
+
+## Round 175g: Kris's Lab picks built — Proposal B, the town picks, G1
+
+Kris left his Lab notes on Dec 16. Three questions were asked, and he picked:
+- the shepherd pays for the sword;
+- the west wall bulges out round the Masters' Yard;
+- the monuments go in their own square by the Hall of Deeds.
+
+**The first ten minutes, as Proposal B** (`27zzzz8-r175g.js`, ZB175):
+- **The wolf:** after the third swing, Oswin leads you to the sheep pen. He walks ahead, waits for you, and stands by for the fight. The shepherd then pays 40 g.
+- **Oswin's first talk:** "Before you set foot past the wall, ready your kit". Three teachers in the village, in any order:
+  - the iron sword, then Brask;
+  - Pia's pins and the roll;
+  - your twin at the library, then the Hall of Deeds.
+
+  Elder Runa comes first. She is the first journal row, the gold arrow's first target, and a ᛟ pin on the map.
+- **Back to Oswin:** "You are ready" calls you back. His second talk gives the purse camp and Nell's net, the sigil-stone line, and the goal card.
+- **The journal:** "Ready in the village" (5 rows), then "Beyond the wall" (2 rows).
+- **Play-tested:** about 13 minutes straight through (an estimate), with every tool learned before the first camp.
+- **P1:** Oswin's camp (c1_osw, the Overturned Merchant Cart) is placed 46 tiles out on the east road. It was 144, and it has no Alpha.
+- **P2:** the realm's open sigil quarters are taken nearest first, measured from the village, with the boss dungeon last.
+- **P3:** Pia stands at a fixed spot, (3, −29).
+- **P4:** her meadow is asked as paintings.
+
+**The town** (`07l` VR.f175, `27zzzz9-town175g.js` ZT175G, `27zzze-r162.js`):
+- the windmill from stage 1, and the roads by stage;
+- the west wall bulges to 47 tiles round the Masters' Yard, with a gate and towers (ZR175F keeps monsters out);
+- the market square is taller (6 × 7), with the fountain in its middle;
+- the Heroes' Square stands before the Hall of Deeds (stage 3 on), with the bloom slate's statues;
+- quarter names show in the region name (the Green, the Old Heart, the Market, the Craft Yards, the Homes, the Harbor, the Heroes' Square, the Masters' Yard);
+- labels on every place you can go into: the Relic Hall, the Glimmerhall, Mira's Workshop, Bram's yard, Dunn's hall, Nell's hut, the Masters' Yard;
+- the size and the ring streets are unchanged;
+- Hallvard's projects have new before/after pictures, each season shown at its own stage. The stage-5 statues are no longer free (the bloom slate adds them).
+
+**G1** (ZG175): each of the twelve side sites ends with its own named guardian, with 1.6× the elite's health and 1.5× its reward. Examples: Quillmoth, the Page Warden; Sir Hollowhelm; Mother Mireshroom; Lunara, the Glass Heron; Gemback; Gnarlroot; Galewing; the Dusk Herald; Pillarbane; Ashmirror; Rumblehide; Coilmaw. The elite's figure stands in for each until its painting is in.
+
+**Paint list r175g** (11 sheets, about $1, an estimate — not financial advice). It is step 9 in `tools/run_pending.ps1`:
+- the long village pier as ONE painting at 45°;
+- three side jetties;
+- Pia's meadow (fence, gate, mat with pins, tent);
+- six quarter signposts;
+- the Heroes' Square monument and statue;
+- the twelve guardians, two forms each.
+
+Round 174's three whole-harbor-per-stage sheets are moved to `hb174.txt` and are not painted. r174 is now 18 sheets.
+
+`tests/test_round175.py` has eight new checks for these changes.
+
+## Round 175h: the rest of Kris's Lab notes (Dec 16), overnight
+
+Kris: "almost all feedbacks are in! make sure to progress on all of this while i'm sleeping"; for the desktop build he picked Electron, in its own folder beside the game, and asked "how we keep these in sync, as i want the default build to be the html version so i can host it on vercel".
+
+- **Hallvard's projects** (A1 keep the paid festivals, A2 the places are good, A3 "paint all these"): 12 painted pieces asked (r175h) and placed by `27zzzz9` ZT175H as each project is funded (the barn, the Relic Hall's cases, the slipway, bunting, glass windows on the homes, the bell, the crane, the gatehouses, the quay's sail loft, the hall's wing, the trophy hall, the gilded clock); the lighthouse now stands once funded. The round-175e "before/after" pictures were wrong (the town put the funded projects back before drawing); made again by funding on the board, each season at its stage.
+- **The crypt** (C1, "less like a tank and more like a statue", with his picture of lit statue niches): crypt175 remade — each guardian a glowing blue crystal statue in an arched alcove, and the hall of alcoves (9 pictures).
+- **Cuts:** the basket baby's hair auburn, the Glasswrights' Tale frame 5 (Sólveig as frame 4's apprentice, handing the pane to Zoldor) — redo175h; the Tale's words are in the Lab.
+- **The World-Tree longship:** a tree spirit's bark face for its head, the five gems in its breast (r174 request changed).
+- **The end** (`27zzzzB-end175.js` ZEND175, "let's build all this!"): the World Tree rises (the rising panels and Dunn's gift), the isle in Mirror Lake (wt_isle, glowing by night), Dunn's longboat at the pier — Tab to sail on any water, Tab to step ashore — the isle visit (Odin, Freya, your twin; full heal), and the open sea past the lake's outlet with the lighthouse islet, seal rocks, an islet, a whale and a wreck with the last chest. All from the round-146 paintings.
+- **Sites** (`27zzzzC-sites175h.js` ZS175H): castle_q1_b takes B, the Ember Observatory C; the "A, but …" changes are made on each floor and checked: fewer, larger rooms (castle_q3_b, q4_c, isle_3, isle_4, the Crimson Spire's first two floors), lava or water flows with bridges (castle_q2_d, q4_c, q4_d, the Ember Cave, isle_3, isle_4), a frozen lake (Frozen Belfry), landings (castle_q2_d, q4_c, q4_d, the Ember Cave, the Observatory), larger rooms with pillars (Astral Spire), more secret doors (Hearthfire, Lightning Rod), rooms off the star-points (Scriptorium, Lightning Rod).
+- **The rig** (R1, R3, R4; R2 both ways and a compare tab): Zoldor and Zola asked as parts sheets — side, front, back (rig175h).
+- **Anim:** waves H, G and M first; every clip shown in the Lab as it comes in.
+- **The desktop build:** `C:\Claude\games\Zeldara-desktop` (Electron, its own repo). The game stays only in Zeldara-v4 (Vercel stays the default); `npm run sync` builds it and copies dist/play in, with the Phaser engines from npm and the web commit in VERSION.json; desktop-only behavior goes in the game behind `window.ZDESK`.
+- **Title:** recorded again — both buttons show.
+
+### Round 175h, played and checked
+
+- **The end, play-tested** with a finished save (`/tmp` probe, pictures in the Lab's End tab): the rising plays the next time you stand in the village with nothing open; Tab at the pier boards; the boat crossed the lake (395 steps, water only) to the isle; Tab there gave the three words and the heal; Tab at the wreck gave the chest. **Mirror Lake does not reach the sea over water** (falls and land on the river out), so `ZEND175.sea` finds the lake water nearest the coast as a fjord gate: "[Tab] Sail down the fjord to the open sea" fades you onto the ocean, and the same spot at sea takes you home. The old under-lake glow (`fx_lake_tree`, 110 tiles wide, round 73) fades to 0.16 once the tree stands on the isle — it drowned the isle.
+- **A text fix found in the same play:** the freed spirits' line "The Cinderheim' cruellest Binder" (10x-mira) is now "Cinderheim's cruelest Binder"; "cruellest" also gone from the fairy lines and the docs (US spelling).
+- **Sites:** before/after maps of all 15 in the Lab's Sites tab ("Your picks built"); every floor reachable from its way in, hidden doors counted.
+- **Tests:** round 175 now 33 checks (the 175h block: the 14 changed sites keep a way through on every floor, the sea is found, the slate pieces are wired, the spirit line).
+- **A fix from the old round-170 tests:** under Proposal B the gold arrow could still point at the shop, Brask or Pia for a player who has already finished a site (the B flags were set but "out" was not). The B arrow now stands down once any site is done. The three round-170 checks of the old three-errands flow are skipped (B replaced it; round 175 checks the new flow). Round 170 now: 8/9 (the known C:silverwood / C:observatory proposal floors). Round 172's C4 check (the meteor on Surtharn's Ward) failed once and passed on a rerun with a probe (the full 100): timing, not a change of ours.

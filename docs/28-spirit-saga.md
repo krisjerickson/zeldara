@@ -35,7 +35,7 @@
 
 **The hero's road** (the current game, re-told):
 - The waystones wake the ley lines.
-- Each region's dungeon boss is the cruellest of the binders. Beating it frees a great spirit, who gives you that region's soul gem.
+- Each region's dungeon boss is the cruelest of the binders. Beating it frees a great spirit, who gives you that region's soul gem.
 - Freeing the master builders reopens the realms. Mira, back home, turns her workshop toward the forges.
 - The **spirit shrines** are new: a binder mini-boss guards each chained spirit.
   - Freed spirits thank you, give you a shard of runic glass, then drift home to the Green.

@@ -78,7 +78,7 @@ from Stonewick, bound at stones a hill apart so they could see each other's ligh
 messages between them, one word at a time, because that is all a fairy can carry in the dark. Dagny saw something on the water the night of
 the storm; Bramble has never told anyone what Dagny said, and gets thorny if you ask.
 ## Before
-- Dagny and Eyvind. Married. Bound a hill apart, and each can see the other's light. That is the cruellest thing I know.
+- Dagny and Eyvind. Married. Bound a hill apart, and each can see the other's light. That is the cruelest thing I know.
 - I carried one word a night between them. Twenty-eight winters of words. Most of them were "still here".
 - Eyvind mended nets and told lies about fish. Dagny mended nets and told the truth about everything. They were very happy.
 - Free Dagny first, or Eyvind first — it does not matter. Just free them on the same day. Promise me.

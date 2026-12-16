@@ -49,7 +49,7 @@ var ZT144={ on:true, AUR:false, BG:'title_bg_1', PICK:'title2_c',      /* round 
 (function(){ if(typeof TitleScene==='undefined')return; var P=TitleScene.prototype, cr0=P.create, pa0=P._paint, up0=P.update;
   P.create=function(){ var self=this; this._t144=false; this._t144wait=false;
     if(ZT144.on&&ZT144.ready()){ var hl=typeof ZBrand!=='undefined'&&ZBrand.homeLayout; this._t144=true;
-      var has=typeof ZSave!=='undefined'&&ZSave.players().length>0, W=this.scale.width, H=this.scale.height; this._t144L=ZT144.layout(W,H,has?2:1); this._t144Labels=has?['NEW PLAYER','RETURNING PLAYER']:['NEW PLAYER'];
+      var has=true /* round 175h (Kris: "i don't see the button for returning player in the video"): both painted buttons always; with no one saved, Returning player opens New player */, W=this.scale.width, H=this.scale.height; this._t144L=ZT144.layout(W,H,has?2:1); this._t144Labels=has?['NEW PLAYER','RETURNING PLAYER']:['NEW PLAYER'];
       if(hl)ZBrand.homeLayout=function(){ return self._t144L.btns.concat(self._t144L.btns.length<2?[self._t144L.btns[0]]:[]); };
       try{ cr0.apply(this,arguments); } finally{ if(hl)ZBrand.homeLayout=hl; }
       if(!this._brand){ try{ if(this.textures.exists('title_bg'))this.textures.remove('title_bg'); this._tex=this.textures.createCanvas('title_bg',Math.max(2,Math.round(W)),Math.max(2,Math.round(H))); this.add.image(0,0,'title_bg').setOrigin(0).setDepth(-1); this._brand={id:'t144'}; }catch(e){} }

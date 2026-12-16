@@ -1,0 +1,12 @@
+# round 175g: the long pier as ONE painting + side jetties, Pia's meadow, the quarters' signposts, the Heroes' Square, the 12 side-site guardians (G1)
+sc_dk175_pier
+sc_dk175_jetty
+sc_pm175_meadow
+sc_sp175_signs
+sc_mn175_heroes
+sc_sg175_1
+sc_sg175_2
+sc_sg175_3
+sc_sg175_4
+sc_sg175_5
+sc_sg175_6

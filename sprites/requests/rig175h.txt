@@ -1,0 +1,7 @@
+# round 175h: Zoldor and Zola painted as parts for the cut-out rig — side, front and back (6 sheets, 72 parts). Run: .\tools\sprites\paint.ps1 -List rig175h
+sc_rg175_m_side
+sc_rg175_m_front
+sc_rg175_m_back
+sc_rg175_f_side
+sc_rg175_f_front
+sc_rg175_f_back

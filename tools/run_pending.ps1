@@ -17,8 +17,12 @@ function AnimDone([int]$need) { $n = @(Get-ChildItem -Path 'sprites\anim\request
   if ($need -gt 0) { return $n -ge $need } else { return ($all -gt 0 -and $n -ge $all) } }
 $steps = @(
   @{ n = 1; what = 'Runa with two arms (redo174, 2 pictures)'; key = 'openai'; done = { Painted 'redo174' }; run = { .\tools\sprites\redo.ps1 -List redo174 } },
-  @{ n = 2; what = 'Round 174''s 21 sheets (r174: sigil stones, door, longship, roads, surfaces, harbor per stage, larger houses)'; key = 'openai'; done = { Painted 'r174' }; run = { .\tools\sprites\paint.ps1 -List r174 } },
-  @{ n = 3; what = 'The crypt: 8 guardians in their tanks (crypt175)'; key = 'openai'; done = { Painted 'crypt175' }; run = { .\tools\sprites\paint.ps1 -List crypt175 } },
+  @{ n = 11; what = 'Two panels again (redo175h: the basket baby''s auburn hair; the Glasswrights'' Tale frame 5)'; key = 'openai'; done = { Painted 'redo175h' }; run = { .\tools\sprites\redo.ps1 -List redo175h } },
+  @{ n = 2; what = 'Round 174''s 18 sheets (r174: sigil stones, door, longship, roads, surfaces, larger houses)'; key = 'openai'; done = { Painted 'r174' }; run = { .\tools\sprites\paint.ps1 -List r174 } },
+  @{ n = 3; what = 'The crypt: 8 guardians as glowing blue statues in alcoves, and the hall of alcoves (crypt175, 9 pictures)'; key = 'openai'; done = { Painted 'crypt175' }; run = { .\tools\sprites\paint.ps1 -List crypt175 } },
+  @{ n = 9; what = 'Round 175g''s 11 sheets (r175g: the long pier as one painting + side jetties, Pia''s meadow, the quarters'' signposts, the Heroes'' Square, the 12 side-site guardians)'; key = 'openai'; done = { Painted 'r175g' }; run = { .\tools\sprites\paint.ps1 -List r175g } },
+  @{ n = 10; what = 'Hallvard''s projects painted (r175h, 3 sheets / 12 pieces)'; key = 'openai'; done = { Painted 'r175h' }; run = { .\tools\sprites\paint.ps1 -List r175h } },
+  @{ n = 12; what = 'Zoldor and Zola painted as parts for the cut-out rig (rig175h, 6 sheets: side, front, back)'; key = 'openai'; done = { Painted 'rig175h' }; run = { .\tools\sprites\paint.ps1 -List rig175h } },
   @{ n = 4; what = 'Clips of the opening''s 3 repainted panels (look at them in the Lab''s Cuts tab first)'; key = 'gemini'; done = { (Test-Path 'sprites\video_incoming\pn_saga_basket.mp4') -and (Test-Path 'sprites\video_incoming\pn_saga_raised.mp4') -and (Test-Path 'sprites\video_incoming\pn_saga_eyes.mp4') }; run = { .\tools\video\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes } },
   @{ n = 5; what = 'The opening''s Flow shots again, with the new Runa (no key)'; key = ''; done = { -not (Painted 'redo174') -or ((Test-Path 'video_requests\flow\01_opening_both\_runa175.txt')) }; run = { python tools\video\flow.py --scene opening; Set-Content 'video_requests\flow\01_opening_both\_runa175.txt' (Get-Date -Format o) } },
   @{ n = 6; what = 'The opening by the Gemini API, shot for shot (~$4-6, an estimate)'; key = 'gemini'; done = { Test-Path 'video_requests\flow\01_opening_both\01_opening_both_api.mp4' }; run = { .\tools\video\omni_flow.ps1 -Scene 01_opening_both } },
@@ -31,6 +35,7 @@ if ($List) { exit 0 }
 if (-not (Test-Path 'sprites\anim\plan.json')) { python tools\anim\anim_plan.py | Out-Null }
 foreach ($s in $steps) {
   if ($s.isDone) { continue }
+  if ($s.n -eq 4 -and -not (Painted 'redo175h')) { Write-Host "`n4 waits for step 11 (the basket panel painted again)." -ForegroundColor DarkYellow; continue }
   if ($s.n -eq 5 -and -not (Painted 'redo174')) { Write-Host "`n5 waits for step 1 (Runa's new picture)." -ForegroundColor DarkYellow; continue }
   if ($s.n -eq 6 -and -not (Test-Path 'video_requests\flow\01_opening_both\_runa175.txt')) { Write-Host "6 waits for step 5." -ForegroundColor DarkYellow; continue }
   if ($s.n -eq 8 -and -not (AnimDone 6)) { Write-Host "8 waits for step 7." -ForegroundColor DarkYellow; continue }

@@ -25,7 +25,7 @@ var ZMIRA={ on:true, COST:150,
     if(document.getElementById('fairy-talk')&&document.getElementById('fairy-talk').style.display!=='none')return;
     for(var q=1;q<=4;q++){ if(ps.soulGems[q]||ps.completedQuests.indexOf('s'+q+'_dungeon')<0)continue; ps.soulGems[q]=1; var gid=ZMIRA.GEM[q]; ps.inventory.push(gid); var G=ZMIRA.GREAT[q], I=ITEMS[gid];
       if(typeof Tome!=='undefined'&&Tome.see)try{ Tome.see('item',gid); }catch(e){}
-      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\' cruellest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of the '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
+      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\'s cruelest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of the '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
       else showNotif('💎 '+G.n+' gives you the '+I.name+'!','#9fe8ff');
       if(typeof ZSAVE!=='undefined')try{ ZSAVE.auto('a soul gem'); }catch(e){} if(ws._emitUI)ws._emitUI(); return; } },
   // ── Mira's workshop door ──

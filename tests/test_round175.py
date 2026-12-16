@@ -29,7 +29,7 @@ with game(painted=False, w=1280, h=720) as g:
 
 with game(new=None, painted=False, w=1280, h=720) as g:
     g.wait(5000)
-    t = g.js("(()=>{ var s=game.scene.getScene('Title'); return {btns:s&&s._opts&&s._opts.btns, saves:ZSave.players().length}; })()")
+    t = g.js("(()=>{ var s=game.scene.getScene('Title'); return {btns:s&&(s._t144?s._t144Labels:s._opts&&s._opts.btns), painted:!!(s&&s._t144), saves:ZSave.players().length}; })()")
     check('the title shows both buttons with no save (%s)' % t, t and t['btns'] == ['NEW PLAYER', 'RETURNING PLAYER'] and t['saves'] == 0, t)
 
 with game(painted=False, w=1280, h=720) as g:
@@ -51,7 +51,7 @@ src = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8')
 check('a new game\'s first talk with Oswin has the sigil-stone line', 'your true quests begin' in src and 'sigil stone opens it' in src)
 L = [l.strip() for l in open(os.path.join(R, 'sprites', 'requests', 'crypt175.txt')) if l.strip() and not l.startswith('#')]
 art = open(os.path.join(R, 'src', 'js', '07zt68-art-r175.js'), encoding='utf-8').read()
-check('the crypt paint list: 8 guardians, each sheet defined', len(L) == 8 and all(('"' + i + '"') in art for i in L), L)
+check('the crypt paint list: 8 guardians in alcoves and the hall, each sheet defined', len(L) == 9 and all(('"' + i + '"') in art for i in L), L)
 P = json.load(open(os.path.join(R, 'sprites', 'anim', 'plan.json')))['requests'] if os.path.isfile(os.path.join(R, 'sprites', 'anim', 'plan.json')) else []
 check('the animation requests: 126 hero moves, 680 in all (or the plan is made on the PC)', (len(P) == 680 and sum(1 for q in P if q['wave'] == 'H') == 126) or not P, len(P))
 th = open(os.path.join(R, 'lab', 'src', 'js', '79t0-lab-themes.js'), encoding='utf-8').read()
@@ -74,4 +74,42 @@ with game(painted=False, w=1280, h=720) as g:
 f1 = open(os.path.join(R, 'src', 'js', '27zzzo-first170.js'), encoding='utf-8').read(); fw = open(os.path.join(R, 'src', 'js', '21v2-first-win.js'), encoding='utf-8').read(); wk = open(os.path.join(R, 'src', 'js', '21v-first-walk.js'), encoding='utf-8').read()
 check('175f: Oswin sends you for the purse first (you have 6 gold after the wolf), then the sword at the shop\'s real price', "'One: '+cn" in f1 and 'ITEMS.iron_sword.buy' in f1 and 'go next door' not in f1)
 check('175f: the wolf fight no longer asks for a roll you have not learned; the gold arrow stays on Oswin through the first lessons', 'Alt' not in fw.split('ZFWIN.card(')[1][:200] and "ps.walk==='move'||ps.walk==='attack')&&ZWALK._ow" in wk)
+# ── round 175g: Proposal B, P1–P3, G1 and the town picks ──
+with game(painted=False, w=1280, h=720) as g:
+    g.wait(3000)
+    r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ZF170.st(ps), o={}; ws._newGame=true; S.n=1; ps.walk='attack'; ZFWIN.on=true; ZWALK.on=true; ps.firstWin=undefined;
+      o.wolf=ZF170.wolfNow(ws); o.lead=!!(ZWALK._ow&&ZWALK._ow.path&&ZWALK._ow.path.length>3); o.walk=ps.walk;
+      ps.firstWin=4; var g0=ps.gold||0; ZB175.tick(); o.shep=(ps.gold||0)-g0;
+      ps.walk='guild'; try{ ZDLG.on=false; }catch(e){} ZF170.first(ws); o.b=S.b; o.tq0=JSON.stringify(ZOSW.tq(ps)); ps.walk='runa'; var t=ZJOUR.target(ws); o.runaArrow=t&&t.t;
+      var G=ZJOUR.side(ws); o.groups=G.map(function(x){ return x.n+':'+x.L.length; }).join('|');
+      ps.walk='done'; ZOSW.talk(ws); o.early=JSON.stringify(ZOSW.tq(ps));
+      S.sw=1; S.arm=1; ps.canRoll=true; S.twin=2; ZOSW.talk(ws); o.out=S.out; o.tq=ZOSW.tq(ps).camp; var C=ZOSW.camp(ws); o.camp=C&&C.id; o.campD=C?Math.round(Math.hypot(C.tx-CENTER_X,C.ty-CENTER_Y)):null;
+      var P=ZROLL.spot(ws); o.pia=[Math.round(P.x/TILE-CENTER_X),Math.round(P.y/TILE-CENTER_Y)];
+      var st=ZJOUR.steps(ws), cur=st.find(function(x){ return x.cur; }); o.cur=cur&&cur.id;
+      var k=ZG175.key('s1_b_elven_library',1); o.g1=k&&MDEFS[k].name; o.g1hp=k&&MDEFS[k].hp>MDEFS[_bonusMiniBossKey(1)].hp;
+      o.f175=JSON.stringify(VR.f175); var Pl=villagePlan(5); o.heroes=Pl.landmarks.some(function(L){ return /Heroes/.test(L.text); }); o.yard=(VR_EXTRA.yard||[]).length;
+      o.q=[ZT175G.quarter(12,-8),ZT175G.quarter(-40,0),ZT175G.quarter(0,0)].join('|'); return o; })()""")
+    check('175g: after the three swings Oswin leads you to the pen; the shepherd pays 40 gold', r['wolf'] and r['lead'] and r['walk'] == 'wolf' and r['shep'] == 40, r)
+    check('175g (B): the first talk sends no one out — "Ready in the village" (5 rows) leads the journal; Runa first on the arrow', r['b'] == 1 and '"camp":0' in r['tq0'] and r['groups'].startswith('Ready in the village:5') and r['runaArrow'] == 'Elder Runa, by the Runestone', r)
+    check('175g (B): not ready → Oswin reminds you; ready → beyond the wall (the purse and the net)', '"camp":0' in r['early'] and r['out'] == 1 and r['tq'] == 1, r)
+    check('175g P1: Oswin\'s camp is the one on the east road, about 46 tiles out (%s)' % r['campD'], r['camp'] == 'c1_osw' and 40 <= r['campD'] <= 58, r)
+    check('175g P2 + P3: the boss dungeon is not the first quarter on the arrow; Pia stands at her fixed spot (%s)' % r['pia'], r['cur'] != 'sig1_1' and abs(r['pia'][0] - 3) <= 6 and abs(r['pia'][1] + 29) <= 6, r)
+    check('175g G1: each side site has a guardian of its own (Quillmoth, the Page Warden), stronger than the elite', r['g1'] == 'Quillmoth, the Page Warden' and r['g1hp'], r)
+    check('175g town: the mill from the start, roads by stage, the yard wall, the squares; the Heroes\' Square; the quarters', all(k in r['f175'] for k in ('"mills0":true', '"roads":true', '"yardWall":true', '"squares":true')) and r['heroes'] and r['q'] == "The Market|The Masters' Yard|The Green", r)
+L2 = [l.strip() for l in open(os.path.join(R, 'sprites', 'requests', 'r175g.txt')) if l.strip() and not l.startswith('#')]
+art2 = open(os.path.join(R, 'src', 'js', '07zt69-art-r175g.js'), encoding='utf-8').read()
+check('175g: the r175g paint list (the long pier, jetties, Pia\'s meadow, signposts, the Heroes\' Square, 12 guardians in 6 sheets), each sheet defined', len(L2) == 11 and all(('"' + i + '"') in art2 for i in L2), L2)
+# ── round 175h: the sites by your notes, the end at sea, the slates' pieces ──
+with game(painted=False, w=1280, h=720) as g:
+    g.wait(3000)
+    r = g.js("""(()=>{ var o={bad:[]}, ws=game.scene.getScene('World'); Object.keys(ZS175H.OPS).forEach(function(id){ ZSP._d={}; var D=ZSP.design(id,3); (D&&D.floors||[]).forEach(function(F,i){ if(F&&F.g&&!ZS175H.reach(F))o.bad.push(id+':'+(i+1)); }); });
+      o.n=Object.keys(ZS175H.OPS).length; var S=ZEND175.sea(ws); o.sea=!!(S&&S.wreck&&S.lighthouse); o.isle=ZEND175.ISLE_R>3;
+      o.pieces=typeof ZT175H!=='undefined'; return o; })()""")
+    check('175h: all %d sites changed by your notes keep a way through on every floor (%s)' % (r['n'], r['bad'] or 'none cut'), r['n'] == 14 and not r['bad'], r)
+    check('175h: the open sea is found from Mirror Lake (lighthouse, wreck), the isle blocks the boat', r['sea'] and r['isle'], r)
+    check('175h: the painted slate pieces are wired', r['pieces'], r)
+t144 = open(os.path.join(R, 'src', 'js', '27zc-title144.js'), encoding='utf-8').read()
+check('175h: the painted title draws both buttons with no save too (the video showed one)', 'var has=true' in t144)
+mi = open(os.path.join(R, 'src', 'js', '10x-mira.js'), encoding='utf-8').read()
+check('175h: the freed spirits say "Cinderheim\'s cruelest Binder" (no stray apostrophe, US spelling)', "'\\'s cruelest Binder" in mi and 'cruellest' not in mi)
 print('\nround 175: %d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

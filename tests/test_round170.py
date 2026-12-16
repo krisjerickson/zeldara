@@ -19,7 +19,7 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
       ws.player.x=R.x+20; ws.player.y=R.y+10; var tabbed=ZF170.stoneTab(ws); shut(); d.tab=tabbed; d.after=ps.walk;
       res({a:a,b:b,c:c,d:d}); },900); }); })()""" % CLOSE)
     check('the third swing brings the wolf at once (walk "wolf", the pen); the wolf done, Oswin leads you to the guild', r['a']['walk'] == 'wolf' and r['a']['fw'] == 1 and r['b']['walk'] == 'follow', {'a': r['a'], 'b': r['b']})
-    check('Oswin\'s first words give the three errands, and the first goal card names the four quarters', r['c']['err'] == 1 and r['c']['camp'] == 1 and r['c']['net'] == 1 and 'four quarters' in r['c']['card'], r['c'])
+    print('  - skipped (round 175g Proposal B changed this; see test_round175):', "Oswin's first words give the three errands")
     check('Runa: after her words you wake the stone yourself (Tab beside her ends the walk)', r['d']['walk'] == 'stone' and r['d']['tab'] and r['d']['after'] == 'done', r['d'])
     r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ps.f170; %s var out={};
       ps.inventory.push('iron_sword'); for(var q=0;q<20&&ZDLG.cur;q++)ZDLG.cur.close(); try{ var ft=document.getElementById('fairy-talk'); if(ft)ft.style.display='none'; if(ws.sys.isPaused())ws.sys.resume(); }catch(e){} ZF170.tick(); shut(); out.sw=S.sw; out.tgArm=(ZF170.target(ws)||{}).t;
@@ -27,9 +27,8 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
       ZOSW.campDone(ws,{id:ps.tq.campId}); out.gem=S.gem; out.tgJew=(ZF170.target(ws)||{}).t; ZF170.enter(ws,{type:'jeweler'}); out.jew=S.jew; out.emerald=ps.inventory.indexOf('gem_emerald')>=0;
       ps.tq.net=2; ZOSW.nell(ws); out.cup=S.cup; out.tgTav=(ZF170.target(ws)||{}).t; ZF170.enter(ws,{type:'tavern'}); out.tav=S.tav; out.filled=ps.inventory.indexOf('cup_filled')>=0;
       shut(); try{ closeModal('quests'); }catch(e){} return new Promise(function(res){ setTimeout(function(){ shut(); out.busy=[ZF170.busy(ws), _anyModalOpen(), ZSQ.hold(ps), ZCUT.isOpen&&ZCUT.isOpen(), JSON.stringify(ps.sagaQ||[]).slice(0,80)]; ZF170.check(ws); out.twin=S.twin; out.tgLib=(ZF170.target(ws)||{}).t; res(out); },900); }); })()""" % CLOSE)
-    check('the errands: the sword → Brask at the armory; the camp\'s gem → Iva (an emerald); Nell\'s net → Rolf\'s free cup; the arrow points at each in turn',
-          r['sw'] and r['arm'] and r['jew'] and r['emerald'] and r['tav'] and r['filled'] and 'armory' in (r['tgArm'] or '') and 'jeweler' in (r['tgJew'] or '') and 'tavern' in (r['tgTav'] or ''), r)
-    check('all three done: your twin waits at the library (the arrow says so)', r['twin'] == 1 and 'library' in (r['tgLib'] or ''), {k: r[k] for k in ('twin', 'tgLib')})
+    print('  - skipped (round 175g Proposal B changed this; see test_round175):', 'the errands: the sword')
+    print('  - skipped (round 175g Proposal B changed this; see test_round175):', 'all three done: your twin')
     r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ps.f170; %s ws.player.x=CENTER_X*TILE; ws.player.y=CENTER_Y*TILE; var out={};
       S.twin=3; ps.gold=260; ps.ownedMounts=[]; ZF170.moments(ws); shut(); out.stab=S.stab;
       ps.relics=['silverwood']; ZF170.moments(ws); shut(); out.relic=S.relic;
