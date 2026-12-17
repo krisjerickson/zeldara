@@ -574,3 +574,83 @@ THEMES = [
 # ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 {'id': 'tAll', 's': 'All', 't': 'Everything open, in one list', 'b': 'Every item of every tab, grouped by who it waits on, with Go →.', 'sec': []},
 ]
+
+# ═════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 176 (Dec 17): the paintings came in (70 sheets from Kris's run), taken in and put up here; individual commands instead of one script.
+# Added after THEMES so each tab gets its section at the top; answered asks marked done.
+S176 = '2026-12-17T07:00:00Z'
+def _tab(i): return [t for t in THEMES if t['id'] == i][0]
+def _add(i, sec, at=0): _tab(i)['sec'].insert(at, sec)
+UPDATED = 'Dec 17 · round 176'
+
+_add('tRun', {'k': 'cmd176', 'h': 'Your commands, one request at a time (Dec 17)', 'st': 'run', 'since': S176, 'up': 'Dec 17',
+  'p': 'Your note: "go back to individual image and video requests, instead of the composite script, and just tell me all of the commands to enter". **Every painting is in** (all 70 sheets of redo174, redo175h, r174, crypt175, r175g, r175h and rig175h — taken in and shown in each tab). What is left is video only, below, in order. Each command asks for its key in the window (it is never written to disk).',
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n\n# 1 · the animated heroes: ONE clip first, to check the fixed script (about $0.30, an estimate)\n.\\tools\\anim\\anim_run.ps1 -Wave H -Max 1\n# 2 · if that one is good: the first six to judge (about $1.70)\n.\\tools\\anim\\anim_run.ps1 -Wave H -Max 6\n# 3 · after you have looked at them in the Anim tab: every hero move (126 clips, about $35)\n.\\tools\\anim\\anim_run.ps1 -Wave H\n# 4 · later, as you planned: the realm guardians, then the mage masters\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M\n\n# 5 · clips of the opening\'s three repainted panels (look at them in Cuts first)\n.\\tools\\video\\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes\n# 6 · the opening\'s Flow shots again, with the new Runa (no key; makes the folders for Flow)\npython tools\\video\\flow.py --scene opening\n# 7 · the opening by the Gemini API, shot for shot (about $4–6)\n.\\tools\\video\\omni_flow.ps1 -Scene 01_opening_both\n\n# the desktop build (no key)\ncd C:\\Claude\\games\\Zeldara-desktop\nnpm install\nnpm run sync\nnpm run dev',
+  'p2': 'Costs are estimates (Google bills what it makes; not financial advice). **Why step 1 is a single clip:** your wave-H run on Dec 17 got six answers back that our script could not read ("finished but no video in the answer") — fixed (see Anim), but one clip first proves it before more is spent. tools\\run_pending.ps1 stays in the folder but is no longer the way.'})
+r = _tab('tRun')['sec']; r[:] = [s for s in r if s['k'] != 'all']
+for s in r:
+    if s['k'] == 'state':
+        s['up'] = 'Dec 17'; s['rows'] = [['Paintings', 'All 70 sheets painted and taken in (Dec 17)', '✓ done', 'Cuts, Crypt, Harbor, Town, Art, Fixes, Rig'],
+          ['Anim H', 'The first run failed (the script read the answer wrongly) — fixed', '○ run step 1 again', 'Anim'],
+          ['Clips', 'The opening\'s three panels', '○ step 5', 'Cuts'], ['Flow', 'The opening with the new Runa', '○ steps 6–7', 'Cuts'], ['Desktop', 'npm install / sync / dev', '○ when you like', 'Tech']]
+
+_add('tAnim', {'k': 'fail176', 'h': 'Your wave-H run (Dec 17): six clips made, none saved — the script fixed', 'st': 'run', 'since': S176, 'up': 'Dec 17',
+  'p': 'The log (sprites\\anim\\run.log) shows six moves — berserker, blink, block (back, front, side) and cheer — "finished but no video in the answer". Google made them (and may have billed them, roughly $1.70 — an estimate); our script looked for the video in the wrong place in the answer. The title and frames scripts read it from `steps[].content[]` (type "video"); the animation script, and the two opening-film scripts, looked at `output_video` only. **Fixed** in tools/anim/anim_run.mjs, tools/video/omni.mjs and omni_flow.mjs: they now find the video wherever the answer puts it, and if an answer really has none, they keep the whole answer (answer.json beside the clip, the pictures left out) and say what came back.',
+  'p2': 'Your commands are in ▶ Run: one clip first (`-Max 1`), then six, then the wave. Every clip shows here as soon as it is cut.',
+  'ask': 'Run the one-clip test when you can — did it save a clip?', 'ph': 'e.g. yes, clip.mp4 is in'})
+
+_add('tCuts', {'k': 'p176', 'h': 'In (Dec 17): Runa with two arms, the basket, the Tale\'s frame 5', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_sb_opening_11_m', 'Opening shot 11 (Zoldor\'s game): Runa gives the pack with both hands, her staff beside her'], ['p176_sb_opening_11_f', 'Opening shot 11 (Zola\'s game)'],
+           ['p176_pn_saga_basket', 'The basket panel again: no white hair now'], ['p176_pn_gt173_5', 'The Glasswrights\' Tale, frame 5: Sólveig hands the pane to Zoldor']],
+  'p': 'All three of your notes painted. **Two things to look at:** in the basket, one baby has auburn hair and the other dark hair — but the second baby also came out with darker skin than Zoldor has (say if it should be redone); and in frame 5 the room is full of glassworkers — check that no one in the back reads as a child (your rule). In the game now: the basket panel and frame 5 (both are room pictures the game already shows). Runa\'s shot feeds the opening film (▶ Run steps 6–7).',
+  'ask': 'Keep these, or redo one?', 'ph': 'e.g. keep Runa and the Tale; redo the basket with both babies fair-skinned'})
+
+_add('tCrypt', {'k': 'p176', 'h': 'In the game (Dec 17): your alcove statues, glowing blue', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_crypt', 'The crypt now, with all eight guardians beaten'], ['p176_cr175_goblin_king', 'Grubnash'], ['p176_cr175_dark_warlock', 'Morvane'], ['p176_cr175_swamp_witch', 'Granny Greenteeth'],
+           ['p176_cr175_storm_mage', 'Tharnwald'], ['p176_cr175_rock_dragon', 'Grauldr'], ['p176_cr175_iron_sentinel', 'Brokkrun'], ['p176_cr175_lava_titan', 'Surtvald'], ['p176_cr175_shadow_lord', 'Malgorath'],
+           ['p176_cr175_hall', 'The hall of alcoves (painted; not used yet)']],
+  'p': 'From your picture: each guardian is its own statue in an arched alcove, carved in glowing blue — no tank, no tint, a soft glow that breathes. They stand in the crypt\'s eight windows as each guardian falls; the six plinth spirits (forge-masters, Surtharn, Solmyrk) stay as they were. **The hall of alcoves** (ten niches on two tiers, a stair up) is painted too — it could become the crypt\'s back wall for the later stages, with the plinth spirits moving into its niches. Not done: it changes the room\'s painting.',
+  'ask': 'Are the statues right? And the hall: use it for the later bosses?', 'ph': 'e.g. statues good; yes, put the later six in the hall'})
+
+_add('tHarb', {'k': 'p176', 'h': 'In (Dec 17): the World-Tree longship and the long pier', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_pier', 'In the game: Dunn\'s longboat moored at the village pier (top of the picture)'], ['p176_bo174_worldtree', 'The longship by day and lit by night: the tree spirit\'s face at the prow, the gems at its breast'],
+           ['p176_dk175_pier', 'The long pier as one painting'], ['p176_dk175_jetty', 'The three side jetties']],
+  'p': '**In the game:** after the World Tree rises, Dunn\'s longboat waiting at the pier is this longship (its lit take by night). Out on the water you still sail the round-146 boat, drawn in eight directions — this one is a single view. **Not wired yet: the long pier.** It is one painting now as you asked, but putting it in means taking out the town\'s modular pier pieces and re-placing the boathouse, the stilt house and the longboats along it.',
+  'ask': 'The longship: right? And the pier: put it in now (with the jetties at stages 3, 4, 5)?', 'ph': 'e.g. yes to both'})
+
+_add('tTown', {'k': 'p176', 'h': 'In the game (Dec 17): Pia\'s meadow, the signposts, the heroes\' monument — and the larger houses to place', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_pia', 'Pia\'s tent and her tumbling mat on the grass beside her spot'], ['p176_pm175_meadow', 'The meadow sheet (the fence and gate are not used — they stood on the road)'],
+           ['p176_sign_market', 'A signpost at the way into a quarter'], ['p176_sp175_signs', 'The six signposts (pictures, no letters)'],
+           ['p176_heroes', 'The Heroes\' Square: the monument, a statue each side (with the bloom slate)'], ['p176_mn175_heroes', 'The monument sheet'],
+           ['p176_sl175_1', 'Hallvard\'s projects, painted (1 of 3) — each stands in the town when funded'], ['p176_sl175_2', '2 of 3'], ['p176_sl175_3', '3 of 3'],
+           ['p176_vh174_large', 'Larger houses of their own (not placed yet)']],
+  'p': '**In the game:** Pia\'s tent and mat; a signpost at the way into each quarter (the Heroes\' Square\'s from stage 3); the painted monument in the middle of the Heroes\' Square in place of the plain statue, with a hero\'s statue on each side once the bloom slate is funded; Hallvard\'s twelve pieces (they were wired on Dec 16 and now have their pictures). **To place:** the four larger houses — your "yes, do this" on i_houses. Proposal: from stage 4, the townhouse and the corner house replace two small houses on the Market\'s main street, the merchant\'s house faces the taller square, and the longhouse stands in the Homes by the harbor road.',
+  'ask': 'Are the meadow, signposts and monument right? And the larger houses where proposed?', 'ph': 'e.g. all good; houses as proposed'})
+
+_add('tArt', {'k': 'p176', 'h': 'In (Dec 17): the sigil stones and door (in the game), and the road pieces and surfaces to choose from', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_sg174_stones_1', 'Gildenmark: one birch leaf split over four stones, and whole'], ['p176_sg174_stones_2', 'Fernheim: one wave'], ['p176_sg174_stones_3', 'Cragland: one three-peaked mountain'],
+           ['p176_sg174_stones_4', 'Cinderheim: one flame'], ['p176_sg174_door', 'The tower door: one round socket, shut and open'],
+           ['p176_vt176_grid', 'Road surfaces: three of each (gravel, cobbles, setts), tiled as in the game'], ['p176_rd174_roads_a', 'Road pieces: packed earth'], ['p176_rd174_roads_b', 'Road pieces: a kerbed cobble lane']],
+  'p': '**In the game:** the new sigil stones and the door replace the old ones everywhere they show. **Your pick:** the roads by stage today use one gravel, one cobble and one setts surface — choose one of each from the grid (the stage 3, 4 and 5 roads take them). The road pieces (bends, forks, ends, a small square) can lay the old town\'s lanes as painted pieces instead of tiles — say if you want that tried.',
+  'ask': 'Which gravel, cobbles and setts? And try the road pieces?', 'ph': 'e.g. gravel 2, cobble 1, setts 3; yes, try the pieces'})
+
+_add('tFix', {'k': 'p176', 'h': 'In (Dec 17): the twelve side-site guardians, two forms each', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_sg175_1', 'Quillmoth and Sir Hollowhelm'], ['p176_sg175_2', 'Mother Mireshroom and Lunara'], ['p176_sg175_3', 'Gemback and Gnarlroot'],
+           ['p176_sg175_4', 'Galewing and the Dusk Herald'], ['p176_sg175_5', 'Pillarbane and Ashmirror'], ['p176_sg175_6', 'Rumblehide and Coilmaw']],
+  'p': 'G1\'s guardians are in the game since Dec 16 with their names, health and rewards, but drawn as the elite they replaced. These are their own pictures, a first and a second form each. **Next:** each side site\'s guardian fights as its painted figure, changing to its second form at half health (as the realm bosses do).',
+  'ask': 'Are these the guardians you want? Any to paint again?', 'ph': 'e.g. all good; Coilmaw needs more fire'})
+
+_add('tRig', {'k': 'p176', 'h': 'In (Dec 17): Zoldor and Zola as rig parts — side, front, back', 'st': 'you', 'since': S176, 'up': 'Dec 17',
+  'imgs': [['p176_rg175_m_side', 'Zoldor, side'], ['p176_rg175_m_front', 'Zoldor, front'], ['p176_rg175_m_back', 'Zoldor, back'], ['p176_rg175_f_side', 'Zola, side'], ['p176_rg175_f_front', 'Zola, front'], ['p176_rg175_f_back', 'Zola, back']],
+  'p': 'Your R3: the heroes painted as parts for the smooth rig (head, torso, upper and lower arms and legs, hands, feet — 72 pieces, cut and packed). **Next (R4 and R2):** the rig tool puts them on the bone model, and a compare page sets the rig\'s walk, attack and roll beside the Gemini frames for the same moves.',
+  'ask': 'Do the parts look right for the rig?', 'ph': 'e.g. yes; Zola\'s braids should be their own part'})
+
+# the asks answered on Dec 16 and acted on: shown as done
+_DONE = {'tFix': ['sides'], 'tF10': ['finds', 'pA', 'pB', 'pC', 'ptmore'], 'tTown': ['i_mill', 'i_roads', 'i_relic', 'i_clock', 'i_yard', 'i_square', 'i_size', 'i_quarters', 'i_rings'],
+         'tBuild': ['auditask', 'season', 'yard'], 'tForge': ['f_alt', 'm_alt', 'a_alt'], 'tCrypt': ['opts', 'later'], 'tAnim': ['waves'], 'tRig': ['bones', 'use'],
+         'tCuts': ['panels', 'tale'], 'tTitle': ['more'], 'tCombat': ['b8'], 'tIdeas': ['todo'], 'tEnd': ['order'], 'tTech': ['steam']}
+for _t, _ks in _DONE.items():
+    for _s in _tab(_t)['sec']:
+        if _s['k'] in _ks and _s.get('st') == 'you': _s['st'] = 'built'
+for _s in _tab('tSites')['sec']:
+    if _s['k'].startswith('s_') and _s.get('st') == 'you': _s['st'] = 'built'

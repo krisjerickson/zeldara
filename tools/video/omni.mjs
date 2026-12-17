@@ -56,6 +56,14 @@ function shotText(n) {
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
+/* round 176: find the video wherever the answer puts it — steps[].content[] (type "video", as the title and frames scripts read it), outputs[], output_video, or deeper */
+function findVideo(o, d) { d = d || 0; if (!o || typeof o !== 'object' || d > 8) return null;
+  if (!Array.isArray(o) && (o.data || o.uri) && (o.type === 'video' || /^video\//.test(o.mime_type || o.mimeType || ''))) return o;
+  if (o.output_video) return o.output_video;
+  for (const k of Object.keys(o)) { if (k === 'data') continue; const v = findVideo(o[k], d + 1); if (v) return v; } return null; }
+/* what came back instead of a video, short, with any words the model wrote (base64 left out) */
+function answerNote(it) { const words = []; (function w(o, d) { if (!o || typeof o !== 'object' || d > 8) return; if (typeof o.text === 'string') words.push(o.text); for (const k of Object.keys(o)) if (k !== 'data') w(o[k], d + 1); })(it, 0);
+  return 'keys: ' + Object.keys(it || {}).join(',') + (words.length ? ' · said: ' + words.join(' ').replace(/\s+/g, ' ').slice(0, 240) : ''); }
 async function call(url, opt) {
   const r = await fetch(url, { ...opt, headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json', ...(opt && opt.headers) } });
   const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
@@ -99,7 +107,7 @@ async function makeShot(n, file, out) {
       const why = JSON.stringify(it.errors || it.error || '');
       if (it.status !== 'completed' && QUOTA.test(why)) { lastQuota = model + ': ' + it.status + ' — ' + why.slice(0, 200); console.log('  ' + lastQuota + ' — trying the next model'); break; }
       if (it.status !== 'completed') throw new Error('shot ' + n + ': ' + it.status + ' — ' + JSON.stringify(it.errors || it.error || '').slice(0, 300));
-      const v = it.output_video || (it.steps || []).map(s => s.output_video || s.video).find(Boolean);
+      const v = findVideo(it);
       if (!v) throw new Error('shot ' + n + ': finished but no video in the answer (keys: ' + Object.keys(it).join(', ') + ')');
       if (v.data) fs.writeFileSync(out, Buffer.from(v.data, 'base64'));
       else if (v.uri) { const r = await fetch(v.uri, { headers: { 'x-goog-api-key': KEY } }); if (!r.ok) throw new Error('download ' + r.status); fs.writeFileSync(out, Buffer.from(await r.arrayBuffer())); }

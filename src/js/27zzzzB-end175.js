@@ -44,7 +44,8 @@ var ZEND175={ on:true, ISLE_R:5.5, WATER:null,
     /* the old under-lake light (fx_lake_tree, 110 tiles wide) fades once the tree itself stands on the isle */
     if(ws._wTree&&ws._wTree.scene&&!ws._wTree._e175){ ws._wTree._e175=1; try{ ws.tweens.killTweensOf(ws._wTree); }catch(e){} ws._wTree.setAlpha(0.16); }
     if(D.glow){ var n=typeof ZR166!=='undefined'&&ZR166.night&&ZR166.night(); D.glow.setVisible(!!n); }
-    var P=ZEND175.pier(); if(ws.playerState.wtBoat&&P&&!ws._sail){ if(!D.moor||!D.moor.scene)D.moor=ZEND175.has('boat_sw')?Z3.img(ws,'boat_sw',P.wx,P.wy+TILE*0.6,TILE*2.4):null; }
+    var P=ZEND175.pier(); if(ws.playerState.wtBoat&&P&&!ws._sail){ var nt=typeof ZR166!=='undefined'&&ZR166.night&&ZR166.night(), lk=ZEND175.has('bo4_worldtree')&&!(typeof ZA176!=='undefined'&&!ZA176.boat)?(nt&&ZEND175.has('bo4_worldtree_lit')?'bo4_worldtree_lit':'bo4_worldtree'):'boat_sw';      /* round 176: the World-Tree longship (r174), lit by night */
+      if(D.moor&&D.moor.scene&&D.moorK!==lk){ try{ D.moor.destroy(); }catch(e){} D.moor=null; } if(!D.moor||!D.moor.scene){ D.moorK=lk; D.moor=ZEND175.has(lk)?Z3.img(ws,lk,P.wx,P.wy+TILE*0.6,lk==='boat_sw'?TILE*2.4:TILE*3.4):null; } }
     else if(D.moor){ try{ D.moor.destroy(); }catch(e){} D.moor=null; }
     if(!D.sea){ var S=ZEND175.sea(ws); D.sea=[]; if(S)[['oc_lighthouse','lighthouse',TILE*6],['oc_isle_b','seals',TILE*4],['oc_isle_a','islet',TILE*5],['oc_wreck','wreck',TILE*4],['oc_whale','whale',TILE*3]].forEach(function(o){ var p=S[o[1]]; if(!p||!ZEND175.has(o[0]))return; var im=Z3.img(ws,o[0],p[0],p[1],o[2]); if(im){ im._k=o[1]; D.sea.push(im); } }); }
     (D.sea||[]).forEach(function(im){ if(im._k==='whale'&&im.scene){ var t=Date.now()/1000; im.y=im._y0===undefined?(im._y0=im.y):im._y0+Math.sin(t*0.6)*6; im.x=im._x0===undefined?(im._x0=im.x):im._x0+Math.sin(t*0.13)*TILE*3; } }); },

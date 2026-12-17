@@ -29,6 +29,14 @@ const secs = todo.length * (P.secs || 4);
 console.log(todo.length + ' clip(s) to make, about ' + secs + ' s of video: roughly $' + (secs * 0.07).toFixed(2) + '–' + (secs * 0.1).toFixed(2) + ' at ' + RES + ' (an estimate — Google bills the real length; not financial advice).');
 if (DRY) { todo.slice(0, 12).forEach(q => console.log('  ' + q.id + ' — ' + fs.readFileSync(path.join(q.dir, 'PROMPT.txt'), 'utf8').slice(0, 120).replace(/\s+/g, ' ') + '…')); process.exit(0); }
 if (!KEY) { console.log('No GEMINI_API_KEY — run it through tools\\anim\\anim_run.ps1, which asks for the key.'); process.exit(1); }
+/* round 176: find the video wherever the answer puts it — steps[].content[] (type "video", as the title and frames scripts read it), outputs[], output_video, or deeper */
+function findVideo(o, d) { d = d || 0; if (!o || typeof o !== 'object' || d > 8) return null;
+  if (!Array.isArray(o) && (o.data || o.uri) && (o.type === 'video' || /^video\//.test(o.mime_type || o.mimeType || ''))) return o;
+  if (o.output_video) return o.output_video;
+  for (const k of Object.keys(o)) { if (k === 'data') continue; const v = findVideo(o[k], d + 1); if (v) return v; } return null; }
+/* what came back instead of a video, short, with any words the model wrote (base64 left out) */
+function answerNote(it) { const words = []; (function w(o, d) { if (!o || typeof o !== 'object' || d > 8) return; if (typeof o.text === 'string') words.push(o.text); for (const k of Object.keys(o)) if (k !== 'data') w(o[k], d + 1); })(it, 0);
+  return 'keys: ' + Object.keys(it || {}).join(',') + (words.length ? ' · said: ' + words.join(' ').replace(/\s+/g, ' ').slice(0, 240) : ''); }
 async function call(url, opt) {
   const r = await fetch(url, { ...opt, headers: { 'x-goog-api-key': KEY, 'Content-Type': 'application/json', ...(opt && opt.headers) } });
   const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
@@ -49,8 +57,8 @@ async function make(q) {
     }
     const why = JSON.stringify(it.errors || it.error || '');
     if (it.status !== 'completed') { if (QUOTA.test(why)) { const x = new Error(why); x.quota = 1; throw x; } throw new Error(it.status + ' — ' + why.slice(0, 300)); }
-    const v = it.output_video || (it.steps || []).map(x => x.output_video || x.video).find(Boolean);
-    if (!v) throw new Error('finished but no video in the answer');
+    const v = findVideo(it);
+    if (!v) { try { fs.writeFileSync(path.join(q.dir, 'answer.json'), JSON.stringify(it, (k, x) => k === 'data' && typeof x === 'string' && x.length > 200 ? '(' + x.length + ' chars)' : x, 1)); } catch (e) {} throw new Error('finished but no video in the answer — ' + answerNote(it) + ' (the whole answer: ' + path.relative(ROOT, path.join(q.dir, 'answer.json')) + ')'); }
     if (v.data) fs.writeFileSync(out, Buffer.from(v.data, 'base64'));
     else if (v.uri) { const r = await fetch(v.uri, { headers: { 'x-goog-api-key': KEY } }); if (!r.ok) throw new Error('download ' + r.status); fs.writeFileSync(out, Buffer.from(await r.arrayBuffer())); }
     return model;

@@ -170,7 +170,7 @@ function villagePlan(stage,ok,water){
   for(var gy2=-10;gy2<=10;gy2++)for(var gx2=-10;gx2<=10;gx2++){ var dg=Math.hypot(gx2+0.5,gy2+0.5); if(dg<=9.6)setK(gx2,gy2,dg>8.6&&st>=2?'vpave':'vgreen'); }
   VILLAGE_CORE.forEach(function(b){ for(var j=0;j<b.h;j++)for(var i=0;i<b.w;i++)setK(b.dx+i,b.dy+j,'vgrass'); for(var i2=0;i2<b.w;i2++)setK(b.dx+i2,b.dy+b.h,'vpave'); });
   plazas.forEach(function(p){ if(p.from>st)return; for(var j=0;j<p.h;j++)for(var i=0;i<p.w;i++)setK(p.x+i,p.y+j,'vplaza');
-    if(p.mon){ var TFm=VR.f175.slates?(VR_EXTRA.town||{}):{}; P('statue',p.fx+1,p.fy+1,1,1,{},true); if(TFm.statues){ P('statue',p.x+1,p.fy+1,1,1,{},true); P('statue',p.x+p.w-2,p.fy+1,1,1,{},true); }
+    if(p.mon){ var TFm=VR.f175.slates?(VR_EXTRA.town||{}):{}, MP=typeof ZA176!=='undefined'&&ZA176.monIn();      /* round 176: the painted monument (27zzzzD) stands here instead */ if(!MP)P('statue',p.fx+1,p.fy+1,1,1,{},true); if(TFm.statues&&!MP){ P('statue',p.x+1,p.fy+1,1,1,{},true); P('statue',p.x+p.w-2,p.fy+1,1,1,{},true); }
       P('vdress',p.fx-1,p.fy+3,1,1,{id:'vp_bench'},false); P('vdress',p.fx+3,p.fy+3,1,1,{id:'vp_bench'},false); P('vdress',p.x,p.y+p.h-1,1,1,{id:'vp_signpost'},false);
       plan.landmarks.push({x:p.x,y:p.y,w:p.w,h:p.h,text:'The Heroes\' Square — before the Hall of Deeds, where the village raises a stone to every hero it remembers.'}); return; }
     P('fountain',p.fx,p.fy,3,3,{rune:'#6fe3f5'},true);

@@ -200,6 +200,7 @@ def process(q, src):
 
 def pack(J):
     """Atlas pages per family (objects) and one file per ground texture."""
+    _ip0 = os.path.join(ASSETS, 'index.json'); _tex0 = set(json.load(open(_ip0)).get('tex', {})) if os.path.exists(_ip0) else set()
     os.makedirs(os.path.join(ASSETS, 'tex'), exist_ok=True); index = {'v': V, 'res': RES, 'pages': [], 'items': {}, 'tex': {}}; fams = {}
     for q in J['requests']:
         mf = os.path.join(OUT, 'sheets', q['id'] + '.json')
@@ -210,7 +211,7 @@ def pack(J):
             p = os.path.join(OUT, 'items', it['id'] + '.png')
             if q['kind'] == 'room': index.setdefault('rooms', {})[it['id']] = 'rooms/' + it['id'] + '.webp'; continue
             if not os.path.exists(p): continue
-            if q['kind'] == 'tex' and os.path.exists(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) and os.path.getmtime(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) >= os.path.getmtime(p) and '--full' not in sys.argv: index['tex'][it['id']] = None; continue      # round 145g: an unchanged texture is not saved again
+            if q['kind'] == 'tex' and os.path.exists(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) and os.path.getmtime(os.path.join(ASSETS, 'tex', it['id'] + '.webp')) >= os.path.getmtime(p) and '--full' not in sys.argv: index['tex'][it['id']] = None if it['id'] in _tex0 else {'file': 'tex/' + it['id'] + '.webp', 'horiz': bool(it.get('horiz'))}; continue      # round 176: a texture saved by a run that stopped before its index is still listed      # round 145g: an unchanged texture is not saved again
             if q['kind'] == 'tex': Image.open(p).convert('RGB').save(os.path.join(ASSETS, 'tex', it['id'] + '.webp'), quality=88); index['tex'][it['id']] = {'file': 'tex/' + it['id'] + '.webp', 'horiz': bool(it.get('horiz'))}
             else: fams.setdefault(q['fam'], []).append((it, p))
     # round 124b — THE GUARD (round 120 wrote an index from a partial copy of the pictures and the game lost 2,300 painted items, its ground
@@ -231,6 +232,17 @@ def pack(J):
             if index['tex'].get(k, 1) is None: index['tex'][k] = v
         for fam, L in fams.items():
             if all(os.path.getmtime(p) < im0 for it, p in L) and all(it['id'] in cur0.get('items', {}) for it, p in L): keep.add(fam)
+        # round 176: --fams lists what would be packed (and why) and stops; --fam a,b packs only those families (one short run each on the PC)
+        if '--fams' in sys.argv:
+            for fam, L in sorted(fams.items()):
+                if fam in keep: continue
+                new = [it['id'] for it, p in L if it['id'] not in cur0.get('items', {})]; ch = [it['id'] for it, p in L if it['id'] in cur0.get('items', {}) and os.path.getmtime(p) >= im0]
+                print('FAM %s  items %d  new %d  newer-than-index %d  e.g. %s' % (fam, len(L), len(new), len(ch), ', '.join((new or ch)[:4])))
+            raise SystemExit(0)
+        if '--fam' in sys.argv:
+            only = set(sys.argv[sys.argv.index('--fam') + 1].split(',')); keep |= set(f for f in fams if f not in only)
+            for f in only:
+                if f not in fams: print('no family called ' + f)
         for k, v in cur0.get('items', {}).items():
             if v[0].rsplit('-', 1)[0] in keep: index['items'][k] = v
         for pg in cur0.get('pages', []):
