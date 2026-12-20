@@ -59,8 +59,10 @@ try{ var _zc=JSON.parse(sessionStorage.getItem('zeldara_current')||'null'); if(_
 // ═══════════ the title-screen menus (DOM, over the Phaser title) ═══════════
 var ZProfilesUI={
   el:null,
-  open:function(html){ var el=ZProfilesUI.el; if(!el){ el=ZProfilesUI.el=document.createElement('div'); el.id='zp-modal'; (document.getElementById('app')||document.body).appendChild(el); ZProfilesUI.css(); }
-    el.innerHTML='<div class="zp-box">'+html+'</div>'; el.style.display='flex'; var inp=el.querySelector('input[autofocus]'); if(inp)setTimeout(function(){ inp.focus(); },30); },
+  open:function(html){ var el=ZProfilesUI.el; if(!el){ el=ZProfilesUI.el=document.createElement('div'); el.id='zp-modal'; (document.getElementById('app')||document.body).appendChild(el); ZProfilesUI.css();
+      /* round 176: a phone sends the tap that opened this box again as a click ~300 ms later, onto whatever button now lies under the finger */
+      el.addEventListener('click',function(e){ if(Date.now()-(ZProfilesUI._ot||0)<380){ e.stopPropagation(); e.preventDefault(); } },true); }
+    ZProfilesUI._ot=Date.now(); el.innerHTML='<div class="zp-box">'+html+'</div>'; el.style.display='flex'; var inp=el.querySelector('input[autofocus]'); if(inp)setTimeout(function(){ inp.focus(); },30); },
   close:function(){ if(ZProfilesUI.el)ZProfilesUI.el.style.display='none'; },
   isOpen:function(){ return !!(ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'); },
   esc:function(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); },
@@ -128,6 +130,7 @@ var ZProfilesUI={
     document.getElementById('zp-ren').onclick=function(){ var n=prompt('New name for '+p.name+':',p.name); if(n&&ZSave.renamePlayer(p.id,n)){ p=ZSave.load().players.find(function(q){ return q.id===p.id; }); ZProfilesUI.slots(p,start,false,'Renamed.'); } };
     document.getElementById('zp-delp').onclick=function(){ var b=this; if(b.dataset.sure!=='1'){ b.dataset.sure='1'; b.textContent='Remove '+p.name+' and all '+ZSave.SLOTS+' saves?'; return; } ZSave.deletePlayer(p.id); ZProfilesUI.returning(start); }; },
   css:function(){ var st=document.createElement('style'); st.textContent=
+    '@media (max-height:760px){#zp-modal .zp-box>.zp-row:last-child{position:sticky;bottom:-20px;background:#0d1424;margin:0 -22px -20px;padding:10px 22px 14px;border-top:1px solid #2a4a6a;z-index:2}}'+      /* round 176: on a phone the Begin / Continue / Back row stays in view while the rest scrolls */
     '#zp-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,6,14,.72);z-index:9000;font-family:"Segoe UI",system-ui,sans-serif}'+
     '.zp-slots{max-height:min(58vh,560px);overflow-y:auto;overscroll-behavior:contain;padding-right:4px;margin:4px 0}.zp-slots::-webkit-scrollbar{width:8px}.zp-slots::-webkit-scrollbar-thumb{background:#2a4a6a;border-radius:4px}'+'.zp-box{background:#0d1424;border:1px solid #2a4a6a;border-radius:14px;padding:20px 22px;width:min(560px,92vw);max-height:86vh;overflow:auto;color:#dfe8f4;box-shadow:0 10px 40px rgba(0,0,0,.6)}'+
     '.zp-hero.on{border-color:#6fe3f5!important;box-shadow:0 0 0 2px rgba(111,227,245,.45),0 0 18px rgba(111,227,245,.35)}.zp-go{background:linear-gradient(#2c6a5a,#1c4a40)!important;border-color:#6fe3f5!important;color:#eafffb!important;font-weight:700}.zp-go:disabled{opacity:.45;cursor:default}'+

@@ -22,23 +22,25 @@ var ZScn={
   // round 144 (Kris ✓ L1 "load the paintings when they are needed"): the logo candidates (Lab-only) are never fetched by the game; the pictures
   // only sites, cut-scenes, ceremonies and the end use (LATER) are fetched in the background once the world is up (ZScn.loadLater), and a
   // site's loading screen waits for them; the village and the land (everything else) come first.
-  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|title164|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch|interior|trophies|glory166|sigil165|roads166)/,      /* round 167 (l_area ✓): the rooms' pictures (interior, trophies, the Hall's altar, the sigil stones, the road trial) come in the background too */
+  TITLE:['logoz_01','title_bg_1','btn_01_new','btn_01_ret','btn_01_lit','btn_02_blank','btn_02_blank_long'], SKIPPG:/^(logo)-/, LATER:/^(end162|title164|light15[79]|wall157|spirit158|site159|site160|village160|frames|fx|gd_|gloop|surth_|swall|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|spirit40_|sky-|furnish|void|dungeon|backdrops|bifrost|trial|fa_|forge|boss-|r1\d\d|notch|interior|trophies|glory166|sigil165|roads166|rig175|sideg175|roads174|houses174|pier175|boats174|crypt175|slates175)/,      /* round 167 (l_area ✓): the rooms' pictures (interior, trophies, the Hall's altar, the sigil stones, the road trial) come in the background too */
   KEEP:['hero_portrait_m','hero_portrait_f'],      /* their pages come at boot all the same (the profile picker and the pack show them) */
-  SITEX:/^(end162|title164|village160|spirit158|spirit40_|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|furnish|bifrost|fa_|notch|interior|trophies|glory166|sigil165|roads166)/,      /* background pages a site does not wait for (l_site) */
+  SITEX:/^(end162|title164|village160|spirit158|spirit40_|mhall_|ghearth_|asg_|asc-|aurora|feast|lodestar|furnish|bifrost|fa_|notch|interior|trophies|glory166|sigil165|roads166|rig175|sideg175|roads174|houses174|pier175|boats174|crypt175|slates175)/,      /* background pages a site does not wait for (l_site) */
 
   _later:[], doneLater:false,
   /* round 167 (l_site ✓): the background pages are a queue (_lq) a place can move its own pages to the front of (promote); inLater(re) says whether
      every background page matching re is in (fetched or failed) */
   _lq:null, _lgot:{},
-  promote:function(re){ if(!ZScn._started||ZScn.off)return; if(!ZScn._lStarted)ZScn.loadLater(); var Q=ZScn._lq; if(!Q||!Q.length)return; var t=typeof re==='function'?re:function(p){ return re.test(p); }, a=[], b=[]; Q.forEach(function(e){ (t(e[1])?a:b).push(e); }); ZScn._lq=a.concat(b); },
+  promote:function(re){ if(!ZScn._started||ZScn.off)return; if(!ZScn._lStarted)ZScn.loadLater(); var Q=ZScn._lq; if(!Q||!Q.length)return; var t=typeof re==='function'?re:function(p){ return re.test(p); }, a=[], b=[];
+    if(ZScn.LEAN){ Q.forEach(function(e){ if(t(e[1]))ZScn.need(e[1]); }); return; } Q.forEach(function(e){ (t(e[1])?a:b).push(e); }); ZScn._lq=a.concat(b); },
   inLater:function(re){ if(ZScn.doneLater||ZScn.off)return true; var M=ZScn.META, P=(M&&M.pages)||[], t=typeof re==='function'?re:function(p){ return re.test(p); }; for(var i=0;i<P.length;i++){ var p=P[i]; if(t(p)&&ZScn.LATER.test(p)&&!ZScn._keep[p]&&!ZScn._lgot[p]&&!/^seas_/.test(p))return false; } return true; },
   _keep:{},
   loadLater:function(){ if(ZScn._lStarted)return; ZScn._lStarted=true; var L=ZScn._lq=ZScn._later.slice(); ZScn._later=[]; var n=L.length; if(!n){ ZScn.doneLater=true; return; }
+    if(ZScn.LEAN){ ZScn.doneLater=true; return; }      /* round 176: lean — on demand only (need) */
     var go=function(){ var e=ZScn._lq.shift(); if(!e)return; var im=new Image(), fin=function(){ ZScn._lgot[e[1]]=1; if(--n<=0)ZScn.doneLater=true; go(); }; im.onload=function(){ ZScn.img[e[1]]=im; fin(); }; im.onerror=fin; im.src=e[2]; };
     go(); go(); go(); },      /* three at a time, so the world's own fetches keep the line */
-  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[];
+  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[]; ZScn.LEAN=ZScn.lean();
     var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; }); (ZScn.KEEP||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)ZScn._keep[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
-    (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if(ZScn.LATER.test(p)&&!ZScn._keep[p]){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
+    (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if((ZScn.LEAN||ZScn.LATER.test(p))&&!ZScn._keep[p]){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
     /* round 166 (the load audit): the title's own pages come alone first, so the painted title shows within a second or two and the old
        title never has to stand in; then the rest, six at a time, the ground textures first. Before, all 190 started at once and the title
@@ -65,7 +67,18 @@ var ZScn={
   progress:function(){ return [(ZScn._tot||0)-Math.max(0,ZScn._n||0),ZScn._tot||0]; },
   whenReady:function(f,ms){ if(ZScn.done||ZScn.off)return f(); var fired=false, go=function(){ if(!fired){ fired=true; f(); } }; ZScn._cb.push(go); setTimeout(go,ms||2500); ZScn.load(); },
   SKIP:{},      // ids to leave drawn while their sheet is being redone (none now: the henge sheet was re-rolled in round 34)
-  has:function(id){ if(ZScn.off||ZScn.SKIP[id])return false; var it=ZScn.META.items[id]; return !!(it&&ZScn.img[it[0]]); },
+  has:function(id){ if(ZScn.off||ZScn.SKIP[id])return false; var it=ZScn.META.items[id]; if(it&&!ZScn.img[it[0]]&&ZScn.LEAN&&ZScn._started)ZScn.need(it[0]); return !!(it&&ZScn.img[it[0]]); },
+  /* round 176 (Kris: on phones "users are getting stuck starting a new game, going in a loop"): LEAN — phones and small-memory machines. The
+     background pages (LATER) are not all fetched after the start (all 249 pages decode to ~1.9 GB; a phone browser closes and reloads the tab
+     long before that, which puts the player back on the title, again and again); a page comes only when something asks for one of its pictures. */
+  LEAN:false, _req:{},
+  need:function(p){ if(!p||ZScn._req[p]||ZScn.img[p]||ZScn.off)return; ZScn._req[p]=1; var im=new Image(); im.onload=function(){ ZScn.img[p]=im; ZScn._lgot[p]=1; clearTimeout(ZScn._nT); ZScn._nT=setTimeout(function(){ ZScn._lateV=(ZScn._lateV||0)+1; ZScn._sc={}; },400); }; im.onerror=function(){ ZScn._lgot[p]=1; }; im.src=ZScn.BASE+p+'.webp'; },
+  /* a load that died: the flag is set when a game starts loading and cleared after a minute of play; found on the next page load, the browser
+     closed the page while the game was loading (out of memory) — that device plays lean from now on (?lean=0 turns it back off) */
+  crashed:function(){ try{ var t=+localStorage.getItem('zeldara_boot')||0; localStorage.removeItem('zeldara_boot'); return t>0&&Date.now()-t<15*60e3; }catch(e){ return false; } },
+  booting:function(on){ try{ if(on)localStorage.setItem('zeldara_boot',String(Date.now())); else localStorage.removeItem('zeldara_boot'); }catch(e){} },
+  lean:function(){ try{ var touch=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches); if(ZScn.crashed()&&touch&&!/[?&]lean=0/.test(location.search)){ ZScn._crashed=1; try{ localStorage.setItem('zeldara_lean','1'); }catch(e){} return true; } var q=/[?&]lean=([01])/.exec(location.search); if(q){ try{ localStorage.setItem('zeldara_lean',q[1]); }catch(e){} return q[1]==='1'; } var v=null; try{ v=localStorage.getItem('zeldara_lean'); }catch(e){} if(v==='1'||v==='0')return v==='1';
+      if(window.matchMedia&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)return true; if(navigator.deviceMemory&&navigator.deviceMemory<=4)return true; return false; }catch(e){ return false; } },
   // the first of the ids that is painted (variants: pick by a number 0..1)
   pick:function(ids,r){ var L=ids.filter(ZScn.has); return L.length?L[Math.min(L.length-1,Math.floor((r||0)*L.length))]:null; },
   // size on screen when drawn h px tall (h omitted: the size it was designed for); o.w = fit this width instead
@@ -148,3 +161,6 @@ var ZScn={
   pattern:function(ctx,id,px){ var t=ZScn.tile(id,px); return t?ctx.createPattern(t,'repeat'):null; }
 };
 ZScn.load();
+/* round 176: the load-died flag — set when a game starts loading (the title's Begin / Continue start the Boot scene), cleared after a minute in play */
+(function(){ if(typeof setInterval==='undefined')return; var inT=0; setInterval(function(){ try{ if(typeof game==='undefined'||!game.scene)return; var boot=game.scene.isActive('Boot'), play=!game.scene.isActive('Title')&&!boot&&game.scene.getScenes(true).length>0;
+    if(boot&&!ZScn._bootF){ ZScn._bootF=1; ZScn.booting(true); inT=0; } if(play&&ZScn._bootF){ inT+=2; if(inT>=60){ ZScn._bootF=0; ZScn.booting(false); } } }catch(e){} },2000); })();

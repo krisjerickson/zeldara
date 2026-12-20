@@ -43,4 +43,25 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
       try{ ZDLG._q=[]; }catch(e){} ZCRYPT.enter(ws); await new Promise(r=>setTimeout(r,5000)); var c=game.scene.getScene('CryptRoom'); return c&&c._al?c._al.map(function(o){ return o.statue?o.fig:'-'; }):'no crypt'; })()""")
     check('176: in the crypt, all eight windows hold their statue (%s)' % r, isinstance(r, list) and len([x for x in r if x.startswith('cr5_')]) == 8, r)
     check('176: no page errors', not g.errs, g.errs[:3])
+# ── round 176b: the hit numbers (ZHN), style 1 ──
+with game(new=False, painted=False, w=1280, h=720, save=json.dumps({"rescued": [1], "gold": 100, "level": 5, "maxHp": 120, "hp": 100, "gloryInvite": 1, "gloryShown": 1}), query='?hn=1') as g:
+    g.wait(6000)
+    g.js("(()=>{ try{ ZDLG._q=[]; for(var i=0;i<8&&ZDLG.open&&ZDLG.cur;i++)ZDLG.cur.close(); }catch(e){} try{ _openOverlays().forEach(function(o){ if(o.id&&o.style)o.style.display='none'; }); if(typeof _resumeAll==='function')_resumeAll(); }catch(e){} return 1; })()")
+    r = g.js("""(async()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, w=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }, o={};
+      var m=ws._spawnRosterMon('thistle_hog',ws.player.x+90,ws.player.y,1,new PRNG(3)); m.hp=m.maxHp=500; o.style=ZHN.style;
+      _heroHitMonster(ws,m,10,{src:'melee',pure:true}); _heroHitMonster(ws,m,12,{src:'melee',pure:true});      /* no waits here: headless timers run slow and a number lives 0.75 s */
+      var L=ZHN.live.filter(function(p){ return p.key===m; }); o.merged=L.length===1?[L[0].amt,L[0].n]:L.length;
+      ZSTAT.say(ws,m,'combo ×1.2'); o.combo=L[0]&&L[0].ev.combo;
+      var oldTxt=[].slice.call(document.querySelectorAll('.dtx')).filter(function(e){ return /^-1[02]$/.test(e.textContent); }).length; o.old=oldTxt;
+      ps.hp-=7; await w(200); o.hurt=ZHN.live.filter(function(p){ return p.ev.who==='hero'&&p.kind==='dmg'; }).map(function(p){ return p.amt; });
+      ws._floatText(ws.player.x,ws.player.y-42,'🛡️ BLOCKED!','#88ffcc'); await w(30); o.block=ZHN.live.some(function(p){ return p.kind==='block'; });
+      ps.hp+=5; await w(200); o.heal=ZHN.live.filter(function(p){ return p.kind==='heal'; }).map(function(p){ return p.amt; });
+      ws._floatText(ws.player.x,ws.player.y-20,'Need 10g!','#ff4444'); await w(30); o.other=[].slice.call(document.querySelectorAll('.dtx')).some(function(e){ return e.textContent==='Need 10g!'; });
+      return o; })()""")
+    check('176b: hits on one foe within half a second merge into one running total (10 + 12 → %s)' % r.get('merged'), r.get('merged') == [22, 2], r)
+    check('176b: a combo word joins the number it belongs to (CHAIN ×2), and the old "-10" words are not shown twice', r.get('combo') == 'CHAIN ×2' and r.get('old') == 0, r)
+    check('176b: what the hero takes is read from his health (7), a block shows BLOCK, a heal shows +5', r.get('hurt') == [7] and r.get('block') and r.get('heal') == [5], r)
+    check('176b: other floating words are untouched ("Need 10g!")', r.get('other'), r)
+    check('176b: until Kris picks, the game shows the old words (ZHN.style 0 without ?hn)', 'style:0' in open(os.path.join(R, 'src/js/27zzzzE-hitnums176.js'), encoding='utf-8').read())
+    check('176b: no page errors (hit numbers)', not g.errs, g.errs[:3])
 print('\nround 176: %d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

@@ -1,0 +1,2 @@
+# Round 176 — the hit numbers' 25 small marks (block, perfect block, crit, dodge, combos, heals, boss bars, bane/resist). Run: .\tools\sprites\paint.ps1 -List hn176
+sc_hn176_1

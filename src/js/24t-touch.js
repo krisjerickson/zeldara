@@ -10,12 +10,13 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZTOUCH={ el:null, held:{}, dirs:{}, shown:false, force:null,
   KEYS:{w:['w','KeyW',87],a:['a','KeyA',65],s:['s','KeyS',83],d:['d','KeyD',68],space:[' ','Space',32],tab:['Tab','Tab',9],alt:['Alt','AltLeft',18],ctrl:['Control','ControlLeft',17],shift:['Shift','ShiftLeft',16],
-    x:['x','KeyX',88],z:['z','KeyZ',90],m:['m','KeyM',77],n:['n','KeyN',78],p:['p','KeyP',80],o:['o','KeyO',79],v:['v','KeyV',86],b:['b','KeyB',66],i:['i','KeyI',73],t:['t','KeyT',84],q:['q','KeyQ',81],esc:['Escape','Escape',27]},
+    x:['x','KeyX',88],z:['z','KeyZ',90],m:['m','KeyM',77],n:['n','KeyN',78],p:['p','KeyP',80],o:['o','KeyO',79],v:['v','KeyV',86],b:['b','KeyB',66],i:['i','KeyI',73],t:['t','KeyT',84],q:['q','KeyQ',81],esc:['Escape','Escape',27],
+    c:['c','KeyC',67],r:['r','KeyR',82],h:['h','KeyH',72],pm:['p','KeyP',80]},      /* round 176: the keys added since round 72 — food, ammo, mana draught, Asgard's rewind, help */
   want:function(){ if(ZTOUCH.force!==null)return ZTOUCH.force; try{ var q=/[?&]touch=([01])/.exec(location.search); if(q)return q[1]==='1'; return !!(window.matchMedia&&matchMedia('(pointer: coarse)').matches)||('ontouchstart' in window&&navigator.maxTouchPoints>0); }catch(e){ return false; } },
   on:function(v){ ZTOUCH.force=v===undefined?null:!!v; ZTOUCH.tick(); },
   // press / release a key the way the keyboard does (Phaser reads keyCode; the game's own listeners read key)
   key:function(k,down){ var K=ZTOUCH.KEYS[k]; if(!K)return; if(down&&ZTOUCH.held[k])return; if(!down&&!ZTOUCH.held[k])return; ZTOUCH.held[k]=down?1:0;
-    try{ var ev=new KeyboardEvent(down?'keydown':'keyup',{key:K[0],code:K[1],bubbles:true,cancelable:true,altKey:k==='alt'&&down,ctrlKey:k==='ctrl'&&down,shiftKey:k==='shift'&&down});
+    try{ var ev=new KeyboardEvent(down?'keydown':'keyup',{key:K[0],code:K[1],bubbles:true,cancelable:true,altKey:k==='alt'&&down,ctrlKey:k==='ctrl'&&down,shiftKey:(k==='shift'||k==='pm')&&down});
       Object.defineProperty(ev,'keyCode',{get:function(){ return K[2]; }}); Object.defineProperty(ev,'which',{get:function(){ return K[2]; }}); ev._ztouch=1; document.dispatchEvent(ev); }catch(e){} },
   tap:function(k){ ZTOUCH.key(k,true); setTimeout(function(){ ZTOUCH.key(k,false); },90); },
   releaseAll:function(){ Object.keys(ZTOUCH.held).forEach(function(k){ if(ZTOUCH.held[k])ZTOUCH.key(k,false); }); ZTOUCH.stick(null); },
@@ -23,7 +24,7 @@ var ZTOUCH={ el:null, held:{}, dirs:{}, shown:false, force:null,
   stick:function(v){ var want={}; if(v&&Math.hypot(v.x,v.y)>0.28){ var a=Math.atan2(v.y,v.x), s=Math.PI/8; if(a>-3*s&&a<3*s)want.d=1; if(a>5*s||a<-5*s)want.a=1; if(a>s&&a<7*s)want.s=1; if(a<-s&&a>-7*s)want.w=1; }
     ['w','a','s','d'].forEach(function(k){ if(want[k]&&!ZTOUCH.held[k])ZTOUCH.key(k,true); else if(!want[k]&&ZTOUCH.held[k])ZTOUCH.key(k,false); }); },
   BTN:[['atk','⚔','space',1,'Attack'],['tab','✋','tab',0,'Talk / open'],['roll','🤸','alt',0,'Roll'],['bow','🏹','ctrl',0,'Bow'],['spell','✨','x',0,'Spell'],['skill','💥','z',0,'Skill'],['def','🛡','shift',2,'Defend (hold)']],
-  MORE:[['m','🐎','Mount'],['n','🐾','Familiar'],['p','💣','Throw flask'],['v','✦','Godsbane'],['b','🗺','Map'],['q','📜','Quests'],['i','🎒','Inventory'],['t','📖','Tome'],['esc','⏸','Pause']],
+  MORE:[['m','🐎','Mount'],['n','🐾','Familiar'],['p','💣','Throw flask'],['v','✦','Godsbane'],['b','🗺','Map'],['q','📜','Quests'],['i','🎒','Inventory'],['t','📖','Tome'],['o','🍖','Eat'],['pm','💧','Mana draught'],['c','➶','Next ammo'],['r','⟲','Rewind (Asgard)'],['h','❓','Help'],['esc','⏸','Pause']],
   build:function(){ if(ZTOUCH.el||typeof document==='undefined')return; var el=ZTOUCH.el=document.createElement('div'); el.id='ztouch';
     el.innerHTML='<div class="zt-pad"><div class="zt-base"><div class="zt-knob"></div></div></div><div class="zt-btns">'+ZTOUCH.BTN.map(function(b){ return '<button class="zt-b zt-'+b[0]+'" data-k="'+b[2]+'" data-hold="'+(b[3]===2?1:0)+'" aria-label="'+b[4]+'">'+b[1]+'</button>'; }).join('')+
       '<button class="zt-b zt-more" aria-label="More">≡</button></div><div class="zt-menu">'+ZTOUCH.MORE.map(function(b){ return '<button class="zt-m" data-k="'+b[0]+'"><span>'+b[1]+'</span>'+b[2]+'</button>'; }).join('')+'</div>';
@@ -36,7 +37,7 @@ var ZTOUCH={ el:null, held:{}, dirs:{}, shown:false, force:null,
       '.zt-def{right:150px;bottom:96px;width:46px;height:46px;font-size:18px}.zt-more{right:96px;bottom:150px;width:42px;height:42px;font-size:20px}'+
       '.zt-menu{position:absolute;right:max(14px,env(safe-area-inset-right));bottom:240px;display:none;grid-template-columns:repeat(5,58px);gap:6px;pointer-events:auto;background:rgba(8,12,20,.82);border:1px solid rgba(255,242,176,.35);border-radius:12px;padding:8px}.zt-menu.on{display:grid}'+
       '.zt-m{border:1px solid rgba(255,242,176,.3);border-radius:8px;background:rgba(20,30,46,.9);color:#e8eef8;font:600 10px "Segoe UI",sans-serif;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none}.zt-m span{font-size:20px}'+
-      '@media (max-height:430px){.zt-btns{transform:scale(.82);transform-origin:right bottom}.zt-menu{bottom:190px}}'+
+      '@media (max-height:430px){.zt-btns{transform:scale(.82);transform-origin:right bottom}.zt-menu{bottom:190px;grid-template-columns:repeat(7,52px)}}'+
       'body.ztouch-on #ctrl-hint{display:none!important}body.ztouch-on #action-icon-bar{transform:scale(.72);transform-origin:center bottom}';
     document.head.appendChild(st); document.body.appendChild(el);
     // the stick

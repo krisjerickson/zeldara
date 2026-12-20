@@ -11,7 +11,7 @@ class TitleScene extends Phaser.Scene{
     document.body.classList.add('bars-hidden'); document.body.classList.add('on-title');
     this.events.once('shutdown', function(){ document.body.classList.remove('bars-hidden'); document.body.classList.remove('on-title'); });
     // players + save slots live in 04d-profiles.js (ZSave / ZProfilesUI)
-    var moved=ZSave.migrateLegacy(), start=function(isNew){ ZProfilesUI.close(); self.scene.start('Boot',{newGame:isNew}); };
+    var moved=ZSave.migrateLegacy(), start=function(isNew){ ZProfilesUI.close(); try{ if(typeof ZScn!=='undefined'&&ZScn.booting){ ZScn._bootF=1; ZScn.booting(true); } }catch(e){} self.scene.start('Boot',{newGame:isNew}); };      /* round 176: the load-died flag (04h) */
     this.events.once('shutdown',function(){ ZProfilesUI.close(); });
     var has=ZSave.players().length>0, brand=(typeof ZBrand!=='undefined'&&ZBrand.HOME)?ZBrand.HOMES.find(function(x){ return x.id===ZBrand.HOME; }):null;
     this._opts={sym:brand?ZBrand.LOGO:null,word:brand?ZBrand.WORDMARK:null,btns:['NEW PLAYER','RETURNING PLAYER']};      /* round 175 (Kris on the title: "we don't have the returning player button shown here"): both buttons always — with no one saved yet, Returning player opens New player */
@@ -31,7 +31,10 @@ class TitleScene extends Phaser.Scene{
       note('Last played: '+lp.name+'  ·  '+ZSave.players().length+' player'+(ZSave.players().length===1?'':'s')+' on this device','#5f8ea0');
       // back from a graphics reset (20-game-config.js): continue the same player + slot straight away
       var rs=null; try{ rs=sessionStorage.getItem('qoz_resume'); sessionStorage.removeItem('qoz_resume'); }catch(e){}
-      if(rs&&Date.now()-(+rs)<60000&&ZSave.current&&ZSave.read())this.time.delayedCall(60,function(){ self.scene.start('Boot',{newGame:false}); });
+      if(rs&&Date.now()-(+rs)<60000&&ZSave.current&&ZSave.read())this.time.delayedCall(60,function(){ start(false); });
+      /* round 176: after a load the device could not finish (out of graphics memory), say so — and that lighter pictures are on now */
+      var glm=null; try{ glm=sessionStorage.getItem('zeldara_glmsg'); sessionStorage.removeItem('zeldara_glmsg'); }catch(e){}
+      if(glm||(typeof ZScn!=='undefined'&&ZScn._crashed))note('This device ran short of graphics memory last time — lighter pictures are on now. Choose your game below.','#ffcf8a');
     }
     // the home page's buttons arrive here as /play?start=new or ?start=returning (also noted in sessionStorage, in case a redirect drops the query): open that dialog straight away
     try{ var q=new URLSearchParams(location.search).get('start'); if(!q){ q=sessionStorage.getItem('zeldara_start'); } sessionStorage.removeItem('zeldara_start'); if(q&&!window._zStartUsed){ window._zStartUsed=true; if(history.replaceState)history.replaceState(null,'',location.pathname); this.time.delayedCall(80,function(){ if(q==='returning'&&has)ZProfilesUI.returning(start); else if(q==='new'||q==='returning')ZProfilesUI.newGame(start); }); } }catch(e){}

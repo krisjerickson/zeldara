@@ -56,7 +56,7 @@ P = json.load(open(os.path.join(R, 'sprites', 'anim', 'plan.json')))['requests']
 check('the animation requests: 126 hero moves, 680 in all (or the plan is made on the PC)', (len(P) == 680 and sum(1 for q in P if q['wave'] == 'H') == 126) or not P, len(P))
 th = open(os.path.join(R, 'lab', 'src', 'js', '79t0-lab-themes.js'), encoding='utf-8').read()
 m = re.search(r'var TH175=(\{.*?\});\n', th, re.S); T = json.loads(m.group(1))
-check('the Lab by theme: 20 tabs, short names, every picture has its blob', len(T['T']) == 20 and all(len(t['s']) <= 9 for t in T['T']) and all(i[0] in T['B'] for t in T['T'] for s in t['sec'] for k in ('imgs', 'vids') for i in s.get(k, [])))
+check('the Lab by theme: %d tabs (20 in round 175, + Numbers and Difficulty in 176b), short names, every picture has its blob' % len(T['T']), len(T['T']) >= 20 and all(len(t['s']) <= 9 for t in T['T']) and all(i[0] in T['B'] for t in T['T'] for s in t['sec'] for k in ('imgs', 'vids') for i in s.get(k, [])))
 sets = open(os.path.join(R, 'lab', 'src', 'js', '99-lab-sets.js'), encoding='utf-8').read()
 check('the theme tabs are the Lab\'s buttons; the rounds are in the drop-down', "var LAB_NOW=['tRun'" in sets)
 # ── round 175f: the play-test and the town audit on the old village ──
