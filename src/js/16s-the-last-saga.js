@@ -119,8 +119,8 @@ class FeastHallScene extends Phaser.Scene{
     this.cameras.main.startFollow(cont,true,0.12,0.12);
     this.keys=this.input.keyboard.addKeys({UP:'UP',DOWN:'DOWN',LEFT:'LEFT',RIGHT:'RIGHT',W:'W',A:'A',S:'S',D:'D',TAB:Phaser.Input.Keyboard.KeyCodes.TAB});
     this.input.keyboard.on('keydown-TAB',function(e){ e.preventDefault(); });
-    this.prompt=domText(this,W/2,H/2,'',{fontSize:'8px',color:'#ffff88',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI',align:'center'}).setOrigin(.5).setDepth(9500);
-    domText(this,W/2,H*0.995,'▼ Back to the throne hall',{fontSize:'7px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5,1).setDepth(9300);
+    this.prompt=domText(this,W/2,H/2,'',{fontSize:'9px',color:'#ffff88',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI',align:'center'}).setOrigin(.5).setDepth(9500);
+    domText(this,W/2,H*0.995,'▼ Back to the throne hall',{fontSize:'9px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5,1).setDepth(9300);
     this.add.particles(0,0,'dot',{x:{min:W*0.1,max:W*0.9},y:{min:H*0.2,max:H},lifespan:{min:3000,max:6000},speedY:{min:-8,max:-2},speedX:{min:-4,max:4},scale:{start:0.35,end:0},alpha:{start:0.5,end:0},tint:0xfff0b0,frequency:120,blendMode:'ADD'}).setDepth(9100);
     if(!this._freed&&!ps._fhOrbsSeen){ ps._fhOrbsSeen=1; this.time.delayedCall(700,function(){ ZLS.play(ps,'fh_orbs'); }); }
     else if(this._freed&&!ps.godsTold)showNotif('✨ Odin and Freya wait by the fire — [Tab] to talk with them.','#fff2b0'); }

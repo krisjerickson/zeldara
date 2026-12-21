@@ -5,6 +5,9 @@
 // ║ labels and prompts: same x / y / alpha / origin API, tweens work on it.
 // ║   domText(scene, x, y, text, style) → proxy
 // ═══════════════════════════════════════════════════════════════════════
+// Steam Deck: no world label shows smaller than DTX_MIN px on screen (Valve asks for 9 px or more at 1280×800), however far a camera
+// zooms out (the Glory room's fit, the phone's 18 % zoom-out, the soul-lines pull-back). A tween on scale still shrinks it as before.
+var DTX_MIN=9;
 function _dtxHost(scene){
   if(scene._dtxHost&&scene._dtxHost.isConnected)return scene._dtxHost;
   var app=document.getElementById('app')||document.body, h=document.createElement('div'); h.className='dtx-host'; app.appendChild(h); scene._dtxHost=h;
@@ -25,7 +28,7 @@ function _dtxProject(scene){
     var on=t.visible&&t.alpha>0.01&&sx>-300&&sx<cw+300&&sy>-120&&sy<ch+120, el=t._el;
     if(!on){ if(el.style.display!=='none')el.style.display='none'; continue; }
     if(el.style.display==='none')el.style.display='';
-    var fs=Math.round(t._fs*z*t.scaleY*10)/10; if(t._lastFs!==fs){ el.style.fontSize=fs+'px'; t._lastFs=fs; }
+    var fs=Math.round(Math.max(t._fs*z,DTX_MIN)*t.scaleY*10)/10; if(t._lastFs!==fs){ el.style.fontSize=fs+'px'; t._lastFs=fs; }
     el.style.transform='translate('+Math.round(sx)+'px,'+Math.round(sy)+'px) translate('+(-t.originX*100)+'%,'+(-t.originY*100)+'%)';
     var a=Math.round(t.alpha*100)/100; if(t._lastA!==a){ el.style.opacity=a; t._lastA=a; }
     if(t._lastD!==t.depth){ el.style.zIndex=Math.round(t.depth*10); t._lastD=t.depth; } }
