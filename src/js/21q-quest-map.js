@@ -16,14 +16,15 @@ var ZQMAP={ on:true, _c:null, _t:0,
   list:function(ws){ ws=ws||ZQMAP.ws(); if(!ws||!ws.wd||!ws.playerState)return []; var now=Date.now(); if(ZQMAP._c&&now-ZQMAP._t<600&&ZQMAP._c.ws===ws)return ZQMAP._c.L;
     var wd=ws.wd, ps=ws.playerState, cq=ps.completedQuests||[], out=[], seen={}, ex=function(S){ return typeof _wmExplored!=='function'||_wmExplored(ps,S.tx+1.5,S.ty+1.5); },
       done=function(S,key){ return cq.indexOf(key)>=0||cq.indexOf(S.id)>=0; },
-      add=function(S,o){ if(!S||seen[S.id])return; seen[S.id]=1; out.push(Object.assign({id:S.id,tx:S.tx+1.5,ty:S.ty+1.5,S:S},o)); },
+      add=function(S,o){ if(!S||S.id==null||!isFinite(S.tx)||!isFinite(S.ty)||seen[S.id])return; seen[S.id]=1; out.push(Object.assign({id:S.id,tx:S.tx+1.5,ty:S.ty+1.5,S:S},o)); },
       nm=function(S){ try{ return typeof _siteLabel==='function'?_siteLabel(S):(S.name||S.type); }catch(e){ return S.name||S.type; } },
       gives=function(S){ return typeof _wmGives==='function'?_wmGives(S):''; };
     if(ps.activeQuest){ var A=ZQMAP.siteOf(wd,ps.activeQuest); if(A)add(A,{act:true,ic:'⭐',title:nm(A),sub:'your quest from the guild'+(gives(A)?' · '+gives(A):'')}); }
     (ps.unlockedSections||[1]).slice().sort().forEach(function(r){ var R=(typeof WM_REGION_NAMES!=='undefined'&&WM_REGION_NAMES[r])||('Region '+r);
       ['tower','dungeon'].forEach(function(t){ var S=ZQMAP.siteOf(wd,'s'+r+'_'+t); if(!S||done(S,'s'+r+'_'+t))return; var G=typeof _bossSiteGate==='function'?_bossSiteGate(ps,S,wd.sites):{open:true,left:[]};
-        add(S,{ic:t==='tower'?'🗼':'🕳',title:nm(S),sub:R+' · '+(G.open?'the boss waits'+(gives(S)?' · '+gives(S):''):'sealed — clear '+G.left.length+' more treasure site'+(G.left.length===1?'':'s'))});
-        if(!G.open)(G.left||[]).forEach(function(B){ add(B,{ic:'💰',title:nm(B),sub:R+' · a treasure site — clearing it helps unseal the boss'}); }); });
+        add(S,{ic:t==='tower'?'🗼':'🕳',title:nm(S),sub:R+' · '+(G.open?'the boss waits'+(gives(S)?' · '+gives(S):''):G.sigil?'sealed — '+G.done+' of '+G.need+' quarters of the sigil stone':'sealed — clear '+G.left.length+' more treasure site'+(G.left.length===1?'':'s'))});
+        if(!G.open&&G.sigil){ ZQMAP.sigilSites(ws,r).forEach(function(B){ if(B===S||!ex(B))return; add(B,{ic:'🧩',title:nm(B),sub:R+' · holds a quarter of the sigil stone'}); }); }      /* round 177f (play-test): the tower's gate lists the missing quarters by name only — show the real sites the journal points to */
+        else if(!G.open)(G.left||[]).forEach(function(B){ add(B,{ic:'💰',title:nm(B),sub:R+' · a treasure site — clearing it helps unseal the boss'}); }); });
       (wd.sites||[]).forEach(function(S){ if(S.section!==r||!ex(S))return;
         if(S.type==='harbor'&&!S.castle&&!done(S,'s'+r+'_harbor'))add(S,{ic:'⚓',title:nm(S),sub:R+' · the harbor'+(gives(S)?' · '+gives(S):'')});
         else if(S.type==='harbor'&&S.castle&&(ps.castlesDone||[]).indexOf(S.castle)<0)add(S,{ic:'🏰',title:nm(S),sub:R+' · a castle isle'+(gives(S)?' · '+gives(S):'')});
@@ -33,11 +34,15 @@ var ZQMAP={ on:true, _c:null, _t:0,
     out.forEach(function(q){ q.d=Math.hypot(q.tx-px,q.ty-py); var a=Math.atan2(q.ty-py,q.tx-px); q.dir=['E','SE','S','SW','W','NW','N','NE'][((Math.round(a/(Math.PI/4))%8)+8)%8]; });
     out.sort(function(a,b){ return (b.act?1:0)-(a.act?1:0)||a.d-b.d; }); out=out.slice(0,14); out.forEach(function(q,i){ q.n=i+1; });
     ZQMAP._c={ws:ws,L:out}; ZQMAP._t=now; return out; },
+  // round 177f: the real sites that still hold a quarter of a realm's sigil stone (from the journal's own steps), in the journal's order
+  sigilSites:function(ws,r){ try{ if(typeof ZSIG==='undefined'||!ZSIG.steps)return []; var cq=ws.playerState.completedQuests||[], has=function(k){ return cq.indexOf(k)>=0; };
+    return ZSIG.steps(ws,r,has).filter(function(s){ return !s.done&&s.S&&s.S.id!=null&&isFinite(s.S.tx); }).map(function(s){ return s.S; }); }catch(e){ return []; } },
   // the next step on the main path — one clear thread through the game (round 85 quest review, doc 42 §3)
   next:function(ws){ ws=ws||ZQMAP.ws(); if(!ws||!ws.playerState)return null; var ps=ws.playerState, wd=ws.wd, cq=ps.completedQuests||[], has=function(k){ return cq.indexOf(k)>=0; }, RN=function(r){ return (typeof WM_REGION_NAMES!=='undefined'&&WM_REGION_NAMES[r])||('region '+r); };
     for(var r=1;r<=4;r++){ var T=ZQMAP.siteOf(wd,'s'+r+'_tower'), Dn=ZQMAP.siteOf(wd,'s'+r+'_dungeon'); if(has('s'+r+'_tower')&&has('s'+r+'_dungeon'))continue;
       var G=T&&typeof _bossSiteGate==='function'?_bossSiteGate(ps,T,wd.sites):null;
-      if(G&&!G.open)return {t:'Clear the treasure sites of the '+RN(r)+' ('+G.done+' / '+G.need+') to unseal its boss tower and dungeon',S:G.left[0]};
+      if(G&&!G.open&&G.sigil){ var Q=ZQMAP.sigilSites(ws,r); return {t:'Gather the four quarters of the '+RN(r)+'\'s sigil stone ('+G.done+' / '+G.need+') to open its boss tower — the journal (Q) says where',S:Q[0]||null}; }
+      if(G&&!G.open){ var L0=(G.left||[]).filter(function(B){ return B&&B.id!=null&&isFinite(B.tx); }); return {t:'Clear the treasure sites of the '+RN(r)+' ('+G.done+' / '+G.need+') to unseal its boss tower and dungeon',S:L0[0]||null}; }
       if(!has('s'+r+'_tower'))return {t:'Free the master builder in the '+RN(r)+'\'s boss tower'+(r<4?' — he opens the way into the next realm':''),S:T};
       if(!has('s'+r+'_dungeon'))return {t:'Defeat the boss of the '+RN(r)+'\'s dungeon'+(Dn&&_wmGives(Dn)?' ('+_wmGives(Dn)+')':''),S:Dn}; }
     if(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps)){ var fd=(ps.forgesDone||[]).length; if(fd<4)return {t:'The four forges have risen — the next forge awaits ('+fd+' / 4 lit)',S:null}; return {t:'Muspelheim, the Spirit Saga and beyond — see the Quest journal',S:null}; }

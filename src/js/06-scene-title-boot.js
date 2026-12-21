@@ -22,13 +22,13 @@ class TitleScene extends Phaser.Scene{
     if(!this._brand)this.add.text(w/2,h*0.22,'THE QUESTS OF ZOLA AND ZOLDOR',{fontSize:'30px',color:'#63f2dc',fontFamily:'Segoe UI',fontStyle:'bold'}).setOrigin(.5);
     var newBtn=this._mkBtn(rects[0],'NEW PLAYER');
     newBtn.on('pointerup',function(){ ZProfilesUI.newGame(start); });
-    var foot=h-14, note=function(t,col){ self.add.text(w/2,foot,t,{fontSize:'11px',color:col,fontFamily:'Segoe UI'}).setOrigin(.5,1); foot-=16; };
+    var foot=h-14, note=function(t,col){ self.add.text(w/2,foot,t,{fontSize:'11px',color:col,fontFamily:'Segoe UI',stroke:'#050b14',strokeThickness:3}).setOrigin(.5,1); foot-=16; };      /* round 177f (play-test): a dark edge, so the notes read over the clouds on a phone */
     var cBtn=rects[1]?this._mkBtn(rects[1],'RETURNING PLAYER'):null;
     if(cBtn)cBtn.on('pointerup',function(){ ZProfilesUI.returning(start); });
     if(has){
       var lp=ZSave.players()[0];
       if(moved)note('Your earlier save is now under “'+moved.name+'”, slot 1 (rename it there).','#7fb08a');
-      note('Last played: '+lp.name+'  ·  '+ZSave.players().length+' player'+(ZSave.players().length===1?'':'s')+' on this device','#5f8ea0');
+      note('Last played: '+lp.name+'  ·  '+ZSave.players().length+' player'+(ZSave.players().length===1?'':'s')+' on this device','#9cc6d6');
       // back from a graphics reset (20-game-config.js): continue the same player + slot straight away
       var rs=null; try{ rs=sessionStorage.getItem('qoz_resume'); sessionStorage.removeItem('qoz_resume'); }catch(e){}
       if(rs&&Date.now()-(+rs)<60000&&ZSave.current&&ZSave.read())this.time.delayedCall(60,function(){ start(false); });

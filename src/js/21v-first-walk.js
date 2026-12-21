@@ -87,7 +87,7 @@ var ZWALK={ on:true,
   step:function(ws,dt){ var O=ZWALK._ow; if(!O||O.ws!==ws||!O.im||!O.im.active)return; var P=ws.player, ps=ws.playerState, dP=Math.hypot(P.x-O.x,P.y-O.y), moving=false;
     if(ps.walk==='follow'&&O.path&&!(typeof _anyModalOpen==='function'&&_anyModalOpen())){
       if(dP>ZWALK.WAIT)O.wait=true; else if(dP<ZWALK.GO)O.wait=false;
-      if(O.wait){ O.t+=dt; if(O.t>6){ O.t=0; showNotif('Master Oswin waits for you — follow him to the guild','#ffe9a8'); } }
+      if(O.wait){ O.t+=dt; if(O.t>6){ O.t=0; showNotif('Master Oswin waits for you — walk up to him and he leads on to the guild','#ffe9a8');      /* round 177f (play-test): "follow him" read as if he should be moving; he waits until you are close */ } }
       else { var tg=O.path[O.i]; if(tg){ var dx=tg.x-O.x, dy=tg.y-O.y, L=Math.hypot(dx,dy), st=ZWALK.SPD*dt; if(L<=st){ O.x=tg.x; O.y=tg.y; O.i++; } else { O.x+=dx/L*st; O.y+=dy/L*st; O.im.setFlipX(dx<0); } moving=true; }
         else { ZWALK.unspawn(ws); if(typeof ZDLG!=='undefined'&&ZDLG.on)ZDLG.say(ZOSW_NAME(),'Here we are — my guild hall. In you come: Tab at the door.',{id:'npc_guild',icon:'📜'}); ZWALK.go(ws,'guild'); return; } } }
     else if(dP<TILE*6)O.im.setFlipX(P.x<O.x);
