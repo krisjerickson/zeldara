@@ -121,7 +121,7 @@ var ZLOOM={ on:true,
 
 // ── home and the guild hall: buttons by the door ──
 var ZHOME={ tick:function(){ var B=game.scene.getScene('Building'), inB=B&&Z2.act('Building')&&B.building, t=inB&&B.building.type, bar=document.getElementById('zhome-bar');
-    var want=t==='house'?[['🏺 Trophy shelf',ZTROPHY.open]]:[];      /* round 140 (Kris: "in the guild hall something says 'the Saga Loom' over other text — remove it"): the guild hall's loom button is gone */
+    var want=[];      /* round 176c (Kris: "since we have the relic hall now, we need to remove the trophy shelf from your home") */      /* round 140 (Kris: "in the guild hall something says 'the Saga Loom' over other text — remove it"): the guild hall's loom button is gone */
     if(!want.length){ if(bar)bar.style.display='none'; return; } if(!bar){ bar=document.createElement('div'); bar.id='zhome-bar'; (document.getElementById('app')||document.body).appendChild(bar); }
     var sig=want.map(function(w){ return w[0]; }).join('|'); if(bar._sig!==sig){ bar._sig=sig; bar.innerHTML=''; want.forEach(function(w){ var b=document.createElement('button'); b.textContent=w[0]; b.onclick=w[1]; bar.appendChild(b); }); } bar.style.display=''; } };
 

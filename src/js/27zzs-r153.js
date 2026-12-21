@@ -29,7 +29,7 @@ var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true,
       var R=ZT153.RATE[bi%ZT153.RATE.length], T=t*J.n/R+bi*3.7, f0=Math.floor(T)%J.n, f1=(f0+1)%J.n, a=T-Math.floor(T);
       c.drawImage(S,(f0%cc)*b.w,Math.floor(f0/cc)*b.h,b.w,b.h,X,Y,w,h); c.save(); c.globalAlpha=a; c.drawImage(S,(f1%cc)*b.w,Math.floor(f1/cc)*b.h,b.w,b.h,X,Y,w,h); c.restore(); });
     // the windmill: its sails turn smoothly about the hub (one turn in 12 s), cut from the painting itself
-    var Mi=ZT153.mill; if(Mi&&Mi.bg&&Mi.sa&&Mi.j){ var j=Mi.j; c.drawImage(Mi.bg,dx+j.x*s,dy+j.y*s,Mi.bg.width*s,Mi.bg.height*s); c.save(); c.translate(dx+j.hx*s,dy+j.hy*s); c.rotate(-(t%12)/12*Math.PI*2); c.drawImage(Mi.sa,(j.x-j.hx)*s,(j.y-j.hy)*s,Mi.sa.width*s,Mi.sa.height*s); c.restore(); }
+    var Mi=ZT153.mill; if(Mi&&Mi.bg&&Mi.sa&&Mi.j){ var j=Mi.j; c.drawImage(Mi.bg,dx+j.x*s,dy+j.y*s,Mi.bg.width*s,Mi.bg.height*s); c.save(); c.translate(dx+j.hx*s,dy+j.hy*s); c.rotate((t%12)/12*Math.PI*2);      /* round 176c (Kris: "the windmill rotating clockwise"): it turned the other way */ c.drawImage(Mi.sa,(j.x-j.hx)*s,(j.y-j.hy)*s,Mi.sa.width*s,Mi.sa.height*s); c.restore(); }
     ZT153.more(c,dx,dy,s,t);
     // the fish (Kris: "the only OK thing")
     if(ZT153.fish&&typeof ZTL150!=='undefined'&&ZTL150.all&&ZTL150.all('tl_fish2_',6)){ var ft=(t+5)%12, fq=ZT153.leap?ZT153.leap(t):null; if(fq)ft=fq.u; if(ft<0.75){ var spots=[[640,640],[980,330],[470,430],[1080,560]], sp=fq?spots[fq.k%spots.length]:spots[Math.floor((t+5)/12)%spots.length], fid='tl_fish2_'+(Math.min(5,Math.floor(ft*8))+1), k2=36/(ZTL150.H('tl_fish2_3')||36); ZTL150.at(c,fid,dx+sp[0]*s,dy+sp[1]*s,ZTL150.H(fid)*k2*s,false); } } } };

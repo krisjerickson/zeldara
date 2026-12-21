@@ -261,6 +261,10 @@ self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.met
   e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(n=>{ if(n.status===200)c.put(r,n.clone()).catch(()=>{}); return n; }))).catch(()=>fetch(r))); });
 `);
     console.log('✓ dist/play/sw.js — assets version ' + V); }
+  // round 176c (Kris: "mobile version also lost its full-screen button … i can't go to full-screen mode"): an iPhone's browser cannot make a
+  // page full screen; added to the Home Screen the game opens full screen (this manifest, and the apple-mobile-web-app tags in the page)
+  fs.writeFileSync(D('dist', 'play', 'manifest.webmanifest'), JSON.stringify({ name: 'The Quests of Zola and Zoldor', short_name: 'Zola & Zoldor', start_url: '/play/', scope: '/play/', display: 'fullscreen', orientation: 'landscape', background_color: '#05080c', theme_color: '#05080c',
+    icons: [{ src: 'assets/ui/app_icon_192.png', sizes: '192x192', type: 'image/png' }, { src: 'assets/ui/app_icon_512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' }] }));
   if (fs.existsSync(D('lab/index.html'))) fs.copyFileSync(D('lab/index.html'), D('dist', 'lab', 'index.html'));
   if (fs.existsSync(D('lab/preview'))) copyDir(D('lab/preview'), D('dist', 'lab', 'preview'));
   // the home page (Next.js, site/): it paints the brand with the game's own brand code

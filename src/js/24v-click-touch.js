@@ -49,7 +49,7 @@ var ZCLICK={ on:true, ZOOM:0.82,      /* round 86b (Kris: "50% was way too zoome
     if(now-G.last.t>650){ if(Math.hypot(H.x-G.last.x,H.y-G.last.y)<6){ ZCLICK.stop(); return; } G.last={x:H.x,y:H.y,t:now}; }      // blocked: stop
     if(typeof ZTOUCH!=='undefined')ZTOUCH.stick({x:dx/d,y:dy/d}); },
   // ── the phone: small round buttons for the slots ──
-  MINI:[['c','🎯','Ammo'],['p','🧪','Potion'],['o','🍞','Food'],['m','🐎','Mount'],['n','🐾','Familiar']],
+  MINI:[['c','🎯','Ammo'],['m','🐎','Mount'],['n','🐾','Familiar']],      /* round 176c (Kris: "mobile version also still has all of the extra buttons for food and potion, which are now just an inventory item to use - let's remove these buttons"): potion and food are used from the inventory */
   mini:function(){ if(typeof ZTOUCH==='undefined'||!ZTOUCH.el||ZTOUCH.el.querySelector('.zt-mini'))return; if(!ZTOUCH.KEYS.c)ZTOUCH.KEYS.c=['c','KeyC',67];
     var col=document.createElement('div'); col.className='zt-mini'; col.innerHTML=ZCLICK.MINI.map(function(b){ return '<button class="zt-b zt-sm" data-k="'+b[0]+'" aria-label="'+b[2]+'">'+b[1]+'</button>'; }).join('');
     ZTOUCH.el.appendChild(col);

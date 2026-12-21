@@ -493,5 +493,50 @@
   "key": "green",
   "keypic": "title_bird_key.png",
   "track": false
+ },
+ {
+  "id": "title_fish_hop",
+  "who": "fish",
+  "move": "hop",
+  "words": "The silver fish springs out of the water in one quick, low hop \u2014 just above the pool, a short arc to the right \u2014 and slips straight back in nose first with a small splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "key": "magenta",
+  "keypic": "title_fish_key.png",
+  "track": false
+ },
+ {
+  "id": "title_fish_arc",
+  "who": "fish",
+  "move": "arc",
+  "words": "The silver fish leaps high straight up out of the water, bends its body into a graceful crescent at the very top of the leap, then dives back down head first into the same pool with a splash and a few droplets. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "key": "magenta",
+  "keypic": "title_fish_key.png",
+  "track": false
+ },
+ {
+  "id": "title_fish_twist",
+  "who": "fish",
+  "move": "twist",
+  "words": "The silver fish leaps up out of the water and twists one full turn in the air, its silver side flashing in the light, then drops back into the pool tail first with a splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "key": "magenta",
+  "keypic": "title_fish_key.png",
+  "track": false
+ },
+ {
+  "id": "title_fish_skip",
+  "who": "fish",
+  "move": "skip",
+  "words": "The silver fish bursts out of the water at a low angle toward the right, skims and skips once off the water's surface with a tiny splash, and slides back under the water at the edge of the pool. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "key": "magenta",
+  "keypic": "title_fish_key.png",
+  "track": false
+ },
+ {
+  "id": "title_fish_flop",
+  "who": "fish",
+  "move": "flop",
+  "words": "The silver fish leaps up clumsily, wriggles its whole body and flaps its tail in the air at the top, then falls back flat on its side with a big round splash, droplets falling back into the pool. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "key": "magenta",
+  "keypic": "title_fish_key.png",
+  "track": false
  }
 ]

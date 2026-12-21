@@ -61,7 +61,7 @@ if(typeof document!=='undefined')setTimeout(function(){ try{ if(typeof ZHEARTH!=
   var l0=Tome.list, e0=Tome.entry, p0=Tome.pic, q0=Tome.qOf;
   var PL={pl_glimmerhall:['The Glimmerhall','vb_glimmerhall','Sólveig\'s hall of glass on the green, where six shards of a realm become its Soulglass lattice.','A hall on the village green',function(ps){ return !!(ps.forgesDone&&ps.forgesDone.length)||!!ps.glimmer; }],
     pl_crypt:['The crypt of echoes','crypt_door','Every guardian you beat waits below the green as an echo — face one again for its rune, bronze, silver or gold.','By the green, once a guardian has fallen',function(ps){ return Object.keys(ps.bossSites||{}).length>0; }],
-    pl_hall:['Your hall','iw_trophy','The second room of your home: the Alpha trophies on the wall, the artifacts you keep on its broad tables, the trophy shelf by the hearth.','Through the doorway in your home',function(ps){ return true; }],
+    pl_hall:['Your hall','iw_trophy','The second room of your home: the Alpha trophies on the wall, the artifacts you keep on its broad tables.','Through the doorway in your home',function(ps){ return true; }],
     pl_muspelheim:['Muspelheim','en_muspelheim','The fire realm under the volcano, its forges and its great hearth — where the Heartglasses and the Sovereign staff became the Lodestar.','Beyond Cinderheim',function(ps){ return !!ps.muspEsc||!!(ps.forgesDone&&ps.forgesDone.length>=4); }],
     pl_asgard:['Asgard','asg_keep_a','The city of white stone and gold that came down onto Mirror Lake, its citadel and its feast hall.','On Mirror Lake, once it comes down',function(ps){ return !!ps.asgardDown; }]};
   var npcs=function(){ return typeof ZNPC==='undefined'?[]:Object.keys(ZNPC).map(function(k){ return 'z_'+k; }); };

@@ -75,7 +75,7 @@ with sync_playwright() as p:
     on_title = ev("game.scene.isActive('Title')&&!game.scene.isActive('Boot')")
     check('176m: a second loss within ten minutes does not loop: the title stays, its buttons free (%s)' % g2, json.loads(g2[0] or '{}').get('n') == 2 and on_title, [g2, on_title])
     t = pg.evaluate("ZTOUCH.MORE.map(function(m){ return m[0]; })")
-    check('176m: the touch menu has the keys added since round 72 (eat, mana, ammo, rewind, help)', all(k in t for k in ('o', 'pm', 'c', 'r', 'h')), t)
+    check('176m: the touch menu has ammo, rewind and help — and no food or potion (round 176c: used from the pack)', all(k in t for k in ('c', 'r', 'h')) and 'o' not in t and 'pm' not in t, t)
     check('176m: no page errors', not errs, errs[:3])
     b.close()
 print('\nround 176m: %d passed, %d failed' % (ok, bad)); sys.exit(1 if bad else 0)

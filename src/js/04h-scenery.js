@@ -38,7 +38,7 @@ var ZScn={
     if(ZScn.LEAN){ ZScn.doneLater=true; return; }      /* round 176: lean — on demand only (need) */
     var go=function(){ var e=ZScn._lq.shift(); if(!e)return; var im=new Image(), fin=function(){ ZScn._lgot[e[1]]=1; if(--n<=0)ZScn.doneLater=true; go(); }; im.onload=function(){ ZScn.img[e[1]]=im; fin(); }; im.onerror=fin; im.src=e[2]; };
     go(); go(); go(); },      /* three at a time, so the world's own fetches keep the line */
-  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[]; ZScn.LEAN=ZScn.lean();
+  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[]; ZScn.LEAN=ZScn.lean(); if(ZScn.LEAN){ var KL=ZScn.LEANKEEP.slice(); try{ KL=KL.concat(JSON.parse(localStorage.getItem('zeldara_wp_pages')||'[]').slice(-30)); }catch(e){} KL.forEach(function(p){ ZScn._keep[p]=1; }); ZScn._leanKept=KL.length; }      /* round 176c (Kris: "i'm seeing some old pixel trees"): a lean phone still takes the world's own pages with the start (the ones a walk through every realm uses, and the ones this device used before) */
     var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; }); (ZScn.KEEP||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)ZScn._keep[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
     (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if((ZScn.LEAN||ZScn.LATER.test(p))&&!ZScn._keep[p]){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
@@ -71,7 +71,7 @@ var ZScn={
   /* round 176 (Kris: on phones "users are getting stuck starting a new game, going in a loop"): LEAN — phones and small-memory machines. The
      background pages (LATER) are not all fetched after the start (all 249 pages decode to ~1.9 GB; a phone browser closes and reloads the tab
      long before that, which puts the player back on the title, again and again); a page comes only when something asks for one of its pictures. */
-  LEAN:false, _req:{},
+  LEAN:false, _req:{}, LEANKEEP:['village-0','village-1','village-2','village164-0','village165-0','vprops-0','props-0','plants-0','rocks-0','trees-0','trees-1','runes-0','entrance-1','edges-1','edges-2','bridges-0','anim-2','anim-3','boats162-1'],
   need:function(p){ if(!p||ZScn._req[p]||ZScn.img[p]||ZScn.off)return; ZScn._req[p]=1; var im=new Image(); im.onload=function(){ ZScn.img[p]=im; ZScn._lgot[p]=1; clearTimeout(ZScn._nT); ZScn._nT=setTimeout(function(){ ZScn._lateV=(ZScn._lateV||0)+1; ZScn._sc={}; },400); }; im.onerror=function(){ ZScn._lgot[p]=1; }; im.src=ZScn.BASE+p+'.webp'; },
   /* a load that died: the flag is set when a game starts loading and cleared after a minute of play; found on the next page load, the browser
      closed the page while the game was loading (out of memory) — that device plays lean from now on (?lean=0 turns it back off) */

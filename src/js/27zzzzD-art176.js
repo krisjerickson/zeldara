@@ -29,7 +29,7 @@ var ZA176={ on:true, sig:true, crypt:true, boat:true, pia:true, signs:true, mon:
     if(ZA176.pia&&typeof ZROLL!=='undefined'&&ZROLL.spot)ZA176.PIA.forEach(function(D){ L.push([D[0],D[1],D[2],D[3]]); });
     if(ZA176.signs)ZA176.SIGNS.forEach(function(D){ if(D[0]==='sp5_heroes'&&st<3)return; var f=ZA176.free(ws,D[1],D[2]); L.push([D[0],f[0],f[1],78]); });
     if(ZA176.mon&&st>=3&&typeof VR!=='undefined'&&VR.f175&&VR.f175.squares){ L.push(['mn5_center',-25.5,5.1,150]); var T=(VR.f175.slates&&typeof VR_EXTRA!=='undefined'&&VR_EXTRA.town)||{};
-      if(T.statues){ L.push(['mn5_plinth',-28.5,5.1,96]); L.push(['mn5_plinth',-22.5,5.1,96]); } }
+      if(T.statues&&ZA176.has('mn6_axeman'))L.push(['mn6_axeman',-22.5,5.1,110]); }      /* round 176c (Kris: "there shouldn't be a triple statue of the swordsman. OK 2 have 2 statues, but they need to be different, we can request an axeman as well"): the two side swordsmen are gone; with the bloom slate an axeman stands beside the monument (paint list r176c.txt) */
     return L; },
   tick:function(){ try{ if(!ZA176.on||typeof game==='undefined'||typeof ZScn==='undefined'||typeof Z3==='undefined')return; var ws=game.scene.getScene('World'); if(!ws||!ws.player||!ws.wd||!ws.sys.isActive()||ws.wd.islKey)return;
       var L=ZA176.village(ws).filter(function(D){ return ZA176.has(D[0]); }), k=JSON.stringify(L)+'|'+(ws.wd.baseVer||0)+'|'+(ZScn._lateV||0);

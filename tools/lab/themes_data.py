@@ -788,3 +788,201 @@ _add('tFix', {'k': 'mob176', 'h': 'Phones: the start loop found and fixed (Dec 2
   'head': ['Fix', 'What it does'],
   'p2': 'Tested in the browser as an iPhone 13 (tests/test_round176m.py, 9 of 9), and the title boxes on an iPhone SE and a Pixel 5. A real phone is the true test: once you push, please try a new game on a phone.',
   'ask': 'Does it start on your phone now?', 'ph': 'e.g. yes on my iPhone'})
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 176c (Dec 21): the geese and the fish, the phone fixes, the bone rig from its parts, the fjord-mine and story-glow proposals,
+# the lighting tab, the town's notes status.
+S176C = '2026-12-21T06:00:00Z'
+UPDATED = 'Dec 21 · round 176c'
+for _t, _k in [('tFix', 'p176'), ('tTown', 'p176'), ('tRig', 'p176'), ('tRig', 'r175h'), ('tRig', 'bones'), ('tFix', 'mob176')]:
+    for _s in _tab(_t)['sec']:
+        if _s['k'] == _k: _s['st'] = 'built'
+
+# ── Run: this round's commands ──
+_add('tRun', {'k': 'cmd176c', 'h': 'New this round: three paintings and five fish clips (Dec 21)', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'p': 'One command per request, as you asked. **Paintings** (r176c): the axeman statue for the Heroes\' Square, the two painted quest arrows, and the five pale pieces that drift through the air (leaf, maple leaf, petal, snowflake, seed). **Clips:** the five ways the title\'s fish jumps (Gemini, from the painted fish — start picture in Title).',
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n\n# the axeman statue, the quest arrows, the drifting leaves / petals / flakes (3 sheets)\n.\\tools\\sprites\\paint.ps1 -List r176c\n# the hit numbers\' 25 marks (from Dec 20, if not run yet)\n.\\tools\\sprites\\paint.ps1 -List hn176\n# the title\'s fish: five jumps (about $1.40 for the five, an estimate)\n.\\tools\\title\\title_gemini.ps1 -Only title_fish_hop,title_fish_arc,title_fish_twist,title_fish_skip,title_fish_flop',
+  'p2': 'Costs are estimates (not financial advice). When they are in, tell me: the clips are cut by tools/title/title176_fish_cut.py and play on the title at once; the paintings go in by the usual intake. The commands from Dec 17 (below) still stand.'})
+
+# ── Title: geese, fish, windmill ──
+_add('tTitle', {'k': 'geese176', 'h': 'The geese and cranes from their Gemini clips — each bird on its own, flapping and gliding (Dec 21)', 'st': 'you', 'since': S176C, 'up': 'Dec 21',
+  'vids': [['birds176', 'A V of geese, then a line of cranes, close up (the title draws them smaller): each bird flaps and glides on its own']],
+  'p': 'Your question: "checking if we got the geese to have gemini videos versus sprites?" — **no, they were still the two painted frames** (wings up, wings down) swapped back and forth, which is the choppiness. The Gemini clips from round 162 were on your PC, unused. **Now:** one clean wingbeat cut from each clip (the goose 34 frames, the crane 37; tools/title/title176_birds.py), and every bird keeps its own state — its own wingbeat speed (a goose 0.95–1.3 s a beat, a crane 1.7–2.4 s) and its own place in the beat; it flaps a while (1.4–3.4 s), slows over its last half beat as its wings come round level, **glides** with the wings held out (0.9–2.6 s) rocking a little and sinking a touch, then picks the beat up gently. Each also drifts up and down on its own, so the V breathes. `?birds=old` shows the old pair beside it.',
+  'ask': 'Do the geese look natural now? Faster, slower, more gliding?', 'ph': 'e.g. good; a little more gliding'})
+_add('tTitle', {'k': 'fish176', 'h': 'The fish: five ways to jump, as Gemini clips (asked — ▶ Run)', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'imgs': [['fish176_key', 'The start picture each clip is made from: the painted fish bursting out of its splash pool, on magenta (taken out after)']],
+  'head': ['Jump', 'The words to Gemini'], 'rows': [['1 · hop', 'a quick, low hop to the right, back in nose first'], ['2 · arc', 'high straight up, a crescent at the top, a head-first dive'], ['3 · twist', 'one full twist in the air, its silver side flashing, back in tail first'], ['4 · skip', 'out at a low angle, a skip off the surface, slides under at the pool\'s edge'], ['5 · flop', 'a clumsy leap, a wriggle, a flat belly-flop with a big splash']],
+  'p': 'Your ask: "the fish jumping to also be a little video instead of sprites, and 5 different ways for it to jump". The game side is built: a jump every 9 s at one of the four places on the lake, the jumps in a shuffled order (never the same twice running), the whole leap played with its splash where the painted one sat; the painted leap stays until the clips are in.',
+  'ask': 'Anything to change in the five jumps before they are made?', 'ph': 'e.g. make 4 a double skip'})
+_add('tTitle', {'k': 'mill176', 'h': 'The windmill turns clockwise (Dec 21)', 'st': 'built', 'since': S176C, 'up': 'Dec 21',
+  'p': 'Your ask: "the windmill rotating clockwise" — it turned counter-clockwise; flipped (27zzs-r153.js).'})
+
+# ── Fixes: the phone round two ──
+_PH = [['"starts with the old starting screen, until you click on new or returning player, and then pops to the new title screen"', 'On a phone the painted title of round 146 is its own file and came after the rest; meanwhile the round-144 backdrop stood in. The title now waits for it (the quiet rune shows), and asks for it at once.'],
+ ['"lost its full-screen button" / "the full-screen mode is now a weird book icon"', 'The ⛶ beside ☰ had become a painted icon that read as a quill; it is a plain full-screen mark again (on the title and in the game).'],
+ ['"i can\'t go to full-screen mode"', 'An iPhone\'s browser cannot make a page full screen at all. There the button now opens a short card: Share → Add to Home Screen, then open the game from its icon — it fills the screen (the game is now an installable web app: its icon, name, full screen, landscape). Android: the ⋮ menu → Add to Home screen / Install app. Opened that way, the button hides.'],
+ ['"old pixel trees instead of painted trees"', 'A phone plays lean (Dec 20): the trees\' pages were not among those it fetched first, so the first stretch of world was drawn with the stand-ins and never again. Now the world\'s own pages come with the start, any other page a stretch asks for is fetched, and the stretches are drawn again when it arrives (tested as an iPhone 13: the trees in, 50 pages held).'],
+ ['"i don\'t see the relic hall next to my house" (phone)', 'The same cause: its painting is on a page a phone did not fetch (village164). It comes with the start now. (It also only stands from the village\'s stage 2.)'],
+ ['"squished (narrower) image of the hero" in the inventory', 'The hero was held to a narrow column and stretched to the row\'s height; now it keeps its shape (it fits the column instead).'],
+ ['"the extra buttons for food and potion … remove these buttons"', 'Gone from the phone (the small column and the ≡ menu): potions and food are used from the pack. Ammo, mount and familiar stay; the flask throw stays in ≡.'],
+ ['"if you click on the button right on a button, but miss it, your hero shouldn\'t move"', 'A tap within 36 px of any on-screen button, or inside the block the fight buttons make, is not a walk.'],
+ ['"when oswin instructs you on the mobile version … talk about the buttons … glow blue and get larger"', 'On a touch screen every lesson, card and note says the button ("hold the 🛡 shield button", "the ⚔ button", "the ✋ button", "the 🤸 roll button"…) and each button named glows blue and grows by a quarter while the words are up and 4 s after.'],
+ ['"the yellow arrow … too small to see and read … a painted image … scale to the screen size"', 'The arrows on the little map are sized by how big the map is shown (on a phone it is shrunk): never under 30 screen px, a fifth bigger on a computer; the paces left sit on a dark plate in a bigger bold figure. Painted arrows asked (r176c) — they take over once in.'],
+ ['"when i go to defend the sheep from the wolf, i see no wolf"', 'Not only phones: the world shows a monster only in the realms you have opened, and a monster made by a story moment (the sheep-pen wolves, Asgard\'s foes) had no realm — so it was there but never drawn and never moved. Fixed for every such monster. And a game saved while a sheep-pen wolf was out brings it back when you are near the pen.']]
+_add('tFix', {'k': 'mob176c', 'h': 'Phones, round two — your notes of Dec 20, each fixed', 'st': 'you', 'since': S176C, 'up': 'Dec 21',
+  'imgs': [['m176c_title', 'An iPhone 13, upright: the title (the rune waits until the painting is in)'], ['m176c_world', 'An iPhone 13, sideways: painted trees, the ⛶ mark beside ☰, no food or potion buttons']],
+  'head': ['Your note', 'What was done'], 'rows': _PH,
+  'p2': 'Tested as an iPhone 13 in the browser; please try it on your phone once pushed. **To play full screen on an iPhone:** Safari → Share → Add to Home Screen → open Zola & Zoldor from the Home Screen.',
+  'ask': 'Better on your phone?', 'ph': 'e.g. full screen works from the Home Screen'})
+_add('tFix', {'k': 'home176c', 'h': 'The trophy shelf out of your home (Dec 21)', 'st': 'built', 'since': S176C, 'up': 'Dec 21',
+  'p': 'Your note: "since we have the relic hall now, we need to remove the trophy shelf from your home". Gone: the shelf in the hall room, its [Tab] spot and its button. Your Alpha trophies still hang on the hall\'s wall; relics live in the Relic Hall.'})
+_add('tFix', {'k': 'air176', 'h': 'Painted leaves and drifting things — the lag check, then the change', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'head': ['What drifts', 'Where', 'Drawn today', 'Cost now → painted'],
+  'rows': [['Falling leaves', 'towers, castles, groves, the world\'s trees', 'a 10 × 6 ellipse drawn in code, unsmoothed (the pixel look)', 'one texture per emitter → the same one texture'],
+           ['Season leaves (autumn)', 'everywhere in autumn', 'a 12 × 8 leaf shape in code', 'same'],
+           ['Petals (bloom)', 'everywhere in bloom, flower meadows', 'a 10 × 8 ellipse in code', 'same'],
+           ['Snowflakes, thaw seeds', 'winter, the thaw', 'a 6 × 6 soft dot', 'same'],
+           ['Fireflies, motes, sparks, embers, smoke', 'summer nights, sites, fires', 'soft round glows', 'unchanged (they are light, not pictures)']],
+  'p': 'Your ask: "the falling leaves, and other background particles … should be updated to painted images, but only if it is not going to add any lag. do an analysis first". **The analysis:** every one of them is a particle emitter drawing one tiny texture (15 emitters in the code). A painted piece costs the same: the same emitters, the same number of pieces alive (about 25 leaves on screen in autumn), one texture each (a few KB), no new draw calls. **No lag added.** **The change:** five pale painted pieces asked (r176c: leaf, maple leaf, petal, snowflake, seed) — pale so each place\'s own tint still colours them; once in, they are drawn into the same textures, smoothed. The soft glows (fireflies, motes, sparks) stay — they read as light.',
+  'p2': '**Also (your note on the low-resolution pieces):** the painted pieces blown up past 2.2 painted pixels per drawn pixel are left out of the world\'s dressing — the forest clumps (2.2–4.7 ×), the roadside vignettes, two water pieces and the three softest set-pieces (19 pieces of 5,751: 11 forest clumps, 3 vignettes, 2 water pieces, 3 set-pieces; the Great Scar\'s cliff pieces stay). `?lowres=1` shows them again to compare.',
+  'ask': 'Any other moving thing that still looks like pixel art?', 'ph': 'e.g. the dust when running'})
+
+# ── Town: every note and where it stands ──
+_TS = [['Dec 14', 's1: "this was much better, revert back"', 'built', 'The round-163 town came back (Dec 16).'],
+ ['Dec 16', 'back: "extend the walls for the master\'s yards to be inside the walls"', 'built', 'Stage 5: the wall swings out round the Masters\' Yard (g175, picture 4).'],
+ ['Dec 16', 'back / i_pier: "1 single image for a long dock … side piers"', 'doing', 'The one-piece pier is painted and in (Harbor tab). Next: the notch and the side piers drawn on it, to review (your Dec 20 note there).'],
+ ['Dec 16', 'i_relic: "relic hall gets a label - every building you can enter should have a label"', 'built', 'Every enterable building is labeled (Dec 16).'],
+ ['Dec 16', 'i_rings: "keep as is, don\'t force these ringed streets"', 'built', 'Kept as is.'],
+ ['Dec 16', 'i_roads: "improve the roads as shown"', 'built', 'Roads improve by stage.'],
+ ['Dec 16', 'i_size: "stay the current size"', 'built', 'Kept.'],
+ ['Dec 16', 'i_square: the taller market square; the monument in a square of its own', 'built', 'The taller market, and the Heroes\' Square (g175).'],
+ ['Dec 16', 'i_houses: "yes, do this" (larger houses)', 'doing', 'Painted (Dec 17); placed from stage 4 next round — the proposal is in p176.'],
+ ['Dec 16', 'i_slates: "i don\'t see the differences"', 'you', 'Remade the right way (i_slates, below) — waiting on your look.'],
+ ['Dec 20', 'g175 (stage 5): "there shouldn\'t be a triple statue of the swordsman … 2 statues … different … an axeman"', 'built + paint', 'The two side swordsmen are gone; an axeman statue is asked (▶ Run, r176c) and stands beside the monument once painted (with the bloom slate).'],
+ ['Dec 20', 'back (stage 3): "turrets should be in front of tree … at 3 o\'clock at the wall edges"', 'next', 'The trees standing just south of the east gate\'s turrets are drawn over them; next round no tree stands in a turret\'s footprint (and the turret draws in front).'],
+ ['Dec 20', 'p176 (Heroes\' Square): "2 trees on top of each other"', 'next', 'Next round, with the turrets: no two trees closer than their crowns allow, in the town.'],
+ ['Dec 20', 'p176: the meadow, signposts and monument ✓', 'built', 'Kept.']]
+_add('tTown', {'k': 'status176c', 'h': 'Every note you left here, and where it stands (Dec 21)', 'st': 'you', 'since': S176C, 'up': 'Dec 21',
+  'head': ['When', 'Your note', 'State', 'What was done / is next'], 'rows': _TS,
+  'p': 'Your ask: "i have feedback in, but i\'m not sure what has been addressed and not". Every note in this tab, oldest first. **built** = in the game; **doing** = started, a step left; **next** = next round; **you** = waiting on your look.',
+  'ask': 'Anything missing from this list?', 'ph': 'e.g. the clock tower note'})
+
+# ── Harbor: the pier note ──
+for _s in _tab('tHarb')['sec']:
+    if _s['k'] == 'p176': _s['st'] = 'doing'; _s['p2'] = (_s.get('p2', '') + ' ' if _s.get('p2') else '') + '**Your Dec 20 note:** "yes! we now need to show how this would look with the notch, as well as the side piers added" — next round: the pier with the notch drawn in and the side jetties at each stage, as pictures here.'
+
+# ── Rig: from its parts ──
+_add('tRig', {'k': 'parts176', 'h': 'The rig built from the painted PARTS — only what should move moves (Dec 21)', 'st': 'you', 'since': S176C, 'up': 'Dec 21',
+  'vids': [['rig176_m', 'Zoldor, side: idle, walk, attack, roll, cheer — the rig (left) and its wire figure (right)'], ['rig176_f', 'Zola, side: the same five moves']],
+  'p': 'Your note on the bone rig: "we need to break down as the individual component parts, like in the new proposal, as different part of the character are moving then they shouldn\'t". **Now:** the rig is built from the 12 painted parts of the side view (head, torso, both upper and lower arms, both thighs and shins, sword, shield — round 175h), not cut from one painting. Each part\'s own outline gives its axis and its two joints (the sleeve\'s or boot-top\'s opening is the upper one); each limb is turned upright and hung on the bones — hips → torso → neck → head; shoulder → upper arm → elbow → lower arm → hand (sword in the near hand, shield on the far); hip → thigh → knee → shin. The five moves are angles only (tools/rig176/rig_parts.py). A first pass: proportions and joints are set by rule, so some will want tuning.',
+  'p2': '**Next:** the front and back views the same way (their parts are in), your notes on the joints here, then R2 — the rig beside the Gemini frames for the same moves, and in the game behind a switch.',
+  'ask': 'Is this the right direction? Which joints or proportions look off?', 'ph': 'e.g. the head a little smaller; the shield higher'})
+
+# ── NEW TAB: the fjord mine (proposal) ──
+_MINE_SITES = [['Gildenmark', 'Thornwood Isle (castle; Swift Aldo — Sprint)', 'Greyhollow Fjord', 'the Gilded Adit', 'Sea-silver → **Gildsilver**', 'Sprint moves to the Bergmaster'],
+ ['Fernheim', 'Tangle Isle (castle; Blink)', 'Mistfall Fjord', 'the Drowned Shaft', 'Bog-iron → **Tide-iron**', 'Blink moves to the Bergmaster'],
+ ['Cragland', 'Anvil Isle (castle; the Forge Thane\'s dwarven hold — War Stomp)', 'Ironwall Fjord', 'the Deep Hold (the dwarven hold becomes a mine)', 'Rime-steel stays', 'War Stomp moves to the Bergmaster'],
+ ['Cinderheim', 'Obsidian Isle (castle; Phantom)', 'Ashmouth Fjord', 'the Ember Drift', 'Fire-bronze stays', 'Phantom moves to the Bergmaster']]
+_MINE_FLOW = [['1', 'The rumor', 'Coral the island trader can no longer sell the trays\' metal: "beach silver" was the last of the old stock. She tells you the metal came from the fjord mines "before the walls" — and that the Bergmasters who ran them were taken.', 'Coral (her stall) and Mira (who cannot make a tray without it)'],
+ ['2', 'Who knows where', 'Hallvard keeps the old mining charts in the Town Ledger (the four fjords and their mines); Garrick the smith remembers the Bergmasters\' marks on old ingots; Elder Runa sings the song of the "mountain-hearts" that tells which fjord holds which ore.', 'the Town Hall (Hallvard), the forge (Garrick), the Green (Runa)'],
+ ['3', 'The fjord', 'One of each realm\'s four harbors now sails up a fjord instead of out to an isle: a narrow strip of flat land at the water\'s edge, a jetty, two or three turf-roofed huts, a cold forge, the mountain wall rising straight up, a waterfall, and the mine\'s mouth high on the slope reached by a switchback track and an ore lift.', 'the harbor (as today)'],
+ ['4', 'The mine (adventure site)', 'Three floors down into the mountain: the adit (tracks, carts, timbering), the galleries (ore veins, flooded drifts, fire-set faces), the deep hall where the Bergmaster is held by the mine\'s warden. Puzzles of the craft: cart switches, the water wheel and pumps, fire-setting a face (fire, then water), a lift counterweight.', 'the mine (built on the site engine, like the castles)'],
+ ['5', 'Freeing the Bergmaster', 'Beat the warden; the Bergmaster (a named master per realm) is free. He or she teaches the castle\'s old skill and lights the mine again: the lamps, the bellows, the lift.', 'the deep hall'],
+ ['6', 'Mining the ore', 'The Bergmaster opens the vein: you mine it with them (a short timed task: they set the fire, you quench and strike — the rhythm of your sword combo), three loads of ore. Later visits: a load a day, more with the forge\'s pick.', 'the mine, the vein room'],
+ ['7', 'Bringing it back', 'The ore goes down the lift to the jetty, onto the realm\'s longboat, and home: the Bergmaster sails with you to the village (the first time) and stays.', 'the fjord jetty → the village harbor'],
+ ['8', 'The Smeltery (a new building)', 'Built by the river at the edge of town (a water wheel works its bellows, as at Røros): the Bergmaster runs it. Ore + charcoal (from the charcoal burner\'s stack — wood from Bram) → the realm\'s metal ingot. Smelting: keep the bellows in the furnace\'s glow band (a short rhythm task) — a better smelt, a purer ingot.', 'the Smeltery (new), its yard and wheel'],
+ ['9', 'The tray', 'Mira forges the hearth tray from the ingot and the soul gem, as now — her workshop unchanged, the metal\'s source new.', 'Mira\'s workshop'],
+ ['10', 'The Heartglass and the Lodestar', 'Unchanged: Sólveig\'s lattice + the tray + the forge\'s hearth = the realm\'s Heartglass; four of them and the Sovereign staff make the Lodestar.', 'the forges, Muspelheim']]
+THEMES.insert(3, {'id': 'tMine', 's': 'Mine', 't': 'The fjord mines and the Bergmasters (proposal)', 'b': 'The trays\' metal from a mine on a fjord\'s mountainside instead of an island trader — the story, the site, the smelter.', 'sec': [
+ {'k': 'ask', 'h': 'What you asked (Dec 21)', 'st': 'built', 'since': S176C,
+  'p': '"the harbors bringing you to island are now instead sometimes bringing you to a little patch of land at the edge of a fjord and mountains … look into scandinavian geography, especially norway, to better understand why … rekindle a mine that is built on the mountain-side … where you get the special metals that allow you to forge the glasshearts … liberating a master miner (come up with a better name) … replace one of the adventure sites currently on the island … whom would initially tell you about the old master miners … how they help you mine the ore … bring back this ore … to a smelter in town … how you smelt and then forge the trays".'},
+ {'k': 'why', 'h': 'Why a fjord (what Norway teaches)', 'st': 'built', 'since': S176C,
+  'rows': [['How fjords were made', 'Ice ages again and again deepened the same valleys into U-shapes; when the ice went, the sea flooded them. Norway has more than a thousand named fjords; the Hardangerfjord runs 179 km inland and is over 800 m deep, with a shallow mouth and the deep basins inland.'],
+           ['Walls straight up', 'Hard old bedrock lets the walls stand high and steep — the mountains rise straight out of the water.'],
+           ['Flat land is scarce', 'Only small patches at the water\'s edge — a delta where a river comes down, a shelf below a waterfall — hold a farm or a hamlet; everything else is cliff. So people, goods and ore travelled by boat.'],
+           ['Mines in the mountain', 'Norway\'s great mines were cut into mountains: Kongsberg\'s silver (1623–1958) reached 1,070 m down; Røros\'s copper (1644–1977) worked more than 40 mines.'],
+           ['How they mined', 'For its first hundred years Røros broke rock by **fire-setting**: huge wood fires against the face until it cracked, then crowbars; later hand-drilled holes and gunpowder. Water was the constant enemy — carried out, then horse buckets, then water wheels.'],
+           ['How ore travelled', 'In sacks, trestles, wheelbarrows, then carts and shaft lifts; sorted near the mine and again by the smelter. In winter it went by horse-drawn sledges over frozen rivers and lakes.'],
+           ['Smelting', 'The smelting houses stood by a river that did not freeze, its water driving the bellows. They ate whole forests of charcoal — Røros\'s hills were bare within a few years, and smaller smelters were built nearer the fuel.'],
+           ['The master of a mine', 'German mining law named the mine\'s manager and judge the **Bergmeister**; Sweden\'s Bergmästare is known from 1347. The Norwegian is **bergmester** — the "mountain-master".']],
+  'head': ['', ''],
+  'p2': 'Sources: Live Science on why Norway has so many fjords; NASA Earth Observatory (Hardangerfjord); the Røros World Heritage pages on the mines, the smelters and the winter road; Wikipedia on the Kongsberg Silver Mines and the Bergmeister. (One page, on the Norwegian bergmester, would not load; the name comes from the German and Swedish titles it shares.)'},
+ {'k': 'names', 'h': 'A better name than "master miner"', 'st': 'you', 'since': S176C,
+  'rows': [['**Bergmaster** (my pick)', 'From bergmester, "mountain-master" — the real title; easy to say; fits Runeheim\'s names'], ['Deepwright', 'Like the Glasswright — a maker of the deep'], ['Lodewarden', 'Keeper of the lode (and of the Lodestar\'s metal)'], ['Orecaller', 'They hear the ore in the rock'], ['Hollowkeeper', 'Keeper of the mountain\'s hollows']],
+  'head': ['Name', 'Why'], 'p': 'One Bergmaster per realm, each with a name of their own (e.g. **Ulla Stonehand** of Greyhollow, **Torvald Deepfell** of Ironwall — names to pick later).', 'ask': 'Which name?', 'ph': 'e.g. Bergmaster'},
+ {'k': 'which', 'h': 'Which island site the fjord replaces (one per realm)', 'st': 'you', 'since': S176C,
+  'head': ['Realm', 'Replaced (today)', 'The fjord', 'The mine', 'Its metal', 'The castle\'s skill'], 'rows': _MINE_SITES,
+  'p': '**My recommendation: one castle isle per realm becomes the fjord.** A castle isle is already "a warden holds a captive teacher" — the mine is the same shape (the warden holds the Bergmaster), so the story and the reward carry over: the Bergmaster teaches the castle\'s skill, and you keep all 12 skills. The familiar isles stay (they give the realm\'s familiar and opened the Glimmerhall). Anvil Isle\'s dwarven hold under the Forge Thane is already half a mine.',
+  'p2': '**Other ways:** (B) the familiar isle becomes the fjord and the familiar\'s adventure moves into the mine (fewer sites, a bigger one); (C) only ONE fjord in the whole game, the deepest mine, four galleries — one per realm\'s metal (one new site instead of four; less travel; the realms\' metals all in one place). **The metals:** keep the four names, or rename the two that no longer fit a mountain (Sea-silver → Gildsilver, Bog-iron → Tide-iron).',
+  'ask': 'Castle isles (A), the familiar isle (B), or one great mine (C)? And the metal names?', 'ph': 'e.g. A; keep the old names'},
+ {'k': 'flow', 'h': 'The whole chain, step by step', 'st': 'you', 'since': S176C, 'head': ['#', 'Step', 'What happens', 'Where'], 'rows': _MINE_FLOW,
+  'ask': 'Anything to change in the chain?', 'ph': 'e.g. Garrick should smelt, not the Bergmaster'},
+ {'k': 'mech', 'h': 'The mechanics we would need (and what already exists)', 'st': 'you', 'since': S176C,
+  'head': ['Part', 'What it needs', 'Have already'],
+  'rows': [['The fjord landing', 'A new harbor map type: a strip of shore at the foot of a cliff wall; the jetty, huts, the mine track and lift', 'the harbor sites, the docks by stage, the longboats'],
+           ['The mine (site)', '3 floors on the site engine: tracks and carts (ride a cart along a rail as a short chase), the water wheel and pumps (flooded drifts drain when you turn it), fire-set faces (fire then water cracks a wall: the element system), a lift with a counterweight (a sequence puzzle)', 'the site engine, mine galleries (Sunken Courtyard has them), sequence puzzles (winches), elements, the castle wardens and teachers'],
+           ['The warden', 'One per mine: the castle\'s warden reworked (the Forge Thane fits Ironwall as is)', 'the 12 castle wardens and their kits'],
+           ['The Bergmaster', 'An NPC per realm: freed, follows you to the jetty, lives at the Smeltery; a line set (Oswin\'s voice style)', 'the castle teachers, the villagers\' lines'],
+           ['Mining the ore', 'A short timed task at the vein: they set the fire, you strike on the beat (the sword rhythm), three loads', 'the combo beat, the digging (G)'],
+           ['The ore and the ingot', 'Items: ore per realm, charcoal, the four ingots (the trays\' metals become ingots)', 'the four metals as items, Coral\'s stall'],
+           ['The Smeltery', 'A new village building by the river: a water wheel, a furnace, bellows; the smelt (keep the bellows in the glow band); stage-gated like the other buildings', 'the village plan, buildings by stage, Hallvard\'s projects (a "rebuild the smeltery" slate could fund it)'],
+           ['Coral', 'Stops selling the metals; sells charcoal and mine gear (a better pick, a lamp)', 'her stall'],
+           ['The journal and the Saga', 'The Saga\'s "realm\'s heart" step gains: free the Bergmaster → ore → smelt → tray', 'the journal, the path line'],
+           ['Paintings', 'The fjord backdrop and shore pieces (2 sheets), mine tiles and props (2–3 sheets), carts, lift, wheel (1), the Smeltery by stage (1), four Bergmasters (2), ore and ingot icons (1)', '—'],
+           ['Old saves', 'A save that already has a metal or a tray keeps it; a castle won on a replaced isle counts as that Bergmaster freed', '—']]},
+ {'k': 'plan', 'h': 'A build order (if you pick it)', 'st': 'later', 'since': S176C,
+  'rows': [['1', 'The names and the chain decided (this tab); the paintings asked'], ['2', 'The Smeltery in the village; the ore, charcoal and ingots; Coral\'s change; the Saga step'], ['3', 'The first fjord (Gildenmark) and its mine, with the Bergmaster'], ['4', 'The other three fjords and mines'], ['5', 'The castle isles they replace taken out; old saves moved over']], 'head': ['Round', 'What']}]})
+
+# ── NEW TAB: story glow (proposal + prototype) ──
+_GLOW_WHEN = [['The start', 'The Adventurers\' Guild', 'until Oswin\'s first words', '"Master Oswin waits within. Your first quest begins at his table."'],
+ ['The first errands', 'The armory (the shield lesson), the tavern (Nell\'s net), the jeweler (the purse)', 'while that errand points there', 'one line each'],
+ ['Your twin', 'The library', 'when your twin has the Tome / Saga for you', '"Your twin has found something in the old books."'],
+ ['The first cleared site', 'The Hall of Deeds', 'until you have seen the tapestry', '"They have woven your first quest into the tapestry."'],
+ ['The first relic', 'The Relic Hall', 'until you have placed it', '"A new case stands empty, waiting."'],
+ ['The first soulglass', 'The Glimmerhall', 'when Sólveig can fuse a lattice', '"Sólveig is singing to the glass. She has asked for you."'],
+ ['The first castle', 'Mira\'s workshop', 'when it opens, and when a tray can be made', '"Sparks at the window. Mira has a tray to show you."'],
+ ['The forges rise', 'The Glimmerhall', 'the Glasswrights\' Tale', '"Sólveig sends word — come to the Glimmerhall door."'],
+ ['Hallvard\'s board', 'The Town Hall', 'a new season\'s slate offered', '"A new slate of projects hangs on Hallvard\'s board."'],
+ ['Gear gates', 'The blacksmith', 'a new forge line opens', '"Garrick has the iron hot. Something is ready for you."'],
+ ['The staff', 'The apothecary', 'the Sovereign staff can be bought', '"The staff of the Sovereign is on the counter."'],
+ ['The mines (if picked)', 'The Smeltery', 'ore waiting to be smelted', '"The furnace is cold, and the ore is waiting."'],
+ ['People', 'Any NPC with something that matters to say', 'until they have said it', 'a soft gold halo round them and a gold "?" over the head']]
+THEMES.insert(4, {'id': 'tGlow', 's': 'Glow', 't': 'Story glow — where to go next (proposal, with a prototype)', 'b': 'A building with a story step waiting glows gold, with a short note when you point at it; people with something to say get a halo and a "?".', 'sec': [
+ {'k': 'ask', 'h': 'What you asked (Dec 21)', 'st': 'built', 'since': S176C,
+  'p': '"entire buildings likely need to have a yellow glow when they have a critical story element needed, with a brief thematic notification when you hover on them, when you need to go there for the first time, or they have a key part of the story that needs to progress through them … start this with the guild hall and owsin at the very beginning … propose what they would look like as well as all the times in the game where we could use this" — and: "if NPCs have something critical to say to you, let\'s also have a light yellow halo around them, as well as the yellow question mark above".'},
+ {'k': 'looks', 'h': 'Three looks, filmed in the game (the guild at the start)', 'st': 'you', 'since': S176C,
+  'vids': [['sglow_A', 'A · the halo: a soft gold halo round the building\'s own outline and a faint gold wash, breathing every 2.4 s'], ['sglow_B', 'B · A + gold motes rising off the roof and a small gold saga-mark bobbing over the ridge'], ['sglow_C', 'C · A + a soft pillar of light from the roof, seen from across the village']],
+  'p': 'In each: the hero stands off, then the mouse points at the guild — the note fades in over it (on a phone it shows when you come within 5 tiles); then the hero walks closer. The note is the place\'s name and one line in the story\'s voice, never an order. It goes out the moment the step is done. Built as a switch (`?sglow=A|B|C`), off until you pick.',
+  'ask': 'A, B or C?', 'ph': 'e.g. B, the motes a little slower'},
+ {'k': 'npc', 'h': 'People: the halo and the "?"', 'st': 'you', 'since': S176C,
+  'p': 'An NPC with something that matters to say gets a soft gold pool and rim round the figure and a bobbing gold "?" over the head, until they have said it. In the prototype: Master Oswin at the start (seen in the films when he stands by the guild). The same rule would mark Runa at the Runestone, your twin at the library, Sólveig, Mira, Hallvard, the Bergmasters.',
+  'ask': 'Right for people? Gold "?" or another mark?', 'ph': 'e.g. yes; "!" for a new quest, "?" to return'},
+ {'k': 'when', 'h': 'Every moment it would be used', 'st': 'you', 'since': S176C, 'head': ['When', 'What glows', 'Until', 'The note'], 'rows': _GLOW_WHEN,
+  'p2': '**Rules:** at most two buildings glow at once (the Saga\'s next one first); a glow never shows inside a fight; the little map\'s arrow and the glow agree; Display → Lighting Low keeps the glow but drops the motes and pillar.',
+  'ask': 'Any moment to add or drop?', 'ph': 'e.g. drop the blacksmith'}]})
+
+# ── NEW TAB: lighting — what is in, what is left ──
+THEMES.insert(5, {'id': 'tLight', 's': 'Light', 't': 'Lighting — what is in, and what is still to do', 'b': 'The latest lighting to look at again, and every piece of the lighting plan still open.', 'sec': [
+ {'k': 'look', 'h': 'In the game — the latest lighting to assess', 'st': 'you', 'since': S176C,
+  'vids': [['l_village', 'The village at night (round 157 quick fixes: moonlight, lit windows, warm door pools)'], ['l_village2', 'The village at night, take 2 (no braziers, lamp posts)'], ['l_braziers', 'Sites: braziers, wall faces and shadows (the light plan on)'], ['l_dungeon', 'A site away from its entrance (the eye adapting)'], ['l_cragland', 'Cragland at night: the aurora'], ['l_watch', 'The night watchman with his lantern']],
+  'rows': [['Moonlight', 'night veil ≤ 46 % and moon-blue; your circle 260 px', 'r157'], ['Aurora', 'two drifting curtains at night, strongest in Cragland; Cinderheim an ember sky', 'r157'], ['Windows at night', 'every painted building\'s windows found from its painting, glowing; a pool at each door', 'r157'], ['Underground', 'real lights for every source, walls with height, the shadow map; ambient raised; your light ≥ 320 px', 'r156–157'], ['Eye adaptation', 'each floor eased toward a set brightness every 3 s', 'r157'], ['Display tab', 'Brightness 70–150 %; Lighting Auto / High / Low', 'r157'], ['Village lamps', 'a lantern post every few houses, lamps by district, calm (no fast flicker)', 'r160–161'], ['The watchman', 'walks the lanes at night, calls the hours, his lantern lights the ground', 'r161'], ['The lighthouse', 'its beam sweeping once every 14 s; river posts', 'r160'], ['The Green\'s glows, the title\'s runes', 'soft breathing rune light', 'r159–160']],
+  'head': ['What', 'How', 'Since'], 'ask': 'How does the lighting look to you now? (best judged on your laptop, at night in the village and deep in a site)', 'ph': 'e.g. sites still too dark at the far end'},
+ {'k': 'todo', 'h': 'Still to do (the plan B rounds you picked, and what came after)', 'st': 'you', 'since': S176C, 'head': ['#', 'Item', 'Needs', 'State'],
+  'rows': [['1', 'The brazier slits puzzle (light patterns; douse a wrong brazier with water)', 'painted (r160) — to build into the new site floors', 'to build'],
+           ['2', 'The Lampwight (steals your light 8–12 s)', 'painted (r160)', 'to build'],
+           ['3', 'The shades in the shade-trap sites (shrink from light)', 'painted (r159)', 'to build'],
+           ['4', 'Interiors lit by their own fires (≤ 8 lights a room), dimmer bluer windows at night', 'no paint', 'planned r159 — check'],
+           ['5', 'The Hall of Deeds: braziers lighting in a ring as you enter; earned roundels glowing', 'no paint', 'to build'],
+           ['6', 'Night on Phaser 4: the veil replaced by ambient light, a moonlit grade, real lights culled to the nearest 12', 'no paint', 'to build'],
+           ['7', 'Realm nights: Fernheim\'s wisps and glow-moss, Cinderheim\'s ember sky, Asgard\'s starlight', 'optional glow props', 'partly (aurora, ember wash)'],
+           ['8', 'Boss light: telegraph glow before big attacks; intros (braziers dying, the eyes); Solmyrk\'s radiant and black phases', 'no paint', 'to build'],
+           ['9', 'Islands and the five volcano games lit', 'no paint', 'to build'],
+           ['10', 'Familiars carrying a light; lantern upgrades from the forge (300 → 420 px)', 'no paint', 'picked — to build'],
+           ['11', 'Moon nights (fewer lanterns on bright-moon nights)', 'no paint', 'to build'],
+           ['12', 'Flames: an 8-frame sheet each for fire, soulfire, frost-fire', '3 sheets', 'optional'],
+           ['13', 'Storms with lightning (≤ 3 flashes a second)', 'no paint', 'later'],
+           ['14', 'Comprehensive only: ~12 key rooms repainted unlit; the heroes carrying a lantern', '~16 sheets', 'later'],
+           ['15', 'Your laptop benchmark (?bench=1) with the current build', 'you', 'waiting']],
+  'ask': 'Which of these next?', 'ph': 'e.g. 1, 5 and 8'}]})
+
+_LAB_DONE_TABS = ['tForge', 'tCombat', 'tIdeas']      # nothing open in them: to the drop-down (Kris: "if nothing is needed from other tabs, these can be archived")

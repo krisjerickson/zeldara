@@ -36,8 +36,11 @@ with game(new=False, painted=True, w=1280, h=720, save=json.dumps({"rescued": [1
       o.L=ZA176.village(ws).map(function(D){ return D[0]; }); o.has=o.L.filter(function(k){ return !ZScn.META.items[k]; });
       var P=villagePlan(5); o.statue=(P.props||P.list||[]).filter?null:null; o.crypt=ZCRYPT.boss.toString().indexOf('cr5_')>=0; return o; })()""")
     check('176: the sigil stones and the door show the r174 paintings (22 pictures under the old names)', r['sig'] == 22 and r['alias'], r)
-    check('176: Pia\'s meadow, the six signposts and the Heroes\' Square monument with its two statues (bloom) are placed, each picture in the index (%d)' % len(r['L']), len(r['L']) == 11 and not r['has'] and r['mon'], r)
+    check('176: Pia\'s meadow, the six signposts and the Heroes\' Square monument are placed (round 176c: no side swordsmen; the axeman once painted), each picture in the index (%d)' % len(r['L']), len(r['L']) in (9, 10) and not r['has'] and r['mon'] and 'mn5_plinth' not in r['L'], r)
     check('176: the crypt draws each guardian\'s painted alcove statue', r['crypt'], r)
+    for _i in range(40):      # the crypt's page loads after the start (LATER): wait for it, so a busy machine does not fail this
+        if g.js("ZScn.has('cr5_goblin_king')"): break
+        g.wait(500)
     r = g.js("""(async()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, K=ZCRYPT.order(ws), ids=['goblin_king','dark_warlock','swamp_witch','storm_mage','rock_dragon','iron_sentinel','lava_titan','shadow_lord'], N={};
       CHAR_ROSTER.forEach(function(r){ var k=r.id.replace(/^boss_/,''); if(ids.indexOf(k)>=0)N[k]=r.name; }); ps.bossSites={}; K.forEach(function(k,i){ if(k&&N[ids[i]])ps.bossSites[k]=N[ids[i]]; }); ps.cryptIn=1;
       try{ ZDLG._q=[]; }catch(e){} ZCRYPT.enter(ws); await new Promise(r=>setTimeout(r,5000)); var c=game.scene.getScene('CryptRoom'); return c&&c._al?c._al.map(function(o){ return o.statue?o.fig:'-'; }):'no crypt'; })()""")

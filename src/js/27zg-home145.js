@@ -36,10 +36,10 @@ var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
 // ── the hall: its look and its pieces (the same 14 × 10 room as every interior) ──
 (function(){ if(typeof INTERIOR_THEMES==='undefined'||typeof INTERIOR_LAYOUTS==='undefined')return;
   INTERIOR_THEMES.house_hall={name:'Your Hall',npc:null,wall:'panel',floor:'planks',wallA:'#6a4a2c',wallB:'#4a3220',trim:'#c8a050',floorA:'#9a6e44',floorB:'#6e4a2a',light:'#ffd49a',rug:'#7a2a2a',rug2:'#e8c060',
-    blurb:'The second room of your home: your Alpha trophies on the wall, broad tables for the artifacts you keep, the trophy shelf by the hearth.'};
+    blurb:'The second room of your home: your Alpha trophies on the wall, broad tables for the artifacts you keep.'}      /* round 176c (Kris: "since we have the relic hall now, we need to remove the trophy shelf from your home") */;
   var P=function(x,y,w,h,pid,fb,o){ return ['hf',x,y,w,h,Object.assign({pid:pid,fb:fb},o||{})]; };
   INTERIOR_LAYOUTS.house_hall={ deco:[], rug:null, npc:[-40,-40],
-    props:[P(1,3,1,2,'if_fireplace','fireplace',{hallHearth:1}),P(12,3,1,1,'if_showcase','shelfunit',{shelf:1}),
+    props:[P(1,3,1,2,'if_fireplace','fireplace',{hallHearth:1}),
       P(2,4,4,1,'if_longtable','longtable',{table:0}),P(8,4,4,1,'if_longtable','longtable',{table:1}),P(4,6,6,1,'if_longtable','longtable',{table:2}),
       P(12,7,1,1,'if_chest','chest',{hallChest:1})],
     lights:[[1.6,3.4,140,0.5,{flicker:0.3}],[7,1.6,150,0.32,{}],[7,5,120,0.28,{pulse:0.15}]], particles:'dust' };
@@ -124,7 +124,7 @@ ZHOME2.dress=function(sc){ var ps=sc.worldScene.playerState, Zs=_scn(); (sc._hmO
   if(miss&&!sc._hmRetry){ sc._hmRetry=1; sc.time.delayedCall(1800,function(){ if(sc.sys.isActive())ZHOME2.dress(sc); }); } };
 ZHOME2.objects=function(sc){ var m=sc._imap, t=sc.building.type, L=[], ps=sc.worldScene.playerState;
   if(t==='house'){ if(m.innerDoor)L.push({x:m.innerDoor.x,y:m.innerDoor.y,label:'[Tab] Through to the hall',go:'hall'}); L.push({x:8*LT,y:3.6*LT,kind:'hearth'},{x:12*LT,y:3.4*LT,kind:'books'}); }
-  if(t==='house_hall'){ L.push({x:6.5*LT,y:2.9*LT,label:'[Tab] Your trophy wall',act:ZHOME2.wallPanel,kind:'wall'},{x:12.5*LT,y:4.4*LT,label:'[Tab] The trophy shelf',act:function(){ if(typeof ZTROPHY!=='undefined')ZTROPHY.open(); },kind:'shelf'},
+  if(t==='house_hall'){ L.push({x:6.5*LT,y:2.9*LT,label:'[Tab] Your trophy wall',act:ZHOME2.wallPanel,kind:'wall'},
       {x:1.6*LT,y:5.4*LT,kind:'hearth'},{x:12.5*LT,y:8.3*LT,label:'[Tab] The hall chest',kind:'chest',act:ZHOME2.wallPanel},
       {x:4*LT,y:5.3*LT,label:'[Tab] The left table',act:function(){ ZHOME2.tablePanel(0); },kind:'table',a:0},{x:10*LT,y:5.3*LT,label:'[Tab] The right table',act:function(){ ZHOME2.tablePanel(1); },kind:'table',a:1},{x:7*LT,y:7.3*LT,label:'[Tab] The long table',act:function(){ ZHOME2.tablePanel(2); },kind:'table',a:2});
     // with your twin up, each trophy and artifact is its own thing to ask about
