@@ -14,7 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZS171={ BIG:{silverwood:1,elven_library:1,dawn_sanctum:1,reflecting_hall:1}, FEWPILLARS:{elven_library:1}, ROOMS:{boulder_field:5}, BONES:{bone_pit:1}, cur:null };
 (function(){ if(typeof ZS170==='undefined')return;
-  ZS170.PICK={silverwood:'B',sunken_courtyard:'A+',elven_library:'B',hyrule_keep:'B',mushroom_forest:'B',frost_cathedral:'C',lake_ring:'HM',moonglass:'B',crystal_grotto:'C',root_hollow:'C',
+  ZS170.PICK={silverwood:'B',sunken_courtyard:'A+',elven_library:'B',pale_keep:'B',mushroom_forest:'B',frost_cathedral:'C',lake_ring:'HM',moonglass:'B',crystal_grotto:'C',root_hollow:'C',
     observatory:'A',bone_pit:'C',sky_cloister:'A',rivendell:'A',pillared_hall:'A',dawn_sanctum:'B',lava_archipelago:'A+',reflecting_hall:'C',boulder_field:'B',spiral_chasm:'C'};
   // the halls with bigger, fewer rooms (Kris's notes)
   ZS170.DENS.HM=0.58; ZS170.NAMES.HM='Flooded halls and the river';

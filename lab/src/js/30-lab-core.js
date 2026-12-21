@@ -204,7 +204,8 @@ var LabApp={
     var self=this;
     (function(){ function move(S){ if(!S)return; var ks=[], i, k; for(i=0;i<S.length;i++){ k=S.key(i); if(k&&/^zeldara[_-]/.test(k))ks.push(k); }
       ks.forEach(function(k){ var n='qoz'+k.slice(7); try{ if(S.getItem(n)===null)S.setItem(n,S.getItem(k)); S.removeItem(k); }catch(e){} }); }      // a failed copy (storage full) keeps the old key
-      try{ move(window.localStorage); }catch(e){} try{ move(window.sessionStorage); }catch(e){} })();      // the old key names (see src/js/00-0-save-keys.js)
+      function ids(S){ if(!S)return; var i, k, v; for(i=0;i<S.length;i++){ k=S.key(i); if(!k||!/^qoz/.test(k))continue; v=S.getItem(k); if(v&&v.indexOf('hyrule')>=0){ try{ S.setItem(k,v.replace(/hyrule_keep/g,'pale_keep').replace(/shot_hyrule/g,'shot_pale_keep')); }catch(e){} } } }      // the site id renamed in the Zelda clean-up
+      try{ move(window.localStorage); ids(window.localStorage); }catch(e){} try{ move(window.sessionStorage); ids(window.sessionStorage); }catch(e){} })();      // the old key names (see src/js/00-0-save-keys.js)
     try{ this.picks=JSON.parse(localStorage.getItem('qoz-lab-picks')||'{}'); }catch(e){ this.picks={}; }
     this.tab=(typeof LAB_ACTIVE!=='undefined'&&LAB_ACTIVE.length&&LAB_TABS.some(function(t){ return t.id===LAB_ACTIVE[0]; }))?LAB_ACTIVE[0]:LAB_TABS[0].id;   // round 59: open on the newest active tab
     this.renderTabs(); this.renderGrid();

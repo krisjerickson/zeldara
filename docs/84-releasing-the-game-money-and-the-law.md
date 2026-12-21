@@ -67,7 +67,7 @@ Names already used in the game (Runa, Saga, Ragnar …) and gods' names were avo
 | OpenAI images | small | We own them; just don't claim a person painted them. |
 | ElevenLabs, Sonniss | small | Paid-plan sounds can be used in games; keep the Sonniss licence. |
 | Fonts, Phaser, Electron | small | SIL Open Font Licence and MIT: ship the licence texts. |
-| Looking like other games | small | Prompts are clean. Rename the internal id `hyrule_keep`; the release build is already minified, so comments do not ship. |
+| Looking like other games | small | Prompts are clean. The internal site id is renamed (now `pale_keep`); the release build is already minified, so comments do not ship. |
 
 **The one sentence, in four places** (the store page, the About screen, the credits, the itch tags):
 

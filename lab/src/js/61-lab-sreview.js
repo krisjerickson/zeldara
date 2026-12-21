@@ -9,7 +9,7 @@
 (function(){ if(typeof LBR==='undefined'||typeof ZSP==='undefined')return; LBR.TABS.push('sreview');
   // the game's sites: design id → [game site id, type, old design, floors, label]  (from the game's world, round 45)
   var G={silverwood:['s1_tower','tower','silverwood',5],sunken_courtyard:['s1_dungeon','dungeon','sunken_courtyard',5],elven_library:['s1_b_elven_library','tower','elven_library',4],
-    hyrule_keep:['s1_b_hyrule_keep','tower','hyrule_keep',5],mushroom_forest:['s1_b_mushroom_forest','dungeon','mushroom_forest',4],mage_rime_spire:['mage_rime_spire','tower','frost_spire',2],
+    pale_keep:['s1_b_pale_keep','tower','pale_keep',5],mushroom_forest:['s1_b_mushroom_forest','dungeon','mushroom_forest',4],mage_rime_spire:['mage_rime_spire','tower','frost_spire',2],
     mage_scriptorium:['mage_scriptorium','tower','floating_library',2],mage_hearthfire:['mage_hearthfire','tower','sorcerers_apothecary',2],mage_rootspire:['mage_rootspire','tower','druid_grove_spire',2],
     frost_cathedral:['s2_tower','tower','frost_cathedral',6],lake_ring:['s2_dungeon','dungeon','lake_ring',6],moonglass:['s2_b_moonglass','tower','moonglass',5],
     crystal_grotto:['s2_b_crystal_grotto','dungeon','crystal_grotto',6],root_hollow:['s2_b_root_hollow','dungeon','root_hollow',5],mage_conductor:['mage_conductor','tower','storm_rod_tower',3],

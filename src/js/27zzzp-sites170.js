@@ -15,11 +15,11 @@
 // ║  Which one each site uses: ZS170.PICK (all A until Kris picks in the Lab, tab "Round 170"). ZS170.force ('B'/'C') lets the Lab and the tests draw one.
 // ═══════════════════════════════════════════════════════════════════════
 var ZS170={ on:true, force:null, PICK:{},
-  B:{silverwood:'A',sunken_courtyard:'E',elven_library:'B',hyrule_keep:'C',mushroom_forest:'F',frost_cathedral:'B',lake_ring:'H',moonglass:'D',crystal_grotto:'E',root_hollow:'F',
+  B:{silverwood:'A',sunken_courtyard:'E',elven_library:'B',pale_keep:'C',mushroom_forest:'F',frost_cathedral:'B',lake_ring:'H',moonglass:'D',crystal_grotto:'E',root_hollow:'F',
      observatory:'D',bone_pit:'G',sky_cloister:'A',rivendell:'C',pillared_hall:'B',dawn_sanctum:'A',lava_archipelago:'G',reflecting_hall:'H',boulder_field:'F',spiral_chasm:'G'},
-  C:{silverwood:'L',sunken_courtyard:'I',elven_library:'Q',hyrule_keep:'O',mushroom_forest:'J',frost_cathedral:'N',lake_ring:'M',moonglass:'K',crystal_grotto:'P',root_hollow:'R',
+  C:{silverwood:'L',sunken_courtyard:'I',elven_library:'Q',pale_keep:'O',mushroom_forest:'J',frost_cathedral:'N',lake_ring:'M',moonglass:'K',crystal_grotto:'P',root_hollow:'R',
      observatory:'L',bone_pit:'P',sky_cloister:'K',rivendell:'O',pillared_hall:'Q',dawn_sanctum:'N',lava_archipelago:'M',reflecting_hall:'I',boulder_field:'O',spiral_chasm:'J'},
-  NF:{silverwood:3,sunken_courtyard:3,elven_library:1,hyrule_keep:1,mushroom_forest:1,frost_cathedral:3,lake_ring:3,moonglass:1,crystal_grotto:1,root_hollow:1,
+  NF:{silverwood:3,sunken_courtyard:3,elven_library:1,pale_keep:1,mushroom_forest:1,frost_cathedral:3,lake_ring:3,moonglass:1,crystal_grotto:1,root_hollow:1,
       observatory:4,bone_pit:4,sky_cloister:2,rivendell:2,pillared_hall:2,dawn_sanctum:4,lava_archipelago:4,reflecting_hall:2,boulder_field:2,spiral_chasm:2},
   CAVE:{sunken_courtyard:1,mushroom_forest:1,lake_ring:1,crystal_grotto:1,root_hollow:1,bone_pit:1,pillared_hall:1,lava_archipelago:1,boulder_field:1,spiral_chasm:1},
   TARGET:{bld:3900,cave:7500},

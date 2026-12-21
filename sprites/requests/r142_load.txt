@@ -1,7 +1,7 @@
 sc_ld_s1_tower
 sc_ld_s1_dungeon
 sc_ld_s1_b_elven_library
-sc_ld_s1_b_hyrule_keep
+sc_ld_s1_b_pale_keep
 sc_ld_s1_b_mushroom_forest
 sc_ld_mage_rime_spire
 sc_ld_mage_scriptorium

@@ -29,7 +29,7 @@ var ZS147={ on:true,
   MIN:[4,5,6,7],
   est:function(s){ var n=ZS147.floors(s); if(!n)return null; var q=Math.max(1,Math.min(4,s.section||1)), k=ZS147.kind(s); return Math.round(n*ZS147.MIN[q-1]*(k==='realm'?1.25:1)); },
   // ── the sites remade so far (the others keep their layouts until their wave) ──
-  DONE:{silverwood:1,sunken_courtyard:1,elven_library:1,hyrule_keep:1,mushroom_forest:1},
+  DONE:{silverwood:1,sunken_courtyard:1,elven_library:1,pale_keep:1,mushroom_forest:1},
   // ── each site's puzzle recipe (doc 107: its saga, elements and look) ──
   //   main: what seals the stairs (on the last floor it opens the hidden treasure room instead)  ·  key: the site's own key object (found on the
   //   first floor; the main puzzle needs it when need:1)  ·  sub: what opens the treasure room on the other floors  ·  trap: its booby trap
@@ -40,7 +40,7 @@ var ZS147={ on:true,
       say:{seal:'The stair down is chained shut. Free the court\'s dancers on this floor',wake:'You pry the shackle open — the dancer runs free, and the courtyard rises a little',done:'The last dancer is free. The chains fall from the stair',need:'The shackle is goblin iron. You need something to pry it with',key:'The goblin\'s iron bar — it will pry a shackle open'}},
     elven_library:{main:'verse',n:3,obj:'verse',key:null,sub:'cab',trap:'spark',light:'#b8f0a0',
       say:{seal:'The way on waits behind the reading room\'s words. Find the three lost verses',wake:'A lost verse, its page a living leaf',done:'You read the three verses aloud. The forest hears — the reading room opens',need:'',key:''}},
-    hyrule_keep:{main:'lever',n:2,obj:'winch',lab:'Turn the winch',key:null,sub:'cab',trap:'spikes',light:'#fff0c8',gates:2,
+    pale_keep:{main:'lever',n:2,obj:'winch',lab:'Turn the winch',key:null,sub:'cab',trap:'spikes',light:'#fff0c8',gates:2,
       say:{seal:'The portcullis is down. Its winches are in the gatehouses',wake:'The winch turns — chains rattle somewhere in the keep',done:'The last winch turns. The portcullis rises, and the meadow wind comes in',need:'',key:''}},
     mushroom_forest:{main:'order',n:3,obj:'cap',key:{id:'fairylight',n:'a fairy\'s light',need:0},sub:'cab',trap:'spores',light:'#60f0d0',
       say:{seal:'The caps here sing in an order. Step on them as they sing: first the lowest note',wake:'The cap rings',done:'The caps sing together. The spore-veil over the way on lifts',need:'',key:'A fairy\'s light — the spore clouds part for it'}}
@@ -162,7 +162,7 @@ ZS147.def=function(id,o){ if(typeof ZSP==='undefined'||!ZSP.T)return; var T=ZSP.
     s:function(){ return [50,42]; },
     gen:function(c,fi,nf){ L.hall(c,fi,nf,{depth:7,shelves:true,center:'carpet',stubs:0,roomP:0.8,wmin:7,wmax:9}); }});
   // ── The Pale Keep — the courtyard ring: rubble walls and goblin tunnels below, the meadow back through the flagstones higher up ──
-  D('hyrule_keep',{n:'The courtyard ring',d:'Eight courtyards round the keep\'s heart, arches between them; two arches are gates whose winches are on their far side; a gatehouse in each corner courtyard.',built:1,liq:null,secrets:1,near:0.78,arena:[15,12],
+  D('pale_keep',{n:'The courtyard ring',d:'Eight courtyards round the keep\'s heart, arches between them; two arches are gates whose winches are on their far side; a gatehouse in each corner courtyard.',built:1,liq:null,secrets:1,near:0.78,arena:[15,12],
     s:function(){ return [3*14+6,3*11+6]; },
     gen:function(c,fi,nf){ L.ring(c,fi,nf,{cw:14,ch:11,rubble:8+fi*2}); }});
   // ── The Toadstool Deep — the fairies' glowing mushroom forest over the abyss, spore fog drifting from the chasm bays ──
