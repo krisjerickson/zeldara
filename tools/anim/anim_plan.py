@@ -51,7 +51,7 @@ WORDS = {
  'cheer': 'raises a fist and cheers', 'drink': 'drinks from a small flask and lowers it', 'eat': 'takes a bite of bread', 'pickup': 'bends down, picks something up and stands',
  'shieldbash': 'drives the shield forward in a hard bash and steps back', 'war_stomp': 'stamps the ground hard; dust bursts out round the feet', 'whirlwind': 'spins once with the blade held out in a full circle',
  'berserker': 'roars and tenses with fury, a red glow round the body', 'secondwind': 'takes a deep breath, a soft green glow rises round the body', 'smokebomb': 'throws down a small bomb; a puff of gray smoke',
- 'timeslow': 'holds up a hand; a ring of pale blue light ripples outward', 'phantom': 'a pale see-through copy of the character steps out sideways and fades', 'meteor': 'points up to the sky and brings the arm down hard',
+ 'timeslow': 'holds the staff up in front; a ring of pale blue light ripples outward from the head of the staff; the staff stays in the hand the whole time', 'phantom': 'a pale see-through copy of the character steps out sideways and fades', 'meteor': 'points the staff up to the sky, then brings the staff down hard toward the ground; the staff stays in the hand the whole time',
  'godsbane': 'raises the glowing staff high with both hands; a beam of white-gold light bursts upward', 'lodestar_raise': 'lifts the Lodestar high', 'lodestar_set': 'sets the Lodestar down gently',
  'melee': 'attacks with its main blow (claw, weapon or slam, as its body suggests) and returns to its stance', 'cast': 'casts its spell: its hands, staff or eyes glow and a burst of magic light, then it settles',
  'ranged': 'hurls or shoots its missile forward (it leaves the frame) and settles', 'slam': 'slams down with a heavy blow that shakes the ground, then rises', 'beam': 'opens its mouth or hands and fires a steady beam of light forward, then stops',
@@ -97,7 +97,11 @@ def plan():
             for (mv, fc), n in P.items(): L.append({'wave': w, 'char': c, 'move': mv, 'face': fc, 'now': n, 'loop': mv in LOOP, 'id': '%s/%s/%s_%s' % (w, c, mv, fc)})
     return L
 
+# round 177c (Kris: "a few spells where zoldor doesn't have a staff, though, so those should be remade" — Meteor and Time-slow): these start
+# from the staff-casting picture, so the staff is in his hand from the first frame
+START_FROM = {'meteor': 'magic_staff', 'timeslow': 'magic_staff'}
 def start(cid, mv, fc, dst):
+    if cid.startswith('hero_'): mv = START_FROM.get(mv, mv)
     ks = sorted((k for k in AT if k.startswith('%s/%s/%s/' % (cid, mv, fc))), key=lambda k: int(k.rsplit('/', 1)[1]) if k.rsplit('/', 1)[1].isdigit() else 99)
     if not ks: return None
     f = AT[ks[0]]

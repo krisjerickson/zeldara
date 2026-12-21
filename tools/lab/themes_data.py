@@ -1197,3 +1197,40 @@ for _s in _tab('tRun')['sec']:
                       ['Paintings r177 (the fjord and the mines, 54 pieces)', 'not yet run', 'run it (Mine tab)'], ['The opening in Flow (by hand)', 'shots 3–10 not made', 'your call']]
         _s['h'] = 'Your commands now (Dec 21)'; _s['p'] = 'Everything Gemini was asked for is in. Next, when you want them: the guardians and the mage masters (about $13 and $22 — estimates, not financial advice), and the mine paintings.'
         _s['code'] = 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r177\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M'
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 177d (Dec 21): the mine picks made into one plan; Meteor and Time-slow asked again with the staff (both twins); the rig's real test.
+S177D = '2026-12-21T13:30:00Z'
+UPDATED = 'Dec 21 · round 177d'
+for _s in _tab('tMine')['sec']:
+    if _s['k'] == 'tasks': _s['st'] = 'built'; _s['p2'] = '**Your picks (Dec 21)** are below, made into one plan per mine.'
+    if _s['k'] == 'cut': _s['st'] = 'built'; _s['p2'] = '**Picked (Dec 21): all four.**'
+_add('tMine', {'k': 'plan177', 'h': 'The mines, from your picks — one plan for each fjord (Dec 21)', 'st': 'you', 'since': S177D, 'up': 'Dec 21',
+  'head': ['Step', 'Greyhollow (Gildenmark) · Ulla', 'Mistfall (Fernheim) · Ivar', 'Ironwall (Cragland) · Torvald', 'Ashmouth (Cinderheim) · Sigrun'],
+  'rows': [['T1 · You hear of it', 'Mira\'s cracked tray (the first one — it starts the whole thread)', 'Coral\'s last crate', 'Hallvard\'s Ledger', 'any of the three you have not seen'],
+           ['T2 · Getting there', 'The clue names the fjord; from then on the harbor\'s longboat takes you straight there — no searching (your note)', 'the same', 'the same', 'the same'],
+           ['T3 · Up to the mine', 'The ore lift: load its counterweight right and ride up', 'the same', 'the same', 'the same'],
+           ['T4 · The mine\'s puzzles', 'A · cart switches and fire-setting', 'B · the water wheel and pumps, and knocking for the hollow wall', 'C · timbering against the clock, and bad air (the lamp dims: find the vent)', '**D (new) · the cart ride:** ride an ore cart down the old rails, throwing the switches on the fly and ducking the low beams, to reach the warden\'s gallery'],
+           ['T5 · Freeing the Bergmaster', 'A · beat the warden, then turn the old winch together to break the chain', 'B · beat the warden, then find the hidden pick, lamp and seal', 'A · the winch', 'B · the tools'],
+           ['T6 · Mining', 'A · fire and strike on the beat, three loads', 'the same', 'the same', 'the same'],
+           ['T7 · Home', 'A · the lift and the longboat, automatic once loaded (the Bergmaster sails with you)', 'the same', 'the same', 'the same'],
+           ['T8 · Smelting', 'B then A: build and light the charcoal clamp, then keep the furnace in its glow band with the bellows', 'the same', 'the same', 'the same'],
+           ['T9 · The tray', 'C · the Bergmaster and Mira make it together (a scene)', 'A · Mira makes it', 'A', 'A'],
+           ['T10 · Later', 'C · once per mine: nothing more to do there', 'the same', 'the same', 'the same'],
+           ['Cut-scenes', '1 · the mountain wakes (after each freeing, 30 s) · 2 · the first smelt (once) · 3 · the four masters (when the fourth is freed) · 4 · before the walls (inside 3, and in the Tome)', '1', '1', '1, then 3']],
+  'p': 'Your picks, mine by mine. Where you said "all of these, but different ones for different mines" (the puzzles, the freeing) each mine gets its own, so no two play the same. The **fourth puzzle (D, the cart ride)** is new, as you asked.',
+  'p2': '**Next:** the paintings for the landing, the mines, the Smeltery, the Bergmasters and the items are asked (r177 — your command in ▶ Run); the cut-scene panels (18) are asked once those are in, so they match. Then: the Smeltery and the items, Greyhollow first, then the other three.',
+  'ask': 'Is the plan right, and the cart ride a good fourth?', 'ph': 'e.g. yes; swap Ironwall and Ashmouth\'s puzzles'}, 0)
+
+for _s in _tab('tAnim')['sec']:
+    if _s['k'] == 'gem177':
+        _s['st'] = 'run'; _s['p2'] = '**Your note (Dec 21):** "these are pretty great! … a few spells where zoldor doesn\'t have a staff … should be remade" — you picked **Meteor and Time-slow**, and the same for Zola. Asked again for both twins: each starts from the staff-casting picture, and the words say the staff stays in the hand. The old clips are kept (clip_v1.mp4). About $1.10 for the four (an estimate, not financial advice).'
+        _s['code'] = 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\anim\\anim_run.ps1 -Wave H -Only meteor_s,timeslow_s\n# then, when you want them:\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M'
+
+for _s in _tab('tRig')['sec']:
+    if _s['k'] == 'fit177': _s['st'] = 'built'; _s['p2'] = '**Your verdict (Dec 21): "fits are good".** The real test is below.'
+_add('tRig', {'k': 'posed177', 'h': 'The real test: the painted parts posed by those 50 skeletons, beside each frame (Dec 21)', 'st': 'you', 'since': S177D, 'up': 'Dec 21',
+  'imgs': [['rig177_posed1', '1–10'], ['rig177_posed2', '11–20'], ['rig177_posed3', '21–30'], ['rig177_posed4', '31–40'], ['rig177_posed5', '41–50']],
+  'p': 'Left: the Gemini frame. Right: the 12 painted parts of the side view (round 175h) laid on that frame\'s bones — the lean, the legs and the arms follow the frame.',
+  'p2': '**What it shows:** the bones carry the pose (the run, the lunge, the dive, the fall), but the parts do not look like the frame — no cape, the sword and shield always in hand, the arms joined stiffly — and making them match would mean repainting the parts to the Gemini look. **My suggestion:** for the heroes the Gemini clips are the way (both twins, all 126 moves, already in); set the rig aside, and keep it only for small extras later (a held item swapped, a hit flinch) if ever needed.',
+  'ask': 'Set the rig aside (my suggestion), or keep going with it?', 'ph': 'e.g. set it aside'}, 0)
