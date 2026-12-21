@@ -48,7 +48,7 @@ Kris: "as i develop the videos, lets get the current image panels and text in th
    - `01.png, 02.png …` in order, cropped to 16:9;
    - `montage.txt`, with the words for each shot and the prompt.
 
-   There are 59 folders (33 cut-scenes, most with a Zeldor and a Zeldara version). Claude keeps them up to date on your PC after each round of pictures, so you do not run anything for this. `storyboards.ps1` needs a Python image library your Windows Python does not have.
+   There are 59 folders (33 cut-scenes, most with a Zoldor and a Zola version). Claude keeps them up to date on your PC after each round of pictures, so you do not run anything for this. `storyboards.ps1` needs a Python image library your Windows Python does not have.
 2. **Make one clip per shot** in the video app. Most apps make a clip from one start picture, so this is the dependable way:
    - start image: `NN.png`;
    - prompt: that shot's words in `montage.txt`;
@@ -56,7 +56,7 @@ Kris: "as i develop the videos, lets get the current image panels and text in th
    - save it as `<scene>_<who>_<nn>.mp4`, for example `spirit_zeldara_05.mp4`.
 
    If your app can take all the pictures of a folder at once in order, paste the VIDEO prompt instead and save the whole thing as `<scene>_<who>.mp4`.
-3. **Shared shots: make once, save twice.** A shot marked *[same picture in both heroes' versions]* in `montage.txt` is the same picture in the Zeldor and the Zeldara folder. Make it once and save it under both names (copy the file).
+3. **Shared shots: make once, save twice.** A shot marked *[same picture in both heroes' versions]* in `montage.txt` is the same picture in the Zoldor and the Zola folder. Make it once and save it under both names (copy the file).
 4. **Take them in.** Leave the clips in your Downloads and run `.\tools\video\video1.ps1 -Intake`. It:
    - picks the clips out by their names;
    - joins each montage's shots in order, with a short fade, once all of its shots are there;

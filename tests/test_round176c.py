@@ -47,11 +47,11 @@ with sync_playwright() as p:
     pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=harness.PHASER, content_type="application/javascript"))
     pg.route(re.compile(r".*(googleapis|gstatic|vercel|insights).*"), lambda r: r.abort())
     def serve(r):
-        u = r.request.url.split('zeldara.test/', 1)[1].split('?')[0]; f = os.path.join(R, u)
+        u = r.request.url.split('zola.test/', 1)[1].split('?')[0]; f = os.path.join(R, u)
         if u.startswith('assets/') and os.path.isfile(f): return r.fulfill(path=f)
         if u.startswith('assets/'): return r.fulfill(status=404, body='')
         return r.fulfill(body=html, content_type='text/html')
-    pg.route("http://zeldara.test/**", serve); pg.goto("http://zeldara.test/index.html"); pg.wait_for_timeout(2500)
+    pg.route("http://zola.test/**", serve); pg.goto("http://zola.test/index.html"); pg.wait_for_timeout(2500)
     check('176c: the title waits for its painting (no round-144 backdrop first)', pg.evaluate("!game.scene.getScene('Title')._t144 || ZT146.ok"))
     pg.evaluate("(()=>{ try{ ['ZCUT','ZLES','ZWALK','ZFT','ZWARM','ZLEAVE'].forEach(function(k){ if(window[k])window[k].on=false; }); }catch(e){} game.scene.getScene('Title').scene.start('Boot',{newGame:true}); })()")
     for i in range(60):

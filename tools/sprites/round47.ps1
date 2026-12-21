@@ -1,4 +1,4 @@
-# Zeldara round 47: nine sheets (wave 50).
+# Zola round 47: nine sheets (wave 50).
 #   - what fills the space round the adventure sites: rock and sea textures, their creatures (gargoyles, moles ...), fog, sky, night sky   (5 sheets)
 #   - smoother butterflies and dragonflies (8 frames each)                                                                                (1 sheet)
 #   - painted area effects: warnings and ground patches, bursts, the hero's own skills                                                    (3 sheets)

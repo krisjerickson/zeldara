@@ -10,9 +10,9 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZQUAL={ mode:'full', budget:[6,14], ground:1,
   auto:function(){ try{ var small=Math.min(screen.width||9999,screen.height||9999)<=900, coarse=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches); return small&&coarse?'phone':'full'; }catch(e){ return 'full'; } },
-  pick:function(){ var m=null; try{ var q=/[?&]quality=(full|phone)/.exec(location.search); if(q)m=q[1]; else m=localStorage.getItem('zeldara_quality'); }catch(e){} if(m!=='full'&&m!=='phone')m=ZQUAL.auto(); return m; },
+  pick:function(){ var m=null; try{ var q=/[?&]quality=(full|phone)/.exec(location.search); if(q)m=q[1]; else m=localStorage.getItem('qoz_quality'); }catch(e){} if(m!=='full'&&m!=='phone')m=ZQUAL.auto(); return m; },
   apply:function(m){ ZQUAL.mode=m; var ph=m==='phone'; ZQUAL.budget=ph?[3,8]:[6,14]; ZQUAL.ground=ph?0.5:1; if(typeof WR_PARK!=='undefined')WR_PARK=ph?6:14; if(typeof ZWE!=='undefined')ZWE.ROWS=ph?12:40; if(typeof WP_BAND!=='undefined')WP_BAND=ph?6:8; },
-  set:function(m){ try{ if(m==='auto')localStorage.removeItem('zeldara_quality'); else localStorage.setItem('zeldara_quality',m); }catch(e){} ZQUAL.apply(m==='auto'?ZQUAL.auto():m); return ZQUAL.mode; },
+  set:function(m){ try{ if(m==='auto')localStorage.removeItem('qoz_quality'); else localStorage.setItem('qoz_quality',m); }catch(e){} ZQUAL.apply(m==='auto'?ZQUAL.auto():m); return ZQUAL.mode; },
   // a canvas at the ground's scale for the upload (null = as it is)
   small:function(cv){ var k=ZQUAL.ground; if(!cv||k>=1||!cv.width||typeof document==='undefined')return null; var w=Math.max(1,Math.round(cv.width*k)), h=Math.max(1,Math.round(cv.height*k)), c=document.createElement('canvas'); c.width=w; c.height=h;
     var g=c.getContext('2d'); g.imageSmoothingEnabled=true; g.imageSmoothingQuality='medium'; g.drawImage(cv,0,0,w,h); cv.width=1; cv.height=1; return {cv:c,k:1/k}; }

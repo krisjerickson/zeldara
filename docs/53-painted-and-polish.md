@@ -255,8 +255,8 @@ Each one lists its keys, how it works, where you get it, how it grows, and what 
   - reflection
 
   Once picked, each one goes into that folder's PROMPT.txt as the shot's camera.
-- **Carried things stay put** (Kris on opening_zeldara_p2: the pack was handed to Zeldor, then lost in shot 6).
-  - Shots 5–6 of the opening now say Zeldara puts the pack on and keeps it to the end.
+- **Carried things stay put** (Kris on opening_zeldara_p2: the pack was handed to Zoldor, then lost in shot 6).
+  - Shots 5–6 of the opening now say Zola puts the pack on and keeps it to the end.
   - Every prompt gained rule 6: whatever a person holds, wears or is given stays with them unless an action says so.
   - All 259 frames were scanned for hand-overs. The shard, Bram's hammer, Mira's wrench, the staff on the anvil, the Lodestar and the twin's book now say who keeps what (tools/video/lock_scenes.py).
   - 89 prompts were rewritten; folders with DONE.txt are kept.

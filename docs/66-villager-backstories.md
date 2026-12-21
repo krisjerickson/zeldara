@@ -2,7 +2,7 @@
 
 Round 114. Kris: *"start by creating entire backstories for each character, and making sure all these narratives work within the overall saga. From that the character's lines with their personality can come forth."*
 
-Each villager has a backstory that fits the Saga (docs/agent-context/zeldara-saga.md), and about three lines for every time you meet them, at least 40 each: 1855 lines for 34 villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game's lines and the Lab's "Meet the villagers" panel from it.
+Each villager has a backstory that fits the Saga (docs/agent-context/zola-saga.md), and about three lines for every time you meet them, at least 40 each: 1855 lines for 34 villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game's lines and the Lab's "Meet the villagers" panel from it.
 
 | Villager | Met | Lines (target) |
 |---|---|---|
@@ -782,7 +782,7 @@ Pip has grown up on the stories of the twin who went and the twin who stayed, mo
 **In the Saga**
 
 - After the end, at the fountain.
-- "We play twins. I always have to be Zeldor…" (or Zeldara — Pip has opinions).
+- "We play twins. I always have to be Zoldor…" (or Zola — Pip has opinions).
 
 **Ties**
 

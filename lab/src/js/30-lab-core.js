@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════
-// ║ ZELDARA DESIGN LAB — core engine (Phase 2 · A2)
+// ║ ZOLA AND ZOLDOR DESIGN LAB — core engine (Phase 2 · A2)
 // ║
 // ║ A walkable preview engine shared by every selector tab. Each design is a
 // ║ plain object { id, name, blurb, build(seed) → map }. The engine paints
@@ -202,7 +202,10 @@ var LabApp={
   },
   init:function(){
     var self=this;
-    try{ this.picks=JSON.parse(localStorage.getItem('zeldara-lab-picks')||'{}'); }catch(e){ this.picks={}; }
+    (function(){ function move(S){ if(!S)return; var ks=[], i, k; for(i=0;i<S.length;i++){ k=S.key(i); if(k&&/^zeldara[_-]/.test(k))ks.push(k); }
+      ks.forEach(function(k){ var n='qoz'+k.slice(7); try{ if(S.getItem(n)===null)S.setItem(n,S.getItem(k)); S.removeItem(k); }catch(e){} }); }      // a failed copy (storage full) keeps the old key
+      try{ move(window.localStorage); }catch(e){} try{ move(window.sessionStorage); }catch(e){} })();      // the old key names (see src/js/00-0-save-keys.js)
+    try{ this.picks=JSON.parse(localStorage.getItem('qoz-lab-picks')||'{}'); }catch(e){ this.picks={}; }
     this.tab=(typeof LAB_ACTIVE!=='undefined'&&LAB_ACTIVE.length&&LAB_TABS.some(function(t){ return t.id===LAB_ACTIVE[0]; }))?LAB_ACTIVE[0]:LAB_TABS[0].id;   // round 59: open on the newest active tab
     this.renderTabs(); this.renderGrid();
     this.bind();
@@ -225,7 +228,7 @@ var LabApp={
     })();
   },
   saveState:function(msg,warn){ var el=document.getElementById('lab-save'); if(el){el.textContent=msg; el.classList.toggle('warn',!!warn);} },
-  persistLocal:function(){ try{ localStorage.setItem('zeldara-lab-picks',JSON.stringify(this.picks)); }catch(e){} },
+  persistLocal:function(){ try{ localStorage.setItem('qoz-lab-picks',JSON.stringify(this.picks)); }catch(e){} },
   _q:{}, _timers:{},
   persist:function(k,delay){
     var self=this; this.persistLocal();

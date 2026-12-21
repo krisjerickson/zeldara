@@ -1,4 +1,4 @@
-# Zeldara round 65: SOLMYRK REMADE - painted options for his three phases (scenery wave 69: phase 1 the golden angel x3, phase 2 the cracked
+# Zola round 65: SOLMYRK REMADE - painted options for his three phases (scenery wave 69: phase 1 the golden angel x3, phase 2 the cracked
 # mask x3 radiant + black, phase 3 the shadow x8), and Surtharn's cut-scene panels (scenery wave 70, five panels, one per change of form).
 # Pick in the Lab (Bosses -> Solmyrk, at the top); then his sprite sheets and his cut-scene panels are ordered from your picks.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice.

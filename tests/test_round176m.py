@@ -17,11 +17,11 @@ def page(p, b):
     pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=harness.PHASER, content_type="application/javascript"))
     pg.route(re.compile(r".*(googleapis|gstatic|vercel|insights).*"), lambda r: r.abort())
     def serve(r):
-        u = r.request.url.split('zeldara.test/', 1)[1].split('?')[0]; f = os.path.join(R, u)
+        u = r.request.url.split('zola.test/', 1)[1].split('?')[0]; f = os.path.join(R, u)
         if u.startswith('assets/') and os.path.isfile(f): return r.fulfill(path=f)
         if u.startswith('assets/'): return r.fulfill(status=404, body='')
         return r.fulfill(body=html, content_type='text/html')
-    pg.route("http://zeldara.test/**", serve); return ctx, pg, errs
+    pg.route("http://zola.test/**", serve); return ctx, pg, errs
 def title(pg):
     for i in range(80):
         pg.wait_for_timeout(400)
@@ -32,7 +32,7 @@ def title(pg):
 with sync_playwright() as p:
     b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-unsafe-swiftshader"])
     ctx, pg, errs = page(p, b)
-    pg.goto("http://zeldara.test/index.html"); pg.evaluate("s=>localStorage.setItem('qoz_v2',s)", json.dumps({"rescued": [1], "gold": 120})); pg.reload(); pg.wait_for_timeout(1200)
+    pg.goto("http://zola.test/index.html"); pg.evaluate("s=>localStorage.setItem('qoz_v2',s)", json.dumps({"rescued": [1], "gold": 120})); pg.reload(); pg.wait_for_timeout(1200)
     pg.evaluate("(()=>{ try{ ZSave.migrateLegacy(); }catch(e){} })()"); pg.reload(); title(pg); pg.wait_for_timeout(1500)
     check('176m: a phone plays lean (pictures come when asked for)', pg.evaluate("ZScn.LEAN===true"))
     # the tap that opened a box comes again as a click: it must not press what lies under the finger
@@ -48,7 +48,7 @@ with sync_playwright() as p:
         if r: pg.touchscreen.tap(r[0], r[1]); pg.wait_for_timeout(900)
         return r
     tapsel('.zp-pl'); tapsel('.zp-go')
-    check('176m: the boot flag is set when a game starts loading (cleared after a minute of play)', pg.evaluate("!!localStorage.getItem('zeldara_boot')"))
+    check('176m: the boot flag is set when a game starts loading (cleared after a minute of play)', pg.evaluate("!!localStorage.getItem('qoz_boot')"))
     for i in range(60):
         pg.wait_for_timeout(500)
         if pg.evaluate("!!(game.scene.isActive('World')&&game.scene.getScene('World').player)"): break
@@ -59,9 +59,9 @@ with sync_playwright() as p:
       return new Promise(function(res){ setTimeout(function(){ res([id,had,ZScn.has(id)]); },3000); }); })()""")
     check('176m: a picture not yet in is fetched the first time it is asked for (%s)' % r, r[1] is False and r[2] is True, r)
     # losing the graphics: first time it continues once (lean now), second time within 10 min the title stays with a note
-    pg.evaluate("(()=>{ localStorage.removeItem('zeldara_gl'); var x=game.renderer.gl.getExtension('WEBGL_lose_context'); x.loseContext(); })()")
+    pg.evaluate("(()=>{ localStorage.removeItem('qoz_gl'); var x=game.renderer.gl.getExtension('WEBGL_lose_context'); x.loseContext(); })()")
     pg.wait_for_timeout(3000)
-    pg.wait_for_load_state('load'); g1 = pg.evaluate("[localStorage.getItem('zeldara_gl'), localStorage.getItem('zeldara_lean'), sessionStorage.getItem('qoz_resume')]")
+    pg.wait_for_load_state('load'); g1 = pg.evaluate("[localStorage.getItem('qoz_gl'), localStorage.getItem('qoz_lean'), sessionStorage.getItem('qoz_resume')]")
     check('176m: after a first graphics loss the game reloads and continues (lean set, resume set)', json.loads(g1[0] or '{}').get('n') == 1 and g1[1] == '1', g1)
     pg.wait_for_timeout(9000)
     pg.evaluate("(()=>{ try{ var x=game.renderer.gl.getExtension('WEBGL_lose_context'); x.loseContext(); }catch(e){} })()"); pg.wait_for_timeout(3000)
@@ -70,7 +70,7 @@ with sync_playwright() as p:
             try: return pg.evaluate(js)
             except Exception: pg.wait_for_timeout(1000)      # the page is reloading
         return None
-    g2 = ev("[localStorage.getItem('zeldara_gl'), sessionStorage.getItem('qoz_resume'), sessionStorage.getItem('zeldara_glmsg')]")
+    g2 = ev("[localStorage.getItem('qoz_gl'), sessionStorage.getItem('qoz_resume'), sessionStorage.getItem('qoz_glmsg')]")
     title(pg); pg.wait_for_timeout(2500)
     on_title = ev("game.scene.isActive('Title')&&!game.scene.isActive('Boot')")
     check('176m: a second loss within ten minutes does not loop: the title stays, its buttons free (%s)' % g2, json.loads(g2[0] or '{}').get('n') == 2 and on_title, [g2, on_title])

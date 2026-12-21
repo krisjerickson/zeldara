@@ -45,7 +45,7 @@ var ZSL=(function(){
         var br=bez(bn,best,(rr()<0.5?-1:1)*(0.18+rr()*0.12)); add(br,0.8); rd.push(br); add(spiral(best,14,1.2,Math.atan2(best.y-bn.y,best.x-bn.x),rr()<0.5?-1:1),0.6); nodes.push(best); nodes.push(br[Math.floor(br.length/2)]); left.splice(left.indexOf(best),1); } });
     twist(cat(G.ring(0.9),true,8),8,150,0).forEach(function(s){ add(s,0.9); });      // the roots knotted round the coast
     return out; };
-  // ── the hamlet in each ring, after the gods (round 69 — Kris: "Make a smaller zeldara rune logo around the center rune, similar to the one in
+  // ── the hamlet in each ring, after the gods (round 69 — Kris: "Make a smaller zola rune logo around the center rune, similar to the one in
   //    the original village, and then make roads that are more organized like a village immediately around the logo"). Tiles from the stone. ──
   S.HAM={ logo:3.7, plaza:4.8, ring:12, lane:1.6,
     spots:[['work',-6.3,-3.7],['home',6.3,-3.7],['home',-6.4,8.5],['home',6.4,8.5],['well',3.1,-6.6],['yard',-14.6,2.6],['cart',14.4,3.4]] };

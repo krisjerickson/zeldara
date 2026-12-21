@@ -417,7 +417,7 @@ body.game-paused::after{content:'⏸  Paused';position:fixed;top:10px;left:50%;t
 .wm-ws em.free{color:#7fe0a0}
 .wm-note{color:#8a97b0;font-size:11px;line-height:1.4;margin:6px 0}
 
-/* Zeldara Tome */
+/* Zola Tome */
 .tome-modal{width:min(1100px,96vw);height:min(760px,90vh);display:flex;flex-direction:column;padding:14px 16px;background:linear-gradient(180deg,#221a12,#15100b);border-color:#6a5230}
 .tome-modal .mhdr span{font-family:Georgia,serif;letter-spacing:.06em;color:#f0dca8}
 .tome-body{display:flex;flex-direction:column;gap:10px;min-height:0;flex:1}
@@ -555,7 +555,7 @@ button,.abtn,.abtn-sm,.forge-btn,.inv-tab-btn,.sl-tab,.sb-btn,.mr-btn,
 #boss-card .bc-s{font-family:var(--zf-head)}
 
 /* ═══════════════════════════════════════════════════════════════════════
-   ZELDARA UI FRAME (round 35) — one look for every panel, button, slot and bar, drawn in code:
+   ZOLA UI FRAME (round 35) — one look for every panel, button, slot and bar, drawn in code:
    deep green-black stone, a dark outline with a thin gold line inside it, teal rune-light on the upper-left
    edge and a violet rim on the lower-right (the same light as the painted sprites). Painted icons: 04i ZIcon.
    ═══════════════════════════════════════════════════════════════════════ */

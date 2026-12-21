@@ -1,4 +1,4 @@
-# Zeldara audio round 118: THE SECOND REMAKE - five more takes for the three effects you noted (berserker, chain lightning, starfall), worded from your notes in
+# Zola audio round 118: THE SECOND REMAKE - five more takes for the three effects you noted (berserker, chain lightning, starfall), worded from your notes in
 # sprites\requests\sfx_remake.json (and in the Lab: Sound effects). Saved as audio\incoming\<id>.y1.mp3 ... .y5.mp3.
 # A take already in audio\incoming is skipped, so it is safe to run again (it only sends what is missing).
 # Run from PowerShell:

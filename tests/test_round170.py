@@ -1,7 +1,7 @@
 """Round 170 — the first ten minutes remade (the wolf after the swings, Oswin's three errands through the shop/armory, jeweler and tavern, the goal
 card, Runa's stone woken by hand, your twin at the library, the moments of every place), gold by kind of site, Mira's workshop with Mira, the docks
 over open water only — and the three layout proposals (A today, B the archetypes, C new) for the twenty realm sites, all connected.
-    python3 tests/test_round170.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round170.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

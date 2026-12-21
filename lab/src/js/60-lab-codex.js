@@ -8,7 +8,7 @@
 (function(){ if(typeof LBR==='undefined'||typeof ZEL==='undefined')return; LBR.TABS.push('codex');
   var E=ZEL.E, L=ZEL.LIST, col=function(e){ return E[e]?E[e].col:'#bbb'; };
   var IDEAS=[
-    ['stars','A constellation skill tree','The night sky of Zeldara: each realm is a constellation, each star something to learn or win — skills (castles), spells (mage towers), familiar lessons, forge steps, the Sovereign pieces. Lines show what opens what; won stars shine, the next ones twinkle. Opened from the Tome or the pause screen.'],
+    ['stars','A constellation skill tree','The night sky of Zola: each realm is a constellation, each star something to learn or win — skills (castles), spells (mage towers), familiar lessons, forge steps, the Sovereign pieces. Lines show what opens what; won stars shine, the next ones twinkle. Opened from the Tome or the pause screen.'],
     ['compass','The elemental compass','One big wheel: the six elements in the middle, then rings outward — your weapons, spells and familiars of each element, then the monster families of each. Gaps glow red: "nothing against Earth yet". It answers "what should I forge next?" at a glance.'],
     ['grid','The matchup grid','Rows: everything you can hit with (each weapon, spell, familiar). Columns: the kinds of foes by element. Each cell coloured Bane, Weak, even, Resists, Warded. Pick a monster in the Tome and its column lights up.'],
     ['realms','The realm map overlay','The world map tinted by each region\'s main element, with every site marked by what it teaches or gives (a skill, a spell, a mount, a craftsman) and arrows for the road through the realms. A switch on the map (B).'],

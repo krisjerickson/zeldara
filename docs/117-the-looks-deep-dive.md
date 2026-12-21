@@ -1,6 +1,6 @@
-# 117 — The looks deep dive: making Zeldara more visually appealing (shading, light, motion, engines)
+# 117 — The looks deep dive: making Zola more visually appealing (shading, light, motion, engines)
 
-Kris (round 154): "what are ways we could make zeldara more visually appealing? i'm thinking all the way from adding in shading and more moving sprites all the way to rebuilding it off of the godot engine or things like that. deep deep dive analyses into all relevant options, and come up with proposals, recommendations, and paths for accomplishing, including things like installing game design platforms like godot".
+Kris (round 154): "what are ways we could make zola more visually appealing? i'm thinking all the way from adding in shading and more moving sprites all the way to rebuilding it off of the godot engine or things like that. deep deep dive analyses into all relevant options, and come up with proposals, recommendations, and paths for accomplishing, including things like installing game design platforms like godot".
 
 The Lab's "Round 154" tab has the before/after pictures and a pick for each proposal.
 
@@ -167,7 +167,7 @@ Self-shadowing on Phaser 4 gives most of the relief for free. Full normal maps a
 - Web audio "Sample" mode has no AudioEffects, reverb or doppler.
 - Safari "has several issues with WebGL 2.0"; Chromium or Firefox are recommended.
 
-**What a rebuild means for Zeldara:**
+**What a rebuild means for Zola:**
 - Rewrite all 47,517 lines from JS to GDScript.
 - Rebuild every HTML overlay (dialogs, the Tome, shops, the site screen, the tapestry) as Godot Controls.
 - Rebuild the build, the Lab hookups, the 9 test suites and the painted-asset intake.
@@ -228,7 +228,7 @@ None beats "Phaser 4 plus better art and motion" for a browser game we already h
 
 | Tool | How | Notes |
 |---|---|---|
-| Phaser 4 | Nothing to install. Build with `node build.mjs --engine=4`, or open any page with `?engine=4` | The tests run it with `ZELDARA_ENGINE=4` after `npm pack phaser@4.2.1` into `tests/.phaser4` (done in the cloud this round) |
+| Phaser 4 | Nothing to install. Build with `node build.mjs --engine=4`, or open any page with `?engine=4` | The tests run it with `QOZ_ENGINE=4` after `npm pack phaser@4.2.1` into `tests/.phaser4` (done in the cloud this round) |
 | Godot 4.7.2 (Windows) | `winget install -e --id GodotEngine.GodotEngine`, or the zip from godotengine.org | The Godot editor is one program, no installer needed. Export templates come from the editor (*Editor → Manage Export Templates*). Use the standard, GDScript build (the .NET build can't export to the web) |
 | Laigter | Free from the author's itch.io page (azagaya) | |
 | SpriteIlluminator | From codeandweb.com | |

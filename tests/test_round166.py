@@ -1,6 +1,6 @@
 """Round 166 — one load (the title first, one loading screen, the paint workers asking for pages), the sigil stones, the crypt you walk into,
 the Hall of Deeds' altar, the rugs, the dialogue layer letting clicks through, the snow melt and the ley lines gone.
-    python3 tests/test_round166.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round166.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

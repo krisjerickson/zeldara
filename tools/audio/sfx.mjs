@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ═══════════════════════════════════════════════════════════════════════
-// Zeldara ambience + sound effects → ElevenLabs Sound Effects API → audio/incoming/<id>.mp3   (round 72, doc 32 §3.2; Kris's answer M2)
+// Zola ambience + sound effects → ElevenLabs Sound Effects API → audio/incoming/<id>.mp3   (round 72, doc 32 §3.2; Kris's answer M2)
 //
 //   1. node build.mjs                    (writes sprites/requests/audio.json from src/js/07zau-audio-cues.js)
 //   2. the key for this window only:    PowerShell: $env:ELEVENLABS_API_KEY = "..."   (tools\audio\audio1.ps1 asks for it)

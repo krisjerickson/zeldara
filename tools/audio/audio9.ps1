@@ -1,4 +1,4 @@
-# Zeldara audio round 136: THE FEAST, MADE AGAIN - five new takes with music, voices and mugs clinking, worded from your note in
+# Zola audio round 136: THE FEAST, MADE AGAIN - five new takes with music, voices and mugs clinking, worded from your note in
 # sprites\requests\sfx_remake.json (and in the Lab: Sound effects). Saved as audio\incoming\<id>.q1.mp3 ... .q5.mp3.
 # A take already in audio\incoming is skipped, so it is safe to run again (it only sends what is missing).
 # Run from PowerShell:

@@ -83,7 +83,7 @@ The three effects marked ↻ Remake are Starfall, Chain Lightning and Berserker.
 
 | Time | What played |
 |---|---|
-| 0–4 s | @image2, not @image1. The ash-warden's ash turned into Zeldara (a morph). |
+| 0–4 s | @image2, not @image1. The ash-warden's ash turned into Zola (a morph). |
 | 4–8 s | @image3 with the cage door and Mira's gear from @image2 pasted in. |
 | 8–12 s | A new cliff, not @image3, collapsing into rubble and a burst of water. |
 | 12–16 s | @image4 and @image5 merged into one picture. |

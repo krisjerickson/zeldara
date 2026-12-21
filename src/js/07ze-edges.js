@@ -167,7 +167,7 @@ var ZEdge={ TW:16, TH:9, cache:{},
       c.restore(); }
 };
 
-// ═══ Round 39 — moving ground. Kris (Oct 8): "i still don't like how these look. An old zeldara version had moving
+// ═══ Round 39 — moving ground. Kris (Oct 8): "i still don't like how these look. An old zola version had moving
 // ═══ backgrounds, with flowing lava and lapping water and waves … Use my selections and this suggestion to come up
 // ═══ with 5 more options per each terrain interface type."
 // His picks: lake and beach — the clean ink line WITH the pieces ("use the clean line, but add in the images"), the

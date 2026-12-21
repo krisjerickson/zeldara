@@ -30,8 +30,8 @@ with sync_playwright() as p:
     pg.on("console", lambda m: errs.append(m.type+": "+m.text[:300]) if m.type in("error","warning") else None)
     pg.add_init_script(INIT)
     pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=PH, content_type="application/javascript"))
-    html=open(INDEX,encoding='utf-8').read(); pg.route("http://zeldara.test/**", lambda r: r.fulfill(body=html, content_type="text/html"))
-    pg.goto("http://zeldara.test/index.html"); pg.wait_for_timeout(2500)
+    html=open(INDEX,encoding='utf-8').read(); pg.route("http://zola.test/**", lambda r: r.fulfill(body=html, content_type="text/html"))
+    pg.goto("http://zola.test/index.html"); pg.wait_for_timeout(2500)
     out['ver']=pg.evaluate("Phaser.VERSION+' '+window.__glv+' type='+(typeof game!=='undefined'?game.config.renderType:'nogame')")
     try:
         out['title']=pg.evaluate(MEASURE,20)

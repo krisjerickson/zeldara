@@ -28,7 +28,7 @@ Dec 20, 2026. Kris asked for four things:
     - there is no background queue.
     - Measured: 53 pages and ~500 MB after a minute in the village (was 217 and 1,880 MB).
   - **The loop:**
-    - Each graphics loss is counted (`zeldara_gl`) and the device is switched to lean pictures.
+    - Each graphics loss is counted (`qoz_gl`) and the device is switched to lean pictures.
     - The second loss within 10 minutes does not auto-continue. The title stays, shows a note, and every button works.
   - **A load that died:** a flag is set when a game starts loading and cleared after a minute of play. If it is found at the next start, a touch device goes lean.
   - **Ghost click:** a phone repeats the opening tap as a click about 0.3 s later, onto whatever button is now under the finger. The profile boxes ignore clicks for 0.38 s after they open.

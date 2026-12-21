@@ -1,4 +1,4 @@
-# Zeldara scenery (round 28): sends the scenery sheets to the image service. 74 sheets in all; the pilot is 12 (one per family).
+# Zola scenery (round 28): sends the scenery sheets to the image service. 74 sheets in all; the pilot is 12 (one per family).
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\sprites\scenery.ps1            the pilot: 12 sheets, to judge the look first (about $0.50 at list prices)

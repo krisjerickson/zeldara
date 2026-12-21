@@ -1,4 +1,4 @@
-# Zeldara round 173: MAKE THE STORY CLIPS WITH GEMINI (tools/video/clips.py), the key read from this window and never written to disk.
+# Zola round 173: MAKE THE STORY CLIPS WITH GEMINI (tools/video/clips.py), the key read from this window and never written to disk.
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\video\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes      just these clips (a clip already in sprites\video_incoming is skipped)
 #   .\tools\video\clips.ps1 -Wave 4 -Dry                                            what would be sent and roughly what it costs, nothing sent

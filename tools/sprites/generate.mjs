@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ═══════════════════════════════════════════════════════════════════════
-// Zeldara sprite requests → OpenAI image API → sprites/incoming/<request id>.png
+// Zola sprite requests → OpenAI image API → sprites/incoming/<request id>.png
 //
 //   1. node build.mjs                      (writes sprites/requests/requests.json)
 //   2. set your key for this terminal only:

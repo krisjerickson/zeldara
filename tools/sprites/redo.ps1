@@ -1,4 +1,4 @@
-# Zeldara: PAINT CHOSEN PICTURES AGAIN (round 84 - for Kris's picture fixes, e.g. a montage frame with the wrong hero).
+# Zola: PAINT CHOSEN PICTURES AGAIN (round 84 - for Kris's picture fixes, e.g. a montage frame with the wrong hero).
 # Claude fixes the words in the game files and tells you the ids; this moves the old pictures to sprites\_replaced_redo (never deleted)
 # Round 88 fix: the id list is $todo (PowerShell names ignore case, so $list was the -List text and squashed every id into one).
 # and paints just those again, with the new words.

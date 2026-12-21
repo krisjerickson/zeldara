@@ -1,6 +1,6 @@
 """Round 160 — the village at night (lights barely breathing on game time, the Green's tree and runes glowing, lanterns by doors and posts,
 the lighthouse and river lights), the title (the new bird flock, the drifting fog, leaves, the still mountains, the in-between pose ready),
-the 2.5 GB size budget, the benchmark naming its build.      python3 tests/test_round160.py  (ZELDARA_ENGINE=4 for v4)"""
+the 2.5 GB size budget, the benchmark naming its build.      python3 tests/test_round160.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, subprocess, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

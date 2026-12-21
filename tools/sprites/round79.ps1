@@ -1,6 +1,6 @@
-# Zeldara round 79: STORY CUT-SCENES IN PICTURES (Kris: "propose both story lines as well as develop images for about 6-12 different
+# Zola round 79: STORY CUT-SCENES IN PICTURES (Kris: "propose both story lines as well as develop images for about 6-12 different
 # parts of the story being told … develop the requests for the images i can send for processing"). Every cut-scene told in 4-12 frames
-# (src/js/07zt6-storyboards.js, doc 35, Lab -> Story cut-scenes); frames with the twin you play come in a Zeldor and a Zeldara version.
+# (src/js/07zt6-storyboards.js, doc 35, Lab -> Story cut-scenes); frames with the twin you play come in a Zoldor and a Zola version.
 #   wave 85  the first spirit freed and the four builders              (101 pictures)
 #   wave 86  the opening and the four realms' falls                     (42)
 #   wave 87  the glimpses, the Lodestar, Muspelheim, Asgard, Godsbane, the Bifrost (78)

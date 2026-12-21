@@ -9,7 +9,7 @@ Kris: "the videos are coming along, but we need to make them tell the story a bi
 - S3: one montage clip per cut-scene, a mini scene per picture, up to 12.
 - S4: a short line per beat.
 
-**The numbers:** 33 cut-scenes, 254 frames and 352 pictures (frames with the twin you play come in a Zeldor and a Zeldara version). They go in five waves, 85–89; send them with `.\tools\sprites\round79.ps1` (or `.\tools\sprites\round79.ps1 -Wave 85` to start with one).
+**The numbers:** 33 cut-scenes, 254 frames and 352 pictures (frames with the twin you play come in a Zoldor and a Zola version). They go in five waves, 85–89; send them with `.\tools\sprites\round79.ps1` (or `.\tools\sprites\round79.ps1 -Wave 85` to start with one).
 
 **Source:** `src/js/07zt6-storyboards.js` (ZSB). The Lab shows the same list in the **Story cut-scenes** tab: ☆ a story line, or leave a note with frame numbers to change it.
 
@@ -525,7 +525,7 @@ Kris: "the videos are coming along, but we need to make them tell the story a bi
 | 3 | — | **Seasons** — the village green through the seasons in one picture: blossom, summer, autumn leaves, snow | Time passed. |
 | 4 | — | **The first cry** — a mother holding a newborn in a cosy room, the father laughing, the elder in the doorway in tears | And a child was born. |
 | 5 | both twins | **Pip and Wren** — two young village children (as in the references) running to the twins on the green | Pip and Wren, among the first. |
-| 6 | — | **Playing twins** — children in a hamlet playing at being the twins with wooden swords and a stick for a staff | "We play twins. I always have to be Zeldor…" |
+| 6 | — | **Playing twins** — children in a hamlet playing at being the twins with wooden swords and a stick for a staff | "We play twins. I always have to be Zoldor…" |
 | 7 | — | **Cradles** — a midwife's workshop with full cradles and smiling families | Every hamlet had its own. |
 | 8 | both twins | **From the hill** — the twins sitting on a hill watching children play in the hamlets below at sunset | And children were born again in Runeheim. |
 

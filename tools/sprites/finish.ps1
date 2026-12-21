@@ -1,4 +1,4 @@
-# Zeldara sprites - finish the set (Oct 4): sends ONLY what is still missing (8 sheets). The two sheets flagged earlier were a cutting fault and need no repaint.
+# Zola sprites - finish the set (Oct 4): sends ONLY what is still missing (8 sheets). The two sheets flagged earlier were a cutting fault and need no repaint.
 # Run from PowerShell:   cd C:\Claude\games\Zeldara-v4 ;  .\tools\sprites\finish.ps1
 # If PowerShell refuses to run scripts:   powershell -ExecutionPolicy Bypass -File .\tools\sprites\finish.ps1
 # Run it in ONE window only. The key is read from this window and never written to disk.

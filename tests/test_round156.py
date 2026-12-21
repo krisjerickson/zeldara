@@ -1,6 +1,6 @@
 """Round 156 — the light plan (ZFX156: kinds, lights, wall faces, the light map, the hero's light) in a site, the title's 60 s timetable (three
 movements, uneven times, the same every run), the feast hall's orb light and the village's night lights (Phaser 4 only, off in the game), the
-outline not counting the room's darkness, room for 16 lights, the paintings asked.   python3 tests/test_round156.py  (ZELDARA_ENGINE=4 for v4)"""
+outline not counting the room's darkness, room for 16 lights, the paintings asked.   python3 tests/test_round156.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

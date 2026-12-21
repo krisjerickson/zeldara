@@ -9,7 +9,7 @@ Kris (Oct 31) asked for: full screen and fewer icons on a phone; ONE paused inte
 - **Phone/tablet:** the icon bar is replaced by one **☰** (top centre) and **⛶ full screen** (Fullscreen API; an iPhone has none for web pages → a note to use Share → Add to Home Screen).
 - **Sound tab:** All sound on/off + level; Music, Ambience and Sound effects each on/off with a level (kept per browser). The 🔊 icon opens it; right-click is still all sound on/off.
 - **Fixed:** the Inventory icon never drew the pack (an empty or stale screen); Controls' Save Game and Main Menu called functions that did not exist; the quest marker lit every site of the quest's type.
-- **Begin Quest** (`04d-profiles.js`): choosing Zeldara/Zeldor only selects; the button (showing the hero and the difficulty) starts — a double-click still starts at once.
+- **Begin Quest** (`04d-profiles.js`): choosing Zola/Zoldor only selects; the button (showing the hero and the difficulty) starts — a double-click still starts at once.
 
 ## 2. Map and quests in one — built (`21q-quest-map.js`)
 

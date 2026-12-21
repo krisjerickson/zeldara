@@ -1,4 +1,4 @@
-# Zeldara round 62: the realm trials' painted pieces (scenery wave 64: the forge trials — anvil, quench trough, bellows, ore vein, ore-cart, rail
+# Zola round 62: the realm trials' painted pieces (scenery wave 64: the forge trials — anvil, quench trough, bellows, ore vein, ore-cart, rail
 # switch, spirit door; Asgard's citadel — Heimdall's lens, horn-brazier, golden thread post, world-tree knot, the three Norns, Grimtooth, Ratatoskr
 # running) and the four Asgard monsters (sprite wave 7.9: three einherjar and the Gjallar Warden).
 # Grímnir is not painted yet: pick his three forms first in the Lab (Bosses tab → "Grímnir of Asgard").

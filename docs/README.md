@@ -1,6 +1,6 @@
-# Zeldara V4 — AI Memory Index
+# Zola V4 — AI Memory Index
 
-**Purpose**: This folder is the persistent memory of the Quests of Zeldara V4 codebase. Load these files into any new AI thread to bring the model back up to speed on how the game is structured, what conventions to follow, and what's already been built.
+**Purpose**: This folder is the persistent memory of the Quests of Zola and Zoldor V4 codebase. Load these files into any new AI thread to bring the model back up to speed on how the game is structured, what conventions to follow, and what's already been built.
 
 ## Read order
 

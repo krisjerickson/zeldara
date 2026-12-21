@@ -1,4 +1,4 @@
-# round 113d - shot series for "worldtree" (six shots per frame to choose from, Zeldor first)
+# round 113d - shot series for "worldtree" (six shots per frame to choose from, Zoldor first)
 sc_ss_worldtree_01_1_m
 sc_ss_worldtree_01_2
 sc_ss_worldtree_01_3_m

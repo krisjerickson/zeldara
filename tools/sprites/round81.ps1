@@ -1,4 +1,4 @@
-# Zeldara round 81: THE STORY FRAMES BEFORE THE TWINS, PAINTED AGAIN (Kris: "there are many points in the story that zeldara and zeldor
+# Zola round 81: THE STORY FRAMES BEFORE THE TWINS, PAINTED AGAIN (Kris: "there are many points in the story that zola and zoldor
 # are not yet born or at the age of the game, but they show up in the image. they need to be removed for all of the frames where they are
 # not yet grown up and part of the saga yet"). 34 frames: the opening's first frames (1, 2, 4, 5), all seven of each realm's fall (the Long
 # Quiet, the Ash Night, the Stone-Fall, the Black Tide) and the truth's two memories (4, 5). Their requests no longer carry the hero

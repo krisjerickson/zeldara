@@ -1,4 +1,4 @@
-"""Headless test harness for Zeldara (Playwright + Chromium).
+"""Headless test harness for Zola (Playwright + Chromium).
 
 Setup once:  pip install playwright && playwright install chromium
              cd tests && mkdir .phaser && cd .phaser && npm pack phaser@3.60.0 && tar xzf phaser-3.60.0.tgz
@@ -10,10 +10,10 @@ from playwright.sync_api import sync_playwright
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 # Phaser 3.60 UMD build (npm pack phaser@3.60.0) — served in place of the cdnjs URL
-# Engine switch: ZELDARA_ENGINE=4 runs the suites on Phaser 4 (npm pack phaser@4.2.1 into tests/.phaser4)
-ENGINE = os.environ.get('ZELDARA_ENGINE', '4')      # round 155: Phaser 4 is the game's default (ZELDARA_ENGINE=3 for 3.60)
+# Engine switch: QOZ_ENGINE=4 runs the suites on Phaser 4 (npm pack phaser@4.2.1 into tests/.phaser4)
+ENGINE = os.environ.get('QOZ_ENGINE', '4')      # round 155: Phaser 4 is the game's default (QOZ_ENGINE=3 for 3.60)
 PHASER = os.environ.get('PHASER_JS', os.path.join(HERE, '.phaser4' if ENGINE == '4' else '.phaser', 'package', 'dist', 'phaser.min.js'))
-INDEX = os.environ.get('ZELDARA_INDEX', os.path.join(HERE, '..', 'index.html'))
+INDEX = os.environ.get('QOZ_INDEX', os.path.join(HERE, '..', 'index.html'))
 
 class G:
     def __init__(self, page, errs):
@@ -46,7 +46,7 @@ def game(new=True, w=1280, h=800, save=None, painted=False, query='', lead=False
         pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=PHASER, content_type="application/javascript"))
         html = open(INDEX, encoding='utf-8').read()
         def _serve(r):   # the page itself, and the files beside it (painted-sprite atlases under assets/)
-            u = r.request.url.split('zeldara.test/', 1)[1].split('?')[0]
+            u = r.request.url.split('zola.test/', 1)[1].split('?')[0]
             f = os.path.join(os.path.dirname(os.path.abspath(INDEX)), u)
             if u.startswith('assets/') and os.path.isfile(f) and f.endswith('.mp4'):      # round 97: videos answer byte ranges (as a real server does), so they can seek
                 rg = r.request.headers.get('range'); n = os.path.getsize(f)
@@ -58,8 +58,8 @@ def game(new=True, w=1280, h=800, save=None, painted=False, query='', lead=False
             if u.startswith('assets/') and os.path.isfile(f): return r.fulfill(path=f)
             if u.startswith('assets/'): return r.fulfill(status=404, body='')
             return r.fulfill(body=html, content_type="text/html")
-        pg.route("http://zeldara.test/**", _serve)
-        pg.goto("http://zeldara.test/index.html" + query)   # query: e.g. ?scenery=fake (stand-in pictures for scenery not painted yet)
+        pg.route("http://zola.test/**", _serve)
+        pg.goto("http://zola.test/index.html" + query)   # query: e.g. ?scenery=fake (stand-in pictures for scenery not painted yet)
         if save is not None:
             pg.evaluate("s=>localStorage.setItem('qoz_v2',s)", save)
             pg.reload()

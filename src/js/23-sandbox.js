@@ -14,7 +14,7 @@ function _sbWs(){return game.scene.getScene('World');}
 // painted scenery (04h, round 30): on / off, and a size trial for objects and for buildings. The ground and its objects are painted once per area, so each change saves and reloads the page.
 function _sbReload(msg){ try{ var ws=_sbWs(); if(ws&&ws._save)ws._save(); }catch(e){} showNotif(msg+' — reloading…','#aaddff'); setTimeout(function(){ try{ if(typeof ZLEAVE!=="undefined")ZLEAVE._reloading=true; location.reload(); }catch(e){} },700); }
 var SB_SCN_STEPS=[0.85,1,1.15,1.3,1.5];
-function sbScnSize(which){ if(typeof ZScn==='undefined')return; var cur=which==='kb'?ZScn.KB:ZScn.K, i=SB_SCN_STEPS.indexOf(cur), nx=SB_SCN_STEPS[(i+1)%SB_SCN_STEPS.length]; ZScn.set(which==='kb'?'zeldara_scn_kb':'zeldara_scn_k',nx); _sbReload((which==='kb'?'Building':'Object')+' size '+Math.round(nx*100)+'%'); }
+function sbScnSize(which){ if(typeof ZScn==='undefined')return; var cur=which==='kb'?ZScn.KB:ZScn.K, i=SB_SCN_STEPS.indexOf(cur), nx=SB_SCN_STEPS[(i+1)%SB_SCN_STEPS.length]; ZScn.set(which==='kb'?'qoz_scn_kb':'qoz_scn_k',nx); _sbReload((which==='kb'?'Building':'Object')+' size '+Math.round(nx*100)+'%'); }
 function sbScnInit(){ if(typeof ZScn==='undefined'||typeof document==='undefined')return; var a=document.getElementById('sb-scenery'), b=document.getElementById('sb-scn-k'), c=document.getElementById('sb-scn-kb');
   if(b)b.textContent='🌳 Object size: '+Math.round(ZScn.K*100)+'%'; if(c)c.textContent='🏠 Building size: '+Math.round(ZScn.KB*100)+'%'; }
 setTimeout(sbScnInit,0); setTimeout(function(){ if(typeof sbEdgesInit==="function")sbEdgesInit(); },0);

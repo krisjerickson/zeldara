@@ -26,7 +26,7 @@ with game(painted=True, w=1280, h=720) as g:
     check('The pad: default layout (X attack, A talk, B roll) and lessons speak in pad buttons (%s)' % p, p['x'] == 'attack' and p['a'] == 'talk' and p['b'] == 'roll' and 'X' in p['w'] and 'A' in p['w'] and 'LT' in p['w'], p)
     s = g.js("(()=>{ ZSTREAM.set(true); var on=document.body.classList.contains('zstream'); ZSTREAM.set(false); return {on:on, off:!document.body.classList.contains('zstream')}; })()")
     check('Streamer mode hides names, and comes off again', s['on'] and s['off'], s)
-    l = g.js("""(()=>{ localStorage.removeItem('zeldara_playlog'); ZPLOG.add('x',{}); var n0=ZPLOG.get().length; ZPLOG.set(true); ZPLOG.add('death',{boss:'Goblin King'}); var L=ZPLOG.get(); ZPLOG.set(false); var t=JSON.parse(ZPLOG.text()); return {n0:n0, n:L.length, k:L.map(e=>e.k), t:t.log.length}; })()""")
+    l = g.js("""(()=>{ localStorage.removeItem('qoz_playlog'); ZPLOG.add('x',{}); var n0=ZPLOG.get().length; ZPLOG.set(true); ZPLOG.add('death',{boss:'Goblin King'}); var L=ZPLOG.get(); ZPLOG.set(false); var t=JSON.parse(ZPLOG.text()); return {n0:n0, n:L.length, k:L.map(e=>e.k), t:t.log.length}; })()""")
     check('The play log is off until chosen, then keeps entries locally and exports them (%s)' % l, l['n0'] == 0 and 'death' in l['k'] and l['t'] == l['n'], l)
     # ── days and festivals ──
     d = g.js("""(()=>{ var ps=%s.playerState; ps.gday=4.2; ps.seasNow='sp'; ps.seasStart=0; ZDAY.tick(); var a={day:ZDAY.day(ps), fest:ZDAY.fest(ps)}; ps.slept=(ps.slept||0)+1; ZDAY.tick(); a.after=ps.gday;

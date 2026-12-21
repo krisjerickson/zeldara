@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════
-// ║ 27zzu-looks154.js — round 154: THE LOOKS PROTOTYPES (Kris: "what are ways we could make zeldara more visually appealing? … from adding in
+// ║ 27zzu-looks154.js — round 154: THE LOOKS PROTOTYPES (Kris: "what are ways we could make zola more visually appealing? … from adding in
 // ║ shading and more moving sprites all the way to rebuilding it off of the godot engine"). Doc 117 is the deep dive; this file is its
 // ║ working proof, on the engine the game already has: Phaser 4 (4.2.1, the build's ?engine=4 switch since round 18) brings real 2D lighting
 // ║ (lights + self-shadowing from the painting's own shading, normal maps), and camera filters (colour grade, bloom, vignette, tilt-shift,

@@ -1,5 +1,5 @@
 """Round 154 — fire C is the hall's fire, the Keeper grows each floor, the library's candelabras beside the great book, the title's rune glow and
-volcano burst, the looks held off (and doing nothing on Phaser 3), the paintings asked.   python3 tests/test_round154.py  (ZELDARA_ENGINE=4 for v4)"""
+volcano burst, the looks held off (and doing nothing on Phaser 3), the paintings asked.   python3 tests/test_round154.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

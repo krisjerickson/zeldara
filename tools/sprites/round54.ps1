@@ -1,4 +1,4 @@
-# Zeldara round 54: eleven sheets (wave 55) - the forty spirits of the bindstones (ten sheets, each spirit bound and freed) and a second round of spirit groups
+# Zola round 54: eleven sheets (wave 55) - the forty spirits of the bindstones (ten sheets, each spirit bound and freed) and a second round of spirit groups
 # (Kris: "40 different unique spirits for all 40 of the runestones").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

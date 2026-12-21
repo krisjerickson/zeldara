@@ -1,9 +1,9 @@
-# Zeldara round 71: THE LAST SAGA, PAINTED (docs/30 section 15, docs/08 round 71, answers E1-E4).
+# Zola round 71: THE LAST SAGA, PAINTED (docs/30 section 15, docs/08 round 71, answers E1-E4).
 #   1. Odin and Freya as painted characters (4 sheets: standing, talking, casting, walking) - first, because the rest uses them.
 #   2. The feast hall of Asgard (scenery wave 81, 5 sheets): the walk-in room painted whole (dim, and alive again), the two joined orbs
 #      (whole, cracking, bursting), the hall's doors and high seats, the gods' spells (lightning, vines, shards, halo).
 #   3. The saga panels for everything after Solmyrk (scenery wave 82, 26 panels): the two glimpses still missing, the feast hall
-#      (the doors, the cast and the truth each in a Zeldara and a Zeldor version), the gods at the Bifrost, the village moment,
+#      (the doors, the cast and the truth each in a Zola and a Zoldor version), the gods at the Bifrost, the village moment,
 #      the celebration, time passing, children again, the credits backdrop and the last picture.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.
 # Run from PowerShell:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Round 129: CUT-SCENE VIDEO — KLING vs GOOGLE FLOW, three shots side by side (Kris: "let's setup to compare and contrast the 3").
-The same three shots from one cut-scene (Bram's rescue, Zeldara, part 1: the cage, free, the river wall), each from the same painted
+The same three shots from one cut-scene (Bram's rescue, Zola, part 1: the cage, free, the river wall), each from the same painted
 start frame and the same words:
   · Kling     — cut from the montage Kling already made (video_requests/04_bram_zeldara_p1/Untitled_Scene_*.mp4, 0–4, 4–8, 8–12 s)
   · Flow Omni — Google Flow, Omni Flash 1.2, 720p, 4 s (Kris makes it in Flow; upscale to 1080p if on a paid plan)

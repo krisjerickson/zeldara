@@ -22,7 +22,7 @@ var ZAtlas={ META:(typeof ZATLAS_META!=='undefined'&&ZATLAS_META)||{pages:{},cha
   st:{}, img:{}, _n:{}, _ix:{}, _f0:{}, _any:{}, _by:null, _pix:{}, _sw:[], _an:[], _swT:0,
   // characters without a painted sheet wear the nearest painted one (tc_sprint: its sheet was refused by the image service)
   ALIAS:{tc_sprint:'tc_roll'},
-  off:(function(){ try{ if(/[?&]sprites=0/.test(location.search))return true; try{ localStorage.removeItem('zeldara_sprites'); }catch(e){} return false; }catch(e){ return false; } })(),      /* round 101 (Kris): painted art only — the Dev switch is gone, a stored 'off' is cleared; ?sprites=0 stays for tests */
+  off:(function(){ try{ if(/[?&]sprites=0/.test(location.search))return true; try{ localStorage.removeItem('qoz_sprites'); }catch(e){} return false; }catch(e){ return false; } })(),      /* round 101 (Kris): painted art only — the Dev switch is gone, a stored 'off' is cleared; ?sprites=0 stays for tests */
   setOff:function(v){ ZAtlas.off=!!v; },
   A:function(ch){ return (!ZAtlas.META.chars[ch]&&ZAtlas.ALIAS[ch])||ch; },
   has:function(ch){ return !ZAtlas.off&&!!ZAtlas.META.chars[ZAtlas.A(ch)]; },

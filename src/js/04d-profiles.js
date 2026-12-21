@@ -8,11 +8,11 @@
 // ║ Storage goes through ZSave.store ({get,set,remove,keys}) — today the
 // ║ browser's localStorage. A cloud store (Supabase) can replace it later
 // ║ without touching the game: see docs "07-hosting-and-saves.md".
-// ║ Keys: zeldara_profiles = {v:1, players:[{id,name,created,last}], last:id}
-// ║       zeldara_save_<playerId>_<slot> = one game (the same JSON as before)
+// ║ Keys: qoz_profiles = {v:1, players:[{id,name,created,last}], last:id}
+// ║       qoz_save_<playerId>_<slot> = one game (the same JSON as before)
 // ║ The old single save (qoz_v2) is moved into "Player 1", slot 1, once.
 // ═══════════════════════════════════════════════════════════════════════
-var ZSave={ SLOTS:6,      /* round 149 (Kris: "up to 6 games per player, and you can scroll down to see them") */ MAX_PLAYERS:20, PKEY:'zeldara_profiles', LEGACY:'qoz_v2', current:null,
+var ZSave={ SLOTS:6,      /* round 149 (Kris: "up to 6 games per player, and you can scroll down to see them") */ MAX_PLAYERS:20, PKEY:'qoz_profiles', LEGACY:'qoz_v2', current:null,
   store:{ get:function(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } },
     set:function(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } },
     remove:function(k){ try{ localStorage.removeItem(k); }catch(e){} },
@@ -32,14 +32,14 @@ var ZSave={ SLOTS:6,      /* round 149 (Kris: "up to 6 games per player, and you
   deletePlayer:function(id){ var d=ZSave.load(); d.players=d.players.filter(function(p){ return p.id!==id; }); if(d.last===id)d.last=null; ZSave.saveProfiles(d); for(var s=1;s<=ZSave.SLOTS;s++)ZSave.store.remove(ZSave.slotKey(id,s)); },
   touch:function(id){ var d=ZSave.load(), p=d.players.find(function(q){ return q.id===id; }); if(p){ p.last=Date.now(); d.last=id; ZSave.saveProfiles(d); } },
   // ── slots ──
-  slotKey:function(id,slot){ return 'zeldara_save_'+id+'_'+slot; },
+  slotKey:function(id,slot){ return 'qoz_save_'+id+'_'+slot; },
   // the key the game reads/writes right now (falls back to the old single save when nothing is chosen)
   key:function(){ var c=ZSave.current; return c?ZSave.slotKey(c.pid,c.slot):ZSave.LEGACY; },
   read:function(){ return ZSave.store.get(ZSave.key()); },
   write:function(json){ var ok=ZSave.store.set(ZSave.key(),json); if(!ok&&!ZSave._warned){ ZSave._warned=true; if(typeof showNotif==='function')showNotif('⚠ Could not save — browser storage is full. Export a save and delete old slots.','#ff8866'); } return ok; },
   clearCurrent:function(){ ZSave.store.remove(ZSave.key()); },
   info:function(id,slot){ var raw=ZSave.store.get(ZSave.slotKey(id,slot)); if(!raw)return null; try{ var s=JSON.parse(raw); return {diff:s.difficulty,level:s.level||1,gold:s.gold||0,hp:s.hp,maxHp:s.maxHp,saved:s._savedAt||null,kb:Math.round(raw.length/1024),quests:(s.completedQuests||[]).length}; }catch(e){ return {broken:true}; } },
-  choose:function(pid,slot){ ZSave.current={pid:pid,slot:slot}; try{ sessionStorage.setItem('zeldara_current',JSON.stringify(ZSave.current)); }catch(e){} ZSave.touch(pid); },
+  choose:function(pid,slot){ ZSave.current={pid:pid,slot:slot}; try{ sessionStorage.setItem('qoz_current',JSON.stringify(ZSave.current)); }catch(e){} ZSave.touch(pid); },
   currentPlayer:function(){ var c=ZSave.current; if(!c)return null; return ZSave.load().players.find(function(p){ return p.id===c.pid; })||null; },
   // the one-time move of the old single save into a profile
   migrateLegacy:function(){ var raw=ZSave.store.get(ZSave.LEGACY); if(!raw)return null; var d=ZSave.load(); if(d.migrated)return null;
@@ -47,14 +47,14 @@ var ZSave={ SLOTS:6,      /* round 149 (Kris: "up to 6 games per player, and you
     var k=ZSave.slotKey(p.id,1); if(!ZSave.store.get(k)&&ZSave.store.set(k,raw)){ d.migrated=true; ZSave.saveProfiles(d); ZSave.store.set(ZSave.LEGACY+'_moved',raw); ZSave.store.remove(ZSave.LEGACY); return p; } return null; },
   // ── export / import (a file, or a code to paste) ──
   exportCode:function(pid,slot){ var raw=ZSave.store.get(ZSave.slotKey(pid,slot)); if(!raw)return null; var p=ZSave.load().players.find(function(q){ return q.id===pid; });
-    var pack=JSON.stringify({z:'zeldara-save',v:1,name:p&&p.name,slot:slot,at:Date.now(),data:raw}); return 'ZLD1:'+btoa(unescape(encodeURIComponent(pack))); },
-  parseCode:function(code){ try{ code=String(code||'').trim(); if(code.indexOf('ZLD1:')!==0)return null; var pack=JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); if(pack.z!=='zeldara-save'||typeof pack.data!=='string')return null; JSON.parse(pack.data); return pack; }catch(e){ return null; } },
+    var pack=JSON.stringify({z:'qoz-save',v:1,name:p&&p.name,slot:slot,at:Date.now(),data:raw}); return 'ZLD1:'+btoa(unescape(encodeURIComponent(pack))); },
+  parseCode:function(code){ try{ code=String(code||'').trim(); if(code.indexOf('ZLD1:')!==0)return null; var pack=JSON.parse(decodeURIComponent(escape(atob(code.slice(5))))); if((pack.z!=='qoz-save'&&pack.z!=='zeldara-save')||typeof pack.data!=='string')return null; JSON.parse(pack.data); return pack; }catch(e){ return null; } },
   importCode:function(pid,slot,code){ var pack=ZSave.parseCode(code); if(!pack)return false; return ZSave.store.set(ZSave.slotKey(pid,slot),pack.data); },
   download:function(pid,slot){ var code=ZSave.exportCode(pid,slot); if(!code)return false; var p=ZSave.load().players.find(function(q){ return q.id===pid; }), a=document.createElement('a');
-    a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'})); a.download='zeldara-'+((p&&p.name)||'save').replace(/[^a-z0-9]+/gi,'_')+'-slot'+slot+'.zsave'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); return true; }
+    a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'})); a.download='zola-and-zoldor-'+((p&&p.name)||'save').replace(/[^a-z0-9]+/gi,'_')+'-slot'+slot+'.zsave'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); return true; }
 };
 // keep the chosen player/slot across a page reload (graphics reset) within this tab
-try{ var _zc=JSON.parse(sessionStorage.getItem('zeldara_current')||'null'); if(_zc&&_zc.pid)ZSave.current=_zc; }catch(e){}
+try{ var _zc=JSON.parse(sessionStorage.getItem('qoz_current')||'null'); if(_zc&&_zc.pid)ZSave.current=_zc; }catch(e){}
 
 // ═══════════ the title-screen menus (DOM, over the Phaser title) ═══════════
 var ZProfilesUI={
@@ -91,7 +91,7 @@ var ZProfilesUI={
       var Fn=typeof ZAtlas!=='undefined'&&!ZAtlas.off&&ZAtlas.name?ZAtlas.name('hero_'+b.dataset.h,'idle','f',0):null, F=Fn&&ZAtlas.META.frames[Fn];      /* round 145: the first idle frame whatever its number (the atlas counts from 1) — never the pixel stand-in */
       if(F){ var pg=new Image(); pg.onload=function(){ c.clearRect(0,0,100,168); c.imageSmoothingEnabled=true; var sc=Math.min(1.3,96/F[5],160/F[6]), dx=(100-F[5]*sc)/2, dy=164-F[6]*sc; c.drawImage(pg,F[1],F[2],F[3],F[4],dx+F[7]*sc,dy+F[8]*sc,F[3]*sc,F[4]*sc); cv.dataset.painted='1'; }; pg.onerror=standIn; pg.src=ZAtlas.BASE+F[0]+'.webp'; }
       else standIn();
-      // round 85 (Kris: "it shouldn't start immediately when you click either zeldara or zeldor. There should be a 'Begin Quest' button … so you make sure you also are selecting the right difficulty"): a click chooses; Begin Quest starts
+      // round 85 (Kris: "it shouldn't start immediately when you click either zola or zoldor. There should be a 'Begin Quest' button … so you make sure you also are selecting the right difficulty"): a click chooses; Begin Quest starts
       b.onclick=function(){ sel=b.dataset.h; E.querySelectorAll('.zp-hero').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',String(x===b)); }); upd(); };
       b.ondblclick=function(){ sel=b.dataset.h; upd(); begin(); }; });
     // difficulty (04g): Wayfarer unless another is picked

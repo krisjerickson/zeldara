@@ -2,7 +2,7 @@
 
 > **Built in round 35** (changelog [319]–[327]): `ZIcon`, the frame, control bar and HUD, the new inventory, icons in shops / quick-pick / quests / mounts / familiars. Open: notifications, map canvas and legend, tome headings, status pills; the painted ornaments.
 
-Kris, Oct 7: the controls at the bottom and the inventory "need better sprites or images … following the Zeldara themes". His choices: **every menu**; **frames drawn in code, icons painted**; inventory as **hero + gear slots + item grid**; **one icon per item**.
+Kris, Oct 7: the controls at the bottom and the inventory "need better sprites or images … following the Zola themes". His choices: **every menu**; **frames drawn in code, icons painted**; inventory as **hero + gear slots + item grid**; **one icon per item**.
 
 ## What is there today
 - **Bottom bar** (`#action-icon-bar`, `#action-bar` in `src/body.html`): 10 action slots and 7 menu buttons, all emoji on flat dark tiles.

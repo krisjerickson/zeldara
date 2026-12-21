@@ -69,7 +69,7 @@ with game() as g:
     g.js("(()=>{ game.scene.stop('Dungeon'); game.scene.resume('World'); })()"); g.wait(800)
     # the volume panel
     g.js("document.getElementById('mute-btn').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true}))"); g.wait(200)
-    r = g.js("(()=>{ var p=document.getElementById('zaud-panel'); if(!p)return null; var i=p.querySelector('input[data-k=music]'); i.value=40; i.dispatchEvent(new Event('input')); return {n:p.querySelectorAll('input[type=range]').length, v:ZAUDIO.vol.music, saved:JSON.parse(localStorage.getItem('zeldara_vol')).music, bus:ZAUDIO.bus.music.gain.value}; })()")
+    r = g.js("(()=>{ var p=document.getElementById('zaud-panel'); if(!p)return null; var i=p.querySelector('input[data-k=music]'); i.value=40; i.dispatchEvent(new Event('input')); return {n:p.querySelectorAll('input[type=range]').length, v:ZAUDIO.vol.music, saved:JSON.parse(localStorage.getItem('qoz_vol')).music, bus:ZAUDIO.bus.music.gain.value}; })()")
     check('Right-click 🔊 opens the volumes: music, ambience, effects — saved for next time (%s)' % r, r and r['n'] == 3 and abs(r['v'] - 0.4) < 0.01 and abs(r['saved'] - 0.4) < 0.01, r)
     g.js("ZSFX.toggleMute()"); g.wait(200)
     r = g.js("({m:ZSFX.muted, p:ZAUDIO.play('sfx_sword_hit')})")

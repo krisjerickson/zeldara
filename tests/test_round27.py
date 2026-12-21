@@ -1,5 +1,5 @@
 """Rounds 27–28 — familiars travel as a pod behind the hero at half size; none overlaps the hero (they may brush each other).
-Run: python tests/test_round27.py   (ZELDARA_ENGINE=4 for Phaser 4)"""
+Run: python tests/test_round27.py   (QOZ_ENGINE=4 for Phaser 4)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import game, ENGINE

@@ -1,4 +1,4 @@
-# Zeldara round 65d: SOLMYRK FROM YOUR PICKS - straight away (Kris: "Yes, straight away").
+# Zola round 65d: SOLMYRK FROM YOUR PICKS - straight away (Kris: "Yes, straight away").
 #   Sprite wave 7.95 again (9 sheets): the Gilded Seraph, the Cracked Seraph (phase 1's helm, cracked), the Hollow King - each in
 #   front, side and back like the walking bosses, with your picked painting of each form as a reference (sol_ref_*.png in sprites\incoming).
 #   Scenery wave 72 (5 panels): his intro as he first rises, and his two changes of form (two panels each).

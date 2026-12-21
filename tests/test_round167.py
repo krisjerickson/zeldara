@@ -1,6 +1,6 @@
 """Round 167 — the painted docks (the village pier laid with its painted pieces, the harbour sites' long docks with the boat beside them),
 the guardians in the crypt's windows, the Yule Tree at the top of the rune, and the six load proposals.
-    python3 tests/test_round167.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round167.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

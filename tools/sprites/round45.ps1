@@ -1,4 +1,4 @@
-# Zeldara round 45: the new paintings, all in one go.
+# Zola round 45: the new paintings, all in one go.
 #   - wave 46: icons for the new weapons, the seven rare forging items and Petal Step (1 sheet)
 #   - wave 47: sky-port flights (2 backdrop sheets, 1 sheet of galleons / wingman / cloud bunker / power-ups) and the adventure sites'
 #              big set-pieces (2 sheets)                                                                                  (5 sheets)

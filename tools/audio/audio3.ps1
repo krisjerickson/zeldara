@@ -1,4 +1,4 @@
-# Zeldara audio round 84: THE SOUND EFFECTS, WORDED BY WHAT HAPPENS (Kris: "we either need to improve the prompts so we get things that
+# Zola audio round 84: THE SOUND EFFECTS, WORDED BY WHAT HAPPENS (Kris: "we either need to improve the prompts so we get things that
 # sound more like the action occuring, or perhaps find a new place to request these" - answered: both). Every effect asked again with its
 # action first (what makes the sound, on what, how hard) and a short tail, prompt influence 0.8 - two takes each, saved as
 # audio\incoming\<id>.n1.mp3 and .n2.mp3 beside the others. They go to the Lab first (Music & sound -> Pick the sounds), next to today's

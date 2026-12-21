@@ -1,4 +1,4 @@
-# Zeldara round 68: THE SOUL-LINES PAINTED (Lab round C, doc 30).
+# Zola round 68: THE SOUL-LINES PAINTED (Lab round C, doc 30).
 #   Scenery wave 74 (3 sheets), for Kris's picks - the World-Tree design drawn as the rune vein with a wave of light motes:
 #   eight glowing rune stamps; the joins of the line (two crossings, a fork, two line ends, the seed at the runestone, two light motes);
 #   and the ring of light round a freed runestone (plain and knotted) - the ring that becomes a hamlet's outline at the end.

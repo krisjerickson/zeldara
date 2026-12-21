@@ -1,5 +1,5 @@
 // ═══════════════════════════════════════════════════════════════════════
-// ║ 07zt9c-zeldara-shots.js — made by tools/sprites/zeldara_shots.py (round 122) — do not edit by hand.
+// ║ 07zt9c-zola-shots.js — made by tools/sprites/zola_shots.py (round 122) — do not edit by hand.
 // ║ The Zola versions of the shots Kris kept (picked on the Zoldor series): only shots with the hero in them; the rest are shared.
 // ═══════════════════════════════════════════════════════════════════════
 var ZSSF={ WAVE:124, LIST:[] };

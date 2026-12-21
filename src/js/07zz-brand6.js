@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 07zz-brand6.js — round 70b: A BETTER FONT FOR ZOLA (the Lab's Fonts tab, 79b-lab-zfonts.js).
-// ║ Kris: "we still need to get a better font for zeldara, including for the intro screen … create a variety of ~12 different updated
-// ║ zeldara and zeldor intro panels with a variety of different fonts inspired by the attached … create entire alphabets … propose places
+// ║ Kris: "we still need to get a better font for zola, including for the intro screen … create a variety of ~12 different updated
+// ║ zola and zoldor intro panels with a variety of different fonts inspired by the attached … create entire alphabets … propose places
 // ║ for the font to be used throughout the game. It's also OK to have 2 fonts, 1 which is an elaborate version of the other" — then:
 // ║ "let's do 12 sets of fonts to choose from".
 // ║ Twelve typefaces (SIL Open Font License), each in two versions in his One Great Z (answer F1): PLAIN — the face alone in the gilded gold;

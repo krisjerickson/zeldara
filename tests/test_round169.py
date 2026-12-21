@@ -1,6 +1,6 @@
 """Round 169 — the other fifteen realm sites on bigger floors; "Next tip" on the loading screens; the end over Mirror Lake (the tattoo under
 the water, the sunken spires, no aurora in the water); no camp on a realm crossing.
-    python3 tests/test_round169.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round169.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

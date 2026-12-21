@@ -9,7 +9,7 @@
 (function(){ if(typeof LAB_TABS==='undefined'||typeof LBR==='undefined')return;
   var T=LAB_TABS.find(function(t){ return t.id==='cutvid'; }); if(!T)return;
   var SC=typeof ZSB!=='undefined'&&ZSB.SCENES?ZSB.SCENES.find(function(s){ return s.id==='opening'; }):null;
-  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zeldor').replace(/\{O\}/g,'Zeldara'); }):[];
+  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zoldor').replace(/\{O\}/g,'Zola'); }):[];
   var SRC='preview/cutscene/opening_lock_40s.mp4', MUSIC='preview/music/mu_saga_storm.mp3', CUTS=[0,6.75,13.583,20,28.917,33.333,39.96], K='cutvid-intro_lock';
   var esc=function(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;'); };
   var P=function(){ return LabApp.picks[K]||{}; }, on=function(){ return P().verdict==='pick'; };

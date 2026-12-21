@@ -1,4 +1,4 @@
-# Zeldara round 51: one sheet (wave 52) - the painted entrances of the four Forges of Muspelheim and the great gate of Muspelheim
+# Zola round 51: one sheet (wave 52) - the painted entrances of the four Forges of Muspelheim and the great gate of Muspelheim
 # (Kris: "We also need to create new images for the entrances to the mini volcanoes and the great volcano").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

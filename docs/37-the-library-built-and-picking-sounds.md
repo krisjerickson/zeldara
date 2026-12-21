@@ -13,7 +13,7 @@ Follows doc 36 (the requests). Kris: "great, requests are in" — all 4 library 
 
 ## 2. The second bed
 
-Your Home now has the twin's bed by the hearth (the chest moved beside your own bed). By day it is empty (`if_bed_twin`). At night the twin is asleep in it (`twin_sleep_m/_f`, a few drifting Zzz). Near it: "💤 Zeldara is asleep"; with the Lodestar in hand it is "[Tab] Wake Zeldara" for the lesson. Your own bed works as before.
+Your Home now has the twin's bed by the hearth (the chest moved beside your own bed). By day it is empty (`if_bed_twin`). At night the twin is asleep in it (`twin_sleep_m/_f`, a few drifting Zzz). Near it: "💤 Zola is asleep"; with the Lodestar in hand it is "[Tab] Wake Zola" for the lesson. Your own bed works as before.
 
 ## 3. Picking the gentle sounds
 
@@ -36,7 +36,7 @@ Your Home now has the twin's bed by the hearth (the chest moved beside your own 
 
 ## 5. The story frames before the twins (round 81b)
 
-Kris: "there are many points in the story that zeldara and zeldor are not yet born or at the age of the game, but they show up in the image. they need to be removed for all of the frames where they are not yet grown up and part of the saga yet."
+Kris: "there are many points in the story that zola and zoldor are not yet born or at the age of the game, but they show up in the image. they need to be removed for all of the frames where they are not yet grown up and part of the saga yet."
 
 - **Why it happened:** every picture request carried the game's hero style picture, and the history frames had nothing saying who was *not* there, so the painter put a young hero (and a white-haired companion) in as a watcher.
 - **The fix, for every frame set before the twins** (the opening's frames 1–7, all four realms' falls, the truth's memories 3–5):
@@ -48,10 +48,10 @@ Kris: "there are many points in the story that zeldara and zeldor are not yet bo
 
 ## 6. The story montages put right (round 81c)
 
-Kris went through the montages and listed what is wrong; then: "we need to plan the entire scenes with zeldara instead of zeldor, when you choose zeldara as your hero". His answers: R1 Zeldor stays on the hill in the glimpses' first and last frames; R2 the light drains *into* Solmyrk; R3 the Solmyrk-defeated montage ends at the golden doors.
+Kris went through the montages and listed what is wrong; then: "we need to plan the entire scenes with zola instead of zoldor, when you choose zola as your hero". His answers: R1 Zoldor stays on the hill in the glimpses' first and last frames; R2 the light drains *into* Solmyrk; R3 the Solmyrk-defeated montage ends at the golden doors.
 
 **The rule now, for every frame:**
-- It shows the hero you play, and comes in a Zeldor and a Zeldara version.
+- It shows the hero you play, and comes in a Zoldor and a Zola version.
 - Or it shows both twins.
 - Or it shows neither twin: no hero picture is sent with it, and the request says plainly that neither twin is in it.
 
@@ -60,9 +60,9 @@ The boy hero had crept into frames that both versions share; that can no longer 
 **What changes:**
 - **The glimpses (the gate, the two lights):**
   - Frames 2–5 (in Asgard) show no heroes.
-  - Zeldor stays on the hill in the first and last frames.
+  - Zoldor stays on the hill in the first and last frames.
   - "Both look up" keeps both twins.
-- **The hero's own moments** become Zeldor and Zeldara versions:
+- **The hero's own moments** become Zoldor and Zola versions:
   - the Lodestar's light and the star waking;
   - Muspelheim sinking;
   - Asgard coming down (seen from the pier);
@@ -94,10 +94,10 @@ The boy hero had crept into frames that both versions share; that can no longer 
   - "Free" shows the twins and the gods; "The hall wakes" shows only the twins.
 - **The spirits go home:** "Into the sky" shows the Lodestar set at the heart of Asgard.
 - **Lightning and vines:**
-  - After Freya's spring, the twins watch the land change. Zeldara is described so she is not mistaken for Freya, and the gods' pictures are not sent.
+  - After Freya's spring, the twins watch the land change. Zola is described so she is not mistaken for Freya, and the gods' pictures are not sent.
   - Odin's call shows no hero.
 - **The celebration:**
-  - Zeldara is the same girl in every frame.
+  - Zola is the same girl in every frame.
   - The first cry shows a young village couple (not the twins).
   - Pip and Wren run to those same parents.
 - **The World Tree:** the tree alone wherever no twin is named.

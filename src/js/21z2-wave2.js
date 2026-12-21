@@ -69,17 +69,17 @@ var ZEV={ on:true, L:{}, last:{},
 if(typeof ZDeath!=='undefined'&&ZDeath.run){ var _zevD=ZDeath.run; ZDeath.run=function(sc,info){ try{ var ps=Z2.ps(); ZEV.emit('death',{area:info&&info.area,foe:(info&&info.foe)||(ps&&ps._lastFoe),scene:sc&&sc.sys&&sc.sys.settings.key}); }catch(e){} return _zevD.apply(this,arguments); }; }
 
 // ── the play log (opt-in, local) ──
-var ZPLOG={ KEY:'zeldara_playlog',
-  on:function(){ try{ return localStorage.getItem('zeldara_playlog_on')==='1'; }catch(e){ return false; } },
-  set:function(v){ try{ localStorage.setItem('zeldara_playlog_on',v?'1':'0'); }catch(e){} if(v)ZPLOG.add('start',{place:Z2.region()}); },
+var ZPLOG={ KEY:'qoz_playlog',
+  on:function(){ try{ return localStorage.getItem('qoz_playlog_on')==='1'; }catch(e){ return false; } },
+  set:function(v){ try{ localStorage.setItem('qoz_playlog_on',v?'1':'0'); }catch(e){} if(v)ZPLOG.add('start',{place:Z2.region()}); },
   get:function(){ try{ return JSON.parse(localStorage.getItem(ZPLOG.KEY)||'[]')||[]; }catch(e){ return []; } },
   add:function(k,d){ if(!ZPLOG.on())return; var L=ZPLOG.get(), ps=Z2.ps(); var e={k:k,at:Date.now(),lv:ps&&ps.level,sec:ps?Math.max.apply(null,(ps.unlockedSections||[1]).concat([1])):0}; for(var x in d)e[x]=d[x]; L.push(e); if(L.length>3000)L.splice(0,L.length-3000); try{ localStorage.setItem(ZPLOG.KEY,JSON.stringify(L)); }catch(err){} },
-  text:function(){ return JSON.stringify({game:'zeldara',v:1,made:new Date().toISOString(),log:ZPLOG.get()}); },
+  text:function(){ return JSON.stringify({game:'zola-and-zoldor',v:1,made:new Date().toISOString(),log:ZPLOG.get()}); },
   box:function(){ var n=ZPLOG.get().length; return '<label class="zk-opt"><input type="checkbox" id="zk-plog"'+(ZPLOG.on()?' checked':'')+'> <b>Help make the game better</b> — keep an anonymous play log in this browser (where sessions end, falls per boss, time per site). Nothing is sent unless you copy it and send it yourself.</label>'+
       '<div class="zk-plb"><button id="zk-plcopy">Copy the log ('+n+')</button><button id="zk-plsave">Save it as a file</button><button id="zk-plclear">Clear it</button></div>'; },
   wire:function(box){ var c=box.querySelector('#zk-plog'); if(!c)return; c.onchange=function(){ ZPLOG.set(this.checked); };
     box.querySelector('#zk-plcopy').onclick=function(){ var b=this; try{ navigator.clipboard.writeText(ZPLOG.text()).then(function(){ b.textContent='Copied ✓'; }); }catch(e){ b.textContent='Copy failed'; } };
-    box.querySelector('#zk-plsave').onclick=function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ZPLOG.text()],{type:'application/json'})); a.download='zeldara-playlog.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); };
+    box.querySelector('#zk-plsave').onclick=function(){ var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([ZPLOG.text()],{type:'application/json'})); a.download='zola-and-zoldor-playlog.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); };
     box.querySelector('#zk-plclear').onclick=function(){ try{ localStorage.removeItem(ZPLOG.KEY); }catch(e){} this.textContent='Cleared'; }; } };
 ZEV.sub('death',function(d){ var D=game.scene.getScene('Dungeon'), b=D&&Z2.act('Dungeon')&&D.isLastFloor?((D.monsters||[]).find(function(m){ return m.isBoss&&!m.dead; })||{}).def:null; ZPLOG.add('death',{area:d.area,foe:d.foe,boss:b&&b.name}); });
 ZEV.sub('site',function(d){ ZPLOG.add('site',{id:d.id,t:d.t,boss:d.boss,hits:d.hits}); });
@@ -287,7 +287,7 @@ var ZPHOTO={ on:true, frame:'wl_frame_saga', grade:'none',
   face:function(dir){ try{ var sc=ZPHOTO._sc||(typeof _activePlayScene==='function'&&_activePlayScene(true)); var st=sc&&(sc.pWalkSt||sc.walkSt||sc._heroSt); if(st){ st.dir=dir; st.facing=dir; } if(sc&&sc._zHeroSpr&&sc._zHeroSpr.setFlipX)sc._zHeroSpr.setFlipX(dir==='left'); if(sc&&typeof _heroAnimate==='function'&&st){ var spr=sc._zHeroSpr||sc.pSprite||sc.bSprite; if(spr)_heroAnimate(sc,spr,st,{left:-1,right:1}[dir]||0,{up:-1,down:1}[dir]||0,16,0,0); } }catch(e){} },
   save:function(){ var g=game&&game.renderer; if(!g||!g.snapshot)return; g.snapshot(function(img){ try{ var c=document.createElement('canvas'), W=img.width, H=img.height; c.width=W; c.height=H; var x=c.getContext('2d'); x.filter=ZPHOTO.GR[ZPHOTO.grade][1]||'none'; x.drawImage(img,0,0); x.filter='none';
       var fp=ZPHOTO.frame&&Z2.pic(ZPHOTO.frame), fin=function(){ x.font='600 '+Math.round(H/38)+'px Georgia,serif'; x.textAlign='right'; x.fillStyle='rgba(255,240,200,.85)'; x.shadowColor='#000'; x.shadowBlur=6; x.fillText('The Quests of Zola and Zoldor',W-W/40,H-H/30);
-        c.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='zeldara-photo-'+Date.now()+'.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); var ps=Z2.ps(); if(ps)(ps.zst||(ps.zst={})).photo=1; if(typeof showNotif==='function')showNotif('📷 Picture saved','#ffe9a8'); }); };
+        c.toBlob(function(b){ var a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download='zola-and-zoldor-photo-'+Date.now()+'.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); var ps=Z2.ps(); if(ps)(ps.zst||(ps.zst={})).photo=1; if(typeof showNotif==='function')showNotif('📷 Picture saved','#ffe9a8'); }); };
       if(fp){ var im=new Image(); im.onload=function(){ x.drawImage(im,0,0,W,H); fin(); }; im.src=fp; } else fin(); }catch(e){ if(typeof console!=='undefined')console.warn(e); } }); },
   close:function(){ document.querySelectorAll('.zphoto-bar,.zphoto-frame').forEach(function(e){ e.remove(); }); document.body.classList.remove('zphoto'); var c=ZPHOTO.cv(); if(c)c.style.filter=''; document.removeEventListener('keydown',ZPHOTO._kd,true);
     try{ if(ZPHOTO._sc){ ZPHOTO._sc.scene.resume(); ZPHOTO._sc=null; } }catch(e){} } };
@@ -305,9 +305,9 @@ var ZSHARE={ on:true,
     else { var gg=x.createLinearGradient(0,0,W,H); gg.addColorStop(0,'#2a3a5a'); gg.addColorStop(1,'#5a3a2a'); x.fillStyle=gg; x.fillRect(0,0,W,H); fin(); } },
   card:function(o){ if(!ZSHARE.on)return; ZSHARE.draw(o,function(c){ var url=c.toDataURL('image/png'), d=Z2.overlay('zshare','<div class="zs-box"><img src="'+url+'" alt=""><div class="zs-b"><button class="zs-save">💾 Save</button><button class="zs-copy">📋 Copy</button>'+(navigator.share?'<button class="zs-share">↗ Share</button>':'')+'<button class="zs-x">Close</button></div></div>');
       d.querySelector('.zs-x').onclick=function(){ d.remove(); };
-      d.querySelector('.zs-save').onclick=function(){ var a=document.createElement('a'); a.href=url; a.download='zeldara-saga-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); };
+      d.querySelector('.zs-save').onclick=function(){ var a=document.createElement('a'); a.href=url; a.download='zola-and-zoldor-saga-card.png'; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); },500); };
       d.querySelector('.zs-copy').onclick=function(){ var b=this; c.toBlob(function(bl){ try{ navigator.clipboard.write([new ClipboardItem({'image/png':bl})]).then(function(){ b.textContent='Copied ✓'; },function(){ b.textContent='Copy not allowed here'; }); }catch(e){ b.textContent='Copy not allowed here'; } }); };
-      var sh=d.querySelector('.zs-share'); if(sh)sh.onclick=function(){ c.toBlob(function(bl){ try{ navigator.share({files:[new File([bl],'zeldara-saga-card.png',{type:'image/png'})],title:o.title}).catch(function(){}); }catch(e){} }); }; }); },
+      var sh=d.querySelector('.zs-share'); if(sh)sh.onclick=function(){ c.toBlob(function(bl){ try{ navigator.share({files:[new File([bl],'zola-and-zoldor-saga-card.png',{type:'image/png'})],title:o.title}).catch(function(){}); }catch(e){} }); }; }); },
   offer:function(o){ if(!ZSHARE.on||typeof ZCARD==='undefined')return; setTimeout(function(){ ZCARD.show({who:'A saga card',icon:'📜',text:o.title+' — a card to keep or share?',cls:'zc-hook',btns:[{t:'Make the card',f:function(){ ZSHARE.card(o); }},{t:'Not now'}]}); },2600); } };
 ZEV.sub('festival',function(d,ps){ ZSHARE.offer({kind:'festival',title:Z2.hero(ps)+' kept '+ZDAY.FNAME[d.s],sub:'Day '+ZDAY.day(ps)+' · '+ZDAY.NAME[d.s]}); });
 ZEV.sub('end',function(d,ps){ ZSHARE.offer({kind:'end',title:'The saga of '+Z2.hero(ps)+' is told',sub:'Day '+ZDAY.day(ps)+' · level '+(ps.level||1)}); });

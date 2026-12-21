@@ -1,4 +1,4 @@
-# Zeldara round 69: THE HAMLET FOLK, THEIR WORKSHOPS' FURNITURE AND THE SPIRITS' KEEPSAKES (doc 30).
+# Zola round 69: THE HAMLET FOLK, THEIR WORKSHOPS' FURNITURE AND THE SPIRITS' KEEPSAKES (doc 30).
 #   40 character sheets: the kin who keep each freed spirit's workshop (idle, talk, at work - front view).
 #   Scenery wave 78 (20 sheets): the furniture of each trade's workshop. Scenery wave 79 (5 sheets): the forty keepsakes on the walls.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.

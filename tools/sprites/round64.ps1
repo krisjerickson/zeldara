@@ -1,4 +1,4 @@
-# Zeldara round 64: SOLMYRK, THE BLACK SUN (Grimnir renamed) - his sprite sheets, straight away (Kris: "just go straight into the sprite
+# Zola round 64: SOLMYRK, THE BLACK SUN (Grimnir renamed) - his sprite sheets, straight away (Kris: "just go straight into the sprite
 # sheet"): his three picked forms - the Allfather's Mask, the Cracked Mask, the Storm That Ends the World - each in front, side and back like
 # the walking bosses (sprite wave 7.95, 9 sheets). Form 1's first sheet is painted first; forms 2 and 3 use it as their reference, so the
 # script waits for it. Also sends the round 63 ending panels (scenery wave 65) if they are not in yet.

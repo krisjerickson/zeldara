@@ -1,4 +1,4 @@
-# Zeldara: THE MORE-FRAMES PILOT (round 155). Kris ✓ "more frames", only through services with an API.
+# Zola: THE MORE-FRAMES PILOT (round 155). Kris ✓ "more frames", only through services with an API.
 #   cd C:\Claude\games\Zeldara-v4
 #   python tools\sprites\frames_prep.py                     (once: the start pictures in sprites\frames_pilot\in\)
 #   .\tools\sprites\frames_pilot.ps1 -Service gemini         Google's Gemini Omni Flash (gemini-omni-1.2-flash), image to video

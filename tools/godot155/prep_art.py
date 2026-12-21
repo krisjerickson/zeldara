@@ -1,5 +1,5 @@
 """Round 155 — the Godot comparison scenes: their art, made from the game's own pictures (Kris: "let's just build a few comparison scenes to
-start, not a full build"). Writes tools/godot155/zeldara_godot/art/.
+start, not a full build"). Writes tools/godot155/zola_godot/art/.
  · hero_<m|f>_<walk|idle>_<f|b|s>.png — the hero's frames from the game's atlas, each frame on its full cell (strips, left to right)
  · feast.webp, feast_n.png (a normal map guessed from the painting's own light and dark: brightness → height → slope), orbs.png
  · village.png / dungeon.png (+ .json: walls, lamps, buildings) — the game's own render of those places (tools/godot155/export, made by the
@@ -8,7 +8,7 @@ start, not a full build"). Writes tools/godot155/zeldara_godot/art/.
     python3 tools/godot155/prep_art.py"""
 import os, json, shutil, numpy as np, cv2
 from PIL import Image
-R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); A = os.path.join(R, 'tools', 'godot155', 'zeldara_godot', 'art'); X = os.path.join(R, 'tools', 'godot155', 'export')
+R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); A = os.path.join(R, 'tools', 'godot155', 'zola_godot', 'art'); X = os.path.join(R, 'tools', 'godot155', 'export')
 os.makedirs(A, exist_ok=True)
 def P(*p): return os.path.join(R, *p)
 # ── the hero

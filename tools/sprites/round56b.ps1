@@ -1,4 +1,4 @@
-# Zeldara round 56: the six spirit-group loops remade, one group per sheet with the head-count fixed (wave 59, six sheets)
+# Zola round 56: the six spirit-group loops remade, one group per sheet with the head-count fixed (wave 59, six sheets)
 # (Kris's Saga-art notes: "the number of spirits changes, need to remake", "the hearth changes size on this, need to remake").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

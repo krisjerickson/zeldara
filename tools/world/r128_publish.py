@@ -95,7 +95,7 @@ ROUTES = [
   'fees': 'Discord bills the players; its share and payout rules are not on the pages I read (check)', 'price': 'free with the full saga as a one-time unlock ($6.99)',
   'time': '2 rounds after co-op', 'reach': 'friends and families who already talk on Discord', 'risks': 'needs co-op to make sense', 'src': ['discord', 'discordmon']},
  {'id': 'roblox', 'n': 'Roblox — a companion game, not a port', 'ic': '🧱', 'rec': 'maybe',
-  'what': 'Roblox cannot run our Phaser game: it is its own 3D engine with Luau scripts. A "Zeldara-world" companion (the village, a site, a boss echo) built in Roblox Studio, using our paintings as flat billboards.',
+  'what': 'Roblox cannot run our Phaser game: it is its own 3D engine with Luau scripts. A "Zola-world" companion (the village, a site, a boss echo) built in Roblox Studio, using our paintings as flat billboards.',
   'how': ['a new place in Roblox Studio, scripted in Luau', 'a top-down camera (a true flat camera is still only a request; a far camera with a narrow lens is the workaround)', 'our pictures uploaded as images (Roblox shrinks them to at most 1024 px) (check)', 'Claude can drive Studio through Roblox\'s own MCP server and its official Claude plugin — on Kris\'s Windows PC, with Studio open'],
   'files': 'a Roblox place (.rbxl) and uploaded images and sounds; nothing from our build ships as is',
   'claude': 'most of the building and scripting through the Studio MCP (on the PC)', 'kris': 'the Roblox account (13+; ID check for cashing out), uploads, testing, moderation', 'others': 'Roblox players to test; perhaps a Roblox builder for 3D pieces',
