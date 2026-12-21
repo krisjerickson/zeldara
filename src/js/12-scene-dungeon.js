@@ -449,7 +449,7 @@ class DungeonScene extends Phaser.Scene{
   }
   // Stairs markers + floor labels on Lab floors
   _drawLabStairs(){
-    var isTower=this.siteType==='tower', f=this.floor, st={fontSize:'8px',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3,align:'center'};
+    var isTower=this.siteType==='tower', f=this.floor, st={fontSize:'9px',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3,align:'center'};
     var e=this._entryPx;
     if(isTower&&f>0){
       // stairs down at the entry
@@ -481,7 +481,7 @@ class DungeonScene extends Phaser.Scene{
     var cSpr=CHX.sprite(this,'crafts_'+this.siteSection,0,14,1.3,{act:false,face:false});
     if(cSpr){ cSpr.setTint(0xc8c0b8); cont.add(cSpr); } else { cont.add(this.add.circle(0,0,12,0x6a5a3a,1).setStrokeStyle(2,0xffd27a,0.9)); cont.add(this.add.text(0,0,C.icon,{fontSize:'14px',fontFamily:'serif'}).setOrigin(.5)); }
     var bars=this.add.graphics(); bars.lineStyle(2,0x9aa0b0,1); for(var i=-12;i<=12;i+=6){ bars.lineBetween(i,-18,i,14); } bars.strokeRect(-14,-18,28,32); cont.add(bars);
-    var lbl=this.add.text(0,-26,'⛓ '+C.n,{fontSize:'8px',color:'#ffe9a8',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); cont.add(lbl);
+    var lbl=this.add.text(0,-26,'⛓ '+C.n,{fontSize:'9px',color:'#ffe9a8',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); cont.add(lbl);
     this._captive={cont:cont,bars:bars,lbl:lbl,C:C};
   }
   _freeCaptive(){
@@ -527,14 +527,14 @@ class DungeonScene extends Phaser.Scene{
     var Zp=typeof ZScn!=='undefined'&&!ZScn.off?ZScn:null, pid=function(open){ var L=vault?(open?['en_vault_open','en_portal']:['en_vault_sealed','en_portal']):(open?['en_portal']:['en_portal_sealed','en_portal']); for(var i=0;i<L.length;i++)if(Zp&&Zp.has(L[i]))return L[i]; return null; };
     var pk=pid(false);
     if(pk){ var PT=Zp.texture(this,pk,64,{shadow:false}); if(PT){ var pim=this.add.image(x,y+TILE*0.45,PT.key).setOrigin(0.5,1).setDepth(this._yDepth?this._yDepth(y+TILE*0.45):zb); var stand=pk==='en_portal'; if(stand)pim.setTint(vault?0xc8a050:0x993344).setAlpha(0.9);
-        var plbl=this.add.text(x,y-46,vault?'⛓ Sealed Vault':'⛓ Sealed Exit',{fontSize:'8px',color:vault?'#ffd27a':'#ff8899',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(zl);
+        var plbl=this.add.text(x,y-46,vault?'⛓ Sealed Vault':'⛓ Sealed Exit',{fontSize:'9px',color:vault?'#ffd27a':'#ff8899',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(zl);
         var glow=this.add.circle(x,y,18,vault?0xffd060:0xff3050,0.18).setDepth(zb), ptw=this.tweens.add({targets:glow,scaleX:1.3,scaleY:1.3,alpha:0.06,duration:900,yoyo:true,repeat:-1});
         this._portalOpen=function(){ var ok=pid(true); if(ok){ var T2=Zp.texture(self,ok,64,{shadow:false}); if(T2)pim.setTexture(T2.key); } pim.clearTint().setAlpha(1); glow.setFillStyle(vault?0xffe9a8:0x66ffee,0.25);
           plbl.setText(vault?'💎 Treasure Vault':'★ Exit Portal').setColor(vault?'#ffe9a8':'#aaffee'); var burst=self.add.circle(x,y,6,0xaaffff,0.8).setDepth(5); self.tweens.add({targets:burst,scaleX:8,scaleY:8,alpha:0,duration:600,onComplete:function(){burst.destroy();}}); };
         var b0=this.interactables.find(function(i){return i.type==='boss_chest';}); if(b0&&!b0.locked)this._portalOpen(); return; } }
     var ring=this.add.circle(x,y,15,0x000000,0).setStrokeStyle(3,vault?0xc89a2a:0xaa2244,0.9).setDepth(zb);
     var core=this.add.circle(x,y,11,vault?0x3a2a08:0x440011,0.7).setDepth(zb);
-    var lbl=this.add.text(x,y-26,vault?'⛓ Sealed Vault':'⛓ Sealed Exit',{fontSize:'8px',color:vault?'#ffd27a':'#ff8899',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(zl);
+    var lbl=this.add.text(x,y-26,vault?'⛓ Sealed Vault':'⛓ Sealed Exit',{fontSize:'9px',color:vault?'#ffd27a':'#ff8899',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(zl);
     var tw=this.tweens.add({targets:ring,scaleX:1.15,scaleY:1.15,alpha:0.6,duration:700,yoyo:true,repeat:-1});
     this._portalOpen=function(){
       ring.setStrokeStyle(3,0x66ffee,1); core.setFillStyle(0x44ccff,0.55);
@@ -685,16 +685,16 @@ class DungeonScene extends Phaser.Scene{
             [[11,22,10,3],[7,17,18,3],[3,12,26,3]].forEach(function(d){g.fillRect(px+d[0],py+d[1],d[2],d[3]);});
             // Glow halo
             g.fillStyle(isTower?0xaaddff:0xffcc44,.15).fillCircle(px+TILE/2,py+17,12);
-            this.add.text(px+TILE/2,py+5,'▲ Exit',{fontSize:'7px',color:isTower?'#fff':'#ffd700',stroke:isTower?'#0a1e50':'#000',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
+            this.add.text(px+TILE/2,py+5,'▲ Exit',{fontSize:'9px',color:isTower?'#fff':'#ffd700',stroke:isTower?'#0a1e50':'#000',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
           } else if(v===DNG.DOWN){
             if(isTower){
               g.fillStyle(0xffffff,.9);[[11,8,10,3],[7,13,18,3],[3,18,26,3]].forEach(function(d){g.fillRect(px+d[0],py+d[1],d[2],d[3]);});
               g.fillStyle(0xaaddff,.18).fillCircle(px+TILE/2,py+14,12);
-              this.add.text(px+TILE/2,py+5,'▲ Up',{fontSize:'7px',color:'#ffffff',stroke:'#0a1e50',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
+              this.add.text(px+TILE/2,py+5,'▲ Up',{fontSize:'9px',color:'#ffffff',stroke:'#0a1e50',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
             } else {
               g.fillStyle(0xaa3800,.85);[[3,8,26,3],[7,13,18,3],[11,18,10,3]].forEach(function(d){g.fillRect(px+d[0],py+d[1],d[2],d[3]);});
               g.fillStyle(0xff4400,.14).fillCircle(px+TILE/2,py+14,12);
-              this.add.text(px+TILE/2,py+24,'▼ Down',{fontSize:'7px',color:'#ff8844',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
+              this.add.text(px+TILE/2,py+21,'▼ Down',{fontSize:'9px',color:'#ff8844',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI'}).setOrigin(.5,0).setDepth(2);
             }
           } else if(v===DNG.CHEST){
             // Chest body with lid detail
@@ -1003,7 +1003,7 @@ class DungeonScene extends Phaser.Scene{
     var _tr=body._ch?def.r+22:def.r;
     var hpBg=this.add.rectangle(0,-(_tr+8),32,5,0x000000,.7);
     var hpFill=this.add.rectangle(-16,-(_tr+8),32,5,isBoss?0xff4400:0xff2222).setOrigin(0,.5);
-    var nameT=this.add.text(0,-(_tr+17),def.name+(isBoss?' ★':''),{fontSize:'8px',color:isBoss?'#ffaa44':'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
+    var nameT=this.add.text(0,-(_tr+18),def.name+(isBoss?' ★':''),{fontSize:'9px',color:isBoss?'#ffaa44':'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
     cont.add([shadow,body,icon,hpBg,hpFill,nameT]);
     var mon0={cont:cont,body:body,hpFill:hpFill,type:type,def:def,hp:def.hp,maxHp:def.hp,x:wx,y:wy,dir:'down',atkTimer:0,wanderTimer:0,wanderVx:0,wanderVy:0,state:'wander',dead:false,isBoss:!!isBoss,rid:rid||null};
     this.monsters.push(mon0); return mon0;
@@ -1604,7 +1604,7 @@ class DungeonScene extends Phaser.Scene{
     if(near){
       var txt='[Tab] ';
       var tw=this.siteType==='tower';
-      if(near.type==='stairs_up')txt+=this._trialRun?'Give up the trial':this.floor===0?(tw?'Leave the Tower':'Leave the Dungeon'):(tw?'Go Down to Floor '+this.floor:'Climb Up to Floor '+this.floor);
+      if(near.type==='stairs_up')txt+=this._trialRun?'Give up the trial':this.floor===0?(this._site&&this._site.mine?'Leave the mine':tw?'Leave the Tower':'Leave the Dungeon'):(tw?'Go Down to Floor '+this.floor:'Climb Up to Floor '+this.floor);
       else if(near.type==='stairs_down')txt+=(tw?'Climb Up':'Descend')+' to Floor '+(this.floor+2)+'/'+this.maxFloors;
       else if(near.type==='chest')txt+='Open Chest';
       else if(near.type==='boss_chest')txt+=near.locked?(this._isBonus?'Vault sealed — defeat the elite':'Sealed — defeat the guardian'):(this._isBonus?'💎 Open the treasure vault':'★ Claim reward & exit');

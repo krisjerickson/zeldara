@@ -32,7 +32,7 @@ var CastleRun={
     cont.add(scene.add.ellipse(0,12,22,7,0x000000,0.35));
     var spr=CHX.sprite(scene,C.teacher,0,14,1.3,{act:false,face:false}); if(spr){ spr.setTint(0xc8c0b8); cont.add(spr); } else cont.add(scene.add.circle(0,0,12,0x6a5a3a,1));
     var bars=scene.add.graphics(); bars.lineStyle(2,0x9aa0b0,1); for(var i=-12;i<=12;i+=6)bars.lineBetween(i,-18,i,14); bars.strokeRect(-14,-18,28,32); cont.add(bars);
-    var nm=T?T.name:'The teacher', lbl=scene.add.text(0,-26,'⛓ '+nm,{fontSize:'8px',color:'#ffe9a8',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); cont.add(lbl);
+    var nm=T?T.name:'The teacher', lbl=scene.add.text(0,-26,'⛓ '+nm,{fontSize:'9px',color:'#ffe9a8',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); cont.add(lbl);
     scene._captive={cont:cont,bars:bars,lbl:lbl,spr:spr,C:{n:nm,icon:'🎓',freed:nm+' is free! Open the portal chest to learn '+(it?it.icon+' '+it.name:'a new skill')+'.'}}; },
   // learn a skill: it goes into the inventory and is equipped if the special slot is empty
   learn:function(ps,skill,quiet){ var it=ITEMS[skill]; if(!it)return false; if(!ps.skillsLearned)ps.skillsLearned=[]; if(!ps.inventory)ps.inventory=[]; if(!ps.equip)ps.equip={};

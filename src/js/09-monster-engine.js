@@ -105,8 +105,8 @@ MX.spawn=function(scene,rid,x,y,o){ o=o||{}; var R=MON_BY_ID[rid]; if(!R)return 
   var spr=scene.add.image(0,4,lazy?monLazyTex(scene):MX.tex(scene,R),'0').setOrigin(0.5,0.85).setScale(sc); if(lazy)spr._lazyR=R;
   var hpBg=scene.add.rectangle(0,-(32*sc*0.8+6),28,4,0x000000,.7), hpFill=scene.add.rectangle(-14,-(32*sc*0.8+6),28,4,0xff3333).setOrigin(0,.5);
   var lvCol=s.lv>=15?'#ff4444':s.lv>=10?'#ff8844':s.lv>=5?'#ffdd44':'#88ff88';
-  var nameY=-(32*sc*0.8+14), nameS=(o.alpha?'Alpha ':'')+(o.name||R.name)+' Lv.'+s.lv;
-  var nameT=lazy?null:scene.add.text(0,nameY,nameS,{fontSize:'7px',color:'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); if(nameT)nameT.setColor(lvCol);
+  var nameY=-(32*sc*0.8+15), nameS=(o.alpha?'Alpha ':'')+(o.name||R.name)+' Lv.'+s.lv;
+  var nameT=lazy?null:scene.add.text(0,nameY,nameS,{fontSize:'9px',color:'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); if(nameT)nameT.setColor(lvCol);
   cont.add(nameT?[shadow,spr,hpBg,hpFill,nameT]:[shadow,spr,hpBg,hpFill]);
   var col=parseInt(R.spec.pal[0].slice(1),16);
   spr.setFillStyle=function(c){ if(c===0xffffff)ZENG.tintFill(this,0xffffff); else if(c===undefined||c===col)this.clearTint(); else ZENG.tint(this,c); return this; };

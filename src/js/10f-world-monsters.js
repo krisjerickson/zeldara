@@ -44,12 +44,12 @@ Object.assign(WorldScene.prototype,{
     var lvCol=lv>=15?'#ff4444':lv>=10?'#ff8844':lv>=5?'#ffdd44':'#88ff88';
     cont.add([shadow,body,hpBg,hpFill]);   // the name label is added by _monWake (first time it wakes)
     var mon={cont:cont,body:body,hpFill:hpFill,type:key,rid:rid,def:mdef,hp:hp,maxHp:hp,x:wx,y:wy,spawnX:wx,spawnY:wy,section:sec,dead:false,respawnTimer:0,level:lv,monDef:df,monAtk:atk,state:'wander',atkTimer:0,tags:R.tags||[],_md:{},_dz:{h:_dz.h,a:_dz.a,boss:false,own:true},
-      _lazyVis:{name:[-(mdef.r+30),(o.alpha?'Alpha ':'')+mdef.name+' Lv.'+lv,lvCol]}};
+      _lazyVis:{name:[-(mdef.r+31),(o.alpha?'Alpha ':'')+mdef.name+' Lv.'+lv,lvCol]}};
     this.worldMonsters.push(mon); return mon; },
   // Perf: a far-away monster needs no name label (a Text = canvas + texture) or sprite texture.
   // Called by the monster loop (10-scene-world.js) the first time the monster is awake + visible.
   _monWake(mon){ var v=mon._lazyVis; mon._lazyVis=null; if(!v||!mon.cont||!mon.cont.scene)return;
-    if(v.name){ var t=this.add.text(0,v.name[0],v.name[1],{fontSize:'7px',color:v.name[2],fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); mon.cont.add(t); mon.nameT=t; }
+    if(v.name){ var t=this.add.text(0,v.name[0],v.name[1],{fontSize:'9px',color:v.name[2],fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5); mon.cont.add(t); mon.nameT=t; }
     var b=mon.body; if(b&&b._lazyR){ var R=b._lazyR; b._lazyR=null; b.setTexture(MX.tex(this,R),b.frame?b.frame.name:'0'); } },
   // replaces the old 2-types-per-region pods
   _spawnRosterPods(){ var self=this, rng=new PRNG(WORLD_SEED+77777), wd=this.wd;
