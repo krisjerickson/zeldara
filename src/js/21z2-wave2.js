@@ -32,7 +32,7 @@ var Z2={ ws:function(){ try{ return game.scene.getScene('World'); }catch(e){ ret
   region:function(){ var r=document.getElementById('region-name'); return (r&&r.textContent.trim())||'the village'; },
   pic:function(id){ return typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(id):null; },      /* whole-picture paintings (rooms) too: see below */
   REALM:['the village','Gildenmark','Fernheim','Cragland','Cinderheim'],
-  hero:function(ps){ return ps&&ps.hero==='zoldor'?'Zoldor':(ps&&ps.hero==='zola'?'Zola':((ps&&ps.heroName)||'our hero')); },
+  hero:function(ps){ return ps?(ps.hero==='f'?'Zola':'Zoldor'):'Our hero'; },      /* round 177g (play-test): the save stores 'f' / 'm', so this always fell through to "our hero" (the recap read "our hero stands in …") */
   overlay:function(cls,html){ var d=document.createElement('div'); d.className=cls; d.innerHTML=html; (document.getElementById('app')||document.body).appendChild(d); return d; } };
 
 // whole paintings (kind 'room': vistas, story panels, the hearth …) live as their own files, not in the atlas — ZHUD.pic now finds them too

@@ -36,7 +36,7 @@ var ZV160={ on:true, GREEN_W:485, GREEN_A:0.45, POST_EVERY:4,
     if(!Q.green)return; var t=ws.time.now/1000, a=ZV160.GREEN_A*Math.min(1,n)*(0.82+0.18*Math.sin(t*0.9));      /* a slow breath, once every 7 s */
     Q.green.setVisible(n>0.02).setAlpha(a);
     var rt=ws._darkRT; if(rt&&rt.visible&&n>0.02&&Q.gmask){ Q.gmask.setAlpha(Math.min(1,0.8*n)); rt.erase(Q.gmask,wd.spawnX-rt.x,wd.spawnY-rt.y); Q.erased=1; } },
-  // lanterns and lamp posts, placed once (on the first night)
+  // lanterns and lamp posts, placed once — round 177g (play-test): as soon as the world is up, by day too (they were placed on the first night, so every post and lantern in the village popped out of nowhere at the first dusk); their glow still lights only at night
   place:function(ws){ var Q=ws._v160||(ws._v160={}); if(Q.placed)return; var Z=ZV160.Z(); if(!Z||!Z.has(ZV160.POSTS[0])||!ws.wd||!ws.wd.buildings)return; Q.placed=1; Q.lamps=[];
     var TL=typeof TILE!=='undefined'?TILE:32, B=ws.wd.buildings.slice().sort(function(a,b){ return a.worldX-b.worldX||a.worldY-b.worldY; });
     var free=function(x,y){ var tx=Math.floor(x/TL), ty=Math.floor(y/TL), row=ws.tiles&&ws.tiles[ty]; if(!row)return false; var t=row[tx]; return !(t===T.BUILDING_WALL||t===T.DEEP_WATER||t===T.SHALLOW_WATER||t===T.TREE||t===T.ROCK||t===T.CLIFF||t===T.OCEAN||t===T.LARGE_BOULDER); };
@@ -74,7 +74,7 @@ var ZLH160={ on:true, TOWER:'lh9_tower_a', DAY:'lh9_tower_day', POSTS:['lh9_post
     var rt=ws._darkRT, hole=ws._holeImg; if(rt&&rt.visible&&hole){ hole.setScale(2.2).setAlpha(0.8*Math.min(1,n)); rt.erase(hole,Q.head[0]-rt.x,Q.head[1]-rt.y); } }
 };
 (function(){ if(typeof ZQF157==='undefined'||!ZQF157.night)return; var n0=ZQF157.night; ZQF157.night=function(ws){ var r=n0.apply(this,arguments);
-  try{ if(ZR160.on){ var n=ws._night||0; if(ZV160.on){ if(n>0.02)ZV160.place(ws); ZV160.green(ws,n); ZV160.lamps(ws,n); } if(ZLH160.on){ if(n>0.02)ZLH160.place(ws); ZLH160.tick(ws,n); } var rt=ws._darkRT; if(rt&&rt.visible&&n>0.02&&typeof ZENG!=='undefined')ZENG.rtDone(rt); } }catch(e){ if(!ZR160._w){ ZR160._w=1; console.warn('ZR160',e); } } return r; }; })();
+  try{ if(ZR160.on){ var n=ws._night||0; if(ZV160.on){ ZV160.place(ws); ZV160.green(ws,n); ZV160.lamps(ws,n); } if(ZLH160.on){ ZLH160.place(ws); ZLH160.tick(ws,n); } var rt=ws._darkRT; if(rt&&rt.visible&&n>0.02&&typeof ZENG!=='undefined')ZENG.rtDone(rt); } }catch(e){ if(!ZR160._w){ ZR160._w=1; console.warn('ZR160',e); } } return r; }; })();
 
 // ── the title, take 7 ──
 var ZT160={ on:true, B6:'assets/title/t160/',

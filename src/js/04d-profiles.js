@@ -67,7 +67,7 @@ var ZProfilesUI={
   isOpen:function(){ return !!(ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'); },
   esc:function(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); },
   ago:function(t){ if(!t)return ''; var m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'; },
-  slotLine:function(I){ if(!I)return '<span class="zp-empty">Empty</span>'; if(I.broken)return '<span class="zp-empty">Unreadable save</span>'; return '<b>Level '+I.level+'</b> · '+I.gold+' gold'+(I.saved?' · saved '+ZProfilesUI.ago(I.saved):''); },
+  slotLine:function(I){ if(!I)return '<span class="zp-empty">Empty</span>'; if(I.broken)return '<span class="zp-empty">Unreadable save</span>'; return '<span><b>Level '+I.level+'</b> · '+I.gold+' gold'+(I.saved?' · saved '+ZProfilesUI.ago(I.saved):'')+'</span>'; },      /* round 177g (play-test): one line — in the slot's column the bare text broke off as "· 42 gold" on a line of its own */
   // NEW GAME: your name, then a slot
   newGame:function(start,err,val){ ZProfilesUI.open('<h2>New player</h2><p>What\'s your name, adventurer?</p>'+
       '<input id="zp-name" maxlength="16" autofocus placeholder="Your name" value="'+ZProfilesUI.esc(val||'')+'">'+(err?'<p class="zp-err">'+ZProfilesUI.esc(err)+'</p>':'')+
