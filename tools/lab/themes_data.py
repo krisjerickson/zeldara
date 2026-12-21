@@ -986,3 +986,47 @@ THEMES.insert(5, {'id': 'tLight', 's': 'Light', 't': 'Lighting — what is in, a
   'ask': 'Which of these next?', 'ph': 'e.g. 1, 5 and 8'}]})
 
 _LAB_DONE_TABS = ['tForge', 'tCombat', 'tIdeas']      # nothing open in them: to the drop-down (Kris: "if nothing is needed from other tabs, these can be archived")
+
+# ── round 176c (b): every drifting kind, painted (Kris: "let's plan to do this for other features like this … embers in ashlands … update all similar art") ──
+for _s in _tab('tRun')['sec']:
+    if _s['k'] == 'cmd176c': _s['p'] = _s['p'].replace('and the five pale pieces that drift through the air (leaf, maple leaf, petal, snowflake, seed)', 'and every drifting piece — the leaves, petals, flakes and seeds, and the ten kinds that drift through the realms (ember, ash, sparkle, spore, dust, wind curl, mist, steam, bubble, droplet)')
+_AIR = [['Embers', 'Cinderheim (8 zones), 3 isles; lava edges; 4 sites, 3 castles, 5 boss arenas, the Ember-Forge tower; fires and braziers; the feast hall\'s coals', 'an 8 px soft dot, orange', 'pz_ember — a glowing coal fleck'],
+ ['Ash', 'Cinderheim (4 zones), 4 isles, 1 castle', 'the dot, grey, falling', 'pz_ash — a curled ash flake'],
+ ['Snow', 'Cragland\'s snowfields, 1 isle, 1 site, 1 castle, the Frost Spire; winter', 'the dot, white / a soft dot', 'px_flake — a snowflake'],
+ ['Motes and sparkles', 'Gildenmark (7 zones), Fernheim (4), Cragland (4), 3 isles, the village; 12 sites, 5 castles, 11 boss arenas, 11 mage towers, the trials; glitter on crystal and ice', 'the dot, tinted', 'pz_sparkle — a four-pointed sparkle'],
+ ['Spores', '1 castle, 3 boss arenas, 6 mage towers (the Witch\'s, the Alchemist\'s, the Fungal Grotto…)', 'the dot, green / violet', 'pz_spore — a fuzzy spore'],
+ ['Petals and leaves', 'Gildenmark\'s meadows, Cragland\'s shepherds, 2 isles; 2 sites, 1 castle; the seasons', 'a 10 × 6 ellipse', 'px_petal, px_leaf, px_leaf2 (asked with the first sheet)'],
+ ['Dust', 'Cragland (3 zones)', 'the dot, tan', 'pz_dust — a few fine grains'],
+ ['Wind', 'Cragland\'s ridges, 2 isles', 'the dot, stretched by speed', 'pz_wind — a curling streak'],
+ ['Mist and fog', 'Fernheim (4 zones), Cinderheim (2), 3 isles; fog and mist at the world\'s edges', 'the dot ×4–7 / the 128 px glow', 'pz_mist — a feathered puff'],
+ ['Steam and chimney smoke', 'vents; every chimney', 'the 128 px glow', 'pz_steam — a billowing puff'],
+ ['Spray and bubbles', 'falls and rapids; the Tidal Aquarium', 'the dot', 'pz_droplet, pz_bubble'],
+ ['Fireflies', 'Gildenmark, Fernheim, 3 isles; summer nights', 'a glow', 'stay a glow — they are light']]
+_add('tFix', {'k': 'airall176', 'h': 'Every drifting thing, kind by kind — painted, the same cost (Dec 21)', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'head': ['Kind', 'Where it drifts', 'Drawn today', 'Painted as'], 'rows': _AIR,
+  'p': 'Your ask: "let\'s plan to do this for other features like this. i believe we have embers in ashlands and others for other areas. let\'s plan to update all similar art". **The audit:** nine kinds drift through the realms (40+ zones and 17 isles), and about 75 more emitters run in the sites, castles, boss arenas, mage towers and trials, plus the world\'s edges (spray at falls, glitter on crystal, fog, steam from vents, embers off lava), the fires\' sparks and the chimneys\' smoke — nearly all an 8 px soft dot or a 128 px glow, tinted. **The cost:** each emitter draws one texture, so a painted piece costs the same: no new draw calls, the same number of pieces alive. No lag.',
+  'p2': '**Built:** every emitter now asks for its kind\'s piece (`27zzzzK-pz176.js`, ZPZ): the realms\' kinds by name, the sites\' by their colour and drift (warm and rising fast → ember, grey falling → ash, white falling → snow, green or violet rising → spore, tan drifting → dust, the rest sparkles). Until the paintings are in, everything looks as now; once in, the painted pieces appear by themselves (a little larger than the dots, smoothed). `?pz=0` shows the old ones to compare. **Asked:** ten pale pieces (sheet sc_fx176_kinds, in the same ▶ Run command as the leaves). **Later, on the title:** the volcano\'s embers and the World Tree\'s falling teal leaves are drawn on the title\'s own canvas — they take the same pieces next.',
+  'ask': 'Any kind missing, or one you would rather keep as a glow?', 'ph': 'e.g. keep the motes as glows'})
+
+# ── round 176c (c): what came in on Dec 21, and what is still pending ──
+_PEND = [['Paintings r176c', '.\\tools\\sprites\\paint.ps1 -List r176c', '1 of 4 in (the axeman ✓, taken in). Two failed on their sheet size (1536 × 384 is wider than 3 : 1; 1024 × 512 is under the smallest size) — both sheets are now 1536 × 1024 / 1024 × 1024. The fourth sheet (the ten drifting kinds) is new.', 'run it again'],
+ ['Paintings hn176 (hit-number marks)', '.\\tools\\sprites\\paint.ps1 -List hn176', 'in ✓ — taken in (25 marks, Numbers tab)', 'done'],
+ ['The animated heroes, wave H', '.\\tools\\anim\\anim_run.ps1 -Wave H', '45 of 126 clips: Zoldor 45 of 63, Zola 0 of 63 — the run stopped part way (no error was written)', 'run it again (it skips the 45)'],
+ ['Clips of the three repainted panels', '.\\tools\\video\\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes', 'not in sprites\\video_incoming', 'run it'],
+ ['The title\'s fish', '.\\tools\\title\\title_gemini.ps1 -Only title_fish_hop,…', 'not in sprites\\frames_pilot\\out\\title', 'run it'],
+ ['The opening by the Gemini API', '.\\tools\\video\\omni_flow.ps1 -Scene 01_opening_both', 'in ✓ — 55 s, all ten shots joined (Cuts tab)', 'look in Cuts'],
+ ['The opening in Flow (the website)', 'python tools\\video\\flow.py --scene opening (folders) + Flow by hand', 'shots 1–2 made in Flow; 3–10 not yet. "Not joined" only means the Flow side is not complete — the API version needs nothing from it', 'make 3–10 in Flow, or drop the Flow side'],
+ ['Desktop build', 'npm install / sync / dev', '—', 'when you like']]
+_add('tRun', {'k': 'pend176c', 'h': 'What came in (Dec 21) and what is still pending', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'head': ['Request', 'Command', 'State', 'Next'], 'rows': _PEND, 'imgs': [['r176c_in', 'In and taken in: the axeman statue and the 25 hit-number marks']],
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r176c\n.\\tools\\anim\\anim_run.ps1 -Wave H\n.\\tools\\video\\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes\n.\\tools\\title\\title_gemini.ps1 -Only title_fish_hop,title_fish_arc,title_fish_twist,title_fish_skip,title_fish_flop'}, 0)
+_add('tCuts', {'k': 'api176c', 'h': 'The opening, made by the Gemini API — all ten shots joined (Dec 21)', 'st': 'you', 'since': S176C, 'up': 'Dec 21',
+  'vids': [['opening_api176', 'The opening (55 s), the Gemini API version, shot for shot from the Flow prompts (with the new Runa)']],
+  'p': 'From `.\\tools\\video\\omni_flow.ps1 -Scene 01_opening_both`. The note it printed ("The Flow version is not joined: 3 … 10 have no Flow clip") is about the other version: the Flow website clips, made by hand, exist for shots 1–2 only. The API version above is complete on its own. When Flow 3–10 are made, the two play side by side here.',
+  'ask': 'Is this opening good enough to use, or should we finish the Flow version to compare?', 'ph': 'e.g. use the API one; redo shot 4'})
+for _s in _tab('tHit')['sec']:
+    if _s['k'] == 'icons': _s['st'] = 'built'; _s['imgs'] = [['r176c_in', 'In: the 25 marks (right), taken in as hn176']]; _s['p2'] = '**In (Dec 21):** painted and taken in; the numbers use them as soon as you pick a style.'
+for _s in _tab('tTown')['sec']:
+    if _s['k'] == 'status176c':
+        for r in _s['rows']:
+            if r[1].startswith('g175 (stage 5)'): r[2] = 'built'; r[3] = 'The two side swordsmen are gone; the axeman is painted (Dec 21) and stands beside the monument once the bloom slate is funded.'

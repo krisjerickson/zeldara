@@ -27,6 +27,12 @@ with harness.game(new=True, painted=True) as g:
     check('176c: a monster made by a story moment has a realm, so it is drawn (the sheep-pen wolf)', r['sec'] == 1, r)
     t = g.js("(()=>{ ZTOUCH.force=true; ZTOUCH.tick&&ZTOUCH.tick(); var a=ZTT176.conv('Hold Shift and your shield takes the blow. Swing (Space), then Tab at the door.'); ZTOUCH.force=false; return a; })()")
     check('176c: on a touch screen the lesson names the buttons, not the keys (%s)' % t['t'], 'Shift' not in t['t'] and 'Space' not in t['t'] and '🛡' in t['t'] and set(['shift', 'space', 'tab']) <= set(t['k']), t)
+    k = g.js("""(()=>{ var o={}; o.w=['embers','ash','snow','motes','petals','mist','wind','dust','fireflies'].map(function(n){ return WPART[n]({}).kind; });
+      o.c=[ZPZ.kindOf({col:'#ffb040',vy:{min:-40,max:-20}}), ZPZ.kindOf({col:'#b8b0a8',vy:{min:6,max:12}}), ZPZ.kindOf({col:'#ffffff',vy:{min:10,max:20}}), ZPZ.kindOf({col:'#80ff60',vy:{min:-20,max:-8}}), ZPZ.kindOf({col:'#fff6d8'})];
+      var ws=game.scene.getScene('World'); o.fb=ZPZ.tex(ws,{kind:'ember'}); o.fb2=ZPZ.tex(ws,{kind:'fog',tex:'glow'}); o.sheet=ZSCN.SHEETS.some(function(s){ return s.id==='sc_fx176_kinds'&&s.items.length===10; }); return o; })()""")
+    check('176c: every realm drift has its kind (%s)' % k['w'], k['w'] == ['ember', 'ash', 'snow', 'mote', 'petal', 'mist', 'wind', 'dust', 'firefly'], k)
+    check('176c: the sites\' drifts are sorted by colour and drift: ember, ash, snow, spore, mote (%s)' % k['c'], k['c'] == ['ember', 'ash', 'snow', 'spore', 'mote'], k)
+    check('176c: until painted, every emitter keeps its old texture (dot / glow), and the ten pieces are asked', k['fb'] in ('dot',) and k['fb2'] == 'glow' and k['sheet'], k)
     check('176c: no page errors (desktop)', not [e for e in g.errs if 'Failed to load resource' not in e], g.errs[:3])
 html = open(os.path.join(R, 'index.html'), encoding='utf-8').read()
 with sync_playwright() as p:

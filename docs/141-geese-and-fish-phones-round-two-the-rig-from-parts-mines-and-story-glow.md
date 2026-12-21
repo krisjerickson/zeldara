@@ -46,3 +46,24 @@ Kris's asks of Dec 20–21, in order, and what was done. Lab: Title, Fixes, Town
 ## Tests
 
 `tests/test_round176c.py` (desktop + iPhone 13); `test_round176m` updated (no food or mana in the touch menu).
+
+## Addendum — every drifting kind, painted (Kris: "let's plan to do this for other features like this … embers in ashlands … update all similar art")
+
+**The audit:** the realms use nine kinds (`WPART` in `07g`: embers, ash, snow, motes, petals, mist, wind, dust, fireflies) across 40+ zones and 17 isles; about 75 more emitters run in sites, castles, boss arenas, mage towers and trials; plus the world's edge effects (`10c`: spray, glitter, fog, mist, steam, lava embers), the fires' sparks (`27zzw-fx156`, the feast hall's coals `27zzt-fire153`) and chimney smoke (`27z5-motion`). Nearly all are an 8 px soft dot or the 128 px glow, tinted. One texture per emitter → a painted piece costs the same (no new draw calls, same counts).
+
+| Kind | Where | Painted as |
+|---|---|---|
+| Embers | Cinderheim (8 zones), 3 isles, lava edges, 4 sites, 3 castles, 5 boss arenas, Ember-Forge tower, fires | `pz_ember` |
+| Ash | Cinderheim (4), 4 isles, 1 castle | `pz_ash` |
+| Snow | Cragland, 1 isle, 1 site, 1 castle, Frost Spire | `px_flake` |
+| Motes / sparkles | Gildenmark (7), Fernheim (4), Cragland (4), 3 isles, village; ~40 site/castle/arena/tower emitters; glitter | `pz_sparkle` |
+| Spores | 1 castle, 3 arenas, 6 mage towers | `pz_spore` |
+| Petals, leaves | meadows, 2 isles, 3 sites/castles, seasons | `px_petal`, `px_leaf`, `px_leaf2` |
+| Dust | Cragland (3) | `pz_dust` |
+| Wind | Cragland ridges, 2 isles | `pz_wind` |
+| Mist, fog | Fernheim (4), Cinderheim (2), 3 isles, edges | `pz_mist` |
+| Steam, smoke | vents, chimneys | `pz_steam` |
+| Spray, bubbles | falls; the Tidal Aquarium | `pz_droplet`, `pz_bubble` |
+| Fireflies | summer nights, marshes | stay a glow (light) |
+
+**Built:** `27zzzzK-pz176.js` (ZPZ). Every emitter asks `ZPZ.tex(scene, spec)`; the realms' specs carry a `kind`, the sites' are sorted by colour and drift. Until the paintings are in nothing changes; once in, a small smoothed `pz_<kind>` texture is made once and used. `?pz=0` compares. The two drifting sheets load with the start (`ZScn.KEEP`). **Asked:** `sc_fx176_kinds` (ten pale pieces), in paint list r176c. **Later:** the title's canvas-drawn embers and teal leaves.

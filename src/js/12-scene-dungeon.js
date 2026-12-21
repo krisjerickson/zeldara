@@ -394,7 +394,7 @@ class DungeonScene extends Phaser.Scene{
     });
     m.particles.forEach(function(p){
       var a=p.area||{x:0,y:0,w:m.w*LT,h:m.h*LT};
-      var e=self.add.particles(0,0,p.tex||'dot',{ x:{min:a.x,max:a.x+a.w}, y:{min:a.y,max:a.y+a.h}, lifespan:p.life||{min:3000,max:6000},
+      var e=self.add.particles(0,0,typeof ZPZ!=='undefined'?ZPZ.tex(self,p):(p.tex||'dot'),{ x:{min:a.x,max:a.x+a.w}, y:{min:a.y,max:a.y+a.h}, lifespan:p.life||{min:3000,max:6000},
         speedX:p.vx||{min:-6,max:6}, speedY:p.vy||{min:-10,max:-3}, scale:p.scale||{start:0.5,end:0}, alpha:p.alpha||{start:0.8,end:0},
         tint:p.tints?p.tints.map(hexNum):hexNum(p.col||'#ffffff'), frequency:p.freq||120, quantity:p.qty||1,
         blendMode:p.blend===false?'NORMAL':'ADD', rotate:p.rotate||0, gravityY:p.gravity||0 });

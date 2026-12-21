@@ -1,4 +1,5 @@
-# Round 176c — the Heroes' Square's axeman statue (Kris: two statues, different) and the painted quest arrows (Kris: bigger, for phones). Run: .\tools\sprites\paint.ps1 -List r176c
+# Round 176c — the Heroes' Square's axeman statue, the painted quest arrows, and every drifting piece (leaves, petals, flakes, embers, ash, sparkles, spores, dust, wind, mist, steam, bubbles, droplets). Run: .\tools\sprites\paint.ps1 -List r176c
 sc_mn176_axe
 sc_ui176_arrows
 sc_fx176_air
+sc_fx176_kinds

@@ -13,15 +13,15 @@ var WDECO={
   steps:function(col){ return function(ctx,px,py){ for(var i=0;i<4;i++){ ctx.fillStyle=shade(col,-0.08*i); ctx.fillRect(px,py+i*8,LT,7); ctx.fillStyle='rgba(255,255,255,.15)'; ctx.fillRect(px,py+i*8,LT,1);} }; }
 };
 var WPART={
-  motes:function(col,f){ return {col:col,freq:f||140,scale:{start:0.35,end:0},alpha:{start:0.8,end:0},vx:{min:-5,max:5},vy:{min:-9,max:-2},life:{min:3000,max:6500}}; },
-  fireflies:function(area){ return {tints:['#eaff80','#b8ff80','#fff4a0'],freq:110,scale:{start:0.5,end:0.1},alpha:{start:1,end:0},vx:{min:-12,max:12},vy:{min:-10,max:10},life:{min:2500,max:5000},area:area}; },
-  petals:function(cols){ return {tex:'leaf',tints:cols||['#ffc6de','#ff9cc8','#fff0f6'],freq:260,vx:{min:12,max:30},vy:{min:6,max:16},scale:{start:0.8,end:0.5},alpha:{start:0.9,end:0},life:{min:6000,max:9000},blend:false,rotate:{min:0,max:360},depth:6500}; },
-  ash:function(){ return {tints:['#c8c4c0','#a8a4a0','#e8e4e0'],freq:60,vx:{min:4,max:14},vy:{min:10,max:24},scale:{start:0.45,end:0.3},alpha:{start:0.8,end:0},life:{min:5000,max:9000},blend:false,depth:6500}; },
-  embers:function(f){ return {tints:['#ffb040','#ff6020','#ffd070'],freq:f||90,vx:{min:-8,max:8},vy:{min:-40,max:-12},scale:{start:0.45,end:0},alpha:{start:1,end:0},life:{min:1500,max:3200}}; },
-  mist:function(col){ return {col:col||'#dfe8f0',freq:420,scale:{start:4,end:7},alpha:{start:0.10,end:0},vx:{min:4,max:12},vy:{min:-2,max:2},life:{min:8000,max:12000},blend:false,depth:6400}; },
-  snow:function(){ return {col:'#ffffff',freq:50,vx:{min:-6,max:10},vy:{min:14,max:30},scale:{start:0.4,end:0.3},alpha:{start:0.9,end:0.2},life:{min:5000,max:8000},blend:false,depth:6500}; },
-  wind:function(){ return {col:'#f4f8ff',freq:90,vx:{min:90,max:150},vy:{min:-6,max:6},scale:{start:0.25,end:0.1},alpha:{start:0.55,end:0},life:{min:1500,max:2500},blend:false,depth:6500}; },
-  dust:function(col){ return {col:col||'#e0c8a0',freq:200,vx:{min:4,max:16},vy:{min:-3,max:3},scale:{start:0.3,end:0},alpha:{start:0.5,end:0},life:{min:4000,max:7000},blend:false}; }
+  motes:function(col,f){ return {kind:'mote',col:col,freq:f||140,scale:{start:0.35,end:0},alpha:{start:0.8,end:0},vx:{min:-5,max:5},vy:{min:-9,max:-2},life:{min:3000,max:6500}}; },
+  fireflies:function(area){ return {kind:'firefly',tints:['#eaff80','#b8ff80','#fff4a0'],freq:110,scale:{start:0.5,end:0.1},alpha:{start:1,end:0},vx:{min:-12,max:12},vy:{min:-10,max:10},life:{min:2500,max:5000},area:area}; },
+  petals:function(cols){ return {kind:'petal',tex:'leaf',tints:cols||['#ffc6de','#ff9cc8','#fff0f6'],freq:260,vx:{min:12,max:30},vy:{min:6,max:16},scale:{start:0.8,end:0.5},alpha:{start:0.9,end:0},life:{min:6000,max:9000},blend:false,rotate:{min:0,max:360},depth:6500}; },
+  ash:function(){ return {kind:'ash',tints:['#c8c4c0','#a8a4a0','#e8e4e0'],freq:60,vx:{min:4,max:14},vy:{min:10,max:24},scale:{start:0.45,end:0.3},alpha:{start:0.8,end:0},life:{min:5000,max:9000},blend:false,depth:6500}; },
+  embers:function(f){ return {kind:'ember',tints:['#ffb040','#ff6020','#ffd070'],freq:f||90,vx:{min:-8,max:8},vy:{min:-40,max:-12},scale:{start:0.45,end:0},alpha:{start:1,end:0},life:{min:1500,max:3200}}; },
+  mist:function(col){ return {kind:'mist',col:col||'#dfe8f0',freq:420,scale:{start:4,end:7},alpha:{start:0.10,end:0},vx:{min:4,max:12},vy:{min:-2,max:2},life:{min:8000,max:12000},blend:false,depth:6400}; },
+  snow:function(){ return {kind:'snow',col:'#ffffff',freq:50,vx:{min:-6,max:10},vy:{min:14,max:30},scale:{start:0.4,end:0.3},alpha:{start:0.9,end:0.2},life:{min:5000,max:8000},blend:false,depth:6500}; },
+  wind:function(){ return {kind:'wind',col:'#f4f8ff',freq:90,vx:{min:90,max:150},vy:{min:-6,max:6},scale:{start:0.25,end:0.1},alpha:{start:0.55,end:0},life:{min:1500,max:2500},blend:false,depth:6500}; },
+  dust:function(col){ return {kind:'dust',col:col||'#e0c8a0',freq:200,vx:{min:4,max:16},vy:{min:-3,max:3},scale:{start:0.3,end:0},alpha:{start:0.5,end:0},life:{min:4000,max:7000},blend:false}; }
 };
 // A few larger shared set pieces
 WPROP.windmill=function(c,ctx,x,y,w,h,o){ var m=c.m;

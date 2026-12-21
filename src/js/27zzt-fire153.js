@@ -67,7 +67,7 @@ var ZFIRE153={ opt:'C',      /* round 154: Kris ✓ C (the drawn fire, reshaped)
   tickC:function(L,t){ L.forEach(function(e){ if(!e.o.scene)return; if(e.k!=='f'){ e.o.setAlpha(e.a*(0.8+0.14*Math.sin(t*1.7+e.ph)+0.06*Math.sin(t*5.3+e.ph))); return; }
       var n=0.5+0.25*Math.sin(t*e.sp+e.ph)+0.15*Math.sin(t*e.sp*2.1+e.ph*1.7)+0.1*Math.sin(t*7.7+e.ph); e.o.scaleY=e.sy*(0.86+0.24*n); e.o.scaleX=e.sx*(0.94+0.08*Math.sin(t*e.sp*1.3+e.ph)); e.o.rotation=0.035*Math.sin(t*e.sp*0.7+e.ph); e.o.setAlpha(0.7+0.25*n); }); },
   embers:function(sc){ var W=ZFEAST.W, H=ZFEAST.H, sx=W/1536, sy=H/1024, C=ZFIRE153.COALS;
-    var em=sc.add.particles(0,0,'dot',{x:{min:C[0]*sx,max:(C[0]+C[2])*sx},y:{min:C[1]*sy,max:(C[1]+C[3])*sy},lifespan:{min:900,max:1900},speedY:{min:-28,max:-12},speedX:{min:-4,max:4},scale:{start:0.28,end:0},alpha:{start:0.85,end:0},tint:[0xffd060,0xff9030],frequency:90,blendMode:'ADD'}).setDepth(-9.7);
+    var em=sc.add.particles(0,0,typeof ZPZ!=='undefined'?ZPZ.tex(sc,{kind:'ember'}):'dot',{x:{min:C[0]*sx,max:(C[0]+C[2])*sx},y:{min:C[1]*sy,max:(C[1]+C[3])*sy},lifespan:{min:900,max:1900},speedY:{min:-28,max:-12},speedX:{min:-4,max:4},scale:{start:0.28,end:0},alpha:{start:0.85,end:0},tint:[0xffd060,0xff9030],frequency:90,blendMode:'ADD'}).setDepth(-9.7);
     em._keep=1; return em; },
   // set the chosen option up in the lit hall (after the painted loops and the coals are in)
   apply:function(sc){ var self=ZFIRE153, o=self.opt; if(sc._f153o===o&&sc._f153f===sc._f147)return; sc._f153o=o; sc._f153f=sc._f147;

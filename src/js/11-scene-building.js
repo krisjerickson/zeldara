@@ -42,7 +42,7 @@ class BuildingScene extends Phaser.Scene{
       if(L.pulse)self.tweens.add({targets:im,alpha:L.a*(1-L.pulse),duration:(L.period||1800)+i*37,yoyo:true,repeat:-1,ease:'Sine.inOut'});
       if(L.flicker)self.tweens.add({targets:im,alpha:L.a*(1-L.flicker),scale:(L.r/64)*0.94,duration:120+i*23,yoyo:true,repeat:-1}); });
     m.particles.forEach(function(p){ var a=p.area||{x:LT,y:2*LT,w:(m.w-2)*LT,h:(m.h-3)*LT};
-      self.add.particles(0,0,'dot',{ x:{min:a.x,max:a.x+a.w}, y:{min:a.y,max:a.y+a.h}, lifespan:p.life||{min:2500,max:5000}, speedX:p.vx||{min:-6,max:6}, speedY:p.vy||{min:-10,max:-3},
+      self.add.particles(0,0,typeof ZPZ!=='undefined'?ZPZ.tex(self,p):'dot',{ x:{min:a.x,max:a.x+a.w}, y:{min:a.y,max:a.y+a.h}, lifespan:p.life||{min:2500,max:5000}, speedX:p.vx||{min:-6,max:6}, speedY:p.vy||{min:-10,max:-3},
         scale:p.scale||{start:0.4,end:0}, alpha:p.alpha||{start:0.8,end:0}, tint:p.tints?p.tints.map(hexNum):hexNum(p.col||'#ffffff'), frequency:p.freq||150, blendMode:'ADD' }).setDepth(9100); });
     if(m.dark){ this.add.rectangle(0,0,m.w*LT,m.h*LT,0x000000,m.dark).setOrigin(0,0).setDepth(8900); }
     // soft vignette so the room reads as lit from inside

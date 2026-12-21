@@ -139,10 +139,10 @@ Object.assign(WorldScene.prototype,{
     if(o.zfx){ var Z=o.zfx, mk=function(list,tex,cfg,depth){ try{ var e=self.add.particles(0,0,tex,Object.assign({emitZone:{type:'random',source:{getRandomPoint:function(p){ var c=list[(Math.random()*list.length)|0]; p.x=c[0]+(Math.random()-0.5)*6; p.y=c[1]+(Math.random()-0.5)*6; return p; }}}},cfg)); e.setDepth(depth); e._zfx=1; objs.push(e); }catch(err){ WP_ERR['edge fx: '+err.message]=(WP_ERR['edge fx: '+err.message]||0)+1; } };
       var soft=function(a){ return {onEmit:function(){ return 0; },onUpdate:function(p,k,t){ return a*Math.sin(t*Math.PI); }}; };
       if(Z.rings)mk(Z.rings,'zring',{lifespan:1700,scale:{start:0.15,end:1.15},alpha:{start:0.75,end:0},frequency:260,quantity:1},-8.4);
-      if(Z.spray)mk(Z.spray,'dot',{lifespan:700,speedX:{min:-15,max:15},speedY:{min:-60,max:-25},gravityY:90,scale:{start:0.55,end:0.1},alpha:{start:0.9,end:0},frequency:70,quantity:2},-8.3);
-      if(Z.fog)mk(Z.fog,'glow',{lifespan:6000,speedX:{min:4,max:12},speedY:{min:-2,max:2},scale:{start:1.6,end:2.8},alpha:soft(0.13),tint:0xe8eeec,frequency:1100},-8.2);
-      if(Z.mist)mk(Z.mist,'glow',{lifespan:4500,speedX:{min:3,max:9},speedY:{min:-1,max:1},scale:{start:0.8,end:1.5},alpha:soft(0.14),tint:0xf2f4f6,frequency:900},-8.2);
-      if(Z.glitter)mk(Z.glitter,'dot',{lifespan:450,scale:{start:0.38,end:0},alpha:{start:1,end:0},frequency:90,blendMode:'ADD'},-8.1);
+      if(Z.spray)mk(Z.spray,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'droplet'}):'dot',{lifespan:700,speedX:{min:-15,max:15},speedY:{min:-60,max:-25},gravityY:90,scale:{start:0.55,end:0.1},alpha:{start:0.9,end:0},frequency:70,quantity:2},-8.3);
+      if(Z.fog)mk(Z.fog,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'fog',tex:'glow'}):'glow',{lifespan:6000,speedX:{min:4,max:12},speedY:{min:-2,max:2},scale:{start:1.6,end:2.8},alpha:soft(0.13),tint:0xe8eeec,frequency:1100},-8.2);
+      if(Z.mist)mk(Z.mist,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'fog',tex:'glow'}):'glow',{lifespan:4500,speedX:{min:3,max:9},speedY:{min:-1,max:1},scale:{start:0.8,end:1.5},alpha:soft(0.14),tint:0xf2f4f6,frequency:900},-8.2);
+      if(Z.glitter)mk(Z.glitter,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'sparkle'}):'dot',{lifespan:450,scale:{start:0.38,end:0},alpha:{start:1,end:0},frequency:90,blendMode:'ADD'},-8.1);
       // round 42: painted creatures (wave 42 sheets) where they are in; else the code-drawn particles of round 41
       var PT=function(f){ return typeof ZWE!=='undefined'?ZWE.critTex(self,f):[]; }, CK=typeof ZWE!=='undefined'?(ZWE.LOOK.crit||1):1;
       // round 43: a creature with painted frames plays them (wave 43); without, its single picture or the drawn dot. f: also scales by how many creatures (LOOK.crit)
@@ -155,8 +155,8 @@ Object.assign(WorldScene.prototype,{
       var CS={      // round 43: crabs, gulls, crows, dragonflies, fish, frogs and butterflies are actors now (10n ZCRIT); fireflies stay a glow
         fireflies:[{lifespan:{min:2500,max:4000},speed:{min:4,max:12},scale:0.5,alpha:soft(1),frequency:500,blendMode:'ADD'},-2.9,['dot',{tint:0xfff080,scale:0.6}]]};
       Object.keys(CS).forEach(function(f){ if(Z[f])each(Z[f],PT(f),CS[f][0],CS[f][1],CS[f][2],f); });
-      if(Z.steam)mk(Z.steam,'glow',{lifespan:{min:2200,max:3200},speedX:{min:-3,max:7},speedY:{min:-30,max:-16},scale:{start:0.3,end:1.15},alpha:soft(0.3),tint:0xf2f2ee,frequency:650},WR_DEPTH(y0+WCH*LT));      // round 43: steam from the vents
-      if(Z.embers)mk(Z.embers,'dot',{lifespan:1600,speedX:{min:-8,max:8},speedY:{min:-45,max:-20},scale:{start:0.45,end:0},alpha:{start:1,end:0},tint:[0xffd070,0xff8a30,0xffe8a0],frequency:220,blendMode:'ADD'},-3); }
+      if(Z.steam)mk(Z.steam,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'steam',tex:'glow'}):'glow',{lifespan:{min:2200,max:3200},speedX:{min:-3,max:7},speedY:{min:-30,max:-16},scale:{start:0.3,end:1.15},alpha:soft(0.3),tint:0xf2f2ee,frequency:650},WR_DEPTH(y0+WCH*LT));      // round 43: steam from the vents
+      if(Z.embers)mk(Z.embers,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'ember'}):'dot',{lifespan:1600,speedX:{min:-8,max:8},speedY:{min:-45,max:-20},scale:{start:0.45,end:0},alpha:{start:1,end:0},tint:[0xffd070,0xff8a30,0xffe8a0],frequency:220,blendMode:'ADD'},-3); }
     var crit=this._zcMount?this._zcMount(o,objs):null;      // round 43: the animals (10n)
     if(o.cracks){ var ck=this.add.image(x0,y0,addTex(tag+'_ck',o.cracks)).setOrigin(0,0).setDisplaySize(WCH*LT,WCH*LT).setBlendMode(Phaser.BlendModes.ADD).setDepth(-8.7).setAlpha(0.15); objs.push(ck);      // round 41: the cracks in the crust pulse
       this.tweens.add({targets:ck,alpha:0.85,duration:1300,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
@@ -169,7 +169,7 @@ Object.assign(WorldScene.prototype,{
     var cfg={ x:{min:0,max:a.w}, y:{min:0,max:a.h}, lifespan:p.life||{min:3000,max:6000}, speedX:p.vx||{min:-6,max:6}, speedY:p.vy||{min:-10,max:-3},
       scale:p.scale||{start:0.5,end:0}, alpha:p.alpha||{start:0.8,end:0}, tint:p.tints?p.tints.map(hexNum):hexNum(p.col||'#ffffff'),
       frequency:p.freq||120, quantity:p.qty||1, blendMode:p.blend===false?'NORMAL':'ADD', rotate:p.rotate||0, gravityY:p.gravity||0 };
-    var e=this.add.particles(a.x,a.y,p.tex||'dot',cfg); e.setDepth(p.depth!==undefined&&p.depth>=6000?WR_DEPTH(a.y+a.h)+0.6:WR_DEPTH(a.y+a.h)); return e;
+    var e=this.add.particles(a.x,a.y,typeof ZPZ!=='undefined'?ZPZ.tex(this,p):(p.tex||'dot'),cfg);      /* round 176c: the painted piece for its kind, once painted (ZPZ) */ e.setDepth(p.depth!==undefined&&p.depth>=6000?WR_DEPTH(a.y+a.h)+0.6:WR_DEPTH(a.y+a.h)); return e;
   },
   // round 46: hide / show a parked chunk (each object keeps the visibility it had)
   _wrShow(ch,on){ ch._off=!on; ch.objs.forEach(function(o){ if(!o||!o.scene)return; if(!on){ o._wrPv=o._zv!==undefined?o._zv:o.visible; o._zv=undefined; o.setVisible(false); } else { o.setVisible(o._wrPv!==false); o._wrPv=undefined; } }); },
