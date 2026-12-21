@@ -1235,3 +1235,61 @@ _add('tRig', {'k': 'posed177', 'h': 'The real test: the painted parts posed by t
   'p': 'Left: the Gemini frame. Right: the 12 painted parts of the side view (round 175h) laid on that frame\'s bones — the lean, the legs and the arms follow the frame.',
   'p2': '**What it shows:** the bones carry the pose (the run, the lunge, the dive, the fall), but the parts do not look like the frame — no cape, the sword and shield always in hand, the arms joined stiffly — and making them match would mean repainting the parts to the Gemini look. **My suggestion:** for the heroes the Gemini clips are the way (both twins, all 126 moves, already in); set the rig aside, and keep it only for small extras later (a held item swapped, a hit flinch) if ever needed.',
   'ask': 'Set the rig aside (my suggestion), or keep going with it?', 'ph': 'e.g. set it aside'}, 0)
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 177e (the night of Dec 21): Challenge A built, the story glow on, the first fjord mine (Greyhollow) playable, the mine paintings in,
+# the cut-scene panels asked, the title's embers and leaves painted.
+S177E = '2026-12-21T16:00:00Z'
+UPDATED = 'Dec 21 · round 177e (overnight)'
+for _s in _tab('tDiff')['sec']:
+    if _s['k'] == 'prop': _s['st'] = 'built'
+_add('tDiff', {'k': 'built177', 'h': 'Built: difficulty only at the doors (overnight, Dec 21)', 'st': 'you', 'since': S177E, 'up': 'Dec 21',
+  'imgs': [['d177_door', 'A forge\'s door: how hard, this time? ("last time here" marks what you chose there before)']],
+  'head': ['#', 'Change', 'Now'],
+  'rows': [['1', 'New Game', 'No difficulty cards; the note says each site, forge and trial asks at its door'], ['2', 'Old saves on Shieldbearer / Ragnarök', 'The world plays at Wayfarer; their level is offered as "last time" at every door, so nothing turns easier unasked'],
+           ['3', 'The ❓ panel', 'No difficulty switch'], ['4', 'The site screen', '"(your game\'s)" became "(last time here)"; Wayfarer the first time'],
+           ['5', 'The forges, Muspelheim, the castle isles, Asgard\'s citadel, the trials', 'Each asks at its door (the choice holds for that visit only); "Not now" puts you back where you were'],
+           ['6', 'World rewards', 'The +15 % / +30 % end in the open world (the world is Wayfarer); sites still pay by your pick'],
+           ['7', 'Ragnarök-only rules', 'Only inside a place where you chose Ragnarök'], ['8', 'Words', 'The New Game note; Oswin\'s and the lessons\' difficulty lines no longer fire'],
+           ['9', 'The save slot', 'Level and gold only'], ['10', 'Tests', 'tests/test_round177e.py, 9 of 9; the site screen\'s and the phone suites still pass']],
+  'ask': 'Play a forge or a site: does choosing at the door feel right?', 'ph': 'e.g. yes; show the choice on the site sign too'}, 0)
+for _s in _tab('tGlow')['sec']:
+    if _s['k'] == 'looks': _s['st'] = 'built'
+_add('tGlow', {'k': 'built177', 'h': 'Built: look A in the game, with the people\'s halo (overnight, Dec 21)', 'st': 'you', 'since': S177E, 'up': 'Dec 21',
+  'imgs': [['g177_lib', 'The library glowing while your twin waits there (look A: the soft gold halo and wash, breathing)']],
+  'rows': [['The guild', 'until Oswin\'s first words (and Oswin\'s halo and "?")'], ['The armory', 'while the sword errand points there'], ['The jeweler', 'while the gem does'], ['The tavern', 'while Nell\'s cup does'], ['The library', 'while your twin waits there'],
+           ['Still to wire', 'the Hall of Deeds, the Relic Hall, the Glimmerhall, Mira\'s workshop, the Town Hall, the Smeltery — they are drawn on their own, so each needs its own hook (next round)']],
+  'head': ['Glows', 'When'], 'p': 'On for everyone now (?sglow=B or C still shows the other looks; ?sglow=0 turns it off).',
+  'ask': 'Too strong, too faint, or right?', 'ph': 'e.g. a little fainter on the library'}, 0)
+_add('tMine', {'k': 'built177', 'h': 'Playable tonight: Greyhollow and the Gilded Adit, start to tray (overnight, Dec 21)', 'st': 'you', 'since': S177E, 'up': 'Dec 21',
+  'imgs': [['m177_fjord', 'Greyhollow Fjord: the jetty, the shore, the huts and the cold forge on Thornwood\'s old landing'], ['m177_mouth', 'The mine side: the switchback, the mine\'s mouth, the lift and the ore heap'],
+           ['m177_lift', 'T3 · the ore lift: stones in the counterweight until the beam lies level'], ['m177_adit', 'The Gilded Adit: cave walls, rails, carts, lamps, timbering'],
+           ['m177_smelt', 'Back home: the Smeltery by the river, working again'], ['m177_bellows', 'T8 · the bellows: keep the heat in the gold band (after the charcoal clamp)'], ['r177_in', 'In: all 54 mine paintings (r177)']],
+  'rows': [['T1', 'Mira\'s first tray from beach silver cracked; Hallvard\'s chart names Greyhollow (Coral sells no Sea-silver now — "the last of the old stock")', 'built'],
+           ['T2', 'The harbor\'s longboat for Thornwood Isle lands at Greyhollow Fjord — the island ground for now, dressed with the painted landing', 'built — a true fjord ground (cliffs, the narrow water) is next'],
+           ['T3', 'The ore lift (counterweight) before the mine', 'built'], ['T4', 'The Adit: the old castle\'s two floors as a cave, with the mine\'s pieces; the warden as before', 'built — cart switches and fire-setting puzzles next'],
+           ['T5', 'Ulla Stonehand painted in her chain beside the winch; beat the warden, "heave!" — she teaches Sprint', 'built'], ['T6', 'Fire and strike on the beat, three loads → silver ore', 'built'],
+           ['T7', 'Home with Ulla (she speaks at the village)', 'built'], ['T8', 'The Smeltery: the clamp, then the bellows → an ingot of Sea-silver', 'built'],
+           ['T9', 'The first tray: Ulla and Mira together', 'built'], ['T10', 'Once per mine', 'built'],
+           ['Cut-scenes', 'the 18 panels asked (r178 — ▶ Run); played once painted', 'asked'], ['Mistfall, Ironwall, Ashmouth', 'the same chain with their own puzzles', 'next rounds']],
+  'head': ['Step', 'What you can play', 'State'],
+  'p': 'Tested start to finish in the game (tests/test_round177m.py, 9 of 9). Try it: clear any island castle so Mira\'s workshop opens, talk to Mira, then sail from Gildenmark\'s second harbor.',
+  'ask': 'How does the first mine play? What to change before the other three?', 'ph': 'e.g. the lift is too easy; Ulla should be bigger'}, 0)
+_add('tMine', {'k': 'cut178', 'h': 'The cut-scene panels asked (r178 — ▶ Run)', 'st': 'run', 'since': S177E, 'up': 'Dec 21',
+  'rows': [['The mountain wakes', '4: the hand on the rune lintel, the lamps lighting down the gallery, the water wheel, the mountain humming at dusk'], ['The first smelt', '5: the clamp, the bellows, the pour, the town at the door, the ingot'],
+           ['The four masters', '6: the meeting, the wardens coming up the fjords, the hidden veins, the chains, the seal handed to you, four lights'], ['Before the walls', '3: the busy fjords, the trade, the four mountains']],
+  'head': ['Cut-scene', 'Panels'], 'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r178', 'p': 'Each with Ulla, Ivar, Torvald and Sigrun as painted in r177 (sent as references).'}, 0)
+for _s in _tab('tMine')['sec']:
+    if _s['k'] == 'paint177': _s['st'] = 'built'; _s['p2'] = '**In (Dec 21):** all 54, taken in — used in the game tonight (Greyhollow).'
+_add('tTitle', {'k': 'embers177', 'h': 'The volcano\'s embers and the Tree\'s falling leaves, painted (overnight, Dec 21)', 'st': 'you', 'since': S177E, 'up': 'Dec 21',
+  'imgs': [['t177_title', 'The title now: the embers and the leaves drawn from the painted pieces, tinted as before']],
+  'p': 'The last canvas dots on the title: the embers the volcano throws up (yellow cooling to red) and the teal leaves falling from the World Tree are now the painted ember and leaf of r176c, same count, same paths, same timing.',
+  'ask': 'Better, or back to the dots?', 'ph': 'e.g. better; the leaves a bit bigger'}, 0)
+for _s in _tab('tRun')['sec']:
+    if _s['k'] == 'pend177':
+        _s['rows'] = [['Meteor and Time-slow with the staff (both twins, 4 clips)', 'stopped on Google\'s daily limit (200 videos a day) on Dec 21 — free again after midnight Pacific', 'run it (below)'],
+                      ['The mine cut-scene panels (r178, 18)', 'asked tonight', 'run it (below)'], ['The mine paintings (r177)', 'in ✓ — all 54 (Mine tab)', 'done'],
+                      ['The guardians (G, 45 clips) and mage masters (M, 80)', 'when you want them — they share the 200-a-day limit', 'one wave a day'], ['The opening in Flow (by hand)', 'shots 3–10 not made', 'your call']]
+        _s['h'] = 'Your commands now (Dec 21, morning)'; _s['up'] = 'Dec 21'
+        _s['p'] = 'Two to run this morning; the waves after, one a day (Google allows 200 video requests a day on your tier). Costs (estimates, not financial advice): the four staff clips about $1.10; the 18 panels about $1.'
+        _s['code'] = 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\anim\\anim_run.ps1 -Wave H -Only meteor_s,timeslow_s\n.\\tools\\sprites\\paint.ps1 -List r178\n# later, one a day:\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M'

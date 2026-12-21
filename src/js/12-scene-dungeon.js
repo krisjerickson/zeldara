@@ -1604,7 +1604,7 @@ class DungeonScene extends Phaser.Scene{
     if(near){
       var txt='[Tab] ';
       var tw=this.siteType==='tower';
-      if(near.type==='stairs_up')txt+=this._trialRun?'Give up the trial':this.floor===0?(tw?'Leave the Tower':'Leave the Dungeon'):(tw?'Go Down to Floor '+this.floor:'Climb Up to Floor '+this.floor);
+      if(near.type==='stairs_up')txt+=this._trialRun?'Give up the trial':this.floor===0?(this._site&&this._site.mine?'Leave the mine':tw?'Leave the Tower':'Leave the Dungeon'):(tw?'Go Down to Floor '+this.floor:'Climb Up to Floor '+this.floor);
       else if(near.type==='stairs_down')txt+=(tw?'Climb Up':'Descend')+' to Floor '+(this.floor+2)+'/'+this.maxFloors;
       else if(near.type==='chest')txt+='Open Chest';
       else if(near.type==='boss_chest')txt+=near.locked?(this._isBonus?'Vault sealed — defeat the elite':'Sealed — defeat the guardian'):(this._isBonus?'💎 Open the treasure vault':'★ Claim reward & exit');
