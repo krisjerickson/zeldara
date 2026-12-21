@@ -1,0 +1,19 @@
+# Round 178 — the 18 panels of the Bergmaster cut-scenes (the mountain wakes, the first smelt, the four masters, before the walls). Run: .\tools\sprites\paint.ps1 -List r178
+sc_mc178_wake_1
+sc_mc178_wake_2
+sc_mc178_wake_3
+sc_mc178_wake_4
+sc_mc178_smelt_1
+sc_mc178_smelt_2
+sc_mc178_smelt_3
+sc_mc178_smelt_4
+sc_mc178_smelt_5
+sc_mc178_four_1
+sc_mc178_four_2
+sc_mc178_four_3
+sc_mc178_four_4
+sc_mc178_four_5
+sc_mc178_four_6
+sc_mc178_before_1
+sc_mc178_before_2
+sc_mc178_before_3
