@@ -1030,3 +1030,21 @@ for _s in _tab('tTown')['sec']:
     if _s['k'] == 'status176c':
         for r in _s['rows']:
             if r[1].startswith('g175 (stage 5)'): r[2] = 'built'; r[3] = 'The two side swordsmen are gone; the axeman is painted (Dec 21) and stands beside the monument once the bloom slate is funded.'
+
+# ── round 176c (d): the paintings in; the Gemini credits ran out ──
+_PEND2 = [['Paintings r176c (4 sheets)', 'in ✓ — all taken in: the axeman, the two quest arrows, the leaves / petal / flake / seed, and the ten drifting kinds. They show in the game now (no code change needed).', 'done'],
+ ['Paintings hn176', 'in ✓ (Numbers tab)', 'done'],
+ ['The animated heroes, wave H', 'still 45 of 126. The log says why: Google stopped every request — first "temporarily rate-limited … monthly spending cap" (Dec 20), then since Dec 21 "Your prepayment credits are depleted"', 'add credit in AI Studio (aistudio.google.com → your project → billing), then run it again'],
+ ['Clips of the three repainted panels', 'not made — the same empty credits', 'after the credit: run it'],
+ ['The title\'s fish', 'not made — the command was cut off after -Only (the list of five has to be on the same line); it would also stop on the credits now', 'after the credit: run the one-line command below'],
+ ['The opening by the Gemini API', 'in ✓ (made before the credits ran out; Cuts tab)', 'look in Cuts'],
+ ['The opening in Flow (by hand)', 'shots 3–10 not made', 'your call: make them in Flow, or drop the Flow side']]
+_add('tRun', {'k': 'pend176d', 'h': 'Checked (Dec 21): what came in, what is still out — and why', 'st': 'run', 'since': S176C, 'up': 'Dec 21',
+  'head': ['Request', 'State', 'Next'], 'rows': _PEND2, 'imgs': [['r176c_air', 'In: the leaves, petal, flake and seed; the ten drifting kinds; the two quest arrows']],
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n# after adding credit to the Gemini project in AI Studio:\n.\\tools\\anim\\anim_run.ps1 -Wave H\n.\\tools\\video\\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes\n.\\tools\\title\\title_gemini.ps1 -Only title_fish_hop,title_fish_arc,title_fish_twist,title_fish_skip,title_fish_flop',
+  'p2': 'Costs (estimates, not financial advice): the 81 hero clips left about $23, the three panel clips about $1, the five fish about $1.40.'}, 0)
+for _s in _tab('tRun')['sec']:
+    if _s['k'] == 'pend176c': _s['st'] = 'built'
+for _s in _tab('tFix')['sec']:
+    if _s['k'] == 'airall176': _s['imgs'] = [['r176c_air', 'In (Dec 21): the painted pieces — in the game now']]; _s['st'] = 'you'; _s['ask'] = 'They are in the game now (?pz=0 shows the old dots). Any kind that looks wrong?'
+    if _s['k'] == 'air176': _s['st'] = 'built'
