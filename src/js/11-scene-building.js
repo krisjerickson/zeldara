@@ -22,7 +22,7 @@ class BuildingScene extends Phaser.Scene{
     });
     this.input.keyboard.on('keydown-TAB',function(e){e.preventDefault();});
     this.interactPrompt=domText(this,INT_W*TILE/2,INT_H*TILE/2,'',
-      {fontSize:'8px',color:'#ffff88',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI',align:'center'}).setOrigin(.5).setDepth(9500);
+      {fontSize:'9px',color:'#ffff88',stroke:'#000',strokeThickness:2,fontFamily:'Segoe UI',align:'center'}).setOrigin(.5).setDepth(9500);
     domText(this,INT_W*TILE/2,TILE*0.18,(m.theme&&m.theme.name)||type,      /* round 140 (Kris: text overlapping in the home): the room's name sits at the top of the room, clear of the action bar */
       {fontSize:'9px',color:'#ffeecc',fontFamily:'Segoe UI',fontStyle:'bold',stroke:'#000',strokeThickness:3}).setOrigin(.5,0).setDepth(9600);
     document.getElementById('hud').style.display='';
@@ -48,7 +48,7 @@ class BuildingScene extends Phaser.Scene{
     // soft vignette so the room reads as lit from inside
     var vc=mkCanvas(m.w*LT,m.h*LT), vx=vc.getContext('2d'), vg=vx.createRadialGradient(m.w*LT/2,m.h*LT/2,m.h*LT*0.35,m.w*LT/2,m.h*LT/2,m.w*LT*0.62); vg.addColorStop(0,'rgba(0,0,0,0)'); vg.addColorStop(1,'rgba(0,0,0,.45)'); vx.fillStyle=vg; vx.fillRect(0,0,vc.width,vc.height);
     this.add.image(0,0,addTex('vig_'+tag,vc)).setOrigin(0,0).setDepth(9200);
-    domText(this,INT_W*TILE/2,(INT_H-1)*TILE+4,'▼ Exit',{fontSize:'7px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5,0).setDepth(9300);
+    domText(this,INT_W*TILE/2,(INT_H-1)*TILE+4,'▼ Exit',{fontSize:'9px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5,0).setDepth(9300);
   }
   _spawnPlayer(){
     var sp=this._imap.spawn, sx=sp.x,sy=sp.y;
@@ -69,7 +69,7 @@ class BuildingScene extends Phaser.Scene{
     var name=N.rest?'Your bed':'NPC', chR=N.id&&CHAR_BY_ID[N.id];
     if(type==='quest_board')name='Quest Board';
     if(chR){ var cont=this.add.container(nx,ny).setDepth(ny+14); cont.add(this.add.ellipse(0,14,20,6,0x000000,.3)); this._npcSpr=CHX.sprite(this,N.id,0,16,1.25); cont.add(this._npcSpr); name=chR.name; }
-    domText(this,nx,ny-(chR?34:6),name,{fontSize:'8px',color:'#ffeecc',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400);
+    domText(this,nx,ny-(chR?34:6),name,{fontSize:'9px',color:'#ffeecc',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400);
   }
   update(_,ms){
     var dt=ms/1000;

@@ -24,7 +24,7 @@ var ZINT146B={ on:true, STALLS:[[1,2],[3,2],[9,2],[11,2],[1,4],[11,4]],
       if(t==='stables'&&m&&m.stalls146){ ZINT146B.owned().forEach(function(id,i){ var s=m.stalls146[i], R=CHAR_BY_ID['mt_'+id]; if(!s||!R)return; var key=CHX.tex(self,R), x=(s[0]+1)*LT, y=(s[1]+1)*LT-3;
           var im=self.add.image(x,y,key,'0').setOrigin(0.5,1).setDepth(y+0.5); im.setScale(Math.min(CHX.MOUNT_SC*0.62,(LT*1.7)/Math.max(1,im.height)));
           self.tweens.add({targets:im,scaleY:im.scaleY*1.015,duration:1600+i*130,yoyo:true,repeat:-1,ease:'Sine.inOut'});
-          var lb=domText(self,x,y-im.displayHeight-4,_mountName(id),{fontSize:'7px',color:'#ffe8b0',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400); }); }
+          var lb=domText(self,x,y-im.displayHeight-4,_mountName(id),{fontSize:'9px',color:'#ffe8b0',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400); }); }
       if(t==='house_hall'){ try{ [].forEach.call(document.querySelectorAll('.dtx'),function(el){ if(/▼ Exit/.test(el.textContent))el.textContent=''; }); }catch(e){} }
     }catch(e){ console.warn('int146b',e); } return r; };
   if(typeof ZHOME2!=='undefined'){ var ob=ZHOME2.objects; ZHOME2.objects=function(sc){ var L=ob.apply(this,arguments); try{ if(ZINT146B.on&&sc.building.type==='house_hall'&&sc._imap&&sc._imap.hallDoor){ var d=sc._imap.hallDoor; L.unshift({x:d.x+LT*0.5,y:d.y+LT*0.4,label:'[Tab] Back to the bedroom',act:function(){ ZHOME2.go(sc,'house'); }}); } }catch(e){} return L; };

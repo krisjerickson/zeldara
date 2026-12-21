@@ -70,7 +70,7 @@ var ZCLICK={ on:true, ZOOM:0.82,      /* round 86b (Kris: "50% was way too zoome
     '.zt-mini{position:absolute;right:calc(max(14px,env(safe-area-inset-right)) + 222px);bottom:max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px;pointer-events:none}'+
     '.zt-mini .zt-sm{position:static;width:38px;height:38px;font-size:17px;pointer-events:auto}'+
     '@media (max-height:430px){.zt-mini{transform:scale(.82);transform-origin:right bottom;right:calc(max(14px,env(safe-area-inset-right)) + 186px)}}'+
-    'body.ztouch-on #zone-banner{top:58px}body.ztouch-on #zone-banner .zb-name{font-size:14px}body.ztouch-on #zone-banner .zb-reg{font-size:8px;letter-spacing:1px}'+
+    'body.ztouch-on #zone-banner{top:58px}body.ztouch-on #zone-banner .zb-name{font-size:14px}body.ztouch-on #zone-banner .zb-reg{font-size:9px;letter-spacing:1px}'+
     'body.ztouch-on #region-panel{left:auto;right:6px;top:4px;transform:scale(.6);transform-origin:top right}body.ztouch-on #minimap-hud{top:40px;bottom:auto;right:6px;transform:scale(.48);transform-origin:top right}body.ztouch-on #stats-panel{transform:scale(.78);transform-origin:top left}'+
     'body.zclick-hover #phaser-root canvas{cursor:pointer}'+
     // round 86b (Kris: "the inventory and other tabs doesn't scale … check … that the screen is balanced for visibility in the inventory and other
