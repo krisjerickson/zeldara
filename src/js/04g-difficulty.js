@@ -63,7 +63,7 @@ var ZDiff={
     ZDiff.render(); return true; },
   // the four buttons (new game screen and the ❓ panel)
   html:function(sel){ return '<div class="zdiff-row">'+ZDIFF.map(function(D,i){ return '<button type="button" class="zdiff-b'+(i===sel?' on':'')+'" data-d="'+i+'"><span>'+D.icon+'</span><b>'+D.name+'</b><small>'+D.tag+'</small></button>'; }).join('')+'</div><div class="zdiff-t">'+ZDIFF[sel].text+'</div>'; },
-  render:function(){ var el=document.getElementById('zdiff-box'); if(!el)return; var ps=ZDiff.ps(); if(!ps){ el.innerHTML=''; return; }
+  render:function(){ var el=document.getElementById('zdiff-box'); if(!el)return; if(typeof ZD177!=='undefined'&&ZD177.on){ el.innerHTML=''; return; }      /* round 177e: no game-wide difficulty (Challenge A) */ var ps=ZDiff.ps(); if(!ps){ el.innerHTML=''; return; }
     el.innerHTML='<div class="zdiff-h">Difficulty</div>'+ZDiff.html(ZDiff.lv(ps)); el.querySelectorAll('.zdiff-b').forEach(function(b){ b.onclick=function(){ ZDiff.set(+b.dataset.d); }; }); }
 };
 (function(){ if(typeof document==='undefined')return; var st=document.createElement('style');

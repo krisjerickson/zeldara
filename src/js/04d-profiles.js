@@ -67,7 +67,7 @@ var ZProfilesUI={
   isOpen:function(){ return !!(ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex'); },
   esc:function(s){ return String(s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); },
   ago:function(t){ if(!t)return ''; var m=Math.round((Date.now()-t)/60000); return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'; },
-  slotLine:function(I){ if(!I)return '<span class="zp-empty">Empty</span>'; if(I.broken)return '<span class="zp-empty">Unreadable save</span>'; return '<b>Level '+I.level+'</b> · '+(typeof ZDIFF!=='undefined'&&ZDIFF[I.diff]&&I.diff!==1?ZDIFF[I.diff].name+' · ':'')+I.gold+' gold'+(I.saved?' · saved '+ZProfilesUI.ago(I.saved):''); },
+  slotLine:function(I){ if(!I)return '<span class="zp-empty">Empty</span>'; if(I.broken)return '<span class="zp-empty">Unreadable save</span>'; return '<b>Level '+I.level+'</b> · '+I.gold+' gold'+(I.saved?' · saved '+ZProfilesUI.ago(I.saved):''); },
   // NEW GAME: your name, then a slot
   newGame:function(start,err,val){ ZProfilesUI.open('<h2>New player</h2><p>What\'s your name, adventurer?</p>'+
       '<input id="zp-name" maxlength="16" autofocus placeholder="Your name" value="'+ZProfilesUI.esc(val||'')+'">'+(err?'<p class="zp-err">'+ZProfilesUI.esc(err)+'</p>':'')+
@@ -80,9 +80,9 @@ var ZProfilesUI={
   // NEW GAME, last step (round 18): choose your hero — boy or girl. The girl is a recoloured stand-in until her sprites are painted.
   pickHero:function(p,go,back){ ZProfilesUI.open('<h2>Choose your hero</h2><p>'+ZProfilesUI.esc(p.name)+', who will you play — Zola or Zoldor?</p><div class="zp-heroes">'+
       [['f','Zola','Found in the storm-basket on Mirror Lake. The old runes wake for her.'],['m','Zoldor','Found beside her on the same dawn tide. The old stones answer his hand.']].map(function(h){ return '<button class="zp-hero" data-h="'+h[0]+'"><canvas width="100" height="168"></canvas><b>'+h[1]+'</b><small>'+h[2]+'</small></button>'; }).join('')+
-      '</div><p class="zp-note">The twin you don\'t choose stays home to study the old sagas. You can\'t change this later in this save.</p><div id="zp-diff"></div><p class="zp-note">Choose your hero and how hard the journey is, then <b>Begin Quest</b>. You can change the difficulty later (❓ panel).</p><div class="zp-row"><button class="zp-btn" id="zp-hback">Back</button><button class="zp-btn zp-go" id="zp-begin" disabled>Begin Quest</button></div>');
+      '</div><p class="zp-note">The twin you don\'t choose stays home to study the old sagas. You can\'t change this later in this save.</p><p class="zp-note">Choose your hero, then <b>Begin Quest</b>. Each adventure site, forge and trial lets you choose how hard it is at its door.</p><div class="zp-row"><button class="zp-btn" id="zp-hback">Back</button><button class="zp-btn zp-go" id="zp-begin" disabled>Begin Quest</button></div>');
     var E=ZProfilesUI.el, sel=null, bq=document.getElementById('zp-begin'), begin=function(){ if(sel)go(sel); },
-      upd=function(){ if(!bq)return; bq.disabled=!sel; var D=typeof ZDIFF!=='undefined'&&ZDIFF[ZSave.pendingDiff==null?1:ZSave.pendingDiff]; bq.textContent=sel?'Begin Quest — '+(sel==='f'?'Zola':'Zoldor')+(D?' · '+D.name:''):'Begin Quest'; };
+      upd=function(){ if(!bq)return; bq.disabled=!sel; var D=typeof ZDIFF!=='undefined'&&ZDIFF[ZSave.pendingDiff==null?1:ZSave.pendingDiff]; bq.textContent=sel?'Begin Quest — '+(sel==='f'?'Zola':'Zoldor'):'Begin Quest'; };      /* round 177e: no difficulty at New Game (Challenge A) */
     if(bq)bq.onclick=begin;
     E.querySelectorAll('.zp-hero').forEach(function(b){ var cv=b.querySelector('canvas'), c=cv.getContext('2d'), img=new Image(); c.imageSmoothingEnabled=false;
       img.onload=function(){ var src=b.dataset.h==='f'&&typeof _heroRecolour==='function'?_heroRecolour(img):img; c.clearRect(0,0,100,168); c.imageSmoothingEnabled=true; var sc=Math.min(100/src.width,160/src.height); c.drawImage(src,(100-src.width*sc)/2,164-src.height*sc,src.width*sc,src.height*sc); };
@@ -95,7 +95,7 @@ var ZProfilesUI={
       b.onclick=function(){ sel=b.dataset.h; E.querySelectorAll('.zp-hero').forEach(function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',String(x===b)); }); upd(); };
       b.ondblclick=function(){ sel=b.dataset.h; upd(); begin(); }; });
     // difficulty (04g): Wayfarer unless another is picked
-    if(typeof ZDiff!=='undefined'){ ZSave.pendingDiff=1; var dbox=document.getElementById('zp-diff'), drw=function(){ dbox.innerHTML=ZDiff.html(ZSave.pendingDiff); dbox.querySelectorAll('.zdiff-b').forEach(function(b){ b.onclick=function(){ ZSave.pendingDiff=+b.dataset.d; drw(); upd(); }; }); }; drw(); upd(); }
+    ZSave.pendingDiff=1; if(false){ var dbox=document.getElementById('zp-diff'), drw=function(){ dbox.innerHTML=ZDiff.html(ZSave.pendingDiff); dbox.querySelectorAll('.zdiff-b').forEach(function(b){ b.onclick=function(){ ZSave.pendingDiff=+b.dataset.d; drw(); upd(); }; }); }; drw(); upd(); }
     document.getElementById('zp-hback').onclick=back; },
   // RETURNING PLAYER: pick your name
   returning:function(start){ var L=ZSave.players(); if(!L.length)return ZProfilesUI.newGame(start);
