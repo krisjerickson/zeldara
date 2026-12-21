@@ -11,7 +11,7 @@ Code: `src/js/27zzzzQ-echogear.js` (switches `ZEG.on`, `ZEG.gear`, `ZEG.sandbox`
 - **The gear card.** Every way into an echo (an alcove, the rune well's list, a friend's challenge code) shows: 1 Previous gear, 2 Current gear, 3 Other setup. Keys 1, 2, 3 and Esc work. The alcove no longer puts the crypt away before the card; the room goes when the echo starts.
 - **Other setup.** The pack opens with a "⚔ Ready!" bar on top. Closing the pack without Ready puts the gear back and the echo waits.
 - **The sandbox.** Before any gear changes, the playerState is copied into `ps._echoSnap`. When the echo ends (win, fall, or any other way out of the arena, watched every 0.6 s), every key goes back and keys the echo made are dropped. Kept: `medals`, `medalNames`, `echoBest`, `bossGear`, `gday`. So food, potions, ammo and gear come back; gold, XP, levels, Valour and loot fade.
-- **The rune's gold bonus** (20 / 40 / 80 for a better rune) fades too, and the result card says so. `ZEG.RUNE_GOLD=true` keeps it.
+- **The rune's gold bonus** (20 / 40 / 80 for a better rune) is kept: Kris, Dec 21, "Keep the bonus". It is the one gain that survives the sandbox. `ZEG.RUNE_GOLD=false` would let it fade too.
 - **A save made mid-echo** (tab closed in the arena) is put back on its next load (`_migrateSave` wrapper), with a one-line notice.
 - **The Saga Retold** carries `bossGear` with the runes.
 

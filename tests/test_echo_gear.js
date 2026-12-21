@@ -40,7 +40,9 @@ assert.equal(ps.valour,undefined); assert.equal(ps.equip.lHand,'iron_sword'); as
 assert.equal(ps.medals.s2_dungeon,3); assert.equal(ps.echoBest.s2_dungeon,61); assert.equal(ps.gday,3.9); assert.equal(ps._lastFoe,'x');
 assert.ok(ps.exploredGrid instanceof Uint8Array); assert.equal(ps._stowedMount,'horse'); assert.equal(ctx.ZEV.last.level,9); assert.equal(ws.saved,1);
 // rune gold kept only when switched on
-ZEG.snap(ps,'s2_dungeon'); ps.gold+=80; ZEG.runeGold=80; ZEG.RUNE_GOLD=true; ZEG.end('leave'); assert.equal(ps.gold,580);
+assert.equal(ZEG.RUNE_GOLD,true);  // Kris, Dec 21: keep the rune's gold bonus
+ZEG.snap(ps,'s2_dungeon'); ps.gold+=80; ZEG.runeGold=80; ZEG.end('leave'); assert.equal(ps.gold,580);
+ZEG.RUNE_GOLD=false; ZEG.snap(ps,'s2_dungeon'); ps.gold+=40; ZEG.runeGold=40; ZEG.end('leave'); assert.equal(ps.gold,580); ZEG.RUNE_GOLD=true;
 // echo win sets a missing record
 delete ps.bossGear.s1_tower; run({site:'s1_tower',name:'Old Grum',echo:true}); assert.equal(ps.bossGear.s1_tower.src,'echo');
 assert.ok(/Rune Axe/.test(ZEG.sum(ps.bossGear.s2_dungeon.eq)));

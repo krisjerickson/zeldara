@@ -15,12 +15,12 @@
 // ║      mid-echo carries it). When the echo ends — a win, a fall, or any other way out of its arena — every key is put back as it was,
 // ║      and keys the echo made are dropped, except what the echo is for: its rune (medals, medalNames), best time (echoBest), the
 // ║      gear records (bossGear) and the time of day (gday). So food, potions, ammo and gear come back; gold, XP, levels, Valour and
-// ║      loot won there fade. The rune's gold bonus fades too (ZEG.RUNE_GOLD=true keeps it), and the result card says so.
+// ║      loot won there fade. A better rune still pays its gold bonus (Kris, Dec 21: "Keep the bonus"; ZEG.RUNE_GOLD=false lets it fade too).
 // ║      A save made mid-echo (the tab closed in the arena) is put back the same way the next time it loads (_migrateSave).
 // ║  4 · The Saga Retold carries ps.bossGear with the runes and bossSites it belongs to.
 // ║ Switches: ZEG.on (all), ZEG.gear (the card), ZEG.sandbox (the restore), ZEG.RUNE_GOLD.
 // ═══════════════════════════════════════════════════════════════════════
-var ZEG={ on:true, gear:true, sandbox:true, RUNE_GOLD:false, phase:null, k:null, t0:0, live:0, runeGold:0, log:[],
+var ZEG={ on:true, gear:true, sandbox:true, RUNE_GOLD:true, phase:null, k:null, t0:0, live:0, runeGold:0, log:[],
   SLOTS:['lHand','rHand','mWeapon','body','shield','head','feet','pants','gauntlets','neck','back','spell','special','ring1','ring2','ring3','ring4','ring5','ring6','ring7','ring8','ring9','ring10'],
   SHOW:['lHand','rHand','mWeapon','body','shield','head','gauntlets','pants','feet','back','neck','spell'],
   KEEP:{medals:1,medalNames:1,echoBest:1,bossGear:1,gday:1,saveVersion:1,_savedAt:1,px:1,py:1,_echoSnap:1},       // what the echo may change for good
@@ -115,7 +115,7 @@ setTimeout(function(){ if(typeof ZECHO==='undefined')return;
   var dn0=ZECHO.done; ZECHO.done=function(d){ var ps=ZEG.ps(), g0=ps&&ps.gold||0, r=dn0.apply(this,arguments);
     try{ if(ps&&ps._echoSnap){ ZEG.runeGold=Math.max(0,(ps.gold||0)-g0); var T=document.querySelector('.zhearth .zh-box table'); if(T){
         if(!ZEG.RUNE_GOLD)[].forEach.call(T.querySelectorAll('tr'),function(tr){ if(/🪙/.test(tr.textContent))tr.remove(); });
-        var tr=document.createElement('tr'); tr.innerHTML='<td>🔔</td><td>Your pack is as it was: what you used comes back, and what you won fades'+(ZEG.runeGold&&!ZEG.RUNE_GOLD?' (the rune\'s gold too)':'')+'.</td>'; T.appendChild(tr); } } }catch(e){}
+        var tr=document.createElement('tr'); tr.innerHTML='<td>🔔</td><td>Your pack is as it was: what you used comes back, and what you won fades'+(ZEG.runeGold?(ZEG.RUNE_GOLD?', but the rune\'s gold is yours':' (the rune\'s gold too)'):'')+'.</td>'; T.appendChild(tr); } } }catch(e){}
     return r; };
 },800);
 setInterval(ZEG.tick,600);
