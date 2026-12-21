@@ -1,6 +1,6 @@
 """Round 163 — the bigger Gildenmark sites (sizes, building shapes, the drawbridge winches), the harbour's ships by stage and the harbour sites'
 docks, the title's clips (wider and taller cells, the bird's loop), Watchman Corr's lantern.
-    python3 tests/test_round163.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round163.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

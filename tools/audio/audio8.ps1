@@ -1,4 +1,4 @@
-# Zeldara audio round 131: THE THIRD REMAKE - new takes for the 42 effects you sent back (+ Remake up to 5, and the water familiar remade), worded from your feedback in
+# Zola audio round 131: THE THIRD REMAKE - new takes for the 42 effects you sent back (+ Remake up to 5, and the water familiar remade), worded from your feedback in
 # sprites\requests\sfx_remake.json (and in the Lab: Sound effects). Saved as audio\incoming\<id>.z1.mp3 ... .z5.mp3.
 # A take already in audio\incoming is skipped, so it is safe to run again (it only sends what is missing).
 # Run from PowerShell:

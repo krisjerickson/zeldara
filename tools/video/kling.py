@@ -55,7 +55,7 @@ def gist(desc):
     S = re.split(r',| — | so ', d); d = S[0] + (', ' + S[1] if len(S) > 1 and len(S[0].split()) < 7 else ''); w = d.rstrip('.,;').split(); return ' '.join(w[:16]).rstrip('.,;')
 
 def prompt(sc, beats, who, part, nparts, sec=None):
-    k = 'f' if who == 'zeldara' else 'm'; n = len(beats); SECS = sec or shot(n); nm = {'f': 'Zeldara', 'm': 'Zeldor'}[k]; ot = {'f': 'Zeldor', 'm': 'Zeldara'}[k]
+    k = 'f' if who == 'zeldara' else 'm'; n = len(beats); SECS = sec or shot(n); nm = {'f': 'Zola', 'm': 'Zoldor'}[k]; ot = {'f': 'Zoldor', 'm': 'Zola'}[k]
     L = ['A dramatic, living cinematic montage made from these %d pictures, in this exact order: %s. Total %s seconds, 16:9.' % (n, ', '.join('@image%d' % (i + 1) for i in range(n)), fs(n * SECS)),
          'Each picture is one shot of about %s seconds. Every shot starts on its picture and comes alive with strong movement — characters move, act and react; '
          'lightning, fire, magic, water, wind and weather animate boldly; the camera moves with energy — then a quick cut to the next picture. '
@@ -86,7 +86,7 @@ SIGS = [('lightning', r'lightning|thunder'), ('rain or storm', r'\brain\b|storm'
 def _clean(d, nm, ot):
     d = re.sub(r'\(exactly as in [^)]*\)', '', d); d = re.sub(r'\s*\((?:no|NO|not|NOT)[^)]*\)', '', d)
     d = re.sub(r'\(([^()]*)\)', lambda m: '(' + m.group(1).replace(' — ', ', ') + ')', d)      # round 122: a dash inside brackets ("…grip — NOT a metal blade)") is not a split point
-    d = d.replace('Zeldor', '\x00').replace('Zeldara', ot if nm == 'Zeldor' else 'Zeldara').replace('\x00', nm) if nm == 'Zeldor' else d
+    d = d.replace('Zoldor', '\x00').replace('Zola', ot if nm == 'Zoldor' else 'Zola').replace('\x00', nm) if nm == 'Zoldor' else d
     parts = re.split(r';|\s—\s|\.\s|,?\s+(?=(?:with\s+)?NO\b)', d); see, no = [], []
     for x in parts:
         x = re.sub(r'\s+with$', '', x.strip(' .,')).strip(' .,')
@@ -96,7 +96,7 @@ def _clean(d, nm, ot):
     s = '; '.join(see); w = s.split()
     return (' '.join(w[:60]) + ('…' if len(w) > 60 else '')), no
 def prompt(sc, beats, who, part, nparts, sec=None):
-    k = 'f' if who == 'zeldara' else 'm'; n = len(beats); SECS = sec or shot(n); nm = {'f': 'Zeldara', 'm': 'Zeldor'}[k]; ot = {'f': 'Zeldor', 'm': 'Zeldara'}[k]
+    k = 'f' if who == 'zeldara' else 'm'; n = len(beats); SECS = sec or shot(n); nm = {'f': 'Zola', 'm': 'Zoldor'}[k]; ot = {'f': 'Zoldor', 'm': 'Zola'}[k]
     acts = LOCK_ACTS[sc['id']]; sub = lambda t: t.replace('{H}', nm).replace('{O}', ot)
     rows = []
     for b in beats:

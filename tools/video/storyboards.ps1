@@ -1,4 +1,4 @@
-# Zeldara round 79: the story cut-scenes' pictures, ready for the video app. Run after round79.ps1 (or while it runs - safe to repeat).
+# Zola round 79: the story cut-scenes' pictures, ready for the video app. Run after round79.ps1 (or while it runs - safe to repeat).
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\video\storyboards.ps1
 # Makes sprites\storyboards\<cut-scene>\<zeldor|zeldara|all>\ with the frames in order (01.png, 02.png ... cropped to 16:9) and

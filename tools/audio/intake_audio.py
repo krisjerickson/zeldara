@@ -1,4 +1,4 @@
-"""Zeldara audio intake (round 72, doc 32 §3.4): audio/incoming → assets/audio (Ogg + MP3) + assets/audio/index.json.
+"""Zola audio intake (round 72, doc 32 §3.4): audio/incoming → assets/audio (Ogg + MP3) + assets/audio/index.json.
 
 Put the files in audio/incoming named by their cue id (Lab → Music & sound shows the ids):
   music from Suno: mu_village_day.wav (or .mp3)      ambience and effects from tools/audio/sfx.mjs: am_meadow_day.mp3, sfx_chest.mp3, sfx_chest.b.mp3 …

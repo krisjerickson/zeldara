@@ -34,7 +34,7 @@ Kris's round-154 picks, his answers to the four questions at the start of the ro
 - **Builds:**
   - `build.mjs` now defaults to `--engine=4` (Phaser 4.2.1 from jsDelivr).
   - Any page still takes `?engine=3` for Phaser 3.60.
-  - The tests' harness defaults to `ZELDARA_ENGINE=4`.
+  - The tests' harness defaults to `QOZ_ENGINE=4`.
 
 **Fixes made for Phaser 4:**
 
@@ -87,7 +87,7 @@ Kris's round-154 picks, his answers to the four questions at the start of the ro
 ## The Godot comparison (`tools/godot155/`)
 
 - **Engine:** Godot 4.7.2, the official Linux build. Checksum matched the release's SHA512 (`9aa00f7a…`). It runs under Xvfb with the Compatibility renderer, the same one a Godot web build uses.
-- **The project:** `tools/godot155/zeldara_godot/`.
+- **The project:** `tools/godot155/zola_godot/`.
   - `project.godot`, `main.tscn`.
   - `scripts/` — `util.gd`, `main.gd`, `feast.gd`, `dungeon.gd`, `village.gd`, `title.gd`.
   - `shaders/` — water, aurora, flow.

@@ -16,7 +16,10 @@ export default function Home() {
   const [narrow, setNarrow] = useState(false);
 
   useEffect(() => {
-    try { const p = JSON.parse(localStorage.getItem('zeldara_profiles') || 'null'); setPlayers(p && p.players ? p.players.length : 0); } catch (e) { setPlayers(0); }
+    (function(){ function move(S){ if(!S)return; var ks=[], i, k; for(i=0;i<S.length;i++){ k=S.key(i); if(k&&/^zeldara[_-]/.test(k))ks.push(k); }
+      ks.forEach(function(k){ var n='qoz'+k.slice(7); try{ if(S.getItem(n)===null)S.setItem(n,S.getItem(k)); S.removeItem(k); }catch(e){} }); }      // a failed copy (storage full) keeps the old key
+      try{ move(window.localStorage); }catch(e){} try{ move(window.sessionStorage); }catch(e){} })();      // the old key names (see src/js/00-0-save-keys.js)
+    try { const p = JSON.parse(localStorage.getItem('qoz_profiles') || 'null'); setPlayers(p && p.players ? p.players.length : 0); } catch (e) { setPlayers(0); }
     if (typeof window !== 'undefined' && window.ZBrand) setBrand(true);
   }, []);
 
@@ -48,7 +51,7 @@ export default function Home() {
       {!brand && <div className="loading">ZOLA</div>}
       {rects.map((r) => (
         <a key={r.label} className="btn" href={LINKS[r.label]} style={{ left: r.x, top: r.y, width: r.w, height: r.h }}
-          onClick={() => { try { sessionStorage.setItem('zeldara_start', r.label === 'NEW PLAYER' ? 'new' : 'returning'); } catch (e) {} }}>
+          onClick={() => { try { sessionStorage.setItem('qoz_start', r.label === 'NEW PLAYER' ? 'new' : 'returning'); } catch (e) {} }}>
           <span className="sr">{r.label === 'NEW PLAYER' ? 'New player' : 'Returning player'}</span>
         </a>
       ))}

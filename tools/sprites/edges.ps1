@@ -1,4 +1,4 @@
-# Zeldara edge pieces (round 38): small painted pieces set along the line where two kinds of ground meet -
+# Zola edge pieces (round 38): small painted pieces set along the line where two kinds of ground meet -
 # grass tufts, reeds, pebbles, driftwood, rubble at cliff feet, snow drifts, lava crust. 2 sheets, 24 pieces.
 # They are only used if you pick "Layered + pieces" in the Lab's Terrain edges tab.
 # Run from PowerShell:

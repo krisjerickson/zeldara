@@ -135,8 +135,8 @@
 
   // ══ the archive ══
   ZS147._ar=null;
-  ZS147.archived=function(id){ if(ZS147._ar===null){ try{ ZS147._ar=JSON.parse(localStorage.getItem('zeldara_sites_archive')||'{}')||{}; }catch(e){ ZS147._ar={}; } } return !!(ZS147._ar.all||ZS147._ar[id]); };
-  ZS147.archive=function(id,on){ if(typeof id==='boolean'){ on=id; id='all'; } ZS147.archived('x'); if(on)ZS147._ar[id]=1; else delete ZS147._ar[id]; if(id==='all'&&!on)ZS147._ar={}; try{ localStorage.setItem('zeldara_sites_archive',JSON.stringify(ZS147._ar)); }catch(e){} ZS147.applyArchive(); return ZS147._ar; };
+  ZS147.archived=function(id){ if(ZS147._ar===null){ try{ ZS147._ar=JSON.parse(localStorage.getItem('qoz_sites_archive')||'{}')||{}; }catch(e){ ZS147._ar={}; } } return !!(ZS147._ar.all||ZS147._ar[id]); };
+  ZS147.archive=function(id,on){ if(typeof id==='boolean'){ on=id; id='all'; } ZS147.archived('x'); if(on)ZS147._ar[id]=1; else delete ZS147._ar[id]; if(id==='all'&&!on)ZS147._ar={}; try{ localStorage.setItem('qoz_sites_archive',JSON.stringify(ZS147._ar)); }catch(e){} ZS147.applyArchive(); return ZS147._ar; };
   // swap each layout to its archived or remade version, and drop the cached floors so the next visit builds the chosen one
   ZS147.applyArchive=function(){ Object.keys(ZS147.ARCH.NEW).forEach(function(id){ var old=ZS147.archived(id); ZSP.T[id]=old&&ZS147.ARCH.T[id]?ZS147.ARCH.T[id]:ZS147.ARCH.NEW[id]; if(old&&ZS147.ARCH.OLD[id])ZSP.OLD[id]=1; else if(!old)delete ZSP.OLD[id]; });
     if(ZSP._d)Object.keys(ZSP._d).forEach(function(k){ delete ZSP._d[k]; }); if(typeof SITE_LAB!=='undefined'&&SITE_LAB.thumbs)SITE_LAB.thumbs={}; };

@@ -1,4 +1,4 @@
-# 77 — The village in spring, the Zeldara shots, and the opening's second half (round 122)
+# 77 — The village in spring, the Zola shots, and the opening's second half (round 122)
 
 ## The village in spring
 Kris: "let's plan to paint a spring version for all buildings, and we can add in spring things like flowers".
@@ -14,19 +14,19 @@ Kris: "let's plan to paint a spring version for all buildings, and we can add in
 
 `.\tools\sprites\paint.ps1 -List r122_spring_village`
 
-## The Zeldara versions of the cut-scenes
-Kris: "do we need to request new images for the zeldara versions … or are those ready from my picks from zeldor?"
-- **The answer is partly.** Kris picked shots on the Zeldor series; the Zeldara versions were planned for "once the look is right".
+## The Zola versions of the cut-scenes
+Kris: "do we need to request new images for the zola versions … or are those ready from my picks from zoldor?"
+- **The answer is partly.** Kris picked shots on the Zoldor series; the Zola versions were planned for "once the look is right".
 - **Ready already:**
   - A kept shot with no hero in it (a wide of the place, an insert, a point-of-view shot) is the same picture for both twins. 27 of his kept shots are like this.
-  - The original story frames already have Zeldara versions.
+  - The original story frames already have Zola versions.
 - **To paint:** every kept shot with the hero in it, 95 pictures. These come from the five cut-scenes he has picked so far (the first spirit freed, Bram, Mira, Dunn, Vela) and a few single frames.
-- **How each one is made:** from three references — the kept Zeldor shot, Zeldara's story frame for that moment, and her model. The request asks for the same shot with the other hero, not a new camera.
-- **Tool:** `tools/sprites/zeldara_shots.py`, which writes `src/js/07zt9c-zeldara-shots.js` and the list. Run it again after more picks; it reads `sprites/requests/series_picks.json`, which now holds all 58 frames picked in the Lab.
+- **How each one is made:** from three references — the kept Zoldor shot, Zola's story frame for that moment, and her model. The request asks for the same shot with the other hero, not a new camera.
+- **Tool:** `tools/sprites/zola_shots.py`, which writes `src/js/07zt9c-zola-shots.js` and the list. Run it again after more picks; it reads `sprites/requests/series_picks.json`, which now holds all 58 frames picked in the Lab.
 
 `.\tools\sprites\paint.ps1 -List r122_zeldara_shots`
 
-Once they are in, each cut gets a Zeldara version (`series_cut.py`).
+Once they are in, each cut gets a Zola version (`series_cut.py`).
 
 ## The opening as one video
 - **Part 1** (frames 1–6, the World Tree to the basket) is the Kling video in the game today (`assets/video/sb_opening_p1.mp4`, slowed to 40 s).
@@ -43,11 +43,11 @@ Once they are in, each cut gets a Zeldara version (`series_cut.py`).
 
 Tests: `test_round122` (8).
 
-## Round 122b — Zeldara held; four looks for each finished cut-scene
+## Round 122b — Zola held; four looks for each finished cut-scene
 
-**Zeldara is held.** Kris: "i don't want to request the zeldara images until i've selected all the zeldor ones into the cut-scenes, otherwise we'll request too many".
-- `tools/sprites/zeldara_shots.py` asks for nothing until every cut-scene with both twins has a pick in every frame. So far 5 of 25 are done.
-- Until then, `07zt9c-zeldara-shots.js` has an empty list and the `r122_zeldara_shots` list is gone (moved to `_to_delete` on the PC).
+**Zola is held.** Kris: "i don't want to request the zola images until i've selected all the zoldor ones into the cut-scenes, otherwise we'll request too many".
+- `tools/sprites/zola_shots.py` asks for nothing until every cut-scene with both twins has a pick in every frame. So far 5 of 25 are done.
+- Until then, `07zt9c-zola-shots.js` has an empty list and the `r122_zeldara_shots` list is gone (moved to `_to_delete` on the PC).
 - Run the tool again once the picks are done. It then asks only for the kept hero shots: about 95 pictures today, more with the other cut-scenes.
 
 **Cut-scene looks (new Lab tab).** Kris: "my picks for the images get turned into 4 different cinematic versions of the cut-scene for me to select from, with different timings and effects … different looks and moods … for the completed ones so far".

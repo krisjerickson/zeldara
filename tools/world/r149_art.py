@@ -21,7 +21,7 @@ SITES = [
  ('silverwood', 'Silverwood Palace', 'grown from living silver birch, its two doors bark-panelled with carved moths, a little moth-lantern hook on top', 'a pale silver birch stump-stone with a carved moth rune', 'shade'),
  ('sunken_courtyard', 'the Sunken Courtyard', 'a toppled marble court niche turned cupboard by goblins, rough plank doors lashed on with rope, a broken mosaic edge', 'a cracked marble column drum with a dancer rune, roots over it', 'rubble'),
  ('elven_library', 'the Leafbound Library', 'a tall carved bookcase-cabinet of honey-coloured wood, its doors made of living leaves pressed like pages, vines over the crown', 'a reading-stone shaped like an open stone book, one rune on its page', 'spark'),
- ('hyrule_keep', 'the Pale Keep', 'a pale limestone wall-press with an iron-bound oak door pair, a little arrow-slit in the side, grass in the cracks', 'a small pale limestone milestone with a gatehouse rune', 'spikes'),
+ ('pale_keep', 'the Pale Keep', 'a pale limestone wall-press with an iron-bound oak door pair, a little arrow-slit in the side, grass in the cracks', 'a small pale limestone milestone with a gatehouse rune', 'spikes'),
  ('mushroom_forest', 'the Toadstool Deep', 'a hollow giant toadstool stalk with two curved cap-doors, teal gills inside, faint pink glow', 'a squat mushroom-capped stone with a spiral rune', 'spores'),
  ('frost_cathedral', 'Rimehall', 'an ice-blue reliquary cabinet of frosted pine with a little bell carved over its doors, icicles on its crown', 'a frost-rimed stone with a bell rune', 'icicles'),
  ('lake_ring', 'the Ringmere', 'a reed-thatched storehouse chest-cabinet on stilts, wet dark wood, a fishing net hung on its side', 'a moss-slick lake stone with a ripple rune', 'bog'),

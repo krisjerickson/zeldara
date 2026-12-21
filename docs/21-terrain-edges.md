@@ -91,7 +91,7 @@ cd C:\Claude\games\Zeldara-v4
 
 ## 8. Round 39 — moving ground
 
-*Oct 8. Kris: "terrain picks are in, but i still don't like how these look. An old zeldara version had moving backgrounds, with flowing lava and lapping water and waves, if this could be possible to recreate. Use my selections and this suggestion to come up with 5 more options per each terrain interface type."*
+*Oct 8. Kris: "terrain picks are in, but i still don't like how these look. An old zola version had moving backgrounds, with flowing lava and lapping water and waves, if this could be possible to recreate. Use my selections and this suggestion to come up with 5 more options per each terrain interface type."*
 
 ### His picks (round 38)
 
@@ -119,12 +119,12 @@ Design Lab → Terrain edges → the six "— moving" sections at the top. Reeds
 
 | Place | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Lake shore | Lapping shore | Shimmering ripples | Sky in the water | Rain rings | Old Zeldara shimmer |
-| Beach | Rolling waves | Lapping tide | Sunlit sea | Surf and spray | Old Zeldara shimmer |
-| Marsh | Bubbling bog | Rain on the marsh | Drifting fog | Fireflies at dusk | Old Zeldara shimmer |
-| Lava | Flowing crust | Molten river | Bubbling pool | Embers rising | Old Zeldara pulse |
-| Mountain edge | Cloud shadows | Falling stones | Mist at the foot | Wind in the grass | Old Zeldara sway |
-| Snow line | Falling snow | Blowing snow | Glittering snow | Mountain weather | Old Zeldara sway |
+| Lake shore | Lapping shore | Shimmering ripples | Sky in the water | Rain rings | Old Zola shimmer |
+| Beach | Rolling waves | Lapping tide | Sunlit sea | Surf and spray | Old Zola shimmer |
+| Marsh | Bubbling bog | Rain on the marsh | Drifting fog | Fireflies at dusk | Old Zola shimmer |
+| Lava | Flowing crust | Molten river | Bubbling pool | Embers rising | Old Zola pulse |
+| Mountain edge | Cloud shadows | Falling stones | Mist at the foot | Wind in the grass | Old Zola sway |
+| Snow line | Falling snow | Blowing snow | Glittering snow | Mountain weather | Old Zola sway |
 
 ### How it is drawn (`ZEdge.frame`)
 

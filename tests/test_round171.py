@@ -8,7 +8,7 @@ from harness import game
 res = []
 def check(n, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('  ' + str(info)[:700] if info != '' else ''), flush=True)
-WANT = {'silverwood':'B','sunken_courtyard':'A+','elven_library':'B','hyrule_keep':'B','mushroom_forest':'B','frost_cathedral':'C','lake_ring':'HM','moonglass':'B','crystal_grotto':'C','root_hollow':'C',
+WANT = {'silverwood':'B','sunken_courtyard':'A+','elven_library':'B','pale_keep':'B','mushroom_forest':'B','frost_cathedral':'C','lake_ring':'HM','moonglass':'B','crystal_grotto':'C','root_hollow':'C',
         'observatory':'A','bone_pit':'C','sky_cloister':'A','rivendell':'A','pillared_hall':'A','dawn_sanctum':'B','lava_archipelago':'A+','reflecting_hall':'C','boulder_field':'B','spiral_chasm':'C'}
 with game(new=False, painted=False, w=1000, h=700, save=json.dumps({"rescued":[1,2,3,4],"unlockedSections":[1,2,3,4],"gold":10})) as g:
     g.wait(6000)
@@ -25,14 +25,14 @@ with game(new=False, painted=False, w=1000, h=700, save=json.dumps({"rescued":[1
     nokey = [k for k, v in r.items() if not isinstance(v['floors'][0], str) and not v['floors'][0]['key'] and k in ('silverwood','sunken_courtyard')]
     trap = sum(1 for v in r.values() for f in v['floors'] if isinstance(f, dict) and (f['trap'] or f['chest'])); tot = sum(len(v['floors']) for v in r.values())
     check('the Gildenmark\'s site keys lie on their first floors; traps and their chests on %d of %d floors' % (trap, tot), not nokey and trap >= tot * 0.9, {'nokey': nokey})
-    check('the keep\'s gates are portcullises again (Pale Keep)', any(f['gates'] for f in r['hyrule_keep']['floors']), r['hyrule_keep'])
+    check('the keep\'s gates are portcullises again (Pale Keep)', any(f['gates'] for f in r['pale_keep']['floors']), r['pale_keep'])
     extra = {k: [f['hints'] for f in r[k]['floors']] for k in ('sunken_courtyard', 'lava_archipelago', 'lake_ring', 'bone_pit')}
     check('the additions are there: side caverns (Sunken Courtyard), lava islands (Molten Isles), the river (Ringmere), bone heaps (Bonedeep)', all(any(h for h in v) for v in extra.values()), extra)
     check('no page errors', not g.errs, g.errs[:3])
 with game(new=False, painted=True, save=json.dumps({"rescued":[1,2,3,4],"unlockedSections":[1,2,3,4],"gold":10})) as g:
     g.wait(7000)
     out = {}
-    for sid in ('s1_tower', 's2_dungeon', 's1_b_hyrule_keep'):
+    for sid in ('s1_tower', 's2_dungeon', 's1_b_pale_keep'):
         r = g.js("""(async()=>{ var w=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }; try{ var D0=game.scene.getScene('Dungeon'); if(D0&&D0.sys.settings.status>=5&&D0.sys.settings.status<=6)D0._exitToWorld(null); }catch(e){} await w(1500);
           var ws=game.scene.getScene('World'), S=ws.wd.sites.find(function(s){ return s.id==='%s'; }); ws._enterSite(S); for(var k=0;k<24;k++){ await w(500); var D=game.scene.getScene('Dungeon'); if(D&&D._site&&D.sys.settings.status>=5&&D.interactables&&D.interactables.length)break; }
           var D=game.scene.getScene('Dungeon'); return D?{floor:D.floor, n:D.interactables.length, pz:!!(D._pzO&&D._pzO.length), mons:(D.monsters||[]).length}:null; })()""" % sid)

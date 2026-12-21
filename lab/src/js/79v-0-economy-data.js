@@ -48,7 +48,7 @@ var LECO={
   ],
   // ── comparable games ──
   COMPS:[
-    {g:'The Legend of Zelda series',t:'Rupees are everywhere, and late in most games there is little left to buy. Fans call it the decay of the rupee: money stops meaning anything. A Link Between Worlds fixed it by making rupees buy the main items (rented, then bought), so they mattered the whole way through.',l:'Money needs a reason to exist late on, not only early on.',src:[4,5,6]},
+    {g:'Classic top-down adventure series',t:'Money is everywhere, and late in most games there is little left to buy, so it stops meaning anything. One later entry fixed it by making money rent and then buy the main items, so it mattered the whole way through.',l:'Money needs a reason to exist late on, not only early on.',src:[]},
     {g:'Diablo II and III',t:'Gold piles up and soon matters little. Items and crafting materials are the real currency. Diablo III added a hidden "pity timer" so long runs without a legendary item became more and more likely to end in one.',l:'Materials are the true currency; protect players from long dry runs.',src:[7,15]},
     {g:'Old School RuneScape',t:'"Dry protection" on some rewards: after many misses the next roll is guaranteed, so nobody is stuck far past the average.',l:'A guarantee after N misses keeps randomness exciting instead of cruel.',src:[8]},
     {g:'Stardew Valley',t:'Prices stay fixed and progress is bought: tools, buildings, a bigger house. Late sinks are large, optional and visible (buildings, the casino, the walnut room), so a full purse always has a use.',l:'Big optional sinks that change the world give late gold a purpose.',src:[13]},
@@ -64,16 +64,16 @@ var LECO={
     ['Bad-luck protection','Random drops of things a player needs (gems, rare forging items) should get likelier after each miss and be guaranteed by a known count, so no one is stuck far past the average.',[7,8,16]],
     ['Anticipation and the reveal','A reward is felt in three beats: the hint (a glow, a sound), the reveal (rarity colour, a count-up) and the record (it lands in a ledger, the Tome, the HUD). Each beat can be shown without making the number bigger.',[11,12,14]],
     ['No permanent either/or for collectors','A completionist must be able to own everything. A choice can decide what comes first, never what can never come.',[]],
-    ['Late gold needs a purpose','The last realm should end with sinks that are optional, large and visible in the world (the village, the festivals, a hall of trophies), so the 2,500 g from Surtharn means something.',[4,6,13]]
+    ['Late gold needs a purpose','The last realm should end with sinks that are optional, large and visible in the world (the village, the festivals, a hall of trophies), so the 2,500 g from Surtharn means something.',[13]]
   ],
   SRC:[
     ['Sinks & Faucets: Lessons on Designing Effective Virtual Game Economies (1kx)','https://medium.com/1kxnetwork/sinks-faucets-lessons-on-designing-effective-virtual-game-economies-c8daf6b88d05'],
     ['The F-words of MMOs: Faucets (Game Developer)','https://gamedeveloper.com/design/the-f-words-of-mmos-faucets'],
     ['How to design a game economy: sources, sinks, loops and balance','https://dev.to/hiroshi_takamura_c851fe71/how-to-design-a-game-economy-sources-sinks-loops-and-balance-j05'],
     ['What is game economy design? (Machinations)','https://machinations.io/articles/what-is-game-economy-design'],
-    ['Soapbox: how Zelda\'s bad economy made weapon degradation great again (Nintendo Life)','https://www.nintendolife.com/features/soapbox-how-zeldas-bad-economy-made-weapon-degradation-great-again'],
-    ['Decay of the Hyrulean economy (Zelda Wiki)','https://zeldawiki.wiki/wiki/Zelda_Wiki:Decay_of_the_Hyrulean_Economy'],
-    ['Aonuma: making rupees worthwhile in A Link Between Worlds (Zelda Universe)','https://zeldauniverse.net/2013/10/15/aonuma-making-collecting-rupees-worthwhile-in-a-link-between-worlds-was-challenging-and-where-the-idea-of-the-rental-system-came-from/'],
+    ['(source removed: it named another game series)',''],      // kept as a placeholder so the numbers of the sources after it stay the same
+    ['(source removed: it named another game series)',''],      // kept as a placeholder so the numbers of the sources after it stay the same
+    ['(source removed: it named another game series)',''],      // kept as a placeholder so the numbers of the sources after it stay the same
     ['Pity timer (Diablo Wiki)','https://diablowiki.net/Pity_timer'],
     ['Dry protection (Old School RuneScape Wiki)','https://oldschool.runescape.wiki/w/Dry_Protection'],
     ['How games build anticipation through escalating rewards (dotGG)','https://dotgg.gg/how-games-build-anticipation-through-escalating-rewards/'],

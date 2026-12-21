@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 79w2-lab-vidcompare.js — round 129: CUT-SCENE VIDEO, KLING vs GOOGLE FLOW (Kris: "what about using google flow videos compared to
-// ║ using the kling ones?" … "yes, let's setup to compare and contrast the 3"). Three shots of Bram's rescue (Zeldara, part 1), each from
+// ║ using the kling ones?" … "yes, let's setup to compare and contrast the 3"). Three shots of Bram's rescue (Zola, part 1), each from
 // ║ the same painted start frame and the same words: Kling (cut from the montage it already made), Flow · Omni Flash 1.2 and Flow · Veo 3.1
 // ║ Lite (Kris makes them in Flow: video_requests/compare_r129/HOW-TO.txt; tools/video/compare_intake.py brings them in).
 // ║ Picks: 'vidcmp-shot<n>' {regions:[best tool], notes}; 'vidcmp-shot<n>_<tool>' {verdict pick|cut}; 'vidcmp-way' {regions:[tool], notes}.
@@ -12,8 +12,8 @@ var VIDCMP={'shot1_kling.mp4':'/_blob/0e104945d43b1d89559db87fa911405e','shot2_k
   var esc=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); };
   var P=function(k){ return LabApp.picks[k]||{}; }, U=function(f){ return VIDCMP[f]||null; };
   var TOOLS=[['kling','Kling 3.0','made from the Bram montage (1080p source, shown at 720p)'],['flow_omni','Flow · Omni Flash 1.2','720p, 4 s, ≈ 12 credits'],['flow_lite','Flow · Veo 3.1 Lite','720p, 4 s, ≈ 10 credits']];
-  var SHOTS=[[1,'The cage','Bram rattles the bars, the ash-warden crumbles, Zeldara lifts the rune-key — action and a character close up'],
-             [2,'Free','The door swings open, Bram steps out laughing and claps Zeldara on the shoulder — two people touching, a held hammer'],
+  var SHOTS=[[1,'The cage','Bram rattles the bars, the ash-warden crumbles, Zola lifts the rune-key — action and a character close up'],
+             [2,'Free','The door swings open, Bram steps out laughing and claps Zola on the shoulder — two people touching, a held hammer'],
              [3,'The river wall','The river races, the two stand on the bank, mist drifts — mostly the painted world moving']];
   var FACTS=[['Longest clip','up to 15 s, several shots in one','Omni up to 10 s (15 s on paid plans) · Lite 4, 6 or 8 s'],
              ['Sharpness','up to 1080p','720p · free upscale to 1080p on paid plans · 4K on Ultra'],

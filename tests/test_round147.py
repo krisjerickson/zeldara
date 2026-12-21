@@ -56,7 +56,7 @@ with game(painted=False, w=900, h=600) as g:
     keyed = [s for s in G if s['design'] in ('silverwood', 'sunken_courtyard', 'mushroom_forest', 'frost_cathedral', 'root_hollow', 'dawn_sanctum')]
     check('the site key object is on the first floor of the sites that have one', all(any(o['t'] == 'sitekey' for o in s['floors'][0]['pz']['objs']) for s in keyed))
     check('the Sunken Courtyard has a block and a pressure plate', any(o['t'] == 'block' for s in G if s['design'] == 'sunken_courtyard' for f in s['floors'] for o in f['pz']['objs']))
-    check('the Pale Keep has a gate and its winch', any(o['t'] == 'gate' for s in G if s['design'] == 'hyrule_keep' for f in s['floors'] for o in f['pz']['objs']))
+    check('the Pale Keep has a gate and its winch', any(o['t'] == 'gate' for s in G if s['design'] == 'pale_keep' for f in s['floors'] for o in f['pz']['objs']))
     check('hidden chests at the end of trap runs', sum(1 for s in G for f in s['floors'] if f['pz']['chest']) >= 4)
     # ── the 32 other sites: their own layouts, the new format ──
     oth = g.js(r"""(()=>{ var out={}, q={}; (typeof MAGE_TOWERS!=='undefined'?MAGE_TOWERS:[]).forEach(function(M){ q['mage_'+M.key]=M.q; }); Object.keys(CASTLE_ISLANDS).forEach(function(k){ q['castle_'+k]=CASTLE_ISLANDS[k].sec; }); q.isle_1=1; q.isle_2=2; q.ember_cave=3; q.isle_3=3; q.isle_4=4;

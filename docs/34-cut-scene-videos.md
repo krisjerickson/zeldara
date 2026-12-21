@@ -50,7 +50,7 @@ and keep the better):
 The waves (07zvc `WAVES`):
 
 - **1 — pilot:** the Lodestar made, the chains fall away, Bram's bridge, the twins cast Godsbane, the World Tree under the lake.
-- **2:** the line of light, Mira's lift, Dunn's bridge, the twin's lesson (Zeldor and Zeldara versions), the orbs glimpse.
+- **2:** the line of light, Mira's lift, Dunn's bridge, the twin's lesson (Zoldor and Zola versions), the orbs glimpse.
 - **3:** the storm, the basket, the send-off, the three realms' disasters, the shards, the gods freed, the gods lead home, the feast, the children.
 
 Waves 1–2 need round 78's pictures first (`.\tools\sprites\round78.ps1`); wave 3 can go now.

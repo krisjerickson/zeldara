@@ -1,4 +1,4 @@
-# Zeldara round 57: Surtharn's six phases with one head, the spirit walls round two and the Lodestar round two (wave 60, three sheets),
+# Zola round 57: Surtharn's six phases with one head, the spirit walls round two and the Lodestar round two (wave 60, three sheets),
 # and the four forge-masters painted - Brokk, Hissa, Krag and Sinda, a form for every phase (wave 7.6, the boss sprite sheets).
 # (Kris: "we need to keep the head very similar throughout", "need more working and mining spirits", "You choose, then paint").
 # Run from PowerShell:

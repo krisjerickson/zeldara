@@ -27,7 +27,7 @@ site/public/brand.js
 site/next-env.d.ts
 # round 18: second test engine, artifact build of the game, sprite tool output
 tests/.phaser4/
-/zeldara.artifact.html
+/zola.artifact.html
 sprites/out/
 # generated sprite sheets stay on this PC (about 1 MB each); previews and atlases are committed
 sprites/incoming/*.png

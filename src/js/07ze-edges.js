@@ -167,7 +167,7 @@ var ZEdge={ TW:16, TH:9, cache:{},
       c.restore(); }
 };
 
-// ═══ Round 39 — moving ground. Kris (Oct 8): "i still don't like how these look. An old zeldara version had moving
+// ═══ Round 39 — moving ground. Kris (Oct 8): "i still don't like how these look. An old zola version had moving
 // ═══ backgrounds, with flowing lava and lapping water and waves … Use my selections and this suggestion to come up
 // ═══ with 5 more options per each terrain interface type."
 // His picks: lake and beach — the clean ink line WITH the pieces ("use the clean line, but add in the images"), the
@@ -333,7 +333,7 @@ ZEdge.MORE={
     {id:'n1',kind:'blend',name:'Pixel dither',  blend:'dither',  desc:'No line at all: the grass, the bank and the shallows break into each other in a fine checker of pixels, the classic pixel-art way of blending.'},
     {id:'n2',kind:'blend',name:'Soft gradient', blend:'soft',    desc:'A long smooth fade: the water lightens over a wide band towards the shore and the bank darkens gently, with no hard edge anywhere.'},
     {id:'n3',kind:'blend',name:'Damp bank',     blend:'wet',     desc:'The clean line, plus a wide band of darker, wet ground around the water with a bright wet rim right at the edge.'},
-    {id:'n4',kind:'blend',name:'Echo lines',    blend:'outline2',desc:'The clean line with a second, fainter line inside the water and one on the bank — the ripple-outline look of the old 16-bit Zelda games.'},
+    {id:'n4',kind:'blend',name:'Echo lines',    blend:'outline2',desc:'The clean line with a second, fainter line inside the water and one on the bank — the ripple-outline look of old 16-bit adventure games.'},
     {id:'n5',kind:'move', name:'Sunlit caustics',fx:['caustics'],desc:'A net of moving light plays across the lake floor, as if the sun shone through the ripples.'},
     {id:'n6',kind:'move', name:'Dragonflies',   fx:['dragonflies'],desc:'Dragonflies dart and hover along the shore, wings flickering.'},
     {id:'n7',kind:'move', name:'Jumping fish',  fx:['fish'],    desc:'Now and then a fish leaps out of the lake and drops back with a splash and a ring.'},

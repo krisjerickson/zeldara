@@ -1,4 +1,4 @@
-# Zeldara round 77 (the round 72 health check): THE LODESTAR'S ICON - the one item in the game that had no painted icon (wave 83, sc_ic_lodestar).
+# Zola round 77 (the round 72 health check): THE LODESTAR'S ICON - the one item in the game that had no painted icon (wave 83, sc_ic_lodestar).
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

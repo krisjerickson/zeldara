@@ -5,13 +5,13 @@
 //    rest of the game uses. the symbols are also weird, and we might need to use a painted image instead of the emoji symbols"; and on the
 //    table: "have the text be lower case, almost always but OK to sometimes have the first letter be upper case".
 //    · Where: ZHN.POS 'above' — over the character's name (a monster's name line; over the hero's head), never on the figure; 'below' —
-//      under the feet, sinking a little. ?hnpos=above|below (kept per browser as zeldara_hnpos).
+//      under the feet, sinking a little. ?hnpos=above|below (kept per browser as qoz_hnpos).
 //    · How it goes: rises (or sinks) 22 px easing out; over its last half it floats on, spreads a little, softens (blur) and thins away.
 //    · The words in lower case ("weak", "chain ×2", "block"); only the two big moments keep a capital: "Perfect block", "Finisher".
 //    · Italic, 30 % smaller, in the game's label face (the world labels' and dialogue headers').
 //    · Marks: the 25 painted marks (hn176) and the element / status marks only — no emoji or drawn symbols; none where none is painted.
 (function () { if (typeof ZHN === 'undefined') return;
-  ZHN.POS = (function () { try { var q = /[?&]hnpos=(above|below)/.exec(location.search); if (q) { localStorage.setItem('zeldara_hnpos', q[1]); return q[1]; } return localStorage.getItem('zeldara_hnpos') || 'above'; } catch (e) { return 'above'; } })();
+  ZHN.POS = (function () { try { var q = /[?&]hnpos=(above|below)/.exec(location.search); if (q) { localStorage.setItem('qoz_hnpos', q[1]); return q[1]; } return localStorage.getItem('qoz_hnpos') || 'above'; } catch (e) { return 'above'; } })();
   ZHN.SIZE = 0.7; ZHN.FONT = 'var(--zf-label,"Eagle Lake","Marcellus SC",Georgia,serif)';
   ZHN.CAP = { 'PERFECT BLOCK': 'Perfect block', 'FINISHER': 'Finisher' };
   /* where over (or under) a character: the top of its name line / head, or its feet */

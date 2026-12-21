@@ -26,7 +26,7 @@ def crop169(src):
 
 def montage_text(sc, who, beats):
     k = 'f' if who == 'zeldara' else 'm'; n = len(beats)
-    L = ['CUT-SCENE  %s  (%s%s)' % (sc['name'], sc['id'], '' if who == 'all' else ', you play ' + who.capitalize()),
+    L = ['CUT-SCENE  %s  (%s%s)' % (sc['name'], sc['id'], '' if who == 'all' else ', you play ' + {'zeldor': 'Zoldor', 'zeldara': 'Zola'}.get(who, who)),
          'PLAYS  ' + sc['plays'], '', 'STORY', sc['story'], '',
          'VIDEO (paste this as the prompt, with the %d pictures attached in order)' % n,
          'One continuous montage of %d mini scenes, 16:9, about %d seconds in all. Each attached picture, in order, is the first frame of its own mini scene of about %d seconds; '

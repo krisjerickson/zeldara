@@ -1,6 +1,6 @@
 # 28 — The Spirit Saga (draft for review)
 
-*Oct 13 (round 51). Kris asked to rewrite the whole Zeldara narrative around freeing trapped spirits from the underworld. His 20 points are quoted in doc 08 (Round 51). This doc is the working plan: the story spine, every step of progression, the names, the remakes of the forges and Muspelheim, the new bosses, the art to order, and the build order. **Bold** items are decided. Everything else is a proposal, or a question in the wave 2 and wave 3 lists at the end.*
+*Oct 13 (round 51). Kris asked to rewrite the whole Zola narrative around freeing trapped spirits from the underworld. His 20 points are quoted in doc 08 (Round 51). This doc is the working plan: the story spine, every step of progression, the names, the remakes of the forges and Muspelheim, the new bosses, the art to order, and the build order. **Bold** items are decided. Everything else is a proposal, or a question in the wave 2 and wave 3 lists at the end.*
 
 ## 1. Decided so far (wave 1 cards)
 
@@ -89,7 +89,7 @@
 | Glass forger and her hall | **Sólveig the Glasswright**, in **the Glimmerhall**, the grandest building in the village |
 | Glass | **Soulglass shard** → **Soulglass lattice** (Ember / Cinder / Slag / Ash) → **Heartglass** (made at each forge's hearth) |
 
-Decided on Kris's round 53 card ("Keep them all"); the land itself is now **Runeheim**, and the heroes are **Zeldara** and **Zeldor**:
+Decided on Kris's round 53 card ("Keep them all"); the land itself is now **Runeheim**, and the heroes are **Zola** and **Zoldor**:
 
 | Thing | Name |
 |---|---|

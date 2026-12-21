@@ -46,7 +46,7 @@
       ['isl_crag_spire','Crag Spire','Ravencrag',''],['isl_crystal_cove','Crystal Cove','Glimmer Cove','"Crystal" five times in the game.'],['isl_snowcap','Snowcap Isle','Whitecap',''],['isl_giants_steps','Giant\'s Steps','Giant\'s Steps (keep)',''],
       ['isl_ember_caldera','Ember Caldera','The Firebowl','"Ember" seven times in the game.'],['isl_obsidian_shore','Obsidian Shore','Blackglass Shore',''],['isl_charred_grove','Charred Grove','Charred Grove (keep)',''],['isl_forge_rock','Forge Rock','Anvil Rock','']]],
     ['Adventure sites',[
-      ['s1_b_elven_library','Elven Library','The Leafbound Library',''],['s1_b_hyrule_keep','White Keep','The Pale Keep','Plain; its design began as another game\'s castle.'],['s1_b_mushroom_forest','Mushroom Forest','The Toadstool Deep',''],
+      ['s1_b_elven_library','Elven Library','The Leafbound Library',''],['s1_b_pale_keep','White Keep','The Pale Keep','Plain; its design began as another game\'s castle.'],['s1_b_mushroom_forest','Mushroom Forest','The Toadstool Deep',''],
       ['s2_tower','Frost Cathedral','Rimehall','No cathedrals in Runeheim.'],['s2_dungeon','Underground Lake Ring','The Ringmere',''],['s2_b_crystal_grotto','Crystal Grotto','Glimmerdeep',''],
       ['s3_dungeon','Bone Pit','Bonedeep',''],['s3_b_rivendell','Rivendell Twilight Hall','The Dusk Hall','<b>Must change</b> — Rivendell is another author\'s place.'],['s3_b_pillared_hall','Pillared Hall','The Hundred Pillars',''],
       ['s4_dungeon','Lava Archipelago','The Molten Isles',''],['s4_b_reflecting_hall','Reflecting Hall','The Still Hall',''],['s4_b_boulder_field','Boulder Field','Tumblestone',''],['s4_b_spiral_chasm','Spiral Chasm','The Winding Deep','']]],

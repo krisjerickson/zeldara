@@ -2,7 +2,7 @@
 // ║ 21c-death.js — the hero's death: what happens on screen while he falls, a pop-up that tells what
 // ║ happened and what it cost, and a button to rise again (round 33).
 // ║ Ten designs for Kris to choose from (ZDEATH.LOOKS). The chosen one is ZDeath.pick (saved in the browser as
-// ║ zeldara_death; Dev panel → "Death screen"). Until he chooses, design 1 is used.
+// ║ qoz_death; Dev panel → "Death screen"). Until he chooses, design 1 is used.
 // ║ The rules of dying (10 % of the gold dropped where you fell; round 144, Kris: you wake in the village at FULL health): the penalty is
 // ║ applied by the scene as before, and this file only shows it. Flow:
 // ║   ZDeath.run(scene, info, apply)   1. the dying effect over the scene (about 1.3 s; the game holds still)
@@ -71,8 +71,8 @@ var ZDEATH={
 };
 var ZDeath={
   auto:false, busy:false,
-  pick:(function(){ try{ var v=parseInt(localStorage.getItem('zeldara_death'),10); return v>=1&&v<=10?v:6; }catch(e){ return 6; } })(),      // Kris chose design 6, the rune of return (round 34)
-  set:function(n){ ZDeath.pick=Math.max(1,Math.min(ZDEATH.LOOKS.length,n|0)); try{ localStorage.setItem('zeldara_death',String(ZDeath.pick)); }catch(e){} },
+  pick:(function(){ try{ var v=parseInt(localStorage.getItem('qoz_death'),10); return v>=1&&v<=10?v:6; }catch(e){ return 6; } })(),      // Kris chose design 6, the rune of return (round 34)
+  set:function(n){ ZDeath.pick=Math.max(1,Math.min(ZDEATH.LOOKS.length,n|0)); try{ localStorage.setItem('qoz_death',String(ZDeath.pick)); }catch(e){} },
   look:function(n){ return ZDEATH.LOOKS[(n||ZDeath.pick)-1]||ZDEATH.LOOKS[0]; },
   _cap:function(s){ s=String(s||''); return s.charAt(0).toUpperCase()+s.slice(1); },
   // the words of one design with this death's facts filled in

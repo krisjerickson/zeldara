@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zeldara sprite intake: sprites/incoming/<request id>.png  →  frames + atlases.
+"""Zola sprite intake: sprites/incoming/<request id>.png  →  frames + atlases.
 
     python tools/sprites/intake.py                 every new or changed sheet in sprites/incoming/
     python tools/sprites/intake.py hero_m.move.s   only these request ids

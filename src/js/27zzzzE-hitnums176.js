@@ -13,8 +13,8 @@
 var ZHN={ style:0, mode:'full', MERGE:500, LIFE:{1:750,2:850,3:1300,4:1150,5:1250},
   WARM:'#fff1d0', HURT:'#ff5a4a', HEAL:'#7dff9a', BLOCK:'#8fe8dc', GOLD:'#ffe066', GRAY:'#a9b2c0',
   TIER:{2:'BANE',1:'WEAK','-1':'RESIST','-2':'WARDED'},
-  init:function(){ try{ var q=/[?&]hn=([0-5])/.exec(location.search); if(q)ZHN.style=+q[1]; else { var s=localStorage.getItem('zeldara_hn'); if(s!==null)ZHN.style=+s||0; }
-      var m=/[?&]hnm=(full|min|off)/.exec(location.search); if(m)ZHN.mode=m[1]; else { var v=localStorage.getItem('zeldara_hnm'); if(v)ZHN.mode=v; } }catch(e){} },
+  init:function(){ try{ var q=/[?&]hn=([0-5])/.exec(location.search); if(q)ZHN.style=+q[1]; else { var s=localStorage.getItem('qoz_hn'); if(s!==null)ZHN.style=+s||0; }
+      var m=/[?&]hnm=(full|min|off)/.exec(location.search); if(m)ZHN.mode=m[1]; else { var v=localStorage.getItem('qoz_hnm'); if(v)ZHN.mode=v; } }catch(e){} },
   on:function(){ return ZHN.style>0&&ZHN.mode!=='off'; },
   // ── where things stand ──
   heroXY:function(sc){ if(sc&&sc.player&&typeof sc.player.x==='number')return {x:sc.player.x,y:sc.player.y}; if(sc&&typeof sc.px==='number')return {x:sc.px,y:sc.py}; return null; },

@@ -4,7 +4,7 @@ Writes lab/src/js/79n9-o-lab-elem146.js."""
 import re, json, os
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 t = open(os.path.join(R, 'docs', '107-site-and-camp-elements.md'), encoding='utf-8').read()
-D = ['silverwood', 'sunken_courtyard', 'elven_library', 'hyrule_keep', 'mushroom_forest', 'frost_cathedral', 'lake_ring', 'moonglass', 'crystal_grotto', 'root_hollow',
+D = ['silverwood', 'sunken_courtyard', 'elven_library', 'pale_keep', 'mushroom_forest', 'frost_cathedral', 'lake_ring', 'moonglass', 'crystal_grotto', 'root_hollow',
      'observatory', 'bone_pit', 'sky_cloister', 'rivendell', 'pillared_hall', 'dawn_sanctum', 'lava_archipelago', 'reflecting_hall', 'boulder_field', 'spiral_chasm']
 sec = t.split('## The twenty sites')[1].split('## The sixty camps')[0]
 S = []; realm = None

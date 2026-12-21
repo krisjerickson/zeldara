@@ -9,7 +9,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZTP149={ on:true, HOLD:1.3, FADE:0.7, OUT:1.0 };
 (function(){ if(typeof TitleScene==='undefined'||typeof ZT146==='undefined')return; var P=TitleScene.prototype, c0=P.create, p0=P._paint;
-  P.create=function(){ var self=this; this._tp={t0:null,out:null}; var quick=false; try{ quick=!!(new URLSearchParams(location.search).get('start')||sessionStorage.getItem('zeldara_start')||sessionStorage.getItem('qoz_resume')); }catch(e){}
+  P.create=function(){ var self=this; this._tp={t0:null,out:null}; var quick=false; try{ quick=!!(new URLSearchParams(location.search).get('start')||sessionStorage.getItem('qoz_start')||sessionStorage.getItem('qoz_resume')); }catch(e){}
     var r=c0.apply(this,arguments); if(!ZTP149.on||!this._brand||quick)return r;
     // the Phaser-side pieces (hit areas, the hidden labels, the notes) wait for the reveal
     var items=this.children.list.filter(function(o){ return o.type==='Text'||(o.input&&o.input.enabled); }); this._tp.items=items;

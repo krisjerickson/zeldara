@@ -1,4 +1,4 @@
-# Zeldara round 60: the eight new forge monsters (wave 7.8, two per forge, each with its own attacks), the forge hearths and the great hearth
+# Zola round 60: the eight new forge monsters (wave 7.8, two per forge, each with its own attacks), the forge hearths and the great hearth
 # moving in the painting, the Honour guard remade, the village sheep, the apothecary's magic-weapon furniture (scenery wave 62, eight sheets),
 # and one Surtharn sheet painted again (surt_2.extra.s came out without its poses).
 # Run from PowerShell:

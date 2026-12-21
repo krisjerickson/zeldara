@@ -27,9 +27,9 @@ with game(new=None) as g:
     check('Starting a new game goes to the first free slot (2) and enters the world', to_world(g))
     g.js("ZSave.store.remove(ZSave.slotKey(ZSave.byName('Kris').id,1))")
     g.js("game.scene.getScene('World')._save()")
-    k=g.js("Object.keys(localStorage).filter(k=>/^zeldara_save_/.test(k))")
+    k=g.js("Object.keys(localStorage).filter(k=>/^qoz_save_/.test(k))")
     pid=g.js("ZSave.byName('Kris').id")
-    check('The save goes to Kris\'s slot 2', k==['zeldara_save_%s_2'%pid], k)
+    check('The save goes to Kris\'s slot 2', k==['qoz_save_%s_2'%pid], k)
     # a second player on the same device
     g.js("ZSave.addPlayer('Maya'); var p=ZSave.byName('Maya'); ZSave.choose(p.id,1); var ws=game.scene.getScene('World'); ws.playerState.gold=777; ws._save();")
     info=g.js("[ZSave.info(ZSave.byName('Kris').id,2).gold!==777, ZSave.info(ZSave.byName('Maya').id,1).gold, ZSave.players().map(p=>p.name)]")

@@ -45,7 +45,7 @@ def names(t, js):
     return t
 
 files = [f for f in glob.glob(os.path.join(R, 'src', 'js', '*.js')) if not SKIP.match(os.path.basename(f))]
-files += glob.glob(os.path.join(R, 'src', 'npcs', '*.md')) + glob.glob(os.path.join(R, 'src', 'villagers', '*.md')) + [os.path.join(R, 'docs', 'agent-context', 'zeldara-saga.md')]
+files += glob.glob(os.path.join(R, 'src', 'npcs', '*.md')) + glob.glob(os.path.join(R, 'src', 'villagers', '*.md')) + [os.path.join(R, 'docs', 'agent-context', 'zola-saga.md')]
 n = 0
 for f in files:
     t0 = open(f, encoding='utf-8').read(); js = f.endswith('.js')

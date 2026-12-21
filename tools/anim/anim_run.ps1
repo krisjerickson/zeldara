@@ -1,4 +1,4 @@
-# Zeldara round 175: THE ANIMATED HEROES AND BOSSES - send the requests to Gemini (tools/anim/anim_run.mjs).
+# Zola round 175: THE ANIMATED HEROES AND BOSSES - send the requests to Gemini (tools/anim/anim_run.mjs).
 #   cd C:\Claude\games\Zeldara-v4
 #   python tools\anim\anim_plan.py                      once: the start pictures and words (sprites\anim\requests\)
 #   .\tools\anim\anim_run.ps1 -Wave H -Dry               what would be sent and roughly what it costs; nothing is sent

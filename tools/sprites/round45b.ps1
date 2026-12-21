@@ -1,4 +1,4 @@
-# Zeldara round 45, part 2: the new bows and the Tome's missing pictures, all in one go (wave 48, 5 sheets).
+# Zola round 45, part 2: the new bows and the Tome's missing pictures, all in one go (wave 48, 5 sheets).
 #   - the six elemental bows, three warbows and the Squall Pearl, plus the last 9 fairy-quest treasures   (1 sheet)
 #   - a small painted scene for each of the 40 regions of the world                                       (2 sheets)
 #   - a small painted scene for each of the 20 boss arenas                                                (1 sheet)

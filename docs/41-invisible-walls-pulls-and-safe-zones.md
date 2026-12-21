@@ -33,7 +33,7 @@ Checked and not a cause: overworld props (4,939, almost all drawn over their foo
 
 ## 4. The hero, painted large, for the inventory
 
-The inventory blew up the 63-px walking sprite to 260 px. New sheet **`sc_hero_portrait`** (wave 92, `07zt8-art-r84c.js`): Zeldor and Zeldara standing full length, stored ~520 px tall. `22c-inventory.js` draws them at the screen's own pixel density with a slow breath; until they are in, the old sprite. Order: `.\tools\sprites\redo.ps1 -Ids sc_hero_portrait`.
+The inventory blew up the 63-px walking sprite to 260 px. New sheet **`sc_hero_portrait`** (wave 92, `07zt8-art-r84c.js`): Zoldor and Zola standing full length, stored ~520 px tall. `22c-inventory.js` draws them at the screen's own pixel density with a slow breath; until they are in, the old sprite. Order: `.\tools\sprites\redo.ps1 -Ids sc_hero_portrait`.
 
 ## 5. The dialogue box (earlier in 84c)
 

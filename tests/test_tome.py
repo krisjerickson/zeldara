@@ -1,4 +1,4 @@
-"""The Zeldara Tome: opens with T and the Tome button, lists every category with
+"""The Zola Tome: opens with T and the Tome button, lists every category with
 found / total counts, ??? silhouettes with hints until discovered, fills in
 on meeting a monster / owning a mount / visiting a place, and is saved."""
 import sys, os

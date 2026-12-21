@@ -54,11 +54,11 @@ var ZPAUSE={ on:true, last:'map',
       row('music','Music','The pieces for each place, the fights and the cut-scenes.')+row('amb','Ambience','Wind, water, birds, the village, the forges.')+row('sfx','Sound effects','Blows, steps, doors, spells, the menus.')+
       '<div class="zsnd-n">Your choices are kept in this browser. A browser plays no sound until you first click or press a key in the game.</div></div>';
     o.querySelectorAll('input[type=range]').forEach(function(i){ i.oninput=function(){ var v=i.value/100, sp=i.parentNode.querySelector('.zsnd-v'); if(sp)sp.textContent=i.value;
-        if(i.dataset.master){ if(typeof ZSFX!=='undefined'){ ZSFX.vol=v; if(ZSFX.out&&!ZSFX.muted)ZSFX.out.gain.value=v; try{ localStorage.setItem('zeldara_master',String(v)); }catch(e){} } return; }
+        if(i.dataset.master){ if(typeof ZSFX!=='undefined'){ ZSFX.vol=v; if(ZSFX.out&&!ZSFX.muted)ZSFX.out.gain.value=v; try{ localStorage.setItem('qoz_master',String(v)); }catch(e){} } return; }
         ZAUDIO.setVol(i.dataset.k,v); }; });
     o.querySelectorAll('input[type=checkbox]').forEach(function(c){ c.onchange=function(){
         if(c.dataset.all){ if(typeof ZSFX!=='undefined')ZSFX.setMuted(!c.checked); ZPAUSE.sound(); return; }
-        var k=c.dataset.on; if(c.checked){ ZAUDIO.setVol(k,ZPAUSE._prev[k]||0.7); } else { ZPAUSE._prev[k]=ZAUDIO.vol[k]||0.7; try{ localStorage.setItem('zeldara_vprev',JSON.stringify(ZPAUSE._prev)); }catch(e){} ZAUDIO.setVol(k,0); }
+        var k=c.dataset.on; if(c.checked){ ZAUDIO.setVol(k,ZPAUSE._prev[k]||0.7); } else { ZPAUSE._prev[k]=ZAUDIO.vol[k]||0.7; try{ localStorage.setItem('qoz_vprev',JSON.stringify(ZPAUSE._prev)); }catch(e){} ZAUDIO.setVol(k,0); }
         ZPAUSE.sound(); }; });
     o.style.display='flex'; },
   // ── full screen (phones: the browser bar goes away; an iPhone has no full screen for pages — Add to Home Screen instead) ──
@@ -97,7 +97,7 @@ var ZPAUSE={ on:true, last:'map',
 window.doSaveGame=function(){ if(typeof ZSAVE!=='undefined'&&ZSAVE.manual)ZSAVE.manual(); else if(typeof showNotif==='function')showNotif('Saving is not available here.','#ffb070'); };
 window.doReturnToTitle=function(){ if(!confirm('Save and go back to the title screen?'))return; try{ if(typeof ZSAVE!=='undefined'&&ZSAVE.manual)ZSAVE.manual(); }catch(e){} setTimeout(function(){ location.href=location.pathname+location.search.replace(/[?&]start=new/,''); },400); };
 (function(){ ZPAUSE.css();
-  try{ var mv=parseFloat(localStorage.getItem('zeldara_master')); if(mv>=0&&mv<=1&&typeof ZSFX!=='undefined')ZSFX.vol=mv; var pv=JSON.parse(localStorage.getItem('zeldara_vprev')||'null'); if(pv)ZPAUSE._prev=pv; }catch(e){}
+  try{ var mv=parseFloat(localStorage.getItem('qoz_master')); if(mv>=0&&mv<=1&&typeof ZSFX!=='undefined')ZSFX.vol=mv; var pv=JSON.parse(localStorage.getItem('qoz_vprev')||'null'); if(pv)ZPAUSE._prev=pv; }catch(e){}
   if(typeof PAUSE_OVERLAYS!=='undefined'&&PAUSE_OVERLAYS.indexOf('modal-sound')<0)PAUSE_OVERLAYS.push('modal-sound');
   // the Esc and Q keys: Esc with nothing open opens the panel; Q opens Map & Quests (the journal is inside it)
   document.addEventListener('keydown',function(e){ if(!ZPAUSE.on||(typeof _isTyping==='function'&&_isTyping()))return; var k=(e.key||'').toLowerCase();

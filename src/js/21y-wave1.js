@@ -22,7 +22,7 @@ var ZSAFE={ on:true, EVERY:60000, last:0,
   at:function(raw){ var m=/"_savedAt":(\d+)/.exec(raw||''); return m?+m[1]:0; } };
 (function(){ if(typeof ZSave==='undefined')return;
   var r0=ZSave.read; ZSave.read=function(){ var m=r0.apply(ZSave,arguments); if(!ZSAFE.on)return m; var s=ZSave.store.get(ZSave.key()+'_safety'); if(!s)return m; if(!m)return s; return ZSAFE.at(s)>=ZSAFE.at(m)?s:m; };      /* a real save drops the safety copy, so one still here was written after it */
-  var rm=ZSave.store.remove; ZSave.store.remove=function(k){ rm.call(ZSave.store,k); if(/^zeldara_save_/.test(k)&&!/_safety$/.test(k))rm.call(ZSave.store,k+'_safety'); };
+  var rm=ZSave.store.remove; ZSave.store.remove=function(k){ rm.call(ZSave.store,k); if(/^qoz_save_/.test(k)&&!/_safety$/.test(k))rm.call(ZSave.store,k+'_safety'); };
   var cc=ZSave.clearCurrent; ZSave.clearCurrent=function(){ cc.apply(ZSave,arguments); ZSave.store.remove(ZSave.key()+'_safety'); };
   /* a real save is the newest: the safety copy behind it is dropped */
   var w0=ZSave.write; ZSave.write=function(json){ var r=w0.apply(ZSave,arguments); if(r!==false&&ZSAFE.on){ try{ localStorage.removeItem(ZSave.key()+'_safety'); }catch(e){} } return r; };

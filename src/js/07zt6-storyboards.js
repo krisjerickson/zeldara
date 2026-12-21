@@ -337,7 +337,7 @@ var ZSB={ SCENES:[], WAVES:{85:'Story cut-scenes 1: the first spirit freed and t
 
   // ═══ round 81c: Kris's notes on the montages (docs/37 §6; answers in docs/08 › Round 81c) ═══
   // · "more scenes that shouldn't have the heros yet": the glimpses' frames in Asgard (gate, two lights 2–5). · "we also need to plan the entire
-  //   scenes with zeldara instead of zeldor, when you choose zeldara as your hero": the hero style picture put the boy hero into frames that both
+  //   scenes with zola instead of zoldor, when you choose zola as your hero": the hero style picture put the boy hero into frames that both
   //   versions share — so every frame now either shows the hero you play (a Zoldor and a Zola version), both twins, or neither twin (no hero
   //   picture sent, and said so). · The boss forms show the whole boss in every step (Surtharn's colours kept, Solmyrk as the three approved
   //   forms, the last one a dark demon, not bright). · A new montage: Solmyrk defeated (to the golden doors); the feast hall is its own montage,
@@ -448,7 +448,7 @@ var ZSB={ SCENES:[], WAVES:{85:'Story cut-scenes 1: the first spirit freed and t
       5:HG.replace('the four Heartglasses','the four heart-shaped Heartglasses')+' lifting into the air and circling the staff above the anvil, {H} stepping back in awe',
       6:'streams of green, blue, amber and red light pouring from the four heart-shaped Heartglasses (heart-shaped gems in thin gold rings, as in the Heartglass icon reference) into the staff on the anvil; {H} beside the anvil shielding {H}\'s eyes'};
     // and (Kris: "9. muspelheim shakes, it shows something like surtharn in the background, but he is defeated, and should be taken out")
-    // Asgard, frame 3 (Kris: "shows children, which should not be there. just zeldara or zeldor"): the hero among grown-up villagers on the pier
+    // Asgard, frame 3 (Kris: "shows children, which should not be there. just zola or zoldor"): the hero among grown-up villagers on the pier
     var asg=SC_('asgard'); if(asg){ var b3=asg.beats[2]; b3.who='h'; b3.desc='the city lowering slowly on beams of light over the lake; {H} on the village pier among a few grown-up villagers (adults only, each as tall as the hero or taller — no children), all looking up'; renum(asg); }
     // the Bifröst (Kris: "images 4. and 5. should show your staff, as it casts the spell that opens the bifrost bridge. Also, the edge of the
     // dock should always be wood ... Both 6. and 7. should show mirror lake under the bifrost")
@@ -484,7 +484,7 @@ var ZSB={ SCENES:[], WAVES:{85:'Story cut-scenes 1: the first spirit freed and t
   ZSB.whos=function(sc){ return sc.beats.some(function(b){ return b.ids.length>1; })?['zeldor','zeldara']:['all']; };
   ZSB.shot=function(b,who){ var nm={m:'Zoldor',f:'Zola'}, k=who==='zeldara'?'f':'m', o=k==='m'?'f':'m';
     return b.desc.replace(/\{H\}/g,nm[k]).replace(/\{O\}/g,nm[o]).replace(/\{T\}/g,'the twins Zoldor and Zola').replace(/\{K\}/g,'the little twins'); };
-  ZSB.montage=function(sc,who){ var n=sc.beats.length, L=['CUT-SCENE  '+sc.name+'  ('+sc.id+(who==='all'?'':', you play '+who.charAt(0).toUpperCase()+who.slice(1))+')','PLAYS  '+sc.plays,'','STORY',sc.story,'',
+  ZSB.montage=function(sc,who){ var n=sc.beats.length, L=['CUT-SCENE  '+sc.name+'  ('+sc.id+(who==='all'?'':', you play '+({zeldor:'Zoldor',zeldara:'Zola'}[who]||who))+')','PLAYS  '+sc.plays,'','STORY',sc.story,'',
       'VIDEO (paste this as the prompt, with the '+n+' pictures attached in order)',
       'One continuous montage of '+n+' mini scenes, 16:9, about '+(n*ZSB.SECS)+' seconds in all. Each attached picture, in order, is the first frame of its own mini scene of about '+ZSB.SECS+' seconds; each mini scene moves gently from its picture (a slow camera move; cloth, hair, mist, fire and light moving; magic glowing and flowing), then a soft quick cut or cross-fade into the next. Keep every painting\'s style, colours and light exactly; the characters keep the same faces, clothes and proportions from shot to shot. No text, no captions, no logos.','','SHOTS'];
     sc.beats.forEach(function(b,i){ L.push((i<9?' ':'')+(i+1)+'. '+('0'+b.n).slice(-2)+'.png  '+b.title+' — '+ZSB.shot(b,who).replace(/\.$/,'')+'.   Line under it: '+b.cap+(who!=='all'&&b.ids.length===1?'   [same picture in both heroes\' versions — make this clip once and save it under both names]':'')); });      /* round 82 */
@@ -507,7 +507,7 @@ var ZSB={ SCENES:[], WAVES:{85:'Story cut-scenes 1: the first spirit freed and t
     if(/\{H\}/.test(t))who.push(ZSB.HERO[k]); if(/\{O\}/.test(t))who.push(ZSB.HERO[o]); if(/\{T\}/.test(t))who.push(ZSB.TWINS); if(/\{K\}/.test(t))who.push(ZSB.KIDS);
     var body=t.replace(/\{H\}/g,NAME[k]).replace(/\{O\}/g,NAME[o]).replace(/\{T\}/g,'the twins Zoldor and Zola').replace(/\{K\}/g,'the little twins');
     return (who.length?'Who is in it: '+who.join('; ')+'. The scene: ':'The scene: ')+body; };
-  // round 81 (Kris: "there are many points in the story that zeldara and zeldor are not yet born or at the age of the game, but they show up in
+  // round 81 (Kris: "there are many points in the story that zola and zoldor are not yet born or at the age of the game, but they show up in
   // the image. they need to be removed for all of the frames where they are not yet grown up and part of the saga yet"): the frames set before
   // the twins (the opening's first five, the four realms' falls, the truth's memories) get no hero style picture, the old saga panels (no
   // heroes in them) as the style to match, and a plain line that the twins are not there. ZSB.REDO81: the frames painted again.
@@ -519,7 +519,7 @@ var ZSB={ SCENES:[], WAVES:{85:'Story cut-scenes 1: the first spirit freed and t
     id==='opening'&&n>=6?'. The twins appear ONLY as two newborn babes wrapped in the basket — no older child, no young hero, no boy in a green cape, no girl with auburn braids anywhere else in the picture':
     '. This happens long before the twins Zoldor and Zola were born: they are NOT in this picture — no young hero, no boy in a green cape, no girl with auburn braids, no white-haired companion, no adventurer watching from the side or the foreground. Only the people and things described: villagers, miners, travellers and spirits of that time, a mix of skin tones as in the reference panels'; };
   // round 84 (Kris: "the entire 'the opening and the four realms falls' needs to make sure that there are no children in the images ...
-  // no children other than zeldara and zeldor"): no child was born for twelve winters before the twins
+  // no children other than zola and zoldor"): no child was born for twelve winters before the twins
   ZSB.NOKIDS={opening:1,quiet:1,blacktide:1,stonefall:1,ashnight:1};
   // and everywhere else before the land comes back (no child is born until the gods return): the twins are the only young people
   ZSB.KIDSOK={celebrate:1,credits:1,worldtree:1};      // the first child is born at the celebration

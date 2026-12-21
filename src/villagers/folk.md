@@ -840,7 +840,7 @@ Pip is one of the first children born in Runeheim after the end, in the first sp
 Pip has grown up on the stories of the twin who went and the twin who stayed, mostly as told by Oswin, which means Pip believes you once punched a fire giant into the sea. Pip wants to know why you didn't punch him into the sky.
 ## In the Saga
 - After the end, at the fountain.
-- "We play twins. I always have to be Zeldor…" (or Zeldara — Pip has opinions).
+- "We play twins. I always have to be Zoldor…" (or Zola — Pip has opinions).
 ## Ties
 - Wren: best friend and rival; Wren goes places, Pip asks why.
 - Oswin: tells Pip stories; Pip asks why at every line; Oswin has never been happier.

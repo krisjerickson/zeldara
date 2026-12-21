@@ -1,6 +1,6 @@
 // ═══════════════════════════════════════════════════════════════════════
-// ║ ROUND 46 — THE E tab: Kris (Oct 11): "the top of the E in Zeldara is too small. There are three horizontal lines in the E, with the top one
-// ║ that should be as long as the bottom one. Let's fix the overall Zeldara to have this, and propose new designs, as needed to run by me".
+// ║ ROUND 46 — THE E tab: Kris (Oct 11): "the top of the E in Zola is too small. There are three horizontal lines in the E, with the top one
+// ║ that should be as long as the bottom one. Let's fix the overall Zola to have this, and propose new designs, as needed to run by me".
 // ║ The game now draws the fix (07zz-brand4.js, ZBrand.E_STYLE 'top'). Cards: the E before, the fix, and four other typefaces of the Ringed Z
 // ║ whose own E is evener. ☆ Pick one; notes per card. Picks: 'logoe-<id>'.
 // ═══════════════════════════════════════════════════════════════════════
@@ -19,7 +19,7 @@
     try{ var D=ZBrand.wordById(o[1]), fam=D&&D.fam?'"'+D.fam+'","Cinzel",Georgia,serif':'"Cinzel Decorative","Cinzel",Georgia,serif', wt=D&&D.wt||'700'; c.save(); c.translate(W*0.5,H*0.93); var sc=(full?H*0.28:H*0.3)/100; c.scale(sc,sc); c.font=wt+' 100px '+fam; c.fillStyle='#f2c14e'; c.strokeStyle='#2a1a08'; ZBrand.glyph(c,[0,1],'E',-35,0); c.restore(); }catch(e){}
     ZBrand.setE(prev); cv._done=key; };
   LAB_TABS.push({ id:'logoe', name:'The E',
-    blurb:'<b>Round 47 — the E of Zeldara.</b> Your pick, MedievalSharp, is in the game (first card): the top arm drawn out a touch past the foot, and ELDARA now stands in front of the axes. The other cards are the earlier options, for comparison.',
+    blurb:'<b>Round 47 — the E of the old wordmark.</b> Your pick, MedievalSharp, is in the game (first card): the top arm drawn out a touch past the foot, and the letters now stand in front of the axes. The other cards are the earlier options, for comparison.',
     designs:OPT.map(function(o){ return {id:o[0],name:o[3]}; }),
     render:function(){ setTimeout(LBR.bind,0); return LBR.sec('The E','the fix, the old E, and four typefaces')+'<div class="br-grid br-wide">'+OPT.map(function(o,i){ return LBR.card('logoe',{id:o[0],name:o[3],desc:o[4]},i,560,300,''); }).join('')+'</div>'; } });
 })();

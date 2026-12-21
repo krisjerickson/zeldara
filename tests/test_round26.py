@@ -1,5 +1,5 @@
 """Round 26 — sizes by body, anchors at the feet, no pixel sprites in play, bosses / animals / skiff / Tome painted.
-Needs assets/atlas/ (python tools/sprites/intake.py --atlas on the PC).   Run: python tests/test_round26.py   (ZELDARA_ENGINE=4 for Phaser 4)"""
+Needs assets/atlas/ (python tools/sprites/intake.py --atlas on the PC).   Run: python tests/test_round26.py   (QOZ_ENGINE=4 for Phaser 4)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import game, ENGINE

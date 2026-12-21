@@ -1,11 +1,11 @@
-# Zeldara round 81c: THE STORY MONTAGES PUT RIGHT (Kris's notes on the montages; doc 37 section 6). About 126 frames:
+# Zola round 81c: THE STORY MONTAGES PUT RIGHT (Kris's notes on the montages; doc 37 section 6). About 126 frames:
 #   - the glimpses' Asgard frames without the heroes; every frame that both versions share without the boy hero ("we need to plan the
-#     entire scenes with zeldara instead of zeldor") - where the hero belongs, a Zeldor and a Zeldara version
+#     entire scenes with zola instead of zoldor") - where the hero belongs, a Zoldor and a Zola version
 #   - Surtharn whole in every step, in his own colours and with his own hands and sword; Solmyrk whole in every step, as the three approved
 #     forms, the last one a dark demon
 #   - a new montage, Solmyrk defeated (8 frames, to the golden doors); the feast hall montage on its own, empty of people, Odin and Freya
 #     inside the orbs
-#   - the Lodestar at Asgard's heart; Zeldara (not Freya) after the spring; one Zeldara through the celebration; the first parents and
+#   - the Lodestar at Asgard's heart; Zola (not Freya) after the spring; one Zola through the celebration; the first parents and
 #     Pip and Wren's parents are other villagers
 # The list is in sprites\requests\storyboards.json (redo81c, made by node build.mjs). The old pictures of those frames - and old frames that
 # no longer exist (the feast hall was split) - are moved to sprites\_replaced_r81c (never deleted); a picture already moved is not moved

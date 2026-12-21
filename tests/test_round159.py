@@ -1,6 +1,6 @@
 """Round 159 — the dancer's painted frames, the title's six movements resting looking away, the aurora only in the water, the dungeon halfway
 between dark and light, slower softer village lights, the review-only paintings not loaded, the size ledger.
-    python3 tests/test_round159.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round159.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, subprocess; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

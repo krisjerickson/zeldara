@@ -1,4 +1,4 @@
-# Zeldara round 59: Asgard and the Bifrost - options for the Lab (wave 61, twelve sheets: the walls, towers and gate in three styles, the citadel,
+# Zola round 59: Asgard and the Bifrost - options for the Lab (wave 61, twelve sheets: the walls, towers and gate in three styles, the citadel,
 # the ground, the Bifrost, the pier notch, the rune circle at Asgard's heart, and six story panels), and Surtharn painted - his six approved
 # phases as boss sprite sheets (wave 7.7; each phase's approved painting rides along as a reference so the head stays the same).
 # Run from PowerShell:

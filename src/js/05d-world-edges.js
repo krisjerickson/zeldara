@@ -15,7 +15,7 @@
 // ║ To change a place's look after a new Lab pick: edit ZWE.PICK (style, blend, fx). Dev panel: "Terrain edges".
 // ═══════════════════════════════════════════════════════════════════════
 var ZWE={
-  on:(function(){ try{ if(/[?&]edges=old/.test(location.search))return false; return localStorage.getItem('zeldara_edges')!=='old'; }catch(e){ return true; } })(),
+  on:(function(){ try{ if(/[?&]edges=old/.test(location.search))return false; return localStorage.getItem('qoz_edges')!=='old'; }catch(e){ return true; } })(),
   // Kris's Lab picks (rounds 38–39): still — lake/beach clean line + pieces, the rest layered + pieces; moving — lake Rain rings,
   // beach Surf and spray, mountain Mist at the foot, marsh Drifting fog, lava Embers rising, snow Glittering snow.
   // Round 41 (Kris, Oct 9: "picks are in for the terrain") — his round 40 cards, added on top:
@@ -268,5 +268,5 @@ var ZWE={
   FSIZE:{logs:0.85,flowers:0.7,stones:0.75,shells:0.7,wrack:0.75,marram:0.75,moss:0.8,alpine:0.7,rubble:0.7,toadstools:0.7,duckweed:0.8,obsidian:0.7,sulphur:0.7,basalt:0.75,icicles:0.8,pines:0.85,puddles:0.75},
 };
 // Dev panel: "Terrain edges: new / old"
-function sbEdges(){ try{ localStorage.setItem('zeldara_edges',ZWE.on?'old':'new'); }catch(e){} _sbReload('Terrain edges: '+(ZWE.on?'old look':'new (your Lab picks)')); }
+function sbEdges(){ try{ localStorage.setItem('qoz_edges',ZWE.on?'old':'new'); }catch(e){} _sbReload('Terrain edges: '+(ZWE.on?'old look':'new (your Lab picks)')); }
 function sbEdgesInit(){ if(typeof document==='undefined')return; var b=document.getElementById('sb-edges'); if(b)b.textContent='🌊 Terrain edges: '+(ZWE.on?'new (Lab picks)':'old look'); }

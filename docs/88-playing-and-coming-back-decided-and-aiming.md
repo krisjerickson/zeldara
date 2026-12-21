@@ -4,7 +4,7 @@
 
 **Building:**
 - **First win** — as proposed: you start with the wooden sword. A weak bramble wolf corners a lamb at the sheep fence. Oswin steps in after two hits. The reward is the first shield, and the shield lesson follows.
-- **Gamepad** — the Zelda layout (attack on X, talk on A).
+- **Gamepad** — the default layout (attack on X, talk on A).
   - Plus a **Controls page** that shows every control, with remapping for keys and buttons.
   - Plus a check that the Steam Deck covers **every** action, including the back grips and trackpads.
 - **The village crypt** — echoes of beaten bosses (bronze, silver or gold marks) and the Saga Retold door (New Game+) after the ending.

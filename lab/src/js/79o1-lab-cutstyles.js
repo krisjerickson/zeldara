@@ -27,7 +27,7 @@
     ['Respect the player','Skippable, never repeated, and in the world\'s own voice — never explaining the controls.']];
   // ── 3. the words: the first montage three ways ──
   var SC=SB.find(function(s){ return s.id==='opening'; });
-  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zeldor').replace(/\{O\}/g,'Zeldara'); }):[];
+  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zoldor').replace(/\{O\}/g,'Zola'); }):[];
   var MODES=[['under','Under the picture','today: the line sits under the moving picture, in time with it'],
              ['cards','Text cards between shots','the screen goes black and the line appears at a reading pace; then the shot plays; then the next card'],
              ['prologue','Prologue cards, then the film','all the lines first, on black, one after another — then the whole montage with no words']];

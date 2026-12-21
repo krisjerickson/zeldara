@@ -1,4 +1,4 @@
-# Zeldara round 73b: THE CUT-SCENE CLIPS, MADE BY HAND (Kris: "we have few enough videos we don't need to use an api, i can hand place
+# Zola round 73b: THE CUT-SCENE CLIPS, MADE BY HAND (Kris: "we have few enough videos we don't need to use an api, i can hand place
 # the requests"). No key, nothing sent from here.
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\video\video1.ps1            1) makes the first frames (sprites\video_frames\<id>.png, 16:9) with <id>.txt beside each

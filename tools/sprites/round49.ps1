@@ -1,4 +1,4 @@
-# Zeldara round 49: two sheets (wave 51) - painted attack effects for the familiars and monsters (Kris: "some of the attack effects
+# Zola round 49: two sheets (wave 51) - painted attack effects for the familiars and monsters (Kris: "some of the attack effects
 # from familiars and monsters still show poor resolution pixel things. request painted images for these").
 #   - small lights, sparks and streams: spirit mote, ember, frost glint, lash, life drain, spirit wave, lightning arc, force ring      (1 sheet)
 #   - thrown and set pieces: thrown stone, fire bomb, snare, rune mine, frost rune, raised stone, smoke puff, spirit ring              (1 sheet)

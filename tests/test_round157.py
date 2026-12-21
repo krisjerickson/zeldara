@@ -1,6 +1,6 @@
 """Round 157 — the lighting quick fixes (moonlight, aurora, lit windows, brighter underground, the Display tab, ?bench=1), the brightness
 targets (nothing too dark: median ≥ 45 at brightness 100 %), the title animals' painted third movements.   python3 tests/test_round157.py
-(ZELDARA_ENGINE=4 for v4)"""
+(QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 from PIL import Image

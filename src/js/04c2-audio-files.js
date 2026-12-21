@@ -22,11 +22,11 @@ var ZAUDIO={ on:true, BASE:'assets/audio/', idx:null, buf:{}, loading:{}, mus:nu
   has:function(id){ return !!(ZAUDIO.idx&&ZAUDIO.idx[id]&&ZAUDIO.idx[id].files&&ZAUDIO.idx[id].files.length); },
   pick:function(id){ var n=0; while(id&&!ZAUDIO.has(id)&&n++<4)id=ZAUDIO.FALL[id]; return id&&ZAUDIO.has(id)?id:null; },
   url:function(f){ return ZAUDIO.BASE+f.base+'.'+ZAUDIO.ext(); },
-  load:function(){ try{ if(/[?&]audio=off/.test(location.search)){ ZAUDIO.on=false; return; } var v=JSON.parse(localStorage.getItem('zeldara_vol')||'null'); if(v)Object.assign(ZAUDIO.vol,v); }catch(e){}
+  load:function(){ try{ if(/[?&]audio=off/.test(location.search)){ ZAUDIO.on=false; return; } var v=JSON.parse(localStorage.getItem('qoz_vol')||'null'); if(v)Object.assign(ZAUDIO.vol,v); }catch(e){}
     if(typeof ZAUDIO_INDEX!=='undefined'&&ZAUDIO_INDEX){ ZAUDIO.idx=ZAUDIO_INDEX; return; }      /* the build puts the index in the page (none yet: no request at all) */
     if(!/[?&]audio=fetch/.test(location.search)||typeof fetch!=='function')return; fetch(ZAUDIO.BASE+'index.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){ if(j&&typeof j==='object')ZAUDIO.idx=j; }).catch(function(){}); },
   ctx:function(){ var a=typeof ZSFX!=='undefined'&&ZSFX._unlocked?ZSFX.ac():null; if(!a)return null; if(!ZAUDIO.bus){ ZAUDIO.bus={}; ['music','amb','sfx'].forEach(function(k){ var g=a.createGain(); g.gain.value=ZAUDIO.vol[k]; g.connect(ZSFX.out); ZAUDIO.bus[k]=g; }); } return a; },
-  setVol:function(k,v){ ZAUDIO.vol[k]=Math.max(0,Math.min(1,v)); if(ZAUDIO.bus&&ZAUDIO.bus[k])ZAUDIO.bus[k].gain.value=ZAUDIO.vol[k]; try{ localStorage.setItem('zeldara_vol',JSON.stringify(ZAUDIO.vol)); }catch(e){} },
+  setVol:function(k,v){ ZAUDIO.vol[k]=Math.max(0,Math.min(1,v)); if(ZAUDIO.bus&&ZAUDIO.bus[k])ZAUDIO.bus[k].gain.value=ZAUDIO.vol[k]; try{ localStorage.setItem('qoz_vol',JSON.stringify(ZAUDIO.vol)); }catch(e){} },
   // decoded buffers (ambience, effects, stingers)
   buffer:function(f,cb){ var u=ZAUDIO.url(f), a=ZAUDIO.ctx(); if(!a)return null; if(ZAUDIO.buf[u])return ZAUDIO.buf[u]; if(ZAUDIO.loading[u])return null; ZAUDIO.loading[u]=1;
     fetch(u).then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(res,rej){ a.decodeAudioData(b,res,rej); }); }).then(function(d){ ZAUDIO.buf[u]=d; delete ZAUDIO.loading[u]; if(cb)cb(d); }).catch(function(){ delete ZAUDIO.loading[u]; }); return null; },

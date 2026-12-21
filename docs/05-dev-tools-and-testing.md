@@ -32,7 +32,7 @@ Roster (all globals, `sb*`-prefixed):
 ## Site Lab (sandbox) — inspect every tower & dungeon
 Open the sandbox (🔧, password as before) → **🧪 Site Lab**. Code: `src/js/25-site-lab.js`.
 - Tabs: the 4 quadrants + Harbor islands. Cards come from the live game data (world sites built from `SITE_ROSTER`, plus `ISL_ADV`), so any site added later appears automatically. Each card: floor-1 thumbnail, ★ boss / bonus / island, floors, guardian, reward, "cleared in this save", and one chip per floor (☠ = guardian/vault floor).
-- Options (remembered in localStorage `zeldara_sitelab`): Monsters All / Guardian only / None (None also opens the exit/vault), God mode, Fog of war (reveal floor / normal), Lighting on/off.
+- Options (remembered in localStorage `qoz_sitelab`): Monsters All / Guardian only / None (None also opens the exit/vault), God mode, Fog of war (reveal floor / normal), Lighting on/off.
 - Click a floor chip to jump straight in. An inspect bar (top-left) gives ◀ ▶ floor stepping (also `[` / `]`), ⤢ Overview (whole floor), fog, lights, monster mode (rebuilds the floor), 🧪 Lab and ⏏ Exit.
 - Inspect runs never write dungeon fog into the save. Rewards still work if you claim them (it's a sandbox).
 - Ember Cave is a normal island dungeon now (round 6); the old side-view Cave scene is gone.
@@ -74,7 +74,7 @@ at ~3–13 fps and with smoothing on, game time runs 5–20× slower than real t
 - Round 8 attacks: `test_round8b.py` (15 checks; sections `game lab`). It runs patterns synchronously: `BossPat.run(S,m,name,m._bp)`, then loop `BossPat.tick(S,0.05)` with `S.playerIFrames=0`. For screenshots, freeze the scene with `S._hitStop=99`. Patterns draw at depth 26–40 (above the fog of war at 25).
 - Round 9: `test_round9.py` (hurtbox, reachability, familiar falloff, boss HP) and `test_saves.py` (profiles, slots, export/import, legacy migration). `harness.game(save=...)` now moves the save into Player 1 / slot 1 and plays that slot. Use `element.click()` via JS for the profile buttons; Playwright clicks on them are unreliable over the Phaser canvas.
 - Round 15: `test_round15.py` (shot pictures, plaza logo size, start position). Do not zoom the world camera out in a headless test: the software renderer then takes minutes per frame.
-- Round 18: `test_round18.py` (engine switch, hero choice and stand-in, sprite manifest, hero mapping, Lab Sprite Library; 30 checks). Run it twice: plain, and with `ZELDARA_ENGINE=4`.
+- Round 18: `test_round18.py` (engine switch, hero choice and stand-in, sprite manifest, hero mapping, Lab Sprite Library; 30 checks). Run it twice: plain, and with `QOZ_ENGINE=4`.
 - Round 23: `test_round23.py` (painted sprites: atlas index, hero in four directions, attack, monsters, village folk, riding, off switch; 17 checks, both engines). Needs `assets/atlas/`. All other suites run with painted sprites off (`game(painted=False)` in `harness.py`), so they keep testing the stand-ins.
 - Round 26: `test_round26.py` (sizes by body, anchors, bosses, animals, no pixel sprite near the hero, riding, Tome; 16 checks). `python tools/sprites/sizes.py` rewrites `sprites/requests/sizes.json` (every character's size on screen).
 - Round 27: `test_round27.py` (familiars in a file behind the hero, no overlap; the walk is stepped by hand, 3 px per 1/60 s, because the test browser runs at about 3 frames per second; 14 checks).
@@ -88,7 +88,7 @@ at ~3–13 fps and with smoothing on, game time runs 5–20× slower than real t
 - New icons after adding items: put the item in `ITEMS_R37` (`03b-elements.js`) with a `pic` line, run `python tools/sprites/make_icons.py` and `node build.mjs`, then on the PC `.\tools\sprites\icons.ps1 -New` and `python tools/sprites/intake_scenery.py`. Items of rounds 1–35 stay on their old sheets; never move them.
 - Round 31: `test_round31.py` (16 checks) opens the game with `?scenery=fake` — `ZScn.fake()` gives every unpainted object and texture a labelled stand-in — and checks that every builder, entrance and world prop uses its painted piece with no errors; also the sizes Kris chose and the waiting mount. `python tests/test_round31.py --unused` lists the ordered pieces the game has no place for yet. `harness.game(query='?scenery=fake')` passes a query string to the page.
 - Dev panel → "Painted sprites: on/off" (or `?sprites=0`) switches between painted frames and stand-ins; remembered per device.
-- Any suite on Phaser 4: `ZELDARA_ENGINE=4 python tests/<suite>.py` (needs `tests/.phaser4/`: `cd tests && mkdir .phaser4 && cd .phaser4 && npm pack phaser@4.2.1 && tar xzf phaser-4.2.1.tgz`).
+- Any suite on Phaser 4: `QOZ_ENGINE=4 python tests/<suite>.py` (needs `tests/.phaser4/`: `cd tests && mkdir .phaser4 && cd .phaser4 && npm pack phaser@4.2.1 && tar xzf phaser-4.2.1.tgz`).
 - Benchmarks: `tests/bench/engine_bench.py` (draw calls and frame work in the village) and `tests/bench/sprite_bench.py` (separate textures vs one atlas); set `PHASER_JS` to the engine file.
 - Round 14: `test_round14.py` (typefaces, plaza logo, emblems and banners, the Projectiles Lab tab incl. the five round-17 "in the game now" cards; 11 checks).
 - Round 13: `test_site_home.py` serves `dist/` with a small local web server and checks the home page, the hand-off into `/play`, the phone layout and `/lab`. It needs `npm install` (Next.js) and `node build.mjs` first.

@@ -40,7 +40,7 @@ Kris: "Instead of videos, let's turn each current image into a series of 3-10 di
   - silhouette.
 - **In the game,** each shot is held 1.2–2.5 s with one camera move: push, pull, pan, tilt, crane, orbit or shake. Shots are joined by a hard cut, a flash (white, red or blue), a whip pan, a dissolve or a dip to black.
 
-**The first ten** (63 pictures, Zeldor only until the look is right):
+**The first ten** (63 pictures, Zoldor only until the look is right):
 
 | # | Frame | Shots | The idea |
 |---|---|---|---|

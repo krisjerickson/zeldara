@@ -1,7 +1,7 @@
 """Round 158 — Kris's laptop notes: you are no longer washed out by your own light (drawn unlit), the room's auto-exposure aims a little lower,
 a light source's glow and flames stay hidden in the fog of war until you have seen that spot (its light still lights the room), no creatures
 pop up in the empty space round a site, the night's window pictures are made one a frame, the benchmark reports hitches.
-    python3 tests/test_round158.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round158.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

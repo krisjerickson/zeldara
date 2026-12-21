@@ -45,13 +45,13 @@ with game(painted=True) as g:
     check('After the end, by day, the twin is out with everyone again', o['out'] and o['where'] == 'out' and o['npc'], o)
     errs = [x for x in g.errs if 'favicon' not in x and '404' not in x]
     check('No game script errors', not errs, errs[:3])
-# round 81b (Kris: "zeldara and zeldor are not yet born or at the age of the game, but they show up in the image"): the frames before the twins
+# round 81b (Kris: "zola and zoldor are not yet born or at the age of the game, but they show up in the image"): the frames before the twins
 J = json.load(open(os.path.join(R, 'sprites', 'requests', 'scenery.json'), encoding='utf-8')); RQ = {q['id']: q for q in J['requests']}
 PAST = ['sc_sb_opening_0%d' % n for n in (1, 2, 4, 5)] + ['sc_sb_truth_04', 'sc_sb_truth_05'] + ['sc_sb_%s_0%d' % (r, n) for r in ('quiet', 'ashnight', 'stonefall', 'blacktide') for n in range(1, 8)]
 bad = [i for i in PAST if 'style_hero' in RQ[i]['refs'] or any(r.startswith('hero_') for r in RQ[i]['refs']) or 'NOT in this picture' not in RQ[i]['body'] or 'sc_pn_end_cast_a' in RQ[i]['refs']]
 check('The %d frames set before the twins carry no hero picture and say the twins are not there' % len(PAST), len(PAST) == 34 and not bad, bad[:4])
 check('Frames with the twins still carry their pictures (the first spirit, the send-off)', 'hero_m.model' in RQ['sc_sb_spirit_05_m']['refs'] and 'style_hero' in RQ['sc_sb_opening_12_m']['refs'] and 'NOT in this picture' not in RQ['sc_sb_opening_10']['body'])
-# round 81c (Kris: "we need to plan the entire scenes with zeldara instead of zeldor"): a frame both versions share never carries the boy hero
+# round 81c (Kris: "we need to plan the entire scenes with zola instead of zoldor"): a frame both versions share never carries the boy hero
 SB = json.load(open(os.path.join(R, 'sprites', 'requests', 'storyboards.json'), encoding='utf-8'))
 KEEP = {('spirit', 1), ('home', 4), ('home', 5), ('home', 6), ('home', 7), ('home', 8), ('home', 9), ('village', 3), ('village', 4), ('celebrate', 6), ('credits', 1)}      # looked at: no lone hero in them
 shared = [(sc['id'], b['n']) for sc in SB['scenes'] for b in sc['beats'] if not b['who'] and 'style_hero' in RQ['sc_' + b['ids'][0]]['refs'] and (sc['id'], b['n']) not in KEEP]

@@ -1,4 +1,4 @@
-# round 113d - shot series for "bifrost" (six shots per frame to choose from, Zeldor first)
+# round 113d - shot series for "bifrost" (six shots per frame to choose from, Zoldor first)
 sc_ss_bifrost_01_1
 sc_ss_bifrost_01_2_m
 sc_ss_bifrost_01_3_m

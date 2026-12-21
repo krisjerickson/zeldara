@@ -1,4 +1,4 @@
-# Zeldara round 64d / 65: painted art for two of Kris's requests (scenery wave 67, 2 sheets):
+# Zola round 64d / 65: painted art for two of Kris's requests (scenery wave 67, 2 sheets):
 #   - the monster shots (Kris, fighting Xal'zor: "old pixel effects, like a circle with a plus sign in the middle") - eight painted shots;
 #   - the collapse of Muspelheim (Kris: the falling rocks "should put up barriers ... we might need new sprite images") - rubble heaps and a falling boulder.
 #   - the city of Asgard (scenery wave 68, 3 sheets; Kris: "asgard needs to be filled up with other buildings" - card: "A living city").

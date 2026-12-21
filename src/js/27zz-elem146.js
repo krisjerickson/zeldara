@@ -11,7 +11,7 @@
 // ║ Switch: ZELT146.on.
 // ═══════════════════════════════════════════════════════════════════════
 var ZELT146={ on:true,
-  SITES:{ silverwood:['shadow','grass'], sunken_courtyard:['earth','grass'], elven_library:['grass','storm'], hyrule_keep:['earth','shadow'], mushroom_forest:['grass','shadow'],
+  SITES:{ silverwood:['shadow','grass'], sunken_courtyard:['earth','grass'], elven_library:['grass','storm'], pale_keep:['earth','shadow'], mushroom_forest:['grass','shadow'],
     frost_cathedral:['storm','water'], lake_ring:['water','grass'], moonglass:['water','shadow'], crystal_grotto:['water','earth'], root_hollow:['grass','earth'],
     observatory:['storm','earth'], bone_pit:['earth','shadow'], sky_cloister:['storm','water'], rivendell:['water','grass'], pillared_hall:['earth','shadow'],
     dawn_sanctum:['shadow','fire'], lava_archipelago:['fire','earth'], reflecting_hall:['shadow','earth'], boulder_field:['earth','fire'], spiral_chasm:['fire','storm'] },

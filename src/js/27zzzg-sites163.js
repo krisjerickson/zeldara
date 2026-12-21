@@ -10,7 +10,7 @@
 // ║   (a ledge of second ground above the cave floor, ramps at its ends) on the lower floors.
 // ═══════════════════════════════════════════════════════════════════════
 var ZS163={ on:true, K:1.32,
-  SIZE:{silverwood:[64,56], elven_library:[66,56], hyrule_keep:[3*19+6,3*15+6], sunken_courtyard:[98,74], mushroom_forest:[90,68]},
+  SIZE:{silverwood:[64,56], elven_library:[66,56], pale_keep:[3*19+6,3*15+6], sunken_courtyard:[98,74], mushroom_forest:[90,68]},
   SHAPE:{silverwood:['T','H','T','L'], elven_library:['H','T','L','H']},
   // cut the outline: corner blocks go back to the world outside, and the new edges get walls
   shape:function(c,kind,fi){ var W=c.W, H=c.H, R=c.R, cw=Math.round(W*(0.2+R.f()*0.06)), chh=Math.round(H*(0.24+R.f()*0.06)), cut=[];
@@ -47,11 +47,11 @@ var ZS163={ on:true, K:1.32,
   apply:function(){ if(typeof ZSP==='undefined'||!ZSP.T||!ZS163.on)return; var T=ZSP.T;
     Object.keys(ZS163.SIZE).forEach(function(id){ var D=T[id]; if(!D||D._r163)return; var g0=D.gen, S=ZS163.SIZE[id];
       D.s=function(){ return S.slice(); }; D._r163=1; D.arena=D.arena?[Math.round(D.arena[0]*1.15),Math.round(D.arena[1]*1.15)]:D.arena;
-      if(id==='hyrule_keep')g0=function(c,fi,nf){ ZS147.L.ring(c,fi,nf,{cw:19,ch:15,rubble:12+fi*3}); };      /* the courtyards themselves bigger (19 × 15, were 14 × 11) */
+      if(id==='pale_keep')g0=function(c,fi,nf){ ZS147.L.ring(c,fi,nf,{cw:19,ch:15,rubble:12+fi*3}); };      /* the courtyards themselves bigger (19 × 15, were 14 × 11) */
       D.gen=function(c,fi,nf){ g0.call(this,c,fi,nf);
         if(ZS163.SHAPE[id])ZS163.shape(c,ZS163.SHAPE[id][fi%4],fi);
         if(id==='sunken_courtyard'||id==='mushroom_forest'){ ZS163.mines(c,id==='sunken_courtyard'?3:2); if(fi<nf-1)ZS163.terrace(c); if(c.hints.rim)c.hints.rim(); }
-        if(id==='hyrule_keep'){ var R=c.R; for(var k=0;k<6;k++){ var x=R.i(4,c.W-5), y=R.i(4,c.H-5); if(c.get(x,y)===1)c.ell(x,y,R.i(1,2),1,5,1); } }      /* the meadow coming back through the bigger courtyards */
+        if(id==='pale_keep'){ var R=c.R; for(var k=0;k<6;k++){ var x=R.i(4,c.W-5), y=R.i(4,c.H-5); if(c.get(x,y)===1)c.ell(x,y,R.i(1,2),1,5,1); } }      /* the meadow coming back through the bigger courtyards */
         ZS163.fixHints(c); c.hints.r163=1; }; }); },
   // the way up, the middle and the calm spots must stand on ground after a cut
   fixHints:function(c){ var ok=function(p){ var v=p&&c.get(Math.round(p[0]),Math.round(p[1])); return v===1||v===5; };
@@ -63,7 +63,7 @@ ZS163.apply();
 //    middle floor of the Silverwood hall and the Pale Keep, the stair down stands behind a raised drawbridge; three rope winches round the floor
 //    each carry notches (I, II, III); turned in the order of their notches they lower it, a wrong one lets every rope run out again. Built on the
 //    round-147 "in order" machinery (tune), with the painted winches and drawbridge (r151 pz_rwinch, pz_dbridge_up/down). ──
-ZS163.BRIDGE={silverwood:1, hyrule_keep:0};      /* the floor (index) that has it */
+ZS163.BRIDGE={silverwood:1, pale_keep:0};      /* the floor (index) that has it */
 ZS163.REC={obj:'rwinch', lab:'Turn the rope winch', light:'#ffd890',
   say:{seal:'The stair is beyond a raised drawbridge. Three rope winches hold it up — their notches tell the order', wake:'The rope pays out and the drawbridge creaks lower', done:'The last winch turns — the drawbridge thunders down over the gap', wrong:'The ropes run out and the drawbridge swings back up. Start again from the winch with one notch'}};
 (function(){ if(typeof ZS147==='undefined'||!ZS147.P||!ZS147.P.place)return; var p0=ZS147.P.place;

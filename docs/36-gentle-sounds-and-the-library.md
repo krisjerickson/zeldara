@@ -64,7 +64,7 @@ The game plays them as soon as they are in (27z); until then the old ones play.
 - **Furniture:** a tall bookshelf, a low bookcase, a scroll rack, rune tablets, a saga lectern, a reading table, a map table with the map of Runeheim, a library ladder, a candle stand and a saga stone.
 - **On the walls:** a World Tree panel, four realm banners, a rune window and a star chart.
 
-**Your Home (requested):** a second bed. It is empty and made by day; at night the other twin is asleep in it with a book on their chest, in a Zeldor and a Zeldara version.
+**Your Home (requested):** a second bed. It is empty and made by day; at night the other twin is asleep in it with a book on their chest, in a Zoldor and a Zola version.
 
 **How it will work (to build once the pictures are in):**
 

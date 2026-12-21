@@ -42,7 +42,7 @@
    ]
   ]
  },
- "hyrule_keep": {
+ "pale_keep": {
   "info": {
    "n": 1,
    "name": "The Pale Keep",
@@ -50,11 +50,11 @@
   },
   "shots": [
    [
-    "shot_hyrule_keep_main.png",
+    "shot_pale_keep_main.png",
     "\ud83d\udd12 The portcullis is down. Its winches are in the gatehouses"
    ],
    [
-    "shot_hyrule_keep_secret.png",
+    "shot_pale_keep_secret.png",
     "The cracked wall will not move \u2014 not until this floor's puzzle is done"
    ]
   ]

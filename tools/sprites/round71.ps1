@@ -1,4 +1,4 @@
-# Zeldara round 68d: THE HAMLETS and THE FIRST SAGA PANELS (doc 30).
+# Zola round 68d: THE HAMLETS and THE FIRST SAGA PANELS (doc 30).
 #   Scenery wave 75 (6 sheets): a workshop for each of the 20 trades of the freed spirits (4 per sheet) and a sheet of new cottages,
 #   a well, a play yard and a settler's cart - the hamlets that stand in the runestone rings after the credits.
 #   Scenery wave 76 (11 panels): the opening (the empty cradles, the storm, the basket, the twins raised, their rune eyes, the send-off)

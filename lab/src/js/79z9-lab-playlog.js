@@ -20,11 +20,11 @@
     designs:[{id:'playlog',name:'Play log'}],
     render:function(){ setTimeout(function(){ var t=document.getElementById('pl-in'), f=document.getElementById('pl-file'), o=document.getElementById('pl-out'); if(!t)return;
         var add=function(txt){ try{ var j=JSON.parse(txt); if(j&&j.log){ LOGS.push(j); o.innerHTML=view(); return true; } }catch(e){} return false; };
-        document.getElementById('pl-add').onclick=function(){ if(!add(t.value)){ t.value=''; t.placeholder='That did not look like a Zeldara play log — paste the whole of it.'; } else t.value=''; };
+        document.getElementById('pl-add').onclick=function(){ if(!add(t.value)){ t.value=''; t.placeholder='That did not look like a Zola play log — paste the whole of it.'; } else t.value=''; };
         document.getElementById('pl-clear').onclick=function(){ LOGS.length=0; o.innerHTML=view(); };
         f.onchange=function(){ [].forEach.call(f.files,function(fl){ var r=new FileReader(); r.onload=function(){ add(r.result); }; r.readAsText(fl); }); };
         o.innerHTML=view(); },0);
-      return '<div class="pl-in"><textarea id="pl-in" placeholder="Paste a play log here (it starts with {&quot;game&quot;:&quot;zeldara&quot;…)"></textarea><div><button class="vbtn" id="pl-add">Add this log</button> <label class="vbtn">Open files… <input type="file" id="pl-file" accept=".json" multiple hidden></label> <button class="vbtn" id="pl-clear">Clear</button></div></div><div id="pl-out"></div>'; } });
+      return '<div class="pl-in"><textarea id="pl-in" placeholder="Paste a play log here (it starts with {&quot;game&quot;:&quot;zola-and-zoldor&quot;…)"></textarea><div><button class="vbtn" id="pl-add">Add this log</button> <label class="vbtn">Open files… <input type="file" id="pl-file" accept=".json" multiple hidden></label> <button class="vbtn" id="pl-clear">Clear</button></div></div><div id="pl-out"></div>'; } });
   var st=document.createElement('style'); st.textContent='.pl-in textarea{width:100%;min-height:70px;background:#0a0c14;color:#c8d4e4;border:1px solid #2a3a50;border-radius:8px;font:12px monospace}.pl-sum{font:600 14px "Segoe UI";color:#ffe9a8;margin:10px 0}.pl-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:14px}'+
     '.pl-g h4{margin:0 0 6px;font:600 14px "Segoe UI";color:#bff8ff}.pl-t{width:100%;border-collapse:collapse;font:12.5px "Segoe UI";color:#c8d4e4}.pl-t td{padding:2px 4px}.pl-t td:first-child{width:42%}.pl-t i{display:block;height:10px;border-radius:5px;background:linear-gradient(90deg,#3c8ce8,#7fd0ff)}.pl-t small{color:#8aa0b8}.pl-none{color:#8aa0b8;font:13px "Segoe UI"}';
   document.head.appendChild(st);

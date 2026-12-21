@@ -46,7 +46,7 @@ with sync_playwright() as p:
     check('Segment filter: dungeon ranged shows 10', pg.evaluate("document.querySelectorAll('.mn-card').length") == 10)
     pg.click('.mn-v[data-v="pick"]'); pg.wait_for_timeout(300)
     pg.fill('.mn-notes', 'make it a kobold'); pg.wait_for_timeout(1200)
-    st = pg.evaluate("(()=>{ var k=Object.keys(LabApp.picks).find(k=>k.indexOf('monsters-')===0&&LabApp.picks[k].verdict==='pick'); return {k:k, p:LabApp.picks[k], txt:document.querySelector('.mn-seg[data-seg=ranged] .n').textContent, ls:localStorage.getItem('zeldara-lab-picks').indexOf('make it a kobold')>=0}; })()")
+    st = pg.evaluate("(()=>{ var k=Object.keys(LabApp.picks).find(k=>k.indexOf('monsters-')===0&&LabApp.picks[k].verdict==='pick'); return {k:k, p:LabApp.picks[k], txt:document.querySelector('.mn-seg[data-seg=ranged] .n').textContent, ls:localStorage.getItem('qoz-lab-picks').indexOf('make it a kobold')>=0}; })()")
     check('Pick + notes are stored and the counter updates', st['p'] and st['p'].get('notes') == 'make it a kobold' and st['txt'].startswith('1 /') and st['ls'], st)
     pg.click('.mn-sh[data-sh="picked"]'); pg.wait_for_timeout(300)
     check('"Picked" filter shows just the picked one', pg.evaluate("document.querySelectorAll('.mn-card').length") == 1)

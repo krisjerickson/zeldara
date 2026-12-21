@@ -1,6 +1,6 @@
-# Zeldara round 80: THE TWIN'S LIBRARY (wave 90, src/js/07zt7-art-r80.js) - the Norse timber saga-hall near your Home (two takes to
+# Zola round 80: THE TWIN'S LIBRARY (wave 90, src/js/07zt7-art-r80.js) - the Norse timber saga-hall near your Home (two takes to
 # pick from in the Lab), its furniture and wall pieces, and the second bed in your Home (empty by day; the twin asleep in it at night,
-# a Zeldor and a Zeldara version). 4 sheets.
+# a Zoldor and a Zola version). 4 sheets.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

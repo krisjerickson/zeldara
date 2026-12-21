@@ -28,7 +28,7 @@ Kris: "we still need to edit for final cut scene videos, especially making sure 
 **In the game:**
 - `src/js/16w3-series-cuts.js` (written by the tool) gives `ZSC.CLIPS.spirit` the frame cuts.
 - The first line shows on its black screen, then each frame plays its part of the video, its words building under it.
-- **Zeldor only:** the cut is Zeldor's version (`hero:'m'`; `ZSC.seg` now checks the hero). Zeldara keeps the paintings until her shots are painted.
+- **Zoldor only:** the cut is Zoldor's version (`hero:'m'`; `ZSC.seg` now checks the hero). Zola keeps the paintings until her shots are painted.
 
 **In the Lab:** Shot series — pick opens on the first spirit freed with **🎬 The final cut**: the video, its words under it as the game shows them, and the edit, frame by frame (each shot's length, camera move and cut).
 

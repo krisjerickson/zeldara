@@ -1,4 +1,4 @@
-# Monsters, characters, spawning & the Zeldara Tome (Phase 4, Sept 2026)
+# Monsters, characters, spawning & the Zola Tome (Phase 4, Sept 2026)
 
 ## The roster
 - 240 monsters, all kept by Kris: per quadrant 20 **mainland**, 10 **dungeon melee**, 10 **dungeon ranged**, 20 **tower** (magic).
@@ -26,7 +26,7 @@
 2. Add a kit line with `MKIT(id, '...')` in `07r-monster-kits.js` (or map it in `MON_LEGACY`).
 3. Run `python tests/test_monsters.py <id>` — it checks that it spawns, uses its kit and acts on the player.
 
-## The Zeldara Tome (`26-tome.js`)
+## The Zola Tome (`26-tome.js`)
 - T key or the 📖 Tome button. Chapters (each grouped by quadrant, light colour per quadrant): Monsters (240 + 56 bosses: guardians, evolved phase forms, castle wardens), Mounts, Familiars, Spells, Items, Places (40 zones, the village, all sites, 20 boss arenas, 60 camp types, 12 castles), Characters (craftsmen + villagers).
 - Entries fill in when you meet a monster (within ~280 px), own a mount/familiar/item/spell, visit a zone or site, or enter a building; locked ones show a ??? silhouette and a hint.
 - Stored in `playerState.tome` (saved with the game).

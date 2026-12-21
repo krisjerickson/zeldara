@@ -45,12 +45,12 @@ def main():
         pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=PHASER, content_type="application/javascript"))
         html = open(INDEX, encoding='utf-8').read(); root = os.path.dirname(os.path.abspath(INDEX))
         def _serve(r):
-            u = r.request.url.split('zeldara.test/', 1)[1].split('?')[0]; f = os.path.join(root, u)
+            u = r.request.url.split('zola.test/', 1)[1].split('?')[0]; f = os.path.join(root, u)
             if u.startswith('assets/'): return r.fulfill(path=f) if os.path.isfile(f) else r.fulfill(status=404, body='')
             return r.fulfill(body=html, content_type="text/html")
-        pg.route("http://zeldara.test/**", _serve); pg.add_init_script(INIT)
+        pg.route("http://zola.test/**", _serve); pg.add_init_script(INIT)
         if PHONE: cdp = ctx.new_cdp_session(pg); cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
-        t0 = pg.evaluate("performance.now()"); pg.goto("http://zeldara.test/index.html"); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=120000)
+        t0 = pg.evaluate("performance.now()"); pg.goto("http://zola.test/index.html"); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=120000)
         boot = {'titleMs': round(pg.evaluate("performance.now()")), 'jsKB': round(len(html) / 1024)}
         pg.evaluate("(()=>{ try{ ZFT.on=false; ZLEAVE.on=false; ZDeath.auto=true; }catch(e){} game.scene.getScene('Title').scene.start('Boot',{newGame:true}); window.__ng=performance.now(); })()")
         pg.wait_for_function("game.scene.isActive('World')&&!!game.scene.getScene('World').player", timeout=180000)

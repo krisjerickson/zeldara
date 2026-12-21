@@ -1,4 +1,4 @@
-# Zeldara round 52: four sheets (wave 53) - the trapped and freed spirits (animated), spirit groups and bindstones, the Glimmerhall and Solveig, and the Soulglass icons
+# Zola round 52: four sheets (wave 53) - the trapped and freed spirits (animated), spirit groups and bindstones, the Glimmerhall and Solveig, and the Soulglass icons
 # (Kris: "Spirits should look like people").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

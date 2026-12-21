@@ -23,7 +23,7 @@ import os, re, sys, json, glob
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 SRC = os.path.join(R, 'src', 'villagers')
 POOLS = ['talk', 'shop', 'bark', 'gossip']
-# the Saga's secrets (docs/agent-context/zeldara-saga.md §7): before the end, no god is named, no word of why the twins have their gift
+# the Saga's secrets (docs/agent-context/zola-saga.md §7): before the end, no god is named, no word of why the twins have their gift
 # or who sent the basket, and no word that the masked one is false; no children before the celebration
 SECRET = re.compile(r"\b(Odin|Freya|Allfather|All-father|impostor|false god|sparks? of|sent you down|their last gift|newborn|babies|baby)\b", re.I)
 AFTER_ONLY = {'odin', 'freya', 'pip', 'wren'}      # they are only in the village after the end
@@ -110,7 +110,7 @@ def main():
     tot = sum(s['count'] for s in story.values())
     md = ['# 66 — The villagers: backstories and voices', '',
           'Round 114. Kris: *"start by creating entire backstories for each character, and making sure all these narratives work within the overall saga. From that the character\'s lines with their personality can come forth."*', '',
-          'Each villager has a backstory that fits the Saga (docs/agent-context/zeldara-saga.md), and about three lines for every time you meet them, at least 40 each: %d lines for %d villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game\'s lines and the Lab\'s "Meet the villagers" panel from it.' % (tot, len(story)), '',
+          'Each villager has a backstory that fits the Saga (docs/agent-context/zola-saga.md), and about three lines for every time you meet them, at least 40 each: %d lines for %d villagers. The source is `src/villagers/<key>.md`; `tools/voices/build_voices.py` builds the game\'s lines and the Lab\'s "Meet the villagers" panel from it.' % (tot, len(story)), '',
           '| Villager | Met | Lines (target) |', '|---|---|---|']
     for k, s in sorted(story.items(), key=lambda x: -x[1]['meets']):
         md.append('| %s | %d | %d (%d) |' % (s['name'], s['meets'], s['count'], s['target']))

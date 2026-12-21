@@ -19,7 +19,7 @@
   var set=function(k,v){ var p=LabApp.picks[k]=LabApp.picks[k]||{}; p.verdict=v; LabApp.persist(k); };
   var SN={}; D.styles.forEach(function(s){ SN[s.id]=s; });
   var SC=SB.find(function(s){ return s.id==='opening'; });
-  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zeldor').replace(/\{O\}/g,'Zeldara'); }):[];
+  var CAPS=SC?SC.beats.slice(0,6).map(function(b){ return String(b.cap||'').replace(/\{H\}/g,'Zoldor').replace(/\{O\}/g,'Zola'); }):[];
   // ── the words: five ways under the picture ──
   var OPT=[['build','Fragments that build','each part of the sentence fades in and rises gently into place after the last; the whole line fades out before the cut'],
            ['swap','One fragment at a time','each part replaces the one before with a slow crossfade, like a trailer\'s words'],

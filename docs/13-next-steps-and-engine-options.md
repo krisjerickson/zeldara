@@ -37,16 +37,16 @@ Checked in the code today:
 
 Steps 2–4 are about 4–5 sessions and turn the current build into a complete game. Steps 6–7 are the visual overhaul.
 
-## 3. Would rebuilding Zeldara in Next.js help?
+## 3. Would rebuilding Zola in Next.js help?
 
 Short answer: **no for the game, yes for what is around it** — and that part is already done.
 
-Next.js is a framework for web pages. It decides how pages are built, routed and delivered. It does not draw anything inside a game canvas. Zeldara's world, monsters and effects are drawn by Phaser on a WebGL canvas, and that would be exactly the same inside a Next.js app.
+Next.js is a framework for web pages. It decides how pages are built, routed and delivered. It does not draw anything inside a game canvas. Zola's world, monsters and effects are drawn by Phaser on a WebGL canvas, and that would be exactly the same inside a Next.js app.
 
-| Area | What Next.js changes | For Zeldara |
+| Area | What Next.js changes | For Zola |
 |---|---|---|
 | Visuals in the game | Nothing. The canvas is drawn by the game engine | No gain |
-| Latency while playing | Nothing. Frame rate and input lag depend on the game loop and the GPU. Zeldara is single-player and runs fully in the browser, so there is no server in the loop | No gain |
+| Latency while playing | Nothing. Frame rate and input lag depend on the game loop and the GPU. Zola is single-player and runs fully in the browser, so there is no server in the loop | No gain |
 | First load | Pages are pre-built and served from Vercel's edge; code can be split and loaded when needed | Small gain. The home page already does this. The game is one 2.4 MB file that loads once and is then cached |
 | Home page, marketing pages, a wiki or Tome on the web | Strong: real HTML, good for search and link previews | Already in place (`/` is a Next.js page) |
 | Accounts, cloud saves, leaderboards | Strong: server routes sit beside the pages and connect to a database such as Supabase | The real reason to grow the Next.js side later. Saves are already written so Supabase can plug in |
@@ -67,7 +67,7 @@ Sizes are for an empty project, from a 2026 engine comparison (see sources).
 | **Phaser 4** (released April 2026) | Same framework, rebuilt WebGL renderer | Phaser says most games on the standard API need "a few hours" to move. Tile layers drawn on the GPU at a fixed cost however many tiles are visible; a sprite layer drawn in one call; filters and real-time lighting; less data per sprite | Canvas fallback is deprecated; a few effects and objects were removed; our canvas-painted textures and streamed world need a careful test pass | **Best upgrade.** We use no custom render pipelines, which is the hard part of the move |
 | **PixiJS v8** | A renderer only (about 200 KB), WebGL and WebGPU | Fastest 2D drawing; fine control over effects | Not a game engine: no scenes, physics, input, audio or tilemaps. All of that would be written by hand | Poor. A rewrite to gain speed we do not lack |
 | **Excalibur / Kaplay** | Small TypeScript 2D engines | Clean, modern code | Smaller communities; Excalibur is still before 1.0; full rewrite | Poor |
-| **Godot 4, web export** | Full editor-based engine | Real editor, tilemap and animation tools, lighting, particles; also exports to desktop and mobile apps | About 9 MB compressed before any game content; web export is WebGL 2 only; Safari and iPhone support is a known weak spot; full rewrite in another language; cannot run as a Claude artifact | Only if Zeldara should also become a Steam or app-store game |
+| **Godot 4, web export** | Full editor-based engine | Real editor, tilemap and animation tools, lighting, particles; also exports to desktop and mobile apps | About 9 MB compressed before any game content; web export is WebGL 2 only; Safari and iPhone support is a known weak spot; full rewrite in another language; cannot run as a Claude artifact | Only if Zola should also become a Steam or app-store game |
 | **Unity, web export** | Full commercial engine | Largest tool and asset ecosystem | About 8 MB minimum, slow first load, heavy on phone browsers; full rewrite | Poor for a web-first game |
 | **Defold** | Small engine with an editor | About 1.1 MB, fast loads, good on mobile web | Lua, smaller community, full rewrite | Good engine, wrong moment |
 | **Construct / GDevelop** | No-code editors | Fast to start | Hard to drive from code, which is how this project is built | Poor |
@@ -119,7 +119,7 @@ Not run on Phaser 4 yet: monsters (long), round 7, 8, 8b, 14, waystone clicks, s
 
 ### What has to change (found by the trial and a code audit)
 
-| Change in Phaser 4 | Uses in Zeldara | What breaks if left | Work |
+| Change in Phaser 4 | Uses in Zola | What breaks if left | Work |
 |---|---|---|---|
 | `createBitmapMask` removed → Mask filter | 1 (`10c-world-render.js`, the lava glow layer) | **Fatal:** every map chunk with lava throws an error each frame; this is what failed the waystone tests | Small |
 | `setTintFill` removed → `setTint` + `setTintMode(FILL)` | 5 (white hit-flash on monsters, characters, bosses) | Flash does not show; an error is logged | Trivial |
@@ -183,7 +183,7 @@ Low-risk way to do it: a build switch that picks the engine version, so 3.60 sta
 2. Do phones matter (touch controls now or later)?
 3. Phaser 4 upgrade: before the sprite waves, after, or not at all?
 4. Sprite waves: Claude-drawn pixel sprites picked in the Lab, or restart the ChatGPT painted route?
-5. Should Zeldara ever leave the browser (Steam, app stores)? Only a "yes" makes Godot worth a rewrite.
+5. Should Zola ever leave the browser (Steam, app stores)? Only a "yes" makes Godot worth a rewrite.
 
 ## Sources
 

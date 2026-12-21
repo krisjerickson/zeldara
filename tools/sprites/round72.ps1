@@ -1,4 +1,4 @@
-# Zeldara round 69: FIVE SAGA PANELS AGAIN, WITHOUT THE HERO (doc 30).
+# Zola round 69: FIVE SAGA PANELS AGAIN, WITHOUT THE HERO (doc 30).
 #   Scenery wave 77 (5 panels): the storm on the runestones, the Ash Night, the Stone-Fall, the Black Tide, the Long Quiet - they happen
 #   long before the twins were born, so no hero in them this time. The six good panels from round 71 are the style reference.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.

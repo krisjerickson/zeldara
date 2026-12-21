@@ -14,7 +14,7 @@ def sheet(sid, fam, title, items, cols=3, rows=2, refs=('sc_dng_3',), kind='obj'
 STAIRS = [('silverwood', 'Silverwood Palace', 'living silver birch roots grown into steps, pale silver bark, small violet-shaded leaves along the edges', 'climbing up into the silver canopy'),
           ('sunken_courtyard', 'the Sunken Courtyard', 'old marble steps half buried in packed earth, roots across them, a broken mosaic border', 'leading down into the earth'),
           ('elven_library', 'the Leafbound Library', 'a curving wooden stair wound with green vines, a rail of carved book spines', 'climbing up to the next gallery'),
-          ('hyrule_keep', 'the Pale Keep', 'pale limestone steps with grass growing through the cracks, an iron handrail', 'climbing up the keep'),
+          ('pale_keep', 'the Pale Keep', 'pale limestone steps with grass growing through the cracks, an iron handrail', 'climbing up the keep'),
           ('mushroom_forest', 'the Toadstool Deep', 'giant shelf mushrooms in teal and pink forming steps, glowing faintly', 'leading down into the glowing deep')]
 it = []
 for d, n, look, on in STAIRS:

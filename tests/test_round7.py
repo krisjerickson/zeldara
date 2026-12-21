@@ -34,7 +34,7 @@ with game() as g:
         check('Names: the picked option names each boss everywhere (keeps its old title)', n[0]=='Grubnash the Great, the Goblin King' and n[1].startswith('Malgorath Ascendant') and n[2].startswith('Malgorath') and 'GRUBNASH' in n[3] and n[4]=='boss_goblin_king', n)
         t=g.js("(()=>{ var fr=Tome.frames(CHAR_BY_ID.boss_goblin_king.spec); return [fr.length, fr[0].width, !!CHAR_BY_ID.boss_goblin_king.spec._smooth]; })()")
         check('Tome shows painted boss portraits (4 smooth 128 px frames)', t==[4,128,True], t)
-        m=g.js("(()=>{ var a=ZSFX.muted; ZSFX.setMuted(true); var on=[ZSFX.muted, localStorage.getItem('zeldara_mute'), document.getElementById('mute-btn').textContent]; ZSFX.setMuted(a); return on; })()")
+        m=g.js("(()=>{ var a=ZSFX.muted; ZSFX.setMuted(true); var on=[ZSFX.muted, localStorage.getItem('qoz_mute'), document.getElementById('mute-btn').textContent]; ZSFX.setMuted(a); return on; })()")
         check('Sound: 🔇 mute button toggles and is remembered', m==[True,'1','🔇'], m)
 
     if only in (None,'game'):
