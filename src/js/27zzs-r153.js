@@ -102,7 +102,7 @@ var ZK153={ on:true, GUARDS:[0,2,3,3], HP:1.6, SCALE:1.18, FLEE:0.45,
     var M=sc.monsters.filter(function(m){ return m&&!m.dead&&m.hp>0&&!m.isBoss&&!m._r151ward&&!(m._m&&m._m.hidden); }); if(!M.length)return;
     var a=M.find(function(m){ return m.alpha; })||M.slice().sort(function(x,y){ return (y.maxHp||y.hp)-(x.maxHp||x.hp); })[0];
     a._k153=kind; a._k153O=held; var KF=ZK153.k(sc.floor); a.maxHp=Math.round((a.maxHp||a.hp)*KF.hp); a.hp=a.maxHp; if(a._hp!==undefined)a._hp=a.hp; if(a.atk)a.atk=Math.round(a.atk*KF.atk); a._k153k=KF; try{ if(a.cont)a.cont.setScale(a.cont.scaleX*KF.sc,a.cont.scaleY*KF.sc); }catch(e){}
-    try{ a._k153t=domText(sc,a.x,a.y-46,'⚜ The Keeper',{fontSize:'8px',color:'#ffe08a',fontFamily:'Segoe UI',fontStyle:'bold',stroke:'#000',strokeThickness:3}).setOrigin(0.5).setDepth(9300); }catch(e){}
+    try{ a._k153t=domText(sc,a.x,a.y-46,'⚜ The Keeper',{fontSize:'9px',color:'#ffe08a',fontFamily:'Segoe UI',fontStyle:'bold',stroke:'#000',strokeThickness:3}).setOrigin(0.5).setDepth(9300); }catch(e){}
     M.filter(function(m){ return m!==a; }).sort(function(x,y){ return Math.hypot(x.x-a.x,x.y-a.y)-Math.hypot(y.x-a.x,y.y-a.y); }).slice(0,ZK153.GUARDS[L]+KF.g).forEach(function(g,i){ var an=i/(ZK153.GUARDS[L]+KF.g)*Math.PI*2; g.spawnX=a.x+Math.cos(an)*TILE*1.6; g.spawnY=a.y+Math.sin(an)*TILE*1.6; g._k153guard=1; });
     if(held){ held._k153held=true; held.on=true;      /* held by the Keeper: not there to take */ try{ if(held.im)held.im.setVisible(false); if(held.gl)held.gl.setVisible(false); }catch(e){} }
     sc._k153=a; KD[sc.floor]='kept';
@@ -151,7 +151,7 @@ setTimeout(function(){ if(typeof BuildingScene==='undefined')return; var P=Build
         var ix=Math.min(b.right,R0.x+R0.w)-Math.max(b.x,R0.x), iy=Math.min(b.bottom,R0.y+R0.h)-Math.max(b.y,R0.y); if(ix>R0.w*0.3&&iy>R0.h*0.3&&b.bottom<=D.y+TILE*0.5){ o.setVisible(false); self._gr153hid.push(o); } });
       this._gr153im=id?_scn().image(this,id,D.x,D.y+2,1,D.y+2,{shadow:false}):this.add.image(D.x,D.y+2,ZGR153.doorTex(this)).setOrigin(0.5,1).setDepth(D.y+2);
       if(this._gr153im){ if(id&&this._gr153im.setDisplaySize){ var k=dh/Math.max(1,this._gr153im.displayHeight); this._gr153im.setScale(this._gr153im.scaleX*k); } else if(!id)this._gr153im.setScale(dh/46); }
-      domText(this,D.x,D.y-TILE*2.35,'Glory',{fontSize:'7px',color:'#ffe08a',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(0.5).setDepth(9400);
+      domText(this,D.x,D.y-TILE*2.35,'Glory',{fontSize:'9px',color:'#ffe08a',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(0.5).setDepth(9400);
       // the twin, the first time after the first cleared site
       var ps=this.worldScene.playerState; if(ZGR153.has(ps)&&!ps.gloryShown){ var O=ZGR153.twin(ps); try{ var im=this.add.image(D.x-TILE,D.y+TILE*1.2,'__WHITE').setOrigin(0.5,1); if(typeof ZAtlas!=='undefined'&&ZAtlas.set(im,O.ch,'idle','f',0)){ im.setScale(ZAtlas.heroK()*0.85).setDepth(D.y+TILE*1.2); this._gr153twin=im; } else im.destroy(); }catch(e){}
         var self=this; this.time.delayedCall(700,function(){ try{ (typeof ZDLG!=='undefined'?ZDLG.say(O.name,'There — the new door at the back. They\'ve woven something for us. Come and see!',{id:O.ch}):showNotif('💬 '+O.name+': "There — the new door at the back. They\'ve woven something for us. Come and see!"','#ffe9a8')); }catch(e){} }); } }catch(e){ console.warn('gr153 door',e); } return r; };

@@ -37,7 +37,7 @@ function updateHUD(state){
   // Update spell + magic weapon slots in action bar
   var spItem=ITEMS[eq.spell];
   _hudW('action-spell-slot','html','<div class="aib-key">X</div><div class="aib-ico">'+(spItem?ZIcon.of(spItem,1.75):ZIcon.html('ui_spell','✨',1.75))+'</div><div class="aib-lbl">'+(spItem?spItem.name.replace(/ Tome/,'').replace(/ Scroll/,'').substr(0,8):'Spell')+'</div>'
-      +(spItem&&ITEMS[eq.mWeapon]?'<div style="font-size:8px;color:#bb88ff;margin-top:1px">×'+(ITEMS[eq.mWeapon].spellMult||1)+'</div>':''));
+      +(spItem&&ITEMS[eq.mWeapon]?'<div style="font-size:9px;color:#bb88ff;margin-top:1px">×'+(ITEMS[eq.mWeapon].spellMult||1)+'</div>':''));
 }
 
 // round 45 (Kris: "for special skill, the cooldown should be down on the button … when you select a skill, the icon should change to show the skill
@@ -422,7 +422,7 @@ function updateInventoryModal(ps){
       var st='';if(item.atk)st='+'+item.atk+' ATK';if(item.def)st+=(st?' ':'')+'+'+item.def+' DEF';
       return '<div class="pd-slot2 pd-filled" onclick="'+cf+'">'+'<div class="pd-label2">'+SLBL[sk]+'</div><div class="pd-icon2">'+ZIcon.of(item,1.5)+'</div><div class="pd-name2">'+item.name+'</div>'+(st?'<div class="pd-stat2">'+st+'</div>':'')+'</div>';
     }else{
-      return '<div class="pd-slot2 pd-empty2" onclick="'+cf+'">'+'<div class="pd-label2">'+SLBL[sk]+'</div><div class="pd-icon2" style="font-size:15px;opacity:.3">'+( SICO[sk]||'?')+'</div><div style="font-size:8px;color:#446;margin-top:2px">empty</div></div>';
+      return '<div class="pd-slot2 pd-empty2" onclick="'+cf+'">'+'<div class="pd-label2">'+SLBL[sk]+'</div><div class="pd-icon2" style="font-size:15px;opacity:.3">'+( SICO[sk]||'?')+'</div><div style="font-size:9px;color:#446;margin-top:2px">empty</div></div>';
     }
   }
   if(activeTab==='equip'){
@@ -449,17 +449,17 @@ function updateInventoryModal(ps){
     var _spIt=(ps.equip&&ps.equip.special)?ITEMS[ps.equip.special]:null;
     var sk2Name=_spIt?_spIt.name:'none';
     var sk2Icon=_spIt?_spIt.icon:'⚡';
-    h+='<div class="pd-active-slot'+(sk2Name!=='none'?' pd-active-filled':'')+'" onclick="showQuickPick(\'special\')">'+'<div class="pd-label2">Special</div><div class="pd-icon2">'+sk2Icon+'</div><div style="font-size:8px;color:'+(sk2Name!=='none'?'#aaddff':'#446')+';margin-top:2px">'+sk2Name+'</div></div>';
+    h+='<div class="pd-active-slot'+(sk2Name!=='none'?' pd-active-filled':'')+'" onclick="showQuickPick(\'special\')">'+'<div class="pd-label2">Special</div><div class="pd-icon2">'+sk2Icon+'</div><div style="font-size:9px;color:'+(sk2Name!=='none'?'#aaddff':'#446')+';margin-top:2px">'+sk2Name+'</div></div>';
     var mnt=ps.mount?MOUNTS[ps.mount]:null;
-    h+='<div class="pd-active-slot'+(mnt?' pd-active-filled':'')+'" onclick="window._mountKey&&window._mountKey()">'+'<div class="pd-label2">Mount</div><div class="pd-icon2">'+(mnt?mnt.icon:'🐎')+'</div><div style="font-size:8px;color:'+(mnt?'#aaddff':'#446')+';margin-top:2px">'+(mnt?mnt.n:'none')+'</div></div>';
+    h+='<div class="pd-active-slot'+(mnt?' pd-active-filled':'')+'" onclick="window._mountKey&&window._mountKey()">'+'<div class="pd-label2">Mount</div><div class="pd-icon2">'+(mnt?mnt.icon:'🐎')+'</div><div style="font-size:9px;color:'+(mnt?'#aaddff':'#446')+';margin-top:2px">'+(mnt?mnt.n:'none')+'</div></div>';
     var fam=ps.familiar?FAMILIARS[ps.familiar]:null;
-    h+='<div class="pd-active-slot'+(fam?' pd-active-filled':'')+'" onclick="showQuickPick(\'familiar\')">'+'<div class="pd-label2">Familiar</div><div class="pd-icon2">'+(fam?fam.icon:'🐾')+'</div><div style="font-size:8px;color:'+(fam?'#aaddff':'#446')+';margin-top:2px">'+(fam?fam.n:'none')+'</div></div>';
+    h+='<div class="pd-active-slot'+(fam?' pd-active-filled':'')+'" onclick="showQuickPick(\'familiar\')">'+'<div class="pd-label2">Familiar</div><div class="pd-icon2">'+(fam?fam.icon:'🐾')+'</div><div style="font-size:9px;color:'+(fam?'#aaddff':'#446')+';margin-top:2px">'+(fam?fam.n:'none')+'</div></div>';
     var potIdx=inv.findIndex(function(id){return ITEMS[id]&&ITEMS[id].slot==='use';});
     var pot=potIdx>=0?ITEMS[inv[potIdx]]:null;
-    h+='<div class="pd-active-slot'+(pot?' pd-active-filled':'')+'" onclick="showQuickPick(\'potion\')">'+'<div class="pd-label2">Potion (P)</div><div class="pd-icon2">'+(pot?pot.icon:'🧪')+'</div><div style="font-size:8px;color:'+(pot?'#44eeff':'#446')+';margin-top:2px">'+(pot?pot.name:'none')+'</div></div>';
+    h+='<div class="pd-active-slot'+(pot?' pd-active-filled':'')+'" onclick="showQuickPick(\'potion\')">'+'<div class="pd-label2">Potion (P)</div><div class="pd-icon2">'+(pot?pot.icon:'🧪')+'</div><div style="font-size:9px;color:'+(pot?'#44eeff':'#446')+';margin-top:2px">'+(pot?pot.name:'none')+'</div></div>';
     var foodIdx=inv.findIndex(function(id){return ITEMS[id]&&ITEMS[id].slot==='food';});
     var fd2=foodIdx>=0?ITEMS[inv[foodIdx]]:null;
-    h+='<div class="pd-active-slot'+(fd2?' pd-active-filled':'')+'" onclick="showQuickPick(\'food\')">'+'<div class="pd-label2">Food (O)</div><div class="pd-icon2">'+(fd2?fd2.icon:'🍞')+'</div><div style="font-size:8px;color:'+(fd2?'#44eeff':'#446')+';margin-top:2px">'+(fd2?fd2.name:'none')+'</div></div>';
+    h+='<div class="pd-active-slot'+(fd2?' pd-active-filled':'')+'" onclick="showQuickPick(\'food\')">'+'<div class="pd-label2">Food (O)</div><div class="pd-icon2">'+(fd2?fd2.icon:'🍞')+'</div><div style="font-size:9px;color:'+(fd2?'#44eeff':'#446')+';margin-top:2px">'+(fd2?fd2.name:'none')+'</div></div>';
     h+='</div></div>'; // /pd-active-row /pd-body-col
     // Rings column
     h+='<div class="pd-ring-col"><div class="pd-ring-col-title">💍 Rings</div>';

@@ -54,7 +54,7 @@ var ZLIB={ TWIN_K:0.55,
   setTimeout(function(){ if(typeof BuildingScene==='undefined')return; var B=BuildingScene.prototype;
     var name=function(sc){ var ps=sc.worldScene&&sc.worldScene.playerState; return ps&&typeof ZTWIN!=='undefined'?ZTWIN.other(ps).name:'your twin'; };
     var sn=B._spawnNPC; B._spawnNPC=function(type){ var m=this._imap;
-      if(type==='library'){ var N=m.npc; this.npcX=N.x; this.npcY=N.y; domText(this,N.x,N.y-(m.twinHere?74:62),m.twinHere?name(this):'The old sagas',{fontSize:'8px',color:m.twinHere?'#fff2b0':'#cfeaff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400); return; }
+      if(type==='library'){ var N=m.npc; this.npcX=N.x; this.npcY=N.y; domText(this,N.x,N.y-(m.twinHere?74:62),m.twinHere?name(this):'The old sagas',{fontSize:'9px',color:m.twinHere?'#fff2b0':'#cfeaff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400); return; }
       var r=sn.apply(this,arguments);
       if(type==='house'&&m.twinBed&&m.twinBed.asleep){ var self=this, T=m.twinBed, z=0; this.time.addEvent({delay:900,loop:true,callback:function(){ z++; var t=domText(self,T.x+6,T.y-30,z%2?'z':'Z',{fontSize:(7+z%3*2)+'px',color:'#cfe0ff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9300);
         self.tweens.add({targets:t,y:T.y-56,x:T.x+16,alpha:0,duration:1700,onComplete:function(){ t.destroy(); }}); }}); }

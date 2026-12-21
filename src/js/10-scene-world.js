@@ -2330,8 +2330,8 @@ class WorldScene extends Phaser.Scene{
           var monAtk=mdef.atk+(monLevel-1);
           var monDef=mdef.def+( mdef.def>=3 ? Math.floor((monLevel-1)*0.4) : 0 );
           var lvCol=monLevel>=15?'#ff4444':monLevel>=10?'#ff8844':monLevel>=5?'#ffdd44':'#88ff88';
-          var nameT=self.add.text(0,-(mdef.r+16),mdef.name+' Lv.'+monLevel,{fontSize:'7px',color:'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
-          var lvBadge=self.add.text(0,-(mdef.r+24),'Lv.'+monLevel,{fontSize:'6px',color:lvCol,fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(10);
+          var nameT=self.add.text(0,-(mdef.r+17),mdef.name+' Lv.'+monLevel,{fontSize:'9px',color:'#ffffff',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
+          var lvBadge=self.add.text(0,-(mdef.r+29),'Lv.'+monLevel,{fontSize:'9px',color:lvCol,fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(10);
           cont.add([shadow,body,icon,hpBg,hpFill,nameT,lvBadge]);
           self.worldMonsters.push({
             cont:cont,body:body,hpFill:hpFill,type:mtype,def:mdef,
@@ -2356,7 +2356,7 @@ class WorldScene extends Phaser.Scene{
           var _bt=bbody._ch?bmdef.r+24:bmdef.r;   // the pixel boss stands taller than the old circle
           var bhpBg=self.add.rectangle(0,-(_bt+10),34,5,0x000000,.7);
           var bhpFill=self.add.rectangle(-17,-(_bt+10),34,5,0xff3333).setOrigin(0,.5);
-          var bnameT=self.add.text(0,-(_bt+20),bmdef.name,{fontSize:'8px',color:'#ffdd88',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
+          var bnameT=self.add.text(0,-(_bt+21),bmdef.name,{fontSize:'9px',color:'#ffdd88',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5);
           var bLvMin=bmdef.lvMin||3,bLvMax=bmdef.lvMax||6;
           var bLevel=bLvMin+Math.floor(rng.next()*(bLvMax-bLvMin+1));
           var bHp=Math.round(bmdef.hp*(1+(bLevel-1)*0.10));
@@ -2364,7 +2364,7 @@ class WorldScene extends Phaser.Scene{
           var bDef=bmdef.def+( bmdef.def>=3 ? Math.floor((bLevel-1)*0.5) : 0 );
           var _bs={hp:bHp,atk:bAtk,xp:bmdef.xp,gMin:bmdef.gMin,gMax:bmdef.gMax}, _bz=ZDiff.stats(_bs,true); bHp=_bs.hp; bAtk=_bs.atk; bmdef=Object.assign({},bmdef,{atk:Math.max(1,Math.round(bmdef.atk*_bz.a)),xp:_bs.xp,gMin:_bs.gMin,gMax:_bs.gMax});   // difficulty level (04g); own copy of the definition
           var bLvCol=bLevel>=15?'#ff4444':bLevel>=10?'#ff8844':bLevel>=5?'#ffdd44':'#88ff88';
-          var bLvBadge=self.add.text(0,-(_bt+28),'★ Lv.'+bLevel,{fontSize:'7px',color:bLvCol,fontFamily:'Segoe UI',fontStyle:'bold',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(10);
+          var bLvBadge=self.add.text(0,-(_bt+33),'★ Lv.'+bLevel,{fontSize:'9px',color:bLvCol,fontFamily:'Segoe UI',fontStyle:'bold',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(10);
           bcont.add([bshadow,bbody,bicon,bhpBg,bhpFill,bnameT,bLvBadge]);
           self.worldMonsters.push({cont:bcont,body:bbody,hpFill:bhpFill,type:btype,def:bmdef,
             hp:bHp,maxHp:bHp,x:bwx,y:bwy,spawnX:bwx,spawnY:bwy,
