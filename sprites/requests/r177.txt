@@ -1,0 +1,6 @@
+# Round 177 — the fjord landing, the mines inside the mountain, the Smeltery, the four Bergmasters, ore and gear (Kris ✓ the fjord mines). Run: .\tools\sprites\paint.ps1 -List r177
+sc_mn177_fjord
+sc_mn177_mine
+sc_mn177_smelt
+sc_mn177_berg
+sc_mn177_items

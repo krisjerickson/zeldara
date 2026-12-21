@@ -1048,3 +1048,60 @@ for _s in _tab('tRun')['sec']:
 for _s in _tab('tFix')['sec']:
     if _s['k'] == 'airall176': _s['imgs'] = [['r176c_air', 'In (Dec 21): the painted pieces — in the game now']]; _s['st'] = 'you'; _s['ask'] = 'They are in the game now (?pz=0 shows the old dots). Any kind that looks wrong?'
     if _s['k'] == 'air176': _s['st'] = 'built'
+
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 177 (Dec 21): the fjord mines — the tasks to choose, the cut-scene, the paintings asked; the hit numbers remade; glow and light queued.
+S177 = '2026-12-21T09:00:00Z'
+UPDATED = 'Dec 21 · round 177'
+for _s in _tab('tMine')['sec']:
+    if _s['k'] in ('why', 'names', 'which', 'flow', 'mech', 'plan'): _s['st'] = 'built'
+    if _s['k'] == 'names': _s['p2'] = '**Picked (Dec 21): Bergmaster.** The four: **Ulla Stonehand** (Greyhollow, Gildenmark), **Ivar Deepwater** (Mistfall, Fernheim), **Torvald Deepfell** (Ironwall, Cragland), **Sigrun Emberhand** (Ashmouth, Cinderheim).'
+    if _s['k'] == 'which': _s['p2'] = '**Picked (Dec 21): A** — one castle isle per realm becomes the fjord and its mine; the castle\'s skill moves to the Bergmaster.'
+_TASKS = [
+ ['T1 · How you hear of it', 'A · Coral\'s last crate: you buy the trays\' metal and she shows you the empty crate — "that was the last of the old mine stock"', 'B · Mira\'s cracked tray: the first tray made from beach silver cracks in the hearth test; she sends you to ask where good metal came from', 'C · Hallvard\'s Ledger: a page of the town\'s old accounts lists ore shipments "from the fjord mines, before the walls"'],
+ ['T2 · Finding the fjord', 'A · Runa\'s song: four verses, one per fjord; each names a landmark you look for from the harbor', 'B · Garrick\'s ingot marks: old ingots in his forge carry a mine\'s mark; match the mark on the realm map', 'C · The chart in four pieces: Hallvard, Coral, Runa and the harbormaster each hold one'],
+ ['T3 · Getting up to the mine', 'A · Mend the jetty (plank by plank, the tide coming in) before the longboat can land', 'B · The switchback climb: loose stones fall on a rhythm; climb between them', 'C · The ore lift: fix its counterweight (load the bucket with the right number of stones) and ride up'],
+ ['T4 · The mine\'s puzzles (pick any)', 'A · Cart switches: route rolling carts to knock the lamps alight; fire-setting: fire then water cracks a wall (the elements)', 'B · The water wheel and pumps: drain the flooded drifts in the right order; knocking: tap the walls, the hollow one hides a vein', 'C · Timbering: prop the gallery before it falls (timed); bad air: your lamp dims — find the vent shaft'],
+ ['T5 · Freeing the Bergmaster', 'A · Beat the warden; the chain is on the old winch — turn it together to break the links', 'B · Beat the warden; the Bergmaster\'s tools are hidden on the floor — find the pick, the lamp, the seal', 'C · Beat the warden; the Bergmaster is cut off by a rockfall — fire-set it together (they set the fire, you quench)'],
+ ['T6 · Mining the ore', 'A · Fire and strike: they set the fire, you quench and strike on the beat (the sword rhythm), three loads', 'B · Follow the vein: a small glowing vein on a grid — dig along it before the lamp burns down', 'C · Sorting: ore and waste slide past on the chute — keep the ore (a quick sort, like Røros\'s washer lads)'],
+ ['T7 · Bringing it home', 'A · The lift to the jetty, the longboat home — automatic once loaded (the Bergmaster sails with you)', 'B · Escort the full cart down the switchback (an ambush halfway)', 'C · In winter: the sledge road across the frozen fjord (a timed run; the ice cracks behind)'],
+ ['T8 · Smelting (the Smeltery)', 'A · The bellows: keep the furnace in its glow band (a rhythm on Space / the ⚔ button)', 'B · Charcoal first: build and light a charcoal clamp with the burner, then smelt', 'C · The pour: tip the crucible when the colour is right — too early, slag; too late, it burns'],
+ ['T9 · The tray', 'A · As now: Mira makes it from the ingot and the soul gem', 'B · You and Mira at the anvil: a short hammer rhythm', 'C · The Bergmaster and Mira together (a scene; the first tray only)'],
+ ['T10 · Later visits', 'A · A load of ore a day from each freed mine (more with the Bergmaster\'s pick)', 'B · The mine\'s deeper floors open after the forges rise (extra ore, a rare gem)', 'C · None — once is enough']]
+_add('tMine', {'k': 'tasks', 'h': 'The tasks — ideas to choose, step by step (Dec 21)', 'st': 'you', 'since': S177, 'up': 'Dec 21',
+  'head': ['Step', 'Option A', 'Option B', 'Option C'], 'rows': _TASKS,
+  'p': 'Your note: "we will need to build out all of the tasks for these as well, so may need to develop individual ideas for some of these for me to choose from". Three ideas for each task in the chain. Pick one per row, or a mix (e.g. "T4: A and B").',
+  'ask': 'Your picks per row (e.g. T1 B, T2 A …)', 'ph': 'e.g. T1 B, T2 A, T3 C, T4 A+B, T5 A, T6 A, T7 A, T8 A, T9 A, T10 A'}, 1)
+_add('tMine', {'k': 'cut', 'h': 'A cut-scene with the Bergmasters — where it goes', 'st': 'you', 'since': S177, 'up': 'Dec 21',
+  'head': ['', 'The cut-scene', 'When', 'Panels'],
+  'rows': [['1', '**The mountain wakes**: freed, the Bergmaster lays a hand on the rune lintel; lamp after lamp lights down the galleries, the great wheel turns, the bellows breathe, the mountain hums', 'each realm\'s first freeing (short, 30 s)', '4'],
+           ['2', '**The first smelt**: the Smeltery fires for the first time; the Bergmaster pours, the town gathers, the ingot glows in your hands', 'the first ingot', '5'],
+           ['3', '**The four masters** (my pick): with all four freed they meet at the Smeltery and tell how the mines fell — the wardens came down the fjords the night the walls rose, and they hid the deepest veins; they give you the Bergmaster\'s seal', 'the fourth Bergmaster freed', '6'],
+           ['4', '**Before the walls**: a story frame in the Tome — the fjords busy with boats and ore, the realms trading', 'shown in 3, or alone in the Tome', '3']],
+  'p': 'Your note: "we should also think of a good place for there to be a cut-scene we develop with the bergmasters". **My suggestion: 1 (short, each time) and 3 (once, the big one).** Panels are painted once you pick; the clips follow by the Gemini command as before.',
+  'ask': 'Which cut-scenes?', 'ph': 'e.g. 1 and 3'}, 2)
+_add('tMine', {'k': 'paint177', 'h': 'The paintings asked (r177 — ▶ Run)', 'st': 'run', 'since': S177, 'up': 'Dec 21',
+  'rows': [['The fjord landing', '12: cliff wall, waterfall, jetty, two turf-roofed huts, the mine mouth, the switchback track, the ore lift, the cold forge, the Bergmaster\'s cairn, an ore heap, the shingle shore'], ['Inside the mines', '16: rails and a switch, carts empty and full, timbering, the four ore veins, the water wheel, the pump, lamps cold and lit, a fire-set face, the winch, a rockfall'], ['The Smeltery', '6: a ruin, rebuilt, at work at night; the great bellows, a charcoal clamp, an ingot stack'], ['The four Bergmasters', '8: each free, and each held by the warden'], ['Ore and gear', '12 icons: four ores, charcoal, two picks, the lamp, an ore sack, the seal, the chart, bellows']],
+  'head': ['Sheet', 'Pieces'], 'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r177',
+  'p': 'The plan you picked: names and chain decided → the paintings asked (now) → the Smeltery and the items → the first fjord (Gildenmark) → the other three → the castle isles they replace taken out. The tasks above decide what the mine floors and the Smeltery play like.'}, 3)
+
+# ── Numbers: Kris's notes, built; above or below ──
+for _s in _tab('tHit')['sec']:
+    if _s['k'] in ('icons', 'more', 'table'): _s['st'] = 'built'
+_add('tHit', {'k': 'r177', 'h': 'Rune Rise, remade from your notes — above or below? (Dec 21)', 'st': 'you', 'since': S177, 'up': 'Dec 21',
+  'vids': [['hn177_above', 'Above: over the name line of each monster and over the hero\'s head (15 s fight)'], ['hn177_below', 'Below: under the feet, sinking a little (the same fight)']],
+  'rows': [['Never on the figure', 'Above: over the monster\'s name line, over the hero\'s head. Below: under the feet.'], ['Floating away', 'Rises 22 px easing out; over its last half it floats on, drifts a little, spreads its letters, blurs and thins away (1.1 s in all)'], ['Lower case', '"weak", "chain ×2", "block", "burn" — only "Perfect block" and "Finisher" keep a capital'], ['Italic, 30 % smaller', 'in the game\'s label face (the world\'s place names)'], ['Painted marks only', 'the 25 painted marks (in since Dec 21) and the element and status marks — no emoji or drawn symbols']],
+  'head': ['Your note', 'Now'],
+  'p': 'Your notes on Rune Rise: never on top of the character; above the name, or below — both to review; floating away and dissipating; lower case, italic, about 30 % smaller; the game\'s font; painted marks instead of the emoji. On the table: lower case, a capital now and then. **M1–M10 (✓):** next round, with the style you settle on here.',
+  'ask': 'Above or below? Anything else before it goes in for everyone?', 'ph': 'e.g. above; a touch slower'}, 0)
+
+# ── Glow and Light: the picks recorded, queued ──
+for _s in _tab('tGlow')['sec']:
+    if _s['k'] in ('looks', 'npc', 'when'): _s['st'] = 'built'
+    if _s['k'] == 'looks': _s['p2'] = '**Picked (Dec 21): A**, with the people\'s halo and "?" and every moment listed — built next round.'
+for _s in _tab('tLight')['sec']:
+    if _s['k'] == 'look': _s['st'] = 'doing'; _s['p2'] = '**Your notes (Dec 21):** take 2 of the village is better; the light plan in the sites is great; between the two site takes, and not too much light from the hero; the aurora shown like this goes; the watchman\'s face is far too bright when he passes in front of the forge (the forge is behind him) — all next round.'
+    if _s['k'] == 'todo': _s['st'] = 'doing'; _s['p2'] = '**Picked (Dec 21): all of them** — in the coming rounds, starting with your notes above.'
+_add('tLight', {'k': 'bench', 'h': 'Reminder: the benchmark on your laptop (?bench=1)', 'st': 'run', 'since': S177, 'up': 'Dec 21',
+  'p': 'You asked to be reminded. It measures how smooth the game runs on your machine with the lighting, so the lighting choices fit your laptop. **How:** 1 · on the laptop, plugged in, other tabs closed, open the game in Chrome at your Vercel address with `?bench=1` on the end (e.g. …/play/?bench=1) and press Ctrl+F5 once (the newest build); 2 · Returning player → continue any saved game; 3 · once you are in the world, let go of the keys — it starts by itself and measures 10 s each of the village by day, the village at night and the first dungeon (about a minute in all, it moves you there itself); 4 · a box appears starting "Build: round …" with frames per second, the median, 95 % and 99 % frame times and the hitches — copy it into the chat.',
+  'ask': 'Paste the report here (or in the chat)', 'ph': 'Build: round 160+ …'}, 0)
