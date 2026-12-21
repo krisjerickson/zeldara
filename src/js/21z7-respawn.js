@@ -11,7 +11,11 @@ var ZRESP={ on:true, door:null, name:null,
   ws:function(){ try{ return game.scene.getScene('World'); }catch(e){ return null; } },
   // where you stood the moment the world fell asleep for a site
   tick:function(){ try{ var ws=ZRESP.ws(); if(!ws||!ws.player||!ws.sys)return; if(game.scene.isActive('World')){ ZRESP._p={x:ws.player.x,y:ws.player.y,island:!!(ws.wd&&ws.wd.islKey)}; ZRESP.inSite=false; return; }
-      if(!ZRESP.inSite&&ZRESP._p){ ZRESP.inSite=true; ZRESP.door=ZRESP._p; ZRESP.name=ZRESP.siteName(); } }catch(e){} },
+      if(!ZRESP.inSite&&ZRESP._p&&ZRESP.siteOn()){ ZRESP.inSite=true; ZRESP.door=ZRESP._p; ZRESP.name=ZRESP.siteName(); } }catch(e){} },
+  // round 177f (play-test: after a death in the open world the save list said "📍 the site"): the World is only paused for the death screen, a shop
+  // or a building — that is not a site. A site is another scene running in its place.
+  NOT_SITE:['World','Title','Boot','Building','FeastHall','GloryRoom'],
+  siteOn:function(){ try{ return game.scene.getScenes(true).some(function(sc){ return ZRESP.NOT_SITE.indexOf(sc.sys.settings.key)<0; }); }catch(e){ return false; } },
   siteName:function(){ try{ var D=game.scene.getScene('Dungeon'); if(D&&game.scene.isActive('Dungeon')){ var s=D._site||D.site; return (s&&s.name)||'the site'; }
       var V={VolcanoBossRush:'Muspelheim',VolcanoMaze:'Muspelheim',VolcanoBulletHell:'Muspelheim',VolcanoPuzzle:'Muspelheim',VolcanoEscape:'Muspelheim',Sky:'the sky port',Island:'the island'};
       for(var k in V)if(game.scene.isActive(k))return V[k]; }catch(e){} return 'the site'; },
