@@ -60,7 +60,7 @@ Kris's note on each option is shown with the answer to it.
   - a puppet-stage arch;
   - illuminated saga corners;
   - four runestones.
-  - These draw on the 2026 Ocarina of Time remake: its "puppet-show" look and tapestry-framed opening, per GamesRadar and Game Informer.
+  - These draw on a 2026 adventure-game remake: its "puppet-show" look and tapestry-framed opening, per GamesRadar and Game Informer.
 
 **Dropped as Kris said:** cloud shadows, painterly depth, and the land remembers (it already exists).
 
@@ -97,7 +97,7 @@ Kris's note on each option is shown with the answer to it.
 
 ## Boss fights remade (Lab tab `bossplan`)
 - **A catalogue of 78 kinds of boss move** in 7 themes: projectiles, area attacks, rushes and melee, movement, summons, the arena, and status and mind games.
-  - They come from the game's inspirations: Zelda, Hollow Knight and Silksong, Hades, Cuphead and Gungeon, Furi, Titan Souls and Shadow of the Colossus, Souls and Elden Ring, Monster Hunter, God of War and Valheim, and Sekiro.
+  - They come from the game's inspirations: classic adventure games, Hollow Knight and Silksong, Hades, Cuphead and Gungeon, Furi, Titan Souls and Shadow of the Colossus, Souls and Elden Ring, Monster Hunter, God of War and Valheim, and Sekiro.
   - They also use the game's own systems: elements, rhythm, the extra-health bars and stagger.
 - **59 bosses**, each with:
   - today's attacks (from the Lab's boss list);

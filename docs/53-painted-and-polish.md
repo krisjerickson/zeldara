@@ -9,7 +9,7 @@ Kris (Nov 8) asked for a deep dive into all the outdated pixel art. It covers:
 - the spirits' pop-up
 - the drawn layers under the paintings
 - pop-ups
-- health, mana and experience ("4 different types for each … alternatives that are not [a Zelda copy]", growing with level, in the same place in every scene)
+- health, mana and experience ("4 different types for each … alternatives that are not [a copy of another game]", growing with level, in the same place in every scene)
 - boss bars
 - spells: stronger, slower and dearer, with status effects and "X twice" to cast
 - projectiles: aim first, then head-shots
@@ -103,7 +103,7 @@ The toast calls break down as:
 
 **Health — one mark per 10 health, so the marks grow as you level** (6 at level 5 → 21 at level 20):
 
-- teal soul-hearts: the only Zelda-like one, made ours by the teal glow and rune etching
+- teal soul-hearts: the only one close to classic adventure games, made ours by the teal glow and rune etching
 - rune-shields
 - ember lanterns
 - life-vine

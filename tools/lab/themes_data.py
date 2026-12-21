@@ -712,7 +712,7 @@ THEMES.insert(1, {'id': 'tHit', 's': 'Numbers', 't': 'Hit numbers — what you d
            ['Genshin Impact (well known)', 'Element-coloured numbers; the reaction\'s name in small words above the number', 'Style 4 (word above, mark beside)'],
            ['Souls games (well known)', 'No flying numbers: a running total sits by the foe\'s health bar while you keep hitting', 'Style 3 (the ledger)'],
            ['Terraria / Stardew Valley (well known)', 'Numbers pop out in a little arc and drop', 'Style 2 (arc pop)'],
-           ['Zelda-like games (well known)', 'No numbers: flash, knock-back and hearts', 'Off stays a real choice']]},
+           ['Classic adventure games (well known)', 'No numbers: flash, knock-back and hearts', 'Off stays a real choice']]},
  {'k': 's1', 'h': '1 · Rune Rise — rises 28 px and fades in ¾ s', 'st': 'you', 'since': S176B, 'vids': [['hn_s1', 'Rune Rise, in a fight (15 s)']],
   'p': 'The classic: each number rises a short way above its target and fades. Your hits warm white, element-coloured on a weakness, gold on crits and combos; what you take red over the hero; heals green. A small word under the number says why (WEAK, BLOCK, BURN, CHAIN ×2). **For:** the most familiar, quiet. **Against:** in a crowd numbers can stack.',
   'ask': 'Rune Rise — keep, change or drop?', 'ph': 'e.g. good, a little smaller'},

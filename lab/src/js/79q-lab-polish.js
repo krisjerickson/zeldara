@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 79q-lab-polish.js — round 101: THE LAST PIXEL ART, POP-UPS, THE HUD, SPELLS, SKY PORTS (doc 53).
 // ║ Kris: "a deep dive analysis of all of the outdated pixel art … trial this in the lab first for all places to still update before we push"
-// ║ + pop-ups, health / mana / experience ("propose 4 different types for each … make sure there are alternatives that are not [a Zelda copy]"),
+// ║ + pop-ups, health / mana / experience ("propose 4 different types for each … make sure there are alternatives that are not [a copy of another game]"),
 // ║ boss bars, spells (stronger, slower, dearer, status effects, X twice to cast), projectiles (aim, head-shots), the load text, sky ports, and
 // ║ 15 special Kling shots ("i'll select 5"). Answered first (docs/08 › Round 101): the bars live top-left in every scene; sky ports may be
 // ║ reworked; paintings may be ordered once approved here; the mechanics guide is in the Lab now (79q2), the game later.
@@ -50,10 +50,10 @@
      ['bubble','A speech bubble','Over the speaker, no pause, 3–4 s — for short thanks and greetings; anything longer opens the dialogue box.',''],
      ['both','Both, by length','Up to ~12 words → bubble; longer → dialogue box.','']]},
    hp:{t:'Health',s:'☆ one — 1 mark per 10 health; more appear as you level',o:[
-     ['teal','Teal soul-hearts','Glowing teal hearts that empty from the right in quarters. <i>Closest to Zelda (a row of hearts) — the teal glow and rune etching make them ours.</i>','hp'],
-     ['shield','Rune-shields','Small knotwork shields; a hit cracks the last one. <i>Not Zelda.</i>','hp'],
-     ['lantern','Ember lanterns','Little lanterns whose flames shrink as you lose health. <i>Not Zelda.</i>','hp'],
-     ['vine','Life-vine','One vine that grows a leaf per 10 health; leaves wither as you are hit. <i>Not Zelda.</i>','hp']]},
+     ['teal','Teal soul-hearts','Glowing teal hearts that empty from the right in quarters. <i>Closest to classic adventure games (a row of hearts) — the teal glow and rune etching make them ours.</i>','hp'],
+     ['shield','Rune-shields','Small knotwork shields; a hit cracks the last one. <i>Our own design.</i>','hp'],
+     ['lantern','Ember lanterns','Little lanterns whose flames shrink as you lose health. <i>Our own design.</i>','hp'],
+     ['vine','Life-vine','One vine that grows a leaf per 10 health; leaves wither as you are hit. <i>Our own design.</i>','hp']]},
    mana:{t:'Mana',s:'☆ one — the pool grows by 3 each level (50 → 107 at level 20)',o:[
      ['rune','Glowing rune bar','A neon line with an aurora flowing inside; it grows longer as the pool grows; casting drains it in a bright pulse.','mana'],
      ['vial','Crystal vial','An upright vial that fills; a ring mark every 25 mana; the vial grows taller with the pool.','mana'],

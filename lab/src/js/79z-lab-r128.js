@@ -3,7 +3,7 @@
 // ║  › Playing and coming back (engage) — Kris: "a full 'playability and engagement' analysis … reducing friction and improving gameplay …
 // ║    retention and engagement … overarching theses … holistic proposals … Cap this at 40 new proposals".
 // ║  › Releasing the game (publish) — "the main ways in which we could actually release this game … Steam and … Roblox … amounts to charge
-// ║    and any ongoing fees", and "an analysis on legal exposure … Zeldira instead of Zeldara … how much AI we've used and any labels".
+// ║    and any ongoing fees", and "an analysis on legal exposure … how much AI we've used and any labels".
 // ║  › Emojis, painted (icons) — "all the places we are still using emojis or icons, and make proposals of how to replace these with
 // ║    painted images".
 // ║ Data: LR128 (79z-0, tools/world/r128_plan.py). Picks: 'engage-<id>', 'publish-<route>', 'legal-<id>', 'legal-name' (regions:[the pair]),
@@ -73,7 +73,7 @@
       h+='<p class="r8-txt">'+M.copies.toLocaleString()+' copies at $'+M.price+' = <b>$'+M.gross.toLocaleString()+'</b> gross. Less refunds (≈ '+Math.round(M.refund*100)+' %) and regional prices and sales tax (≈ '+Math.round(M.region_vat*100)+' %) ≈ <b>$'+M.net.toLocaleString()+'</b>; Valve keeps '+Math.round(M.cut*100)+' % → <b>≈ $'+M.you.toLocaleString()+'</b> to you, before income tax. Most small games sell hundreds, not thousands — the wishlists before launch are the best guide.</p>';
       h+=LBR.sec('Steam, step by step','');
       h+='<ol class="r8-rec">'+PB.steam_steps.map(function(s){ return '<li>'+esc(s)+'</li>'; }).join('')+'</ol>';
-      h+=LBR.sec('The law — the name','Kris: "i think i need to change the female hero name to Zeldira instead of Zeldara (too close to Zelda)"');
+      h+=LBR.sec('The law — the name','Kris asked to rename the heroes; round 129 chose Zola and Zoldor.');
       h+='<ul class="r8-today">'+N.facts.map(function(f){ return '<li>'+esc(f)+'</li>'; }).join('')+'</ul><p class="r8-verdict"><b>My view:</b> '+esc(N.verdict)+'</p><p class="r8-txt"><b>What a rename touches:</b> '+esc(N.cost)+'</p>';
       var ch=(P('legal-name').regions||[])[0]||'';
       h+='<div class="r8-names">'+N.options.map(function(o){ return '<label class="r8-name'+(ch===o[0]?' on':'')+'" data-c="'+o[0]+'"><input type="radio" name="r8name"'+(ch===o[0]?' checked':'')+'><b>'+esc(o[1])+' &amp; '+esc(o[2])+'</b><i>'+esc(o[3])+'</i><span class="r8-risk '+o[4]+'">'+(o[4]==='high'?'risk: still high':'to clear')+'</span><small>'+esc(o[5])+'</small></label>'; }).join('')+'</div>';

@@ -3,7 +3,7 @@
 // ║  · ZKEYS — the Controls page gets "Your keys": every action can be moved to another key (press the button, then the key). Saved in
 // ║    this browser (zeldara_keys). How: a listener that runs before everything else turns the key you press into the key the game
 // ║    already knows (a stand-in keydown/keyup, like the touch buttons), so every scene works without change. Arrows always move too.
-// ║  · ZPAD — gamepads (Xbox, PlayStation, Switch, Steam Deck), Zelda layout (Kris): X attack · A talk / open · B roll · Y spell ·
+// ║  · ZPAD — gamepads (Xbox, PlayStation, Switch, Steam Deck), default layout (Kris): X attack · A talk / open · B roll · Y spell ·
 // ║    RB skill · RT bow (hold to draw) · LT defend (hold) · LB potion · LS mount · RS familiar · D-pad: ↑ inventory ↓ food ← ammo → Godsbane ·
 // ║    View/Back map · Menu/Start pause. Left stick moves. With a menu, a talk box or a pop-up open the pad drives the screen instead: stick
 // ║    or D-pad moves between its buttons, A presses, B closes. Every button can be moved on the Controls page. Steam Deck: the back grips
@@ -37,7 +37,7 @@ var ZKEYS={ on:true, map:{},
   render:function(){ var box=document.getElementById('zkeys-box'); if(!box)return; var pad=ZPAD.id();
     box.innerHTML='<div class="zk-h">⌨ Your keys <small>press a button, then the key you want · Esc keeps it</small><button class="zk-reset">Back to the usual keys</button></div><div class="zk-grid">'+
       ZKEYS.A.map(function(a){ var moved=ZKEYS.map[a[0]]; return '<div class="zk-r"><span>'+a[1]+'</span><button class="zk-b'+(moved?' moved':'')+'" data-a="'+a[0]+'">'+ZKEYS.name(ZKEYS.codeOf(a[0]))+'</button></div>'; }).join('')+'</div>'+
-      '<div class="zk-h">🎮 Gamepad <small>'+(pad?'connected: '+ZCARD.esc(pad.slice(0,48)):'press any button on a pad to connect it')+'</small><button class="zp-reset">Back to the Zelda layout</button></div><div class="zk-grid">'+
+      '<div class="zk-h">🎮 Gamepad <small>'+(pad?'connected: '+ZCARD.esc(pad.slice(0,48)):'press any button on a pad to connect it')+'</small><button class="zp-reset">Back to the default layout</button></div><div class="zk-grid">'+
       ZPAD.B.map(function(b){ var a=ZKEYS.act(ZPAD.bind(b[0])); return '<div class="zk-r"><span>'+ZPAD.glyph(b[0])+' '+b[1]+'</span><button class="zk-b zk-pb'+(ZPAD.map[b[0]]?' moved':'')+'" data-p="'+b[0]+'">'+(a?a[1]:'—')+'</button></div>'; }).join('')+'</div>'+
       '<div class="zk-deck">🕹 <b>Steam Deck</b>: plays as a pad with the layout above. For the back grips we suggest (Steam › Controller settings): <b>L4</b> roll · <b>R4</b> bow · <b>L5</b> potion · <b>R5</b> skill. The right trackpad moves the mouse for the menus; the touch screen works too.</div>'+
       '<div class="zk-h">🎥 Streaming &amp; play log</div><label class="zk-opt"><input type="checkbox" id="zk-stream"'+(ZSTREAM.is()?' checked':'')+'> <b>Streamer mode</b> — player names are hidden on the title and save screens. All music is ours: safe to stream.</label>'+

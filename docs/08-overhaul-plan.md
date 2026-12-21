@@ -36,7 +36,7 @@ Kris wants to do everything in one coordinated effort, organized before kickoff.
     - **20 symbol logos without the word**, each in 3 sizes: full-screen impressive, medium, small (for use around the game).
     - **10 wordmark variants** of "Zeldara".
     - One major colour per design, varied across the set, with the runic glow; bevels and other stylistic touches welcome.
-    - Inspiration: Zelda-style emblems (our own design), Nordic (tree of life), Celtic knots.
+    - Inspiration: classic adventure-game emblems (our own design), Nordic (tree of life), Celtic knots.
   - Build the Next.js site after Kris picks in the Lab.
   - **Done (Oct 1):** Lab tabs Logos (20 × 3 sizes), Wordmarks (10), Home Pages (15) published (Lab v18). **Waiting on Kris:** picks + notes in those three tabs.
 - **Round 9 + hosting: done (Oct 1)** (changelog [186]–[192]). **Waiting on Kris:** `git push origin main`, then the Vercel import (steps in `12-hosting-and-saves.md`).
@@ -203,7 +203,7 @@ Kris wants to do everything in one coordinated effort, organized before kickoff.
 ## Open questions
 
 ### Round 101 (Nov 8) — the leftover pixel art, pop-ups, the HUD, spells and aiming, sky ports, the mechanics guide; 15 special Kling shots
-- Kris: a deep dive on all outdated pixel art (sandbox toggle, bridge gates, rune-lines, spawned bosses, NPC pop-ups, pixel under painted buildings), pop-ups, health/mana/XP (4 types each, not a Zelda copy, growing with level, in the same place everywhere), boss bars, spells (stronger, longer cool-down, more mana, status effects, aim with X), projectiles (aim, head/leg shots), the load text, sky ports, and a Lab place explaining every mechanic; then "propose 15 different types of unique shots … i'll select 5 of these to feed into Kling". Everything trialled in the Lab first.
+- Kris: a deep dive on all outdated pixel art (sandbox toggle, bridge gates, rune-lines, spawned bosses, NPC pop-ups, pixel under painted buildings), pop-ups, health/mana/XP (4 types each, not a copy of another game, growing with level, in the same place everywhere), boss bars, spells (stronger, longer cool-down, more mana, status effects, aim with X), projectiles (aim, head/leg shots), the load text, sky ports, and a Lab place explaining every mechanic; then "propose 15 different types of unique shots … i'll select 5 of these to feed into Kling". Everything trialled in the Lab first.
 - U1 — Where should health, mana and experience live on screen (the same in every scene)? **Answered: top-left**, the same in every scene.
 - U2 — Sky ports: fix within today's battle, or free to rework the battle itself? **Answered: free to rework** (proposals in the Lab first).
 - U3 — How many new paintings may this round order (each costs an image request)? **Answered: order freely** — every proposal approved in the Lab.

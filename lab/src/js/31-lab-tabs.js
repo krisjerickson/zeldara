@@ -2,7 +2,7 @@
 LAB_TABS.push({
   id:'towers', name:'Towers',
   regionLabel:'Use this look for which tower?',
-  blurb:'<b>10 tower looks</b>, all light, white and blue with windows and glass (Rivendell × Hyrule Castle), each on a house-style floor plan: mostly rooms, short halls, furniture to walk around. No monsters. Mark <b>Pick / Maybe / No</b>, and tag the tower(s) each look should be used for (you chose one look per tower).',
+  blurb:'<b>10 tower looks</b>, all light, white and blue with windows and glass (Rivendell × a white fairy-tale castle), each on a house-style floor plan: mostly rooms, short halls, furniture to walk around. No monsters. Mark <b>Pick / Maybe / No</b>, and tag the tower(s) each look should be used for (you chose one look per tower).',
   designs:TOWER_STYLES.map(function(S){ return { id:S.id, name:S.name, tagline:S.tagline, blurb:S.blurb, facts:S.facts, seed:S.seed, build:function(seed){ return buildTower(S,S.plan,seed); } }; })
 });
 

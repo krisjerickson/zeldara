@@ -63,7 +63,7 @@ Dec 20, 2026. Kris asked for four things:
   6. a roll, then a roll counter;
   7. a familiar heal and a Together;
   8. a miss, a potion, and a stomp taken.
-- **Research (Lab › Numbers):** Warframe's damage-number colors and modes, Isleward's element colors, the RPG Maker "damage number philosophy" essay, a game-dev thread on showing blocked hits, PC Gamer's HUD ranking, plus well-known conventions (WoW scrolling text, Genshin reaction words, the Souls running total, Terraria/Stardew arcs, Zelda-like games with no numbers).
+- **Research (Lab › Numbers):** Warframe's damage-number colors and modes, Isleward's element colors, the RPG Maker "damage number philosophy" essay, a game-dev thread on showing blocked hits, PC Gamer's HUD ranking, plus well-known conventions (WoW scrolling text, Genshin reaction words, the Souls running total, Terraria/Stardew arcs, classic adventure games with no numbers).
 - **Table:** every attack, defense, combo, boss bar and heal, with how each would show (Lab › Numbers › table).
 - **Suggestions M1–M10:**
   - M1 ghost health;

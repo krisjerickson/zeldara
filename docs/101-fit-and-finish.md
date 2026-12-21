@@ -247,7 +247,7 @@ The shared package was run through the same model (`VARIANT=1 python3 tests/sim_
 
 | Game | Why it is relevant | What to borrow |
 |---|---|---|
-| **Zelda: A Link to the Past / The Minish Cap** | Top-down adventure, dungeons, items that open the world | One signature item per realm that changes how you move. The Lodestar already does this; give each realm one |
+| **Classic top-down adventure games** | Top-down adventure, dungeons, items that open the world | One signature item per realm that changes how you move. The Lodestar already does this; give each realm one |
 | **Tunic** | Secrets, a manual found in pieces | The Tome as a found book: pages with hand-drawn margins, lore unlocked by finding things |
 | **Hades** | Story told through dying and returning; God Mode | **Assist that grows**: +2 % damage reduction per death, capped at 40 %, toggled in settings — no shame and no difficulty switch |
 | **Celeste** | Assist Mode | Separate toggles: game speed 80 %, unlimited mana, invulnerability — under "Assist", apart from difficulty |

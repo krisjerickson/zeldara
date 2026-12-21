@@ -1,7 +1,7 @@
 """Round 128 — PUBLISHING, MONEY AND THE LAW (Kris: "create proposals around the main ways in which we could actually release this game …
 Steam and … Roblox … convert the game to the right formats … what generative harnesses there are … if claude can do it alone, or if others
 would be needed … final file-types … processes … other platforms … amounts to charge and any ongoing fees"; and mid-round: "do an
-analysis on legal exposure - i think i need to change the female hero name to Zeldira instead of Zeldara (too close to Zelda) but also think
+analysis on legal exposure - i think i need to change the hero names [since done: Zola and Zoldor] but also think
 about anything else related to this, especially considering how much AI we've used and any labels we will need to have on the game").
 Facts checked 21 Nov 2026 against the pages in SRC; '(check)' marks a figure I could not confirm on a primary page.
 Not legal, tax or financial advice — Claude is not a lawyer or a financial adviser."""
@@ -112,7 +112,7 @@ ROUTES = [
   'what': 'Not now. Consoles need dev kits, a publisher relationship and an engine they support; Phaser is not one. A porting studio could do it after a Steam success.',
   'how': ['a porting partner later'], 'files': '—', 'claude': 'little', 'kris': 'the partner deal', 'others': 'a porting studio',
   'fees': 'large (porting is usually paid by revenue share or fee)', 'price': '—', 'time': '—', 'reach': '—',
-  'risks': 'Nintendo\'s own store is the worst place to launch a name that sounds like Zelda.', 'src': []},
+  'risks': 'Check the name against the console maker\'s own series before pitching.', 'src': []},
 ]
 
 FEES = [
@@ -146,16 +146,15 @@ STEAM_STEPS = [
 # ═══ the law ═══
 NAME = {
     'facts': [
-        'Today the heroes are Zeldara and Zeldor and the game is "The Quests of Zeldara and Zeldor" (since round 53). All three begin with ZELD-.',
-        'Nintendo holds trademarks for ZELDA and THE LEGEND OF ZELDA for video games, and ZELDA is famous — famous marks are also protected against dilution, not only confusion.',
+        'Settled in round 129: the heroes are now Zola and Zoldor, and the game is "The Quests of Zola and Zoldor". The earlier names were dropped because they began like a famous game series.',
+        'Famous trademarks are protected against dilution, not only confusion, so a name that only starts like one can still be a risk.',
         'A trademark question asks: would buyers think the product comes from, or is linked to, the owner of the mark? Courts weigh how alike the names look and sound, how alike the products are, how strong the mark is, the shops they are sold in, and what the newcomer intended.',
         'Here the products are the same kind (a top-down sword-and-quest adventure), sold in the same shops (Steam), against one of the strongest marks in games. The beginning of a name counts most.',
-        'Nintendo\'s usual tools have been cease-and-desist letters and takedowns (mostly copyright, against fan games). I found no public case about a name merely close to "Zelda" — that is no assurance; a store can take a page down on a complaint.',
+        'Big publishers usually act with cease-and-desist letters and takedowns (mostly copyright, against fan games). A store can also take a page down on a complaint.',
     ],
-    'verdict': 'Zeldara contains the whole word ZELDA. Zeldira no longer spells ZELDA, which helps a little — but it keeps the ZELD- start, the same kind of game and the same shops, and Zeldor and the title keep it too. In my view Zeldira alone does not take the game out of the risk; renaming both heroes and the title away from ZELD- before anything public (the Steam page, the itch page, ads) is the safe course. A private family build can keep the names (trademark law is about use in trade). Not legal advice — a trademark lawyer\'s clearance before the Steam page is worth the fee.',
-    'cost': 'In the code the names appear ≈ 180 times (94 "Zeldara", 82 "Zeldor", plus the title); the title logo, the main theme\'s name, cut-scene captions and saves (internal keys such as zeldara_… can stay — players never see them). A rename is one round, cheapest now.',
+    'verdict': 'The new names do not start like any famous mark, which removes the main risk. Not legal advice — a trademark lawyer\'s clearance before the Steam page is worth the fee.',
+    'cost': 'Done in round 129: the title logo, the main theme\'s name, the cut-scene captions and the text players see.',
     'options': [
-        ['zeldira', 'Zeldira', 'Zeldor', 'The Quests of Zeldira and Zeldor', 'high', 'Kris\'s idea. Still ZELD- three times.'],
         ['svala', 'Svala', 'Sverre', 'The Quests of Svala and Sverre', 'check', 'Svala = swallow; Sverre = "the wild one". Alliterating, Norse, easy to say.'],
         ['astrid', 'Astrid', 'Arvid', 'The Quests of Astrid and Arvid', 'check', 'Classic Nordic pair; very common names — hard to own as a mark, easy to clear.'],
         ['sigrun', 'Sigrun', 'Sindre', 'The Quests of Sigrun and Sindre', 'check', '"Victory-rune" and "the sparkling one" (Sindri was the dwarf smith of the myths — fits the forges).'],
@@ -167,8 +166,8 @@ NAME = {
 
 LAW = [
     {'id': 'name', 'n': 'The heroes\' and the game\'s name', 'lvl': 'high',
-     'what': 'ZELD- in both heroes and the title, for the same kind of game, against a famous mark.',
-     'do': 'Pick a new pair below; clear it (search + lawyer); rename in one round; then file our own trademark ($350 a class).', 'src': ['uspto', 'nfan']},
+     'what': 'Settled in round 129: the heroes and the title are now Zola and Zoldor.',
+     'do': 'Clear Zola and Zoldor (search + lawyer); then file our own trademark ($350 a class).', 'src': ['uspto', 'nfan']},
     {'id': 'kling', 'n': 'Kling\'s terms for selling its films', 'lvl': 'high',
      'what': 'Kling\'s own terms (Apr 2026, s.4.6) say its output may not be used commercially without Kling\'s written permission; third-party guides say paid plans include commercial rights. Kling also keeps a broad licence (including training) and may ask for a "Kling AI" mark.',
      'do': 'Before selling: read the paid-plan terms in Kling\'s account or ask Kling in writing. Otherwise remake the shipped cut-scenes with Gemini Omni (Google claims no ownership; no commercial ban in the terms I read).', 'src': ['kling', 'klingsum', 'gemini']},
@@ -190,8 +189,8 @@ LAW = [
     {'id': 'thirdparty', 'n': 'Fonts, Phaser and Electron', 'lvl': 'low',
      'what': 'Cinzel, Cinzel Decorative, Marcellus SC, Eagle Lake and Uncial Antiqua are SIL Open Font Licence fonts (free to embed and sell with the game, the licence must travel with them). Phaser and Electron are MIT-licensed (keep their notices).',
      'do': 'A "licences" page in the About section and a LICENSES folder in every build.', 'src': []},
-    {'id': 'lookalike', 'n': 'Looking like Zelda or Hollow Knight', 'lvl': 'low',
-     'what': 'Ideas, genres and styles are free; specific characters, items and tunes are not. The painting requests are clean (no "Zelda" / "Hollow Knight" in any prompt), code comments name them (the minified build already strips comments) and one internal id, hyrule_keep, ships in the game\'s data.',
+    {'id': 'lookalike', 'n': 'Looking like other games', 'lvl': 'low',
+     'what': 'Ideas, genres and styles are free; specific characters, items and tunes are not. The painting requests are clean (no other game named in any prompt), code comments name them (the minified build already strips comments) and one internal id, hyrule_keep, ships in the game\'s data.',
      'do': 'Rename hyrule_keep; keep release builds minified; keep the rule "inspiration is style only, never characters".', 'src': []},
     {'id': 'kids', 'n': 'Children, privacy and ratings', 'lvl': 'med',
      'what': 'A family game will have young players. Collecting any data from children (US COPPA, EU GDPR) brings strict rules; stores ask for an age rating (IARC questionnaire for Google, Microsoft and others; Apple\'s own; Steam\'s survey). Google\'s Gemini terms bar using its API in apps likely used by under-18s — the game never calls Gemini, only our tools do.',
