@@ -7,13 +7,13 @@
 #   .\tools\anim\anim_run.ps1 -Wave G                    then the realm guardians, M the mage masters, C the castle wardens, I the isles and volcano,
 #                                                        F the forge-masters, Surtharn and Solmyrk, E the evolved forms
 # Safe to stop and start again: a move already made is kept. The key is read from this window and never written to disk.
-param([string]$Wave = '', [string]$Char = '', [string]$Only = '', [int]$Max = 0, [switch]$Dry, [switch]$NewKey)
+param([string]$Wave = '', [string]$Char = '', [string[]]$Only = @(), [int]$Max = 0, [switch]$Dry, [switch]$NewKey)
 Set-Location (Join-Path $PSScriptRoot '..\..')
 if (-not (Test-Path 'sprites\anim\plan.json')) { python tools\anim\anim_plan.py }
 $a = @('tools/anim/anim_run.mjs')
 if ($Wave) { $a += @('--wave', $Wave) }
 if ($Char) { $a += @('--char', $Char) }
-if ($Only) { $a += @('--only', $Only) }
+if ($Only) { $a += @('--only', (($Only -join ',') -replace '[ ,]+', ',')) }
 if ($Max) { $a += @('--max', "$Max") }
 if ($Dry) { $a += '--dry' }
 if (-not $Dry -and ($NewKey -or -not $env:GEMINI_API_KEY)) {

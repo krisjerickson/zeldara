@@ -6,10 +6,10 @@
 # Each clip: Gemini Omni Flash (gemini-omni-1.2-flash), 4 s at 720p, about $0.28 (a third-party price, to confirm; not financial advice).
 # Results land in sprites\frames_pilot\out\title\. Safe to stop and run again: a clip already there is not asked for again. Your key is read from
 # this window (or the GEMINI_API_KEY already set in it) and never written to disk.
-param([string]$Only = '', [switch]$NewKey)
+param([string[]]$Only = @(), [switch]$NewKey)
 Set-Location (Join-Path $PSScriptRoot '..\..')
 $in = 'sprites\frames_pilot\in\title'; $out = 'sprites\frames_pilot\out\title'; New-Item -ItemType Directory -Force -Path $out | Out-Null
-$clips = Get-Content "$in\title.json" -Raw | ConvertFrom-Json; if ($Only) { $want = $Only.Split(','); $clips = $clips | Where-Object { $want -contains $_.id } }
+$clips = Get-Content "$in\title.json" -Raw | ConvertFrom-Json; if ($Only) { $want = ($Only -join ',').Split([char[]]', ', [StringSplitOptions]::RemoveEmptyEntries); $clips = $clips | Where-Object { $want -contains $_.id } ; if (-not $clips) { Write-Host ('No clip in title.json is called: ' + ($want -join ', ')); exit 1 }; Write-Host ('Making: ' + (($clips | ForEach-Object { $_.id }) -join ', ')) }
 $key = [Environment]::GetEnvironmentVariable('GEMINI_API_KEY'); if ($NewKey -or -not $key) { $key = (Read-Host 'Paste your Gemini API key (it stays in this window only)').Trim(); if (-not $key) { Write-Host 'No key given - stopping.'; exit 1 }; [Environment]::SetEnvironmentVariable('GEMINI_API_KEY', $key, 'Process') }
 $t0 = Get-Date; $n = 0
 foreach ($c in $clips) {

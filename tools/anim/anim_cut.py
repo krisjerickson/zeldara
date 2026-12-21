@@ -3,7 +3,7 @@
 The key color is taken out (soft edge, spill removed — the round-155 cutter's way), then
   · a looping move (idle, walk, run, move, float, block …): the smoothest loop — the two frames most alike at least 1 s apart — 8 to 16 frames;
   · a one-shot move (a blow, a cast, a roll, hurt, death …): from the first frame that moves to the last, 10 to 16 frames;
-every frame trimmed to the character and placed on one shared box, the feet on one line, 160 px high (the game scales it).
+every frame trimmed to the character and placed on one shared box, the feet on one line; the hero 160 px tall in every move (scaled from the clip's first frame — round 177), effects may make the strip taller.
 Writes sprites/anim/strips/<char>/<move>_<facing>.webp (frames left to right) + .json {n, cw, h, loop}, and a contact sheet per wave
 sprites/anim/strips/_<wave>.webp for the Lab. A strip newer than its clip is kept.
     python3 tools/anim/anim_cut.py [--wave H] [--char hero_m]"""
@@ -25,13 +25,20 @@ def key(rgb):
         a = np.clip((np.linalg.norm(f - bg, axis=2) - 40) / 70, 0, 1)
     return np.dstack([np.clip(f, 0, 255), a * 255]).astype(np.uint8)
 
-def place(frames):
+def place(frames, ref=None):
+    # Round 177: the scale comes from the clip's first frame (the hero standing, as in start.jpg), so the hero is the same size in every move;
+    # a spell's light or a swing's arc may reach past him (the strip is then taller than H, the feet still on the bottom line).
     M = np.zeros(frames[0].shape[:2], bool)
     for f in frames: M |= f[..., 3] > 40
     ys, xs = np.nonzero(M)
     if not len(xs): return []
-    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1; k = H / (y1 - y0)
-    return [Image.fromarray(f[y0:y1, x0:x1]).resize((max(1, round((x1 - x0) * k)), H), Image.LANCZOS) for f in frames]
+    x0, x1, y0, y1 = xs.min(), xs.max() + 1, ys.min(), ys.max() + 1
+    rh = 0
+    if ref is not None:
+        ry = np.nonzero((ref[..., 3] > 40).any(axis=1))[0]
+        if len(ry): rh = ry.max() + 1 - ry.min()
+    k = H / rh if rh > 40 else H / (y1 - y0)
+    return [Image.fromarray(f[y0:y1, x0:x1]).resize((max(1, round((x1 - x0) * k)), max(1, round((y1 - y0) * k))), Image.LANCZOS) for f in frames]
 
 def cut(clip, q):
     cap = cv2.VideoCapture(clip); F = []
@@ -52,11 +59,11 @@ def cut(clip, q):
         d = [np.abs(sm[i] - sm[0]).mean() for i in range(len(F))]; th = max(1.5, max(d) * 0.08)
         mv = [i for i, v in enumerate(d) if v > th]; i0 = max(0, (mv[0] if mv else 0) - 2); i1 = min(len(F) - 1, (mv[-1] if mv else len(F) - 1) + 2)
         N = int(min(16, max(10, round((i1 - i0) / 3)))); idx = np.linspace(i0, i1, N).round().astype(int)
-    S = place([key(F[i]) for i in idx])
+    S = place([key(F[i]) for i in idx], key(F[0]))
     if not S: return None, 'nothing left after keying'
-    cw = max(s.width for s in S); strip = Image.new('RGBA', (cw * len(S), H))
-    for n, s in enumerate(S): strip.alpha_composite(s, (n * cw + (cw - s.width) // 2, 0))
-    return strip, {'n': len(S), 'cw': cw, 'h': H, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
+    cw = max(s.width for s in S); sh = max(s.height for s in S); strip = Image.new('RGBA', (cw * len(S), sh))
+    for n, s in enumerate(S): strip.alpha_composite(s, (n * cw + (cw - s.width) // 2, sh - s.height))
+    return strip, {'n': len(S), 'cw': cw, 'h': sh, 'body': H, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
 
 done = {}
 for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp4'))):
@@ -64,7 +71,7 @@ for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp
     if (WAVE and w != WAVE) or (CHAR and c != CHAR): continue
     q = P.get(rel, {'loop': mf.split('_')[0] in ('idle', 'walk', 'run', 'move', 'float', 'block')})
     od = os.path.join(OUT, c); os.makedirs(od, exist_ok=True); dst = os.path.join(od, mf + '.webp')
-    if os.path.isfile(dst) and os.path.getmtime(dst) >= os.path.getmtime(clip): done.setdefault(w, []).append(dst); continue
+    if os.path.isfile(dst) and os.path.getmtime(dst) >= max(os.path.getmtime(clip), os.path.getmtime(__file__)): done.setdefault(w, []).append(dst); continue
     s, info = cut(clip, q)
     if s is None: print('  ✗ %s: %s' % (rel, info)); continue
     s.save(dst, quality=90); json.dump(info, open(dst[:-5] + '.json', 'w')); done.setdefault(w, []).append(dst)

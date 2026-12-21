@@ -1105,3 +1105,55 @@ for _s in _tab('tLight')['sec']:
 _add('tLight', {'k': 'bench', 'h': 'Reminder: the benchmark on your laptop (?bench=1)', 'st': 'run', 'since': S177, 'up': 'Dec 21',
   'p': 'You asked to be reminded. It measures how smooth the game runs on your machine with the lighting, so the lighting choices fit your laptop. **How:** 1 · on the laptop, plugged in, other tabs closed, open the game in Chrome at your Vercel address with `?bench=1` on the end (e.g. …/play/?bench=1) and press Ctrl+F5 once (the newest build); 2 · Returning player → continue any saved game; 3 · once you are in the world, let go of the keys — it starts by itself and measures 10 s each of the village by day, the village at night and the first dungeon (about a minute in all, it moves you there itself); 4 · a box appears starting "Build: round …" with frames per second, the median, 95 % and 99 % frame times and the hitches — copy it into the chat.',
   'ask': 'Paste the report here (or in the chat)', 'ph': 'Build: round 160+ …'}, 0)
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 177b (Dec 21): where the Gemini animations stand (Zoldor's 63 cut), the -Only bug, the rig matched to 50 frames, difficulty A picked.
+S177B = '2026-12-21T10:30:00Z'
+UPDATED = 'Dec 21 · round 177b'
+_add('tAnim', {'k': 'gem177', 'h': 'Where the animations stand — and what blocks them (Dec 21)', 'st': 'run', 'since': S177B, 'up': 'Dec 21',
+  'vids': [['zoldor_h', 'Zoldor: all 63 moves, cut from his Gemini clips and playing in a loop (the same size in every move)']],
+  'head': ['Wave', 'Who', 'Clips in', 'Next'],
+  'rows': [['H', 'The heroes: Zoldor', '63 of 63 ✓ — cut into frames (above)', 'your look; then into the game'],
+           ['H', 'The heroes: Zola', '1 of 63', 'blocked: the spend cap (below)'],
+           ['G', 'The guardians', '0 of 45', 'after Zola'],
+           ['M', 'The mage masters', '0 of 80', 'after G'],
+           ['C, E, F, I', 'Monsters, bosses, folk, the rest', '0 of 429', 'later, a wave at a time']],
+  'p': '**What blocks it:** Google stops every request with *"Your project is temporarily rate-limited to prevent exceeding its monthly spending cap. Please raise your project spend cap"* (the run log, Dec 21 01:49 — after you added credit). Adding credit does not lift this: the cap itself has to be raised, at https://aistudio.google.com/projects (your project → Billing → spend cap). Then run the first command below; it picks up where it stopped (the clips already made are skipped).',
+  'p2': '**Zoldor, cut:** each move is cut to 8–16 frames (loops: the smoothest loop; blows and casts: start to end). The first cut sized every move to its whole picture, so a spell\'s light made him tiny — fixed: he is now sized from the clip\'s first frame, the same in every move. Seen: the "back" moves mostly show him from behind; roll_s starts crouched, so it plays a little large. Costs (estimates, not financial advice): Zola\'s 62 clips about $18.',
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n# after raising the spend cap in AI Studio:\n.\\tools\\anim\\anim_run.ps1 -Wave H -Char hero_f\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M',
+  'ask': 'Zoldor\'s moves: any that look wrong (name them), or all good to put in the game?', 'ph': 'e.g. all good; redo roll_b'}, 0)
+for _s in _tab('tAnim')['sec']:
+    if _s['k'] == 'fail176': _s['st'] = 'built'
+
+_PEND3 = [['The title\'s five fish jumps', '0 made: the scripts read -Only a,b,c wrong (PowerShell hands them a list; they joined it with spaces, so no name matched) — fixed in all three scripts (Dec 21)', 'run it again (below)'],
+ ['Clips of the three repainted panels', '0 made: the same -Only bug — fixed', 'run it again (below)'],
+ ['The animated heroes, wave H', '64 of 126 (Zoldor all 63, Zola 1) — stopped by the monthly spend cap', 'raise the cap at aistudio.google.com/projects, then run it'],
+ ['Paintings r177 (the fjord and the mines, 54 pieces)', 'not yet run', 'run it (Mine tab)'],
+ ['The opening in Flow (by hand)', 'shots 3–10 not made', 'your call: make them in Flow, or drop the Flow side']]
+_add('tRun', {'k': 'pend177', 'h': 'Your commands now (Dec 21) — the 0-clip runs explained', 'st': 'run', 'since': S177B, 'up': 'Dec 21',
+  'head': ['Request', 'State', 'Next'], 'rows': _PEND3,
+  'p': 'The fish and panel commands printed "0 clips" because of a bug in my scripts, not your typing. They now also say which clips they make, or that no name matched. All three Gemini commands will stop on the spend cap until it is raised — raise it first.',
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\title\\title_gemini.ps1 -Only title_fish_hop,title_fish_arc,title_fish_twist,title_fish_skip,title_fish_flop\n.\\tools\\video\\clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes\n.\\tools\\anim\\anim_run.ps1 -Wave H -Char hero_f\n.\\tools\\sprites\\paint.ps1 -List r177'}, 0)
+for _s in _tab('tRun')['sec']:
+    if _s['k'] in ('pend176d', 'cmd176c'): _s['st'] = 'built'
+
+# ── Rig: the parts rig cut; the rig matched to 50 of Zoldor's frames instead ──
+for _s in _tab('tRig')['sec']:
+    if _s['k'] == 'parts176': _s['st'] = 'built'; _s['p2'] = '**Your verdict (Dec 21): cut** — "absolutely terrible … the stitching of each of the body elements was not done properly". Set aside; the next step is below.'
+_add('tRig', {'k': 'fit177', 'h': 'The bone rig matched to 50 of Zoldor\'s own frames — check the fit (Dec 21)', 'st': 'you', 'since': S177B, 'up': 'Dec 21',
+  'imgs': [['rig177_fit1', '1–10: standing and walking'], ['rig177_fit2', '11–20: running, the cheer, the sword'], ['rig177_fit3', '21–30: sword, axe, the roll'],
+           ['rig177_fit4', '31–40: hurt, death, block, pick-up'], ['rig177_fit5', '41–50: the bow, the shield bash, drinking, resting'],
+           ['rig177_mp', 'Why by hand: a pose-finding model on the same frames (yellow) — it loses the arms on a big-headed cartoon figure']],
+  'p': 'Your note: "start with matching the bone rig to each of the individual sprite images for about 50 initial images, reviewed in the lab". **Done for 50 frames** of Zoldor\'s new Gemini moves (side view: idle, walk, run, cheer, sword, axe, roll, hurt, death, block, pick-up, bow, shield bash, drink, rest). Each shows the frame with the bones over it (left) and the same bones alone (right): white = head and spine, yellow = the near arm and leg, blue = the far ones, the circle = the head. The joints are placed by eye (a pose-finding model was tried first and failed — last picture).',
+  'p2': '**If the fit is good,** the next step tests the idea for real: the painted parts posed by these 50 skeletons, side by side with the frames — if the parts can match the frames, the rig can make in-between and new moves from the frames.',
+  'ask': 'Which numbers are off (and how)? Worth going on?', 'ph': 'e.g. 12 and 26 arms wrong; otherwise close — go on'}, 0)
+
+# ── Picks with no notes: looked at, done ──
+for _t, _ks in [('tCrypt', ('alc', 'p176')), ('tFix', ('air176', 'airall176', 'g1', 'verify')), ('tTown', ('mech',))]:
+    for _s in _tab(_t)['sec']:
+        if _s['k'] in _ks: _s['st'] = 'built'
+
+# ── Challenge: A picked ──
+for _s in _tab('tDiff')['sec']:
+    if _s['k'] in ('now', 'change'): _s['st'] = 'built'
+    if _s['k'] == 'prop': _s['st'] = 'doing'; _s['p2'] = '**Picked (Dec 21): A** — difficulty leaves New Game; the open world plays at Wayfarer; every challenge place (the forges, Muspelheim, Asgard, the island castles, the trials, the rush) gets the site screen\'s choice. All ten changes listed below go with it — being built.'
