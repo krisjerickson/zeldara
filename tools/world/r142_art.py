@@ -15,7 +15,7 @@ SITES = [  # id, name, section, what it is
  ('s1_tower', 'Silverwood Palace', 1, 'a tall elegant palace of pale silver wood and white stone rising out of a birch forest, banners and leafy spires'),
  ('s1_dungeon', 'Sunken Courtyard', 1, 'the mossy steps of a sunken stone courtyard leading down into the earth, broken columns, ivy and still water'),
  ('s1_b_elven_library', 'The Leafbound Library', 1, 'a graceful library-tower woven with living branches, glowing windows, leaves drifting round it'),
- ('s1_b_hyrule_keep', 'The Pale Keep', 1, 'a pale stone keep with round towers and a drawbridge over a moat, green hills around it'),
+ ('s1_b_pale_keep', 'The Pale Keep', 1, 'a pale stone keep with round towers and a drawbridge over a moat, green hills around it'),
  ('s1_b_mushroom_forest', 'The Toadstool Deep', 1, 'a cave mouth framed by giant glowing toadstools in a dim forest, spores drifting'),
  ('mage_rime_spire', 'The Rime Spire', 1, "a mage's slender tower glazed with frost and icicles, cold blue light at its top"),
  ('mage_scriptorium', 'The Scriptorium Tower', 1, "a mage's tower ringed by floating books and loose pages circling it like birds"),

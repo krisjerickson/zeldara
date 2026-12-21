@@ -1,4 +1,4 @@
-# Zeldara round 61: the new potions' icons (two sheets, 33 icons) and the joined story panel "Asgard opens in the sky" (option C: A's night
+# Zola round 61: the new potions' icons (two sheets, 33 icons) and the joined story panel "Asgard opens in the sky" (option C: A's night
 # harbour, lantern and rocks + B's island coming down and the spirits, no lion) — scenery wave 63, three sheets.
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

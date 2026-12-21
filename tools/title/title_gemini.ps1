@@ -1,4 +1,4 @@
-# Zeldara: THE TITLE'S CREATURES AS GEMINI VIDEOS (round 162). Kris: "let's make sure to remake all of the title screen sprites as gemini videos instead".
+# Zola: THE TITLE'S CREATURES AS GEMINI VIDEOS (round 162). Kris: "let's make sure to remake all of the title screen sprites as gemini videos instead".
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\title\title_gemini.ps1                 every clip not made yet (round 163: four takes of every movement — 52 in all; 13 were made in round 162)
 #   .\tools\title\title_gemini.ps1 -Only title_fox_look,title_owl_turn      just these (e.g. to redo one)

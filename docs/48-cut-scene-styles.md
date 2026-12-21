@@ -54,7 +54,7 @@ The opening's first part plays three ways, with the game's music under it:
 The words appear **letter by letter**, **word by word**, or as a **whole line fading in**. ☆ the one you like (`cuttext-<mode>`, `cutreveal-<how>`).
 
 ## Ten first tries — ☆ five (`cutidea-<id>`)
-Each try is a whole scene: every one of its pictures in one 20-second video, in the Zeldor version where there are two. The folders `video_requests\S01_…` to `S10_…` hold the pictures (image1.png …), PROMPT.txt and the "SAVE AS" name.
+Each try is a whole scene: every one of its pictures in one 20-second video, in the Zoldor version where there are two. The folders `video_requests\S01_…` to `S10_…` hold the pictures (image1.png …), PROMPT.txt and the "SAVE AS" name.
 
 | # | Try | Style |
 |---|---|---|
@@ -176,8 +176,8 @@ Kris: "i am also very happy with how the intro video is in the game. Let's remak
 
 ## Round 101 — carried things stay put (Nov 8)
 
-Kris on the second opening video (01_opening_zeldara_p2): "so close to being correct", but in picture 5 the pack was handed to Zeldara and she
-passed it to Zeldor; in picture 6 she lost it walking away. Picture 5 now says she swings the pack onto her own back, buckles the sword on and
-keeps both (Zeldor never touches them); picture 6 says the pack and sword stay on her to the end frame. Every prompt gained SCENE LOCK rule 6
+Kris on the second opening video (01_opening_zeldara_p2): "so close to being correct", but in picture 5 the pack was handed to Zola and she
+passed it to Zoldor; in picture 6 she lost it walking away. Picture 5 now says she swings the pack onto her own back, buckles the sword on and
+keeps both (Zoldor never touches them); picture 6 says the pack and sword stay on her to the end frame. Every prompt gained SCENE LOCK rule 6
 ("CARRIED THINGS STAY PUT"), and all 259 frames were scanned for hand-overs — the Soulglass shard, Bram's hammer, Mira's wrench, the staff on
 the anvil, the Lodestar and the twin's book now say who keeps what. 15 special shot types to pick five from: doc 53 §10 and the Lab.

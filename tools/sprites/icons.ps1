@@ -1,4 +1,4 @@
-# Zeldara icons (round 32): painted icons for the control bar, the menus and every item. 16 sheets, about 310 icons.
+# Zola icons (round 32): painted icons for the control bar, the menus and every item. 16 sheets, about 310 icons.
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\sprites\icons.ps1          the pilot: 2 sheets (control-bar icons + melee weapons), to judge the look first

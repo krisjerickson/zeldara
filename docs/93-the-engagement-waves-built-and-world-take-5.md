@@ -7,7 +7,7 @@ Round 134. Kris: *"great, lets go onto these waves, proceed with all 3 unless yo
 - **Your keys.** The Controls page (pause › Training) starts with every action and its key.
   - Press the button, then the key you want. Esc keeps the old key. One button puts the usual keys back. Arrow keys always move.
   - How it works: the key you press is turned into the key the game already knows, so every scene works unchanged.
-- **Gamepad, Zelda layout.**
+- **Gamepad, default layout.**
 
   | Button | Action |
   |---|---|

@@ -1,6 +1,6 @@
-# The Look, Sound and Voice of Zeldara — style context for agents
+# The Look, Sound and Voice of Zola — style context for agents
 
-> **What this file is.** The visual and thematic style of *The Quests of Zeldara and Zeldor*, written as working context for an AI agent that makes prompts, images or cut-scene clips for the game. Read it together with `zeldara-saga.md`, which has the story. Everything here comes from the art direction built up over 70+ rounds of painted sprites, scenery and story panels (`src/js/07zs-sprites.js`, `07zt-scenery.js`, `07zt2…5`, `07zvc-video-clips.js`, docs 14, 16, 30, 32, 34). Last updated: round 73 (Oct 2026).
+> **What this file is.** The visual and thematic style of *The Quests of Zola and Zoldor*, written as working context for an AI agent that makes prompts, images or cut-scene clips for the game. Read it together with `zola-saga.md`, which has the story. Everything here comes from the art direction built up over 70+ rounds of painted sprites, scenery and story panels (`src/js/07zs-sprites.js`, `07zt-scenery.js`, `07zt2…5`, `07zvc-video-clips.js`, docs 14, 16, 30, 32, 34). Last updated: round 73 (Oct 2026).
 
 ---
 
@@ -40,7 +40,7 @@ It is storybook, not grim: epic and a little melancholy, but always warm. It is 
 | Colour | Means | Where |
 |---|---|---|
 | **Rune blue / white-cyan** `#6fe3f5` | True magic, souls, the twins' gift | Runes, bindstone glyphs, soul-lines, spirits, the twins' eyes as babes, the World Tree's light, Odin's one good eye |
-| **Teal** `#3fe6f2` | Rune-light on the world | Edge highlights everywhere; the twins' eyes; Zeldara's brow gem |
+| **Teal** `#3fe6f2` | Rune-light on the world | Edge highlights everywhere; the twins' eyes; Zola's brow gem |
 | **Living green** (white and yellow flowers) | Life, spring, Freya | Freya's vines and gown, the land after the end, grass following the soul-lines |
 | **Blue-white lightning** | Odin | His bolt that wakes every runestone |
 | **Gold / white-gold** | Asgard's stone and spires — and the **false light** of Solmyrk | Asgard's architecture (good); Solmyrk's golden mask and wings (false) |
@@ -75,8 +75,8 @@ Keep identical faces, outfits, colours and proportions in every picture.
 
 ### The twins (the same age, about 16, and **the same height**; chibi, big teal eyes)
 
-- **Zeldor** (boy) has spiky, tousled brown hair streaked with teal and big teal eyes. He wears a **moss-green hooded short cape** with a brown shoulder strap, a cream tunic, a brown leather belt with a square silver buckle and pouches, grey-olive trousers, big tan boots, and wrist wraps on bare forearms.
-- **Zeldara** (girl) has **long auburn (red-brown) hair in two braids** with silver bead clasps and a braided leather headband with a **small glowing teal gem at the brow**. She wears a short teal-green mantle with a **pale fur collar** and a round silver knotwork brooch, a cream padded tunic with wine-red knotwork at the hem, a grey shirt, leather bracers, grey-olive trousers and wrapped boots with fur cuffs.
+- **Zoldor** (boy) has spiky, tousled brown hair streaked with teal and big teal eyes. He wears a **moss-green hooded short cape** with a brown shoulder strap, a cream tunic, a brown leather belt with a square silver buckle and pouches, grey-olive trousers, big tan boots, and wrist wraps on bare forearms.
+- **Zola** (girl) has **long auburn (red-brown) hair in two braids** with silver bead clasps and a braided leather headband with a **small glowing teal gem at the brow**. She wears a short teal-green mantle with a **pale fur collar** and a round silver knotwork brooch, a cream padded tunic with wine-red knotwork at the hem, a grey shirt, leather bracers, grey-olive trousers and wrapped boots with fur cuffs.
 - In story panels they are usually small in the foreground, often seen from behind, looking up at the moment. When both appear, **they are the same size**.
 - Many panels come in two versions, one for each twin the player chose.
 
@@ -166,7 +166,7 @@ His six forms, in order:
 
 > text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker
 
-**How things move in Zeldara:**
+**How things move in Zola:**
 
 - **The camera** makes one slow move: a push-in toward the key thing, a pull-back to reveal, or a gentle glide along a line. There are no cuts, whip-pans or shaky cams, except a brief shake for impacts (Dunn's rivet, the Stone-Fall).
 - **Magic flows; it doesn't flash.** Light runs *along* lines (soul-lines, roots, beams), glows **pulse slowly like breath**, sparks drift and fade. Big moments get one bright flare, then they settle.
@@ -198,9 +198,9 @@ Each clip's own motion lines live in `src/js/07zvc-video-clips.js` (`ZVCLIP.CLIP
 
 ---
 
-## 10. Words: how Zeldara reads
+## 10. Words: how Zola reads
 
-- **The title** is *The Quests of Zeldara and Zeldor*. The tagline (no spoilers) is: "Four realms, one broken land. Free the bound spirits and unravel the fragmented past to liberate Runeheim."
+- **The title** is *The Quests of Zola and Zoldor*. The tagline (no spoilers) is: "Four realms, one broken land. Free the bound spirits and unravel the fragmented past to liberate Runeheim."
 - **Captions and lines** are short and plain, with a saga cadence: one or two sentences, concrete images, an em-dash for the turn. For example: "The chains fall away — and for the first time in years, a soul of Runeheim is free."
 - Avoid modern slang, jokes that break the mood, and long exposition. Spirits speak one memory each. The fairy monarchs speak in riddles and never name the gods.
 - **Names and spellings:**
@@ -219,7 +219,7 @@ Each clip's own motion lines live in `src/js/07zvc-video-clips.js` (`ZVCLIP.CLIP
 1. Never pixel art, never 3D render, never photoreal. Bold hand-drawn cartoon with thick outlines and flat cel shading.
 2. **No valknut symbol.**
 3. Do not draw or imitate characters from other games (in particular **Hollow Knight / Silksong**). Inspiration images are for style only.
-4. **The twins are the same age and the same height.** Zeldor wears a green cape and Zeldara has auburn braids and a fur collar. Both have teal eyes.
+4. **The twins are the same age and the same height.** Zoldor wears a green cape and Zola has auburn braids and a fur collar. Both have teal eyes.
 5. **Odin and Freya are never golden or masked.** Gold plus mask means Solmyrk.
 6. "Spirit" means the trapped souls only. Familiars are familiars.
 7. No text, captions, logos or UI inside any image or clip.

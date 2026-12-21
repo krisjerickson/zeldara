@@ -13,7 +13,7 @@ Kris: "There's quite a lot of "black" or empty space in some of the new designs 
 | Night sky and aurora | deep starfield, slow aurora bands, a distant planet, shooting stars | mage towers |
 | Frame the floor tightly | the camera keeps to the walkable part; a soft vignette at the edges | any, alongside the others |
 
-## 2. The E of ZELDARA
+## 2. The E of the old wordmark
 
 Cinzel Decorative draws its E with a short top arm. The game now draws the top arm out to the length of the bottom one, keeping the serif at the new end (`07zz-brand4.js`). Lab → **The E** shows the fix next to the old E and four typefaces with an evener E (Marcellus SC, Metamorphous, Almendra SC, MedievalSharp). A tiny dark notch can show where the stretched arm meets the stem; if he keeps the fix, a painted wordmark would remove it.
 

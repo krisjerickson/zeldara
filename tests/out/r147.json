@@ -436,11 +436,11 @@
   ]
  },
  {
-  "id": "s1_b_hyrule_keep",
+  "id": "s1_b_pale_keep",
   "name": "The Pale Keep",
   "sec": 1,
   "type": "tower",
-  "design": "hyrule_keep",
+  "design": "pale_keep",
   "boss": false,
   "floors": [
    {

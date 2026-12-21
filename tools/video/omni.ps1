@@ -1,4 +1,4 @@
-# Zeldara: MAKE A CUT-SCENE VIDEO FROM ITS FOLDER (round 125) — the way the Bram video was made in Flow: one short clip per painting,
+# Zola: MAKE A CUT-SCENE VIDEO FROM ITS FOLDER (round 125) — the way the Bram video was made in Flow: one short clip per painting,
 # each starting exactly on its painting, joined with hard cuts. Uses Google's Gemini API (Gemini Omni Flash, image to video).
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\video\omni.ps1 -Folder 04_bram_zeldara_p1             every shot of that folder (only the ones not made yet)

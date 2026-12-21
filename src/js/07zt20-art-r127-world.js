@@ -4,7 +4,7 @@
 // ║ (› The world, revamped 2); each sheet is the picture an option needs:
 // ║   landmarks (✓ "getting new painted images to better represent the key elements of the world") · vistas (✓ "try out with new images
 // ║   first") · adventure sites worthy of their stories (✓ "try this out, but don't put in yet") · flourish frames for cinematic moments
-// ║   (✓ "artistic flourish frames … like Zelda Ocarina of Time (the new one)") · the aurora, re-proposed · water pieces · ground pieces
+// ║   (✓ "artistic flourish frames … like a recent remake of a classic adventure game") · the aurora, re-proposed · water pieces · ground pieces
 // ║   (rebalanced: a few, not littered) · the air of each realm · light pools for the night.
 // ║ .\tools\sprites\paint.ps1 -List r127_world
 // ═══════════════════════════════════════════════════════════════════════

@@ -401,7 +401,7 @@ var TOWER_STYLES=[
     particles:[{tex:'leaf',tints:['#d9a55a','#b8c46a','#e08a4a'],freq:500,vx:{min:10,max:25},vy:{min:8,max:18},scale:{start:0.9,end:0.6},alpha:{start:0.9,end:0},life:{min:6000,max:9000},blend:false,rotate:{min:0,max:360},depth:6500},
                {col:'#ffd9a0',freq:180,scale:{start:0.35,end:0},alpha:{start:0.7,end:0}}] }),
 
-  towerStyle({ id:'hyrule_keep', name:'The Pale Keep', plan:'gallery', seed:21, windowEvery:2, glass:0.1,
+  towerStyle({ id:'pale_keep', name:'The Pale Keep', plan:'gallery', seed:21, windowEvery:2, glass:0.1,
     tagline:'Limestone, royal blue runners, gold trim',
     blurb:'A royal keep in bright daylight: white limestone checkerboard floors, royal blue runners edged in gold, and banners carrying the winged-sword crest of the realm between tall windows.',
     facts:['Plan: Long hall (rooms off a central gallery)','Centerpiece: fountain','Light: crisp noon shafts'],

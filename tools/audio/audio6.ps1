@@ -1,4 +1,4 @@
-# Zeldara audio round 104: REMAKE ALL - five brand-new takes for each effect in sprites\requests\sfx_remake.json (the words are also in
+# Zola audio round 104: REMAKE ALL - five brand-new takes for each effect in sprites\requests\sfx_remake.json (the words are also in
 # sprites\requests\sfx_remake104.md, and in the Lab: Sound effects -> "Remake all"). Saved as audio\incoming\<id>.x1.mp3 ... .x5.mp3.
 # A take already in audio\incoming is skipped, so it is safe to run again (it only sends what is missing).
 # Run from PowerShell:

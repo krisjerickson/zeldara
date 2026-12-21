@@ -1,4 +1,4 @@
-# Zeldara round 174: A FLOW CUT-SCENE MADE AGAIN WITH THE GEMINI API, shot for shot, to compare with the Flow version (tools/video/omni_flow.mjs).
+# Zola round 174: A FLOW CUT-SCENE MADE AGAIN WITH THE GEMINI API, shot for shot, to compare with the Flow version (tools/video/omni_flow.mjs).
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\video\omni_flow.ps1 -Scene 01_opening_both          every shot of the opening not made yet (about 54 s of video)
 #   .\tools\video\omni_flow.ps1 -Scene 01_opening_both -Dry     what would be sent and roughly what it costs; nothing is sent

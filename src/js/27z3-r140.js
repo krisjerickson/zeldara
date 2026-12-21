@@ -107,7 +107,7 @@ if(typeof setInterval!=='undefined')setInterval(ZR140.rollSlot,100);
 ZR140.fs={ on:function(){ var d=document; return !!(d.fullscreenElement||d.webkitFullscreenElement); },
   lock:function(){ try{ if(navigator.keyboard&&navigator.keyboard.lock)navigator.keyboard.lock(['MetaLeft','MetaRight','Escape','ContextMenu']).catch(function(){}); }catch(e){} },
   unlock:function(){ try{ if(navigator.keyboard&&navigator.keyboard.unlock)navigator.keyboard.unlock(); }catch(e){} },
-  pref:function(v){ try{ if(v===undefined)return localStorage.getItem('zeldara_fs')==='1'; localStorage.setItem('zeldara_fs',v?'1':'0'); }catch(e){ return false; } },
+  pref:function(v){ try{ if(v===undefined)return localStorage.getItem('qoz_fs')==='1'; localStorage.setItem('qoz_fs',v?'1':'0'); }catch(e){ return false; } },
   btn:function(){ var mb=document.getElementById('mute-btn'); if(!mb||document.getElementById('fs-btn'))return; var b=document.createElement('button'); b.className='abtn abtn-sm'; b.id='fs-btn'; b.title='Full screen — no browser bar to click by mistake; the Windows key stays in the game (hold Esc to leave)'; b.textContent='⛶';
     b.onclick=function(e){ e.stopPropagation(); var was=ZR140.fs.on(); ZR140.fs.pref(!was); if(typeof ZPAUSE!=='undefined'&&ZPAUSE.fullscreen)ZPAUSE.fullscreen(); }; mb.parentNode.insertBefore(b,mb.nextSibling); } };
 if(typeof document!=='undefined'){
@@ -209,7 +209,7 @@ if(typeof ZSFX!=='undefined'){ var _sp0=ZSFX.play; ZSFX.play=function(){ if(ZR14
   var _ac0=ZSFX.ac; ZSFX.ac=function(){ if(ZR140.quiet()){ var a=ZSFX.ctx; return a&&a.state!=='closed'?a:null; } return _ac0.apply(this,arguments); }; }
 if(typeof ZAUDIO!=='undefined'){ var _zp0=ZAUDIO.play; ZAUDIO.play=function(){ if(ZR140.quiet())return false; return _zp0.apply(this,arguments); };
   ZAUDIO.vol.sfx=Math.round(ZAUDIO.vol.sfx*0.8*100)/100; ZAUDIO.vol.amb=Math.round(ZAUDIO.vol.amb*0.8*100)/100;      // the defaults (a saved choice is read over these in load())
-  try{ if(!localStorage.getItem('zeldara_vol140')){ localStorage.setItem('zeldara_vol140','1'); var v=JSON.parse(localStorage.getItem('zeldara_vol')||'null'); if(v){ if(v.sfx!=null)v.sfx=Math.round(v.sfx*0.8*100)/100; if(v.amb!=null)v.amb=Math.round(v.amb*0.8*100)/100; localStorage.setItem('zeldara_vol',JSON.stringify(v)); Object.assign(ZAUDIO.vol,v); } } }catch(e){} }
+  try{ if(!localStorage.getItem('qoz_vol140')){ localStorage.setItem('qoz_vol140','1'); var v=JSON.parse(localStorage.getItem('qoz_vol')||'null'); if(v){ if(v.sfx!=null)v.sfx=Math.round(v.sfx*0.8*100)/100; if(v.amb!=null)v.amb=Math.round(v.amb*0.8*100)/100; localStorage.setItem('qoz_vol',JSON.stringify(v)); Object.assign(ZAUDIO.vol,v); } } }catch(e){} }
 (function(){ var l0=ZR140.focus.lost; ZR140.focus.lost=function(){ l0.apply(this,arguments); if(ZR140.quiet())ZR140.hush(true); };
   if(typeof document!=='undefined')document.addEventListener('pointerdown',function(){ setTimeout(function(){ ZR140.hush(false); },30); },true); })();
 

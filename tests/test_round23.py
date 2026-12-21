@@ -1,6 +1,6 @@
 """Round 23 — painted sprites in the game (ZAtlas, src/js/04f-atlas.js).
 Needs the packed atlases in assets/atlas/ (python tools/sprites/intake.py --atlas on the PC).
-Run:  python tests/test_round23.py          (ZELDARA_ENGINE=4 for Phaser 4)"""
+Run:  python tests/test_round23.py          (QOZ_ENGINE=4 for Phaser 4)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import game, ENGINE

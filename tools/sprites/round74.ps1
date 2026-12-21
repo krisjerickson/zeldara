@@ -1,4 +1,4 @@
-# Zeldara round 70: A MIXED RUNEHEIM, AND THE CHILDREN (docs/08 round 70).
+# Zola round 70: A MIXED RUNEHEIM, AND THE CHILDREN (docs/08 round 70).
 #   Redrawn with a mix of backgrounds (Kris: "about half that are racially white, but remainder should be more variety of races, and racial
 #   mixes"): 20 of the 40 hamlet folk (same clothes, trade and age), about half the village folk and shopkeepers (11 people, 17 sheets),
 #   and the 8 saga panels that show groups of people (Raised now shows only the twins as children).

@@ -3,13 +3,13 @@
 Kris asked for two things.
 
 - On releasing: "create proposals around the main ways in which we could actually release this game … Steam and … Roblox … convert the game to the right formats … what generative harnesses there are … if claude can do it alone, or if others would be needed … final file-types … processes … other platforms … amounts to charge and any ongoing fees."
-- Then, mid-round: "do an analysis on legal exposure - i think i need to change the female hero name to Zeldira instead of Zeldara (too close to Zelda) but also think about anything else related to this, especially considering how much AI we've used and any labels we will need to have on the game."
+- Then, mid-round: "do an analysis on legal exposure - i think i need to change the hero names [since done: Zola and Zoldor] but also think about anything else related to this, especially considering how much AI we've used and any labels we will need to have on the game."
 
 Lab › **Releasing the game**. The data is in `tools/world/r128_publish.py`, with every source linked. The facts were checked on 21 Nov 2026. **This is not legal, tax or financial advice.**
 
 ## My recommendation, in order
 
-1. **Rename first.** Rename both heroes and the title away from ZELD-, and clear the new name with a trademark search and a lawyer before anything public.
+1. **Rename first.** (Done in round 129: Zola and Zoldor.) Clear the new name with a trademark search and a lawyer before anything public.
 2. **Fix the licences.** Sort out the Suno songs downloaded on the free plan and Kling's commercial terms.
 3. **Put the free first chapter on the web and itch.io**, once the game starts in seconds.
 4. **Release on Steam as the main paid version**, at $14.99, with a Next Fest demo.
@@ -40,17 +40,12 @@ Lab › **Releasing the game**. The data is in `tools/world/r128_publish.py`, wi
 
 ### The name
 
-The heroes are Zeldara and Zeldor, and the game is "The Quests of Zeldara and Zeldor". All three start with ZELD-.
+Settled in round 129: the heroes are Zola and Zoldor, and the game is "The Quests of Zola and Zoldor". The earlier names began like a famous game series, and the start of a name weighs most in a trademark question.
 
-- Nintendo's ZELDA is a famous mark for the same kind of product, sold in the same shops.
-- The start of a name weighs most.
-- Zeldara contains the whole word ZELDA. Zeldira does not, which helps a little, but it keeps ZELD-, and so do Zeldor and the title.
+**My view (then):** rename both heroes and the title before any public page.
 
-**My view:** rename both heroes and the title before any public page. The rename touches about 180 strings, the logo, the theme's name and the captions; internal keys can stay.
+The other pairs offered at the time, each still to be cleared:
 
-Six pairs are offered, each still to be cleared:
-
-- Zeldira & Zeldor (still a high risk)
 - Svala & Sverre
 - Astrid & Arvid
 - Sigrun & Sindre
@@ -72,7 +67,7 @@ Names already used in the game (Runa, Saga, Ragnar …) and gods' names were avo
 | OpenAI images | small | We own them; just don't claim a person painted them. |
 | ElevenLabs, Sonniss | small | Paid-plan sounds can be used in games; keep the Sonniss licence. |
 | Fonts, Phaser, Electron | small | SIL Open Font Licence and MIT: ship the licence texts. |
-| Looking like Zelda / Hollow Knight | small | Prompts are clean. Rename the internal id `hyrule_keep`; the release build is already minified, so comments do not ship. |
+| Looking like other games | small | Prompts are clean. The internal site id is renamed (now `pale_keep`); the release build is already minified, so comments do not ship. |
 
 **The one sentence, in four places** (the store page, the About screen, the credits, the itch tags):
 

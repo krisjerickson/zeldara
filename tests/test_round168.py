@@ -1,6 +1,6 @@
 """Round 168 — only the boss dungeon is needed for a realm's mount (no gate, the mount at once), the lessons and the Saga say so;
 the harbour docks use the paintings facing each way.
-    python3 tests/test_round168.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round168.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 ok_all = []

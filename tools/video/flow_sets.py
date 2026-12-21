@@ -3,7 +3,7 @@
 mini-scene to make").
 
 The older folders video_requests/<NN>_<scene>_<who>_pK (round 97, made for Kling) hold the paintings as they were on 4 Nov and the old names
-(Zeldara/Zeldor); the shots were repainted in rounds 138-141 and their actions rewritten then (tools/video/flow.py, one shot a folder). This
+(Zola/Zoldor); the shots were repainted in rounds 138-141 and their actions rewritten then (tools/video/flow.py, one shot a folder). This
 writes every cut-scene again from that current plan, in the format that gave the good Bram video in Flow (THE LOCKED SHOT LIST):
 
   video_requests/sets/<NN>_<scene>_<who>_pK/   image1.jpg … imageN.jpg   the shots' paintings in order (N ≤ 6, the parts balanced: 10 → 5+5)
@@ -41,7 +41,7 @@ def shot_bits(sc, b, who):
 
 def start_of(b, who):
     d = b.get('f' if who == 'zeldara' else 'm') or b.get('m') or ''
-    return re.sub(r'\s*\((exactly )?as in the character reference\)', '', d).replace('Zeldara', 'Zola').replace('Zeldor', 'Zoldor')
+    return re.sub(r'\s*\((exactly )?as in the character reference\)', '', d)
 
 def prompt(sc, shots, who, name):
     n = len(shots); B = [shot_bits(sc, s['beat'], who) for s in shots]; t = 0.0; total = sum(x['secs'] for x in B)

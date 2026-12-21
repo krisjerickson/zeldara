@@ -10,15 +10,15 @@ One command paints them: `.\tools\sprites\redo.ps1 -List redo84`. The list is `s
 
 | Montage | Kris's note | The fix |
 |---|---|---|
-| The first spirit, 12 (Zeldara) | showed Zeldor, not Zeldara from behind | the hero you play, seen from behind, among the villagers (only that hero's picture is sent) |
+| The first spirit, 12 (Zola) | showed Zoldor, not Zola from behind | the hero you play, seen from behind, among the villagers (only that hero's picture is sent) |
 | Bram | "should build an entire bridge from scratch … continuous progress" | renamed **Bram builds the Silverrun bridge**; no bridge anywhere at the start (no drawbridge, towers or chains); the first pier stone → three piers and two arches → all but the keystone → the finished stone arch bridge; all 10 frames, both heroes |
 | Dunn, 1 | the warden was in the cage | Dunn inside the cage, the warden crumbling outside it |
 | Dunn, all | "a bridge is almost always there already" | no bridge until he builds it: the first girder → half way → the last rivet in the middle → across; all 10 frames, both heroes |
-| The opening, 6–7 | Zeldara's hair white | the babes: a boy with brown hair, a girl with reddish-brown (auburn); the basket now shows them |
-| The opening + the four realms' falls | "no children other than zeldara and zeldor" | no children at all before the twins; after, the twins are the only ones (all 40 frames) |
+| The opening, 6–7 | Zola's hair white | the babes: a boy with brown hair, a girl with reddish-brown (auburn); the basket now shows them |
+| The opening + the four realms' falls | "no children other than zola and zoldor" | no children at all before the twins; after, the twins are the only ones (all 40 frames) |
 | The Ash Night 6, the Stone-Fall 6 (and the Black Tide 7) | no living people | empty, still villages; the Black Tide's last frame done the same way to match |
 | The Lodestar is made, 3–9 | heartglasses looked like hourglasses; the hearth different in 4–8; Surtharn still in 9 | frame 2's painting goes with 3–8 as the hearth to match (inside the mountain, no sky); the Heartglasses are the heart-shaped gems of their icons (icon sheet sent); no giant in 9 |
-| Asgard comes down, 3 | children | the hero you play among grown-ups on the pier (now a Zeldor and a Zeldara version) |
+| Asgard comes down, 3 | children | the hero you play among grown-ups on the pier (now a Zoldor and a Zola version) |
 | The Bifröst rises | the staff changes; show the staff casting in 4–5; the dock's end is wood; Mirror Lake under the bridge in 6–7 | see "The Lodestar's look" below; the staff upright in the notch casting the bridge; a wooden pier on posts in the water; the lake beneath the bridge |
 | The feast hall, 7 | no Odin or Freya | Odin and Freya breaking free out of the burst |
 | The truth, 6 | three random gods | only Odin and Freya, in the sky behind the twins |

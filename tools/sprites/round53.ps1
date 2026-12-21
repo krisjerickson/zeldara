@@ -1,4 +1,4 @@
-# Zeldara round 53: seven sheets (wave 54) - eight spirit looks, eight groupings and eight bindstones to choose from in the Lab, Mira's workshop furniture, and the soul gem, metal and hearth tray icons
+# Zola round 53: seven sheets (wave 54) - eight spirit looks, eight groupings and eight bindstones to choose from in the Lab, Mira's workshop furniture, and the soul gem, metal and hearth tray icons
 # (Kris: "the spirits are not very impressive looking. come up with more designs").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

@@ -1,4 +1,4 @@
-# Zeldara round 175: EVERYTHING OUTSTANDING, IN ORDER (Kris: "it also looks like there are gemini api requests outstanding. put the script in for me
+# Zola round 175: EVERYTHING OUTSTANDING, IN ORDER (Kris: "it also looks like there are gemini api requests outstanding. put the script in for me
 # to run, as well as any images" ... "make sure you are not dropping things between these rounds").
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\run_pending.ps1            lists every step with done / to do, then runs the open ones in order, asking before each (Enter = yes, n = skip)

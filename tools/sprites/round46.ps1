@@ -1,4 +1,4 @@
-# Zeldara round 46: the sleeping hero repainted (wave 49, 1 sheet).
+# Zola round 46: the sleeping hero repainted (wave 49, 1 sheet).
 #   - the hero asleep and waking (both heroes), drawn in the house bed at the bed's own size, so nothing grows or doubles   (1 sheet)
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

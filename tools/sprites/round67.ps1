@@ -1,4 +1,4 @@
-# Zeldara round 65b: Surtharn's intro cut-scene panel (scenery wave 71) - one painted panel as he first rises.
+# Zola round 65b: Surtharn's intro cut-scene panel (scenery wave 71) - one painted panel as he first rises.
 # Solmyrk's intro panel and his sprite sheets come once his three forms are picked in the Lab.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice.
 # Run from PowerShell:

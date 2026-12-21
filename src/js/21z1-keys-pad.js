@@ -1,9 +1,9 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 21z1-keys-pad.js — round 134: ENGAGEMENT WAVES, the rest of wave 1 (Kris: "lets go onto these waves, proceed with all 3").
 // ║  · ZKEYS — the Controls page gets "Your keys": every action can be moved to another key (press the button, then the key). Saved in
-// ║    this browser (zeldara_keys). How: a listener that runs before everything else turns the key you press into the key the game
+// ║    this browser (qoz_keys). How: a listener that runs before everything else turns the key you press into the key the game
 // ║    already knows (a stand-in keydown/keyup, like the touch buttons), so every scene works without change. Arrows always move too.
-// ║  · ZPAD — gamepads (Xbox, PlayStation, Switch, Steam Deck), Zelda layout (Kris): X attack · A talk / open · B roll · Y spell ·
+// ║  · ZPAD — gamepads (Xbox, PlayStation, Switch, Steam Deck), default layout (Kris): X attack · A talk / open · B roll · Y spell ·
 // ║    RB skill · RT bow (hold to draw) · LT defend (hold) · LB potion · LS mount · RS familiar · D-pad: ↑ inventory ↓ food ← ammo → Godsbane ·
 // ║    View/Back map · Menu/Start pause. Left stick moves. With a menu, a talk box or a pop-up open the pad drives the screen instead: stick
 // ║    or D-pad moves between its buttons, A presses, B closes. Every button can be moved on the Controls page. Steam Deck: the back grips
@@ -20,8 +20,8 @@ var ZKEYS={ on:true, map:{},
      ['familiar','Familiar','n','KeyN',78],['mount','Mount','m','KeyM',77],['godsbane','Godsbane','v','KeyV',86],['ammo','Change ammo','c','KeyC',67],
      ['map','Map','b','KeyB',66],['quests','Quests','q','KeyQ',81],['inventory','Inventory','i','KeyI',73],['tome','Tome','t','KeyT',84],['pause','Pause / back','Escape','Escape',27]],
   act:function(id){ return ZKEYS.A.find(function(a){ return a[0]===id; }); },
-  load:function(){ try{ ZKEYS.map=JSON.parse(localStorage.getItem('zeldara_keys')||'{}')||{}; }catch(e){ ZKEYS.map={}; } },
-  save:function(){ try{ localStorage.setItem('zeldara_keys',JSON.stringify(ZKEYS.map)); }catch(e){} },
+  load:function(){ try{ ZKEYS.map=JSON.parse(localStorage.getItem('qoz_keys')||'{}')||{}; }catch(e){ ZKEYS.map={}; } },
+  save:function(){ try{ localStorage.setItem('qoz_keys',JSON.stringify(ZKEYS.map)); }catch(e){} },
   codeOf:function(id){ var a=ZKEYS.act(id); return ZKEYS.map[id]||(a&&a[3]); },
   name:function(code){ if(!code)return '—'; var N={Space:'Space',Tab:'Tab',AltLeft:'Alt',AltRight:'Alt Gr',ControlLeft:'Ctrl',ControlRight:'Right Ctrl',ShiftLeft:'Shift',ShiftRight:'Right Shift',Escape:'Esc',Enter:'Enter',Backspace:'Backspace',
       ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Slash:'/',Period:'.',Comma:',',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Backquote:'`',Minus:'-',Equal:'='};
@@ -37,7 +37,7 @@ var ZKEYS={ on:true, map:{},
   render:function(){ var box=document.getElementById('zkeys-box'); if(!box)return; var pad=ZPAD.id();
     box.innerHTML='<div class="zk-h">⌨ Your keys <small>press a button, then the key you want · Esc keeps it</small><button class="zk-reset">Back to the usual keys</button></div><div class="zk-grid">'+
       ZKEYS.A.map(function(a){ var moved=ZKEYS.map[a[0]]; return '<div class="zk-r"><span>'+a[1]+'</span><button class="zk-b'+(moved?' moved':'')+'" data-a="'+a[0]+'">'+ZKEYS.name(ZKEYS.codeOf(a[0]))+'</button></div>'; }).join('')+'</div>'+
-      '<div class="zk-h">🎮 Gamepad <small>'+(pad?'connected: '+ZCARD.esc(pad.slice(0,48)):'press any button on a pad to connect it')+'</small><button class="zp-reset">Back to the Zelda layout</button></div><div class="zk-grid">'+
+      '<div class="zk-h">🎮 Gamepad <small>'+(pad?'connected: '+ZCARD.esc(pad.slice(0,48)):'press any button on a pad to connect it')+'</small><button class="zp-reset">Back to the default layout</button></div><div class="zk-grid">'+
       ZPAD.B.map(function(b){ var a=ZKEYS.act(ZPAD.bind(b[0])); return '<div class="zk-r"><span>'+ZPAD.glyph(b[0])+' '+b[1]+'</span><button class="zk-b zk-pb'+(ZPAD.map[b[0]]?' moved':'')+'" data-p="'+b[0]+'">'+(a?a[1]:'—')+'</button></div>'; }).join('')+'</div>'+
       '<div class="zk-deck">🕹 <b>Steam Deck</b>: plays as a pad with the layout above. For the back grips we suggest (Steam › Controller settings): <b>L4</b> roll · <b>R4</b> bow · <b>L5</b> potion · <b>R5</b> skill. The right trackpad moves the mouse for the menus; the touch screen works too.</div>'+
       '<div class="zk-h">🎥 Streaming &amp; play log</div><label class="zk-opt"><input type="checkbox" id="zk-stream"'+(ZSTREAM.is()?' checked':'')+'> <b>Streamer mode</b> — player names are hidden on the title and save screens. All music is ours: safe to stream.</label>'+
@@ -72,8 +72,8 @@ var ZPAD={ on:true, map:{}, held:{}, prev:{}, used:0, lastUse:0, axes:{}, rep:{}
   B:[[2,'X','attack'],[0,'A','talk'],[1,'B','roll'],[3,'Y','spell'],[5,'RB','skill'],[7,'RT','bow'],[6,'LT','defend'],[4,'LB','potion'],[10,'LS click','mount'],[11,'RS click','familiar'],
      [12,'D-pad ↑','inventory'],[13,'D-pad ↓','quests'],[14,'D-pad ←','ammo'],[15,'D-pad →','godsbane'],[8,'View / Back','map'],[9,'Menu / Start','pause']],
   CYCLE:['attack','talk','roll','spell','skill','bow','defend','potion','familiar','mount','godsbane','ammo','map','quests','inventory','tome','pause'],
-  load:function(){ try{ ZPAD.map=JSON.parse(localStorage.getItem('zeldara_pad')||'{}')||{}; }catch(e){ ZPAD.map={}; } },
-  save:function(){ try{ localStorage.setItem('zeldara_pad',JSON.stringify(ZPAD.map)); }catch(e){} },
+  load:function(){ try{ ZPAD.map=JSON.parse(localStorage.getItem('qoz_pad')||'{}')||{}; }catch(e){ ZPAD.map={}; } },
+  save:function(){ try{ localStorage.setItem('qoz_pad',JSON.stringify(ZPAD.map)); }catch(e){} },
   bind:function(i){ if(ZPAD.map[i])return ZPAD.map[i]; var b=ZPAD.B.find(function(x){ return x[0]===+i; }); return b&&b[2]; },
   cycle:function(i){ var cur=ZPAD.bind(i), k=(ZPAD.CYCLE.indexOf(cur)+1)%ZPAD.CYCLE.length, def=(ZPAD.B.find(function(x){ return x[0]===+i; })||[])[2]; if(ZPAD.CYCLE[k]===def)delete ZPAD.map[i]; else ZPAD.map[i]=ZPAD.CYCLE[k]; ZPAD.save(); },
   pads:function(){ try{ return Array.prototype.filter.call(navigator.getGamepads?navigator.getGamepads():[],function(p){ return p&&p.connected; }); }catch(e){ return []; } },
@@ -137,8 +137,8 @@ if(typeof window!=='undefined'){ (function loop(){ try{ ZPAD.poll(); }catch(e){}
   if(typeof ZCARD!=='undefined'){ var _zcs=ZCARD.show; ZCARD.show=function(o){ if(o&&o.keys&&ZPAD.active())o.keys=ZPAD.words(o.keys); return _zcs.apply(ZCARD,arguments); }; } }
 
 // ── streamer mode ──
-var ZSTREAM={ is:function(){ try{ return localStorage.getItem('zeldara_stream')==='1'; }catch(e){ return false; } },
-  set:function(v){ try{ localStorage.setItem('zeldara_stream',v?'1':'0'); }catch(e){} ZSTREAM.apply(); },
+var ZSTREAM={ is:function(){ try{ return localStorage.getItem('qoz_stream')==='1'; }catch(e){ return false; } },
+  set:function(v){ try{ localStorage.setItem('qoz_stream',v?'1':'0'); }catch(e){} ZSTREAM.apply(); },
   apply:function(){ if(typeof document!=='undefined'&&document.body)document.body.classList.toggle('zstream',ZSTREAM.is()); } };
 if(typeof setInterval!=='undefined')setInterval(function(){ try{ ZKEYS.tick(); if(document.body&&document.body.classList.contains('zstream')!==ZSTREAM.is())ZSTREAM.apply(); }catch(e){} },400);
 (function(){ if(typeof document==='undefined')return; var st=document.createElement('style'); st.textContent=

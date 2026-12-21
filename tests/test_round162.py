@@ -1,6 +1,6 @@
 """Round 162 — the breathing lights halfway, the Green weighed against its painting, the lanterns by district, Watchman Corr on his round,
 the title ready for its Gemini clips (each animal's clips played from the rest and back), the logo breathing, the blank buttons wired.
-    python3 tests/test_round162.py  (ZELDARA_ENGINE=4 for v4)"""
+    python3 tests/test_round162.py  (QOZ_ENGINE=4 for v4)"""
 import sys, os, json; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from harness import game
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))

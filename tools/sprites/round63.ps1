@@ -1,4 +1,4 @@
-# Zeldara round 63: the ending's story panels — two options each, for the Lab (scenery wave 65): Godsbane into the sky, the Bifrost remade
+# Zola round 63: the ending's story panels — two options each, for the Lab (scenery wave 65): Godsbane into the sky, the Bifrost remade
 # into heaven, the spirits going home, dawn over the village. Grimnir is painted next, after you pick his three forms in the Lab
 # (Bosses tab -> the "Grimnir" button at the top).
 # Run from PowerShell:

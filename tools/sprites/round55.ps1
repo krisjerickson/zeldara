@@ -1,4 +1,4 @@
-# Zeldara rounds 54c and 55: twelve sheets - the spirit groups as moving 4-frame loops (wave 56, ten sheets) and the forge hearths and Heartglass icons (wave 57, two sheets)
+# Zola rounds 54c and 55: twelve sheets - the spirit groups as moving 4-frame loops (wave 56, ten sheets) and the forge hearths and Heartglass icons (wave 57, two sheets)
 # (Kris: "for the groups, we need to work on the movement").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

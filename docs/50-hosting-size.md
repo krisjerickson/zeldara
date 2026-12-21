@@ -16,7 +16,7 @@ The cause was the build output. Vercel's Hobby plan has **10 GB of Deployment St
 | music | 92 MB mp3 + 78 MB ogg | every take was in both formats |
 | `lab/preview` | 170 MB | PC only; it is gitignored, so Vercel never had it |
 
-Six deployments × 1.35 GB is about 8 GB for Zeldara alone. That is right at the 10 GB line.
+Six deployments × 1.35 GB is about 8 GB for Zola alone. That is right at the 10 GB line.
 
 ## What round 94 changed (build.mjs)
 
@@ -44,7 +44,7 @@ All of it is already webp or mp3. Re-encoding the music from 128 to 96 kbps woul
 The bigger win is to host the media once, outside the deployments, and point the game at it with an asset-base address. Then each Vercel deployment would be about 10 MB. Options:
 
 - **Cloudflare R2:** 10 GB free, no fee for downloads. The best fit, but it needs a Cloudflare account.
-- **GitHub Releases or a second "zeldara-assets" repo served through jsDelivr:** free, but jsDelivr caps files at 20 MB and packages at about 150 MB.
+- **GitHub Releases or a second assets repo served through jsDelivr:** free, but jsDelivr caps files at 20 MB and packages at about 150 MB.
 - **Vercel Blob:** simplest to wire up, but it counts against Hobby's own Blob limits.
 
 Players' downloads (Fast Data Transfer, 100 GB a month on Hobby) only become a concern at many hundreds of full plays a month. The atlas pages load per region, and music loads as it plays.

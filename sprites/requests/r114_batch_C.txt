@@ -1,4 +1,4 @@
-# round 114 - shot series, batch C: sol1, sol2, sol3, solfall, feasthall, truth, home, village, celebrate, credits, worldtree (six shots per frame, Zeldor first; 492 pictures)
+# round 114 - shot series, batch C: sol1, sol2, sol3, solfall, feasthall, truth, home, village, celebrate, credits, worldtree (six shots per frame, Zoldor first; 492 pictures)
 sc_ss_sol1_01_1
 sc_ss_sol1_01_2
 sc_ss_sol1_01_3

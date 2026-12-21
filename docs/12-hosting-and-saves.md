@@ -51,8 +51,8 @@ To play offline: run `npm run build` (or `node build.mjs`), then double-click `i
 
 **Storage**
 - Browser `localStorage`, under these keys:
-  - `zeldara_profiles` holds the player list.
-  - `zeldara_save_<playerId>_<slot>` holds one game each.
+  - `qoz_profiles` holds the player list.
+  - `qoz_save_<playerId>_<slot>` holds one game each.
 - A save is about 5 KB, so 10 players × 3 slots is about 150 KB. Browsers allow about 5 MB per site.
 - Saves belong to one browser on one site. The Vercel URL, a custom domain, the Claude artifact and `file://` each keep their own saves; export/import moves them between these.
 
@@ -118,7 +118,7 @@ You need a GitHub account (you have `krisjerickson`) and a Vercel account (sign 
    - **Build and Output Settings:** leave them as they are. `vercel.json` sets `npm run build` → `dist`.
    - **Environment Variables:** none needed.
 4. Click **Deploy**. The build takes about 1 minute. You get a URL like `zeldara-xxxx.vercel.app`.
-5. Optional: Project → Settings → **Domains** → set a nicer name (e.g. `quests-of-zeldara.vercel.app`) or add your own domain.
+5. Optional: Project → Settings → **Domains** → set a nicer name (e.g. `quests-of-zola-and-zoldor.vercel.app`) or add your own domain.
 
 ### 3. Check it
 - Open the URL. The home page should show **NEW GAME**. Click it: the game opens at `/play` and asks your name. Pick a slot, play, then go back to the home page: **RETURNING PLAYER** should now be there too.

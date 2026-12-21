@@ -1,5 +1,5 @@
 """Round 28 — difficulty levels (Hearthside · Wayfarer · Shieldbearer · Ragnarök) and painted frames with gaps in their numbering.
-Run: python tests/test_round28.py   (ZELDARA_ENGINE=4 for Phaser 4)"""
+Run: python tests/test_round28.py   (QOZ_ENGINE=4 for Phaser 4)"""
 import sys, os, json
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import game, ENGINE

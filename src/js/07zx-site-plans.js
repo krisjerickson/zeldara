@@ -14,7 +14,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZSP={
   // Kris's picks (Lab DB asites-*, Oct 10): site → option (its family and colours in ZSD)
-  PICK:{silverwood:0,sunken_courtyard:1,elven_library:1,hyrule_keep:0,mushroom_forest:1,frost_cathedral:2,lake_ring:1,moonglass:0,crystal_grotto:2,root_hollow:1,
+  PICK:{silverwood:0,sunken_courtyard:1,elven_library:1,pale_keep:0,mushroom_forest:1,frost_cathedral:2,lake_ring:1,moonglass:0,crystal_grotto:2,root_hollow:1,
     observatory:0,bone_pit:0,sky_cloister:2,rivendell:1,pillared_hall:1,dawn_sanctum:2,lava_archipelago:1,reflecting_hall:2,boulder_field:1,spiral_chasm:2,
     mage_rime_spire:1,mage_scriptorium:0,mage_hearthfire:2,mage_rootspire:2,mage_conductor:1,mage_frozen_belfry:2,mage_mire_tower:2,mage_drowned_lighthouse:2,
     mage_ember_observatory:2,mage_hollow_spire:0,mage_lightning_rod:2,mage_monolith:1,mage_frostbitten_crown:1,mage_rift_tower:2,mage_crimson_spire:1,mage_astral_spire:2,
@@ -113,7 +113,7 @@ var ZSP={
   // round 45 (Kris, bedtime: "For any new site that I chose that is similar to another i had chose ... instead look to substitute it with the old
   // adventure site designs. However, towers need to be larger floors overall") — these sites keep their own original layout, whole, so no two
   // sites share a design type. Their towers are built larger (07b TOWER_GROW).
-  OLD:{hyrule_keep:1,observatory:1,dawn_sanctum:1,rivendell:1,reflecting_hall:1,moonglass:1,mushroom_forest:1,lake_ring:1,lava_archipelago:1,
+  OLD:{pale_keep:1,observatory:1,dawn_sanctum:1,rivendell:1,reflecting_hall:1,moonglass:1,mushroom_forest:1,lake_ring:1,lava_archipelago:1,
     sunken_courtyard:1,bone_pit:1,boulder_field:1,mage_hearthfire:1,mage_rootspire:1,mage_rime_spire:1,mage_mire_tower:1,mage_lightning_rod:1,
     castle_q1_b:1,castle_q1_c:1,castle_q1_d:1,castle_q2_b:1,castle_q2_d:1,castle_q3_b:1,castle_q3_c:1,castle_q4_c:1},
   isOld:function(id){ return !!ZSP.OLD[id]; },
@@ -142,7 +142,7 @@ ZSD.zsdSize=function(id){ var s=ZSP.zsdSite(id); return ZSD.SIZE[s?s.type:'dunge
     [[2,2,ax-3,ay-3],[ax+3,2,c.W-ax-5,ay-3],[2,ay+3,ax-3,c.H-ay-5],[ax+3,ay+3,c.W-ax-5,c.H-ay-5]].forEach(function(q,qi){ var horiz=qi%2===0; if(horiz){ for(var y=q[1]+1;y<q[1]+q[3]-1;y+=3){ for(var x=q[0]+1;x<q[0]+q[2]-1;x++)c.set(x,y,6); var gp=R.i(q[0]+2,q[0]+q[2]-3); c.set(gp,y,1); c.set(gp+1,y,1); if(R.chance(0.5)){ var g2=R.i(q[0]+2,q[0]+q[2]-3); c.set(g2,y,1); } } }
       else { for(var x2=q[0]+1;x2<q[0]+q[2]-1;x2+=3){ for(var y2=q[1]+1;y2<q[1]+q[3]-1;y2++)c.set(x2,y2,6); var gq=R.i(q[1]+2,q[1]+q[3]-3); c.set(x2,gq,1); c.set(x2,gq+1,1); } } c.rect(q[0],q[1],3,3,5); });
     c.rect(ax-1,2,4,c.H-4,1); c.rect(2,ay-1,c.W-4,4,1); c.rect(ax-2,ay-2,6,6,5); });
-  D('hyrule_keep','Ward keep','Square wards one inside the other, each with its gatehouse on another side, round corner towers on the outer wall, rooms built into the wards.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var n=3, side=R.i(0,3);
+  D('pale_keep','Ward keep','Square wards one inside the other, each with its gatehouse on another side, round corner towers on the outer wall, rooms built into the wards.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var n=3, side=R.i(0,3);
     for(var k=0;k<n;k++){ var m=k*Math.floor(Math.min(c.W,c.H)/7)+1, x=m, y=m, w=c.W-m*2, h=c.H-m*2; if(w<8||h<8)break; if(k===0)c.box(x,y,w,h,1); else { c.rect(x,y,w,1,2); c.rect(x,y+h-1,w,1,2); c.rect(x,y,1,h,2); c.rect(x+w-1,y,1,h,2); }
       var s=(side+k*(1+R.i(0,1)))%4, gx=s===0||s===1?x+Math.floor(w/2):s===2?x:x+w-1, gy=s===2||s===3?y+Math.floor(h/2):s===0?y:y+h-1; c.rect(gx-1,gy-1,3,3,1);
       if(k>0){ var bw=Math.floor(Math.min(c.W,c.H)/7)-1; c.rooms(x-bw,y-bw,w+bw*2,bw,4,0.2,function(i,j){ return c.get(i,j)===1; }); } }

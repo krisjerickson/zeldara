@@ -306,7 +306,7 @@ The source is `src/js/07zst-saga-story.js` (ZSTORY); the Lab tab is **The saga, 
 | | Kind | Where | When | How | Sample | Status |
 |---|---|---|---|---|---|---|
 | Way A | 🎬 cut-scene | the Runestone Green | after the land turns green | panels: the celebration, time passing, children again | "And children were born again in Runeheim." | in the game |
-| Way B | 💬 hint | the hamlets | free roam after the end | the children at play in every hamlet, and the newborns in the midwives' cradles | "We play twins. I always have to be Zeldor…" | in the game |
+| Way B | 💬 hint | the hamlets | free roam after the end | the children at play in every hamlet, and the newborns in the midwives' cradles | "We play twins. I always have to be Zoldor…" | in the game |
 | Back-up X | 💬 hint | the Runestone Green | after the end | Pip and Wren on the Green | "Marta gives me an apple if I sweep round the carts!" | in the game |
 
 ### 27. The credits — and after

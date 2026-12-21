@@ -1,4 +1,4 @@
-# Zeldara audio round 80: THE GENTLE, ETHEREAL REMAKE OF EVERY SOUND EFFECT (Kris: "the sound effects in the game so far are to harsh
+# Zola audio round 80: THE GENTLE, ETHEREAL REMAKE OF EVERY SOUND EFFECT (Kris: "the sound effects in the game so far are to harsh
 # and piercing ... much more gentle, somewhat ethereal"; "remake every sound effect, but then in the lab, i want to have these as options
 # to choose between"; "skills should also have their own sounds"; "when mounting, we should have a sound like the animal you mount").
 # 148 effects - today's 107 re-described the gentle way, plus 29 new skill and spell sounds and 11 mount calls - two options each, by the

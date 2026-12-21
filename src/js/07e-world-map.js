@@ -37,7 +37,7 @@ var WMAP_ZONES=[
 ];
 // Which zone each site lives in (tower/dungeon sites by design id; camp/skyport/harbor per region)
 var WMAP_SITE_ZONE={
-  silverwood:'blossom_terraces', sunken_courtyard:'amphitheatre', elven_library:'standing_stones', hyrule_keep:'windmill_hills', mushroom_forest:'fairy_rings',
+  silverwood:'blossom_terraces', sunken_courtyard:'amphitheatre', elven_library:'standing_stones', pale_keep:'windmill_hills', mushroom_forest:'fairy_rings',
   frost_cathedral:'willow_cathedral', lake_ring:'rune_stepping', moonglass:'lantern_lilies', crystal_grotto:'sunken_spires', root_hollow:'glow_mangroves',
   observatory:'starfall_crater', bone_pit:'golem_graveyard', sky_cloister:'windharp_ridges', rivendell:'herder_terraces', pillared_hall:'dwarven_stairs',
   dawn_sanctum:'burned_cathedral', lava_archipelago:'chained_rocks', reflecting_hall:'obsidian_glass', boulder_field:'basalt_forest', spiral_chasm:'dragon_valley',

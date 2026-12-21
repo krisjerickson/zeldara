@@ -1,6 +1,6 @@
-# The Saga of Zeldara and Zeldor — story context for agents
+# The Saga of Zola and Zoldor — story context for agents
 
-> **What this file is.** The full, canonical story of the game *The Quests of Zeldara and Zeldor*. It is meant as the complete context for an AI agent that writes prompts, scripts, captions or cut-scene clips for the game. Its companion file `zeldara-style.md` covers how everything looks, sounds and reads.
+> **What this file is.** The full, canonical story of the game *The Quests of Zola and Zoldor*. It is meant as the complete context for an AI agent that writes prompts, scripts, captions or cut-scene clips for the game. Its companion file `zola-style.md` covers how everything looks, sounds and reads.
 >
 > **Source of truth.** This file follows the game's story map (`src/js/07zst-saga-story.js`, the Lab tab "The saga, end to end"), which Kris has reviewed. If something here conflicts with an older note, this file wins. Last updated: round 73 (Oct 2026).
 
@@ -8,7 +8,7 @@
 
 ## 1. The story in one paragraph
 
-Runeheim is a Norse fantasy land of four realms around a great lake. The dead of Runeheim used to rise along the World Tree to the gods, and new souls came down the same road into every newborn. Twenty-eight winters ago a false god, **Solmyrk**, wearing a golden mask, trapped **Odin** and **Freya** in two orbs of their own light. He sat on Odin's high seat and shut Asgard's gate, so no soul could rise and none came down. His ally **Surtharn**, the fire giant of **Muspelheim**, caught the wandering dead and chained them to bindstones to dig for him, and he broke three of the four realms one by one. Twelve years without a child passed in the last village, one realm falling every three winters. Then, on the night of a terrible storm, two babes with glowing rune-blue eyes drifted out of **Mirror Lake** in a floating basket: **Zeldara** and **Zeldor**.
+Runeheim is a Norse fantasy land of four realms around a great lake. The dead of Runeheim used to rise along the World Tree to the gods, and new souls came down the same road into every newborn. Twenty-eight winters ago a false god, **Solmyrk**, wearing a golden mask, trapped **Odin** and **Freya** in two orbs of their own light. He sat on Odin's high seat and shut Asgard's gate, so no soul could rise and none came down. His ally **Surtharn**, the fire giant of **Muspelheim**, caught the wandering dead and chained them to bindstones to dig for him, and he broke three of the four realms one by one. Twelve years without a child passed in the last village, one realm falling every three winters. Then, on the night of a terrible storm, two babes with glowing rune-blue eyes drifted out of **Mirror Lake** in a floating basket: **Zola** and **Zoldor**.
 
 Now about sixteen, one twin goes out into Runeheim and the other stays home to study the old sagas. The one who goes out frees the bound spirits, and each freed spirit's line of light draws part of a great World Tree across the land. They reopen the realms, break Surtharn's forges and Muspelheim itself, and forge the **Lodestar**. The twin at home finds the Lodestar's one word, **Godsbane**. Together the twins unmask Solmyrk, free Odin and Freya, and learn the truth: the twins are the gods' last gift, two sparks of their own light sent down in the storm. The gods lead the spirits home. Runeheim turns green, the monsters fade, and children are born again.
 
@@ -17,7 +17,7 @@ Now about sixteen, one twin goes out into Runeheim and the other stays home to s
 ## 2. Canon at a glance (never contradict these)
 
 - **The world** is **Runeheim**. **Muspelheim** is only Surtharn's fire realm (a volcano island off Cinderheim's west coast). **Asgard** is the gods' city in the sky.
-- **The heroes** are twins, **Zeldara** (the girl) and **Zeldor** (the boy). They are the **same age (about 16) and the same height**. The player chooses one; **the other stays in the village** and studies the old sagas the whole game.
+- **The heroes** are twins, **Zola** (the girl) and **Zoldor** (the boy). They are the **same age (about 16) and the same height**. The player chooses one; **the other stays in the village** and studies the old sagas the whole game.
 - **Solmyrk, the Black Sun**, is an **impostor**, not a corrupted Odin. He is "a thing of stolen light" wearing Odin's stolen face as a golden mask, and under the light there is only dark. In code and old notes he is sometimes still called *Grímnir*.
 - **Odin and Freya** are good, warm and wise. They are **never golden or masked**; that look belongs only to Solmyrk.
 - **Surtharn, Tyrant of Muspelheim**, is the fire giant. He made a pact with Solmyrk: fire took the land, false light took the sky.
@@ -104,8 +104,8 @@ A round land of four realms around **Mirror Lake**, ringed by sea. Its **soul-li
 
 ### 4.1 The twins
 
-- **Zeldor** (the boy) has spiky, tousled brown hair streaked with teal, big teal eyes and a moss-green hooded short cape.
-- **Zeldara** (the girl) has long auburn braids with silver clasps, a braided headband with a small glowing teal gem at her brow, big teal eyes and a short teal-green mantle with a pale fur collar.
+- **Zoldor** (the boy) has spiky, tousled brown hair streaked with teal, big teal eyes and a moss-green hooded short cape.
+- **Zola** (the girl) has long auburn braids with silver clasps, a braided headband with a small glowing teal gem at her brow, big teal eyes and a short teal-green mantle with a pale fur collar.
 - Both are young teenagers of the same age and height, in cream tunics, leather belts and big boots.
 - When they were found, their eyes glowed rune-blue. Goat's milk "put the light out — or hid it."
 - **The one who goes out** (the player) is a fighter, rune-reader and spirit-freer.
@@ -281,7 +281,7 @@ Each beat below gives **the truth**, what stays a **mystery** and until when, an
     - Asgard settling into Mirror Lake, with only its golden spires above the water (`pn_vil_asgard`);
     - the monsters fading into motes of light (`pn_vil_monsters`);
     - people walking out on the new roads to build homes in every realm (`pn_vil_paths`).
-26. **Children again.** The village celebrates the twins (`pn_cel_feast`), time passes (`pn_cel_time`), and children are born again (`pn_cel_children`): "And children were born again in Runeheim." Pip and Wren are among the first. A child in a hamlet says: "We play twins. I always have to be Zeldor…"
+26. **Children again.** The village celebrates the twins (`pn_cel_feast`), time passes (`pn_cel_time`), and children are born again (`pn_cel_children`): "And children were born again in Runeheim." Pip and Wren are among the first. A child in a hamlet says: "We play twins. I always have to be Zoldor…"
 27. **The credits, and after.**
     - The credits roll over the night lake, naming the forty spirits (`pn_credits`).
     - The last picture is the twins on a hill over a green Runeheim (`pn_after`): "Runeheim is green again. Your journey goes on."
@@ -334,7 +334,7 @@ The story is never told in one long speech. It arrives **in pieces, out of order
 | 24 | Credits | `pn_credits`, `pn_after` | The night lake; the twins on the hill |
 | 25 | After the end, all 40 | `pn_saga_tattoo`, `pn_world_tree` | The whole tattoo; the World Tree under the lake |
 
-Panels with a hero in front come in a Zeldor (`_m`) and a Zeldara (`_f`) version; the game shows the twin you play.
+Panels with a hero in front come in a Zoldor (`_m`) and a Zola (`_f`) version; the game shows the twin you play.
 
 ---
 

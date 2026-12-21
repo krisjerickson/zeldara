@@ -1,4 +1,4 @@
-# Zeldara round 66: ASGARD'S GOLDEN ROADS painted, and THE HERO WITH THE LODESTAR.
+# Zola round 66: ASGARD'S GOLDEN ROADS painted, and THE HERO WITH THE LODESTAR.
 #   Scenery wave 73 (2 sheets): the road paving (gold-inlaid flagstones, the gold rune border, the gold-and-white mosaic ring) and four
 #   round rune medallions set into the roads.
 #   Hero sheets (8 sheets, the boy and the girl): spells with the Lodestar and Godsbane in front, side and back view; and, in the side view,

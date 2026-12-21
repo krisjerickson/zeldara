@@ -9,7 +9,7 @@ Kris (Nov 8) asked for a deep dive into all the outdated pixel art. It covers:
 - the spirits' pop-up
 - the drawn layers under the paintings
 - pop-ups
-- health, mana and experience ("4 different types for each … alternatives that are not [a Zelda copy]", growing with level, in the same place in every scene)
+- health, mana and experience ("4 different types for each … alternatives that are not [a copy of another game]", growing with level, in the same place in every scene)
 - boss bars
 - spells: stronger, slower and dearer, with status effects and "X twice" to cast
 - projectiles: aim first, then head-shots
@@ -103,7 +103,7 @@ The toast calls break down as:
 
 **Health — one mark per 10 health, so the marks grow as you level** (6 at level 5 → 21 at level 20):
 
-- teal soul-hearts: the only Zelda-like one, made ours by the teal glow and rune etching
+- teal soul-hearts: the only one close to classic adventure games, made ours by the teal glow and rune etching
 - rune-shields
 - ember lanterns
 - life-vine
@@ -255,8 +255,8 @@ Each one lists its keys, how it works, where you get it, how it grows, and what 
   - reflection
 
   Once picked, each one goes into that folder's PROMPT.txt as the shot's camera.
-- **Carried things stay put** (Kris on opening_zeldara_p2: the pack was handed to Zeldor, then lost in shot 6).
-  - Shots 5–6 of the opening now say Zeldara puts the pack on and keeps it to the end.
+- **Carried things stay put** (Kris on opening_zeldara_p2: the pack was handed to Zoldor, then lost in shot 6).
+  - Shots 5–6 of the opening now say Zola puts the pack on and keeps it to the end.
   - Every prompt gained rule 6: whatever a person holds, wears or is given stays with them unless an action says so.
   - All 259 frames were scanned for hand-overs. The shard, Bram's hammer, Mira's wrench, the staff on the anvil, the Lodestar and the twin's book now say who keeps what (tools/video/lock_scenes.py).
   - 89 prompts were rewritten; folders with DONE.txt are kept.

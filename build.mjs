@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Zeldara build: src/ + assets/ -> index.html (one self-contained file, opens from file://).
+// Zola build: src/ + assets/ -> index.html (one self-contained file, opens from file://).
 //
 //   node build.mjs            build index.html (JS minified with esbuild if it is installed:
 //                             npm install — see package.json; otherwise unminified + a warning)
@@ -73,12 +73,12 @@ let audioIdx = 'null'; try { audioIdx = JSON.stringify(JSON.parse(fs.readFileSyn
 let storyIdx = 'null'; try { const SI = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/story/index.json'), 'utf8')); for (const k of Object.keys(SI)) delete SI[k].src; storyIdx = JSON.stringify(SI); } catch (e) {}   // round 82: the story frames' sheets (tools/video/story_atlas.py)
 const js = 'var ZATLAS_META=' + atlasMeta + ';\nvar ZSTORY_INDEX=' + storyIdx + ';\nvar ZAUDIO_INDEX=' + audioIdx + ';\nvar ZVIDEO_INDEX=' + videoIdx + ';\nvar ZSCN_META=' + scnMeta + ';\nvar ZWORLD_HASH=' + JSON.stringify(worldHash) + ';\n' + minify(jsFiles.map(f => fs.readFileSync(path.join(jsDir, f), 'utf8')).join(''), 'game JS');
 
-// Engine switch (round 18): Phaser 3.60 is the default. `node build.mjs --engine=4` (or ZELDARA_ENGINE=4)
+// Engine switch (round 18): Phaser 3.60 is the default. `node build.mjs --engine=4` (or QOZ_ENGINE=4)
 // makes Phaser 4 the default; any built page also accepts ?engine=3 or ?engine=4 in its address.
 const ENGINES = { '3': 'https://cdnjs.cloudflare.com/ajax/libs/phaser/3.60.0/phaser.min.js', '4': 'https://cdn.jsdelivr.net/npm/phaser@4.2.1/dist/phaser.min.js' };
-const ENGINE_ARG = (process.argv.find(a => a.startsWith('--engine=')) || '').split('=')[1] || process.env.ZELDARA_ENGINE || '4';      // round 155 (Kris ✓ the move): Phaser 4 is the default; ?engine=3 (or --engine=3) still gives Phaser 3.60 for a while
+const ENGINE_ARG = (process.argv.find(a => a.startsWith('--engine=')) || '').split('=')[1] || process.env.QOZ_ENGINE || '4';      // round 155 (Kris ✓ the move): Phaser 4 is the default; ?engine=3 (or --engine=3) still gives Phaser 3.60 for a while
 if (!ENGINES[ENGINE_ARG]) throw new Error('Unknown engine "' + ENGINE_ARG + '" (use 3 or 4)');
-const engineLoader = def => `<script>(function(){var m=/[?&]engine=([34])(?![0-9])/.exec(location.search),v=m?m[1]:(window.ZELDARA_ENGINE||'${def}');window.ZELDARA_ENGINE=v;document.write('<script src="'+(v==='4'?'${ENGINES['4']}':'${ENGINES['3']}')+'"><\\/script>');})();</script>`;
+const engineLoader = def => `<script>(function(){var m=/[?&]engine=([34])(?![0-9])/.exec(location.search),v=m?m[1]:(window.QOZ_ENGINE||'${def}');window.QOZ_ENGINE=v;document.write('<script src="'+(v==='4'?'${ENGINES['4']}':'${ENGINES['3']}')+'"><\\/script>');})();</script>`;
 const engineStatic = def => `<script src="${ENGINES[def]}"></script>`;   // artifact pages: no document.write
 const withEngine = (html, def, fixed) => html.replace('{{ENGINE}}', () => fixed ? engineStatic(def) : engineLoader(def));   // html still holds the {{ENGINE}} marker
 
@@ -106,7 +106,7 @@ if (process.argv.includes('--check')) {
 fs.writeFileSync(path.join(ROOT, 'index.html'), out);
 // Artifact variant of the game (published to claude.ai): head without <meta>, body, fixed engine tag
 { const oa = withEngine(outRaw, ENGINE_ARG, true), t = oa.match(/<title>[\s\S]*?<\/title>/)[0];
-  fs.writeFileSync(path.join(ROOT, 'zeldara.artifact.html'), (t + oa.slice(oa.indexOf('</title>') + 8, oa.indexOf('</head>')).replace(/<meta[^>]*>\s*/g, '') + oa.slice(oa.indexOf('<body>') + 6, oa.lastIndexOf('</body>'))).replace('var ZAUDIO_INDEX=', 'var ZAUDIO_EXT="mp3";var ZAUDIO_INDEX=')); }   // round 73: the claude.ai copy has the .mp3 takes only (its file limit)
+  fs.writeFileSync(path.join(ROOT, 'zola.artifact.html'), (t + oa.slice(oa.indexOf('</title>') + 8, oa.indexOf('</head>')).replace(/<meta[^>]*>\s*/g, '') + oa.slice(oa.indexOf('<body>') + 6, oa.lastIndexOf('</body>'))).replace('var ZAUDIO_INDEX=', 'var ZAUDIO_EXT="mp3";var ZAUDIO_INDEX=')); }   // round 73: the claude.ai copy has the .mp3 takes only (its file limit)
 console.log(`✓ index.html  ${(out.length / 1024).toFixed(0)} KB  from ${jsFiles.length} JS files`);
 
 // ── Design Lab (Phase 2): lab/src → lab/index.html (+ lab/lab.artifact.html for publishing)
@@ -243,7 +243,7 @@ try {
   //  · /play3 and /play4 are tiny pages that forward to /play?engine=3 / ?engine=4 (the page already reads ?engine=)
   //  · mu_home take 1 is not shipped (round 92: the game plays take 2 only)
   fs.writeFileSync(D('dist', 'play', 'index.html'), fs.readFileSync(D('index.html'), 'utf8').replace('var ZAUDIO_INDEX=', 'var ZAUDIO_EXT="mp3";var ZAUDIO_INDEX='));
-  for (const v of ['3', '4']) { fs.mkdirSync(D('dist', 'play' + v), { recursive: true }); fs.writeFileSync(D('dist', 'play' + v, 'index.html'), `<!doctype html><meta charset="utf-8"><title>Zeldara</title><script>(function(){var q=location.search.replace(/^\\?/,'').split('&').filter(function(p){return p&&!/^engine=/.test(p);});q.unshift('engine=${v}');location.replace('/play/?'+q.join('&')+location.hash);})();</script><meta http-equiv="refresh" content="0;url=/play/?engine=${v}"><body style="background:#000;color:#63f2dc;font-family:sans-serif"><p style="padding:2em"><a style="color:#63f2dc" href="/play/?engine=${v}">Zeldara (Phaser ${v})</a></p>`); }
+  for (const v of ['3', '4']) { fs.mkdirSync(D('dist', 'play' + v), { recursive: true }); fs.writeFileSync(D('dist', 'play' + v, 'index.html'), `<!doctype html><meta charset="utf-8"><title>The Quests of Zola and Zoldor</title><script>(function(){var q=location.search.replace(/^\\?/,'').split('&').filter(function(p){return p&&!/^engine=/.test(p);});q.unshift('engine=${v}');location.replace('/play/?'+q.join('&')+location.hash);})();</script><meta http-equiv="refresh" content="0;url=/play/?engine=${v}"><body style="background:#000;color:#63f2dc;font-family:sans-serif"><p style="padding:2em"><a style="color:#63f2dc" href="/play/?engine=${v}">Zola (Phaser ${v})</a></p>`); }
   const SKIP = { audio: f => /\.ogg$/i.test(f) || /^mu_home\.(mp3|ogg)$/.test(f) };
   const copyAsset = k => { const from = D('assets', k); if (!fs.existsSync(from)) return; const to = D('dist', 'play', 'assets', k); fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (SKIP[k] && SKIP[k](e.name)) continue; if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name)); else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name)); } };
@@ -253,10 +253,10 @@ try {
   // are fetched fresh and the old cache is dropped. Sounds and clips (fetched in ranges) are left to the browser.
   { const h = crypto.createHash('sha1'), walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => a.name < b.name ? -1 : 1)) { const f = path.join(d, e.name); if (e.isDirectory()) { walk(f); continue; }
         const st = fs.statSync(f), fd = fs.openSync(f, 'r'), n = Math.min(65536, st.size), b = Buffer.alloc(n); fs.readSync(fd, b, 0, n, 0); h.update(e.name + ':' + st.size); h.update(b); if (st.size > n) { fs.readSync(fd, b, 0, n, st.size - n); h.update(b); } fs.closeSync(fd); } };
-    walk(D('dist', 'play', 'assets')); const V = 'zeldara-' + h.digest('hex').slice(0, 12);
+    walk(D('dist', 'play', 'assets')); const V = 'qoz-' + h.digest('hex').slice(0, 12);
     fs.writeFileSync(D('dist', 'play', 'sw.js'), `const V=${JSON.stringify(V)};
 self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('zeldara-')&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>(k.startsWith('qoz-')||k.startsWith('zeldara-'))&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/play/assets/')||r.headers.has('range')||!/\.(webp|png|jpg|jpeg|json)$/i.test(u.pathname))return;
   e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(n=>{ if(n.status===200)c.put(r,n.clone()).catch(()=>{}); return n; }))).catch(()=>fetch(r))); });
 `);
@@ -280,7 +280,7 @@ self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.met
       else console.log('! home page build failed — using the plain fallback page\n' + String(r.stderr || '').split('\n').slice(-12).join('\n'));
     } else console.log('! next not installed (npm install) — using the plain fallback page for /');
   }
-  if (!home) fs.writeFileSync(D('dist', 'index.html'), '<!doctype html><meta charset="utf-8"><title>Zeldara</title><meta http-equiv="refresh" content="0;url=/play"><body style="background:#000;color:#63f2dc;font-family:sans-serif"><p style="padding:2em">Zeldara — <a style="color:#63f2dc" href="/play">play</a></p>');
+  if (!home) fs.writeFileSync(D('dist', 'index.html'), '<!doctype html><meta charset="utf-8"><title>The Quests of Zola and Zoldor</title><meta http-equiv="refresh" content="0;url=/play"><body style="background:#000;color:#63f2dc;font-family:sans-serif"><p style="padding:2em">Zola — <a style="color:#63f2dc" href="/play">play</a></p>');
   { let n = 0, big = 0; const walk = d => { for (const e of fs.readdirSync(d, { withFileTypes: true })) { const f = path.join(d, e.name); if (e.isDirectory()) walk(f); else { const z = fs.statSync(f).size; n += z; if (/[\\/]lab[\\/]preview[\\/]/.test(f)) big += z; } } }; walk(D('dist'));
     console.log(`✓ dist/ is ${(n / 1e6).toFixed(0)} MB` + (big ? ` (${(big / 1e6).toFixed(0)} MB of it is lab/preview, which is not in git, so Vercel never gets it)` : '')); }
   console.log('✓ dist/ ready for hosting: ' + (home ? 'home page (Next.js) at /' : 'fallback page at /') + ', game at /play, Lab at /lab');

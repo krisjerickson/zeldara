@@ -1,7 +1,7 @@
 # 43 — The story told straight; the menus fill a phone (rounds 87–88)
 
 ## Round 87 — the hero choice and the story read end to end
-Kris: "the intro screen selecting zeldara and zeldor is no longer thematic, referring to upbringings not in alignment with the storyline. Suggest updates to this, and check throughout the game for any narrative inconsistencies."
+Kris: "the intro screen selecting zola and zoldor is no longer thematic, referring to upbringings not in alignment with the storyline. Suggest updates to this, and check throughout the game for any narrative inconsistencies."
 Answers (docs/08 › Round 87): N1 A · foundlings; N2 fix all as proposed; N3 Pip & Wren born after; N4 the World Tree only after the end.
 
 ### Before → after
@@ -19,7 +19,7 @@ Answers (docs/08 › Round 87): N1 A · foundlings; N2 fix all as proposed; N3 P
 | Spirits (10w) | "dig for the Tyrant of Muspelheim" | "dig for the fire under the ash" |
 | Children (10zk) | "there were hardly any children in the hamlets" | "there were no children at all. Not one. …Then us." |
 | Opening caption (07zt6) | "the twins were grown" | "the twins were nearly grown" |
-| Celebration caption (07zt6, 07zst) | "I always have to be Zeldor…" | "I always have to be {O}…" (the other twin) |
+| Celebration caption (07zt6, 07zst) | "I always have to be Zoldor…" | "I always have to be {O}…" (the other twin) |
 | Pip and Wren (07s) | "The village green (stage 2+)" / "Near the carts (stage 3+)" | "The village green (after the end)" — born after; never seen or named before the celebration |
 | Fairies (07y) | two fairies named Pip and Wren | Primrose and Linnet (the names belong to the first babies) |
 | Tome: Volcano Lord (07s) | "Volcano Lord" · "Volcano boss rush" | "Surtharn, Tyrant of Muspelheim" · "The throne of Muspelheim", six forms (id `boss_volcano_lord` kept) |
@@ -61,7 +61,7 @@ The 59 montage folders, the Lab sheets and the 18 sheets the game plays from (`a
 |---|---|---|
 | The Long Quiet 6 | a child-sized figure hiding with the villagers | prompt: adults only, no children |
 | The Black Tide 6 | living people chained under the water | prompt: pale, translucent spirits, no living people |
-| Asgard comes down 3 (Zeldara) | a child-sized figure on the pier | prompt: adults only, as tall as the hero |
+| Asgard comes down 3 (Zola) | a child-sized figure on the pier | prompt: adults only, as tall as the hero |
 | Bram 4 and 5 | piers and scaffolding already in the river | prompt: nothing in or over the water yet |
 | Dunn 2 | gate towers and chains at the chasm edge | prompt: bare cliff edges, no bridgeheads |
 | Mira 5 | lift frames by the falls before her first chain | prompt: the cliff is bare rock |

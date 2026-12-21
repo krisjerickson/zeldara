@@ -6,8 +6,8 @@ the only things that happen in it, an END FRAME, and a NOT IN THIS SHOT list nam
 nothing travelling between things, no reinterpretation. Here are the actions for every frame of every cut-scene, written from what each
 picture was painted to show (sprites/requests/storyboards.json). {H} = the hero you play, {O} = the other twin.
 
-One line per frame: "action ; action ; action => end frame". Round 101 (Kris: "the bag gets given to zeldara in image 5, and then she gives it to
-zeldor - she needs to keep the bag and put it on. Then in image 6 … she loses the bag"): every hand-over now says who KEEPS the thing, and a
+One line per frame: "action ; action ; action => end frame". Round 101 (Kris: "the bag gets given to zola in image 5, and then she gives it to
+zoldor - she needs to keep the bag and put it on. Then in image 6 … she loses the bag"): every hand-over now says who KEEPS the thing, and a
 thing carried into a later shot is named there as still carried (SCENE LOCK rule 6 in tools/video/kling.py). The picture's own words become IN THE PICTURE; its "no …" clauses and the
 other frames' signature events become NOT IN THIS SHOT (tools/video/kling.py).
 """

@@ -201,17 +201,17 @@ ZEV.sub('boss',function(d){ if(d.echo)setTimeout(function(){ ZECHO.done(d); },18
       if(typeof showNotif==='function')showNotif('🔔 The echo was stronger this time. It waits in the crypt — no harm done.','#bff8ff'); setTimeout(function(){ scene._zEchoFall=0; ZECHO.leave(); },900); return; } }catch(e){} return hd.apply(this,arguments); }; })();
 
 // ── the saga retold (new game +) ──
-var ZNGP={ on:true, KEY:'zeldara_ngp',
+var ZNGP={ on:true, KEY:'qoz_ngp',
   ask:function(){ var p=typeof ZSave!=='undefined'&&ZSave.currentPlayer&&ZSave.currentPlayer(); if(!p)return; var free=0; for(var s=1;s<=ZSave.SLOTS;s++)if(!ZSave.info(p.id,s)){ free=s; break; }
     var d=Z2.overlay('zecho-ui','<div class="ze-box"><h2>🌅 The Saga Retold</h2>'+(free?'<p>A new saga will begin in <b>slot '+free+'</b>, in the thaw, at the very start. This saga stays safe in its own slot. You keep the Tome, the stickers, the echo runes, the festival ribbons and the trophy shelf. Every foe is stronger, and the guardians hit harder.</p><div class="zhh-b"><button class="ze-yes">Begin the retelling</button><button class="ze-no">Not yet</button></div>':'<p>All three of your save slots are full. Free one (title screen › your saves) and the far door will open.</p><div class="zhh-b"><button class="ze-no">Close</button></div>')+'</div>');
     d.querySelector('.ze-no').onclick=function(){ d.remove(); }; var y=d.querySelector('.ze-yes'); if(y)y.onclick=function(){ ZNGP.begin(p,free); }; },
   begin:function(p,slot){ var ws=Z2.ws(), ps=ws.playerState; try{ if(ws._save)ws._save(); }catch(e){}
     var carry={ngp:(ps.ngp||0)+1,tome:ps.tome,stickers:ps.stickers,medals:ps.medals,medalNames:ps.medalNames,echoBest:ps.echoBest,ribbons:ps.ribbons,festBest:ps.festBest,trophySpots:ps.trophySpots,bossSites:ps.bossSites,secretsSeen:Object.keys(ps.secrets||{}).length,hero:ps.hero};
-    try{ localStorage.setItem(ZNGP.KEY,JSON.stringify({pid:p.id,slot:slot,at:Date.now(),carry:carry})); sessionStorage.setItem('zeldara_ngp_go',String(Date.now())); }catch(e){}
+    try{ localStorage.setItem(ZNGP.KEY,JSON.stringify({pid:p.id,slot:slot,at:Date.now(),carry:carry})); sessionStorage.setItem('qoz_ngp_go',String(Date.now())); }catch(e){}
     ZSave.choose(p.id,slot); setTimeout(function(){ location.href=location.pathname+location.search.replace(/[?&]start=[a-z]+/,''); },300); },
   // on the title page after the far door: start the new saga
-  title:function(){ var go=null; try{ go=sessionStorage.getItem('zeldara_ngp_go'); }catch(e){} if(!go||Date.now()-(+go)>60000)return; var T=game&&game.scene&&game.scene.getScene('Title'); if(!T||!game.scene.isActive('Title'))return;
-    try{ sessionStorage.removeItem('zeldara_ngp_go'); var P=JSON.parse(localStorage.getItem(ZNGP.KEY)||'null'); if(P&&P.carry&&P.carry.hero)ZSave.pendingHero=P.carry.hero; ZSave.choose(P.pid,P.slot); ZSave.clearCurrent(); }catch(e){}
+  title:function(){ var go=null; try{ go=sessionStorage.getItem('qoz_ngp_go'); }catch(e){} if(!go||Date.now()-(+go)>60000)return; var T=game&&game.scene&&game.scene.getScene('Title'); if(!T||!game.scene.isActive('Title'))return;
+    try{ sessionStorage.removeItem('qoz_ngp_go'); var P=JSON.parse(localStorage.getItem(ZNGP.KEY)||'null'); if(P&&P.carry&&P.carry.hero)ZSave.pendingHero=P.carry.hero; ZSave.choose(P.pid,P.slot); ZSave.clearCurrent(); }catch(e){}
     T.scene.start('Boot',{newGame:true}); },
   // the new saga's first moment: what it keeps
   apply:function(ps){ var P=null; try{ P=JSON.parse(localStorage.getItem(ZNGP.KEY)||'null'); }catch(e){} if(!P||!P.carry||!ZSave.current||ZSave.current.pid!==P.pid||ZSave.current.slot!==P.slot||Date.now()-P.at>3600000)return; if(ps.ngp)return;

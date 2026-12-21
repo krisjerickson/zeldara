@@ -50,7 +50,7 @@ var ZQF157={ on:true, _n:0, HERO_UNLIT:true, part:{moon:true, aurora:true, windo
       sc.textures.addCanvas(key,c2); sc.textures.get(key)._qf={P:P,W:W,H:H}; return key; }
     catch(e){ try{ sc.textures.addCanvas(key+'_none',document.createElement('canvas')); }catch(e2){} return null; } },
   // ── the world at night: windows, door pools, the wider circle, the aurora, the moonlit grade ──
-  tip:function(){ if(ZQF157._tip)return; ZQF157._tip=1; try{ if(localStorage.getItem('zeldara_tip_bright'))return; localStorage.setItem('zeldara_tip_bright','1'); }catch(e){}
+  tip:function(){ if(ZQF157._tip)return; ZQF157._tip=1; try{ if(localStorage.getItem('qoz_tip_bright'))return; localStorage.setItem('qoz_tip_bright','1'); }catch(e){}
     try{ if(typeof ZHELP!=='undefined')ZHELP.add({icon:'☀',title:'Night falls',text:'Too dark on your screen? Esc → ☀ Display → Brightness. A slow computer: Lighting → Low.'}); }catch(e){} },
   night:function(ws){ var n=ws._night||0; if(n>0.5)ZQF157.tip(); var Q=ws._qf157||(ws._qf157={b:[],pools:[]}), cam=ws.cameras.main, V=cam.worldView, A=Phaser.BlendModes.ADD; ZQF157.tex(ws);
     // the windows (made the first time each building is in view at night)
@@ -119,8 +119,8 @@ ZQF157.adapt=function(sc,dt){ var X=sc._qfx; if(!X||X.cur===X.goal||!sc.lights)r
 
 // ── the Display tab: brightness and the lighting setting ──
 var ZDISP157={ b:1, q:'auto',
-  load:function(){ try{ var b=parseFloat(localStorage.getItem('zeldara_bright')); if(b>=0.7&&b<=1.5)ZDISP157.b=b; var q=localStorage.getItem('zeldara_lightq'); if(/^(auto|low|high)$/.test(q||''))ZDISP157.q=q; }catch(e){} ZDISP157.apply(); },
-  save:function(){ try{ localStorage.setItem('zeldara_bright',String(ZDISP157.b)); localStorage.setItem('zeldara_lightq',ZDISP157.q); }catch(e){} },
+  load:function(){ try{ var b=parseFloat(localStorage.getItem('qoz_bright')); if(b>=0.7&&b<=1.5)ZDISP157.b=b; var q=localStorage.getItem('qoz_lightq'); if(/^(auto|low|high)$/.test(q||''))ZDISP157.q=q; }catch(e){} ZDISP157.apply(); },
+  save:function(){ try{ localStorage.setItem('qoz_bright',String(ZDISP157.b)); localStorage.setItem('qoz_lightq',ZDISP157.q); }catch(e){} },
   apply:function(){ try{ var c=typeof game!=='undefined'&&game.canvas; if(c)c.style.filter=Math.abs(ZDISP157.b-1)>0.01?'brightness('+ZDISP157.b+')':''; }catch(e){}
     if(ZDISP157.q==='low'){ if(typeof ZLOOK!=='undefined'){ ZLOOK.pick.torch=false; ZLOOK.pick.hall=false; if(ZLOOK.P&&ZLOOK.P.grade)ZLOOK.P.grade.bloom=null; } if(typeof ZFX156!=='undefined')ZFX156.on=false; } },
   panel:function(){ var o=document.getElementById('modal-display'); if(!o){ o=document.createElement('div'); o.className='overlay'; o.id='modal-display'; o.style.display='none'; o.onclick=function(){ o.style.display='none'; }; document.body.appendChild(o); }

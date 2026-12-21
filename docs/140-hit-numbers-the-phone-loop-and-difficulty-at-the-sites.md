@@ -28,7 +28,7 @@ Dec 20, 2026. Kris asked for four things:
     - there is no background queue.
     - Measured: 53 pages and ~500 MB after a minute in the village (was 217 and 1,880 MB).
   - **The loop:**
-    - Each graphics loss is counted (`zeldara_gl`) and the device is switched to lean pictures.
+    - Each graphics loss is counted (`qoz_gl`) and the device is switched to lean pictures.
     - The second loss within 10 minutes does not auto-continue. The title stays, shows a note, and every button works.
   - **A load that died:** a flag is set when a game starts loading and cleared after a minute of play. If it is found at the next start, a touch device goes lean.
   - **Ghost click:** a phone repeats the opening tap as a click about 0.3 s later, onto whatever button is now under the finger. The profile boxes ignore clicks for 0.38 s after they open.
@@ -63,7 +63,7 @@ Dec 20, 2026. Kris asked for four things:
   6. a roll, then a roll counter;
   7. a familiar heal and a Together;
   8. a miss, a potion, and a stomp taken.
-- **Research (Lab › Numbers):** Warframe's damage-number colors and modes, Isleward's element colors, the RPG Maker "damage number philosophy" essay, a game-dev thread on showing blocked hits, PC Gamer's HUD ranking, plus well-known conventions (WoW scrolling text, Genshin reaction words, the Souls running total, Terraria/Stardew arcs, Zelda-like games with no numbers).
+- **Research (Lab › Numbers):** Warframe's damage-number colors and modes, Isleward's element colors, the RPG Maker "damage number philosophy" essay, a game-dev thread on showing blocked hits, PC Gamer's HUD ranking, plus well-known conventions (WoW scrolling text, Genshin reaction words, the Souls running total, Terraria/Stardew arcs, classic adventure games with no numbers).
 - **Table:** every attack, defense, combo, boss bar and heal, with how each would show (Lab › Numbers › table).
 - **Suggestions M1–M10:**
   - M1 ghost health;

@@ -12,9 +12,9 @@
 // ═══════════════════════════════════════════════════════════════════════
 var ZScn={
   META:(typeof ZSCN_META!=='undefined'&&ZSCN_META)||{pages:[],items:{},tex:{}}, BASE:'assets/scenery/', img:{}, timg:{}, done:false, _n:0, _cb:[],
-  off:(function(){ try{ if(/[?&]scenery=0/.test(location.search))return true; try{ localStorage.removeItem('zeldara_scenery'); }catch(e){} return false; }catch(e){ return false; } })(),      /* round 101: painted only — the Dev switch is gone; ?scenery=0 stays for tests */
-  K:(function(){ try{ var v=parseFloat(localStorage.getItem('zeldara_scn_k')); return v>=0.5&&v<=2?v:1; }catch(e){ return 1; } })(),
-  KB:(function(){ try{ var v=parseFloat(localStorage.getItem('zeldara_scn_kb')); return v>=0.5&&v<=2?v:1.15; }catch(e){ return 1.15; } })(),      // buildings at 115 % (Kris, round 31)
+  off:(function(){ try{ if(/[?&]scenery=0/.test(location.search))return true; try{ localStorage.removeItem('qoz_scenery'); }catch(e){} return false; }catch(e){ return false; } })(),      /* round 101: painted only — the Dev switch is gone; ?scenery=0 stays for tests */
+  K:(function(){ try{ var v=parseFloat(localStorage.getItem('qoz_scn_k')); return v>=0.5&&v<=2?v:1; }catch(e){ return 1; } })(),
+  KB:(function(){ try{ var v=parseFloat(localStorage.getItem('qoz_scn_kb')); return v>=0.5&&v<=2?v:1.15; }catch(e){ return 1.15; } })(),      // buildings at 115 % (Kris, round 31)
   RES:2,           // painted objects are drawn into canvases at twice the world's pixels and shown at half size, so they stay sharp at the camera's zoom
   GRASS:0.27,      // how strongly a ground texture shows over the generated colour
   set:function(k,v){ try{ if(v===null)localStorage.removeItem(k); else localStorage.setItem(k,String(v)); }catch(e){} },
@@ -38,7 +38,7 @@ var ZScn={
     if(ZScn.LEAN){ ZScn.doneLater=true; return; }      /* round 176: lean — on demand only (need) */
     var go=function(){ var e=ZScn._lq.shift(); if(!e)return; var im=new Image(), fin=function(){ ZScn._lgot[e[1]]=1; if(--n<=0)ZScn.doneLater=true; go(); }; im.onload=function(){ ZScn.img[e[1]]=im; fin(); }; im.onerror=fin; im.src=e[2]; };
     go(); go(); go(); },      /* three at a time, so the world's own fetches keep the line */
-  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[]; ZScn.LEAN=ZScn.lean(); if(ZScn.LEAN){ var KL=ZScn.LEANKEEP.slice(); try{ KL=KL.concat(JSON.parse(localStorage.getItem('zeldara_wp_pages')||'[]').slice(-30)); }catch(e){} KL.forEach(function(p){ ZScn._keep[p]=1; }); ZScn._leanKept=KL.length; }      /* round 176c (Kris: "i'm seeing some old pixel trees"): a lean phone still takes the world's own pages with the start (the ones a walk through every realm uses, and the ones this device used before) */
+  load:function(){ if(ZScn._started||typeof Image==='undefined')return; ZScn._started=true; var M=ZScn.META, L=[]; ZScn.LEAN=ZScn.lean(); if(ZScn.LEAN){ var KL=ZScn.LEANKEEP.slice(); try{ KL=KL.concat(JSON.parse(localStorage.getItem('qoz_wp_pages')||'[]').slice(-30)); }catch(e){} KL.forEach(function(p){ ZScn._keep[p]=1; }); ZScn._leanKept=KL.length; }      /* round 176c (Kris: "i'm seeing some old pixel trees"): a lean phone still takes the world's own pages with the start (the ones a walk through every realm uses, and the ones this device used before) */
     var NOW={}; (ZScn.TITLE||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)NOW[it[0]]=1; }); (ZScn.KEEP||[]).forEach(function(id){ var it=M.items&&M.items[id]; if(it)ZScn._keep[it[0]]=1; });      /* round 144: the title's own paintings (Kris's picks) come first */
     (M.pages||[]).forEach(function(p){ if(NOW[p]){ L.unshift([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } if(/^seas_/.test(p)||ZScn.SKIPPG.test(p))return; if((ZScn.LEAN||ZScn.LATER.test(p))&&!ZScn._keep[p]){ ZScn._later.push([ZScn.img,p,ZScn.BASE+p+'.webp']); return; } L.push([ZScn.img,p,ZScn.BASE+p+'.webp']); }); Object.keys(M.tex||{}).forEach(function(t){ if(/_(sp|au|wi)$/.test(t))return; L.push([ZScn.timg,t,ZScn.BASE+M.tex[t].file]); });      /* round 115: each season's paintings load when it comes (10zs) */
     if(!L.length||ZScn.off){ ZScn._fin(); return; } ZScn._n=ZScn._tot=L.length;
@@ -75,9 +75,9 @@ var ZScn={
   need:function(p){ if(!p||ZScn._req[p]||ZScn.img[p]||ZScn.off)return; ZScn._req[p]=1; var im=new Image(); im.onload=function(){ ZScn.img[p]=im; ZScn._lgot[p]=1; clearTimeout(ZScn._nT); ZScn._nT=setTimeout(function(){ ZScn._lateV=(ZScn._lateV||0)+1; ZScn._sc={}; },400); }; im.onerror=function(){ ZScn._lgot[p]=1; }; im.src=ZScn.BASE+p+'.webp'; },
   /* a load that died: the flag is set when a game starts loading and cleared after a minute of play; found on the next page load, the browser
      closed the page while the game was loading (out of memory) — that device plays lean from now on (?lean=0 turns it back off) */
-  crashed:function(){ try{ var t=+localStorage.getItem('zeldara_boot')||0; localStorage.removeItem('zeldara_boot'); return t>0&&Date.now()-t<15*60e3; }catch(e){ return false; } },
-  booting:function(on){ try{ if(on)localStorage.setItem('zeldara_boot',String(Date.now())); else localStorage.removeItem('zeldara_boot'); }catch(e){} },
-  lean:function(){ try{ var touch=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches); if(ZScn.crashed()&&touch&&!/[?&]lean=0/.test(location.search)){ ZScn._crashed=1; try{ localStorage.setItem('zeldara_lean','1'); }catch(e){} return true; } var q=/[?&]lean=([01])/.exec(location.search); if(q){ try{ localStorage.setItem('zeldara_lean',q[1]); }catch(e){} return q[1]==='1'; } var v=null; try{ v=localStorage.getItem('zeldara_lean'); }catch(e){} if(v==='1'||v==='0')return v==='1';
+  crashed:function(){ try{ var t=+localStorage.getItem('qoz_boot')||0; localStorage.removeItem('qoz_boot'); return t>0&&Date.now()-t<15*60e3; }catch(e){ return false; } },
+  booting:function(on){ try{ if(on)localStorage.setItem('qoz_boot',String(Date.now())); else localStorage.removeItem('qoz_boot'); }catch(e){} },
+  lean:function(){ try{ var touch=!!(window.matchMedia&&matchMedia('(pointer: coarse)').matches); if(ZScn.crashed()&&touch&&!/[?&]lean=0/.test(location.search)){ ZScn._crashed=1; try{ localStorage.setItem('qoz_lean','1'); }catch(e){} return true; } var q=/[?&]lean=([01])/.exec(location.search); if(q){ try{ localStorage.setItem('qoz_lean',q[1]); }catch(e){} return q[1]==='1'; } var v=null; try{ v=localStorage.getItem('qoz_lean'); }catch(e){} if(v==='1'||v==='0')return v==='1';
       if(window.matchMedia&&matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<900)return true; if(navigator.deviceMemory&&navigator.deviceMemory<=4)return true; return false; }catch(e){ return false; } },
   // the first of the ids that is painted (variants: pick by a number 0..1)
   pick:function(ids,r){ var L=ids.filter(ZScn.has); return L.length?L[Math.min(L.length-1,Math.floor((r||0)*L.length))]:null; },

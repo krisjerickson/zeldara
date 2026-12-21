@@ -18,7 +18,7 @@ var SITE_FLOOR_CAP={ s3_dungeon:4 /* 7 · 26,800 tiles */, s4_b_boulder_field:4 
 function _siteFloorCap(id,n){ var c=SITE_FLOOR_CAP[id]; return c&&c<n?c:n; }
 var SITE_ROSTER={
   1:[{kind:'tower',design:'silverwood',boss:true},{kind:'dungeon',design:'sunken_courtyard',boss:true},
-     {kind:'tower',design:'elven_library'},{kind:'tower',design:'hyrule_keep'},{kind:'dungeon',design:'mushroom_forest'}],
+     {kind:'tower',design:'elven_library'},{kind:'tower',design:'pale_keep'},{kind:'dungeon',design:'mushroom_forest'}],
   2:[{kind:'tower',design:'frost_cathedral',boss:true},{kind:'dungeon',design:'lake_ring',boss:true},
      {kind:'tower',design:'moonglass'},{kind:'dungeon',design:'crystal_grotto'},{kind:'dungeon',design:'root_hollow'}],
   3:[{kind:'tower',design:'observatory',boss:true},{kind:'dungeon',design:'bone_pit',boss:true},
@@ -39,7 +39,7 @@ var CRAFTSMEN={
 };
 // Lore relic in each bonus site's treasure vault (+3 max HP each, kept forever)
 var SITE_RELICS={
-  rivendell:'Twilight Lantern', hyrule_keep:'The Pale Keep Banner', moonglass:'Moonglass Prism', elven_library:'Leaf-bound Codex',
+  rivendell:'Twilight Lantern', pale_keep:'The Pale Keep Banner', moonglass:'Moonglass Prism', elven_library:'Leaf-bound Codex',
   sky_cloister:'Cloud Bell', silverwood:'Silverwood Circlet', frost_cathedral:'Frozen Hymnal', observatory:'Star Chart Fragment',
   reflecting_hall:'Mirror Shard', dawn_sanctum:'Dawn Sigil', boulder_field:'Miner\'s Charm', pillared_hall:'Column Keystone',
   crystal_grotto:'Singing Crystal', mushroom_forest:'Glowcap Spores', lava_archipelago:'Obsidian Idol', sunken_courtyard:'Temple Seal',

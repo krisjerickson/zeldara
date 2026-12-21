@@ -36,7 +36,7 @@ Measured in the test browser on the build machine (software graphics, local file
 
 **The cause of the crashes.** The paint workers (05c2) were sent every scenery page as a decoded bitmap, copied to each worker. The town's density was not the cause.
 - Now a worker asks for the pages a chunk uses (`need` → `feed` → `rerun`). Pages are handed over (transferred) rather than copied.
-- The pages used last time (`zeldara_wp_pages`) and a default list (`ZWP.DEF`) are handed over at the start.
+- The pages used last time (`qoz_wp_pages`) and a default list (`ZWP.DEF`) are handed over at the start.
 - `ZWP.LAZY` is the switch.
 
 **Proposals in the Lab** (for ✓):

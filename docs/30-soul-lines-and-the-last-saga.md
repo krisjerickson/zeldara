@@ -14,7 +14,7 @@
 8. The villagers were losing hope.
 9. After 20 years without children, the night after a terrible storm that struck lightning onto runestones all over the Grasslands, two babes drifted to the harbour from the lake in a beautiful, magical floating basket.
 10. Their eyes glowed bright blue when the townsfolk took them in; once nursed on goat's milk the glow faded.
-11. They are **Zeldara** and **Zeldor**.
+11. They are **Zola** and **Zoldor**.
 12. They brought hope back; the whole town raised and taught them.
 13–15. Their gifts showed: they could read old runic texts no one else could, and gems and runestones lit up for them.
 16–17. Come of age, the village sent them out to face the doom closing in — knowing only training, perseverance and the world's trials would make them able. (So they still buy their gear — and their spending brings wealth back to the village, which grows with each new quadrant.)
@@ -94,7 +94,7 @@
 |---|---|---|
 | 1 | **The world's name.** The land is **Runeheim**; **Muspelheim** is Surtharn's volcano realm. The premise says "the world of Muspelheim". | **Decided: Runeheim**; Muspelheim stays the fire realm. |
 | 2 | **Solmyrk is "Odin himself, corrupted"** (his sprite orders, the citadel pop-up "Corrupted Odin waits", doc 28). With the real Odin imprisoned, that no longer works. | **Decided: an impostor** — he stole Odin's high seat, mask and names; his look stays (a stolen face). Texts to update. |
-| 3 | **Two heroes, one played.** The player picks Zeldara *or* Zeldor; the story has both. | **Decided: the other twin stays in the village** (keeps it going, pieces the saga together; swap who you play at home). |
+| 3 | **Two heroes, one played.** The player picks Zola *or* Zoldor; the story has both. | **Decided: the other twin stays in the village** (keeps it going, pieces the saga together; swap who you play at home). |
 | 4 | **Children in the village** — Pip and Wren play by the fountain, but no child has been born for 20+ years. | **Decided: removed until the end**; after it, children appear across the land. |
 | 5 | **Freya or Frigg.** Frigg is Odin's wife, queen of Asgard, goddess of motherhood and foresight (fits babies and a foreseen rescue). Freya is the great Vanir goddess, of love and fertility; she takes half the dead to her hall Fólkvangr (fits "heaven and Valhalla"). | **Decided: Freya.** |
 | 6 | **The current ending** lets the familiars and fairy monarchs rise with the spirits. Post-game you would lose them. | **Decided: they all go, as first intended, and live only in legend after.** |
@@ -152,7 +152,7 @@ See docs/08 → Open questions → Round 67.
 - **Year ~3 — the Stone-Fall.** The Highlands' mines were made to dig deeper for "a voice in the stone"; the mountains broke, the **Great Scar** tore open, the Highlands fell.
 - **Year ~8 — the Black Tide.** The Silverrun rose black from the south; the marshes drank the Wetlands' villages; the river became a wall. Only the Grasslands were left.
 - **The Long Quiet.** No child was born alive in the last village. The dead of the Grasslands drifted at the edge of the light — until lately, when the Binders came over the walls for them too, and bindstones began to hum in the fields.
-- **Year ~20 — the storm.** On the worst night anyone remembered, lightning struck runestone after runestone across the Grasslands. At dawn a floating basket drifted out of Mirror Lake to the harbour with two babes in it; their eyes glowed rune-blue until they were nursed on goat's milk. The village named them **Zeldara** and **Zeldor**.
+- **Year ~20 — the storm.** On the worst night anyone remembered, lightning struck runestone after runestone across the Grasslands. At dawn a floating basket drifted out of Mirror Lake to the harbour with two babes in it; their eyes glowed rune-blue until they were nursed on goat's milk. The village named them **Zola** and **Zoldor**.
 - **Year ~36 — now.** The twins read runes no one else can, and runestones and gems light for them. The village, old and tired, sends one of them out; the other stays to keep the village and piece the old sagas together. Each one's spending brings wealth home — the village grows with every realm reopened.
 
 **The game (as built, now with soul-lines):** the bindstones and their Binders; each freed spirit's soul-lines trace into the land; the builders freed reopen the crossings; the forges; Muspelheim and Surtharn; the escape; Asgard descending to the lake; the Bifröst; the citadel; **Solmyrk**.
@@ -314,7 +314,7 @@ Kris: "I haven't seen character and sprite or sheet recommendations from the fre
 | 15 | Credits | — | scrolling credits over the backdrop | pn_credits |
 | 16 | After | — | the last picture, then free roam | pn_after |
 
-The panels with the hero in front (the doors, the cast, the truth) come in a Zeldara and a Zeldor version; the game shows the one you play.
+The panels with the hero in front (the doors, the cast, the truth) come in a Zola and a Zoldor version; the game shows the one you play.
 
 ### 15.2 The art (round75.ps1)
 
@@ -337,7 +337,7 @@ At the village — **Odin:** "Runeheim! Look up." **Freya:** "And now… the spr
 
 ### 15.4 Credits (draft)
 
-THE QUESTS OF ZELDARA AND ZELDOR · Created by Kris Erickson · Story, world and design — Kris Erickson · Code, story drafts and art direction with Claude · Painted art made with an image model from our own descriptions · Typefaces: the picked title face (SIL Open Font License) · Phaser 3 · Thanks for playing — Runeheim is green again.
+THE QUESTS OF ZOLA AND ZOLDOR · Created by Kris Erickson · Story, world and design — Kris Erickson · Code, story drafts and art direction with Claude · Painted art made with an image model from our own descriptions · Typefaces: the picked title face (SIL Open Font License) · Phaser 3 · Thanks for playing — Runeheim is green again.
 
 ### 15.5 The sandbox (Kris: "add them as options in the sandbox for the spirit saga")
 

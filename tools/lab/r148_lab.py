@@ -7,9 +7,9 @@ H = os.path.dirname(os.path.abspath(__file__)); J = lambda n: json.load(open(os.
 REC = J('r148_recs.json'); OTH = J('r148_oth.json'); BL = J('r148_blobs.json'); SH = J('r148_shots.json')
 SV = json.load(open(os.path.join(H, '..', '..', 'tests', 'out', 'r147.json')))
 REALM = ['Gildenmark', 'Fernheim', 'Cragland', 'Cinderheim']
-ORDER = ['silverwood', 'sunken_courtyard', 'elven_library', 'hyrule_keep', 'mushroom_forest', 'frost_cathedral', 'lake_ring', 'moonglass', 'crystal_grotto', 'root_hollow',
+ORDER = ['silverwood', 'sunken_courtyard', 'elven_library', 'pale_keep', 'mushroom_forest', 'frost_cathedral', 'lake_ring', 'moonglass', 'crystal_grotto', 'root_hollow',
          'observatory', 'bone_pit', 'sky_cloister', 'rivendell', 'pillared_hall', 'dawn_sanctum', 'lava_archipelago', 'reflecting_hall', 'boulder_field', 'spiral_chasm']
-ONE = ['elven_library', 'hyrule_keep', 'mushroom_forest', 'moonglass', 'crystal_grotto', 'root_hollow']
+ONE = ['elven_library', 'pale_keep', 'mushroom_forest', 'moonglass', 'crystal_grotto', 'root_hollow']
 KIND = {'wake': 'use each piece', 'verse': 'find and take', 'lever': 'turn each one', 'order': 'step in order', 'tune': 'use in order', 'pick': 'pick the true one of four', 'plates': 'push the stones onto their marks'}
 TRAPN = {'shade': 'shade pools', 'bog': 'the bog', 'spikes': 'spike floors', 'rubble': 'falling rubble', 'icicles': 'falling icicles', 'spark': 'lightning runes', 'spores': 'dream spores', 'flame': 'fire vents'}
 sv = {s['design']: s for s in SV}

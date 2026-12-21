@@ -44,9 +44,9 @@ with game(painted=True, w=1280, h=720) as g:
     xs = [x for x in xs if x]
     ok = xs and all(x['mn'] >= 0 and x['mx'] <= x['W'] and not x['nan'] for x in xs) and any(x['mother'] for x in xs)
     check('Sky port: with the galleon crossing, the formation stays on screen for 12 s (%s)' % [(round(x['mn']), round(x['mx'])) for x in xs[::3]], ok, xs[-3:])
-    st = g.js("(()=>{ localStorage.setItem('zeldara_sprites','off'); localStorage.setItem('zeldara_scenery','off'); return 1; })()")
+    st = g.js("(()=>{ localStorage.setItem('qoz_sprites','off'); localStorage.setItem('qoz_scenery','off'); return 1; })()")
     g.page.reload(); g.wait(4000)
-    off = g.js("[typeof ZAtlas!=='undefined'&&ZAtlas.off, typeof ZScn!=='undefined'&&ZScn.off, localStorage.getItem('zeldara_sprites'), typeof sbSprites, typeof sbScenery]")
+    off = g.js("[typeof ZAtlas!=='undefined'&&ZAtlas.off, typeof ZScn!=='undefined'&&ZScn.off, localStorage.getItem('qoz_sprites'), typeof sbSprites, typeof sbScenery]")
     check('A stored "off" no longer turns the paintings off, and is cleared (%s)' % off, off[0] is False and off[1] is False and off[2] is None and off[3] == 'undefined' and off[4] == 'undefined', off)
     check('No page errors', not [e for e in g.errs if '404' not in e and 'decode' not in e], g.errs[:3])
 with sync_playwright() as p:

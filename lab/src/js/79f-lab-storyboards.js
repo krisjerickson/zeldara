@@ -4,7 +4,7 @@
 // ║ including images, text for below the image and prompts"). The list is ZSB in src/js/07zt6-storyboards.js (doc 35).
 // ║ Per cut-scene: when it plays and the story line; a card with all its frames (☆ the story line, or a note); the montage prompt for the
 // ║ video app (Copy); then every frame — its picture, the line under it, what it shows, and the picture's own request (Copy).
-// ║ Zeldor / Zeldara switch at the top: the frames with the twin you play come in both versions.
+// ║ Zoldor / Zola switch at the top: the frames with the twin you play come in both versions.
 // ║ The pictures come from one sheet per montage (lab/preview/storyboards/<scene>_<who>.webp + index.json, made by
 // ║ tools/video/storyboards.py; ZSB_SHEETS says which frames each sheet holds) — numbered stand-ins until a frame is in. Picks: 'storyb-<scene>'.
 // ═══════════════════════════════════════════════════════════════════════
@@ -43,16 +43,16 @@
   var frames=function(sc){ var ws=ZSB.whos(sc);
     return '<div class="sbf-grid">'+sc.beats.map(function(b,i){ var vers=b.ids.length>1;
       var desc=ws.map(function(w){ return '<p class="sbf-desc'+(ws.length>1?' sbv-'+w:'')+'">'+esc(ZSB.shot(b,w))+'</p>'; }).join('');
-      var pr=b.ids.map(function(id,k){ var w=vers?(k?'zeldara':'zeldor'):''; return copyBox('sbp_'+id,'🖼 Picture prompt'+(vers?' ('+(k?'Zeldara':'Zeldor')+')':''),reqOf(id),7,w?'sbv-'+w:''); }).join('');
+      var pr=b.ids.map(function(id,k){ var w=vers?(k?'zeldara':'zeldor'):''; return copyBox('sbp_'+id,'🖼 Picture prompt'+(vers?' ('+(k?'Zola':'Zoldor')+')':''),reqOf(id),7,w?'sbv-'+w:''); }).join('');
       return '<div class="sbf"><canvas class="sbf-cv" width="480" height="270" data-sc="'+sc.id+'" data-i="'+i+'" title="Click to see it big"></canvas>'+
         '<div class="sbf-t"><b>'+b.n+'. '+esc(b.title)+'</b>'+(vers?' <span class="sb-v">2 versions</span>':'')+'</div>'+
         '<div class="sbf-cap">“'+esc(b.cap.replace(/^"|"$/g,''))+'”</div>'+desc+pr+'</div>'; }).join('')+'</div>'; };
-  var montage=function(sc){ return ZSB.whos(sc).map(function(w){ return copyBox('sbm_'+sc.id+'_'+w,'🎬 Video prompt for the montage'+(w==='all'?'':' ('+w.charAt(0).toUpperCase()+w.slice(1)+')')+' — paste with the '+sc.beats.length+' pictures (sprites\\storyboards\\'+sc.id+'\\'+w+'\\)',ZSB.montage(sc,w),10,w==='all'?'':'sbv-'+w); }).join(''); };
+  var montage=function(sc){ return ZSB.whos(sc).map(function(w){ return copyBox('sbm_'+sc.id+'_'+w,'🎬 Video prompt for the montage'+(w==='all'?'':' ('+({zeldor:'Zoldor',zeldara:'Zola'}[w]||w)+')')+' — paste with the '+sc.beats.length+' pictures (sprites\\storyboards\\'+sc.id+'\\'+w+'\\)',ZSB.montage(sc,w),10,w==='all'?'':'sbv-'+w); }).join(''); };
   var GROUPS=[[85,'The first spirit and the four builders'],[86,'The opening and the four realms\' falls'],[87,'The glimpses, the Lodestar, Muspelheim, Asgard, Godsbane and the Bifröst'],[88,'Surtharn\'s and Solmyrk\'s forms'],[89,'The feast hall to the World Tree']];
   var LEGEND=function(){ var k=inCount(); return '<div class="sm-legend"><b>Story cut-scenes — each told in 4–12 pictures (round 79).</b> '+ZSB.SCENES.length+' cut-scenes; <b>'+k[0]+' of '+k[1]+'</b> frames painted so far. '+
     'For each: when it plays and the story line; a card with all its frames (☆ the story line, or a note — say the frame number); the <b>video prompt</b> for the montage (Copy, paste it into the video app with the folder\'s pictures); then every frame — its picture (click for big; ← → to step through), <i>the line under it</i>, what it shows, and the <b>picture prompt</b> it was painted from. '+
     'The pictures for the video app: <code>.\\tools\\video\\storyboards.ps1</code>.</div>'+
-    '<div class="sb-ver">Show the frames as played by: <button class="vbtn sbv-btn" data-v="zeldor" aria-pressed="'+(VER==='zeldor')+'">Zeldor</button> <button class="vbtn sbv-btn" data-v="zeldara" aria-pressed="'+(VER==='zeldara')+'">Zeldara</button></div>'; };
+    '<div class="sb-ver">Show the frames as played by: <button class="vbtn sbv-btn" data-v="zeldor" aria-pressed="'+(VER==='zeldor')+'">Zoldor</button> <button class="vbtn sbv-btn" data-v="zeldara" aria-pressed="'+(VER==='zeldara')+'">Zola</button></div>'; };
   var n=0, cardOf=function(D,w,h){ return LBR.card('storyb',D,n++,w,h,''); };
   LAB_TABS.push({ id:'storyb', name:'Story cut-scenes',
     blurb:'<b>Round 79 — every cut-scene as a story in 4–12 pictures.</b> The pictures, the line under each, the picture prompts and the montage\'s video prompt. ☆ the story lines you are happy with; notes to change them.',

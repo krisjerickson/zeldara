@@ -18,10 +18,10 @@ check('Releasing: Steam, the web / itch.io, Roblox, phones, Epic, portals, Disco
       {'steam', 'web', 'roblox', 'mobile', 'epic', 'portals', 'discord'} <= ids and all(r['claude'] and r['kris'] and r['files'] and r['fees'] and r['price'] for r in PB['routes']))
 check('Releasing: a fee table and an illustrative Steam sum', len(PB['fees']) >= 10 and PB['math']['you'] < PB['math']['gross'])
 N = PB['name']
-check('The law: the name comes first, Zeldira is weighed honestly, and every new pair avoids names already in the game',
-      PB['law'][0]['id'] == 'name' and N['options'][0][0] == 'zeldira' and N['options'][0][4] == 'high' and 'ZELD-' in N['verdict'])
+check('The law: the name comes first, the settled names are recorded, and every other pair avoids names already in the game',
+      PB['law'][0]['id'] == 'name' and 'Zola and Zoldor' in N['facts'][0] and len(N['options']) == 5)
 src = ' '.join(open(os.path.join(R, 'src', 'js', f), encoding='utf-8').read() for f in os.listdir(os.path.join(R, 'src', 'js')) if f.endswith('.js') and '01-sprite' not in f)
-clash = [o[1] for o in N['options'][1:] if re.search(r'\b%s\b' % o[1], src)] + [o[2] for o in N['options'][1:] if re.search(r'\b%s\b' % o[2], src)]
+clash = [o[1] for o in N['options'] if re.search(r'\b%s\b' % o[1], src)] + [o[2] for o in N['options'] if re.search(r'\b%s\b' % o[2], src)]
 check('The law: no proposed hero name is already a character in the game', not clash, clash)
 check('The law: Kling, Suno, copyright, labels, fonts, children and business are all covered, with sources',
       {'kling', 'suno', 'copyright', 'labels', 'thirdparty', 'kids', 'business'} <= {l['id'] for l in PB['law']} and len(PB['src']) >= 25)

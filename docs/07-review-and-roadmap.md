@@ -1,6 +1,6 @@
 # 07 — Review & Roadmap (Sept 2026)
 
-Full review of Zeldara V4 against the docs in this folder. Every finding below was checked against the code; items marked *(est.)* are estimates.
+Full review of Zola V4 against the docs in this folder. Every finding below was checked against the code; items marked *(est.)* are estimates.
 
 ## 0. Critical housekeeping — which file is the real game?
 
@@ -83,11 +83,11 @@ The current look (checked in a headless browser run): overworld tiles are near-f
 - **Upgrade Phaser 3.60 → Phaser 4** (current stable is v4.2.1, 2026). You get a new WebGL renderer, better filters and lighting, and faster tilemaps. Test carefully: some FX/pipeline APIs changed between 3 and 4.
 - **Tiled map editor** for the village, dungeons and volcano mini-levels (hand-authored, with decorative layers), keeping procedural generation for the overworld.
 - **Real lighting:** Phaser Light2D with normal maps for dungeons and caves (torches cast light, dark corners).
-- **Optional "HD-2D" direction** (Octopath-style): pixel sprites in a 3D scene with depth-of-field, using Three.js. It looks great but is effectively a rewrite; only worth it if Zeldara becomes a long-term flagship.
+- **Optional "HD-2D" direction** (Octopath-style): pixel sprites in a 3D scene with depth-of-field, using Three.js. It looks great but is effectively a rewrite; only worth it if Zola becomes a long-term flagship.
 
 ## 5. Can Claude make the sprites from scratch?
 
-**Yes, for pixel art.** Claude doesn't have an image-generation model in this setup. Instead, it draws sprites as pixel grids in code, then a script adds automatic shading, a 1-px outline and animation frames. See `zeldara-sample-sprites.png` (goblin, skeleton, mud troll, fire imp, blacksmith NPC, 2-frame idle, drawn fresh for this review).
+**Yes, for pixel art.** Claude doesn't have an image-generation model in this setup. Instead, it draws sprites as pixel grids in code, then a script adds automatic shading, a 1-px outline and animation frames. See `zola-sample-sprites.png` (goblin, skeleton, mud troll, fire imp, blacksmith NPC, 2-frame idle, drawn fresh for this review).
 
 - Strengths: a consistent palette and style across every creature, exact frame alignment, direct export to an atlas plus Phaser animation config, and easy recolours (elite/boss variants in seconds).
 - Limits: best at 16–32 px pixel art. Painterly or high-res art (like the current hero) isn't realistic this way. Complex multi-direction walk cycles take several passes and your review.

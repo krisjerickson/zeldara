@@ -1,4 +1,4 @@
-# round 114 - shot series, batch B: surt1, surt2, surt3, surt4, surt5, surt6, lodestar, escape, asgard, twinteach, bifrost (six shots per frame, Zeldor first; 420 pictures)
+# round 114 - shot series, batch B: surt1, surt2, surt3, surt4, surt5, surt6, lodestar, escape, asgard, twinteach, bifrost (six shots per frame, Zoldor first; 420 pictures)
 sc_ss_surt1_01_1
 sc_ss_surt1_01_2
 sc_ss_surt1_01_3

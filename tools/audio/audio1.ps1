@@ -1,4 +1,4 @@
-# Zeldara audio, wave 1 (round 72, doc 32; Kris's answers M1-M4): the ambience loops and sound effects of the first wave, made by the
+# Zola audio, wave 1 (round 72, doc 32; Kris's answers M1-M4): the ambience loops and sound effects of the first wave, made by the
 # ElevenLabs Sound Effects API - 71 sounds, two takes each (about 27,000 credits: a Creator month has 121,000).
 # The music is made by hand in Suno (Premier): Lab -> Music & sound -> "Copy for Suno" on each card, Instrumental on, download as
 # audio\incoming\<cue id>.wav - then run the intake (step 3 below) for those too.

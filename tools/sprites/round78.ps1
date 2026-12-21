@@ -1,6 +1,6 @@
-# Zeldara round 78 (round 73 in the docs): THE MISSING SAGA IMAGES from Kris's saga feedback (wave 84, src/js/07zt5-art-r73.js) -
+# Zola round 78 (round 73 in the docs): THE MISSING SAGA IMAGES from Kris's saga feedback (wave 84, src/js/07zt5-art-r73.js) -
 # the bound spirits freed, the three builders, the forges and the Lodestar, the soul-lines bringing life back, the twin teaching Godsbane
-# (a Zeldor and a Zeldara version), both twins casting Godsbane, the orbs glimpse remade (the twins the same size), the World Tree under
+# (a Zoldor and a Zola version), both twins casting Godsbane, the orbs glimpse remade (the twins the same size), the World Tree under
 # the lake, the twin at their books (for the village) and the World Tree's light (for the lake). 13 pictures.
 # These panels are also the first frames of the cut-scene videos (answer C1).
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.

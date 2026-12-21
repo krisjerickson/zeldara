@@ -1,6 +1,6 @@
-# Zeldara round 72: THREE PANELS REDONE (Kris's checks of round 75, docs/08 round 72).
+# Zola round 72: THREE PANELS REDONE (Kris's checks of round 75, docs/08 round 72).
 #   pn_vil_green and pn_vil_forges: the teal-maned lion from the style reference crept in - redrawn without any animal.
-#   pn_fh_cast_f: Zeldara's Godsbane was painted outdoors - redrawn inside the feast hall (the Zeldor one is already indoors).
+#   pn_fh_cast_f: Zola's Godsbane was painted outdoors - redrawn inside the feast hall (the Zoldor one is already indoors).
 #   The old pictures are first MOVED (not deleted) to sprites\_replaced_r76, so they are kept.
 # A sheet already in sprites\incoming is skipped, so nothing is paid for twice - it is safe to run this again to retry.
 # Run from PowerShell:

@@ -1,4 +1,4 @@
-# Zeldara round 44: the hero asleep in the home bed and waking up (boy and girl, 16 frames, sent with the bed's sheet and both
+# Zola round 44: the hero asleep in the home bed and waking up (boy and girl, 16 frames, sent with the bed's sheet and both
 # hero model sheets as references), and rugs and runners shaped to fit the rooms (8 rugs). 2 sheets (wave 44).
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

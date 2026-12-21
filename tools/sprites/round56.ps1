@@ -1,4 +1,4 @@
-# Zeldara round 56 prep: four option sheets for Muspelheim to pick in the Lab (wave 58) - Surtharn, the spirit walls, the challenge halls' pieces, the great hearth, the Lodestar and the ash-wardens
+# Zola round 56 prep: four option sheets for Muspelheim to pick in the Lab (wave 58) - Surtharn, the spirit walls, the challenge halls' pieces, the great hearth, the Lodestar and the ash-wardens
 # (Kris: "Lab options first").
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

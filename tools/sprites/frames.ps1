@@ -1,4 +1,4 @@
-# Zeldara animation frames, round 43: everything in the terrain that moves or sways gets painted frames —
+# Zola animation frames, round 43: everything in the terrain that moves or sways gets painted frames —
 # crab, frog, leaping fish, gull, crow, dragonfly, butterfly, will-o'-wisp, firefly, tumbling leaf, lava bubble,
 # steam vent (4 frames each), and reeds, cattails, irises, dry reeds, dune grass, three grass tufts, wildflowers,
 # mountain flowers, fern and hanging ivy (3 frames each: lean left, upright, lean right).

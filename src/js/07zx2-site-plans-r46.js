@@ -70,7 +70,7 @@
     hub(c.cx,c.cy,9); for(var k=0;k<n;k++){ var a=k/n*Math.PI*2+R.f()*0.4+fi, x=c.cx+Math.cos(a)*(r0-1.5), y=c.cy+Math.sin(a)*(r0-1.5); hub(x,y,6); H.push([x,y]); }
     var sp=R.i(0,n-1); c.line(c.cx,c.cy,H[sp][0],H[sp][1],2,4,3); c.line(c.cx,c.cy,H[(sp+2)%n][0],H[(sp+2)%n][1],2,4,3);
     c.hints.up=H[(sp+1)%n]; c.hints.center=[c.cx,c.cy]; });
-  D('hyrule_keep','Ward keep and wings','Mix — Castle Q2-c\'s abbey wings round the old ward keep: a square keep in the middle with its gatehouse, and four wings of small rooms round it, each wing its own little maze of doors.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var kw=Math.round(c.W*0.34), kh=Math.round(c.H*0.36), kx=Math.round(c.cx-kw/2), ky=Math.round(c.cy-kh/2);
+  D('pale_keep','Ward keep and wings','Mix — Castle Q2-c\'s abbey wings round the old ward keep: a square keep in the middle with its gatehouse, and four wings of small rooms round it, each wing its own little maze of doors.',{built:1},function(c,fi){ var R=c.R; c.fill(0); var kw=Math.round(c.W*0.34), kh=Math.round(c.H*0.36), kx=Math.round(c.cx-kw/2), ky=Math.round(c.cy-kh/2);
     var wing=function(x,y,w,h){ c.rect(x,y,w,h,2); c.rooms(x+1,y+1,w-2,h-2,3,0.25); c.doors(0.5); };
     wing(2,2,c.W-4,ky-1); wing(2,ky+kh+1,c.W-4,c.H-ky-kh-3); wing(2,ky-1,kx-1,kh+2); wing(kx+kw+1,ky-1,c.W-kx-kw-3,kh+2);
     c.box(kx,ky,kw,kh,1); c.box(kx+3,ky+3,kw-6,kh-6,5); var gs=[[kx+Math.round(kw/2),ky],[kx+Math.round(kw/2),ky+kh-1],[kx,ky+Math.round(kh/2)],[kx+kw-1,ky+Math.round(kh/2)]], g0=fi%4; c.rect(gs[g0][0]-1,gs[g0][1]-1,3,3,1); var g1=(g0+2)%4, gi=gs[g1]; c.rect(gi[0]-1,gi[1]-1,3,3,1);

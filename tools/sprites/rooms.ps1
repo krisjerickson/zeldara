@@ -1,4 +1,4 @@
-# Zeldara round 44: a pilot of three adventure-site floors painted as one whole picture each (Crystal Grotto, Elven Library,
+# Zola round 44: a pilot of three adventure-site floors painted as one whole picture each (Crystal Grotto, Elven Library,
 # Ember Cave hall), to compare with painted tile sets in the Lab (Adventure sites, section 2). 3 images (wave 45).
 # Run from PowerShell:
 #   cd C:\Claude\games\Zeldara-v4

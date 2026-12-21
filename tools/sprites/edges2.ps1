@@ -1,4 +1,4 @@
-# Zeldara edge pieces, round 42: logs, stones, flowers, shore and snow details, fire rocks, and the small creatures
+# Zola edge pieces, round 42: logs, stones, flowers, shore and snow details, fire rocks, and the small creatures
 # and drifting things of the moving terrain (crabs, dragonflies, fish, frogs, gulls, crows, butterflies, wisps,
 # fireflies, leaves). 4 sheets, 48 pieces (wave 42). The round 38 sheets are done and are skipped.
 # Run from PowerShell:

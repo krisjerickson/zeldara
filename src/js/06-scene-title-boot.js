@@ -33,11 +33,11 @@ class TitleScene extends Phaser.Scene{
       var rs=null; try{ rs=sessionStorage.getItem('qoz_resume'); sessionStorage.removeItem('qoz_resume'); }catch(e){}
       if(rs&&Date.now()-(+rs)<60000&&ZSave.current&&ZSave.read())this.time.delayedCall(60,function(){ start(false); });
       /* round 176: after a load the device could not finish (out of graphics memory), say so — and that lighter pictures are on now */
-      var glm=null; try{ glm=sessionStorage.getItem('zeldara_glmsg'); sessionStorage.removeItem('zeldara_glmsg'); }catch(e){}
+      var glm=null; try{ glm=sessionStorage.getItem('qoz_glmsg'); sessionStorage.removeItem('qoz_glmsg'); }catch(e){}
       if(glm||(typeof ZScn!=='undefined'&&ZScn._crashed))note('This device ran short of graphics memory last time — lighter pictures are on now. Choose your game below.','#ffcf8a');
     }
     // the home page's buttons arrive here as /play?start=new or ?start=returning (also noted in sessionStorage, in case a redirect drops the query): open that dialog straight away
-    try{ var q=new URLSearchParams(location.search).get('start'); if(!q){ q=sessionStorage.getItem('zeldara_start'); } sessionStorage.removeItem('zeldara_start'); if(q&&!window._zStartUsed){ window._zStartUsed=true; if(history.replaceState)history.replaceState(null,'',location.pathname); this.time.delayedCall(80,function(){ if(q==='returning'&&has)ZProfilesUI.returning(start); else if(q==='new'||q==='returning')ZProfilesUI.newGame(start); }); } }catch(e){}
+    try{ var q=new URLSearchParams(location.search).get('start'); if(!q){ q=sessionStorage.getItem('qoz_start'); } sessionStorage.removeItem('qoz_start'); if(q&&!window._zStartUsed){ window._zStartUsed=true; if(history.replaceState)history.replaceState(null,'',location.pathname); this.time.delayedCall(80,function(){ if(q==='returning'&&has)ZProfilesUI.returning(start); else if(q==='new'||q==='returning')ZProfilesUI.newGame(start); }); } }catch(e){}
     // a resized window repaints the title at the new size
     var onR=function(gs){ if(self._rz||(gs&&Math.abs(gs.width-w)<2&&Math.abs(gs.height-h)<2))return; self._rz=true; self.time.delayedCall(180,function(){ self._rz=false; var dlg=ZProfilesUI.el&&ZProfilesUI.el.style.display==='flex';   // not while a name is being typed
       if(self.scene.isActive('Title')&&!dlg&&(Math.abs(self.scale.width-w)>=2||Math.abs(self.scale.height-h)>=2))self.scene.restart(); }); };

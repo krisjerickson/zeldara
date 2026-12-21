@@ -56,7 +56,7 @@ lab/
 - The lab reuses the game's `00-header.js`, `01-sprite-data.js` and `02-hero-api.js`, so it walks with the real hero.
 - A design is `{id, name, tagline, blurb, build(seed) → map}`; `map` = pre-painted base canvas + depth-sorted
   sprites + lights + particles + solid grid (see `newMap` in 30-lab-core.js).
-- Published as the **Zeldara Design Lab** artifact (https://claude.ai/artifact/MnYcjcTXfpWm4YuiErDLHd). Picks
+- Published as the **Zola Design Lab** artifact (https://claude.ai/artifact/MnYcjcTXfpWm4YuiErDLHd). Picks
   are stored in its DB, collection `picks`, doc id `<tab>-<designId>`:
   `{tab, id, title, verdict: pick|maybe|no, regions:[1-4], notes}`. Read them with ArtifactData `list`.
 

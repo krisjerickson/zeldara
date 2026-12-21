@@ -4,7 +4,7 @@
 Kris: "we still need to edit for final cut scene videos, especially making sure we adjust the pace of shots per the words coming out and
 number of images selected, as well as zooming in or out, depending on how the shot is changing. do that for the first spirit freed cutscene".
 
-    python tools/video/series_cut.py spirit                 the cut for one cut-scene (Zeldor's version)
+    python tools/video/series_cut.py spirit                 the cut for one cut-scene (Zoldor's version)
     python tools/video/series_cut.py spirit --plan          only print the edit (no video)
     python tools/video/series_cut.py spirit --src DIR       where the shot pictures are (default sprites/incoming; .png or .jpg)
 
@@ -66,7 +66,7 @@ def read(line):
 
 _SB = None
 def sb_id(scene, n):
-    """the story frame's own painting: sc_sb_<scene>_<nn> (shared) or sc_sb_<scene>_<nn>_m (Zeldor's)"""
+    """the story frame's own painting: sc_sb_<scene>_<nn> (shared) or sc_sb_<scene>_<nn>_m (Zoldor's)"""
     global _SB
     if _SB is None:
         _SB = {q['id'] for q in json.load(open(os.path.join(ROOT, 'sprites', 'requests', 'scenery.json'), encoding='utf-8'))['requests'] if q['id'].startswith('sc_sb_')}
@@ -249,7 +249,7 @@ def write_clips():
             e = json.load(open(os.path.join(d, f))); C[e['scene']] = [{'vid': f[:-5], 'from': 1, 'to': len(e['frames']), 'cuts': e['cuts'], 'hero': 'm'}]
     js = ('// ═══════════════════════════════════════════════════════════════════════\n'
           '// ║ 16w3-series-cuts.js — made by tools/video/series_cut.py (round 118): the story cut-scenes cut from their shot series, as videos.\n'
-          '// ║ Each is Zeldor\'s version (hero "m"); Zeldara plays the paintings until hers is cut. Do not edit by hand — run the tool again.\n'
+          '// ║ Each is Zoldor\'s version (hero "m"); Zola plays the paintings until hers is cut. Do not edit by hand — run the tool again.\n'
           '// ═══════════════════════════════════════════════════════════════════════\n'
           'if(typeof ZSC!==\'undefined\'){ var _ssc=' + json.dumps(C, separators=(',', ':')) + '; Object.keys(_ssc).forEach(function(k){ ZSC.CLIPS[k]=_ssc[k]; }); }\n')
     open(os.path.join(ROOT, 'src', 'js', '16w3-series-cuts.js'), 'w', encoding='utf-8').write(js)

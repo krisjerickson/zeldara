@@ -17,10 +17,10 @@ def page(p, query):
     pg.route(re.compile(r".*(cdnjs|jsdelivr).*phaser.*"), lambda r: r.fulfill(path=PHASER, content_type="application/javascript"))
     html = open(INDEX, encoding='utf-8').read(); root = os.path.dirname(os.path.abspath(INDEX))
     def _serve(r):
-        u = r.request.url.split('zeldara.test/', 1)[1].split('?')[0]; f = os.path.join(root, u)
+        u = r.request.url.split('zola.test/', 1)[1].split('?')[0]; f = os.path.join(root, u)
         if u.startswith('assets/'): return r.fulfill(path=f) if os.path.isfile(f) else r.fulfill(status=404, body='')
         return r.fulfill(body=html, content_type="text/html")
-    pg.route("http://zeldara.test/**", _serve); pg.goto("http://zeldara.test/index.html" + query)
+    pg.route("http://zola.test/**", _serve); pg.goto("http://zola.test/index.html" + query)
     pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=180000)
     return b, pg, errs
 with sync_playwright() as p:

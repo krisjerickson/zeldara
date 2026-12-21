@@ -1,4 +1,4 @@
-# Zeldara: PAINT NEW PICTURES (round 116). Use this for every new request list Claude writes.
+# Zola: PAINT NEW PICTURES (round 116). Use this for every new request list Claude writes.
 #   cd C:\Claude\games\Zeldara-v4
 #   .\tools\sprites\paint.ps1 -List r116_shots_rest          the list Claude wrote in sprites\requests\r116_shots_rest.txt
 #   .\tools\sprites\paint.ps1 -Ids sc_ss_orbs_01_1_m,vf_glass.core.f

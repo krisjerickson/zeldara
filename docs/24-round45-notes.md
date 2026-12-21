@@ -67,7 +67,7 @@ Kris: "you don't pause in the real world when entering them … the graphics are
 - **Secrets:** each floor of the new designs has shortcuts (hidden doors: a draught near them, stand beside one for a moment to open it) and a treasure room.
 - **Variety — Kris's bedtime answer:** "For any new site that I chose that is similar to another i had chose … substitute it with the old adventure site designs. However, towers need to be larger floors overall."
   - Where a pick repeated another site's design type, the site keeps **its own original layout, whole**.
-  - That is 25 sites (`ZSP.OLD`, `07zx-site-plans.js`): hyrule_keep, observatory, dawn_sanctum, rivendell, reflecting_hall, moonglass, mushroom_forest, lake_ring, lava_archipelago, sunken_courtyard, bone_pit, boulder_field; mage hearthfire, rootspire, rime_spire, mire_tower, lightning_rod; castles q1_b, q1_c, q1_d, q2_b, q2_d, q3_b, q3_c, q4_c.
+  - That is 25 sites (`ZSP.OLD`, `07zx-site-plans.js`): pale_keep, observatory, dawn_sanctum, rivendell, reflecting_hall, moonglass, mushroom_forest, lake_ring, lava_archipelago, sunken_courtyard, bone_pit, boulder_field; mage hearthfire, rootspire, rime_spire, mire_tower, lightning_rod; castles q1_b, q1_c, q1_d, q2_b, q2_d, q3_b, q3_c, q4_c.
   - The other 28 use his picked design.
   - Sunken Courtyard, Bone Pit and Boulder Field keep their open caves, as asked.
   - Two old mage designs repeat (Frost Spire, Storm Rod, Void Rift), so Frozen Belfry, Conductor and Hollow Spire stay new.

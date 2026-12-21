@@ -1,4 +1,4 @@
-Zeldara V4 — Sprite Library
+Zola V4 — Sprite Library
 =============================
 
 sprites/

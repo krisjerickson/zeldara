@@ -4,7 +4,7 @@
 // ║ entire game, and then little mini chapters that are the individual characters backstories … propose 4 different overarching saga arcs
 // ║ that intersect with the current story-line"; and "weave into 3 out of 5 of these overarching sagas things that are seasonal as well
 // ║ … keep this as an option for now". So: five arcs; three (★ seasons) carry a seasonal thread that can be dropped without breaking them.
-// ║ Each chapter rides one beat of the main Saga (docs/agent-context/zeldara-saga.md) and holds the villagers' mini-chapters.
+// ║ Each chapter rides one beat of the main Saga (docs/agent-context/zola-saga.md) and holds the villagers' mini-chapters.
 // ═══════════════════════════════════════════════════════════════════════
 var LNARC={
   // the seasons option, shared by the three seasonal arcs (one way to map it; each arc says how it uses it)

@@ -1,7 +1,7 @@
 """Round 18: the engine switch (Phaser 3.60 default, Phaser 4 optional), two playable heroes, the sprite library
 manifest (every character, its moves, sheets and ChatGPT requests), the hero weapon / skill mapping and the Lab tab.
 Run: python tests/test_round18.py            (Phaser 3.60)
-     ZELDARA_ENGINE=4 python tests/test_round18.py   (Phaser 4)"""
+     QOZ_ENGINE=4 python tests/test_round18.py   (Phaser 4)"""
 import sys, os, re, json
 sys.path.insert(0, os.path.dirname(__file__))
 from harness import game, PHASER, ENGINE
@@ -18,10 +18,10 @@ def to_world(g):
 
 # ── build outputs ──
 idx=open(os.path.join(R,'index.html'),encoding='utf-8').read()
-check('The page can load either engine: ?engine=3 or ?engine=4, default 3.60', "engine=([34])" in idx and "ZELDARA_ENGINE||'3'" in idx and 'phaser/3.60.0' in idx and 'phaser@4' in idx)
+check('The page can load either engine: ?engine=3 or ?engine=4, default 3.60', "engine=([34])" in idx and "QOZ_ENGINE||'3'" in idx and 'phaser/3.60.0' in idx and 'phaser@4' in idx)
 p4=os.path.join(R,'dist','play4','index.html')
-check('The hosted build has /play4 with Phaser 4 as its default', os.path.exists(p4) and "ZELDARA_ENGINE||'4'" in open(p4,encoding='utf-8').read())
-art=open(os.path.join(R,'zeldara.artifact.html'),encoding='utf-8').read()
+check('The hosted build has /play4 with Phaser 4 as its default', os.path.exists(p4) and "QOZ_ENGINE||'4'" in open(p4,encoding='utf-8').read())
+art=open(os.path.join(R,'zola.artifact.html'),encoding='utf-8').read()
 check('The artifact builds load one fixed engine (no document.write)', 'document.write' not in art and 'phaser/3.60.0/phaser.min.js' in art and 'document.write' not in open(os.path.join(R,'lab','lab.artifact.html'),encoding='utf-8').read())
 J=json.load(open(os.path.join(R,'sprites','requests','requests.json'),encoding='utf-8'))
 ids=[q['id'] for q in J['requests']]
