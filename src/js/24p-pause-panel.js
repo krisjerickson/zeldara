@@ -37,8 +37,8 @@ var ZPAUSE={ on:true, last:'map',
   // ── the strip of tabs ──
   strip:function(){ var s=document.getElementById('zpause'); if(s)return s; s=document.createElement('div'); s.id='zpause';
     s.innerHTML='<div class="zpz-tabs">'+ZPAUSE.TABS.map(function(t){ return '<button class="zpz-t" data-t="'+t.id+'" title="'+t.n+'"><span>'+t.ic+'</span><b>'+t.n+'</b></button>'; }).join('')+'</div>'+
-      '<button class="zpz-fs" title="Full screen">⛶</button><button class="zpz-x" title="Resume (Esc)">✕ <b>Resume</b></button>';
-    s.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; e.stopPropagation(); if(b.dataset.t)ZPAUSE.go(b.dataset.t); else if(b.classList.contains('zpz-x'))ZPAUSE.resume(); else if(b.classList.contains('zpz-fs'))ZPAUSE.fullscreen(); });
+      '<button class="zpz-fs" title="Full screen">⛶</button>'+(window.ZDESK?'<button class="zpz-quit" title="Save and quit the game">⏻ <b>Quit</b></button>':'')+'<button class="zpz-x" title="Resume (Esc)">✕ <b>Resume</b></button>';      /* round 177c: the desktop app gets a Quit (Kris: "i can't seem to close the application") */
+    s.addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b)return; e.stopPropagation(); if(b.dataset.t)ZPAUSE.go(b.dataset.t); else if(b.classList.contains('zpz-x'))ZPAUSE.resume(); else if(b.classList.contains('zpz-fs'))ZPAUSE.fullscreen(); else if(b.classList.contains('zpz-quit')){ try{ if(typeof ZLEAVE!=='undefined')ZLEAVE.save(); }catch(err){} setTimeout(function(){ window.close(); },200); } });
     document.body.appendChild(s); return s; },
   sync:function(){ if(!ZPAUSE.on)return; var c=ZPAUSE.cur(), s=ZPAUSE.strip(); s.style.display=c?'flex':'none'; document.body.classList.toggle('zpz-on',!!c);
     var bl=document.body.classList; if(c){ if(!bl.contains('bars-hidden')){ bl.add('bars-hidden'); ZPAUSE._bh=1; } } else if(ZPAUSE._bh){ ZPAUSE._bh=0; if(!(game&&game.scene&&game.scene.isActive('Title')))bl.remove('bars-hidden'); }

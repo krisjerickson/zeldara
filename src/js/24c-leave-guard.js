@@ -26,6 +26,6 @@ var ZLEAVE={ on:true,
   // links open in a new tab while playing
   document.addEventListener('click',function(e){ if(!ZLEAVE.playing())return; var a=e.target&&e.target.closest&&e.target.closest('a[href]'); if(!a||a.hasAttribute('download')||/^(blob:|data:|#|javascript:)/i.test(a.getAttribute('href')||''))return; if(a.target!=='_blank'){ e.preventDefault(); try{ window.open(a.href,'_blank','noopener'); }catch(err){} } },true);
   // leaving anyway: save, and let the browser ask
-  window.addEventListener('beforeunload',function(e){ if(!ZLEAVE.playing()||ZLEAVE._reloading)return; ZLEAVE.save(); e.preventDefault(); e.returnValue=''; return ''; });
+  window.addEventListener('beforeunload',function(e){ if(!ZLEAVE.playing()||ZLEAVE._reloading)return; ZLEAVE.save(); if(window.ZDESK)return; e.preventDefault(); e.returnValue=''; return ''; });      /* round 177c: the desktop app has no "Leave site?" box — asking there silently kept the window open (Kris: "i can't seem to close the application"); it saves and closes */
   window.addEventListener('pagehide',function(){ if(ZLEAVE.playing())ZLEAVE.save(); });
 })();

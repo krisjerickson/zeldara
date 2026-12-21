@@ -14,7 +14,7 @@ var ZFWIN={ on:true, PEN:{tx:715,ty:529}, W:null, lamb:null,
   hasShield:function(ps){ return !!(ps.equip&&ps.equip.shield)||(ps.inventory||[]).some(function(id){ return ITEMS[id]&&ITEMS[id].slot==='shield'; }); },
   card:function(t,btn){ if(typeof ZCARD!=='undefined')ZCARD.show({who:'Master Oswin',icon:'⚔',text:t,cls:'zc-hint',ms:14000,btns:btn}); else if(typeof showNotif==='function')showNotif('Master Oswin: '+t,'#ffe9a8'); },
   // the young wolf: weak, slow, soft-biting; it falls on the third hit
-  wolf:function(ws,x,y,hits){ var m=MX.spawn(ws,'bramble_wolf',x,y,{q:1,name:'Young bramble wolf',temp:true}); if(!m)return null; m.maxHp=m.hp=999; m._fwHits=0; m._fwNeed=hits; m._fwHp=999; m._noLoot=true;
+  wolf:function(ws,x,y,hits){ var m=MX.spawn(ws,'bramble_wolf',x,y,{q:1,name:'Young bramble wolf',temp:true}); if(!m)return null; m.maxHp=m.hp=999; if(m.tags)m.tags=m.tags.filter(function(t){ return t!=='night'; });      /* round 177c: a bramble wolf is a night monster and hid by day — the wolf at the pen was never seen (Kris: "still no wolf to battle") */ m._fwHits=0; m._fwNeed=hits; m._fwHp=999; m._noLoot=true;
     m.monAtk=Math.max(1,Math.round((m.monAtk||3)*0.35)); if(m.def){ m.def=Object.assign({},m.def,{atk:Math.max(1,Math.round((m.def.atk||3)*0.35)),spd:Math.round((m.def.spd||70)*0.6)}); }
     if(ws.worldMonsters&&ws.worldMonsters.indexOf(m)<0)ws.worldMonsters.push(m); return m; },
   // a hit landed: the bar drops a third (or a half) each time, whatever the blow — true if that was the last

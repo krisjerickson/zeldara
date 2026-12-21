@@ -37,9 +37,16 @@ var ZOL={ on:true, COL:0x7ff5e6, A:0.95, W:1.5, PAD:6,
       var r; try{ r=c.getBounds(); }catch(e){ continue; } if(r.right<b.x||r.x>b.r||r.bottom<b.y||r.y>b.bt)continue;
       (function walk(L2){ L2.forEach(function(o){ if(o.type==='Container'){ if(o.visible&&o.list)walk(o.list); return; } if(o.type!=='Image'&&o.type!=='Sprite')return; if(!o.visible||o.alpha<0.35||o.blendMode!==0||!o.texture||o.texture.key==='__DEFAULT'||o.texture.key==='__MISSING')return;
         if(o.width*Math.abs(o.scaleX)<6)return; o._zolPart=true; out.push(o); }); })(c.list||[]); } },
+  /* round 177c (Kris: "some weird effect has come up in the game with poor image of the hero" — the hero pale, glowing, blurry beside a
+     berry bush): on Phaser 4 the ring is not cut to the covering picture, so ANY picture in front — a bush at his feet — drew his whole
+     stamped shape over him, and on some graphics cards that stamp came out as a pale, low-resolution copy. On Phaser 4 only a picture that
+     really hides him counts now: one taller than he is that covers a third of his box (a tree, a house, a wall — not a bush). */
+  _covers:function(o,b){ try{ if(o._zolPart)return true; var dw=o.displayWidth, dh=o.displayHeight, ox=o.x-o.originX*dw, oy=o.y-o.originY*dh, hh=b.bt-b.y, hw=b.r-b.x;
+      if(dh<hh*1.2)return false; var ix=Math.max(0,Math.min(ox+dw,b.r)-Math.max(ox,b.x)), iy=Math.max(0,Math.min(oy+dh,b.bt)-Math.max(oy,b.y)); return ix*iy>=hw*hh*0.33; }catch(e){ return false; } },
   tick:function(scene,cont,depth){ if(!scene||!cont||!cont.scene)return; var S=scene._zol||(scene._zol={n:0,front:[]});
     S.n++; var parts=ZOL._parts(cont), b=(ZOL.on&&cont.visible&&parts.length)?ZOL._box(cont,parts):null;
     if(S.n%2===0||!b)S.front=b?ZOL._front(scene,cont,b):[]; else S.front=S.front.filter(function(o){ return o.scene&&o.visible; });      // a chunk can be parked or dropped between two looks
+    if(b&&S.front.length&&ZENG.v4)S.front=S.front.filter(function(o){ return ZOL._covers(o,b); });      /* round 177c: see ZOL._covers */
     if(!b||!S.front.length){ if(S.rt)S.rt.setVisible(false); return; }
     try{ ZOL._draw(scene,cont,parts,b,S,depth); }catch(e){ if(S.rt)S.rt.setVisible(false); ZOL._err=(ZOL._err||0)+1; if(ZOL._err>30)ZOL.on=false; if(typeof console!=='undefined')console.warn('outline:',e&&e.message); } },
   _draw:function(scene,cont,parts,b,S,depth){ var P=ZOL.PAD, x0=Math.floor(b.x-P), y0=Math.floor(b.y-P), w=Math.ceil(b.r-b.x+2*P), h=Math.ceil(b.bt-b.y+2*P);

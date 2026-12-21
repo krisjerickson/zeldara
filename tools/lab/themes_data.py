@@ -1157,3 +1157,43 @@ for _t, _ks in [('tCrypt', ('alc', 'p176')), ('tFix', ('air176', 'airall176', 'g
 for _s in _tab('tDiff')['sec']:
     if _s['k'] in ('now', 'change'): _s['st'] = 'built'
     if _s['k'] == 'prop': _s['st'] = 'doing'; _s['p2'] = '**Picked (Dec 21): A** — difficulty leaves New Game; the open world plays at Wayfarer; every challenge place (the forges, Muspelheim, Asgard, the island castles, the trials, the rush) gets the site screen\'s choice. All ten changes listed below go with it — being built.'
+
+# ════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# Round 177c (Dec 21): everything Gemini made is in (Zola's 63, the fish, the three panels); Kris's desktop notes fixed.
+S177C = '2026-12-21T12:00:00Z'
+UPDATED = 'Dec 21 · round 177c'
+for _s in _tab('tAnim')['sec']:
+    if _s['k'] == 'gem177':
+        _s['vids'] = [['zoldor_h', 'Zoldor: all 63 moves'], ['zola_h', 'Zola: all 63 moves (in Dec 21, cut the same way)']]
+        _s['rows'][1] = ['H', 'The heroes: Zola', '63 of 63 ✓ — cut into frames (above)', 'your look; then into the game']
+        _s['p'] = '**The spend cap was lifted and both heroes are done:** Zoldor 63 of 63 and Zola 63 of 63, cut into 8–16 frames a move, the hero the same size in every move. Next: your look at both, then the guardians (G) and the mage masters (M).'
+        _s['code'] = 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M'
+        _s['p2'] = 'Seen: the "back" moves mostly show them from behind; Zoldor\'s roll_s starts crouched, so it plays a little large. The "Needs OpenCV" line at the end of the command meant only that your Windows Python does not cut the clips — I cut them; the line now says so. Costs (estimates, not financial advice): the guardians\' 45 clips about $13, the mage masters\' 80 about $22.'
+        _s['ask'] = 'Zoldor\'s and Zola\'s moves: any that look wrong (name them), or all good to put in the game?'; _s['up'] = 'Dec 21'
+for _s in _tab('tTitle')['sec']:
+    if _s['k'] == 'fish176':
+        _s['st'] = 'you'; _s['h'] = 'The fish: five ways to jump, as Gemini clips (in, Dec 21)'; _s['up'] = 'Dec 21'
+        _s['vids'] = [['fish177', 'The five jumps as the title plays them: arc, flop, hop, skip, twist (in turn, never the same twice running)']]
+        _s['p2'] = '**In and on the title** (one jump at a time, picked at random). Fixed while cutting: a pink pool for a moment in hop (the key colour) and flop\'s fish was half the size. Still seen: skip leaves a small extra puddle beside its splash.'
+        _s['ask'] = 'Keep all five? Any to redo or drop?'; _s['ph'] = 'e.g. drop skip'
+_add('tCuts', {'k': 'pn177', 'h': 'The three repainted opening panels, moving (in, Dec 21)', 'st': 'you', 'since': S177C, 'up': 'Dec 21',
+  'vids': [['pn177', 'The basket on the lake · raised by the village · the glowing eyes (8 s each)']],
+  'p': 'Made by `clips.ps1 -Only pn_saga_basket,pn_saga_raised,pn_saga_eyes` and taken in (assets/video): the game plays them on these three panels of the opening saga.',
+  'ask': 'All three good?', 'ph': 'e.g. yes; the eyes one is too busy'}, 0)
+_add('tFix', {'k': 'desk177', 'h': 'Your notes from the desktop app and the browser (Dec 21)', 'st': 'you', 'since': S177C, 'up': 'Dec 21',
+  'head': ['Your note', 'What it was', 'Now'],
+  'rows': [['"the opening video does not progress the videos with the text, it is stuck on the first mini-scene"', 'The desktop app served its files without byte ranges, so a video could not seek or stream: the opening\'s video sat on its first shot while the lines went on.', 'The desktop app serves ranges (seek and stream as on the web). And anywhere: a video that does not move within 2 s gives way to the paintings for the rest of the opening.'],
+           ['"i can\'t seem to close the application"', 'The game asks "Leave site?" when a tab is closed mid-game; the desktop window has no such box, so the close was silently refused.', 'It saves and closes. The menu (Esc) also has ⏻ Quit in the desktop app.'],
+           ['"there is still no wolf to battle"', 'A bramble wolf is a night monster: by day it hid itself — the sheep-pen wolf was there, unseen and still.', 'The pen\'s wolf is out by day and comes at you (tested).'],
+           ['"make the arrow direction for your quest smaller now"', 'The painted arrow was drawn at 30 units.', 'A little over half that size (17), its glow smaller.'],
+           ['"some weird effect … poor image of the hero" (walking)', 'Most likely the outline that shows him when something stands in front: on Phaser 4 it is not cut to the covering picture, so a bush at his feet drew his whole outline stamp over him — pale and blurry on some graphics cards.', 'On Phaser 4 only a picture taller than him that covers a third of him counts (a tree, a house), not a bush. If you still see it, tell me where.']],
+  'p': '**For the desktop app to get these:** the app\'s copy of the game was from round 176 (before the wolf fix too) — run `npm run dev` in Zeldara-desktop after you push; it rebuilds and copies the game in.',
+  'code': 'cd C:\\Claude\\games\\Zeldara-desktop\nnpm run dev',
+  'ask': 'Does the desktop app play the opening and close properly now? Is the pale hero gone?', 'ph': 'e.g. all fixed; the hero still pale by the mill'}, 0)
+for _s in _tab('tRun')['sec']:
+    if _s['k'] == 'pend177':
+        _s['rows'] = [['The title\'s five fish jumps', 'in ✓ (Title tab)', 'done'], ['Clips of the three repainted panels', 'in ✓ (Cuts tab)', 'done'],
+                      ['The animated heroes, wave H', 'in ✓ — all 126 (Anim tab)', 'next: -Wave G, then -Wave M'],
+                      ['Paintings r177 (the fjord and the mines, 54 pieces)', 'not yet run', 'run it (Mine tab)'], ['The opening in Flow (by hand)', 'shots 3–10 not made', 'your call']]
+        _s['h'] = 'Your commands now (Dec 21)'; _s['p'] = 'Everything Gemini was asked for is in. Next, when you want them: the guardians and the mage masters (about $13 and $22 — estimates, not financial advice), and the mine paintings.'
+        _s['code'] = 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r177\n.\\tools\\anim\\anim_run.ps1 -Wave G\n.\\tools\\anim\\anim_run.ps1 -Wave M'

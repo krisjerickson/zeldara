@@ -11,7 +11,7 @@ import os, sys, json, glob
 import numpy as np
 from PIL import Image
 try: import cv2
-except ImportError: sys.exit('Needs OpenCV:  pip install opencv-python')
+except ImportError: print('(Not cut here: this Python has no OpenCV. That is fine - Claude cuts them. To cut them yourself: pip install opencv-python)'); sys.exit(0)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); A = os.path.join(R, 'sprites', 'anim'); OUT = os.path.join(A, 'strips')
 arg = lambda k: sys.argv[sys.argv.index('--' + k) + 1] if '--' + k in sys.argv and sys.argv.index('--' + k) + 1 < len(sys.argv) else None
 WAVE, CHAR, H = arg('wave'), arg('char'), 160

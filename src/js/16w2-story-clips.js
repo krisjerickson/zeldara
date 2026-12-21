@@ -23,7 +23,7 @@ var ZSC={ on:true,
   // the part of a montage that plays frame fid ('sb:<scene>:<frame id>'), or null
   seg:function(fid){ if(!ZSC.on)return null; var p=String(fid).split(':'), C=ZSC.CLIPS[p[1]]; if(!C)return null; var m=/_(\d+)(?:_[mf])?$/.exec(p[2]||''); if(!m)return null; var n=+m[1];
     var hf=null; try{ var ws=game.scene.getScene('World'); hf=ws&&ws.playerState&&ws.playerState.hero==='f'?'f':'m'; }catch(e){}
-    for(var i=0;i<C.length;i++){ var c=C[i]; if(n<c.from||n>c.to)continue; if(c.hero&&hf&&c.hero!==hf)continue;      /* round 118: a cut made for one hero (16w3, the shot-series cuts) */ var src=typeof ZVID!=='undefined'&&ZVID.src(c.vid); if(!src)return null; var k=n-c.from; return {src:src,a:c.cuts[k],b:c.cuts[k+1],k:k}; }
+    for(var i=0;i<C.length;i++){ var c=C[i]; if(n<c.from||n>c.to)continue; if(c.hero&&hf&&c.hero!==hf)continue;      /* round 118: a cut made for one hero (16w3, the shot-series cuts) */ var src=typeof ZVID!=='undefined'&&ZVID.src(c.vid); if(!src||(ZSC.bad&&ZSC.bad[src]))return null; var k=n-c.from; return {src:src,a:c.cuts[k],b:c.cuts[k+1],k:k}; }
     return null; },
   story:function(){ var k=String(ZCUT._key||''), L=ZCUT.SETS[k]||[]; return ZSC.on&&/^story_/.test(k)&&L.length>=3; },
   // the words, fragment by fragment, over ms; gone 0.9 s before the cut
@@ -40,11 +40,15 @@ var ZSC={ on:true,
     var img=el.querySelector('.zcut-img'); el.insertBefore(v,img); return v; },
   hideVid:function(el){ var v=el.querySelector('.zsc-vid'); if(v){ try{ v.pause(); }catch(e){} v.style.opacity='0'; v.style.display='none'; } },
   // play one part of the montage; shown() when it is on screen (then it plays to its cut and holds there)
-  play:function(el,S,rate,shown,fail){ var v=ZSC.vid(el), tok=el._zscT; if(v.getAttribute('src')!==S.src)v.src=S.src;
+  play:function(el,S,rate,shown,fail,still){ var v=ZSC.vid(el), tok=el._zscT; if(v.getAttribute('src')!==S.src)v.src=S.src;
     if(typeof ZSFR!=='undefined')ZSFR.hide(el); var img=el.querySelector('.zcut-img'); if(img)img.style.display='none'; v.style.display='';
     var go=function(){ if(el._zscT!==tok)return; try{ if(Math.abs(v.currentTime-S.a)>0.3)v.currentTime=S.a; v.playbackRate=rate; var pp=v.play(); if(pp&&pp.catch)pp.catch(function(){}); }catch(e){}
       v.style.opacity='1'; setTimeout(function(){ if(el._zscT===tok)shown(); },0);      /* never at once: the player sets its own fallback timer just after asking for the frame */
-      var watch=function(){ if(el._zscT!==tok||!el.isConnected)return; if(v.currentTime>=S.b-0.06||v.ended){ try{ v.pause(); }catch(e){} return; } requestAnimationFrame(watch); }; watch(); };
+      var watch=function(){ if(el._zscT!==tok||!el.isConnected)return; if(v.currentTime>=S.b-0.06||v.ended){ try{ v.pause(); }catch(e){} return; } requestAnimationFrame(watch); }; watch();
+      /* round 177c: a video that will not move (the desktop app could not seek or stream it — Kris: "stuck on the first mini-scene video")
+         gives way to the frame's painting after 2.2 s, so the story never shows one frozen shot under every line */
+      var t0=v.currentTime; setTimeout(function(){ if(el._zscT!==tok||!el.isConnected||v.style.display==='none')return; var moved=Math.abs(v.currentTime-t0)>0.15, near=v.currentTime>=S.a-0.35&&v.currentTime<=S.b+0.1;
+        if((!moved&&v.currentTime<S.b-0.3)||!near){ ZSC.stalls=(ZSC.stalls||0)+1; (ZSC.bad=ZSC.bad||{})[S.src]=1; ZSC.hideVid(el); if(still)still(); } },2200); };
     if(v.readyState>=1)go();      /* metadata is enough to seek and play (after a seek readyState can drop below 2, and loadeddata never comes again) */
     else { var t=setTimeout(function(){ if(el._zscT!==tok)return; v.removeEventListener('loadedmetadata',ok); ZSC.hideVid(el); fail(); },3500), ok=function(){ clearTimeout(t); go(); }; v.addEventListener('loadedmetadata',ok,{once:true}); } }
 };
@@ -59,7 +63,7 @@ setTimeout(function(){ if(typeof ZCUT==='undefined'||typeof ZSFR==='undefined')r
     if(S){ var len=S.b-S.a, r=first?len:ZSC.read(line); rate=Math.max(0.6,Math.min(1,len/Math.max(0.1,r))); segMs=Math.round(Math.max(len/rate,first?len:r)*1000+300); if(first)segMs=Math.round(len*1000+300); }
     var still=story?Math.max(h0(line),Math.round(ZSC.read(line)*1000+1200)):h0(line);
     var after=function(ms){ return function(){ ZSC._hold={line:line,ms:ms}; cb(); var cap=el.querySelector('.zcut-cap'); if(first){ if(cap)cap.textContent=''; } else if(story)ZSC.words(el,line,ms); }; };
-    var show=function(){ if(S){ ZSC.play(el,S,rate,after(segMs),function(){ s0.call(ZSFR,el,fid,after(still)); }); } else { ZSC.hideVid(el); s0.call(ZSFR,el,fid,after(still)); } };
+    var show=function(){ if(S){ ZSC.play(el,S,rate,after(segMs),function(){ s0.call(ZSFR,el,fid,after(still)); },function(){ s0.call(ZSFR,el,fid,function(){}); }); } else { ZSC.hideVid(el); s0.call(ZSFR,el,fid,after(still)); } };
     if(S){ var v0=ZSC.vid(el); if(v0.getAttribute('src')!==S.src)v0.src=S.src; }      /* start loading the video now — the first line's screen gives it time */
     if(first){ var pm=ZSC.panel(el,line,show); ZSC._hold={line:line,ms:pm+(S?segMs:still)}; } else { ZSC._hold={line:line,ms:S?segMs:still}; show(); } };
   var st=document.createElement('style'); st.textContent=

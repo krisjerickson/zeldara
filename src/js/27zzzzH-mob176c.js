@@ -72,7 +72,7 @@ if (typeof document !== 'undefined') { if (document.readyState === 'loading') do
       if (d < 3) return m0.apply(this, arguments);
       var id = kind === 'side' ? 'ui_arrow_side' : 'ui_arrow_saga', Zs = typeof ZScn !== 'undefined' ? ZScn : null;
       ctx.save(); ctx.translate(cw / 2, ch / 2); ctx.rotate(a); ctx.translate(R, 0);
-      if (Zs && Zs.has && Zs.has(id)) { ctx.shadowColor = C.g; ctx.shadowBlur = (8 + 4 * Math.sin(t * 4)) * f; var L = 30 * f; ctx.rotate(Math.PI / 2); try { Zs.draw(ctx, id, 0, L * 0.5, L); } catch (e) {} }
+      if (Zs && Zs.has && Zs.has(id)) { ctx.shadowColor = C.g; ctx.shadowBlur = (5 + 3 * Math.sin(t * 4)) * f; var L = 17 * f;      /* round 177c: the painted arrow at a little over half its first size (Kris: "make the arrow … smaller now") */ ctx.rotate(Math.PI / 2); try { Zs.draw(ctx, id, 0, L * 0.5, L); } catch (e) {} }
       else { ctx.scale(f, f); ctx.fillStyle = C.f; ctx.strokeStyle = C.s; ctx.lineWidth = 3; ctx.shadowColor = C.g; ctx.shadowBlur = 10 + 4 * Math.sin(t * 4);
         if (kind === 'main') { ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(2, -11); ctx.lineTo(-12, 0); ctx.lineTo(2, 11); ctx.closePath(); ctx.stroke(); ctx.fill();
           ctx.shadowBlur = 0; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, 0); ctx.moveTo(3, 0); ctx.lineTo(-2, -5); ctx.moveTo(3, 0); ctx.lineTo(-2, 5); ctx.stroke(); }
