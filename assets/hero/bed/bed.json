@@ -1,0 +1,61 @@
+{
+ "hero_m": {
+  "bed_in": {
+   "n": 48,
+   "cw": 218,
+   "h": 162,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": false,
+   "bedh": 160
+  },
+  "sleep": {
+   "n": 12,
+   "cw": 128,
+   "h": 160,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": true,
+   "bedh": 160
+  },
+  "bed_out": {
+   "n": 48,
+   "cw": 218,
+   "h": 162,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": false,
+   "bedh": 160,
+   "reversed": "bed_in"
+  }
+ },
+ "hero_f": {
+  "bed_in": {
+   "n": 48,
+   "cw": 216,
+   "h": 162,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": false,
+   "bedh": 160
+  },
+  "sleep": {
+   "n": 13,
+   "cw": 211,
+   "h": 160,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": true,
+   "bedh": 160
+  },
+  "bed_out": {
+   "n": 46,
+   "cw": 216,
+   "h": 210,
+   "cols": 12,
+   "fps": 12.0,
+   "loop": false,
+   "bedh": 160
+  }
+ }
+}

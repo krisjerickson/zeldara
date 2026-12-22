@@ -192,7 +192,7 @@ var INTERIOR_LAYOUTS={
     props:[['counter',4,3,6,1,{top:['scales','jar','jar','candle']}],['shelfunit',1,2,2,1,{goods:'goods'}],['shelfunit',11,2,2,1,{goods:'jars'}],['crates',1,6,2,1],['sacks',11,6,2,1,{label:'FLOUR'}],['barrel',12,4,1,1],['barrel',1,4,1,1,{col:'#6a4a2a'}],['basket',10,7,1,1],['plant',3,7,1,1]],
     lights:[[6,1.4,160,0.3,{}],[7,4,140,0.25,{pulse:0.12}]] },
   house:{ deco:[['window',3,1],['painting',6,2],['clock',9,1],['window',10.5,1]], rug:[5,5,5,3], npc:[2.5,4.2],
-    props:[['bed',1,3,3,2,{col:'#4a6aa8'}],['chest',4,4,1,1],['fireplace',7,2,2,1,{stone:'#a09488'}],['table',9,5,2,1,{top:['candle','plate']}],['chair',9,6,1,1],['chair',10,6,1,1],['bookshelf',11,2,2,1],['plant',12,7,1,1],['plant',1,7,1,1]],
+    props:[['bed',1,3,3,2,{col:'#4a6aa8',pid:'tf_bed'}],['chest',4,4,1,1],['fireplace',7,2,2,1,{stone:'#a09488'}],['table',9,5,2,1,{top:['candle','plate']}],['chair',9,6,1,1],['chair',10,6,1,1],['bookshelf',11,2,2,1],['plant',12,7,1,1],['plant',1,7,1,1]],
     lights:[[8,2.4,140,0.5,{flicker:0.3}],[10,5,90,0.3,{pulse:0.2}],[4,1.4,120,0.25,{}]], particles:'embers', rest:true },
   forge:{ deco:[['tools',1.3,3.4],['bellows',4,1.2],['swords',9,3],['shields',11.6,1.4]], rug:null, npc:[7,4],
     props:[['forgehearth',4,2,4,1],['anvil',7,5,1,1],['barrel',9,5,1,1,{water:true,col:'#5a4a3a'}],['rack',11,3,2,1,{items:'mixed'}],['coalpile',1,3,2,1],['crates',1,6,2,1],['rack',11,6,2,1,{items:'sword'}],['barrel',3,7,1,1]],
@@ -237,7 +237,7 @@ function buildInterior(type){ if(/^ham_/.test(type)&&typeof ZHAM!=='undefined'&&
   // walls solid; door open
   for(var y=0;y<H;y++)for(var x=0;x<W;x++){ if(y<2||x===0||x===W-1||(y===H-1&&INT_DOOR.indexOf(x)<0))setSolid(m,x,y,1); }
   (L.props||[]).forEach(function(p){ var k=p[0], tx=p[1], ty=p[2], tw=p[3], th=p[4], o=p[5]||{}, fn=INT_PROPS[k]||INT_PROPS[o.fb]; if(!fn)return; /* round 69: o.fb = the drawn stand-in for a painted piece (o.pid) */ var sw=tw*LT+8, sh=Math.max(INT_HT[k]||48,th*LT), n0=m.sprites.length;
-    if(k==='bed')m.bed={x:tx*LT,y:ty*LT,w:tw*LT,h:th*LT,from:n0};      // round 44: the bed the hero sleeps in (11 _rest)
+    if(k==='bed')m.bed={x:tx*LT,y:ty*LT,w:tw*LT,h:th*LT,from:n0,pid:o.pid||'if_bed'};      /* round 178d: your home's bed is the painted canopy bed (tf_bed) the Gemini bed clips were made with (27zzzzZA-bed178) */      // round 44: the bed the hero sleeps in (11 _rest)
     // painted furniture (round 30): the pilot's eight pieces at their designed size; a counter or long table is stretched along its tiles. Things lying on a table are not drawn on the painted ones yet.
     var Zs=_scn(), pid=o.pid||'if_'+k, done=false; if(Zs&&Zs.has(pid)){ var nat=Zs.size(pid,0), long=(k==='counter'||k==='longtable')&&tw*LT>nat.w*Zs.K*1.1;
       done=long?Zs.sprite(m,pid,(tx+tw/2)*LT,(ty+th)*LT-2,nat.h*Zs.K,{stretch:tw*LT/(nat.w*Zs.K),shw:0.46}):(o.k?(function(){ var Z0=Zs.size(pid,0), hh=Z0.h*Zs.K, ww=Z0.w*Zs.K, mw=tw*LT+10; if(ww>mw)hh*=mw/ww; return Zs.sprite(m,pid,(tx+tw/2)*LT,(ty+th)*LT-2,hh*o.k,{shw:0.4}); })():Zs.fit(m,pid,(tx+tw/2)*LT,(ty+th)*LT-2,tw*LT+10,{shw:0.4})); }      /* round 84: o.k scales a painted piece (the twin at the desk) */

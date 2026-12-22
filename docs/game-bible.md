@@ -45,7 +45,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | B9 | Death | Trace-the-rune pop-up only; nothing else stacks on it; respawn rules | [F] die in world, site, boss | R-17 |
 | B10 | Level and XP | XP to level = `_xpNeed` (300 × level, 400 × from 15); each realm caps the level until its master builder is free | [B] XP per kill/site; [S] cap | R-44 |
 | B11 | Inventory, potions, food | I opens it; the world waits; pick up food (Tab) | [F] eat, drink, pick up island meat | R-25 |
-| B12 | Bed: sleep | Bed in, sleep, bed out Gemini clips; the day moves on; heals all | [V] the three clips in the game | R-18 |
+| B12 | Bed: sleep | At home, Tab at the canopy bed: bed in, sleep, bed out from the Gemini clips (12 fps, 27zzzzZA-bed178, assets/hero/bed); lights down while asleep; wakes healed; the game saves. Zoldor's bed out is his bed in reversed until a new clip | [V] the three moves over the painted bed, no double hero, no swap of bed | R-18 |
 
 ## C — The open world
 
@@ -58,7 +58,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | C5 | Cliffs and height | Walls with height, cliff faces, overhang lips | [V] | — |
 | C6 | Depth sorting | In front of anything you stand in front of; behind what you are behind; never on top of a roof or wall | [V][S] walk round each building kind, tree, rock, harbor | R-5, R-29 |
 | C7 | Collision | Painted things are solid where drawn (harbor, forge pictures, site entrances); you can walk behind tall things | [F] walk into each from 4 sides | R-5, R-29, R-34 |
-| C8 | Critters | Butterflies, dragonflies, crows, gulls, bats, fish, frogs, crabs move smoothly (Gemini clips where made); no choppy 3-frame loops | [V] record 3 s each | R-26 |
+| C8 | Critters | Butterflies, dragonflies, crows, gulls and the void's bat swarm flap with their Gemini loops (16–47 frames at 24 fps, 27zzzzZ9-crit178, assets/critters); fish, frogs, crabs move smoothly; no choppy 3-frame loops | [V] record 3 s each; sized like the painted figure | R-26 |
 | C9 | Seasons | Thaw → … ; trees, ground grade, seasonal air (petals, leaves, flakes) painted; outdoor only | [V] each season (`?season=`) | R-20, R-21 |
 | C10 | Theme layer (CSS leaves) | Only out in the world/isles, never indoors, underground, in sites, or behind a door's choice; painted leaves | [S] `#ambient-layer` visibility in every scene | R-20, R-21 |
 | C11 | Day and night | Night falls; the watchman walks; lamps light streets; calm lights (no flashing) | [V] dusk, night, dawn in the village and wild | R-27 |
@@ -152,7 +152,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | H8 | The feast hall and the end | Odin and Freya freed; the rune-circle ending; after the end; credits paused | [F] | — |
 | H9 | Rules of the telling | Gods are not named before they are freed; story timing 3 years apart × 4 + 16 | [S] text search of all lines | — |
 | H10 | Twin moments | Hall of Deeds invitation, crypt door, library, wakes at home | [F] | — |
-| H11 | Bergmaster cut-scenes | The mountain wakes, the first smelt, the four masters, before the walls (18 panels) | [V] each panel in the game | — |
+| H11 | Bergmaster cut-scenes | Before the walls (first landing on the fjord), The mountain wakes (Bergmaster freed), The first smelt (first ingot), The four masters (all four home); 18 panels with lines, each once (27zzzzZB-minecut178) | [V] each panel shows with its line; the game waits underneath | — |
 
 ## I — Cut-scenes, videos, title media
 
@@ -231,7 +231,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-15 | tips said 3 save slots | A5 | 178b | test_tips |
 | R-16 | spinning rune circle on the loading screen | A4 | 178b | loading screens |
 | R-17 | stuck under layered pop-ups at death | B9, J4 | 106 | death with dialogue queued |
-| R-18 | Gemini bed/sleep/getting up | B12 | clips made Dec 22 | bed in the game |
+| R-18 | Gemini bed/sleep/getting up | B12 | in the game Dec 22 (cu1222) | Zoldor's bed out: new clip if Kris asks |
 | R-19 | waystone travel left you in place | C13 | 12 | travel |
 | R-20 | "there shouldn't be leaves falling in the underground crypt (nor in any building)" | C10 | 178c | crypt, building, site |
 | R-21 | leaves during the Gilded Adit's difficulty screen; needs a background | C10, E1 | 178c | picker |
@@ -239,7 +239,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-23 | Smeltery too large; a stream and turning wheel | D8 | 178b, wheel taken in Dec 22 | Smeltery |
 | R-24 | floors load slowly | E2 | 178b (preload, now off) | floor change time |
 | R-25 | can't pick up the deer meat on the island | F8 | 178c | isle meat |
-| R-26 | butterflies choppy; Gemini clips for fast creatures | C8 | asked 178c | critters |
+| R-26 | butterflies choppy; Gemini clips for fast creatures | C8 | in the game Dec 22 (cu1222) | — |
 | R-26b | first wolf far from the sheep, flickering | H1 | 178b | first fight |
 | R-27 | washout, fog, glows on the laptop (r121); calm lights (r124) | C11, C12 | 121–124 | night village |
 | R-28 | stairs forced before Tab | E4 | 178b | stairs |
