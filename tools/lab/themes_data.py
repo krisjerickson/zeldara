@@ -1463,3 +1463,22 @@ _add('tFix', {'k': 'sandbox178', 'h': 'The sandbox: the fjords, and what could g
            ['Complete All Quests', 'Breaks the story order', 'Move under Test tools'],
            ['Everything else', 'One long list', 'Group: Travel · Give · Story jumps · Test tools · Display']],
   'ask': 'Which of these should I do?', 'ph': 'e.g. all; keep Give Horse'}, 0)
+
+# ── Run: what still needs you, checked on your PC (Dec 22) ──
+S178D = '2026-12-22T16:40:00Z'
+UPDATED = 'Dec 22 · what still needs you (checked on your PC)'
+for _s in _tab('tRun')['sec']:
+    if _s['k'] in ('pend176c', 'pend177'): _s['st'] = 'built'
+_add('tRun', {'k': 'pend178', 'h': 'What still needs you — checked on your PC (Dec 22)', 'st': 'run', 'since': S178D, 'up': 'Dec 22',
+  'p': 'Checked file by file on your PC, Dec 22 16:30. This section is the one list: each round it is re-checked and replaced, and every older "pending" section is closed.',
+  'head': ['Request', 'State', 'Next'],
+  'rows': [['Paintings r176c, r178, r178s, r178h', 'All painted; taken into the game Dec 22 (36 pictures of round 178 are new in the game: 16 voyage backdrops, the adit\'s door, the Smeltery\'s wheel, 18 Bergmaster panels)', 'nothing'],
+           ['Hero clips, wave H (incl. Meteor and Time-slow with the staff)', '126 of 126 made', 'nothing'],
+           ['Wave G', '45 of 45', 'nothing'], ['Wave B (bed)', '6 of 6', 'nothing'],
+           ['Saga clips (basket, raised, eyes)', 'made', 'nothing'], ['Title fish (5)', 'made', 'nothing'],
+           ['Creature clips', 'butterfly made; dragonfly, crow, gull, bats not', 'run the command below'],
+           ['Wave M (mage-tower masters)', '68 of 80; 12 left (rift lich 2, soul drinker 5, star sorcerer 5) — about $3.40–4.80, an estimate, not financial advice', 'run, one a day is fine'],
+           ['Waves C, I, F, E (castle wardens, island bosses, forge masters, bosses)', '0 of 68 / 74 / 126 / 161 — start pictures ready; about $19–27, $21–30, $35–50, $45–64 (estimates)', 'later, when you choose'],
+           ['Harbour as one painting per stage (r174, 3 sheets)', 'Never sent; the village harbour is drawn from its pieces now', 'not needed unless you want it']],
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\title\\title_gemini.ps1 -Only crit_dragonfly,crit_crow,crit_gull,crit_bats\n.\\tools\\anim\\anim_run.ps1 -Wave M\ngit push origin main',
+  'ask': 'Anything here you ran that still shows as not done?', 'ph': 'e.g. I ran the crow clip twice'}, 0)
