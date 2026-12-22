@@ -78,13 +78,13 @@ var BossRig={ keys:[], MAXTEX:8,
     // heavy footfalls: dust + a little camera shake when the hero is near
     if(M.step&&moving===1){ var ph=Math.sin(R.t*(M===BA.MOTION.lumber?2.2:3.2)), s=ph>0?1:-1; if(s!==R.step){ R.step=s; BossRig.foot(R,x,y); } } },
   ember:function(R,x,y,kind){ var s=R.scene, D=R.D; if(!s||!s.add||(R.embers|0)>14)return; R.embers=(R.embers|0)+1; var col=kind==='smoke'?0x2a2a38:kind==='lava'?hexNum(D.pal.g):hexNum(D.sig.trailCol||D.pal.g);
-    var e=s.add.circle(x+(Math.random()-0.5)*D.h*0.3,y+R.fy-Math.random()*D.h*0.5,2+Math.random()*D.h*0.02,col,kind==='smoke'?0.5:0.9).setDepth((R.cont.depth||10)-0.3); if(kind!=='smoke')e.setBlendMode(Phaser.BlendModes.ADD);
+    var e=s.add.circle(x+(Math.random()-0.5)*D.h*0.3,y+R.fy-Math.random()*D.h*0.5,2+Math.random()*D.h*0.02,col,kind==='smoke'?0.5:0.9).setDepth((R.cont.depth||10)-0.3); if(kind!=='smoke')e.setBlendMode(Phaser.BlendModes.ADD); if(typeof ZFX!=='undefined')ZFX.dress(e,kind==='smoke'?'fx_smoke_puff':kind==='lava'?'fx_ember':'fx_mote',{k:kind==='smoke'?3:3.4,a:0.95,blend:kind==='smoke'?null:'add'});      /* round 178: painted motes and embers, not dots */
     s.tweens.add({targets:e,y:e.y-(kind==='smoke'?20:10)-Math.random()*20,alpha:0,scale:kind==='smoke'?2.2:0.4,duration:500+Math.random()*400,onComplete:function(){ e.destroy(); R.embers--; }}); },
   ghost:function(R,x,y,a,ms,add){ if(R.ghosts>8)return; var b=R.body, s=R.scene; if(!s||!s.add)return; R.ghosts++;
     var g=s.add.image(x+b.x,y+R.fy+(b.y-R.fy),b.texture.key,b.frame.name).setOrigin(b.originX,b.originY).setScale(b.scaleX,b.scaleY).setFlipX(b.flipX).setRotation(b.rotation).setAlpha(a).setTint(hexNum(R.D.pal.g)).setDepth((R.cont.depth||10)-0.5);
     if(add)g.setBlendMode(Phaser.BlendModes.ADD);
     s.tweens.add({targets:g,alpha:0,duration:ms,onComplete:function(){ g.destroy(); R.ghosts--; }}); },
-  ring:function(s,x,y,col){ if(!s||!s.add)return; var r=s.add.circle(x,y,10,hexNum(col),0).setStrokeStyle(3,hexNum(col),0.9).setDepth(60); s.tweens.add({targets:r,scale:6,alpha:0,duration:420,onComplete:function(){ r.destroy(); }}); },
+  ring:function(s,x,y,col){ if(!s||!s.add)return; var r=s.add.circle(x,y,10,hexNum(col),0).setStrokeStyle(3,hexNum(col),0.9).setDepth(60); if(typeof ZFX!=='undefined')ZFX.dress(r,ZFX.ringFor(col)); s.tweens.add({targets:r,scale:6,alpha:0,duration:420,onComplete:function(){ r.destroy(); }}); },
   foot:function(R,x,y){ var s=R.scene, D=R.D, M=R.M; if(!s||!s.add)return; var pp=CHX.ppos(s), near=pp&&Math.hypot(pp.x-x,pp.y-y)<460;
     if(near&&M.shake&&s.cameras&&s.cameras.main)s.cameras.main.shake(110,M.shake*(D.h/160));
     if(near&&typeof ZSFX!=='undefined')ZSFX.play('stomp',{big:D.h/150});

@@ -1,0 +1,2 @@
+# Round 178 — the Smeltery's water wheel and stream (one sheet, 6 pieces). Run: .\tools\sprites\paint.ps1 -List r178s
+sc_sm178_wheel

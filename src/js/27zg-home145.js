@@ -19,7 +19,8 @@
 // ║ painted trophy board (iw_trophy) with the foe's own painted figure on it. The inner door (if_inner_door); until then the painted curtain.
 // ║ Switch: ZHOME2.on.
 // ═══════════════════════════════════════════════════════════════════════
-var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
+var ZHOME2={ on:true, NOHALL:true,      /* round 178 (Kris: "the hall from your home still shows up, and then if you enter, you get stuck … fully removed"): no second room — the Relic Hall in the village holds the trophies and relics now (27zzzzR-home178.js) */
+  WALL:22, TABLES:3, PER:4,
   stage:function(ws){ try{ return Math.max(1,Math.min(5,(ws&&ws.wd&&ws.wd.villageStage)||1)); }catch(e){ return 1; } },
   season:function(ps){ try{ return typeof ZSEASON!=='undefined'?(ZSEASON.force||ZSEASON.cur||ZSEASON.of(ps)):'su'; }catch(e){ return 'su'; } },
   OUTDOOR:false,
@@ -67,7 +68,7 @@ var ZHOME2={ on:true, WALL:22, TABLES:3, PER:4,
       if(st>=3&&Zs.has('if_candelabra')){ [[type==='house'?11:6,7]].forEach(function(p){ if(free(p[0],p[1])){ Zs.fit(m,'if_candelabra',(p[0]+0.5)*LT,(p[1]+1)*LT-2,LT,{shw:0.3}); addLight(m,(p[0]+0.5)*LT,(p[1]+0.2)*LT,70,'#ffd49a',0.3,{depth:9000,flicker:0.25}); } }); }
       if(st>=5&&Zs.has('if_plant'))[[1,7],[12,2]].forEach(function(p){ if(free(p[0],p[1]))Zs.fit(m,'if_plant',(p[0]+0.5)*LT,(p[1]+1)*LT-2,LT,{shw:0.3}); });
       // room one: the doorway through to the hall (right wall)
-      if(type==='house'){ var did=Zs.has('if_inner_door')?'if_inner_door':Zs.has('mf_curtain')?'mf_curtain':null; m.innerDoor={x:12.5*LT,y:4.6*LT}; if(did)Zs.sprite(m,did,12.62*LT,5.3*LT,LT*2.2,{shw:0.2}); }
+      if(type==='house'&&!ZHOME2.NOHALL){ var did=Zs.has('if_inner_door')?'if_inner_door':Zs.has('mf_curtain')?'mf_curtain':null; m.innerDoor={x:12.5*LT,y:4.6*LT}; if(did)Zs.sprite(m,did,12.62*LT,5.3*LT,LT*2.2,{shw:0.2}); }
       m.homeStage=st; }catch(e){ if(!ZHOME2._err){ ZHOME2._err=1; console.warn('home145',e); } } return m; }; })();
 // ── what your twin says about each thing ──
 ZHOME2.say={

@@ -136,5 +136,7 @@ if __name__ == '__main__':
         txt = ('The character ' + (FACE.get(q['face']) + ' ' if FACE.get(q['face']) else '') + words + '. ' +
                STYLE.format(key={'green': 'green', 'magenta': 'magenta', 'blue': 'blue'}[kn], loop=', ending exactly as it began so it loops seamlessly' if q['loop'] else ', starting and ending in the same pose as the picture'))
         open(os.path.join(d, 'PROMPT.txt'), 'w', encoding='utf-8').write(txt + '\n')
+    try: L += [q for q in json.load(open(os.path.join(OUT, 'plan.json')))['requests'] if q.get('wave') == 'B']      # round 178: the bed clips (anim_bed.py) are kept
+    except Exception: pass
     json.dump({'made': 'tools/anim/anim_plan.py', 'secs': SECS, 'cost_s': COST_S, 'requests': L}, open(os.path.join(OUT, 'plan.json'), 'w'), indent=0)
     print('%d start pictures made, %d requests in sprites/anim/requests' % (made, len(L)))

@@ -1379,3 +1379,46 @@ _add('tTech', {'k': 'desk178', 'h': 'The desktop build now builds itself (Dec 21
            ['Cost (an estimate, not financial advice)', 'About 15 Windows minutes a build, which count double on a private repo: roughly 30 of the 2,000 free minutes a month — about 60 builds a month free']],
   'code': 'cd C:\\Claude\\games\\Zeldara-desktop\ngit push origin main\ncd C:\\Claude\\games\\Zeldara-v4\ngit push origin main',
   'ask': 'After the first nightly build: does the installer from Releases play the same as npm run dev?', 'ph': 'e.g. yes'}, 0)
+_add('tTitle', {'k': 'flock178', 'h': 'The geese come as a flock of 8 to 12 (Dec 21)', 'st': 'you', 'since': S178, 'up': 'Dec 21',
+  'vids': [['t178_flock', 'One crossing on the title (a flock of ten), each goose on its own wingbeat and glides']],
+  'imgs': [['t178_flocks', 'Three crossings, three flocks: 8, 10 and 12 geese']],
+  'rows': [['How many', '8 to 12, a new flock each time the title\'s minute comes round (the geese cross once a minute)'],
+           ['The shape', 'A V with uneven arms, every bird a little off its place; about one flock in three has a straggler catching up'],
+           ['Far flocks', 'A flock further off is a tighter V (its birds are smaller)'],
+           ['Coming and going', 'The flock is centered on its path, so the last bird is off-screen before the pass ends'],
+           ['Unchanged', 'Each goose\'s own wingbeat and glides; ?flock=0 shows the old V of five']],
+  'head': ['', 'Now'], 'ask': 'Right size and shape for the flock?', 'ph': 'e.g. good; a little tighter / bigger birds'}, 0)
+
+# Round 178b (Dec 21, evening): Kris's play-test notes, built.
+S178B = '2026-12-22T05:00:00Z'
+UPDATED = 'Dec 21 · round 178b (play-test fixes, the Smeltery\'s stream, the bed clips)'
+_add('tFix', {'k': 'play178', 'h': 'Your play-test notes of Dec 21, evening — built', 'st': 'you', 'since': S178B, 'up': 'Dec 21',
+  'imgs': [['s178_boss', 'Quillmoth, the Page Warden, now half again larger (a test shot: the hero was placed beside it to check you can walk)'], ['s178_stairs', 'The stairs now say [Tab] and wait for it']],
+  'head': ['Your note', 'What was wrong', 'Now'],
+  'rows': [['Pulsing white lines', 'The lakes\' and marsh\'s "lapping shore" was a white foam line breathing in and out along every bank (and a white rim on the sea)', 'Gone: only a soft darker breath of the water at the bank; the sea keeps its rolling waves (?foam=1 shows the old look)'],
+           ['The old hall in your home', 'The cottage\'s right wall still had the doorway to round 145\'s second room, which had no way out of its own', 'No doorway, no prompt; nothing can send you there; a save standing in it opens your cottage. Trophies and relics are untouched (the Relic Hall shows them)'],
+           ['Spinning rune circle on the loading screen', 'Round 144\'s ring, bottom right', 'Removed (both loading screens)'],
+           ['The first wolf, far from the sheep', 'The lamb stood 6 tiles right of the pen, the wolf 2 beyond', 'The lamb just outside the pen among the sheep (2½ right, 1½ down); the wolves come at it from right beside it; the arrow points there'],
+           ['The first wolf appearing and disappearing', 'Not seen in the test browser (a 70-frame fight, no change)', 'A guard holds the lesson wolf drawn and whole every frame while it lives — tell me if you still see it, and where'],
+           ['The Keeper\'s name pulsing ~5 Hz', 'The "life layer" squashed and stretched every walking monster 6 % about three times a second — large on a big figure — and the "⚜ The Keeper" label rode on it', 'Big foes (bosses, guardians, the Keeper, Alphas, elites) only breathe now; others bounce half as much and slower; the label keeps one height'],
+           ['Secret room seen on the map before its door', 'The fog lifted in a circle round you, through walls', 'A hidden room\'s cells stay unexplored (map, minimap, the screen\'s darkness) until its door opens'],
+           ['Floors load slowly', 'Building the floor (layout and painting) ~0.3 s of ~1.4 s', 'The floor below (and above) is built in the background a few seconds after you arrive and used when you take the stairs'],
+           ['Stairs take you before Tab', 'Round 147\'s walk-on stairs', '[Tab] to go up or down, as everywhere (same seal, crowd and warden checks, same fade)'],
+           ['More indoor light; the shadows follow you', 'Your light was the room\'s main light, and the auto-exposure re-read the screen every 3 s, so the whole room shifted as you walked', 'Torches every 5 tiles of wall (up to 26 a floor, was 14), up to 9 wisps (was 5); your light smaller and softer (260 / 0.7); the exposure settles in the first seconds on a floor, then holds'],
+           ['Magister Quillon\'s pixel-art circles', 'Some boss moves still drew bare shapes: the darts (little yellow dots), the snares (a yellow circle with a dark rim), the stagger stars, the boss rigs\' motes and embers, the boss-move warning ring, the monsters\' dust and charge dots', 'Every one wears a painted piece now (mote, snare, smoke, ember, ring, warning circle) — for all bosses and monsters'],
+           ['Quillmoth: stuck at the fight\'s start, too small', 'The monster block read a boss "hurt rig" that side-site guardians do not have: every step threw, so you could not move', 'Fixed for every boss without a rig; the twelve side-site guardians drawn half again as large (until their own paintings, r175g)'],
+           ['The loading tips', 'Said three save slots, and more had gone stale (Esc\'s panel, the elements, Mira\'s trays)', 'One list (27zzzzS-tips178), facts read from the game where they can be (the slots: six); a test checks them each round, and a skill keeps them current']],
+  'ask': 'Play them through: anything still off?', 'ph': 'e.g. the lake looks right; the wolf still flickers at …'}, 0)
+_add('tMine', {'k': 'smelt178', 'h': 'The Smeltery at its right size, with its own stream (Dec 21)', 'st': 'you', 'since': S178B, 'up': 'Dec 21',
+  'imgs': [['s178_smelt', 'The Smeltery now (300 px tall, was 483), moved a little south off Nell\'s pier, and its stream: from a spring in the meadow, past the wheel, into the lake']],
+  'rows': [['Size', '300 px tall — between the tavern (197) and the Relic Hall (397)', 'built'], ['Place', 'A few tiles south of where it was: it stood on Nell\'s fishing pier; it now needs room for the whole building, clear of the village floor', 'built'],
+           ['The stream', 'Carved into the world: a spring a dozen tiles off, two tiles wide, winding past the wheel into the lake; a road it crosses becomes a bridge; shallow — you can wade it', 'built'],
+           ['The turning wheel', 'The Smeltery painted without its wheel, the wheel alone face on (the game turns it, squashed to the three-quarter view, faster while smelting), the flume, the spring, a footbridge — asked (r178s, one sheet)', 'run r178s'],
+           ['The ruin', 'Keeps its broken wheel, still', 'built']],
+  'head': ['', 'What', 'State'], 'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\sprites\\paint.ps1 -List r178s',
+  'ask': 'Size right? The stream where you want it?', 'ph': 'e.g. a touch bigger; the stream from the north'}, 0)
+_add('tAnim', {'k': 'bed178', 'h': 'Going to bed, sleeping, getting up — asked (wave B)', 'st': 'run', 'since': S178B, 'up': 'Dec 21',
+  'rows': [['B1 · bed_in', 'Each hero beside the painted bed: turns back the blanket, climbs in, lies down, closes the eyes', 'start pictures made on your PC'],
+           ['B2 · sleep', 'Asleep, breathing (a loop) — from the last frame of bed_in', 'after B1'], ['B2 · bed_out', 'Wakes, sits up, stretches, climbs out and stands ready — from the same frame', 'after B1']],
+  'head': ['Clip', 'What', 'State'], 'p': 'Six clips in all (about $1.70, an estimate — not financial advice). Run B1, then the chain step, then B2.',
+  'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\anim\\anim_run.ps1 -Wave B\npython tools\\anim\\anim_bed.py --chain\n.\\tools\\anim\\anim_run.ps1 -Wave B'}, 0)

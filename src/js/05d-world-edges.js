@@ -15,6 +15,7 @@
 // ║ To change a place's look after a new Lab pick: edit ZWE.PICK (style, blend, fx). Dev panel: "Terrain edges".
 // ═══════════════════════════════════════════════════════════════════════
 var ZWE={
+  FOAM:(function(){ try{ return /[?&]foam=1/.test(location.search); }catch(e){ return false; } })(),      // round 178: the white foam lines at the water's edge are off
   on:(function(){ try{ if(/[?&]edges=old/.test(location.search))return false; return localStorage.getItem('qoz_edges')!=='old'; }catch(e){ return true; } })(),
   // Kris's Lab picks (rounds 38–39): still — lake/beach clean line + pieces, the rest layered + pieces; moving — lake Rain rings,
   // beach Surf and spray, mountain Mist at the foot, marsh Drifting fog, lava Embers rising, snow Glittering snow.
@@ -110,10 +111,10 @@ var ZWE={
   _frame:function(D,F,k){ var L=F.L, P=F.im.data, W=L*ZWE.NF, u=k/ZWE.NF, tw=u*Math.PI*2, kind=F.kind, dd=F.dd, pn=F.pn;
     for(var i=0;i<L*L;i++){ var t=kind[i]; if(!t)continue; var d=dd[i], ph=pn[i], R=0, G=0, B=0, A=0;
       var put=function(r,g,b,a){ if(a<=0)return; if(a>1)a=1; var ao=a+A*(1-a); if(ao<=0)return; R=(r*a+R*A*(1-a))/ao; G=(g*a+G*A*(1-a))/ao; B=(b*a+B*A*(1-a))/ao; A=ao; };
-      if(t===1){ var reach=1.3+2.2*(0.5+0.5*Math.sin(tw+ph)); if(d<reach)put(250,253,255,0.88*Math.pow(1-d/reach,0.45)); else if(d<reach+1.6)put(230,245,250,0.28*(1-(d-reach)/1.6)); }
+      if(t===1){ var reach=1.3+2.2*(0.5+0.5*Math.sin(tw+ph)); if(!ZWE.FOAM){ if(d<reach)put(10,40,60,0.16*(1-d/reach)); } else if(d<reach)put(250,253,255,0.88*Math.pow(1-d/reach,0.45)); else if(d<reach+1.6)put(230,245,250,0.28*(1-(d-reach)/1.6)); }      /* round 178 (Kris: "take out the pulsing white lines"): no white foam line on lakes and marsh, only a soft darker breath of the water at the bank; ?foam=1 brings it back */
       else if(t===2){ var P2=9, q=((d+u*P2*2+ph*0.55)%P2+P2)%P2, fade=Math.max(0,1-d/22);
         if(q<1.8){ var band=1-q/1.8; put(d<3.5?255:215,d<3.5?255:236,d<3.5?255:248,band*(d<3.5?0.95:0.6*fade)); } else if(q<4)put(4,20,48,0.2*fade*(1-(q-1.8)/2.2));
-        if(d<2.2)put(255,255,255,(0.55+0.4*Math.sin(tw*2+ph*1.3))*0.8);
+        if(d<2.2&&ZWE.FOAM)put(255,255,255,(0.55+0.4*Math.sin(tw*2+ph*1.3))*0.8);      /* round 178: the sea's pulsing white rim goes too (the rolling waves stay) */
         if(F.foam&&d<26){ var cw=0.5+0.5*Math.cos(tw), wv=F.n1[i]*cw+F.n2[i]*(1-cw); if(wv>0.62)put(245,250,255,Math.min(0.6,(wv-0.62)*5)*(1-d/26)); } }      // round 41: patches of foam come and go on the sea
       else if(t===3){ var r2=1.2+2.4*(0.5+0.5*Math.sin(tw+ph-0.9)); if(d<r2)put(40,32,20,0.22*(1-d/r2)); }
       else if(t===4){ if(d<2.6)put(40,32,20,0.22*(1-d/2.6)); if(F.sheen&&d<9){ var q4=((d-u*9*2-ph*0.55)%9+9)%9, a4=q4>4?Math.sin((q4-4)/5*Math.PI):0; if(a4>0)put(215,238,255,a4*0.7*(1-d/9)); } }      // round 41: the wet sand shines as each wave pulls back
