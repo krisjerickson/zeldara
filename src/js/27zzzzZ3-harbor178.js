@@ -23,7 +23,8 @@ var ZHB178 = { on: true, ws: null, list: [], pick: 0,
     return { name: (I && I.name) || 'The familiar isle', kind: 'Familiar isle', ic: '🏝', pic: 'en_harbor', words: 'A ' + th + ' island with creatures of its own, a trader and a well, its captain to beat — and a familiar to befriend (the sigil stone\'s wave quarter).', done: been }; },
   back: function (s) { var Z = typeof ZCUT !== 'undefined' && ZCUT.painted; try { return (Z && (ZCUT.painted('hb_back_' + ZHB178.key(s)) || ZCUT.painted('gs_back_' + (s.section || 1)))) || null; } catch (e) { return null; } },
   img: function (id) { try { return id && typeof ZHUD !== 'undefined' && ZHUD.pic ? ZHUD.pic(id) : null; } catch (e) { return null; } },
-  time: function (ws, s) { try { return typeof ZSITET !== 'undefined' && ZSITET.tag ? String(ZSITET.tag(s, ws.playerState)).replace(/^[\s·]+/, '') : ''; } catch (e) { return ''; } },
+  /* play-test Dec 22: the site tag's own words ("— a castle isle: its skill") repeated the kind; only the crossing time is kept */
+  time: function (ws, s) { try { return typeof ZSITET !== 'undefined' && ZSITET.tag ? String(ZSITET.tag(s, ws.playerState)).replace(/—[^·]*·?/g, '').replace(/^[\s·]+|[\s·]+$/g, '') : ''; } catch (e) { return ''; } },
   open: function (ws, here) { var q = here.section || 1; ZHB178.ws = ws; ZHB178.here = here;
     var L = (ws.wd.sites || []).filter(function (s) { return s.type === 'harbor' && (s.section || 1) === q; }).sort(function (a, b) { return (a === here ? -1 : b === here ? 1 : String(a.isle || 'a').localeCompare(String(b.isle || 'a'))); });
     ZHB178.list = L; ZHB178.pick = 0; var E = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }, RN = typeof WM_REGION_NAMES !== 'undefined' ? WM_REGION_NAMES : {};

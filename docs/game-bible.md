@@ -27,6 +27,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | A6 | Pause panel (Esc) | One panel: Map & Quests · Inventory · Skills & Familiars · Mounts · Tome · Sound · Controls · Dev; the world waits | [F] open/close from every scene; game time frozen | — |
 | A7 | Help ❓ | Next step on your path, every tip given so far | [F] from the start and mid-game | — |
 | A8 | Full screen ⛶ | Keeps Windows key and Esc in the game; hold Esc to leave | [F] | — |
+| A10 | Esc on any screen | Esc closes the screen in front (site screen, harbor screen, door choice) and never opens the pause panel on top of it | [F] Esc on each screen | R-67 |
 | A9 | "Paused" tag | Shows only while something really pauses the game, and goes away when it closes | [S] `_openOverlays()` vs the tag, after every overlay closes | R-41 |
 
 ## B — The hero
@@ -37,7 +38,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | B2 | Movement | 8 directions, smooth; sprint skill from the castles; no sticking on edges | [F] walk loops in village, world, site; [S] position over time | — |
 | B3 | Attack and target ring | Gold ring marks the foe you will hit; hold to charge; direction while holding switches | [F] fight 3 foes | — |
 | B4 | Bow, ammo, spells, mana | Each fires its painted projectile (Heavy Bodkin arrows, Solid Elements spells); Meteor and Time-slow cast with the staff in hand, Zola casts like Zoldor | [V] each cast, both heroes | — |
-| B5 | Skills from castle teachers | Sprint, Whirlwind, Petal Step … each with its animation | [F] each skill once | — |
+| B5 | Skills from castle teachers; the roll | Sprint, Whirlwind, Petal Step … each with its animation. The roll (Alt) works while a direction key is held, in that direction | [F] each skill once; roll with each arrow and WASD key held | R-65 |
 | B6 | Hero colour integrity | The hero never takes on the colour of a glow, lamp or story light; pale/green-white/blue wash is a bug | [V] hero at every lit door, crypt, apothecary, harbor, island lamps, mine; [S] no ADD-blend object above the hero's depth overlapping him | R-1, R-2, R-47 |
 | B7 | Hidden hero outline | Behind anything (roof, tree, pillar, wall, cart, boulder, boss) the covered part is hidden and a light-blue outline shows where he is — in the world, buildings, sites, Hall of Deeds | [V] walk behind one thing of each kind in each scene | R-33, R-37 |
 | B8 | Health | Hit points today; hearts study pending (Lab) — minimum hit ¼–⅕ heart proposed | [B] damage taken per realm | — |
@@ -86,6 +87,8 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | D12 | Village fund and planning | The board, the ledger, funded upgrades appear | [F] | — |
 | D13 | Festivals | Three days of games on the Green each season, a ribbon | [F] | — |
 | D14 | Village lights | Lamps by district, windows warm at night, no flicker storms | [V] at night | R-27 |
+| D16 | Villagers stay in the village | Villagers' figures are only ever in the village. Allowed outside: Nell on her pier, Pia at her north-meadow camp, the fjord's folk, your twin on a quest walk, the watchman's round, a villager leading you on a set task. Words from afar come by dialogue box only (Kris, Dec 22) | [S] every `_villageNPCs` figure and Oswin's first-walk figure within village radius + 10 tiles while the hero is far away | R-64 |
+| D17 | The World Tree on the Green | The tree emblem and its runes glow evenly (no strong pulsing), the whole tree lit; at night the Green is dark around the glow, not washed | [V] day and night | R-58, R-63, R-72 |
 | D15 | Dialogue boxes | Rise in place (never from the bottom right), painted portrait, typing, Space next | [V] open 3 dialogues and capture the first 300 ms | R-39 |
 
 ## E — Adventure sites (towers, dungeons, side sites, mage towers, castles)
@@ -132,6 +135,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | G8 | Gems, rings | Jeweler; gem bonuses | [B] | — |
 | G9 | Gold and shops | Prices, sell, buy back | [B] | — |
 | G10 | Hit numbers | Float above hero/monsters; merge fast hits; Full/Minimal/Off | [V] | — |
+| G12 | Spells | Spells are strong but must be aimed: no spell homes onto foes unless it is a seeker by design; damage per mana in line across a realm's tomes; no realm-1 spell far above the others (Kris, Dec 22: "arcane burst is overpowered … many spells are overpowered … always hit") | [B] the spell table (dmg/cast, dmg/mana, dmg/s, homing) each run | R-66 |
 | G11 | Time to clear | Each site within its planned time (Lab: site sizes) | [T] | — |
 
 ## H — Story and saga
@@ -211,7 +215,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 
 ## R — Kris's play-test notes (every one is a regression check)
 
-*Each row: the note in Kris's words (shortened), the element, the fix, and the check that must keep passing. The nightly run re-tests all of them. Backfill: rows for rounds before 178 are being added from the round docs (claude/60–146) by the nightly runs, ten docs a night, until done.*
+*Each row: the note in Kris's words (shortened), the element, the fix, and the check that must keep passing. The nightly run re-tests all of them. Backfill: rows for rounds before 178 are being added from the round docs (claude/60–146) by the nightly runs, ten docs a night, until done. **Backfill so far (Dec 22): docs 99, 100, 101, 110, 114, 116, 119, 121, 123, 124. Next: 125–136, then 60–98, then 137–146.***
 
 | # | Kris's note | Element | Fixed in | Check |
 |---|---|---|---|---|
@@ -263,6 +267,32 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-45 | fjords not reachable from the sandbox | N1 | 178c | ⛏ row |
 | R-46 | every enterable building gets a label (r175g) | D2 | 175g | labels |
 | R-47 | hero washed pale by lights when lifted above them (found 178c) | B6 | 178c | hero colour on isles |
+| R-48 | "stronger potions … a minimum of 15 % is OK, but not 30 %" (r101) | B11 | 101 | potion heals ≥ 15 % of max |
+| R-49 | "the flames need to have very minor movement … rich outline" (r110) | E6, I3 | 110 | fires capture 2 s |
+| R-50 | "the candelabras need to be off on the sides of the big open book instead of on the rug" (r116) | D3 | 116 | library interior (passed Dec 22) |
+| R-51 | "we need light to follow the hero … way more light sources for the dungeons" (r119) | E6 | 119, 178b | sconce count, hero light |
+| R-52 | "some weird choppiness" (r119, title) | A1 | 119– | title frames |
+| R-53 | "You are also a little overlight and washed out" (r121, laptop) | B6, C12 | 121 | hero colour, on Kris's PC |
+| R-54 | "a weird worm that pops up outside of the walls … remove all of the things that pop-up outside of where you can walk" (r121) | E7 | 121 | no foe on a wall tile (passed Dec 22, s1_dungeon) |
+| R-55 | "objects that … provide light … become visible before you've cleared the fog of war" (r121) | E5, E6 | 121 | lights hidden in unexplored cells |
+| R-56 | "i also don't like the live woman being shackled, it should be a spirit, and it should be moving" (r121) | H3, M2 | 121 | spirits at bindstones |
+| R-57 | "pulsing is still too much" (r123) | C11, D14 | 123–124 | glow alpha range over 2 s |
+| R-58 | "the entire tree should also glow, as well as the runes around the edge of the tree" (r123) | D17 | 123 | the Green, day and night |
+| R-59 | "we also need more street lanterns" (r123) | D14 | 123 | lamps by district |
+| R-60 | "the birds go too fast across the screen, and don't flap their wings enough" (r123) | A1 | 123– | title birds |
+| R-61 | "the rate of flickering is too much … about 30% of the current speed … intensity difference should be less" (r124) | D14 | 124 | lamp flicker (passed Dec 22: no change seen over 60 frames) |
+| R-62 | "i also don't see the new lanterns and street lights providing light yet" (r124) | D14 | 124 | lamp glows at night |
+| R-63 | "the world tree needs to have an even light" (r124) | D17 | 124 | the Green |
+| R-64 | "I noticed master oswin all the way at a tower … villagers stay in the village" (Dec 22) | D16 | play-test Dec 22 | Oswin waits at his guild when you are far |
+| R-65 | "when clicking left arrow button and trying to roll, it doesn't seem to work, and you need to release the arrow key" (Dec 22) | B5 | Dec 22 (not reproduced; two safety nets) | roll with each key held |
+| R-66 | "arcane burst is overpowered … many spells are overpowered … always hit monsters" (Dec 22) | G12 | open — proposal in the Lab | spell table |
+| R-67 | (found Dec 22) Esc on the harbor's voyage screen opened the pause panel on top of it | A10, F1 | Dec 22 | Esc on every door screen |
+| R-68 | (found Dec 22) a side tower's door said "free the captive craftsman. Reward: next region + 2 rings" | E1 | Dec 22 | side site, mage tower and castle lines |
+| R-69 | (found Dec 22) the voyage list repeated "— a castle isle: its skill" after each kind | F1 | Dec 22 | voyage rows |
+| R-70 | (found Dec 22) the world bake went stale after the paintings were taken in (new game would build the world again) | L8 | Dec 22 | SAME WORLD after every commit |
+| R-71 | (found Dec 22) the Relic Hall's room is bare next to the others | D5 | open — painting suggested | Relic Hall interior |
+| R-72 | (found Dec 22) at night the Green is washed pale green, hardly dark (test browser; to check on Kris's PC) | D17, C11 | open | night on the Green |
+| R-73 | (found Dec 22) foes stand on the fjord's new mountain band | F5 | open | no foe on a cliff tile |
 
 ---
 
