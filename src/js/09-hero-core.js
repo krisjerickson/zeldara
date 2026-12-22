@@ -277,7 +277,7 @@ function _heroCastSpell(scene){
           var cc=_heroCtx(scene);
           var v=(typeof ZShot!=='undefined'&&ZShot.make(scene,ZShot.spellKind(sp,tome&&tome.spellId),cc.x,cc.y,a,15))||scene.add.circle(cc.x,cc.y,sp.proj.r,sp.proj.col,0.95).setDepth(15);
           scene._heroSpellProj.push({vis:v,x:cc.x,y:cc.y,vx:Math.cos(a)*sp.proj.spd,vy:Math.sin(a)*sp.proj.spd,life:2.4,
-            dmg:pow,spellId:_sid,effect:sp.effect,effectDur:sp.effectDur||2,splashR:sp.splashR||0,chainN:sp.chainN||0,pierce:!!sp.proj.pierce,hitSet:[],seek:_seek,type:'spell'});
+            dmg:pow*(typeof ZSP1222!=='undefined'?ZSP1222.w(_sid,i,n,!!sp.proj.burstDelay):1),spellId:_sid,effect:sp.effect,effectDur:sp.effectDur||2,splashR:sp.splashR||0,chainN:sp.chainN||0,pierce:!!sp.proj.pierce,hitSet:[],seek:_seek,type:'spell'});
         };
         var d=(sp.proj.burstDelay||0)*i;
         if(d>0)scene.time.delayedCall(d*1000,launch); else launch();

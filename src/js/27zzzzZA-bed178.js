@@ -20,7 +20,7 @@ var ZBED178 = { on: !/[?&]bed=0/.test(location.search), B: 'assets/hero/bed/', S
 (function () { if (!ZBED178.on) return; setTimeout(ZBED178.load, 12000);      /* after the first screens have loaded */
   if (typeof BuildingScene === 'undefined') return; var P = BuildingScene.prototype, rest0 = P._rest;
   P._rest = function () { if (this._resting) return; ZBED178.load(); var self = this, who = (typeof _heroWho === 'function' && _heroWho(this) === 'f') ? 'hero_f' : 'hero_m', T = ZBED178.tex(this, who);
-    if (!T || !this._bedIms || !this._bedIms.length || !this.bCont || !(this._imap && this._imap.bed && this._imap.bed.pid === 'tf_bed')) return rest0.apply(this, arguments);      /* only over the bed the clips show */
+    if (!T || !this._bedIms || !this._bedIms.length || !this.bCont || !(this._imap && this._imap.bed && this._imap.bed.pid === ((ZBED178.j && ZBED178.j.bed) || 'tf_bed'))) return rest0.apply(this, arguments);      /* only over the bed the clips show (bed.json's "bed"; Dec 22: the canopy-bed clips are retired — Kris: no pillars or canopy — so the round-44 sleep plays until the new if_bed clips are in) */
     var bb = null; this._bedIms.forEach(function (im) { var r = im.getBounds(); if (!bb || r.width * r.height > bb.width * bb.height) bb = r; }); if (!bb || bb.width < 8) return rest0.apply(this, arguments);
     var ps = this.worldScene.playerState, m = this._imap, B = { x: bb.x, y: bb.y, w: bb.width, h: bb.height };
     this._resting = true; if (typeof ZSAVE !== 'undefined') ZSAVE.auto('you slept'); if (this.interactPrompt) this.interactPrompt.setVisible(false);

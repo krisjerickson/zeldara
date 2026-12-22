@@ -10,6 +10,7 @@ The start pictures are built here from the game's own painted pieces (the hero's
 sheets), on the key color the heroes' clips already use, so anim_cut.py cuts them like every other move.
 
     python tools/anim/anim_bed.py            B1: the bed_in folders (and adds wave B to sprites/anim/plan.json)
+    python tools/anim/anim_bed.py --only hero_m     just one hero (Dec 22: Zoldor first, Zola made to match once his are right)
     python tools/anim/anim_bed.py --chain    B2: once bed_in's clips are in — the sleep and bed_out folders from their last frames
 Then: .\\tools\\anim\\anim_run.ps1 -Wave B   (each time; it only sends folders with a start picture and no clip yet)"""
 import os, sys, json, subprocess
@@ -22,7 +23,9 @@ AT = json.load(open(os.path.join(R, 'assets', 'atlas', 'index.json')))['frames']
 SC = json.load(open(os.path.join(R, 'assets', 'scenery', 'index.json')))['items']
 KEYS = {'green': (0, 177, 64), 'magenta': (230, 0, 190), 'blue': (0, 70, 230)}
 HEROES = {'hero_m': 'the young man (Zoldor)', 'hero_f': 'the young woman (Zola)'}
-STYLE = ('Keep the flat plain {key} background exactly as it is, with no floor, room, scenery, shadow or text. Keep the hand-painted '
+STYLE = ('It is the SAME person from the first frame to the last: the same face, hair, clothes, colors and body shape, and the same size '
+         'relative to the bed the whole time — never smaller, taller or different. '
+         'Keep the flat plain {key} background exactly as it is, with no floor, room, scenery, shadow or text. Keep the hand-painted '
          'storybook-cartoon look of the picture: the same face, clothes, colors and proportions, and the same bed. The bed stays exactly where '
          'it is and the same size; the camera is locked and does not move or zoom. Smooth, calm, natural motion, about 4 seconds{loop}. '
          'Nothing new appears.')
@@ -33,6 +36,7 @@ WORDS = {
  'bed_out': '{who} wakes in the bed, opens the eyes, sits up and stretches the arms, throws back the blanket, swings the legs over the side, '
             'stands up beside the bed and stands ready, ending in the same standing place as a hero ready to walk'}
 LOOP = {'sleep'}
+HERO_TO_BED = 0.6      # the hero's height / the bed's length, as in the house
 
 def frame(cid, mv='idle', fc='f'):
     ks = sorted((k for k in AT if k.startswith('%s/%s/%s/' % (cid, mv, fc))), key=lambda k: int(k.rsplit('/', 1)[1]) if k.rsplit('/', 1)[1].isdigit() else 99)
@@ -50,10 +54,13 @@ def key_for(*ims):
     return max(KEYS, key=lambda k: np.percentile(np.linalg.norm(px - np.array(KEYS[k]), axis=1), 2))
 
 def start_in(cid, dst):
-    hero, bed = frame(cid), piece('tf_bed' if 'tf_bed' in SC else 'if_bed')
+    # Dec 22 (Kris: "bed needs to be longer for zoldor, as he gets smaller as he goes in and out of bed … delete the tall pillars and cover
+    # for the bed, as this was not there before"): the home's own bed (if_bed, no canopy), and the hero at his size beside it in the game
+    # (about 0.6 of the bed's length — he was 0.85, too big to lie in it, so Gemini shrank him).
+    hero, bed = frame(cid), piece('if_bed' if 'if_bed' in SC else 'tf_bed')
     kn = key_for(hero, bed)
-    bh = 470; bed = bed.resize((round(bed.width * bh / bed.height), bh), Image.LANCZOS)
-    hh = 400; hero = hero.resize((round(hero.width * hh / hero.height), hh), Image.LANCZOS)
+    bh = 500; bed = bed.resize((round(bed.width * bh / bed.height), bh), Image.LANCZOS)
+    hh = round(bh * HERO_TO_BED); hero = hero.resize((round(hero.width * hh / hero.height), hh), Image.LANCZOS)
     g = Image.new('RGBA', (1280, 720), KEYS[kn] + (255,)); base = 720 - 60
     bx = 640 - (bed.width + 40 + hero.width) // 2
     g.alpha_composite(bed, (bx, base - bed.height)); g.alpha_composite(hero, (bx + bed.width + 40, base - hero.height))
@@ -65,7 +72,7 @@ def last_frame(mp4, dst):
     return r.returncode == 0 and os.path.isfile(dst)
 
 def write(q, kn, d):
-    txt = WORDS[q['move']].format(who=HEROES[q['char']]).capitalize() + '. ' + STYLE.format(key=kn, loop=', ending exactly as it began so it loops seamlessly' if q['move'] in LOOP else '')
+    txt = WORDS[q['move']].format(who=HEROES[q['char']]) + '. ' + STYLE.format(key=kn, loop=', ending exactly as it began so it loops seamlessly' if q['move'] in LOOP else '')
     open(os.path.join(d, 'PROMPT.txt'), 'w', encoding='utf-8').write(txt[0].upper() + txt[1:] + '\n')
 
 def main():
@@ -73,7 +80,9 @@ def main():
     P = json.load(open(PLAN)) if os.path.isfile(PLAN) else {'made': 'tools/anim/anim_plan.py', 'secs': 4, 'cost_s': 0.07, 'requests': []}
     L = [q for q in P['requests'] if q.get('wave') != 'B']; B = [q for q in P['requests'] if q.get('wave') == 'B']
     have = {q['id']: q for q in B}; made = 0; wait = []
+    only = sys.argv[sys.argv.index('--only') + 1] if '--only' in sys.argv else None      # Dec 22: Zoldor first, then Zola to match
     for cid in HEROES:
+        if only and cid != only: continue
         for mv in (['bed_in'] + (['sleep', 'bed_out'] if chain else [])):
             q = have.get('B/%s/%s_f' % (cid, mv)) or {'wave': 'B', 'char': cid, 'move': mv, 'face': 'f', 'now': 0, 'loop': mv in LOOP, 'id': 'B/%s/%s_f' % (cid, mv)}
             d = os.path.join(REQ, 'B', cid, mv + '_f'); os.makedirs(d, exist_ok=True); sp = os.path.join(d, 'start.jpg')

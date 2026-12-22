@@ -588,5 +588,205 @@
   "keypic": "crit_bats_key.png",
   "track": false,
   "crit": "vd_bat_swarm"
+ },
+ {
+  "id": "crit_butterfly_bankl",
+  "who": "butterfly",
+  "move": "bankl",
+  "words": "The butterfly tips into a gentle turn to its left, the body and wings tilting and the wings beating unevenly, then levels out again. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_butterfly_key.png",
+  "track": false,
+  "crit": "an_butterfly2_1"
+ },
+ {
+  "id": "crit_butterfly_bankr",
+  "who": "butterfly",
+  "move": "bankr",
+  "words": "The butterfly tips into a gentle turn to its right, the body and wings tilting and the wings beating unevenly, then levels out again. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_butterfly_key.png",
+  "track": false,
+  "crit": "an_butterfly2_1"
+ },
+ {
+  "id": "crit_butterfly_glide",
+  "who": "butterfly",
+  "move": "glide",
+  "words": "The butterfly holds its wings open and glides for a moment, drifting and rocking softly, then gives two slow beats. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_butterfly_key.png",
+  "track": false,
+  "crit": "an_butterfly2_1"
+ },
+ {
+  "id": "crit_butterfly_hover",
+  "who": "butterfly",
+  "move": "hover",
+  "words": "The butterfly hovers with quick, short, fluttering half-beats, bobbing up and down a little, then one long full beat. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_butterfly_key.png",
+  "track": false,
+  "crit": "an_butterfly2_1"
+ },
+ {
+  "id": "crit_dragonfly_bankl",
+  "who": "dragonfly",
+  "move": "bankl",
+  "words": "The dragonfly turns sharply to its left, the long body curving and the wings blurring, then straightens. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1"
+ },
+ {
+  "id": "crit_dragonfly_bankr",
+  "who": "dragonfly",
+  "move": "bankr",
+  "words": "The dragonfly turns sharply to its right, the long body curving and the wings blurring, then straightens. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1"
+ },
+ {
+  "id": "crit_dragonfly_dart",
+  "who": "dragonfly",
+  "move": "dart",
+  "words": "The dragonfly gives a sudden forward dart and stops dead, its wings flaring, then settles back. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1"
+ },
+ {
+  "id": "crit_dragonfly_tilt",
+  "who": "dragonfly",
+  "move": "tilt",
+  "words": "The dragonfly dips its head and tail up and down as it hovers, wings shimmering, then levels. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1"
+ },
+ {
+  "id": "crit_crow_bankl",
+  "who": "crow",
+  "move": "bankl",
+  "words": "The crow banks to its left: one wing dips, the tail twists, two strong beats through the turn, then it levels out. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_crow_key.png",
+  "track": false,
+  "crit": "an_crow_1"
+ },
+ {
+  "id": "crit_crow_bankr",
+  "who": "crow",
+  "move": "bankr",
+  "words": "The crow banks to its right: one wing dips, the tail twists, two strong beats through the turn, then it levels out. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_crow_key.png",
+  "track": false,
+  "crit": "an_crow_1"
+ },
+ {
+  "id": "crit_crow_glide",
+  "who": "crow",
+  "move": "glide",
+  "words": "The crow stops flapping and glides with its wings spread wide, the wingtip feathers fanning, then flaps again. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_crow_key.png",
+  "track": false,
+  "crit": "an_crow_1"
+ },
+ {
+  "id": "crit_crow_climb",
+  "who": "crow",
+  "move": "climb",
+  "words": "The crow climbs with three quick, hard beats, the head tipped up, then eases back to level flight. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_crow_key.png",
+  "track": false,
+  "crit": "an_crow_1"
+ },
+ {
+  "id": "crit_gull_bankl",
+  "who": "gull",
+  "move": "bankl",
+  "words": "The gull banks to its left in a long, lazy curve, one wing low, then levels out. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull_key.png",
+  "track": false,
+  "crit": "an_gull_1"
+ },
+ {
+  "id": "crit_gull_bankr",
+  "who": "gull",
+  "move": "bankr",
+  "words": "The gull banks to its right in a long, lazy curve, one wing low, then levels out. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull_key.png",
+  "track": false,
+  "crit": "an_gull_1"
+ },
+ {
+  "id": "crit_gull_soar",
+  "who": "gull",
+  "move": "soar",
+  "words": "The gull soars on still, bent wings, rocking a little in the wind, with no wingbeat until the very end. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull_key.png",
+  "track": false,
+  "crit": "an_gull_1"
+ },
+ {
+  "id": "crit_gull_flap",
+  "who": "gull",
+  "move": "flap",
+  "words": "The gull gives a burst of four quick, deep wingbeats, then glides back to the start pose. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull_key.png",
+  "track": false,
+  "crit": "an_gull_1"
+ },
+ {
+  "id": "crit_bats_swirl",
+  "who": "bats",
+  "move": "swirl",
+  "words": "The bats swirl round each other once in a loose circle, then come back to their places. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "crit_bats_key.png",
+  "track": false,
+  "crit": "vd_bat_swarm"
+ },
+ {
+  "id": "crit_bats_scatter",
+  "who": "bats",
+  "move": "scatter",
+  "words": "The bats scatter outward a little, wings beating fast, then gather back into the same group. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "crit_bats_key.png",
+  "track": false,
+  "crit": "vd_bat_swarm"
+ },
+ {
+  "id": "crit_bats_dive",
+  "who": "bats",
+  "move": "dive",
+  "words": "The swarm dips down together and rises again, wings beating in a ripple from one bat to the next. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "crit_bats_key.png",
+  "track": false,
+  "crit": "vd_bat_swarm"
+ },
+ {
+  "id": "crit_bats_drift",
+  "who": "bats",
+  "move": "drift",
+  "words": "The bats drift and flutter lazily, a few gliding on spread wings, then beat again. It starts in this exact pose and ends back in exactly this same pose, place and size, so this clip and the others can follow each other seamlessly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "crit_bats_key.png",
+  "track": false,
+  "crit": "vd_bat_swarm"
  }
 ]

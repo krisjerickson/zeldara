@@ -19,7 +19,8 @@ NS = {'__file__': os.path.join(os.path.dirname(__file__), 'anim_cut.py')}; _argv
 exec(open(NS['__file__'], encoding='utf-8').read().split('\ndone = {}')[0], NS); sys.argv = _argv      # anim_cut's key() and place(), without its run
 key, place = NS['key'], NS['place']
 FPS, COLS = 12, 12
-REVERSE = {'hero_m': ('bed_out', 'bed_in')}      # hero: (move to make, from which move played backwards)
+BED = 'if_bed'      # Dec 22: the home's own bed (anim_bed.py's start pictures)
+REVERSE = {}      # Dec 22: the canopy clips are retired; new clips for both heroes (hero: (move, from which move reversed) if one fails again)
 
 def frames(clip):
     cap = cv2.VideoCapture(clip); fps0 = cap.get(cv2.CAP_PROP_FPS) or 24; F = []
@@ -54,6 +55,7 @@ def write(hero, move, S, fps, loop):
 
 J = {}
 for hero in ('hero_m', 'hero_f'):
+    if '--only' in sys.argv and hero != sys.argv[sys.argv.index('--only') + 1]: continue
     J[hero] = {}; cut_s = {}
     for move in ('bed_in', 'sleep', 'bed_out'):
         if REVERSE.get(hero, (None,))[0] == move: continue
@@ -65,4 +67,5 @@ for hero in ('hero_m', 'hero_f'):
     if hero in REVERSE:
         mk, src = REVERSE[hero]
         if src in cut_s: S, fps = cut_s[src]; J[hero][mk] = write(hero, mk, S[::-1], fps, False); J[hero][mk]['reversed'] = src
+J['bed'] = BED      # the painted bed the clips were made with (27zzzzZA plays them only over that bed)
 json.dump(J, open(os.path.join(OUT, 'bed.json'), 'w'), indent=1); print('bed.json:', {h: sorted(v) for h, v in J.items()})

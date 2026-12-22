@@ -1975,23 +1975,23 @@ class WorldScene extends Phaser.Scene{
         var vy2=Math.sin(ang)*spDef.proj.spd;
         var vis2=(typeof ZShot!=='undefined'&&ZShot.make(self,ZShot.spellKind(spDef,id),px,py,ang,15))||self.add.circle(px,py,spDef.proj.r,spDef.proj.col).setDepth(15);
         var delay2=(spDef.proj.burstDelay||0)*pi;
-        (function(v,vx3,vy3,d){
+        (function(v,vx3,vy3,d,_w2){
           if(d>0){
             self.time.delayedCall(d*1000,function(){
               v.setPosition(px,py);
               v.setActive(true);
-              self._playerProj.push({vis:v,x:px,y:py,vx:vx3,vy:vy3,dmg:atkPow,life:2.5,hit:false,
+              self._playerProj.push({vis:v,x:px,y:py,vx:vx3,vy:vy3,dmg:atkPow*_w2,life:2.5,hit:false,
                 type:'spell',spellId:id,effect:spDef.effect,effectDur:spDef.effectDur,
                 pierce:spDef.proj.pierce||false,chainN:spDef.chainN||0,splashR:spDef.splashR||0,
                 col:spDef.proj.col,seek:_seek});
             });
           } else {
-            self._playerProj.push({vis:v,x:px,y:py,vx:vx3,vy:vy3,dmg:atkPow,life:2.5,hit:false,
+            self._playerProj.push({vis:v,x:px,y:py,vx:vx3,vy:vy3,dmg:atkPow*_w2,life:2.5,hit:false,
               type:'spell',spellId:id,effect:spDef.effect,effectDur:spDef.effectDur,
               pierce:spDef.proj.pierce||false,chainN:spDef.chainN||0,splashR:spDef.splashR||0,
               col:spDef.proj.col,seek:_seek});
           }
-        })(vis2,vx2,vy2,delay2);
+        })(vis2,vx2,vy2,delay2,typeof ZSP1222!=='undefined'?ZSP1222.w(id,pi,count,!!spDef.proj.burstDelay):1);      /* Dec 22: the bolts of a multi-bolt spell share its power, the first the most (27zzzzZE) */
       }
     } else if(id==='flame_nova'){
       // Instant AoE burst around player

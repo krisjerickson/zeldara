@@ -27,7 +27,8 @@ var INTERIOR_THEMES={
     blurb:'Gray stone and blue banners: racks of swords and spears, armor stands, a wall of shields and a training dummy. Sergeant Brask stands at the counter.'},
   clothing:  {name:'The Tailor',         npc:'npc_clothing',  wall:'stripes',floor:'planks',wallA:'#e8c8d0',wallB:'#d0a8b8',trim:'#8a5a7a',floorA:'#c8a078',floorB:'#9a7654',light:'#fff0e0',rug:'#8a4a7a',rug2:'#f0d8a0',
     blurb:'Striped wallpaper, bolts of cloth on the shelves, mannequins in new outfits, a tall mirror and a sewing table with shears. Pell measures at the table.'},
-  jeweler:   {name:'The Jeweler',        npc:'npc_jeweler',   wall:'velvet',floor:'marble',wallA:'#4a2a5a',wallB:'#2e1a3a',trim:'#e0b840',floorA:'#e8e0d8',floorB:'#b8b0c0',light:'#e8d8ff',rug:'#6a2a4a',rug2:'#e0b840',
+  jeweler:   {name:'The Jeweler',        npc:'npc_jeweler',   wall:'velvet',floor:'herring',wallA:'#4a2a5a',wallB:'#2e1a3a',trim:'#e0b840',floorA:'#b07a44',floorB:'#7e5230',      /* Dec 22 (deep test run 1, finding 13; Kris: all look good): a warm herringbone parquet instead of the glaring white marble */
+             light:'#e8d8ff',rug:'#6a2a4a',rug2:'#e0b840',
     blurb:'Deep velvet walls and gold trim, glass cases of rings and gems, a heavy safe and a workbench with a lens. Iva polishes a gem.'},
   apothecary:{name:'The Sorcerer\'s Apothecary', npc:'npc_apothecary', wall:'stone', floor:'flag', wallA:'#4a3a5a',wallB:'#302540',trim:'#8a6ab0',floorA:'#5a5064',floorB:'#3e3648',light:'#b080ff',rug:'#3a2a5a',rug2:'#c0a0ff',
     blurb:'Violet stone, shelves of glowing potions, dried herbs hanging from the beams, a bubbling cauldron, a crystal ball and a star chart. Morwen stirs the cauldron.'},
@@ -192,7 +193,7 @@ var INTERIOR_LAYOUTS={
     props:[['counter',4,3,6,1,{top:['scales','jar','jar','candle']}],['shelfunit',1,2,2,1,{goods:'goods'}],['shelfunit',11,2,2,1,{goods:'jars'}],['crates',1,6,2,1],['sacks',11,6,2,1,{label:'FLOUR'}],['barrel',12,4,1,1],['barrel',1,4,1,1,{col:'#6a4a2a'}],['basket',10,7,1,1],['plant',3,7,1,1]],
     lights:[[6,1.4,160,0.3,{}],[7,4,140,0.25,{pulse:0.12}]] },
   house:{ deco:[['window',3,1],['painting',6,2],['clock',9,1],['window',10.5,1]], rug:[5,5,5,3], npc:[2.5,4.2],
-    props:[['bed',1,3,3,2,{col:'#4a6aa8',pid:'tf_bed'}],['chest',4,4,1,1],['fireplace',7,2,2,1,{stone:'#a09488'}],['table',9,5,2,1,{top:['candle','plate']}],['chair',9,6,1,1],['chair',10,6,1,1],['bookshelf',11,2,2,1],['plant',12,7,1,1],['plant',1,7,1,1]],
+    props:[['bed',1,3,3,2,{col:'#4a6aa8'}],['chest',4,4,1,1],['fireplace',7,2,2,1,{stone:'#a09488'}],['table',9,5,2,1,{top:['candle','plate']}],['chair',9,6,1,1],['chair',10,6,1,1],['bookshelf',11,2,2,1],['plant',12,7,1,1],['plant',1,7,1,1]],
     lights:[[8,2.4,140,0.5,{flicker:0.3}],[10,5,90,0.3,{pulse:0.2}],[4,1.4,120,0.25,{}]], particles:'embers', rest:true },
   forge:{ deco:[['tools',1.3,3.4],['bellows',4,1.2],['swords',9,3],['shields',11.6,1.4]], rug:null, npc:[7,4],
     props:[['forgehearth',4,2,4,1],['anvil',7,5,1,1],['barrel',9,5,1,1,{water:true,col:'#5a4a3a'}],['rack',11,3,2,1,{items:'mixed'}],['coalpile',1,3,2,1],['crates',1,6,2,1],['rack',11,6,2,1,{items:'sword'}],['barrel',3,7,1,1]],

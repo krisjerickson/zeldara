@@ -19,7 +19,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 
 | ID | Element | Expect | Test | Past |
 |---|---|---|---|---|
-| A1 | Home page (/) and title | Next.js home "World Tree Veil" (black, runes, aurora, slow glows, shooting stars); /play = game, /lab = Lab. Painted title with the World Tree, waterfalls, aurora, rune glow, windmill turning clockwise, fish leap, creatures (fox, hare, owl, deer) in small realistic loops, geese in flocks of 8–12 in an uneven V | [V] title at 0 s, 20 s, 60 s; [S] flock size per pass; [T] time to first frame | R-12, R-13 |
+| A1 | Home page (/) and title | Next.js home "World Tree Veil" (black, runes, aurora, slow glows, shooting stars); /play = game, /lab = Lab. Painted title with the World Tree, waterfalls, aurora, rune glow, windmill turning clockwise, fish leap, creatures (fox, hare, owl, deer) in small realistic loops, geese in flocks of 8–12 in an uneven V that never overlap (a straggler catches up), and a line of three cranes; three bird crossings a minute (geese, cranes, geese) | [V] title at 0 s, 20 s, 60 s; [S] flock size per pass; [S] no two birds touch (every 0.1 s over 2 min); [T] time to first frame | R-12, R-13, R-74 |
 | A2 | New player / Returning player | Both buttons always shown; Returning player with no saves opens New player | [F] fresh browser and with saves | R-14 |
 | A3 | Save slots | Six slots per profile; Export/Import save codes (ZLD1:); autosaves at story beats | [F] save, reload, load each slot; export → import | R-15 (tips said three) |
 | A4 | Loading screens | Painted picture per place, a true tip (§A5), no spinning rune ring | [V] every loading screen kind (new game, site, floor, island, forge) | R-16 |
@@ -45,7 +45,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | B9 | Death | Trace-the-rune pop-up only; nothing else stacks on it; respawn rules | [F] die in world, site, boss | R-17 |
 | B10 | Level and XP | XP to level = `_xpNeed` (300 × level, 400 × from 15); each realm caps the level until its master builder is free | [B] XP per kill/site; [S] cap | R-44 |
 | B11 | Inventory, potions, food | I opens it; the world waits; pick up food (Tab) | [F] eat, drink, pick up island meat | R-25 |
-| B12 | Bed: sleep | At home, Tab at the canopy bed: bed in, sleep, bed out from the Gemini clips (12 fps, 27zzzzZA-bed178, assets/hero/bed); lights down while asleep; wakes healed; the game saves. Zoldor's bed out is his bed in reversed until a new clip | [V] the three moves over the painted bed, no double hero, no swap of bed | R-18 |
+| B12 | Bed: sleep | At home, Tab at the home's own bed (no canopy, no pillars): bed in, sleep, bed out from Gemini clips made with that bed and the hero at his in-game size (27zzzzZA plays them only over the bed they show; until then the round-44 sleep); lights down while asleep; wakes healed; the game saves | [V] the three moves over the painted bed, the hero the same person and size throughout, no double hero | R-18, R-76 |
 
 ## C — The open world
 
@@ -135,7 +135,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | G8 | Gems, rings | Jeweler; gem bonuses | [B] | — |
 | G9 | Gold and shops | Prices, sell, buy back | [B] | — |
 | G10 | Hit numbers | Float above hero/monsters; merge fast hits; Full/Minimal/Off | [V] | — |
-| G12 | Spells | Spells are strong but must be aimed: no spell homes onto foes unless it is a seeker by design; damage per mana in line across a realm's tomes; no realm-1 spell far above the others (Kris, Dec 22: "arcane burst is overpowered … many spells are overpowered … always hit") | [B] the spell table (dmg/cast, dmg/mana, dmg/s, homing) each run | R-66 |
+| G12 | Spells | Spells are strong but must be aimed: no spell homes onto foes unless it is a seeker by design; damage per mana in line across a realm's tomes; no realm-1 spell far above the others (Kris, Dec 22: "arcane burst is overpowered … many spells are overpowered … always hit"). Built Dec 22 (27zzzzZE): bolts fly straight (Arcane Burst a ¼ curve); multi-bolt spells share 1.5× (two bolts 1.25×), the first bolt the most; about 2 per mana single-target, 1.55 area, Starfall 4; bosses resist ¼ of Arcane Burst; fight mana 1.0/s | [B] the spell table (dmg/cast, dmg/mana, dmg/s, homing) each run | R-66 |
 | G11 | Time to clear | Each site within its planned time (Lab: site sizes) | [T] | — |
 
 ## H — Story and saga
@@ -231,7 +231,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-15 | tips said 3 save slots | A5 | 178b | test_tips |
 | R-16 | spinning rune circle on the loading screen | A4 | 178b | loading screens |
 | R-17 | stuck under layered pop-ups at death | B9, J4 | 106 | death with dialogue queued |
-| R-18 | Gemini bed/sleep/getting up | B12 | in the game Dec 22 (cu1222) | Zoldor's bed out: new clip if Kris asks |
+| R-18 | Gemini bed/sleep/getting up | B12 | canopy clips retired Dec 22 (R-76); new clips: Zoldor first | bed clips |
 | R-19 | waystone travel left you in place | C13 | 12 | travel |
 | R-20 | "there shouldn't be leaves falling in the underground crypt (nor in any building)" | C10 | 178c | crypt, building, site |
 | R-21 | leaves during the Gilded Adit's difficulty screen; needs a background | C10, E1 | 178c | picker |
@@ -285,7 +285,10 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-63 | "the world tree needs to have an even light" (r124) | D17 | 124 | the Green |
 | R-64 | "I noticed master oswin all the way at a tower … villagers stay in the village" (Dec 22) | D16 | play-test Dec 22 | Oswin waits at his guild when you are far |
 | R-65 | "when clicking left arrow button and trying to roll, it doesn't seem to work, and you need to release the arrow key" (Dec 22) | B5 | Dec 22 (not reproduced; two safety nets) | roll with each key held |
-| R-66 | "arcane burst is overpowered … many spells are overpowered … always hit monsters" (Dec 22) | G12 | open — proposal in the Lab | spell table |
+| R-66 | "arcane burst is overpowered … many spells are overpowered … always hit monsters" (Dec 22) | G12 | built Dec 22 (P1, P2 first bolt most, P3, P4, P6) | spell table |
+| R-74 | title geese overlapping, one far behind; come more often (Dec 22) | A1 | built Dec 22 (27zzzzZC) | no-touch check |
+| R-75 | flyers always in one orientation look weird: 5 moves each, chained at random (Dec 22) | C8 | 20 clips asked | — |
+| R-76 | bed: Zoldor shrinks in and out; Zola's changes size and form; no pillars or canopy (Dec 22) | B12 | canopy clips retired; new Zoldor start picture | bed clips |
 | R-67 | (found Dec 22) Esc on the harbor's voyage screen opened the pause panel on top of it | A10, F1 | Dec 22 | Esc on every door screen |
 | R-68 | (found Dec 22) a side tower's door said "free the captive craftsman. Reward: next region + 2 rings" | E1 | Dec 22 | side site, mage tower and castle lines |
 | R-69 | (found Dec 22) the voyage list repeated "— a castle isle: its skill" after each kind | F1 | Dec 22 | voyage rows |
