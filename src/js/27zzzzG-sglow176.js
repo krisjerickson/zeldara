@@ -44,11 +44,11 @@ var ZSG = { on: false, look: 'B', GOLD: '#ffd25a', PULSE: 2.4, NEAR: 5, live: []
     var cv = document.createElement('canvas'); cv.width = f.cutWidth; cv.height = f.cutHeight; cv.getContext('2d').drawImage(src, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); return cv; },
   light: function (scene, B) { var im = B.im, sp = B.sp, res = sp.res || 1, pc = ZSG.pic(im, sp); if (!pc) return; B.cv = pc; var M = ZSG.make(scene, im, pc, res), d = im.depth, x = im.x, y = im.y, h = pc.height / res, X = {};
     X.halo = scene.add.image(x, y + M.P / res, M.halo).setOrigin(0.5, 1).setScale(1 / res).setDepth(d - 0.02).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8);
-    X.wash = scene.add.image(x, y, M.wash).setOrigin(0.5, 1).setScale(1 / res).setDepth(d + 0.01).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.12);
+    X.wash = scene.add.image(x, y, M.wash).setOrigin(0.5, 1).setScale(1 / res).setDepth(d + 1e-7).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.12);
     if (ZSG.look === 'B') { X.mark = scene.add.image(x, y - h - 18, ZSG.mark(scene)).setOrigin(0.5, 1).setScale(0.62).setDepth(d + 0.03); X.motes = [];
-      for (var i = 0; i < 12; i++) X.motes.push({ im: scene.add.image(x, y, ZSG.dot(scene)).setDepth(d + 0.02).setBlendMode(Phaser.BlendModes.ADD).setScale(0.5 + (i % 3) * 0.2), ph: i / 12, dx: ((i * 37) % 100) / 100 - 0.5 }); }
-    if (ZSG.look === 'C') X.beam = scene.add.image(x, y - h * 0.62, ZSG.beam(scene)).setOrigin(0.5, 1).setDepth(d + 0.02).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(Math.max(70, pc.width / res * 0.5), 420).setAlpha(0.6);
-    B.fx = X; B.w = pc.width / res; B.h = h; },
+      for (var i = 0; i < 12; i++) X.motes.push({ im: scene.add.image(x, y, ZSG.dot(scene)).setDepth(d + 2e-7).setBlendMode(Phaser.BlendModes.ADD).setScale(0.5 + (i % 3) * 0.2), ph: i / 12, dx: ((i * 37) % 100) / 100 - 0.5 }); }
+    if (ZSG.look === 'C') X.beam = scene.add.image(x, y - h * 0.62, ZSG.beam(scene)).setOrigin(0.5, 1).setDepth(d + 2e-7).setBlendMode(Phaser.BlendModes.ADD).setDisplaySize(Math.max(70, pc.width / res * 0.5), 420).setAlpha(0.6);
+    B.fx = X; B.w = pc.width / res; B.h = h; },      /* round 178 (Kris: "still have times when you are turning different colors" — pale green-white at the potion tower): the wash and the motes sat 0.01 of depth in front of the building — 1000 px of the street — so a hero standing at its door was drawn under them; now they sit just on the building */
   dark: function (B) { var X = B.fx; if (!X) return; ['halo', 'wash', 'mark', 'beam'].forEach(function (k) { if (X[k]) X[k].destroy(); }); (X.motes || []).forEach(function (m) { m.im.destroy(); }); B.fx = null; if (B.note) { B.note.remove(); B.note = null; } },
   note: function (B) { if (B.note) return B.note; var host = document.getElementById('world-labels') || document.body, N = ZSG.NOTES[B.t] || [B.t, ''], el = document.createElement('div');
     el.className = 'zsg-note'; el.innerHTML = '<b>✦ ' + N[0] + '</b>' + (N[1] ? '<i>' + N[1] + '</i>' : ''); host.appendChild(el); B.note = el; return el; },

@@ -7,7 +7,7 @@
 //    in the background and kept; when you take the stairs it is used at once instead of being built again. A floor is kept for one use only
 //    (each visit builds a fresh one as before, so nothing you changed on it is carried over), and at most two are held.
 //    Switch: ZPRE178.on (?preload=0 for the old way). ZPRE178.hits / .miss count what happened.
-var ZPRE178 = { on: (function () { try { return !/[?&]preload=0/.test(location.search); } catch (e) { return true; } })(), C: {}, order: [], MAX: 2, hits: 0, miss: 0, made: 0, DELAY: 2500,
+var ZPRE178 = { on: (function () { try { return /[?&]preload=1/.test(location.search); } catch (e) { return false; } })(),      /* round 178 (Kris, in the Gilded Adit: "i stalled and it paused once i found the keeper"): the background build is one long step on the main thread (about a second on a slower machine) and it came a few seconds into each floor — off until it can be split into small steps; ?preload=1 to try it */ C: {}, order: [], MAX: 2, hits: 0, miss: 0, made: 0, DELAY: 2500,
   key: function (s) { if (!s) return null; try { var d = s.design, st = s.style, pl = s.plan;
       return [s.kind, s.seed, d && (d.id || d.name), st && (st.id || st.name || st), pl && (pl.id || pl.name || (typeof pl === 'string' ? pl : JSON.stringify(pl).length)), s.last ? 1 : 0, s.mirror ? 1 : 0, s.shuffle ? 1 : 0, s.hard || 0, s.zsp ? JSON.stringify(s.zsp) : ''].join('|'); } catch (e) { return null; } },
   put: function (k, m) { ZPRE178.C[k] = m; ZPRE178.order.push(k); while (ZPRE178.order.length > ZPRE178.MAX) { var o = ZPRE178.order.shift(); delete ZPRE178.C[o]; } },

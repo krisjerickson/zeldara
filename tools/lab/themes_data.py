@@ -1422,3 +1422,44 @@ _add('tAnim', {'k': 'bed178', 'h': 'Going to bed, sleeping, getting up — asked
            ['B2 · sleep', 'Asleep, breathing (a loop) — from the last frame of bed_in', 'after B1'], ['B2 · bed_out', 'Wakes, sits up, stretches, climbs out and stands ready — from the same frame', 'after B1']],
   'head': ['Clip', 'What', 'State'], 'p': 'Six clips in all (about $1.70, an estimate — not financial advice). Run B1, then the chain step, then B2.',
   'code': 'cd C:\\Claude\\games\\Zeldara-v4\n.\\tools\\anim\\anim_run.ps1 -Wave B\npython tools\\anim\\anim_bed.py --chain\n.\\tools\\anim\\anim_run.ps1 -Wave B'}, 0)
+
+
+# Round 178c (Dec 21, night): Kris's play-test notes — the harbor, the Hall of Deeds, the Relic Hall, the fjord and the Gilded Adit.
+S178C = '2026-12-22T07:00:00Z'
+UPDATED = 'Dec 21 · round 178c (harbor screen, Hall of Deeds, Relic Hall, the fjord and the adit)'
+_add('tFix', {'k': 'play178c', 'h': 'Your play-test notes of Dec 21, night — built', 'st': 'you', 'since': S178C, 'up': 'Dec 21',
+  'imgs': [['s178c_lines', 'The grass and shore at the harbor with the stair-step light lines gone (?lines=1 shows them again)'], ['s178c_harbor', 'Tab at the harbor: where the longboat goes, with a short description of each'],
+           ['s178c_deeds', 'The Hall of Deeds: the altar lower, the trophies standing in its four gold rings'], ['s178c_behind', 'Behind a pillar now: it hides you, and your light-blue outline shows where you are'],
+           ['s178c_relic_out', 'The Relic Hall beside your home, from the first day, with a door'], ['s178c_relic_in', 'Inside: the trophy wall, the three tables for your relics, the hall chest'],
+           ['s178c_fjord', 'Greyhollow Fjord: the pictures at 0.6 of their old size, and the mountain wall (cliff you cannot cross, grey on the map) round the mine\'s mouth'],
+           ['s178c_pick', 'The Gilded Adit\'s door: "How hard?" over the mine\'s picture (its own backdrop asked: ss_back_adit)']],
+  'head': ['Your note', 'What was wrong', 'Now'],
+  'rows': [['Turning colours (pale green-white)', 'Glows that copy a building\'s picture — the story glow\'s wash, the crypt door\'s pulse — sat in front of the street: the wash 1000 px of depth in front of its building, the crypt\'s pulse left behind when the crypt was re-sorted. Standing at the door, you were drawn under them', 'Each sits just on its own picture now, so you are always in front of it'],
+           ['White stair-step lines in grass and sea', 'Four painted light bands (the wet band, the terrace edge, the overhang lip, the shore band) drawn along the edges between two kinds of ground', 'Not drawn (?lines=1 for the old look)'],
+           ['Disappearing behind the harbor', 'The harbor hut was not solid where it is drawn', 'Its painted shape is solid: you stop in front of it'],
+           ['Tab at the harbor', 'It sailed at once', 'A screen of every voyage from this realm\'s harbors: its picture, kind, the crossing, been-there, what you will find; 16 backdrops asked (r178h)'],
+           ['Meat on the island', 'The isle had no Tab for it', '[Tab] Pick up Roast Meat'],
+           ['Butterflies choppy', 'Three or four frames each', 'Gemini clips asked for the butterfly, dragonfly, crow, gull and bats (title_gemini, about $1.40 — not financial advice); they join the game when they are in'],
+           ['Hall of Deeds: altar, pillars, door', 'One painting: the hero was drawn over its pillars and its front wall, the pillars were solid from cap to foot, the altar sat against the tapestry', 'Pillars and the front wall cut out and stood up again: walk behind them (outline shows you); only their feet are solid; you walk to the door, not onto the wall; the altar 105 px lower with the trophies in its rings'],
+           ['Dialogue boxes start bottom right', 'The death screen\'s "zdIn" animation had the same name as the dialogue box\'s and replaced it', 'Renamed: the box rises in place'],
+           ['The Relic Hall missing', 'Only a picture, from the village\'s second stage, with no door', 'A building beside your home from day one: the old second room inside (trophy wall, three tables, chest); out the bottom to the village'],
+           ['Leaves in the crypt and indoors', 'The realm\'s theme layer (CSS ovals over the whole page) was hidden in only three places', 'Shown only out in the world or on an isle — never indoors, underground, in a site, or behind a door\'s choice — and the leaves are the painted leaves'],
+           ['Level Up (sandbox)', 'Gave level × 100 XP; a level has needed 300 × level since round 121', 'Gives what the level needs'],
+           ['The fjord', 'Pictures too large; no mountains', '0.6 of the size; a mountain wall at the fjord\'s head and shoulders'],
+           ['The ore lift\'s balance game', 'Weird', 'Gone: Tab at the lift and you ride up'],
+           ['Stuck at the adit\'s door; no picture', 'The picker sat on black', 'The mine\'s picture behind it; I could not make it stick in the test browser (Enter went in after 5 s, the floor building) — tell me if it still does'],
+           ['Stall at the Keeper', 'Not reproduced; the likeliest cause is round 178\'s next-floor build in the background — one long step a few seconds into each floor', 'Off (?preload=1 to try it)'],
+           ['Rails on walls, carts and stones you walk through', 'The adit\'s pieces went on any floor tile under a wall, at 0.6 of a big picture, and nothing was solid', 'Rails lie flat on open floor (under you); carts, rubble, timbering and the vein stand against rooms\' back walls (never a corridor or doorway), sized, solid at their foot, and hide you with your outline']],
+  'ask': 'Play them through: anything still off?', 'ph': 'e.g. the hall feels right; the fjord mountains should go further south'}, 0)
+_add('tFix', {'k': 'sandbox178', 'h': 'The sandbox: the fjords, and what could go (Dec 21)', 'st': 'you', 'since': S178C, 'up': 'Dec 21',
+  'p': 'Built: a "⛏ Fjords & mines" button after the Spirit Saga button opens a row — Mira, the fjord, the adit, Ulla, the Smeltery, the tray. Suggestions to make the sandbox less cluttered (nothing removed until you say):',
+  'head': ['Button(s)', 'Why', 'Suggest'],
+  'rows': [['→ Grasslands / Wetlands / Highlands / Ashlands', 'Old region names', 'Rename to Gildenmark / Fernheim / Cragland / Cinderheim'],
+           ['Give Horse', 'All Mounts does it', 'Remove'], ['Terrain edges toggle', 'Edges were settled in round 170', 'Remove'],
+           ['Object / Building size trials', 'Sizes are set', 'Remove'], ['Death-screen buttons', 'Kept for a test long done', 'Move under Test tools'],
+           ['Element test, Spawn All Monsters, Run Full Bot', 'Developer tools', 'Move under Test tools'],
+           ['Sky Port row', 'Sky ports were cut in round 173', 'Remove'],
+           ['Unlock Volcano Quest + 4 Keys, → Big Volcano, → Next Mini-Volcano', 'Old names', 'Rename to the forges and the gate of Muspelheim'],
+           ['Complete All Quests', 'Breaks the story order', 'Move under Test tools'],
+           ['Everything else', 'One long list', 'Group: Travel · Give · Story jumps · Test tools · Display']],
+  'ask': 'Which of these should I do?', 'ph': 'e.g. all; keep Give Horse'}, 0)

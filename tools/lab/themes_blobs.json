@@ -319,5 +319,13 @@
  "t178_flocks": "c0e964573468a48820a0d52e303f75ef",
  "s178_smelt": "95989efe1249d01137122eaccaa286c7",
  "s178_boss": "84bd8c1cfefe5d5d21b7762bce3eda1c",
- "s178_stairs": "2871edd5e60d47b4423d56366d1379a7"
+ "s178_stairs": "2871edd5e60d47b4423d56366d1379a7",
+ "s178c_deeds": "6eadd58b03f19536cc90049452ec6389",
+ "s178c_behind": "1ff551ac045568f4c5c40090d2905e5b",
+ "s178c_relic_out": "83f2a62210c63bdec1fa1b90d325a76d",
+ "s178c_relic_in": "eefa55319edf05e64985d3f4a979cdad",
+ "s178c_fjord": "3588c79fc808500749f40e55330b1f7c",
+ "s178c_pick": "053e9e55e6bb5929274dd4be46601431",
+ "s178c_harbor": "47318dc48d9c0193d336cc222c3889ae",
+ "s178c_lines": "a9dc343e54f0ec5950afe11217f78398"
 }

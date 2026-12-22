@@ -241,7 +241,7 @@ function villagePlan(stage,ok,water){
   } else { // before the wall: dry-stone walls round the sheep pen (runestone)
     P('fence',22,8,7,1,{kind:'stone'},true); for(var sh=0;sh<3;sh++)P('sheep',23+sh*2,10,1,1,{},true); }      /* round 86c (Kris: "you can currently walk through some things that you shouldn't … sheep"): the sheep and their dry-stone wall stop you */
   if(st>=3&&LM165.clock)P('ship163',LM165.clock[0],LM165.clock[1],3,3,{id:'vb_clocktower',lm:'clock',light:1},true);
-  if(st>=2&&LM165.relic)P('ship163',LM165.relic[0],LM165.relic[1],4,3,{id:'vb_relic_hall',lm:'relic',light:1},true);
+  if(st>=1&&LM165.relic)P('ship163',LM165.relic[0],LM165.relic[1],4,3,{id:'vb_relic_hall',lm:'relic',light:1},true);
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };

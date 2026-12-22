@@ -88,9 +88,9 @@ var ZDeath={
     '#zdeath-fx .crack{position:absolute;inset:0;background:linear-gradient(115deg,transparent 49.6%,rgba(255,220,200,.75) 49.8%,transparent 50.2%),linear-gradient(62deg,transparent 39.7%,rgba(255,220,200,.55) 39.9%,transparent 40.2%),linear-gradient(170deg,transparent 60.6%,rgba(255,220,200,.5) 60.8%,transparent 61.1%);animation:zdCrack .5s steps(3) both}'+
     '@keyframes zdRise{from{transform:translate(0,0);opacity:0}15%{opacity:.9}to{transform:translate(var(--dx),-110vh);opacity:0}}@keyframes zdFall{from{transform:translate(0,0);opacity:0}15%{opacity:.8}to{transform:translate(var(--dx),110vh);opacity:0}}@keyframes zdCrack{from{opacity:0;transform:scale(1.4)}to{opacity:1;transform:scale(1)}}'+
     '#modal-death{position:fixed;inset:0;z-index:950;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.35);font-family:var(--zf-label,"Segoe UI",sans-serif)}'+
-    '#modal-death .zd{position:relative;width:min(560px,92vw);max-height:90vh;overflow:auto;padding:26px 30px 22px;border-radius:14px;color:#e8f0e8;text-align:center;animation:zdIn .7s cubic-bezier(.2,.9,.3,1.1) both;'+
+    '#modal-death .zd{position:relative;width:min(560px,92vw);max-height:90vh;overflow:auto;padding:26px 30px 22px;border-radius:14px;color:#e8f0e8;text-align:center;animation:zdDeathIn .7s cubic-bezier(.2,.9,.3,1.1) both;'+
       'background:linear-gradient(180deg,#0e1f1a,#07120f);border:2px solid #0a0c0a;box-shadow:0 0 0 1px var(--zc),inset 2px 2px 0 rgba(63,230,242,.28),inset -2px -2px 0 rgba(192,75,224,.25),0 18px 60px rgba(0,0,0,.75),0 0 80px -20px var(--zc)}'+
-    '@keyframes zdIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}'+
+    '@keyframes zdDeathIn{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}'+
     '#modal-death .zd-ico{font-size:40px;line-height:1;margin-bottom:6px;filter:drop-shadow(0 0 12px var(--zc))}'+
     '#modal-death h2{font-family:var(--zf-title,Georgia,serif);font-size:27px;letter-spacing:.06em;margin:0 0 4px;color:var(--zc);text-shadow:0 0 18px var(--zc),0 2px 0 #000}'+
     '#modal-death .zd-sub{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:16px}'+

@@ -105,7 +105,7 @@ function sbGoMiniVolcano(){
   }
 }
 function sbGold(){var ws=_sbWs();if(ws){ws.playerState.gold+=1000;ws._emitUI();showNotif('+1000 Gold','#ffd700');}}
-function sbLevel(){var ws=_sbWs();if(ws){ws.playerState.xp=ws.playerState.level*100;ws._checkLevelUp(ws.playerState);ws._emitUI();}}
+function sbLevel(){var ws=_sbWs();if(ws){var ps=ws.playerState;ps.xp=Math.max(ps.xp||0,typeof _xpNeed==='function'?_xpNeed(ps.level||1):(ps.level||1)*400);ws._checkLevelUp(ps);ws._emitUI();try{showNotif('⚙ Level '+ps.level,'#9fd8ff');}catch(e){}}}      /* round 178 (Kris: "level up in the sandbox doesn't seem to work"): it gave level × 100 XP, but a level has needed 300 × level since round 121 */
 function sbHeal(){var ws=_sbWs();if(ws){ws.playerState.hp=ws.playerState.maxHp;ws._emitUI();showNotif('HP Restored!','#44ffaa');}}
 function sbUnlockAll(){
   var ws=_sbWs();if(!ws)return;

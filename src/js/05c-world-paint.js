@@ -224,7 +224,7 @@ function _wpField(D,stage,r0,r1){
                 var lb=false; if(!eH&&KT.land[ki]!==2&&d<4.2){ for(var qb=1;qb<=Math.round(5*S/16);qb++){ var yb2=py2+qb; if(yb2>=SW)break; if(KT.liquid[kb[yb2*SW+px2]]){ lb=true; break; } } }
                 if(eH){ if(d<5){ m=1-d/5; f*=0.72+0.28*(1-m); r+=(255-r)*0.22*m; g+=(120-g)*0.1*m; } }
                 else if(lb){ m=d/4.2; r=74+(52-74)*(1-m); g=58+(40-58)*(1-m); b=38+(26-38)*(1-m); if(d>3.2){ r*=1.25; g*=1.25; b*=1.2; } f=1; }      // the bank: a dark lip of earth on the far shore
-                else if(d<6){ m=1-d/6; f*=1-0.2*m; if(KT.land[ki]===2){ r*=1-0.06*m; g*=1-0.04*m; if(d>4.8&&d<5.8){ r*=1.08; g*=1.08; b*=1.1; } } } }
+                else if(d<6){ m=1-d/6; f*=1-0.2*m; if(KT.land[ki]===2){ r*=1-0.06*m; g*=1-0.04*m; if(d>4.8&&d<5.8&&!ZWP178.NOLINES){ r*=1.08; g*=1.08; b*=1.1; } } } }
               else if(!kW&&!eW){ if(d<1.4)f*=0.86; m=0.3-(d-1)/9; if(m>0&&(N.v(fx2*3.1,fy2*3.1)*0.7+HSH(wsx,wsy,3)*0.3)<m){ colK(e9,fx2,fy2,cc); r=cc[0]; g=cc[1]; b=cc[2]; } }
               else if(!kW&&eW&&d<1.4)f*=0.8;
               if(kW&&!eW&&d<2.2)f*=1.16; } }
@@ -233,10 +233,10 @@ function _wpField(D,stage,r0,r1){
               if(kL&&!eL){ if((BL&2)){ if(d<1.4)m=kH?0.9:0.8; else { m=Math.max(0,1-(d-1.4)/6)*0.75; m=BY<m?0.55:0; } } else if((BL&4))m=d<1.2?0.8:Math.pow(Math.max(0,1-d/12),2)*0.75; else m=d<1.4?0.75:((N.v(fx2*4,fy2*4)*0.6+HSH(wsx,wsy,5)*0.4)<0.6-d/14?0.5:0); r+=(sr-r)*m; g+=(sg-g)*m; b+=(sb-b)*m; }
               else if(!kL&&eL){ m=Math.max(0,1-d/7); if((BL&2))m=BY<m*0.9?1:0; else if((BL&8))m=(N.v(fx2*4,fy2*4)*0.6+HSH(wsx,wsy,7)*0.4)<m?1:0; if(eH){ f*=1-0.4*m; r+=(255-r)*0.22*m; } else f*=1-0.24*m; }
               else { colK(e9,fx2,fy2,cc); if((BL&2)){ m=0.5-d/12; m=BY<m?1:0; } else if((BL&4))m=Math.max(0,0.5-d/14); else { m=0.55-d/10; m=(N.v(fx2*3.6,fy2*3.6)*0.65+HSH(wsx,wsy,8)*0.35)<m?1:0; } if(m>0){ r+=(cc[0]-r)*m; g+=(cc[1]-g)*m; b+=(cc[2]-b)*m; } } }
-            if(BL&16&&!kL&&eL&&!eH&&!kW){ m=Math.pow(Math.max(0,1-d/14),1.2); f*=1-0.38*m; if(KT.land[ki]===2)r*=1-0.08*m; if(d>1.3&&d<2.3)f*=1.12; }
+            if(BL&16&&!kL&&eL&&!eH&&!kW){ m=Math.pow(Math.max(0,1-d/14),1.2); f*=1-0.38*m; if(KT.land[ki]===2)r*=1-0.08*m; if(d>1.3&&d<2.3&&!ZWP178.NOLINES)f*=1.12; }
             if(BL&32){ if(!kL&&eL&&!eH&&d>=3.2&&d<4.2)f*=0.8; else if(kL&&!eL&&!kH&&d>=4.6&&d<5.6){ m=0.4; r+=(sr-r)*m; g+=(sg-g)*m; b+=(sb-b)*m; } else if(!kL&&!eL&&!kW&&!eW&&d>=2.6&&d<3.4)f*=0.86; }
-            if(BL&64&&kL&&!eL&&!kH){ var bi=Math.floor(d/3); if(bi<5){ m=0.62*(1-bi/5); var tq0=cl===2?70:sr, tq1=cl===2?190:sg, tq2=cl===2?190:sb; r+=(tq0-r)*m; g+=(tq1-g)*m; b+=(tq2-b)*m; if(bi>0&&d-bi*3<0.9)f*=1.12; } }
-            if(BL&128&&!kL&&!kW&&!eW){ var hiK=KT.land[ki]===1, hiE=KT.land[e9]===1; if(hiK&&!hiE){ if(d<1.6)f*=1.22; else if(d<2.6)f*=1.08; } else if(!hiK&&hiE&&!eL&&d<4)f*=0.62+0.095*d; }
+            if(BL&64&&kL&&!eL&&!kH){ var bi=Math.floor(d/3); if(bi<5){ m=0.62*(1-bi/5); var tq0=cl===2?70:sr, tq1=cl===2?190:sg, tq2=cl===2?190:sb; r+=(tq0-r)*m; g+=(tq1-g)*m; b+=(tq2-b)*m; if(bi>0&&d-bi*3<0.9&&!ZWP178.NOLINES)f*=1.12; } }
+            if(BL&128&&!kL&&!kW&&!eW){ var hiK=KT.land[ki]===1, hiE=KT.land[e9]===1; if(hiK&&!hiE){ if(ZWP178.NOLINES){} else if(d<1.6)f*=1.22; else if(d<2.6)f*=1.08; } else if(!hiK&&hiE&&!eL&&d<4)f*=0.62+0.095*d; }
             if(BL&256&&!kL&&!kW){ m=Math.max(0,1-d/11); if(eL&&!eH){ g*=1+0.16*m; r*=1-0.12*m; b*=1-0.04*m; } else if(eH){ f*=1-0.32*m; r*=1+0.14*m; } else if(KT.land[e9]===3&&HSH(wsx,wsy,9)<m*0.9){ r+=(222-r)*0.55; g+=(234-g)*0.55; b+=(244-b)*0.55; } }
             if(BL&512&&!kL&&KT.land[ki]===6&&eH&&d<9){ var cq=Math.abs(N.v(fx2*3.2,fy2*3.2)-0.5), w2=0.024*(1-d/9)+0.006; if(cq<w2){ m=1-d/9; r+=(255-r)*m; g+=(130-g)*m; b+=(40-b)*m*0.5; f=1; } } } } } }
     else {
@@ -252,6 +252,11 @@ function _wpField(D,stage,r0,r1){
 }
 // One Web Worker paints fields off the main thread; if workers aren't allowed
 // here, the same function runs in small slices on the main thread instead.
+// Round 178 (Kris: "the weird white lines in different places … in the grass and in the ocean. need to be removed"): the round-40 blends drew
+// thin light lines — the grass lip's bright rim where one kind of grass meets another (stair-stepped along the tiles), the damp bank's light
+// band round lakes, the shore's light band, and a light edge on each turquoise step of the sea. Their shading stays; the light lines go.
+// ?lines=1 brings them back (for a side by side).
+var ZWP178={ NOLINES:(function(){ try{ return !/[?&]lines=1/.test(location.search); }catch(e){ return true; } })() };
 var _WPW={w:null,tried:false,seq:0,cb:{},kt:null,pool:[],owner:{}};
 // Round 40: a small pool of workers (up to three, one core left free) — the new terrain edges paint a finer field, so chunks are painted side by side.
 // _wpWorker() hands out the least busy one; _WPW.w stays the first (tests read it to see that workers run).
@@ -260,7 +265,7 @@ function _wpWorker(){
   if(_WPW.tried){ var L=_WPW.pool; if(!L.length)return null; var best=L[0]; for(var q=1;q<L.length;q++)if(L[q]._busy<best._busy)best=L[q]; return best; }
   _WPW.tried=true;
   try{
-    var src='var vnoise='+vnoise.toString()+';\nvar _wpField='+_wpField.toString()+';\nvar KT=null;\n'+
+    var src='var ZWP178='+JSON.stringify(ZWP178)+';\nvar vnoise='+vnoise.toString()+';\nvar _wpField='+_wpField.toString()+';\nvar KT=null;\n'+
       'onmessage=function(e){ var D=e.data; if(D.kt){ KT=D.kt; return; } D.KT=KT; var t0=performance.now(); _wpField(D,0,0,D.SW); if(D.E)_wpField(D,2,0,D.SW); var t1=performance.now(); _wpField(D,1,0,D.SW); postMessage({id:D.id,kb:D.kb,px:D.px,dist:D.dist,ek:D.ek,ms:[t1-t0,performance.now()-t1]},[D.kb.buffer,D.px.buffer,D.dist.buffer,D.ek.buffer]); };';
     var url=URL.createObjectURL(new Blob([src],{type:'text/javascript'})), n=1;
     try{ n=Math.max(1,Math.min(3,((typeof navigator!=='undefined'&&navigator.hardwareConcurrency)||2)-1)); }catch(e){}

@@ -1,0 +1,18 @@
+# Round 178 — the harbor screen's 16 voyage backdrops, and the Gilded Adit's door backdrop. Run: .\tools\sprites\paint.ps1 -List r178h
+sc_hb178_1a
+sc_hb178_1b
+sc_hb178_1c
+sc_hb178_1d
+sc_hb178_2a
+sc_hb178_2b
+sc_hb178_2c
+sc_hb178_2d
+sc_hb178_3a
+sc_hb178_3b
+sc_hb178_3c
+sc_hb178_3d
+sc_hb178_4a
+sc_hb178_4b
+sc_hb178_4c
+sc_hb178_4d
+sc_ss178_adit

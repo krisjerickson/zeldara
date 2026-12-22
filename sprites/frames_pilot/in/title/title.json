@@ -471,7 +471,7 @@
   "id": "title_goose_flap",
   "who": "goose",
   "move": "flap",
-  "words": "The greylag goose flies in place: one strong, steady wingbeat repeating smoothly \u2014 wings up high, sweeping down below the body, and up again \u2014 its neck stretched forward. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The greylag goose flies in place: one strong, steady wingbeat repeating smoothly — wings up high, sweeping down below the body, and up again — its neck stretched forward. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "blue",
   "keypic": "title_goose_key.png",
   "track": false
@@ -480,7 +480,7 @@
   "id": "title_crane_flap",
   "who": "crane",
   "move": "flap",
-  "words": "The common crane flies in place: one slow, deep wingbeat repeating smoothly \u2014 wings up, sweeping down, and up again \u2014 neck stretched forward, legs trailing straight behind. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The common crane flies in place: one slow, deep wingbeat repeating smoothly — wings up, sweeping down, and up again — neck stretched forward, legs trailing straight behind. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
   "keypic": "title_crane_key.png",
   "track": false
@@ -489,7 +489,7 @@
   "id": "title_bird_flap",
   "who": "bird",
   "move": "flap",
-  "words": "The dark bird flies in place: one full, strong wingbeat repeating smoothly \u2014 wings fully up, sweeping down below the body, and back up. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The dark bird flies in place: one full, strong wingbeat repeating smoothly — wings fully up, sweeping down below the body, and back up. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "green",
   "keypic": "title_bird_key.png",
   "track": false
@@ -498,7 +498,7 @@
   "id": "title_fish_hop",
   "who": "fish",
   "move": "hop",
-  "words": "The silver fish springs out of the water in one quick, low hop \u2014 just above the pool, a short arc to the right \u2014 and slips straight back in nose first with a small splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "words": "The silver fish springs out of the water in one quick, low hop — just above the pool, a short arc to the right — and slips straight back in nose first with a small splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
   "key": "magenta",
   "keypic": "title_fish_key.png",
   "track": false
@@ -538,5 +538,55 @@
   "key": "magenta",
   "keypic": "title_fish_key.png",
   "track": false
+ },
+ {
+  "id": "crit_butterfly",
+  "who": "butterfly",
+  "move": "flap",
+  "words": "The butterfly hovers in place, beating its wings in soft, quick, fluttering strokes, the wings opening wide and folding up together, its body bobbing very slightly. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame; only its wings move, smoothly and naturally, like a real butterfly. It starts in this exact pose and ends back in this exact pose so the clip loops seamlessly. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_butterfly_key.png",
+  "track": false,
+  "crit": "an_butterfly2_1"
+ },
+ {
+  "id": "crit_dragonfly",
+  "who": "dragonfly",
+  "move": "flap",
+  "words": "The dragonfly hovers in place, its four clear wings blurring in fast, even beats, the long body held level with a tiny bob. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame; only its wings move, smoothly and naturally, like a real dragonfly. It starts in this exact pose and ends back in this exact pose so the clip loops seamlessly. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1"
+ },
+ {
+  "id": "crit_crow",
+  "who": "crow",
+  "move": "flap",
+  "words": "The crow flies in place: steady, strong wingbeats, the wings rising high and sweeping down below the body, its head held forward. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame; only its wings move, smoothly and naturally, like a real crow in flight. It starts in this exact pose and ends back in this exact pose so the clip loops seamlessly. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_crow_key.png",
+  "track": false,
+  "crit": "an_crow_1"
+ },
+ {
+  "id": "crit_gull",
+  "who": "gull",
+  "move": "flap",
+  "words": "The gull flies in place with long, easy wingbeats, gliding a moment between strokes, wings bending at the wrist. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame; only its wings move, smoothly and naturally, like a real gull in flight. It starts in this exact pose and ends back in this exact pose so the clip loops seamlessly. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull_key.png",
+  "track": false,
+  "crit": "an_gull_1"
+ },
+ {
+  "id": "crit_bats",
+  "who": "bats",
+  "move": "flap",
+  "words": "The small swarm of bats flutters in place, each bat beating its leathery wings quickly and out of step with the others, the swarm keeping its shape. The camera is completely still (locked off, no zoom, no pan). The creature stays exactly the same size and in exactly the same place in the frame; only its wings move, smoothly and naturally, like a real bat swarm. It starts in this exact pose and ends back in this exact pose so the clip loops seamlessly. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "key": "green",
+  "keypic": "crit_bats_key.png",
+  "track": false,
+  "crit": "vd_bat_swarm"
  }
 ]

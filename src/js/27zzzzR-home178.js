@@ -16,7 +16,7 @@ var ZHOME178 = { on: true };
   if (typeof BuildingScene === 'undefined') return;
   var B = BuildingScene.prototype, i0 = B.init;
   B.init = function (data) {
-    try { if (ZHOME178.on && ZHOME2.NOHALL && data && data.building && data.building.type === 'house_hall') { var home = data.building._home;
+    try { if (ZHOME178.on && ZHOME2.NOHALL && data && data.building && data.building.type === 'house_hall' && !data.building._relic) { var home = data.building._home;
         data = Object.assign({}, data, { building: home ? Object.assign({}, home, { _arrive: null }) : Object.assign({}, data.building, { type: 'house', _home: null }) }); } } catch (e) {}
     return i0 ? i0.call(this, data) : undefined; };
 })();
