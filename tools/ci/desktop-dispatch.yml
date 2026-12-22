@@ -1,0 +1,19 @@
+# After every push to main, ask the desktop repo (krisjerickson/zeldara-desktop) to build a new Windows installer from it.
+# Needs the repo secret DESKTOP_DISPATCH_TOKEN: a fine-grained token with access to zeldara-desktop only, "Contents: Read and write".
+# Without the secret this does nothing (the desktop repo still builds every night).
+name: Tell the desktop build
+on:
+  push:
+    branches: [main]
+jobs:
+  dispatch:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOKEN: ${{ secrets.DESKTOP_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "No DESKTOP_DISPATCH_TOKEN secret: skipping (the nightly build will pick this up)"; exit 0; fi
+          curl -fsS -X POST -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/krisjerickson/zeldara-desktop/dispatches \
+            -d "{\"event_type\":\"web-updated\",\"client_payload\":{\"sha\":\"$GITHUB_SHA\"}}"
+          echo "asked zeldara-desktop to build $GITHUB_SHA"
