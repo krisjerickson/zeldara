@@ -130,7 +130,7 @@ setTimeout(function () { if (!ZMINE.on) return;
     Wp.update = function () { var r = wu.apply(this, arguments); try { if (this.sys.settings.key === 'World' && ZMINE.on) ZMINE.tick(this); } catch (e) { if (!ZMINE._err) { ZMINE._err = 1; console.warn('mine', e); } } return r; }; }
   if (typeof ZMIRA !== 'undefined') { var t0 = ZMIRA.talk; ZMIRA.talk = function (ws) { var ps = ws.playerState; if (ZMINE.on && ps && ZMINE.st(ps, 1).s < 1 && !ZMINE.has(ps, ZMIRA.METAL[1]) && !((ps.traysMade || {})[1])) { ZMINE.hear(ws); return; } return t0.apply(this, arguments); };
     var m0 = ZMIRA.make; ZMIRA.make = function (ws, q) { var ps = ws.playerState, me = this, args = arguments, S = ps && ZMINE.st(ps, q); if (ZMINE.on && S && S.s >= 7 && S.s < 8 && ZMINE.LIVE.indexOf(q) >= 0) { S.s = 8; var R = ZMINE.R[q];
-        ZMINE.say(R.bm, ['Mira! Look at this ingot — the first pour of Greyhollow silver in sixteen years.', 'Hold the mould steady, Mira — I will pour, you hammer. Mountain silver needs both.'], R.pic, function () { ZMINE.say('Mira', ['It rings like a bell. This one will hold against any hearth.'], 'npc_mira', function () { m0.apply(me, args); }); }); return; }
+        ZMINE.say(R.bm, ['Mira! Look at this ingot — the first pour of Greyhollow silver in sixteen years.', 'Hold the mold steady, Mira — I will pour, you hammer. Mountain silver needs both.'], R.pic, function () { ZMINE.say('Mira', ['It rings like a bell. This one will hold against any hearth.'], 'npc_mira', function () { m0.apply(me, args); }); }); return; }
       return m0.apply(me, args); }; }
 }, 0);
 ZMINE.decor = function (sc) { var Z = ZMINE.Z(); if (!Z || !Z.image || !sc.dtiles) return; var rng = new PRNG(4177 + sc.floor * 31), L = [], n = 0;
