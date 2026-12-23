@@ -43,7 +43,7 @@ var ZMIRA={ on:true, COST:150,
       if(!done&&c(m)&&c(g))(function(q){ btns.push({t:'Make the '+ITEMS[ZMIRA.TRAY(q)].name+' ('+ZMIRA.COST+'g)',f:function(){ ZMIRA.make(ws,q); }}); })(q); }
     btns.push({t:'Farewell'});
     ZSPIRIT.talk('Mira the Mechanic','#ffd890','So you\'re '+heroName(ps)+'. Sólveig tells me you\'re making soulglass for the forges. Glass alone will melt in that heat — it needs a <b>hearth tray</b> under it. Bring me a realm\'s <b>metal</b> from its island trader and its <b>soul gem</b>, and I\'ll make that realm\'s tray.'+'<div style="margin-top:8px;font-size:11px">'+rows+'</div>',btns,ZMIRA._draw()); },
-  make:function(ws,q){ var ps=ws.playerState, m=ZMIRA.METAL[q], g=ZMIRA.GEM[q]; if(ps.gold<ZMIRA.COST){ showNotif('Mira: "'+ZMIRA.COST+' gold for the coal and the moulds, I\'m afraid."','#ffb070'); return; }
+  make:function(ws,q){ var ps=ws.playerState, m=ZMIRA.METAL[q], g=ZMIRA.GEM[q]; if(ps.gold<ZMIRA.COST){ showNotif('Mira: "'+ZMIRA.COST+' gold for the coal and the molds, I\'m afraid."','#ffb070'); return; }
     if(!ZMIRA.has(ps,m)||!ZMIRA.has(ps,g))return; ZMIRA.take(ps,m); ZMIRA.take(ps,g); ps.gold-=ZMIRA.COST; ps.inventory.push(ZMIRA.TRAY(q)); ps.traysMade=ps.traysMade||{}; ps.traysMade[q]=1;
     if(typeof ZSFX!=='undefined')try{ ZSFX.play('levelup'); }catch(e){}
     ZSPIRIT.talk('Mira the Mechanic','#ffd890','There — the <b>'+ITEMS[ZMIRA.TRAY(q)].name+'</b>, still warm. The '+ITEMS[g].name+' is set in its heart; it will hold against the '+ZMIRA.FORGE[q]+' Forge\'s heat. Lay your '+ZMIRA.FORGE[q]+' lattice in it at the forge\'s hearth.',[{t:'Thank you, Mira'}],ZMIRA._draw());
@@ -72,7 +72,7 @@ var ZMIRA={ on:true, COST:150,
 // ── Mira's workshop: the interior (07v) and Mira at her bench (11) ──
 (function(){ if(typeof INTERIOR_THEMES==='undefined')return;
   INTERIOR_THEMES.workshop={name:'Mira\'s Workshop',npc:'crafts_2',wall:'boards',floor:'planks',wallA:'#7a6a54',wallB:'#5a4c3a',trim:'#c89048',floorA:'#8a6a48',floorB:'#5e4630',light:'#ffc870',rug:'#4a6a8a',rug2:'#e8a030',
-    blurb:'Brass pipes along the timber walls, a gear turning by the window, blueprints pinned everywhere, a small smelting furnace with its crucible, moulds for trays, and Mira at her workbench with her goggles up.'};
+    blurb:'Brass pipes along the timber walls, a gear turning by the window, blueprints pinned everywhere, a small smelting furnace with its crucible, molds for trays, and Mira at her workbench with her goggles up.'};
   // her own pieces (painted in wave 54: if_crucible, if_traybench, iw_gears, iw_blueprints); drawn as their nearest kin until then
   if(typeof INT_PROPS!=='undefined'){ INT_PROPS.crucible=function(){ return INT_PROPS.forgehearth.apply(this,arguments); }; INT_PROPS.traybench=function(ctx,w,h,P,o){ return INT_PROPS.longtable(ctx,w,h,P,o||{}); };
     if(typeof INT_HT!=='undefined'){ INT_HT.crucible=INT_HT.forgehearth||88; INT_HT.traybench=INT_HT.longtable||48; } }
