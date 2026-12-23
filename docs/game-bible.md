@@ -79,7 +79,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | D4 | Your home | One room (the old second room removed), your bed, your twin's bed (Tab wakes them) | [F] | R-22 |
 | D5 | The Relic Hall | Its own building beside your home from day one; inside: trophy wall (Tab to choose), three tables for relics, chest; out at the bottom to the village | [F][V] | R-38 |
 | D6 | The Hall of Deeds | Tapestry of every site (click a roundel for its record), the altar with four trophies in its rings, pillars you walk behind, the door you leave by | [F][V] | R-35, R-36, R-37 |
-| D7 | The crypt of echoes | Door on the Green (glow sits on the door, not over you); the chamber with the guardians in its windows; the rune well | [F][V] | R-2, R-20 |
+| D7 | The crypt of echoes | Door on the Green (glow sits on the door, not over you); the chamber with the guardians in its windows; the rune well. On a phone the door is its painting too, never the grey stand-in arch | [F][V] also at phone size with a slow connection (`tests/test_crypt_phone.py`) | R-2, R-20, R-77 |
 | D8 | The Smeltery | Ruin → working; 300 px tall; own spot by water; its stream turns the wheel (wheel turning, faster while smelting) | [V] | R-23 |
 | D9 | Mira's workshop and trays | Hearth trays from mountain metal (the mine chain) | [F] | — |
 | D10 | Harbour and ships | Ships per stage moor by the piers; the harbor hut solid | [V] | R-5 |
@@ -296,6 +296,9 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-71 | (found Dec 22) the Relic Hall's room is bare next to the others | D5 | open — painting suggested | Relic Hall interior |
 | R-72 | (found Dec 22) at night the Green is washed pale green, hardly dark (test browser; to check on Kris's PC) | D17, C11 | open | night on the Green |
 | R-73 | (found Dec 22) foes stand on the fjord's new mountain band | F5 | open | no foe on a cliff tile |
+| R-77 | "Crypt on mobile needs to be updated to painted image" (Dec 23) | D7, J5 | built Dec 23 (27z3 §25: the door waits for its painting; 04h: a lost page is asked for again) | `tests/test_crypt_phone.py` |
+| R-78 | (found Dec 23) other things that ask for their painting only once can stay missing on phones: Hallvard's Planning Board (27zzzv), the festival pieces (27z3 §20) | J5 | open | both seen at phone size on a first load |
+| R-79 | (found Dec 23) the count badge on the ? button shows no number at phone size | J5 | open | the number can be read |
 
 ---
 

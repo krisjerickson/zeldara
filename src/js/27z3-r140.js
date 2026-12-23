@@ -406,6 +406,14 @@ if(typeof ZECHO!=='undefined'){ ZR140.CRYPT_ST=[[0,1],[1,2],[5,3],[13,4]];
   ZR140.cryptStage=function(ws){ var ps=ws.playerState||{}, n=0; try{ n=ZECHO.bosses(ps).length; }catch(e){} var s=1; ZR140.CRYPT_ST.forEach(function(t){ if(n>=t[0])s=t[1]; });
     if(ps.spiritsHome||ps.ended){ s=5; try{ if(ws._nightAmt&&ws._nightAmt()>0.5)s=6; }catch(e){} } return s; };
   var _cb25=ZECHO.build; ZECHO.build=function(ws){ var st=ZR140.cryptStage(ws), id='crypt_door_s'+st;
+    /* Dec 23 (Kris: "crypt on mobile needs to be updated to painted image"): a phone fetches a painting only when it is first asked for (04h LEAN), so the
+       door was not in yet the one time this looked, and the grey stand-in arch was kept for good. Now the ground is held for the door while its
+       painting comes (at most 20 s), and a stand-in that did get drawn gives way as soon as the painting is in. */
+    var S=typeof ZScn!=='undefined'&&!ZScn.off&&ZScn.META&&ZScn.META.items?ZScn:null, it=S&&S.META.items[id], got=!!(it&&S.has(id)), cur=ws._zcryptO&&ws._zcryptO.scene;
+    if(cur&&got&&ws._zcryptR){ try{ ws._zcryptO.destroy(); ws.tweens.killTweensOf(ws._zcryptR); ws._zcryptR.destroy(); }catch(e){} ws._zcryptO=ws._zcryptR=null; cur=false; }
+    if(!cur&&it&&!got){ if(!ws._zcryptW){ ws._zcryptW=Date.now(); try{ var P0=ZECHO.spot(ws), wd0=ws.wd; if(wd0){ ZR140.unsolid(wd0,'crypt'); ZR140.solid(wd0,P0.x,P0.y+6,ZECHO.H*it[3]/it[4]*0.7,Math.min(ZECHO.H*0.42,TILE*2.4)+12); wd0._r140S[wd0._r140S.length-1].tag='crypt'; } }catch(e){} }
+      if(Date.now()-ws._zcryptW<20000)return; }
+    if(!cur)ws._zcryptR=null; if(got)ws._zcryptW=0;
     if(ws._zcryptO&&ws._zcryptO.scene&&ws._zcryptSt!==st&&typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(id)){ try{ ws._zcryptO.destroy(); }catch(e){} ws._zcryptO=null; }
     if(ws._zcryptO&&ws._zcryptO.scene)return; ws._zcryptSt=st;
     var im0=Z3.img; Z3.img=function(w,k){ var a=[].slice.call(arguments); if(k==='crypt_door'&&typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(id))a[1]=id; return im0.apply(this,a); };
