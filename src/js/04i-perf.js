@@ -10,7 +10,7 @@ var ZPERF={ on:false, acc:{}, hist:[], el:null, gl:false, dc:0,
   // time spent in a named part of this frame (called by the chunk painter, 10c)
   note:function(k,ms){ var a=ZPERF.acc; a[k]=(a[k]||0)+ms; if(ms>(a['max_'+k]||0))a['max_'+k]=ms; },
   hookGL:function(){ if(ZPERF.gl||typeof WebGLRenderingContext==='undefined')return; ZPERF.gl=true; [WebGLRenderingContext.prototype,window.WebGL2RenderingContext&&WebGL2RenderingContext.prototype].forEach(function(P){ if(!P)return;
-      ['drawElements','drawArrays'].forEach(function(m){ var o=P[m]; P[m]=function(){ ZPERF.dc++; return o.apply(this,arguments); }; }); }); },
+      ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced','drawRangeElements'].forEach(function(m){ var o=P[m]; if(typeof o!=='function')return; P[m]=function(){ ZPERF.dc++; return o.apply(this,arguments); }; }); }); },
   toggle:function(v){ ZPERF.on=v===undefined?!ZPERF.on:!!v; try{ localStorage.setItem('qoz_perf',ZPERF.on?'1':'0'); }catch(e){} if(ZPERF.on){ ZPERF.hookGL(); ZPERF.box(); } else if(ZPERF.el){ ZPERF.el.remove(); ZPERF.el=null; }
     var b=typeof document!=='undefined'&&document.getElementById('sb-perf'); if(b)b.textContent='📈 Performance readout: '+(ZPERF.on?'on':'off'); },
   box:function(){ if(ZPERF.el||typeof document==='undefined')return; var d=document.createElement('div'); d.id='zperf'; d.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:rgba(6,10,20,.82);color:#cfe8ff;font:11px/1.35 monospace;padding:6px 8px;border:1px solid #2c4a6a;border-radius:6px;white-space:pre;pointer-events:auto';

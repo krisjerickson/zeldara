@@ -33,10 +33,10 @@ var ZHUD={ on:true, _sig:'', _pics:{},
       s+='<span class="zh-h'+(pf?' pic':'')+(f<=0?' empty':'')+'"'+(pe?' style="background-image:url('+pe+')"':'')+'><i style="width:'+(f*100)+'%'+(pf?';background-image:url('+pf+')':'')+'"></i></span>'; }
     var hh=h.querySelector('.zh-hearts'); hh.innerHTML=s; hh.title=hp+' / '+mh+' health'+(H.per>10?' — each heart '+Math.round(H.per):''); hh.dataset.n=H.n;
     var M=h.querySelector('.zh-mana'); M.style.width=ZHUD.manaW(mm)+'px'; M.querySelector('i').style.width=Math.min(100,mana/mm*100)+'%'; M.querySelector('b').textContent=mana+' / '+mm; M.title='Mana '+mana+' / '+mm;
-    var nb=ZHUD.banners(lv), need=lv*100, capped=lv>=cap, bs='', mb=ZHUD.pic('hud_banner'), me=ZHUD.pic('hud_banner_empty');
+    var nb=ZHUD.banners(lv), need=typeof _xpNeed==='function'?_xpNeed(lv):lv*300, capped=lv>=cap, bs='', mb=ZHUD.pic('hud_banner'), me=ZHUD.pic('hud_banner_empty');
     for(var k=0;k<nb;k++){ var ff=capped?1:Math.max(0,Math.min(1,xp/need*nb-k)); bs+='<span class="zh-b'+(mb?' pic':'')+'"'+(me?' style="background-image:url('+me+')"':'')+'><i style="height:'+Math.round(ff*100)+'%'+(mb?';background-image:url('+mb+')':'')+'"></i></span>'; }
     h.querySelector('.zh-bn').innerHTML=bs; h.querySelector('.zh-lv').textContent='Lv '+lv+(capped?' · cap':''); h.querySelector('.zh-xp').title=capped?'Level '+lv+' — the realm\'s cap; free the next builder to rise further':xp+' / '+need+' xp to level '+(lv+1);
-    h.querySelector('.zh-gold').textContent=gold+'g';
+    h.querySelector('.zh-gold').textContent=gold+'g';      /* round 177g (play-test): the banners and their tooltip used 100 × level, a third of the real need (300 × level, 22m) — at 49 of 300 xp the first banner showed full and the tip said "49 / 100" */
     try{ document.documentElement.style.setProperty('--zhud-h',(h.offsetHeight+18)+'px'); }catch(e){} },
   tick:function(){ if(!ZHUD.on)return; try{ var ws=typeof game!=='undefined'&&game.scene&&game.scene.getScene('World'); ZHUD.render(ws&&ws.playerState); var bh=document.getElementById('boss-hud'), bf=bh&&bh.style.display!=='none'&&ZHUD.pic('hud_bossbar_frame'); if(bf&&!bh.classList.contains('zbh-pic')){ bh.style.setProperty('--zbh-frame','url('+bf+')'); bh.classList.add('zbh-pic'); } }catch(e){} }
 };
