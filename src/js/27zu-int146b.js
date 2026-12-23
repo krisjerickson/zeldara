@@ -17,7 +17,7 @@ var ZINT146B={ on:true, STALLS:[[1,2],[3,2],[9,2],[11,2],[1,4],[11,4]],
     }catch(e){ console.warn('int146b',e); }
     var m; try{ m=b0.apply(this,arguments); }finally{ if(keep)L.props=keep; }
     try{ if(m&&type==='stables')m.stalls146=ZINT146B.STALLS.slice(0,Math.max(1,ZINT146B.owned().length));
-      if(m&&type==='house_hall'){ INT_DOOR.forEach(function(x){ setSolid(m,x,m.h-1,1); }); var did=Zs&&(Zs.has('if_inner_door')?'if_inner_door':Zs.has('mf_curtain')?'mf_curtain':null); m.hallDoor={x:1.5*LT,y:3.9*LT}; if(did)Zs.sprite(m,did,1.38*LT,4.5*LT,LT*2.2,{shw:0.2}); } }catch(e){ console.warn('int146b',e); }
+      if(m&&type==='house_hall'&&!(typeof ZHOME2!=='undefined'&&ZHOME2.NOHALL)){      /* Dec 23 (Kris: "The doorway of the left edge of the relic hall needs to be removed"): the bedroom doorway and the shut bottom wall belong to the old back room; the Relic Hall has neither — you leave at the bottom, into the village */ INT_DOOR.forEach(function(x){ setSolid(m,x,m.h-1,1); }); var did=Zs&&(Zs.has('if_inner_door')?'if_inner_door':Zs.has('mf_curtain')?'mf_curtain':null); m.hallDoor={x:1.5*LT,y:3.9*LT}; if(did)Zs.sprite(m,did,1.38*LT,4.5*LT,LT*2.2,{shw:0.2}); } }catch(e){ console.warn('int146b',e); }
     return m; }; })();
 (function(){ if(typeof BuildingScene==='undefined')return; var P=BuildingScene.prototype, cr=P.create;
   P.create=function(){ var r=cr.apply(this,arguments); try{ if(!ZINT146B.on)return r; var self=this, m=this._imap, t=this.building&&this.building.type;
@@ -25,7 +25,7 @@ var ZINT146B={ on:true, STALLS:[[1,2],[3,2],[9,2],[11,2],[1,4],[11,4]],
           var im=self.add.image(x,y,key,'0').setOrigin(0.5,1).setDepth(y+0.5); im.setScale(Math.min(CHX.MOUNT_SC*0.62,(LT*1.7)/Math.max(1,im.height)));
           self.tweens.add({targets:im,scaleY:im.scaleY*1.015,duration:1600+i*130,yoyo:true,repeat:-1,ease:'Sine.inOut'});
           var lb=domText(self,x,y-im.displayHeight-4,_mountName(id),{fontSize:'9px',color:'#ffe8b0',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:2}).setOrigin(.5).setDepth(9400); }); }
-      if(t==='house_hall'){ try{ [].forEach.call(document.querySelectorAll('.dtx'),function(el){ if(/▼ Exit/.test(el.textContent))el.textContent=''; }); }catch(e){} }
+      if(t==='house_hall'&&!(typeof ZHOME2!=='undefined'&&ZHOME2.NOHALL)){ try{ [].forEach.call(document.querySelectorAll('.dtx'),function(el){ if(/▼ Exit/.test(el.textContent))el.textContent=''; }); }catch(e){} }
     }catch(e){ console.warn('int146b',e); } return r; };
   if(typeof ZHOME2!=='undefined'){ var ob=ZHOME2.objects; ZHOME2.objects=function(sc){ var L=ob.apply(this,arguments); try{ if(ZINT146B.on&&sc.building.type==='house_hall'&&sc._imap&&sc._imap.hallDoor){ var d=sc._imap.hallDoor; L.unshift({x:d.x+LT*0.5,y:d.y+LT*0.4,label:'[Tab] Back to the bedroom',act:function(){ ZHOME2.go(sc,'house'); }}); } }catch(e){} return L; };
     var g0=ZHOME2.go; ZHOME2.go=function(sc,to){ if(ZINT146B.on&&to==='house_hall'){ var b=sc.building, home=b._home||b; return sc.scene.restart({building:{type:'house_hall',_home:home,x:home.x,y:home.y,_arrive:{x:2.6*LT,y:4.5*LT}},worldScene:sc.worldScene}); } return g0.apply(this,arguments); }; } })();

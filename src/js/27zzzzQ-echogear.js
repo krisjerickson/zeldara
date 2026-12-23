@@ -84,7 +84,11 @@ var ZEG={ on:true, gear:true, sandbox:true, RUNE_GOLD:true, phase:null, k:null, 
   cancel:function(){ ZEG.end('cancel'); if(typeof showNotif==='function')showNotif('🔔 Your gear is as it was. The echo waits in the crypt.','#bff8ff'); },
   launch:function(k,go0){ ZEG.phase='fight'; ZEG.k=k; ZEG.t0=Date.now(); ZEG.live=0;
     try{ if(typeof game!=='undefined'&&game.scene.getScene('CryptRoom')&&(game.scene.isActive('CryptRoom')||game.scene.isPaused('CryptRoom')))game.scene.stop('CryptRoom'); }catch(e){}
-    ZEG._launching=true; try{ go0(k); }finally{ ZEG._launching=false; } },
+    // Dec 23 (merge check): the card and the pack pause the game, and Phaser will not put a paused scene to sleep — the village stayed awake and
+    // its signs showed over the arena. So the pause is let go first, and the echo starts once the world runs (or sleeps) again; 2 s at most.
+    var n=0, held=function(){ try{ return (typeof _PAUSE!=='undefined'&&_PAUSE.active)||game.scene.isPaused('World'); }catch(e){ return false; } },
+      run=function(){ if(ZEG.phase!=='fight'||ZEG.k!==k)return; if(held()&&++n<40){ setTimeout(run,50); return; } ZEG.t0=Date.now(); ZEG._launching=true; try{ go0(k); }finally{ ZEG._launching=false; } };
+    if(held()&&typeof _pauseSync==='function')_pauseSync(); run(); },
   // the watch: a pack closed without Ready; an arena left some other way
   tick:function(){ if(!ZEG.on)return; var ws=ZEG.ws(), ps=ws&&ws.playerState; if(!ps)return;
     if(ZEG._recovered&&ws.sys&&ws.sys.isActive()){ ZEG._recovered=false; if(typeof showNotif==='function')showNotif('🔔 An echo was left unfinished. Your pack is as it was before it.','#bff8ff'); }
