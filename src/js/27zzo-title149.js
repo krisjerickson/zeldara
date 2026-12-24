@@ -33,4 +33,4 @@ var ZTP149={ on:true, HOLD:1.3, FADE:0.7, OUT:1.0 };
 // no twelve-frame film (ZT147 off) and none of round 146's moved strips — until the layered loops (the Lab's proposal) are painted ──
 var ZTS149={ still:true };
 if(typeof ZT147!=='undefined')ZT147.on=false;
-(function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ if(!ZTS149.still)return d0.apply(this,arguments); var im=ZT146.img; if(!im)return; var J=ZT146.idx, IW=(J&&J.w)||im.naturalWidth, IH=(J&&J.h)||im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25; c.drawImage(im,dx,dy,IW*s,IH*s); }; })();
+(function(){ if(typeof ZT146==='undefined')return; var d0=ZT146.draw; ZT146.draw=function(c,W,H){ if(!ZTS149.still)return d0.apply(this,arguments); var im=ZT146.img; if(!im)return; var J=ZT146.idx, IW=(J&&J.w)||im.naturalWidth, IH=(J&&J.h)||im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25); c.drawImage(im,dx,dy,IW*s,IH*s); }; })();

@@ -112,7 +112,7 @@ var ZTL150={ on:true, base:null, _b:0, t0:null, TREE:[770,372,215,170], LIFE:{bi
   ready:function(){ if(!ZTL150.on||typeof ZTL150_BOX==='undefined')return false; ZTL150.load(); return !!ZTL150.base; },
   // a piece in its box: x, y, w, h in the painting; (ox, oy) and s place the painting on the screen
   put:function(c,id,b,P,a){ if(!ZTL150.has(id))return; c.save(); if(a!==undefined)c.globalAlpha=a; ZScn.draw(c,id,P.dx+(b[0]+b[2]/2)*P.s,P.dy+(b[1]+b[3])*P.s,b[3]*P.s); c.restore(); },
-  draw:function(c,W,H){ var im=ZTL150.base, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), P={s:s,dx:(W-IW*s)/2,dy:(H-IH*s)*0.25}, B=ZTL150_BOX, t=performance.now()/1000; if(ZTL150.t0===null)ZTL150.t0=t; t-=ZTL150.t0;
+  draw:function(c,W,H){ var im=ZTL150.base, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), P={s:s,dx:(W-IW*s)/2,dy:(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25)}, B=ZTL150_BOX, t=performance.now()/1000; if(ZTL150.t0===null)ZTL150.t0=t; t-=ZTL150.t0;
     c.drawImage(im,P.dx,P.dy,IW*s,IH*s);
     // the aurora and its reflection: four frames, each faded into the next
     [['tl_aurora_',B.aurora],['tl_aurora_r',B.aurora_r]].forEach(function(A){ if(!ZTL150.all(A[0],4))return; var u=t/3, i=Math.floor(u)%4, f=u-Math.floor(u);

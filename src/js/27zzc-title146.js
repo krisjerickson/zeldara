@@ -13,7 +13,7 @@ var ZT146={ on:true, BASE:'assets/title/t146/', img:null, idx:null, strips:{}, o
     var im=new Image(); im.onload=function(){ ZT146.img=im; ZT146.ok=true; }; im.src=u;
     if(typeof ZT153!=='undefined'&&ZT153.on)return;      /* round 177g (play-test): the round-153 title draws its own strips (t153), so these 51 (3.6 MB, b00 alone 2.7 MB) were downloaded on every title for nothing */
     fetch(ZT146.BASE+'index.json').then(function(r){ return r.ok?r.json():null; }).then(function(J){ if(!J)return; ZT146.idx=J; J.boxes.forEach(function(b){ var s=new Image(); s.onload=function(){ ZT146.strips[b.f]=s; }; s.src=ZT146.BASE+b.f; }); }).catch(function(){}); },
-  draw:function(c,W,H){ var im=ZT146.img, J=ZT146.idx, IW=(J&&J.w)||im.naturalWidth, IH=(J&&J.h)||im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25;      /* a little more of the sky (the aurora) than of the foreground */
+  draw:function(c,W,H){ var im=ZT146.img, J=ZT146.idx, IW=(J&&J.w)||im.naturalWidth, IH=(J&&J.h)||im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25);      /* a little more of the sky (the aurora) than of the foreground */
     c.drawImage(im,dx,dy,IW*s,IH*s); if(!J)return;
     var T=performance.now()/1000*J.fps, f0=Math.floor(T)%J.n, f1=(f0+1)%J.n, a=T-Math.floor(T);
     J.boxes.forEach(function(b){ var S=ZT146.strips[b.f]; if(!S)return; var cc=b.c||J.n, X=dx+b.x*s, Y=dy+b.y*s, w=b.w*s, h=b.h*s;

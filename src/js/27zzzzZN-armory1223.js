@@ -53,3 +53,8 @@ var ZARM = { on: !/[?&]armory1223=0/.test(location.search || ''), REACH: 1.9, RI
     B.create = function () { var r = c0.apply(this, arguments); try { this._arm = null; if (this.building && this.building.type === 'armory') ZARM.init(this); } catch (e) {} return r; };
     B._movePlayer = function (dt) { var r = m0.apply(this, arguments); try { if (this._arm) ZARM.tick(this, dt); } catch (e) {} return r; }; }, 0);
 })();
+// ── Dec 23, night — the title painting shows its top (Kris: "i'm trying to assess if the volcano has embers going now, but i don't see the top of the
+//    volcano"): the painting fills the screen and, on any screen wider than 3 : 2 (every phone held sideways, and 16 : 9 monitors), the part that
+//    does not fit was cut a quarter from the top and three quarters from the bottom — and the volcano's mouth sits 37 px from the painting's top
+//    edge (of 1024), so it was always off screen. Now nothing is cut from the top (all of it from the foreground at the bottom). ?tdy=0.25: as before.
+window.ZTDY = (function () { var m = /[?&]tdy=([\d.]+)/.exec(location.search || ''); return m ? +m[1] : 0; })();

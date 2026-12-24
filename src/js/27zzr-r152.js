@@ -54,7 +54,7 @@ ZTL150.beast=function(c,P,k,t){ var A=ZTL150.ANIM[k], b=ZTL150_BOX[k]; if(!A||!b
   else { var v2=(u-A.idle-A.go-A.rest)/A.go; x=hx+A.dx*(1-v2); id='tl_'+k+'_a'+(Math.floor(u*A.fps)%6+1); flip=(A.dx<0)!==(A.face>0); }
   var X=P.dx+x*s, Y=P.dy+foot*s; ZTL150.at(c,id,X,Y,ZTL150.H(id)*k0*s,flip); if(id2&&f>0.02)ZTL150.at(c,id2,X,Y,ZTL150.H(id2)*k0*s,flip,f); };
 // the whole picture, drawn again
-ZTL150.draw=function(c,W,H){ var im=ZTL150.base, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), P={s:s,dx:(W-IW*s)/2,dy:(H-IH*s)*0.25}, B=ZTL150_BOX, t=(typeof ZTL150.clock==='function'?ZTL150.clock():performance.now()/1000); if(ZTL150.t0===null)ZTL150.t0=t; t-=ZTL150.t0;
+ZTL150.draw=function(c,W,H){ var im=ZTL150.base, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), P={s:s,dx:(W-IW*s)/2,dy:(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25)}, B=ZTL150_BOX, t=(typeof ZTL150.clock==='function'?ZTL150.clock():performance.now()/1000); if(ZTL150.t0===null)ZTL150.t0=t; t-=ZTL150.t0;
   c.drawImage(im,P.dx,P.dy,IW*s,IH*s);
   ZT151.load(); if(ZT151.on&&ZT151.ok){ if(!ZT151.L||ZT151._for!==im){ ZT151._for=im; ZT151.build(im); } try{ ZT151.draw(c,P,t); }catch(e){} }
   if(ZTL150.has('tl_mill_sails')){ var m=B.mill, cx=P.dx+(m[0]+m[2]/2)*s, cy=P.dy+(m[1]+m[3]/2)*s; c.save(); c.translate(cx,cy); c.rotate(((t%12)/12)*Math.PI*2); ZScn.draw(c,'tl_mill_sails',0,m[3]*s/2,m[3]*s); c.restore(); }

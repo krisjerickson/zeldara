@@ -10,7 +10,7 @@ var ZT147={ on:true, N:12, FPS:3, imgs:[], ok:false,
   id:function(k){ return 'title3_f'+(k<9?'0':'')+(k+1); },
   load:function(){ if(ZT147._l||!ZT147.on||typeof ZCUT==='undefined'||!ZCUT.painted)return; var urls=[]; for(var k=0;k<ZT147.N;k++){ var u=ZCUT.painted(ZT147.id(k)); if(!u)return; urls.push(u); }
     ZT147._l=1; var n=0; urls.forEach(function(u,k){ var im=new Image(); im.onload=function(){ ZT147.imgs[k]=im; if(++n===ZT147.N)ZT147.ok=true; }; im.src=u; }); },
-  draw:function(c,W,H){ var im=ZT147.imgs[0], IW=im.naturalWidth, IH=im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25;
+  draw:function(c,W,H){ var im=ZT147.imgs[0], IW=im.naturalWidth, IH=im.naturalHeight, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25);
     var T=performance.now()/1000*ZT147.FPS, f0=Math.floor(T)%ZT147.N, f1=(f0+1)%ZT147.N, a=T-Math.floor(T); a=a*a*(3-2*a);      /* a soft cross-fade */
     c.drawImage(ZT147.imgs[f0],dx,dy,IW*s,IH*s); c.save(); c.globalAlpha=a; c.drawImage(ZT147.imgs[f1],dx,dy,IW*s,IH*s); c.restore(); }
 };

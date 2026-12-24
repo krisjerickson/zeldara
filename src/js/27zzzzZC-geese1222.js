@@ -49,5 +49,5 @@ var ZG1222 = { on: !/[?&]geese1222=0/.test(location.search || ''), BW: 0.95, BH:
   ZFL178.make = function (i, kk) { return ZG1222.make(i, kk); };
   ZB176.birds = ZG1222.birds;      /* the title's hook (ZT174.birds, wrapped by ZB176 and ZFL178) calls ZB176.birds by name */
   if (typeof ZT160 !== 'undefined') { ZT160._p = null;
-    ZT160.plan = function () { if (ZT160._p) return ZT160._p; var rb = ZT156.rng(16001); ZT160._p = ZT156.times(16002, 1.5, 1.5, 3.5, function (rr) { return 14 + rr() * 2.5; }).map(function (e, i) { return { t0: e.t0, d: e.d, y: 80 + rb() * 120, dir: i % 2 ? -1 : 1, k: 0.75 + rb() * 0.3 }; }); return ZT160._p; }; }
+    ZT160.plan = function () { if (ZT160._p) return ZT160._p; var rb = ZT156.rng(16001); ZT160._p = ZT156.times(16002, 1.5, 1.5, 3.5, function (rr) { return 16.5 + rr() * 2.9; }).map(function (e, i) { return { t0: e.t0, d: e.d, y: 80 + rb() * 120, dir: i % 2 ? -1 : 1, k: 0.75 + rb() * 0.3 }; }); return ZT160._p; }; }
 })();

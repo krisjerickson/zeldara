@@ -21,7 +21,7 @@
 // ── the title, take 3 ──
 var ZT153={ on:false, BASE:'assets/title/t153/', idx:null, strips:{}, fish:true, RATE:[3,2.4,4,2,3,4,2.4,2],
   load:function(){ if(ZT153._l)return; ZT153._l=1; var M=ZT153.mill={}; ['bg','sa'].forEach(function(k){ var im=new Image(); im.onload=function(){ M[k]=im; }; im.src=ZT153.BASE+'mill/'+(k==='bg'?'mill_bg':'mill_sails')+'.webp'; }); fetch(ZT153.BASE+'mill/mill.json').then(function(r){ return r.ok?r.json():null; }).then(function(j){ M.j=j; }).catch(function(){}); fetch(ZT153.BASE+'index.json').then(function(r){ return r.ok?r.json():null; }).then(function(J){ if(!J)return; ZT153.idx=J; J.boxes.forEach(function(b){ var s=new Image(); s.onload=function(){ ZT153.strips[b.f]=s; }; s.src=ZT153.BASE+b.f; }); }).catch(function(){}); },
-  draw:function(c,W,H,t){ var im=ZT146.img, J=ZT153.idx, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*0.25; c.drawImage(im,dx,dy,IW*s,IH*s); if(!J)return;
+  draw:function(c,W,H,t){ var im=ZT146.img, J=ZT153.idx, IW=1536, IH=1024, s=Math.max(W/IW,H/IH), dx=(W-IW*s)/2, dy=(H-IH*s)*(window.ZTDY!==undefined?window.ZTDY:0.25); c.drawImage(im,dx,dy,IW*s,IH*s); if(!J)return;
     J.boxes.forEach(function(b,bi){ var S=ZT153.strips[b.f]; if(!S)return; var cc=b.c||J.n, X=dx+b.x*s, Y=dy+b.y*s, w=b.w*s, h=b.h*s;
       /* round 155 (Kris: "at the end of the 12 second loop, things pulse in a weird way … different things on different loop timers, and they go at
          different rates"): each part of the picture runs its own loop at its own pace — 2, 2.4, 3 or 4 s for its 20 frames — so nothing pulses
