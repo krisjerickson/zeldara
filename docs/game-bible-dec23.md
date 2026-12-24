@@ -45,3 +45,15 @@ These rows were written while the PC was unlinked. The next session that has the
 | R-1223v | Brask should teach when you buy the sword there; an equip tutorial | H | built: his lesson on buying; a one-time "Wear your …" card |
 | R-1223w | One place to buy each item; the shop's future | D13 | built: weapons only at Brask's; Tilda's store took over the merchant's goods and the selling; Benno's building pending Kris |
 | R-1223x | Night lamps overlap; too dense | D14 | built: spaced and thinned; building paintings with their own lantern: Lab test on 3 |
+
+## Added Dec 23, evening
+
+| ID | Element | What must be true |
+|---|---|---|
+| J8 | Menu button placement | On a touch screen the ☰ (with the full-screen button) sits a little right of center (61 %), never over an NPC, a counter or a door you need to tap, in any room. |
+| D15 | Practice where you're taught | Whatever a teacher asks you to try can be tried where they ask: in Brask's armory the sword swings and the shield rises (Sven the dummy: a 3-hit combo on the rune ring, a perfect block just as he swings). Morwen's spell drill and Brask's bow drill happen outside their doors, where spells and the bow work. No other room allows combat. |
+
+| ID | Note | Element | Status |
+|---|---|---|---|
+| R-1223y | The ☰ covers NPCs in buildings on a phone | J8 | built (61 %) |
+| R-1223z | Can't swing or block in the armory to try what Brask teaches; check the apothecary too | D15 | built: armory only (27zzzzZN); the apothecary asks for nothing indoors |
