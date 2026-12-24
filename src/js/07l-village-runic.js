@@ -73,7 +73,7 @@ function villagePlan(stage,ok,water){
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
-    H.pier1=pierFrom(A.x,A.y,16);      // round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
+    H.pier1=pierFrom(A.x,A.y,22);      // Dec 24 (Kris: "we probably need to build a longer harbor dock"): up to twenty-two boards · round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
     VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 175e (from round 166): the quay — the summer fire ship stands on the shore by it */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
@@ -246,6 +246,11 @@ function villagePlan(stage,ok,water){
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };
     var p1=H.pier1.cells.slice(0,st>=2?99:8); pc(p1);
+    /* Dec 24 (Kris: "we also still have the old pixel art harbor"): round 175e brought back the round-163 town, and with it the piers as plain
+       boards in the ground — the painted pier (round 167, 27zzzm ZR167.pier) had nothing to lay itself on. It is told the piers again: the
+       main pier and, from stage 3, the second; the boards under them become water and the painted pier stands on them. */
+    VR_EXTRA.pierCells=p1.slice(); VR_EXTRA.pierDir1=H.pier1.dir; VR_EXTRA.fingerSet=[];
+    VR_EXTRA.pier2=(st>=3&&H.pier2&&H.pier2.cells.length)?{s:[H.pier2.cells[0][0]-H.pier2.dir[0],H.pier2.cells[0][1]-H.pier2.dir[1]],c:H.pier2.cells.slice(),d:H.pier2.dir}:null;
     if(H.hut)P('vbuild',H.hut[0],H.hut[1],4,4,{style:'wood',roof:'#4f7a44',roofPat:'shingle',sign:'#4a9ad0',doorX:2,chimney:true,smoke:true,nl:1,pid:'vb_fishing_hut'},true);
     if(H.hut){ P('vdress',H.hut[0]+4,H.hut[1]+3,1,1,{id:'vp_fish_rack'},true); P('vdress',H.hut[0]-1,H.hut[1]+3,1,1,{id:'vp_nets'},false); }
     if(st>=2){ pc(H.walk); if(H.boathouse){ P('boathouse',H.boathouse[0],H.boathouse[1],4,3,{},true); P('vdress',H.boathouse[0]+4,H.boathouse[1]+2,1,1,{id:'hb_cargo'},true); } }
@@ -261,7 +266,7 @@ function villagePlan(stage,ok,water){
     [H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).forEach(function(pr){ if(!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(i%3!==2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return; var put=false; [2,3,4].forEach(function(k){ if(put)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(put)return; var x=Math.round(c[0]+o[0])-1, y=Math.round(c[1]+o[1]);
           // round 44 (Kris: "The boats in the village should rest in the water, not on the grass"): the painted boat stands about three tiles tall, so the whole
           // 3 × 4 box it covers (and the row under its hull) must be open water — no pier, no quay, no shore
-          var ok=true; for(var j=-2;j<=1&&ok;j++)for(var i=-1;i<=3&&ok;i++){ if(!WA(x+i,y+j)||taken[(x+i)+','+(y+j)])ok=false; }
+          var ok=true; for(var j=-3;j<=2&&ok;j++)for(var i=-2;i<=4&&ok;i++){ if(!WA(x+i,y+j)||taken[(x+i)+','+(y+j)])ok=false; }      /* Dec 24 (Kris: "the boat … nearest to the land … looks like it's on top of land"): a tile of open water all round */
           if(ok){ for(var j2=-2;j2<=1;j2++)for(var i2=-1;i2<=3;i2++)taken[(x+i2)+','+(y+j2)]=1; boatSpots.push([x,y]); put=true; } }); }); }); });
     /* round 163: the boats Kris picked (r161), more and bigger as the village grows — the rune-fisher faerings first, then the twins' karves ("the Wing"
        and "the Stride") and Quill's knarr, then the dragonships and the World-Tree longship. Each needs a box of open water as long as the ship. */
@@ -274,11 +279,11 @@ function villagePlan(stage,ok,water){
     FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false, tried=0;
       piers.forEach(function(pr){ if(done||!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(done||i<2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return;
         [2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]);
-          tried++; var ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
+          tried++; var ok=true; for(var j=-bh+1;j<=1&&ok;j++)for(var i2=-1;i2<=bw&&ok;i2++){ if(!WA(x+i2,y+j)||((j>-bh+1&&j<1&&i2>=0&&i2<bw)&&tk[(x+i2)+','+(y+j)]))ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
           if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); done=true; } }); }); }); });
       // no room by the piers: moored out in the lake, the nearest open water to the harbour (round 163)
       if(!done){ var cand=[]; for(var yy=A0.y-20;yy<=A0.y+20;yy++)for(var xx=A0.x-20;xx<=A0.x+20;xx++)cand.push([xx,yy,Math.hypot(xx-A0.x,yy-A0.y)]); cand.sort(function(a,b){ return a[2]-b[2]; });
-        cand.some(function(q){ if(q[2]<5)return false; var x=q[0], y=q[1], ok=true; for(var j=-bh+2;j<=0&&ok;j++)for(var i2=0;i2<bw&&ok;i2++){ if(!WA(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }
+        cand.some(function(q){ if(q[2]<5)return false; var x=q[0], y=q[1], ok=true; for(var j=-bh+1;j<=1&&ok;j++)for(var i2=-1;i2<=bw&&ok;i2++){ if(!WA(x+i2,y+j)||((j>-bh+1&&j<1&&i2>=0&&i2<bw)&&tk[(x+i2)+','+(y+j)]))ok=false; }
           if(ok){ for(var j2=-bh+1;j2<=1;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); return true; } return false; }); } });
     VR_EXTRA._fleet=fleet.length;
     fleet.forEach(function(b){ P('boat163',b[0],b[1],b[2],1,{id:b[3]},false); });

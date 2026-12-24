@@ -54,7 +54,7 @@ On Mirror Lake's shore at the center of Runeheim. It grows one **stage** per mas
 ### 2.3 The sea, the isles and the fjords
 
 - **The four harbor islands** — Harbormaster Quill's; Coral's black-sailed trade; Sister Mael's healing wells; Ranger Holt's guiding. One harbor per realm sends the longboats.
-- **The familiar isles** — one per realm, each with its creatures, trader, well, captain and **familiar** in its island dungeon. Their traders sold the four **island metals**: Sea-silver (Corsair Isle), Bog-iron (Bog Isle), Fire-bronze (Ember Isle), Rime-steel (Frost Isle).
+- **The familiar isles** — one per realm, each with its creatures, trader, well, captain and **familiar** in its island dungeon. Their traders once sold the four **island metals** — Sea-silver (Corsair Isle), Bog-iron (Bog Isle), Fire-bronze (Ember Isle), Rime-steel (Frost Isle) — the last of the old stock, gone now that the fjord mines are open.
 - **The castle isles** — three per realm, each a castle with its **warden** and a **teacher** held in chains, who teaches a skill once freed. One per realm has become a **fjord** with a mine (Dec 21): **Greyhollow** (Gildenmark, was Thornwood Isle), **Mistfall** (Fernheim), **Ironwall** (Cragland), **Ashmouth** (Cinderheim), each kept by a **Bergmaster**.
 - **The open sea** round Runeheim — reachable only after the end, in Dunn's longboat (the lighthouse islet, the seal rocks, a whale, a shipwreck).
 
@@ -72,7 +72,7 @@ On Mirror Lake's shore at the center of Runeheim. It grows one **stage** per mas
 | **Soul-line** | The rune-blue line that runs from a freed spirit's stone into the land; the forty draw the World Tree; where the light runs, roads will follow. |
 | **Soulglass** | Shards a freed spirit leaves → six of one realm make that realm's **Soulglass lattice** (Sólveig) → at its forge's hearth, a **Heartglass**. |
 | **Soul gems** | **Grovesoul**, **Tidesoul**, **Stonesoul**, **Embersoul** — given by the great spirit each realm's cruelest Binder held deep in the realm's boss dungeon (Hildr of the Long Barrow, Ulfrun the Tide-Singer, Old Grimmar, Eldis Emberheart). |
-| **Hearth tray** | Mira's tray of old mountain metal (the "star-metal" of the glasswrights' song) and the realm's soul gem; it carries the lattice through the hearth's heat. Gildenmark's metal now comes from the Greyhollow mine and the Smeltery; the other realms' from their isle traders until their mines wake. |
+| **Hearth tray** | Mira's tray of old mountain metal (the "star-metal" of the glasswrights' song) and the realm's soul gem; it carries the lattice through the hearth's heat. Since Dec 24 every realm's metal comes from its fjord mine and the Smeltery (Greyhollow silver, Mistfall iron, Ironwall bronze, Ashmouth rime-steel); the isle traders' old stock is gone (§5.7). |
 | **Sigil stones** | Each realm's four quarters, found at its sites; whole, they open the realm's boss **tower** (the boss **dungeon** is open from the start and wins the realm's **mount** at once). |
 | **Forge keys** | Each forge-master's key; each opens the next forge. |
 | **The Sovereign staff** | A staff of the four stones: from beating all sixteen mage-tower masters, or worked up from an Arcane staff at the apothecary. |
@@ -189,6 +189,150 @@ Oswin's guild quests and the Five Tankards (a keepsake of each lost Raven, one p
 ### 5.5 What each villager says, by stage
 Their talk changes with the furthest realm open (stage 1 Gildenmark … stage 4 Cinderheim) and once more after the end (stage 5). Odin, Freya, Pip and Wren speak only after the end.
 
+### 5.6 The seasons and the festivals (Dec 24)
+The year turns with the story, not the clock: the season is set by the furthest realm open. Each new season opens with its **festival** — its first three game-days (a game-day is twenty minutes of play, or a night's sleep). On festival days the Green is dressed, a board by the well offers three games (Rune toss, Rune memory, Race the Green), and one game wins the festival's **ribbon** for your trophy shelf. The very first festival waits until you have found your feet (the first fight won and a site cleared, or three days gone). A festival's own set piece stands in the town once its slate is funded on Hallvard's Planning Board. Each season brings a banner and Elder Runa's lesson; each festival, a saga card to keep. In the game the verses below follow the season's banner, come with each festival, stand on the festival board, and are gathered in the Saga under **The year's turning** (only the seasons you have seen).
+
+| Season | When it comes | Its festival | Set piece (Hallvard's slate) | Who talks of it |
+|---|---|---|---|---|
+| **The Thaw** | as you set out (Gildenmark) — the first spring in twenty-eight years | **the Thaw-fair** | the Twins' Maypole on the Green's south lawn (the Maypole festival) | Greta, Benno |
+| **Summer** | Bram's bridge opens Fernheim | **the Midsummer Fires** | the Midsummer Fire Ship on the shore by the quay (Midsummer) | Rolf, Tumbler Pia |
+| **Autumn** | Mira's lift opens Cragland | **the Harvest Fires** | the Harvest Arch at the market's way in (the Harvest Fair) | Greta, Benno |
+| **Winter** | Dunn's bridge opens Cinderheim — a mild one, frost and no deep snow | **Yule** | the Twins' Yule Tree on the Green's south lawn (the Twins' Yule Tree and Yule) | Rolf, Tumbler Pia |
+| **The true spring** | after the spirits go home (after the end) | **the Blossom Feast** | the Spirits' Lantern Arch on Clock Square | the whole village |
+
+All five ribbons earn the sticker *All five festivals*. The true spring's name and its feast stay hidden until the end.
+
+**The verses** (in the game: `27zzzzZT-seasons1224.js`)
+
+*The Thaw*
+> Twenty-eight winters the white lay long;
+> now gray snow shrinks in the shadows' lee.
+> Birches bud where the birds come home —
+> the twins walk out, and the thaw walks with them.
+
+*The Thaw-fair*
+> Chalk on the board and a rune to toss,
+> the Maypole raised on the Green's south lawn —
+> the first fair kept in twenty-eight years,
+> and ribbons fly where the snow still lingers.
+
+*Summer*
+> Bram's bridge stands and the Silverrun clears;
+> warm are the nights over Fernheim's reeds.
+> Long is the light and the fires burn long —
+> summer has come where the Black Tide ran.
+
+*The Midsummer Fires*
+> The fire ship burns by the quay at dusk,
+> the sun-wheel rolls and the mead goes round.
+> Leap the embers and call your name —
+> Midsummer Fires on the shortest night.
+
+*Autumn*
+> Up Mira's lift the leaves turn gold,
+> the Scar's steep road in a russet cloak.
+> Grain in the barn and ale in the cup —
+> autumn counts all the year has given.
+
+*The Harvest Fires*
+> Under the Harvest Arch at the market's door
+> the flyting starts and the forge-off rings.
+> Sheaves on the fire for the year that was —
+> the Harvest Fires burn high and gold.
+
+*Winter*
+> Frost on the grass, but the snow stays thin;
+> low sun bright on the Cinder Chasm.
+> Over Dunn's iron the embers call —
+> a mild winter, and the last road open.
+
+*Yule*
+> The twins' Yule Tree on the Green's south lawn,
+> the Yule goat high and the hall a feast;
+> candles in windows the whole night long —
+> Yule, and the dark is not so deep.
+
+*The true spring* (after the end)
+> The spirits are home and the soul-lines shine;
+> blossom runs out where the light has run.
+> The first true spring since the gate was shut —
+> and children's voices on the Green again.
+
+*The Blossom Feast* (after the end)
+> Lanterns hang on the Clock Square arch,
+> one for each spirit that went home free.
+> The Blossom Feast for the spring that stayed —
+> and the whole saga read on the Green.
+
+### 5.7 The four fjords (Dec 24)
+Every fjord runs the same road — T1 Mira hears of the mine, T2 the harbor's longboat to the castle isle that is now the fjord, T3 the lift up the cliff, T4 the mine's floors, T5 the warden beaten and the Bergmaster freed (they teach the castle's skill), T6 three loads of ore, T7 lift and longboat home with the Bergmaster, T8 the Smeltery, T9 the tray made by the Bergmaster and Mira together — but each has its own puzzles:
+
+| Fjord (realm) | Mine | Bergmaster (teaches) | T1 how you hear | T5 freeing | T6 mining | T8 smelting | Metal |
+|---|---|---|---|---|---|---|---|
+| **Greyhollow** (Gildenmark, Thornwood shore) | the Gilded Adit | **Ulla Stonehand** (Sprint) | Mira's cracked tray | turn the old winch together | fire and strike on the beat | the charcoal clamp, then the bellows | Sea-silver |
+| **Mistfall** (Fernheim, Abbey shore) | the Drowned Drift | **Ivar Deepwater** (Shield Bash) | the Bog Isle trader's last bar, rusted through | pump the sump dry — his lock is under the water | knock for the hollow veins | the bellows | Bog-iron |
+| **Ironwall** (Cragland, Anvil shore) | the Iron Gallery | **Torvald Deepfell** (War Stomp) | Hallvard's ledger | prop the roof before the beams fall | sort ore from waste | pour at straw-gold | Fire-bronze |
+| **Ashmouth** (Cinderheim, Obsidian shore) | the Ember Rails | **Sigrun Emberhand** (Phantom) | Garrick's ingot mark (a flame over a pick) | fire-set the rockfall together | throw the cart switches | white heat with the bellows | Rime-steel |
+
+Since the four mines opened, the isle traders no longer sell the metals ("the last of the old stock"). When all four Bergmasters are home: *The four masters*, and Torvald's seal of the four hammers.
+
+### 5.8 The six elements, the forge and the gems (Dec 24)
+*Before the walls the skalds said the world was woven of six threads, and every blade remembers one of them.*
+
+> Water drowns the fire, fire burns the grass,
+> grass splits the stone, and stone drinks the water;
+> storm and shadow hunt each other round —
+> set the right gem, and the right foe falls.
+
+**The wheel.** Water beats Fire, Fire beats Grass, Grass beats Earth, Earth beats Water; Storm and Shadow beat each other. An element is weak to the one that beats it and resists its own kind and the one it beats. Monsters and gear carry up to **two** elements; a boss carries **one**.
+
+| Step | Mark | Damage (Wayfarer) | When |
+|---|---|---|---|
+| **Bane** | ▲▲ | ×2 — "struck twice over" | two of your weapon's elements both find a weakness |
+| **Weak** | ▲ | ×1.5 | your element beats one of theirs |
+| **Resists** | ▽ | ×0.6 | your element is theirs, or theirs beats it |
+| **Warded** | ▽▽ | ×0.35 — "barely scratched" | both their elements resist yours |
+
+A weapon strikes with its best element; a monster's two elements add up (weak and resist cancel). Bosses take only a nudge (×1.25 weak, ×0.8 resists). A weapon's extra element damage counts only against a foe weak to it. Familiars gain little from a weakness but lose fully to a resistance. Each element also carries a status: fire **burns**, water **slows**, grass **roots**, earth **staggers**, storm **arcs to a second foe**, shadow **drains health**. The mark beside a hit number and the Tome's "weak to / resists" lines show it — never a bare multiplier.
+
+| Element | Beats | Gem · rare gem | Status | Its kenning |
+|---|---|---|---|---|
+| 🔥 Fire | Grass | Ruby · Fire Opal | burns | *the hungry red thread* |
+| 💧 Water | Fire | Sapphire · Pearl | slows | *the cold blue thread* |
+| 🌿 Grass | Earth | Emerald · Heartseed | roots | *the green thread that splits stone* |
+| 🪨 Earth | Water | Amber · Deep Crystal | staggers | *the thread that drinks the rain* |
+| ⚡ Storm | Shadow | Topaz · Skystone | arcs | *the bright thread* |
+| 🌑 Shadow | Storm | Onyx · Moon Shard | drains | *the thread with no light* |
+
+**What each realm is made of** (the monsters' elements, counted from the game): Gildenmark mostly **grass**, then earth and shadow — bring fire. Fernheim mostly **water**, then shadow — bring earth and storm. Cragland mostly **earth**, then storm — bring grass and shadow. Cinderheim mostly **fire**, then shadow and earth — bring water and storm. The boss guardians: the Goblin King (earth), the Dark Warlock (shadow), the Swamp Witch (water), the Storm Mage (storm), the Rock Dragon (earth), the Iron Sentinel (storm), the Lava Titan (fire), the Shadow Lord (shadow); the island guardians grass, water, earth, fire by realm; Surtharn and the volcano, fire.
+
+**Forging at Garrick's.** Each lane starts from a plain blade and climbs one step at a time: the blade before it, **one gem of its element** and gold (200, 500, 1,500, 3,000). Each step waits for its realm — tier 1 from the start, tier 2 once Fernheim is open, tier 3 Cragland, tier 4 Cinderheim — so attack climbs realm by realm (1–8 Gildenmark, 8–14 Fernheim, 14–22 Cragland, 22–32 Cinderheim, 32–45 beyond).
+
+| Lane | Gem | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|---|
+| Fire swords (Iron Sword →) | Ruby | Flame Iron | Inferno Edge | Magma Cleaver | Muspel Blade |
+| Frost swords (Iron Sword →) | Sapphire | Frost Iron | Glacier Sword | Permafrost | Absolute Zero |
+| Storm swords (Iron Sword →) | Topaz | Thunder Iron | Storm Blade | Cyclone Blade | Thunder God |
+| Shadow swords (Iron Sword →) | Onyx | Dusk Iron | Umbral Edge | Nightfang | Void Reaver |
+| Earth axes (Hand Axe →) | Amber | Granite Axe | Quake Axe | Boulder Maul | Mountain's Heart |
+| Grass axes (Hand Axe →) | Emerald | Briar Axe | Thornwood Axe | Wildwood Cleaver | Verdant King |
+
+**Two-element weapons** (1,200 gold each): two finished blades and a rare gem — Stormfire Blade (Magma Cleaver + Storm Blade + Skystone), Tempest Edge (Cyclone Blade + Glacier Sword + Pearl), Magmaheart Axe (Boulder Maul + Inferno Edge + Fire Opal), Avalanche Maul (Boulder Maul + Glacier Sword + Pearl), Nightbloom Axe (Wildwood Cleaver + two Onyx + Moon Shard), and the seven of the paired gems: Ashbloom Glaive (Phoenix Ember), Tidebloom Blade (Lotus Pearl), Abyssal Edge (Abyss Pearl), Hellbrand (Obsidian Heart), Galebriar Axe (Thunderseed), Thunderpeak Maul (Lodestone), Gravewarden Maul (Grave Amber). Bows and crossbows take a base bow and two gems (Ember, Tide, Briar, Granite, Thunder and Shade bows; the war-bows with a paired gem). Staffs are made at the apothecary from a wand and a gem. **The Elemental Sovereign** — all six elements — is forged from the Muspel Blade, Absolute Zero and Thunder God with a Skystone (2,500 gold); the rest of the Sovereign set is earned by great deeds (all four boss dungeons → the axe, all boss towers → the shield, all island guardians → the crossbow, six castles → the bow, all twelve castles → the crown, all sixteen mage towers → the staff, and so on).
+
+**Gem setting** (the jeweler): armor, shields, amulets and rings take up to two elements in all — the first for one gem and 100 gold × the piece's realm, the second for two gems and 250 × realm — each adding resistance to that element.
+
+**Where the gems come from.** Gems are a reward for adventuring, not a purchase:
+
+| Source | What it gives |
+|---|---|
+| A castle warden, tower or mage-tower master, island guardian (first win) | the gems of **its own element(s)** (two of one, or one of each), and Dungeon Coins |
+| A realm boss (first win) | two of its element's gem and its **rare** gem |
+| A treasure site's vault (first win) | the realm's rare gem, a realm gem, raw iron |
+| Chests, caches and camps | the realm's gems — which are the ones **the next realm is weak to** (Gildenmark: emerald, amber, ruby · Fernheim: sapphire, emerald, onyx · Cragland: amber, topaz, sapphire · Cinderheim: ruby, onyx, topaz) |
+| Strong monsters | Alphas and site elites always drop the gem of their element; two-element monsters now and then; any monster rarely (a little more likely each time it does not) |
+| The jeweler (Iva) | one of each common gem at a time, for five times its worth in gold **and** three Dungeon Coins; the shelf refills each time you clear another place; topaz and onyx only from Cragland on; rare gems are never sold |
+| The paired gems | Phoenix Ember (Gildenmark's Ember-and-Thorn warden; fire and grass Alphas), Lotus Pearl (Fernheim's water-and-grass wardens; the Mire Tower), Abyss Pearl (the water-and-shadow warden of Fernheim — now Mistfall's mine warden; the Drowned Lighthouse), Obsidian Heart (Cinderheim's boss guardians; fire and shadow Alphas), Thunderseed (the Rootspire and the Lightning Rod; grass and storm Alphas), Lodestone (Cragland's boss guardians), Grave Amber (the earth-and-shadow warden of Cinderheim — now Ashmouth's mine warden; the Monolith) |
+
 ---
 
 ## Part 6 · Every cut-scene line (from the game)
@@ -211,7 +355,7 @@ Generated from the game's files; `{w}` is the twin you play, `{H}`/`{O}` the twi
 | `pn_saga_quiet_b` | Only Gildenmark was left — and the Long Quiet, when the dead drifted at the edge of the light. |
 | `pn_saga_gate` | High above, a golden gate had shut. On the high seat of the gods sat someone in a golden mask. |
 | `pn_saga_orbs` | In a dark hall far above, two great lights float side by side, asleep — and something in a golden mask keeps watch. |
-| `pn_saga_tattoo` | Forty spirits free: across all Runeheim the lines of light join into one great tree — and above the lake, the clouds begin to open. |
+| `pn_saga_tattoo` | Forty spirits free: across all Runeheim the lines of light join into one great tree — and under the lake, something old begins to shine. |
 | `pn_fh_crumble` | The false god falls. His golden mask rolls down the steps of the empty high seat — and the citadel begins to shake. |
 | `pn_fh_doors_{w}` | Behind the high seat, golden doors carved with ravens and falcons swing open: the feast hall of the gods. |
 | `pn_fh_orbs` | Inside, two great orbs of light float joined like an infinity sign. Something stirs within them — and the Lodestar trembles in your hand. |
@@ -361,20 +505,24 @@ Generated from the game's files; `{w}` is the twin you play, `{H}`/`{O}` the twi
 
 | id | sev | What | Proposal |
 |---|---|---|---|
-| L-30 | S2 | Sky-port leftovers in 17 game files: the Tome's realm road and Vela's entry, the old lessons, the journal's "Sky ports", the sky mounts' texts, the Sovereign Bow's "Defend all four Sky Ports", the Skysilk quest, the sandbox | one clean-up pass to round 173's rules (Lab: Saga & lore) |
-| L-31 | S4 | Vela's crossing has no cut-scene (Bram, Mira and Dunn have theirs) | paint `pn_build_vela`: the passes open over the Ember Wall |
+| L-30 | S2 | Sky-port leftovers in 17 game files: the Tome's realm road and Vela's entry, the old lessons, the journal's "Sky ports", the sky mounts' texts, the Sovereign Bow's "Defend all four Sky Ports", the Skysilk quest, the sandbox | **Kris, Dec 24: clean them all** — done Dec 24: the live lines reworded (Vela's spyglass, the eagle, the Tome's road, the Skysilk line, the realm list behind ZSKY173.cut); the code that no longer runs since round 173 (the sky scene, its shop, lessons, sandbox rows, music notes) is listed in `lore_rules.json` `dead_code` and skipped by S2 |
+| L-31 | S4 | Vela's crossing has no cut-scene (Bram, Mira and Dunn have theirs) | **Kris: paint it** — request next round |
 | L-32 | S3 | Two Hjaltis: the spirit chained at Muspelheim's gate, and spirit Sigrid's living apprentice in a hamlet after the end | rename the apprentice (Toki) |
 | L-33 | S4 | Two unused fairy-monarch designs carry taken names (Hallvard, Cindra) | rename them if they are ever used |
 | L-34 | S4 | The Lab's saga map still plans a Gildenmark fairy monarch; the game has monarchs only in Fernheim, Cragland, Cinderheim | drop it from the map |
-| L-35 | S3 | The child spirits (Bersi, Ragna, Joreid, Mord) and the rule that no child but the twins is pictured before the end | words stay; in pictures they are drawn as small grown spirits (Lab) |
+| L-35 | S3 | The child spirits (Bersi, Ragna, Joreid, Mord) and the rule that no child but the twins is pictured before the end | **Kris: child spirits are fine** — only living children are kept out until the spirit cycle is restored (the twins excepted). Closed |
 | L-36 | S4 | The painting list gives the spirits other trades than their files: Joreid "a tanner" (she was three), Mord "a miller", Bersi "a shipwright" | match the files |
-| L-37 | S3 | Benno's bakery has no counter since Dec 23, and his story is the merchant's | Kris: keep the bakery (a few loaves and the honey-cake molds) or fold him into Tilda's |
+| L-37 | S3 | Benno's bakery has no counter since Dec 23, and his story is the merchant's | **Kris: keep it, story-only** — Benno the baker with Old Mother and his quest; the bakery sells nothing |
 | L-38 | S3 | An old notice "four forges rise from the sea, and Muspelheim wakes" (all at once) vs one forge per realm (round 146) | check it never shows; remove |
-| L-39 | S4 | The 40th-spirit caption "above the lake, the clouds begin to open" plays after the end, when Asgard is already in the lake | "…and under the lake, something old begins to shine." |
+| L-39 | S4 | The 40th-spirit caption "above the lake, the clouds begin to open" plays after the end, when Asgard is already in the lake | **Kris: change it** — done ("…and under the lake, something old begins to shine.") |
 | L-40 | S4 | The opening says "No child had been born alive in a lifetime" — it was twelve years | keep (the village's feeling), or "in twelve long winters" |
+| L-42 | S3 | Asgard's two other gate styles have no open painting | **Kris: paint them** (asgB/asgC_gate_open); the great gate's open painting stands in |
 | L-41 | S4 | The agent context files (`docs/agent-context/zola-saga.md`, the project's `claude/agent-context/zeldara-saga.md`) are older than this book ("Cinderheim burn", Zeldara) | this book replaces them; they point here |
+| L-43 | S3 | Runa's old village fund called the Thaw's festival "the Blossom Feast" (that is the true spring's, after the end) | done Dec 24: "Fund the Thaw-fair" |
+| L-44 | S3 | Mira's tray rows still said the metal comes from the isle traders ("Sea-silver (the Corsair Isle trader)") | done Dec 24: with every mine open they name the mine and the Smeltery (27zzzzZS) |
+| L-45 | S4 | The paired gems Phoenix Ember and Lodestone name castle wardens q1_d and q2_d that do not exist (only three castle isles per realm) | check `03c-arms-r45.js` GEMS2 sources; give those gems another warden or a mage tower |
 
-**The newest lore check** (`docs/lore/lore-report-source.md`): 44 findings — S2 43, S6 1.
+**The newest lore check** (`docs/lore/lore-report-source.md`): 1 findings — S6 1.
 
 ---
 
@@ -1253,9 +1401,9 @@ Wren wants to be you. Specifically, she wants to be the one who goes out. She ha
 | Realm | Fjord | Bergmaster |
 |---|---|---|
 | Gildenmark | Greyhollow (the Gilded Adit) | **Ulla Stonehand** — teaches Sprint; she and Mira make the first tray together |
-| Fernheim | Mistfall | **Ivar Deepwater** |
-| Cragland | Ironwall | **Torvald Deepfell** — gives you the seal of the four hammers |
-| Cinderheim | Ashmouth | **Sigrun Emberhand** |
+| Fernheim | Mistfall (the Drowned Drift) | **Ivar Deepwater** — teaches Shield Bash; chained where the sump water rises |
+| Cragland | Ironwall (the Iron Gallery) | **Torvald Deepfell** — teaches War Stomp; gives you the seal of the four hammers |
+| Cinderheim | Ashmouth (the Ember Rails) | **Sigrun Emberhand** — teaches Phantom Veil; fire is an old friend |
 
 Before the walls, the four masters kept the mines; when the masked wardens came up the fjords they sealed the richest veins and were led away in chains (the cut-scenes *Before the walls*, *The mountain wakes*, *The first smelt*, *The four masters*).
 
@@ -1688,7 +1836,128 @@ would be kept. On the Ash Night the stars on his robe went cold one by one. He g
 
 *After the fight:* - One of the stars on my robe is warm again. Only one. But it is warm. Take the Inferno. I will keep counting — upward now.
 
-### 9.13 Guardians
+### 9.13 The adversaries — every boss, guardian and monster
 
-Dungeon guardians: Goblin King, Swamp Witch, Rock Dragon, Lava Titan; Tower guardians: Dark Warlock, Storm Mage, Iron Sentinel, Shadow Lord; Island guardians: Pirate Captain, Swamp Titan, Lava Colossus, Frost Lord. (Their painted names and forms: the Tome.)
+The ones the story turns on first, then every boss and guardian the game names, then the monsters of each realm. The Tome holds their painted forms, weaknesses and phases.
+
+#### The two great enemies
+
+- **Solmyrk, the Black Sun** — on Odin's stolen high seat in Asgard's citadel (its floors: Heimdall's Watch, Valhöll, the Norns, Yggdrasil, the Throne). Three forms (the Allfather's Mask → the Cracked Mask → the Storm That Ends the World), light shielding him and dark leaving him open, each form darker. Named only as "the one in the golden mask" until he rises.
+- **Surtharn, Tyrant of Muspelheim** — on the burning throne below Muspelheim's four halls of trial (the Chain Lifts, the Lava Rafts, the Ash-warden Fortress, the Falling Bridges). Six forms, each with its panel: the Molten Colossus, the Forge-king, the Ash Tyrant (driving the bound spirits before him), the Horned Jötunn (the Sword of Flame), the Obsidian Warlord, the Living Volcano. Warded by Muspelheim: ×0.35 from every element, ×2 from Sovereign. After his fall the mountain holds you until the Lodestar is made, then sinks — the escape climbs five collapsing floors against the clock.
+
+#### The forge-masters (the mini-volcanoes)
+
+| Forge | Realm | Master | Their three phases (the game's own lines) |
+|---|---|---|---|
+| the Ember Forge | Gildenmark | **Brokk, the Bellows-Wyrm** | Brokk uncoils from the forge-fire! → Brokk burrows into the coals — the floor will burst! → The bellows burst — the whole hall breathes fire! |
+| the Cinder Forge | Fernheim | **Hissa, the Quench-Hag** | Hissa rises from the quench pool! → Hissa floods the hall — islands of rock in scalding water! → Hissa boils it all — stay in the dry! |
+| the Clinker Forge | Cragland | **Krag, the Slag Troll** | Krag lumbers out of the crucible! → Krag hurls molten boulders and shakes ore loose! → Krag armors himself in cooling slag — break the shell! |
+| the Ash Forge | Cinderheim | **Sinda, the Chainmistress** | Sinda rises from the chain throne! → Sinda chains the hall into lanes! → Sinda wraps herself in chained spirits — free them with your magic! |
+
+Each forge: floor 1 its old trial (the Ember Maze, the Steam Climb, the Slag Puzzle, the Ash Escape), floor 2 the spirit galleries (five chained spirits digging), floor 3 the hearth hall (five more, and the master, warded like Surtharn). The master's key opens the next forge; once the master falls there is no leaving until the Heartglass is made. In the early volcano trials (the boss rush) Surtharn's servants: Ember Wraith, Magma Spitter, Obsidian Golem, Cinder Phoenix, Lava Wyrm, Ashen Knight, Pyrokraken, Inferno Wraith.
+
+#### The Binders
+
+Surtharn's chain-keepers of fire, one at each of the forty bindstones: a strong monster of that realm (about 6.4× health, 1.25× size, 1.3× attack) that shows itself when you come close, only in realms you have opened, and stays dead once beaten. The cruelest Binder of each realm keeps that realm's great spirit in the deep of its boss dungeon. By name: Grimkell, Hrafn, Skuli, Kolgrim, Svarthof, Ormarr, Bolli, Thorgaut, Hjalmar, Ulfhedin, Vandrad, Skarphedin, Glum, Hauk, Ljot, Morgrim, Ozur, Sigtrygg, Tjorvi, Vemund, Atli, Bardi, Drafli, Eldgrim, Falki, Gorm, Hrolf, Illugi, Jokul, Kari, Skorri, Narfi, Onund, Raknar, Snaeulf, Thrand, Brodd, Vagn, Yngvar, Zorvald. The **ash-wardens** guard Muspelheim's fortress; the **masked wardens** took the builders and the Bergmasters.
+
+#### The realms' boss dungeons
+
+Open from the start; the guardian's fall wins the realm's mount, and the great spirit in its depths gives the soul gem.
+
+| Name | Where | Look | In the fight |
+|---|---|---|---|
+| **Goblin King** | Gildenmark ★ dungeon (exit portal) | A fat goblin king with a crooked crown, red cape and spiked club. | Rushes you and throws a fan of arrows (scatter shot). |
+| **Swamp Witch** | Fernheim ★ dungeon (exit portal) | A crooked bog witch in a moss-green hat with a bubbling cauldron. | Circles you and hurls green bog-flame. |
+| **Rock Dragon** | Cragland ★ dungeon (exit portal) | A stone-scaled dragon with crystal spines and a molten throat. | Charges, then sprays a spread of fire. |
+| **Lava Titan** | Cinderheim ★ dungeon (exit portal) | A towering golem of cooled magma with a blazing core. | Slow; stomps shockwaves around itself. |
+
+#### The realms' boss towers
+
+Opened by the four sigil quarters; the master builder is held at the top.
+
+| Name | Where | Look | In the fight |
+|---|---|---|---|
+| **Dark Warlock** | Gildenmark ★ tower (top floor) | A horned warlock in a violet hood, runes orbiting his staff. | Blinks around the room and fires homing hexes. |
+| **Storm Mage** | Fernheim ★ tower (top floor) | A white-bearded mage in a storm-blue hat, lightning on his staff. | Strafes and calls lightning bolts. |
+| **Iron Sentinel** | Cragland ★ tower (top floor) | A riveted iron colossus with a furnace eye and a piston hammer. | Marches forward and fires scatter bolts. |
+| **Shadow Lord** | Cinderheim ★ tower (top floor) | A crowned shadow with violet flames and trailing chains. | Teleports and launches seeking shadow bolts. |
+
+#### The familiar isles
+
+The guardian of each isle's dungeon; beaten, the realm's familiar joins you.
+
+| Name | Where | Look | In the fight |
+|---|---|---|---|
+| **Pirate Captain** | Pirate Cave (Gildenmark island) | A pirate captain in a crimson coat and tricorn, cutlass drawn, parrot on the shoulder. | Rushes in with cutlass slashes. |
+| **Swamp Titan** | Bog Grotto (Fernheim island) | A moss-covered troll titan with a log club. | Stomps the ground — shockwave rings. |
+| **Lava Colossus** | Ember Cave (Cragland island) | A basalt colossus with lava running between its columns. | Heavy stomps that shake the cave floor. |
+| **Frost Lord** | Frost Spire (Cinderheim island) | An ice-crowned lord in pale blue robes with a frozen staff. | Teleports and strikes with frost. |
+
+#### The castle isles' wardens
+
+Each holds a teacher in chains (Part 9.8).
+
+| Name | Where | Look | In the fight |
+|---|---|---|---|
+| **The Thorn Knight** | Thornwood Keep | A knight wrapped in living briars. | Charges and slashes; thorns hurt when you hit him up close. |
+| **Baron Goldcrest** | Sunflower Château | A pompous golden baron with a rapier. | Fast rapier combos and a dazzling sun-flash. |
+| **The Mill Ogre** | Windmill Bastion | A huge ogre who turns the mill by hand. | Heavy slams and thrown grain sacks. |
+| **Lotus Naga Queen** | Lotus Water Palace | A crowned naga with lotus-pink frills. | Water beams and poison spit from the pools. |
+| **The Drowned Abbot** | Drowned Abbey | A waterlogged abbot reading from a soaked tome. | Rings of water and summoned drowned monks. |
+| **Mangrove Chieftain** | Mangrove Fort | A walking mangrove wearing a war-mask. | Root slams and vine pulls. |
+| **Forge-Thane Bruk** | Dwarven Hold | An armored dwarf lord with a forge hammer. | Hammer slams that leave burning slag; tough armor. |
+| **The Frost Queen** | Glacier Citadel | An ice queen with crystalline wings. | Freezing beams and ice walls. |
+| **Roc Lord Skyrend** | Eyrie Castle | A giant roc wearing a golden crest. | Dives from above and blasts you with wind. |
+| **The Obsidian Jailer** | Obsidian Bastille | A black-glass jailer with chain arms. | Chain pulls, slams and reflecting armor. |
+| **High Priest Ignis** | Ember Sanctum | A fire priest crowned in flame. | Fire rings, meteors and burning ground. |
+| **The Bone King** | Bone Throne Keep | A crowned skeleton-king in chains. | Raises bone minions and hurls cursed skulls. |
+
+#### Second forms
+
+What the guardians become in their second phase.
+
+| Name | Where | Look | In the fight |
+|---|---|---|---|
+| **Goblin Warlord** | Goblin King · phase 2 · The Throne Warren | Bigger, horned and armored; a war-axe and a spiked shield. | Charges, cleaves in a wide arc and hurls fire-pots. |
+| **Hexlord Warlock** | Dark Warlock · phase 2 · The Moonlit Canopy | Grows shadow wings and a crown of runes. | Blinks around, fires fans of homing hexes and a sweeping beam. |
+| **Bog Hag** | Swamp Witch · phase 2 · The Sunken Grotto | A plague-masked hag trailing bog gas. | Poison clouds, lobbed brew and bog frogs; a ✨ ward only spells break. |
+| **Mire Matriarch** | Swamp Witch · phase 3 · The Cauldron Pit | The witch becomes a giant glowing toad-queen. | Leaps, tongue-pulls you in, drains life, calls leeches; ✨ ward and 🏹 guard. |
+| **Tempest Mage** | Storm Mage · phase 2 · The Cathedral Rooftop | Storm-winged, lightning crackling in his beard. | Lightning beams, gusts that shove you to the edge; 🏹 guard only arrows break. |
+| **Storm Avatar** | Storm Mage · phase 3 · The Eye of the Storm | Pure living storm: a crackling ball of cloud and light. | Gapped lightning rings, strikes if you stand still, storm sprites; ✨ ward. |
+| **Crystal Drake** | Rock Dragon · phase 2 · The Geode Hollow | Its stone scales turn to glowing crystal. | Crystal breath, shard volleys that ricochet, crystal golemlings; 🛡 plate. |
+| **Earthshaker Wyrm** | Rock Dragon · phase 3 · The Chasm Bridge | A mossy, ancient wyrm that shakes the mountain. | Slams that crack the bridge, charges, falling rocks; 🛡 plate + ✨ ward. |
+| **Crystal Drakeling** | Rock Dragon · phase 4 ally | A young crystal drake. | Darting lunges and crystal spit. |
+| **Siege Sentinel** | Iron Sentinel · phase 2 · The Gear Hall | Bolted-on siege plates and a steam hammer. | Hammer slams, mortar lobs, repair drones; 🛡 plate. |
+| **Colossus Engine** | Iron Sentinel · phase 3 · The Observatory Dome | A towering engine of plates and star-lenses. | Rotating star-beams, pulls you in, shock rings; 🛡 plate + 🏹 guard. |
+| **Sentinel Prime** | Iron Sentinel · phase 4 · The Star Forge | Gold-plated, a drill arm and a furnace heart. | Drill charges, beams, walls; two Forge Guardians fight with it. |
+| **Forge Guardian** | Iron Sentinel · phase 4 ally | A soot-black forge construct. | Hammer slams that leave burning slag. |
+| **Magma Titan** | Lava Titan · phase 2 · The Cooling Crust | Cracks glow brighter; lava runs down its arms. | Slams leave lava pools, lobbed magma, magma vents; 🛡 plate. |
+| **Obsidian Colossus** | Lava Titan · phase 3 · The Lava Falls Terrace | Cooled into jagged black glass. | Glass-shard fans, reflecting armor, charred zombies; 🛡 plate + 🏹 guard. |
+| **Molten Behemoth** | Lava Titan · phase 4 · The Caldera Rim | A horned molten beast. | Charges, burning aura, meteor marks; ✨ ward + 🛡 plate + 🏹 guard. |
+| **Umbral Lord** | Shadow Lord · phase 2 · The Shattered Sanctum | Darker, chains dragging behind. | Blind clouds, homing shadows, drain; ✨ ward. |
+| **Eclipse Knight** | Shadow Lord · phase 3 · The Hall of Mirrors | A black knight with an eclipse-gold edge. | Sword combos, swaps places with you, mirror echoes; 🛡 plate + 🏹 guard. |
+| **Void Sovereign** | Shadow Lord · phase 4 · The Starless Void | A great eye in the void, tendrils trailing. | Twin beams, gravity pull, void rifts, shadow wraiths; ✨ ward + 🏹 guard + 🛡 plate. |
+| **Shadow Lord Ascendant** | Shadow Lord · phase 5 · The Dawn Altar | The last form, crowned in stolen dawn-fire. | Everything at once — and two Shadow Twins fight beside it. |
+| **Shadow Twin** | Shadow Lord · phase 5 ally | A flickering copy of the Shadow Lord. | Blinks and fires homing shadow bolts. |
+
+#### The side sites' guardians (round 175g)
+
+**Quillmoth, the Page Warden** (elven library); **Sir Hollowhelm, the Pale Warden** (pale keep); **Mother Mireshroom** (mushroom forest); **Lunara, the Glass Heron** (moonglass); **Gemback, the Crystal Crab** (crystal grotto); **Gnarlroot, the Hollow King** (root hollow); **Galewing, the Cloister Griffin** (sky cloister); **The Dusk Herald** (rivendell); **Pillarbane, the Stone Colossus** (pillared hall); **Ashmirror, the Still Wraith** (reflecting hall); **Rumblehide, the Boulder Tortoise** (boulder field); **Coilmaw, the Ember Wyrm** (spiral chasm).
+
+#### The mage-tower masters
+
+Sixteen, four per realm (Part 9.12); beating them all gives the Sovereign staff. Once freed they speak as they were before the dark.
+
+#### Keepers, Alphas, camps and echoes
+
+- **The Keeper** of each site floor carries its key (not on Hearthside) and never walks alone.
+- **Alphas** and **bounties** roam each realm; **camps** guard something and grow from camps to rune-posts to outposts once cleared.
+- **The crypt of echoes** keeps every guardian you have beaten as a stone echo in its windows, to face again.
+
+#### The monsters of each realm (252)
+
+- **Gildenmark** — the open land: Meadow Goblin, Thistle Hog, Puffcap, Hedge Sprite, Tunnel Nipper, Scarecrow Warden, Bumble Knight, Dustwing Moth, Runestone Crawler, Jackalope, Goblin Kite-Rider, Bramble Wolf, Barrow Skeleton, Clover Slime, Harvest Mantis, Pooka, Hill Gnoll, Echo Phantom, Floatrock Gargoyle, Dung Roller Beetle; the boss dungeon: Goblin Cutthroat, Goblin Tunnel Brute, Root Gnasher, Bone Hound, Shield Goblin, Capmaul, Rat Swarm, Barrow Knight, Clay Golemling, Rabid Boarling, Goblin Slinger, Skeleton Archer, Spore Spitter, Blowgun Goblin, Glowworm Lurker, Bone Ballista, Trap-Setter Kobold, Hive Keeper, Shade Sniper Imp, Pebble Sprite; the boss tower: Pixie Hexer, Glyph Scribe, Dawn Acolyte, Snapping Grimoire, Candle Wraith, Ley Mote, Mirror Sprite, Petal Witch, Clockwork Owl, Fae Enchantress, Runic Sentry Orb, Apprentice Conjurer, Starlight Wisp, Ink Imp, Wind Sylph, Illusionist Gnome, Rose Dryad, Lantern Familiar, Chime Wisp, Gilded Wand-Knight.
+- **Fernheim** — the open land: Bog Serpent, Mud Troll, Lily Lurker, Glowfrog Croaker, Leech Swarm, Mire Crab, Will-o\, Peat Walker, Snapping Shellback, Mangrove Strangler, Bloodgnat Cloud, Reed Stalker, Waterlogged Revenant, Storm Eel, Heron Knight, Moss Golem, Slime Newts, Stilt Bandit, Fog Phantom, Bog Hydra; the boss dungeon: Drowned Guard, Sludge Brute, Gator Raider, Crypt Crawler, Leech Knight, Mold Zombie, Barnacle Brute, Rootbound Thrall, Skitter Crabs, Naga Temple Guard, Spitfrog Sniper, Harpoon Lizard, Bubble Crab, Mud Mortar Troll, Dart Naga, Coral Archer, Ink Squid, Hole Eel, Gnat Caller, Bog Lantern Thrower; the boss tower: Swamp Witch, Tide Caller, Mist Weaver, Moon Moth Mage, Hex Toad, Rain Wisp, Reflecting Nymph, Leech Warlock, Bubble Siren, Lily Oracle, Mire Shaman, Coral Enchantress, Water Elemental, Frost-lotus Priestess, Kelp Wraith, Rune Eel Familiars, Glass Jellyfish, Plague Alchemist, Storm Heron Wraith, Drowned Bell-ringer.
+- **Cragland** — the open land: Mesa Golem, Cliff Harpy, Crag Ram, Frost Wolf, Geode Crab, Gale Roc, Rockslide Beetle, Yeti Stomper, Chess Knight, Chess Rook, Starfall Shard, Dwarven Automaton, Night Watcher Owl, Wind-harp Specter, Ridge Troll, Craglings, Glacier Wyrm, Bristleback Bear, Mesa Scorpion, Glass-winged Wyvern; the boss dungeon: Dwarf Revenant Axeman, Crystal Golemling, Deep Mole Brute, Frost Ghoul, Stone Gargoyle, Cave Troll, Labyrinth Bull, Crystal Spider, Shield-wall Dwarves, Rock Hopper, Iron Sentinel, Ghost Crossbowman, Geode Spitter, Icicle Bats, Minecart Bomber, Echo Bat, Boulder Roller Goblin, Frost Archer, Oil Kobold, Prism Eye; the boss tower: Storm Mage, Astronomer Lich, Frost Cantor, Gravity Adept, Cloud Sylph, Chessmaster Wraith, Crystal Resonator, Wind Monk, Aurora Wisp, Clockwork Orrery, Stone-speaker Druid, Blizzard Witch, Echo Sage, Cloister Seraph, Rune Sentinel Statue, Telescope Eye, Hailstone Imp, Frostbound Spellblade, Thunderbird, Void Scholar.
+- **Cinderheim** — the open land: Fire Imp, Ash Wraith, Lava Titan, Rock Dragon, Magma Slug, Cinder Hounds, Obsidian Stalker, Sulfur Toad, Ember-flower Mimic, Basalt Golem, Dragon-bone Revenant, Forge Automaton, Ash Moth Swarm, Lava Eel, Chained Gargoyle, Pyre Cultist, Salamander Wyrmling, Cinder Scorpion, Scorched Paladin, Phoenix Chick; the boss dungeon: Magma Brute, Obsidian Blademaster, Hellhound Alpha, Ember Berserker, Bone-pit Ghoul, Slag Golem, Salamander Warrior, Chain Warden, Charred Zombies, Molten Mimic, Imp Bombardier, Magma Spitter, Obsidian Archer, Ember Sniper Cultist, Sulfur Bomber Beetle, Cinder Slinger, Lava Pit Serpent, Ash Crossbowman, Brimstone Eye, Flame Kite Goblin; the boss tower: Dark Warlock, Pyromancer, Obsidian Sorceress, Cinder Lich, Magma Elemental, Forge Artificer, Flame Djinn, Smoke Wraith, Ash Oracle, Brimstone Summoner, Dragon Cult Priest, Soul Furnace, Eclipse Witch, Salamander Sage, Meteor Caller, Chainmaster Warlock, Phoenix Mage, Volcanic Hexer, Runic Ember Construct, Flame Wisp; forge: Bellows Imp, Coalback Tortoise, Scald Wraith, Quench Golem, Slag Crawler, Ore Hurler, Chain Jailer, Ember Banshee; asgard: Einherjar Berserker, Einherjar Shield-maiden, Einherjar Archer, Gjallar Warden.
 

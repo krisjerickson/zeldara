@@ -69,13 +69,18 @@ def grab_obj(text, name):
         if ins:
             if c == '\\': j += 2; continue
             if c == ins: ins = None
-        elif c in '"\'': ins = c
+        elif c in '"\'`': ins = c
         elif c in '{[': depth += 1
         elif c in '}]':
             depth -= 1
             if depth == 0: break
         j += 1
     try: return json.loads(text[i:j + 1])
+    except Exception: pass
+    try:      # a minified build: keys without quotes, double-quoted strings — let node read the literal
+        import subprocess
+        r = subprocess.run(['node', '-e', 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{process.stdout.write(JSON.stringify(eval("("+s+")")))})'], input=text[i:j + 1], capture_output=True, text=True, timeout=60)
+        return json.loads(r.stdout) if r.returncode == 0 else None
     except Exception: return None
 
 def parse_md(f):
@@ -107,6 +112,15 @@ def load_source():
     registries(G, G['_js'])
     return G
 
+def saga_sets(js):
+    """the saga cut-scene captions: ZSAGA_SETS and every set added to it later, the same way for the source and a built (minified) game"""
+    S = grab_obj(js, 'ZSAGA_SETS') or {}
+    for mm in re.finditer(r'\bZSAGA_SETS\.(\w+)\s*=\s*(?=\[)', js):
+        v = grab_obj(js[mm.start():].replace('ZSAGA_SETS.' + mm.group(1), 'var ZSAGA_X', 1), 'ZSAGA_X')
+        if isinstance(v, list): S[mm.group(1)] = v
+    out = {k: [[str(x[0]), str(x[1])] for x in v if isinstance(x, list) and len(x) >= 2 and str(x[0]).startswith('pn_')] for k, v in S.items() if isinstance(v, list)}
+    return {k: v for k, v in out.items() if v}
+
 def load_bundle(path):
     html = open(path, encoding='utf-8', errors='ignore').read()
     G = {'strings': [], 'people': [], 'voice': grab_obj(html, 'ZVOICE_LINES'), 'npc': grab_obj(html, 'ZNPC'), '_js': html}
@@ -120,10 +134,7 @@ def registries(G, js):
     G['monarchs'] = [(a, int(q), n, t) for a, q, n, t in re.findall(r"\['(\w+)',(\d),'([^']+)','([^']+)'", js) if a.endswith(('queen', 'seraph', 'warden', 'archon', 'oracle', 'sovereign', 'matriarch'))]
     G['cast'] = re.findall(r"CH\('([^']*)','([^']*)','([^']*)','([^']*)'", js)
     G['great'] = re.findall(r"\{n:'([^']+)',was:'([^']+)'\}", js)
-    G['sets'] = {}
-    m = re.search(r'var ZSAGA_SETS=\{(.*?)\n\};', js, re.S)
-    for blk in re.finditer(r"(\w+):\s*\[((?:\s*\[[^\]]*\],?)+)\s*\]", (m.group(1) if m else '')):
-        G['sets'][blk.group(1)] = re.findall(r"\['(pn_[^']+)',\s*'((?:[^'\\]|\\.)*)'\]", blk.group(2))
+    G['sets'] = saga_sets(js)
 
 # ── the lines, with when they can be heard ──────────────────────────────────────────────────────────────────────
 def lines(G):
@@ -156,8 +167,9 @@ def check_text(G):
     for w, s in pool:
         for r in RULES['stale']:
             if re.search(r['rx'], s): add('S1', r['sev'], w, s, r['why'], r['fix'])
+        dead = w.startswith('src/js/') and w[7:] in RULES.get('dead_code', {}).get('files', [])
         for r in RULES['removed']:
-            if re.search(r['rx'], s, re.I): add('S2', r['sev'], w, s, r['why'], r['fix'])
+            if not dead and re.search(r['rx'], s, re.I): add('S2', r['sev'], w, s, r['why'], r['fix'])
         if re.search(RULES['spelling']['rx'], s, re.I) and not re.search(r'\bGrey[a-z]*[A-Z]|\bGrey(?:hollow|snow|horn|mane|stone)', s):
             for m in re.finditer(RULES['spelling']['rx'], s, re.I):
                 if m.group(0)[0].isupper() and m.group(0).lower().startswith('grey'): continue

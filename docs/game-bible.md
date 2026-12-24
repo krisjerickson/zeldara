@@ -13,6 +13,8 @@
 
 Severity for findings: **S1** blocks play or loses progress · **S2** wrong behaviour / clearly broken look · **S3** polish · **S4** idea.
 
+> **Dec 24:** the project copy (`claude/148-the-game-bible.md`) is the fuller one — it adds §W (walk through / on top / behind) and the R rows R-77 … R-170. Until this file is synced from it, read both.
+
 ---
 
 ## A — Start, menus, saves
@@ -85,7 +87,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | D10 | Harbour and ships | Ships per stage moor by the piers; the harbor hut solid | [V] | R-5 |
 | D11 | Village people | Oswin, Runa (board), Nell (pier), Hallvard (ledger), Rolf (tavern), Pia, the watchman, the fairy at the waystone; each with a painted portrait and voice in the dialogue box | [F] talk to each | — |
 | D12 | Village fund and planning | The board, the ledger, funded upgrades appear | [F] | — |
-| D13 | Festivals | Three days of games on the Green each season, a ribbon | [F] | — |
+| D13 | Festivals | The first three game-days of each new season (Thaw-fair, Midsummer Fires, Harvest Fires, Yule; the Blossom Feast after the end): games on the Green, a ribbon, the season's set piece once funded on Hallvard's board. Each season and festival has its verse (the book §5.6): after the season's banner, with the festival, on the festival board, and in the Saga under "The year's turning" (seasons seen only; 27zzzzZT) | [F]; [V] the verse card and the Saga block | R-165 |
 | D14 | Village lights | Lamps by district, windows warm at night, no flicker storms | [V] at night | R-27 |
 | D16 | Villagers stay in the village | Villagers' figures are only ever in the village. Allowed outside: Nell on her pier, Pia at her north-meadow camp, the fjord's folk, your twin on a quest walk, the watchman's round, a villager leading you on a set task. Words from afar come by dialogue box only (Kris, Dec 22) | [S] every `_villageNPCs` figure and Oswin's first-walk figure within village radius + 10 tiles while the hero is far away | R-64 |
 | D17 | The World Tree on the Green | The tree emblem and its runes glow evenly (no strong pulsing), the whole tree lit; at night the Green is dark around the glow, not washed | [V] day and night | R-58, R-63, R-72 |
@@ -116,23 +118,23 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | F2 | Sailing | Longboat crossing, arrival at the dock | [F] | — |
 | F3 | Familiar isles | Their own creatures, trader, well, captain, familiar | [F] | — |
 | F4 | Castle isles | Castle on its isle, warden, teacher in chains, skill learned | [F] | — |
-| F5 | Greyhollow Fjord | Pictures at village size; mountain wall (cliff, grey on the map) round the mine; lift with no mini-game | [V][F] | R-31, R-42b |
-| F6 | The Gilded Adit and Ulla | Door picker over the mine's painting; floors, the warden, the winch, fire-and-strike, home with Ulla | [F] (sandbox Ⅹ row) | R-40, R-41, R-43 |
-| F7 | Smelting and the first tray | Clamp, bellows, ingot; Mira and Ulla's tray scene | [F] | — |
+| F5 | The four fjords | Greyhollow (Gildenmark), Mistfall (Fernheim), Ironwall (Cragland), Ashmouth (Cinderheim) — each the castle isle it replaced, named so on the voyage screen. Pictures at village size (Mistfall, Ironwall and Ashmouth in their realm's look once painted, r1224; until then the Greyhollow pieces tinted); the mountain wall (cliff, gray on the map) round the mine and **all rock behind the mine's mouth, no water** (27zzzzZ5); the lift with no mini-game | [V][F] each fjord | R-31, R-42b, R-161, R-164 |
+| F6 | The mines and the Bergmasters | Door picker over the mine's painting; floors with the realm's own pieces (its vein; pumps and the wheel at Mistfall, timbering at Ironwall, fire-setting at Ashmouth); the warden; then each fjord's own games (27zzzzZS): Greyhollow — the winch, fire and strike · Mistfall — pump the sump dry, knock for the hollow veins · Ironwall — prop the roof, sort ore from waste · Ashmouth — fire-set the rockfall, the cart switches; home with the Bergmaster, who teaches the castle's skill | [F] sandbox Ⅹ rows and ⛏ Fjords & mines (every fjord, every step) | R-40, R-41, R-43, R-164 |
+| F7 | Smelting and the trays | The Smeltery works once any Bergmaster is home. Greyhollow: clamp, then bellows · Mistfall: the bellows · Ironwall: pour at straw-gold · Ashmouth: white heat (a hotter, narrower band). Each tray made by its Bergmaster and Mira together; the isle traders no longer sell any of the four metals; all four home → *The four masters* and the seal of the four hammers | [F] | R-164 |
 | F8 | Island pickups | Food and loot have Tab prompts on isles too | [F] | R-25 |
 
 ## G — Combat and balance
 
 | ID | Element | Expect | Test | Past |
 |---|---|---|---|---|
-| G1 | Elements | Fire, water, grass, earth, storm, shadow; weak/resist/immune per foe (Tome shows it); weapon element damage applies | [B] | — |
+| G1 | Elements | Fire, water, grass, earth, storm, shadow; the wheel, Bane / Weak / Resists / Warded, statuses — as told in the book §5.8; the Tome shows each foe's lines; weapon element damage applies only against a foe weak to it | [B]; the book §5.8 against `03b-elements.js` and `07rc` | R-166 |
 | G2 | Difficulty at the doors | Hearthside / Wayfarer / Shieldbearer / Ragnarök per visit; the open world is Wayfarer | [B][F] | — |
 | G3 | Monster scaling | By realm; Keeper scaling per floor (+25 % HP, +10 % hit) | [B] | — |
 | G4 | Bosses' numbers | HP ×2 (r12) on top of earlier rises; hurtbox lower two-thirds; pulls and safe zones | [B] | — |
 | G5 | Familiars | Damage by slot 100/60/40/25 %; file behind the hero; N chooses | [F][B] | — |
 | G6 | Mounts | Each realm's boss dungeon wins its mount; riding painted | [F] | — |
-| G7 | Weapons and forge tiers | Smith learns a tier per village stage | [B] | — |
-| G8 | Gems, rings | Jeweler; gem bonuses | [B] | — |
+| G7 | Weapons and forge tiers | Six lanes at Garrick's (blade before + one gem + gold), tiers by realm; two-element weapons from rare and paired gems; the Elemental Sovereign — the book §5.8 | [B] | R-166 |
+| G8 | Gems, rings | Gems come from adventuring (guardians give their own element; chests the next realm's weakness; Alphas and elites; the jeweler one at a time for gold and Dungeon Coins); setting up to two elements on armor and jewelry — the book §5.8 | [B] | R-166 |
 | G9 | Gold and shops | Prices, sell, buy back | [B] | — |
 | G10 | Hit numbers | Float above hero/monsters; merge fast hits; Full/Minimal/Off | [V] | — |
 | G12 | Spells | Spells are strong but must be aimed: no spell homes onto foes unless it is a seeker by design; damage per mana in line across a realm's tomes; no realm-1 spell far above the others (Kris, Dec 22: "arcane burst is overpowered … many spells are overpowered … always hit"). Built Dec 22 (27zzzzZE): bolts fly straight (Arcane Burst a ¼ curve); multi-bolt spells share 1.5× (two bolts 1.25×), the first bolt the most; about 2 per mana single-target, 1.55 area, Starfall 4; bosses resist ¼ of Arcane Burst; fight mana 1.0/s | [B] the spell table (dmg/cast, dmg/mana, dmg/s, homing) each run | R-66 |

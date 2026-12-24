@@ -3,24 +3,98 @@
   "canon": {
     "land": "Runeheim",
     "village": "Mirrowby",
-    "realms": {"1": "Gildenmark", "2": "Fernheim", "3": "Cragland", "4": "Cinderheim"},
-    "heroes": ["Zola", "Zoldor"],
-    "years": {"gate_shut": 0, "stone_fall": 3, "black_tide": 6, "gildenmark_quiet": 9, "storm_basket": 12, "now": 28},
-    "realm_fell_year": {"1": 9, "2": 6, "3": 3, "4": 0},
+    "realms": {
+      "1": "Gildenmark",
+      "2": "Fernheim",
+      "3": "Cragland",
+      "4": "Cinderheim"
+    },
+    "heroes": [
+      "Zola",
+      "Zoldor"
+    ],
+    "years": {
+      "gate_shut": 0,
+      "stone_fall": 3,
+      "black_tide": 6,
+      "gildenmark_quiet": 9,
+      "storm_basket": 12,
+      "now": 28
+    },
+    "realm_fell_year": {
+      "1": 9,
+      "2": 6,
+      "3": 3,
+      "4": 0
+    },
     "twins_age": 16
   },
   "stale": [
-    {"id": "N1", "sev": "S2", "rx": "\\bZeld(?:ara|or)\\b", "why": "the heroes are Zola and Zoldor (Nov 23)", "fix": "Zola / Zoldor"},
-    {"id": "N2", "sev": "S2", "rx": "\\b(?:Grasslands|Wetlands|Highlands|Ashlands)\\b", "why": "the realms are Gildenmark, Fernheim, Cragland, Cinderheim (Nov 26)", "fix": "the realm's name"},
-    {"id": "N3", "sev": "S2", "rx": "\\bthirty-six (?:winters|years)\\b|\\b36 (?:winters|years)\\b", "why": "28 years since the gate shut (round 137)", "fix": "twenty-eight"},
-    {"id": "N4", "sev": "S2", "rx": "\\bSlag Forge\\b", "why": "renamed the Clinker Forge", "fix": "Clinker Forge"},
-    {"id": "N5", "sev": "S2", "rx": "Xal.zor|Rivendell|Volcano Lord", "why": "renamed Vargrim / The Dusk Hall / Surtharn", "fix": "the new name"},
-    {"id": "N6", "sev": "S3", "rx": "\\ban (?:Cinderheim|Cragland|Fernheim|Gildenmark)\\b", "why": "a name swap left \"an\" before a realm name", "fix": "a Cinderheim …"},
-    {"id": "N7", "sev": "S3", "rx": "\\b(?:Cinderheim|Cragland|Fernheim|Gildenmark) (?:burn|break|drown|fall quiet)\\b", "why": "a name swap left a plural verb after a realm name", "fix": "burns / breaks / drowns / falls quiet"}
+    {
+      "id": "N1",
+      "sev": "S2",
+      "rx": "\\bZeld(?:ara|or)\\b",
+      "why": "the heroes are Zola and Zoldor (Nov 23)",
+      "fix": "Zola / Zoldor"
+    },
+    {
+      "id": "N2",
+      "sev": "S2",
+      "rx": "\\b(?:Grasslands|Wetlands|Highlands|Ashlands)\\b",
+      "why": "the realms are Gildenmark, Fernheim, Cragland, Cinderheim (Nov 26)",
+      "fix": "the realm's name"
+    },
+    {
+      "id": "N3",
+      "sev": "S2",
+      "rx": "\\bthirty-six (?:winters|years)\\b|\\b36 (?:winters|years)\\b",
+      "why": "28 years since the gate shut (round 137)",
+      "fix": "twenty-eight"
+    },
+    {
+      "id": "N4",
+      "sev": "S2",
+      "rx": "\\bSlag Forge\\b",
+      "why": "renamed the Clinker Forge",
+      "fix": "Clinker Forge"
+    },
+    {
+      "id": "N5",
+      "sev": "S2",
+      "rx": "Xal.zor|Rivendell|Volcano Lord",
+      "why": "renamed Vargrim / The Dusk Hall / Surtharn",
+      "fix": "the new name"
+    },
+    {
+      "id": "N6",
+      "sev": "S3",
+      "rx": "\\ban (?:Cinderheim|Cragland|Fernheim|Gildenmark)\\b",
+      "why": "a name swap left \"an\" before a realm name",
+      "fix": "a Cinderheim …"
+    },
+    {
+      "id": "N7",
+      "sev": "S3",
+      "rx": "\\b(?:Cinderheim|Cragland|Fernheim|Gildenmark) (?:burn|break|drown|fall quiet)\\b",
+      "why": "a name swap left a plural verb after a realm name",
+      "fix": "burns / breaks / drowns / falls quiet"
+    }
   ],
   "removed": [
-    {"id": "X1", "sev": "S2", "rx": "\\bsky-?ships?\\b|\\bsky ?ports?\\b|\\bSky Dock\\b|\\bairships?\\b", "why": "the sky ports left the game in round 173 (Vela's Sky Dock became Vela's Lookout)", "fix": "longboats / Vela's Lookout"},
-    {"id": "X2", "sev": "S3", "rx": "general shop|supplies and ammunition", "why": "one seller per item (Dec 23): Tilda's General Store sells food, body armor and buys finds; arrows are at Brask's armory", "fix": "Tilda's General Store"}
+    {
+      "id": "X1",
+      "sev": "S2",
+      "rx": "\\bsky-?ships?\\b|\\bsky ?ports?\\b|\\bSky Dock\\b|\\bairships?\\b",
+      "why": "the sky ports left the game in round 173 (Vela's Sky Dock became Vela's Lookout)",
+      "fix": "longboats / Vela's Lookout"
+    },
+    {
+      "id": "X2",
+      "sev": "S3",
+      "rx": "general shop|supplies and ammunition",
+      "why": "one seller per item (Dec 23): Tilda's General Store sells food, body armor and buys finds; arrows are at Brask's armory",
+      "fix": "Tilda's General Store"
+    }
   ],
   "before_end": {
     "_about": "Words that must not appear in anything a player can meet before the feast hall (Kris, Dec 24: no names, no titles).",
@@ -32,6 +106,46 @@
     "_about": "US English in every line a player reads (M7). Proper names (Greyhollow, Greysnow) are allowed.",
     "rx": "\\b(?:colour\\w*|armour\\w*|harbour\\w*|centre\\w*|mould\\w*|favour\\w*|honour\\w*|travell\\w+|grey(?:er|est|ish|ness)?|plough\\w*|draughts?(?= and art)|theatre\\w*|metre\\w*)\\b"
   },
-  "same_person": [["Ketil", "Ketil"], ["Tumbler Pia", "Pia"], ["Captain Vela", "Vela"]],
-  "children_spirits": ["Bersi", "Ragna", "Joreid", "Mord"]
+  "same_person": [
+    [
+      "Ketil",
+      "Ketil"
+    ],
+    [
+      "Tumbler Pia",
+      "Pia"
+    ],
+    [
+      "Captain Vela",
+      "Vela"
+    ]
+  ],
+  "children_spirits": [
+    "Bersi",
+    "Ragna",
+    "Joreid",
+    "Mord"
+  ],
+  "dead_code": {
+    "_about": "Files whose sky-port words belong to code that no longer runs since round 173 (the sky scene, its shop, lessons and sandbox rows, the music notes, the closing notice). Checked by hand Dec 24; lorecheck skips S2 in them. 26b's Sky Port line shows only if ZSKY173.cut is off.",
+    "files": [
+      "07k-village.js",
+      "07zau-audio-cues.js",
+      "10-scene-world.js",
+      "15-scene-sky.js",
+      "21q2-journal.js",
+      "21t-lessons.js",
+      "21z7-respawn.js",
+      "22m-economy.js",
+      "23-sandbox.js",
+      "27z8-loading.js",
+      "27zzzz2-sky173.js",
+      "07l-village-runic.js",
+      "09h-loot.js",
+      "09i-sovereign.js",
+      "07s-char-sprites.js",
+      "26d-tome-fits.js",
+      "26b-tome-elements.js"
+    ]
+  }
 }

@@ -16,7 +16,7 @@
 //        silver vein stand against the back walls of rooms — never in a corridor or a doorway — at a sensible size, and they are solid
 //        at their foot. Walk behind one and it hides you, with your light-blue outline showing where you are.
 //    Switch: ZMN178.on.
-var ZMN178 = { on: true, DRESS: 0.6, DOWN: 7, NOTCH: 9,
+var ZMN178 = { BACKW: 34, on: true, DRESS: 0.6, DOWN: 7, NOTCH: 9,
   /* each standing piece: its width in tiles, and whether it blocks */
   STAND: { mn_cart: [1.9, 1], mn_cart_full: [1.9, 1], mn_rubble: [2.0, 1], mn_timber: [1.6, 1], mn_vein_silver: [1.6, 1], mn_lamp_on: [0.9, 0], mn_lamp_off: [0.9, 0] },
   RAIL: { mn_rail: 1.8, mn_rail_turn: 1.8 },
@@ -43,10 +43,14 @@ var ZMN178 = { on: true, DRESS: 0.6, DOWN: 7, NOTCH: 9,
   mountains: function (wd) { if (!wd || wd._mn178 || typeof WSK === 'undefined' || !WSK || !WSK.cliff) return wd; wd._mn178 = 1;
     var A = _islAt(ISL_ANCH.adv), gi = _wkReg(WSK.cliff), Wd = WORLD_W, out = {};
     for (var y = ISL_OY; y < ISL_OY + ISL_N; y++) for (var x = ISL_OX; x < ISL_OX + ISL_N; x++) { var ly = y - ISL_OY, row = wd.tiles[y], v = row[x];
-      if (v === T.OCEAN || v === T.DEEP_WATER || v === T.SHALLOW_WATER || v === T.BRIDGE || (v === T.SAND && !(ly < A.y - ISL_OY + ZMN178.DOWN))) continue;
       var aly = A.y - ISL_OY, north = ly < aly - 1, shoulder = ly < aly + ZMN178.DOWN && Math.abs(x - A.x) > ZMN178.NOTCH;
+      /* Dec 24 (Kris: "the map behind the mine entrance needs to show all rock and mountains, not water behind the fjord and mine entrance"): behind the adit, water too becomes the mountain */
+      var behind = ly < aly - 2 && Math.abs(x - A.x) <= ZMN178.BACKW;
+      if (!behind && (v === T.OCEAN || v === T.DEEP_WATER || v === T.SHALLOW_WATER || v === T.BRIDGE || (v === T.SAND && !(ly < A.y - ISL_OY + ZMN178.DOWN)))) continue;
       if (!north && !shoulder) continue; if (Math.abs(x - A.x) <= 2 && y >= A.y - 2) continue;
       row[x] = T.CLIFF; wd.kind[y * Wd + x] = gi; out[x + ',' + y] = 1; }
+    /* Dec 24: and the sea beyond the island's top edge, behind the adit, is mountain too — the map shows rock all the way up */
+    for (var yb = Math.max(0, ISL_OY - 14); yb < ISL_OY; yb++) { var rb = wd.tiles[yb]; if (!rb) continue; for (var xb = A.x - ZMN178.BACKW; xb <= A.x + ZMN178.BACKW; xb++) { if (rb[xb] === undefined) continue; rb[xb] = T.CLIFF; wd.kind[yb * Wd + xb] = gi; out[xb + ',' + yb] = 1; } }
     var keep = function (p) { for (var j = 0; j < p.h; j++) for (var i = 0; i < p.w; i++) if (out[(p.x + i) + ',' + (p.y + j)]) return false; return true; };
     wd.props = (wd.props || []).filter(keep); if (wd.propsByChunk) Object.keys(wd.propsByChunk).forEach(function (c) { wd.propsByChunk[c] = wd.propsByChunk[c].filter(keep); });
     return wd; },

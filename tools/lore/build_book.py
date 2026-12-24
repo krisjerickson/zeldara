@@ -90,10 +90,10 @@ def part9(G, js):
     # bergmasters, castles
     L += ['### 9.7 The fjords\' Bergmasters', '', '| Realm | Fjord | Bergmaster |', '|---|---|---|',
           '| Gildenmark | Greyhollow (the Gilded Adit) | **Ulla Stonehand** — teaches Sprint; she and Mira make the first tray together |',
-          '| Fernheim | Mistfall | **Ivar Deepwater** |', '| Cragland | Ironwall | **Torvald Deepfell** — gives you the seal of the four hammers |', '| Cinderheim | Ashmouth | **Sigrun Emberhand** |', '',
+          '| Fernheim | Mistfall (the Drowned Drift) | **Ivar Deepwater** — teaches Shield Bash; chained where the sump water rises |', '| Cragland | Ironwall (the Iron Gallery) | **Torvald Deepfell** — teaches War Stomp; gives you the seal of the four hammers |', '| Cinderheim | Ashmouth (the Ember Rails) | **Sigrun Emberhand** — teaches Phantom Veil; fire is an old friend |', '',
           'Before the walls, the four masters kept the mines; when the masked wardens came up the fjords they sealed the richest veins and were led away in chains (the cut-scenes *Before the walls*, *The mountain wakes*, *The first smelt*, *The four masters*).', '']
     wardens = [c for c in G['cast'] if c[1] == 'Castle wardens']; teachers = [c for c in G['cast'] if c[1] == 'Castle teachers']
-    cast_desc = dict(((m.group(3), (m.group(5), m.group(6), m.group(7)))) for m in re.finditer(r"CH\('([^']*)','([^']*)','([^']*)','([^']*)',\[[^\]]*\],'([^']*)','([^']*)','([^']*)'", js_all(js)))
+    cast_desc = dict(((m.group(3), (m.group(5), m.group(6), m.group(7)))) for m in re.finditer(r"CH\('([^']*)','([^']*)','([^']*)','([^']*)',\[[^\]]*\]\s*,\s*'([^']*)',\s*'([^']*)',\s*'([^']*)'", js_all(js)))
     L += ['### 9.8 The castle isles: wardens and teachers', '', '| Teacher | Where | Who | Teaches |', '|---|---|---|---|']
     for c in teachers:
         d = cast_desc.get(c[2], ('', '', '')); L.append('| **%s** | %s | %s | %s |' % (c[3], d[0], d[1], d[2]))
@@ -131,12 +131,58 @@ def part9(G, js):
         if p['file'].endswith('mages.md'):
             L += ['#### %s' % p['name'], '', sec(p, 'Backstory'), '']
             if sec(p, 'After'): L += ['*After the fight:* ' + oneline(sec(p, 'After')), '']
-    # guardians
-    gd = [(c[1], c[3]) for c in G['cast'] if c[1] in ('Dungeon guardians', 'Tower guardians', 'Island guardians')]
-    L += ['### 9.13 Guardians', '', '; '.join('%s: %s' % (k, ', '.join(n for kk, n in gd if kk == k)) for k in ('Dungeon guardians', 'Tower guardians', 'Island guardians')) + '. (Their painted names and forms: the Tome.)', '']
+    L += adversaries(G, js)
     return '\n'.join(L)
 
 _JS = {}
+def adversaries(G, js):
+    A = js_all(js); L = ['### 9.13 The adversaries — every boss, guardian and monster', '',
+        'The ones the story turns on first, then every boss and guardian the game names, then the monsters of each realm. The Tome holds their painted forms, weaknesses and phases.', '',
+        '#### The two great enemies', '',
+        '- **Solmyrk, the Black Sun** — on Odin\'s stolen high seat in Asgard\'s citadel (its floors: Heimdall\'s Watch, Valhöll, the Norns, Yggdrasil, the Throne). Three forms (the Allfather\'s Mask → the Cracked Mask → the Storm That Ends the World), light shielding him and dark leaving him open, each form darker. Named only as "the one in the golden mask" until he rises.',
+        '- **Surtharn, Tyrant of Muspelheim** — on the burning throne below Muspelheim\'s four halls of trial (the Chain Lifts, the Lava Rafts, the Ash-warden Fortress, the Falling Bridges). Six forms, each with its panel: the Molten Colossus, the Forge-king, the Ash Tyrant (driving the bound spirits before him), the Horned Jötunn (the Sword of Flame), the Obsidian Warlord, the Living Volcano. Warded by Muspelheim: ×0.35 from every element, ×2 from Sovereign. After his fall the mountain holds you until the Lodestar is made, then sinks — the escape climbs five collapsing floors against the clock.', '',
+        '#### The forge-masters (the mini-volcanoes)', '', '| Forge | Realm | Master | Their three phases (the game\'s own lines) |', '|---|---|---|---|']
+    intros = re.findall(r"introT:'([^']*)'", js.get('16b-forge-sites.js', ''))
+    for k, (forge, realm, who) in enumerate([('the Ember Forge', 'Gildenmark', 'Brokk, the Bellows-Wyrm'), ('the Cinder Forge', 'Fernheim', 'Hissa, the Quench-Hag'), ('the Clinker Forge', 'Cragland', 'Krag, the Slag Troll'), ('the Ash Forge', 'Cinderheim', 'Sinda, the Chainmistress')]):
+        L.append('| %s | %s | **%s** | %s |' % (forge, realm, who, ' → '.join(intros[k*3:k*3+3])))
+    L += ['', 'Each forge: floor 1 its old trial (the Ember Maze, the Steam Climb, the Slag Puzzle, the Ash Escape), floor 2 the spirit galleries (five chained spirits digging), floor 3 the hearth hall (five more, and the master, warded like Surtharn). The master\'s key opens the next forge; once the master falls there is no leaving until the Heartglass is made. In the early volcano trials (the boss rush) Surtharn\'s servants: ' + ', '.join(n for c, sub, i, n in G['cast'] if sub == 'Volcano boss rush') + '.', '',
+          '#### The Binders', '', 'Surtharn\'s chain-keepers of fire, one at each of the forty bindstones: a strong monster of that realm (about 6.4× health, 1.25× size, 1.3× attack) that shows itself when you come close, only in realms you have opened, and stays dead once beaten. The cruelest Binder of each realm keeps that realm\'s great spirit in the deep of its boss dungeon. By name: ' + ', '.join(G['binders']) + '. The **ash-wardens** guard Muspelheim\'s fortress; the **masked wardens** took the builders and the Bergmasters.', '']
+    def cat(sub, title, note=''):
+        rows = [m for m in re.finditer(r"CH\('[^']*','" + re.escape(sub) + r"','([^']*)','([^']*)',\[[^\]]*\]\s*,\s*'([^']*)',\s*'([^']*)',\s*'([^']*)'", A)]
+        if not rows: return []
+        out = ['#### ' + title, '']
+        if note: out += [note, '']
+        out += ['| Name | Where | Look | In the fight |', '|---|---|---|---|']
+        seen = set()
+        for m in rows:
+            if m.group(2) in seen: continue
+            seen.add(m.group(2)); out.append('| **%s** | %s | %s | %s |' % (m.group(2), m.group(3), m.group(4).replace('|', '/'), m.group(5).replace('|', '/')))
+        return out + ['']
+    L += cat('Dungeon guardians', 'The realms\' boss dungeons', 'Open from the start; the guardian\'s fall wins the realm\'s mount, and the great spirit in its depths gives the soul gem.')
+    L += cat('Tower guardians', 'The realms\' boss towers', 'Opened by the four sigil quarters; the master builder is held at the top.')
+    L += cat('Island guardians', 'The familiar isles', 'The guardian of each isle\'s dungeon; beaten, the realm\'s familiar joins you.')
+    L += cat('Castle wardens', 'The castle isles\' wardens', 'Each holds a teacher in chains (Part 9.8).')
+    L += cat('Evolved forms', 'Second forms', 'What the guardians become in their second phase.')
+    g = re.search(r"var ZG175=\{[^G]*G:(\{.*?\})\s*[,}]", A, re.S)
+    if g:
+        try:
+            d = json.loads(g.group(1)); L += ['#### The side sites\' guardians (round 175g)', '', '; '.join('**%s** (%s)' % (v[1], k.split('_', 2)[2].replace('_', ' ')) for k, v in d.items()) + '.', '']
+        except Exception: pass
+    L += ['#### The mage-tower masters', '', 'Sixteen, four per realm (Part 9.12); beating them all gives the Sovereign staff. Once freed they speak as they were before the dark.', '',
+          '#### Keepers, Alphas, camps and echoes', '',
+          '- **The Keeper** of each site floor carries its key (not on Hearthside) and never walks alone.',
+          '- **Alphas** and **bounties** roam each realm; **camps** guard something and grow from camps to rune-posts to outposts once cleared.',
+          '- **The crypt of echoes** keeps every guardian you have beaten as a stone echo in its windows, to face again.', '']
+    mons = re.findall(r"MON\(([1-4]),'([a-z]*)','([a-z]*)',([0-9]),'([a-z_0-9]*)','([^']*)'", A)
+    seg = {'main': 'the open land', 'dun': 'the boss dungeon', 'tow': 'the boss tower', 'isl': 'the isles', 'side': 'the side sites', 'camp': 'camps'}
+    L += ['#### The monsters of each realm (%d)' % len(mons), '']
+    for q in '1234':
+        by = {}
+        for m in mons:
+            if m[0] == q: by.setdefault(m[1], []).append(m[5])
+        L.append('- **%s** — ' % REALM[q] + '; '.join('%s: %s' % (seg.get(k, k), ', '.join(v)) for k, v in by.items()) + '.')
+    L.append('')
+    return L
 def js_all(js): return '\n'.join(js.values())
 def LC_lore(f):
     p = os.path.join(R, 'src', 'npcs', f)

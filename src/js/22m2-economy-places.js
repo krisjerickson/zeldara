@@ -117,7 +117,7 @@
     {id:'windows',q:2,after:'s2_tower',cost:3000,n:'The Glimmerhall\'s great windows',d:'Sólveig\'s hall glows over the Green at night'},
     {id:'crane',q:3,after:'s3_tower',cost:5000,n:'A harbor crane',d:'Hesk\'s boats load faster; the harbor traders stock one more piece'},
     {id:'hall',q:4,after:'s4_tower',cost:10000,n:'The great hall',d:'A hall for the whole village — the feasts and the trophy hall move here'},
-    {id:'fest_sp',q:1,cost:500,n:'Fund the Blossom Feast',d:'Better food, more music, a prize for the tafl winner'},
+    {id:'fest_sp',q:1,cost:500,n:'Fund the Thaw-fair',d:'Better food, more music, a prize for the tafl winner'},
     {id:'fest_su',q:2,cost:1000,n:'Fund Midsummer Fires',d:'A bigger bonfire, a mead-tasting, the sun-wheel run'},
     {id:'fest_au',q:3,cost:2000,n:'Fund the Harvest Fires',d:'The flyting stage, the forge-off, ale for the village'},
     {id:'fest_wi',q:4,cost:4000,n:'Fund Yule',d:'The great Yule goat and a feast in the hall'},

@@ -1,0 +1,10 @@
+# Dec 24 — the mini-games painted: the kit, the rock cracking, the Smeltery's games, the festival and armory, the fairy trials (9 sheets, 58 pieces: + each new fjord's landing and the new mine games). Run: .\tools\sprites\paint.ps1 -List r1224
+sc_mg1224_ui
+sc_mg1224_rock
+sc_mg1224_smelt
+sc_mg1224_play
+sc_mg1224_trial
+sc_fj1224_fjm
+sc_fj1224_fji
+sc_fj1224_fja
+sc_mg1224_mine2

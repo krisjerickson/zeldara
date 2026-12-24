@@ -75,10 +75,10 @@ var ZLoot={
 // ── mounts (round 37, Kris: "fix the existing ones") ──────────────────
 (function(){ if(typeof MOUNTS==='undefined')return;
   MOUNTS.dragon.spdMult=2.2; MOUNTS.dragon.canCross='all'; MOUNTS.dragon.desc='The reward for all sixteen great quests: the fastest mount, over every kind of ground';
-  MOUNTS.void_serpent.spdMult=2.0; MOUNTS.void_serpent.desc='Shadow serpent that flies everywhere — Sky Port 4';
-  MOUNTS.sky_eagle.desc='The Sky Captain\'s own eagle — for defending all four Sky Ports';
+  MOUNTS.void_serpent.spdMult=2.0; MOUNTS.void_serpent.desc='Shadow serpent that flies everywhere';
+  MOUNTS.sky_eagle.desc='Captain Vela\'s own eagle';
   MOUNTS.horse.desc='Fast land travel — sold at the stables for 200 g';
-  MOUNTS.ember_phoenix.desc='Blazing phoenix that crosses lava unharmed — Sky Port 3';
+  MOUNTS.ember_phoenix.desc='Blazing phoenix that crosses lava unharmed';
   if(typeof FIRE_SAFE_MOUNTS!=='undefined'&&FIRE_SAFE_MOUNTS.indexOf('ember_phoenix')<0)FIRE_SAFE_MOUNTS.push('ember_phoenix');
   // where each one comes from (Tome, stables)
   var SRC={horse:'Sold at the stables (200 g)',alligator:'Gildenmark boss dungeon',boar:'Fernheim boss dungeon',lava_unicorn:'Cragland boss dungeon',ash_salamander:'Cinderheim boss dungeon',dragon:'All sixteen great quests',

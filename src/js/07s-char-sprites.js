@@ -220,7 +220,7 @@ CH('npc','Craftsmen','crafts_2','Mira the Mechanic',['person','wave','#4a6a8a,#2
 CH('npc','Craftsmen','crafts_3','Dunn the Dwarf Forger',['person','hammer','#7a3a2a,#3a2a20,#ff9030,#201810,#d8a078,#b86a2a','dwarf,beard,braids,leather,hammer'],
   'Cragland tower (captive) → village square','A stout dwarf with a braided copper beard, forge apron and a war hammer.','Swings the hammer overhead — forged the iron bridge to the Cinderheim.');
 CH('npc','Craftsmen','crafts_4','Captain Vela',['person','look','#2a4a7a,#1a2a3a,#e8c040,#201810,#e8c0a0,#1a1a1a','tricorn,feather,cape,spyglass,long'],
-  'Cinderheim tower (captive) → village square','A sky captain in a navy coat, feathered tricorn and cape, spyglass ready.','Scans the horizon with her spyglass — commands the sky ports.');
+  'Cinderheim tower (captive) → village square','A sky captain in a navy coat, feathered tricorn and cape, spyglass ready.','Scans the horizon with her spyglass from her Lookout.');
 
 // ── NPCs · village folk (appear as the village grows) ──
 CH('npc','Village folk','vf_elder','Elder Runa',['person','wave','#5a7a5a,#2a3a2a,#60e0d0,#201810,#e8c8b0,#e8e4dc','robe,long,grey,staff'],

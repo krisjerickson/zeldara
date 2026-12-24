@@ -14,7 +14,7 @@ var ZSAGA_SETS={
     gate:[['pn_saga_gate','High above, a golden gate had shut. On the high seat of the gods sat someone in a golden mask.']] };
 // round 71 — the two glimpses still missing (doc 30 §11, 16–17): the 30th and the 40th spirit
 ZSAGA_SETS.orbs=[['pn_saga_orbs','In a dark hall far above, two great lights float side by side, asleep — and something in a golden mask keeps watch.']];
-ZSAGA_SETS.tattoo=[['pn_saga_tattoo','Forty spirits free: across all Runeheim the lines of light join into one great tree — and above the lake, the clouds begin to open.']];
+ZSAGA_SETS.tattoo=[['pn_saga_tattoo','Forty spirits free: across all Runeheim the lines of light join into one great tree — and under the lake, something old begins to shine.']];
 // round 71 — THE LAST SAGA (doc 30 §15; 16s ZLS): the sets that play after Solmyrk. {w} = the twin you play (m / f, the panels with the hero in
 // front come in both), {H} = your twin's name, {O} = the other's. Unpainted panels play as placeholders with their line, until round 75 is in.
 var ZLAST_SETS={

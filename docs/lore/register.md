@@ -35,15 +35,19 @@
 
 | id | sev | What | Proposal |
 |---|---|---|---|
-| L-30 | S2 | Sky-port leftovers in 17 game files: the Tome's realm road and Vela's entry, the old lessons, the journal's "Sky ports", the sky mounts' texts, the Sovereign Bow's "Defend all four Sky Ports", the Skysilk quest, the sandbox | one clean-up pass to round 173's rules (Lab: Saga & lore) |
-| L-31 | S4 | Vela's crossing has no cut-scene (Bram, Mira and Dunn have theirs) | paint `pn_build_vela`: the passes open over the Ember Wall |
+| L-30 | S2 | Sky-port leftovers in 17 game files: the Tome's realm road and Vela's entry, the old lessons, the journal's "Sky ports", the sky mounts' texts, the Sovereign Bow's "Defend all four Sky Ports", the Skysilk quest, the sandbox | **Kris, Dec 24: clean them all** — done Dec 24: the live lines reworded (Vela's spyglass, the eagle, the Tome's road, the Skysilk line, the realm list behind ZSKY173.cut); the code that no longer runs since round 173 (the sky scene, its shop, lessons, sandbox rows, music notes) is listed in `lore_rules.json` `dead_code` and skipped by S2 |
+| L-31 | S4 | Vela's crossing has no cut-scene (Bram, Mira and Dunn have theirs) | **Kris: paint it** — request next round |
 | L-32 | S3 | Two Hjaltis: the spirit chained at Muspelheim's gate, and spirit Sigrid's living apprentice in a hamlet after the end | rename the apprentice (Toki) |
 | L-33 | S4 | Two unused fairy-monarch designs carry taken names (Hallvard, Cindra) | rename them if they are ever used |
 | L-34 | S4 | The Lab's saga map still plans a Gildenmark fairy monarch; the game has monarchs only in Fernheim, Cragland, Cinderheim | drop it from the map |
-| L-35 | S3 | The child spirits (Bersi, Ragna, Joreid, Mord) and the rule that no child but the twins is pictured before the end | words stay; in pictures they are drawn as small grown spirits (Lab) |
+| L-35 | S3 | The child spirits (Bersi, Ragna, Joreid, Mord) and the rule that no child but the twins is pictured before the end | **Kris: child spirits are fine** — only living children are kept out until the spirit cycle is restored (the twins excepted). Closed |
 | L-36 | S4 | The painting list gives the spirits other trades than their files: Joreid "a tanner" (she was three), Mord "a miller", Bersi "a shipwright" | match the files |
-| L-37 | S3 | Benno's bakery has no counter since Dec 23, and his story is the merchant's | Kris: keep the bakery (a few loaves and the honey-cake molds) or fold him into Tilda's |
+| L-37 | S3 | Benno's bakery has no counter since Dec 23, and his story is the merchant's | **Kris: keep it, story-only** — Benno the baker with Old Mother and his quest; the bakery sells nothing |
 | L-38 | S3 | An old notice "four forges rise from the sea, and Muspelheim wakes" (all at once) vs one forge per realm (round 146) | check it never shows; remove |
-| L-39 | S4 | The 40th-spirit caption "above the lake, the clouds begin to open" plays after the end, when Asgard is already in the lake | "…and under the lake, something old begins to shine." |
+| L-39 | S4 | The 40th-spirit caption "above the lake, the clouds begin to open" plays after the end, when Asgard is already in the lake | **Kris: change it** — done ("…and under the lake, something old begins to shine.") |
 | L-40 | S4 | The opening says "No child had been born alive in a lifetime" — it was twelve years | keep (the village's feeling), or "in twelve long winters" |
+| L-42 | S3 | Asgard's two other gate styles have no open painting | **Kris: paint them** (asgB/asgC_gate_open); the great gate's open painting stands in |
 | L-41 | S4 | The agent context files (`docs/agent-context/zola-saga.md`, the project's `claude/agent-context/zeldara-saga.md`) are older than this book ("Cinderheim burn", Zeldara) | this book replaces them; they point here |
+| L-43 | S3 | Runa's old village fund called the Thaw's festival "the Blossom Feast" (that is the true spring's, after the end) | done Dec 24: "Fund the Thaw-fair" |
+| L-44 | S3 | Mira's tray rows still said the metal comes from the isle traders ("Sea-silver (the Corsair Isle trader)") | done Dec 24: with every mine open they name the mine and the Smeltery (27zzzzZS) |
+| L-45 | S4 | The paired gems Phoenix Ember and Lodestone name castle wardens q1_d and q2_d that do not exist (only three castle isles per realm) | check `03c-arms-r45.js` GEMS2 sources; give those gems another warden or a mage tower |

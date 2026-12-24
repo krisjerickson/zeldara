@@ -101,7 +101,7 @@
     steps:[{k:'tracks',n:4,at:'woods:1',name:'the white stag',sub:"follow the tracks in Gildenmark woods",found:["A white stag, shining like frost, watches you — then bows its head and is gone. Where it stood lies a hunter's longbow."]}],
     end:["You saw it? And it let you? …The bushes are listening. Take this, and say nothing."],reward:{gold:120,items:[['longbow',1]]}});
   // ── Pell ──
-  A({id:'skysilk',giver:'pell',name:"Sky-Silk",need:function(ps){ return ZNPCQ.rescued(ps,'vela'); },offer:["The sky ports trade a silk so light it floats. Bring me a bolt and I will make you something that does not make me cry."],
+  A({id:'skysilk',giver:'pell',name:"Sky-Silk",need:function(ps){ return ZNPCQ.rescued(ps,'vela'); },offer:["Coral's black sails carry a silk so light it floats. Bring me a bolt and I will make you something that does not make me cry."],
     steps:[{k:'visit',at:'harbor:4',ic:'🧵',name:'a bolt of sky-silk',sub:"a bolt of sky-silk, by Cinderheim harbor where the skiffs land",found:["A bolt of sky-silk, light as breath."]},{k:'deliver',to:'pell',sub:"bring the sky-silk to Pell",done:["Oh. OH. Stand still. Stand STILL."]}],
     end:["There. Finally, you look like a hero and not like a hero's laundry."],reward:{items:[['silk_cape',1]]}});
   // ── Pia ──

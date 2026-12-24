@@ -122,7 +122,7 @@
 
   // ── 5. journey ─────────────────────────────────────────────────────
   function milestones(q){ var P=ps(), cq=P.completedQuests||[], out=[], C=CRAFTSMEN[q];
-    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens the '+QN[q+1]:', opens the Sky Ports'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
+    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens the '+QN[q+1]:', wakes the forges'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
     var rw=null; try{ rw=BOSS_REWARDS['s'+q+'_dungeon']; }catch(e){}
     out.push({ic:'⚔️',zi:'mk_dungeon',n:'★ Dungeon',g:rw&&MOUNTS[rw.mount]?'wins the '+MOUNTS[rw.mount].n:'a mount',won:cq.indexOf('s'+q+'_dungeon')>=0,found:has('place','site_s'+q+'_dungeon')});
     var fe=REL[q]; out.push({ic:'⚓',zi:'mk_harbor',n:'Familiar island',g:'the '+E[fe].n.toLowerCase()+' familiar',won:(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0,found:cq.indexOf('s'+q+'_harbor')>=0||(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0});

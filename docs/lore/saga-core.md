@@ -54,7 +54,7 @@ On Mirror Lake's shore at the center of Runeheim. It grows one **stage** per mas
 ### 2.3 The sea, the isles and the fjords
 
 - **The four harbor islands** — Harbormaster Quill's; Coral's black-sailed trade; Sister Mael's healing wells; Ranger Holt's guiding. One harbor per realm sends the longboats.
-- **The familiar isles** — one per realm, each with its creatures, trader, well, captain and **familiar** in its island dungeon. Their traders sold the four **island metals**: Sea-silver (Corsair Isle), Bog-iron (Bog Isle), Fire-bronze (Ember Isle), Rime-steel (Frost Isle).
+- **The familiar isles** — one per realm, each with its creatures, trader, well, captain and **familiar** in its island dungeon. Their traders once sold the four **island metals** — Sea-silver (Corsair Isle), Bog-iron (Bog Isle), Fire-bronze (Ember Isle), Rime-steel (Frost Isle) — the last of the old stock, gone now that the fjord mines are open.
 - **The castle isles** — three per realm, each a castle with its **warden** and a **teacher** held in chains, who teaches a skill once freed. One per realm has become a **fjord** with a mine (Dec 21): **Greyhollow** (Gildenmark, was Thornwood Isle), **Mistfall** (Fernheim), **Ironwall** (Cragland), **Ashmouth** (Cinderheim), each kept by a **Bergmaster**.
 - **The open sea** round Runeheim — reachable only after the end, in Dunn's longboat (the lighthouse islet, the seal rocks, a whale, a shipwreck).
 
@@ -72,7 +72,7 @@ On Mirror Lake's shore at the center of Runeheim. It grows one **stage** per mas
 | **Soul-line** | The rune-blue line that runs from a freed spirit's stone into the land; the forty draw the World Tree; where the light runs, roads will follow. |
 | **Soulglass** | Shards a freed spirit leaves → six of one realm make that realm's **Soulglass lattice** (Sólveig) → at its forge's hearth, a **Heartglass**. |
 | **Soul gems** | **Grovesoul**, **Tidesoul**, **Stonesoul**, **Embersoul** — given by the great spirit each realm's cruelest Binder held deep in the realm's boss dungeon (Hildr of the Long Barrow, Ulfrun the Tide-Singer, Old Grimmar, Eldis Emberheart). |
-| **Hearth tray** | Mira's tray of old mountain metal (the "star-metal" of the glasswrights' song) and the realm's soul gem; it carries the lattice through the hearth's heat. Gildenmark's metal now comes from the Greyhollow mine and the Smeltery; the other realms' from their isle traders until their mines wake. |
+| **Hearth tray** | Mira's tray of old mountain metal (the "star-metal" of the glasswrights' song) and the realm's soul gem; it carries the lattice through the hearth's heat. Since Dec 24 every realm's metal comes from its fjord mine and the Smeltery (Greyhollow silver, Mistfall iron, Ironwall bronze, Ashmouth rime-steel); the isle traders' old stock is gone (§5.7). |
 | **Sigil stones** | Each realm's four quarters, found at its sites; whole, they open the realm's boss **tower** (the boss **dungeon** is open from the start and wins the realm's **mount** at once). |
 | **Forge keys** | Each forge-master's key; each opens the next forge. |
 | **The Sovereign staff** | A staff of the four stones: from beating all sixteen mage-tower masters, or worked up from an Arcane staff at the apothecary. |
@@ -188,6 +188,150 @@ Oswin's guild quests and the Five Tankards (a keepsake of each lost Raven, one p
 
 ### 5.5 What each villager says, by stage
 Their talk changes with the furthest realm open (stage 1 Gildenmark … stage 4 Cinderheim) and once more after the end (stage 5). Odin, Freya, Pip and Wren speak only after the end.
+
+### 5.6 The seasons and the festivals (Dec 24)
+The year turns with the story, not the clock: the season is set by the furthest realm open. Each new season opens with its **festival** — its first three game-days (a game-day is twenty minutes of play, or a night's sleep). On festival days the Green is dressed, a board by the well offers three games (Rune toss, Rune memory, Race the Green), and one game wins the festival's **ribbon** for your trophy shelf. The very first festival waits until you have found your feet (the first fight won and a site cleared, or three days gone). A festival's own set piece stands in the town once its slate is funded on Hallvard's Planning Board. Each season brings a banner and Elder Runa's lesson; each festival, a saga card to keep. In the game the verses below follow the season's banner, come with each festival, stand on the festival board, and are gathered in the Saga under **The year's turning** (only the seasons you have seen).
+
+| Season | When it comes | Its festival | Set piece (Hallvard's slate) | Who talks of it |
+|---|---|---|---|---|
+| **The Thaw** | as you set out (Gildenmark) — the first spring in twenty-eight years | **the Thaw-fair** | the Twins' Maypole on the Green's south lawn (the Maypole festival) | Greta, Benno |
+| **Summer** | Bram's bridge opens Fernheim | **the Midsummer Fires** | the Midsummer Fire Ship on the shore by the quay (Midsummer) | Rolf, Tumbler Pia |
+| **Autumn** | Mira's lift opens Cragland | **the Harvest Fires** | the Harvest Arch at the market's way in (the Harvest Fair) | Greta, Benno |
+| **Winter** | Dunn's bridge opens Cinderheim — a mild one, frost and no deep snow | **Yule** | the Twins' Yule Tree on the Green's south lawn (the Twins' Yule Tree and Yule) | Rolf, Tumbler Pia |
+| **The true spring** | after the spirits go home (after the end) | **the Blossom Feast** | the Spirits' Lantern Arch on Clock Square | the whole village |
+
+All five ribbons earn the sticker *All five festivals*. The true spring's name and its feast stay hidden until the end.
+
+**The verses** (in the game: `27zzzzZT-seasons1224.js`)
+
+*The Thaw*
+> Twenty-eight winters the white lay long;
+> now gray snow shrinks in the shadows' lee.
+> Birches bud where the birds come home —
+> the twins walk out, and the thaw walks with them.
+
+*The Thaw-fair*
+> Chalk on the board and a rune to toss,
+> the Maypole raised on the Green's south lawn —
+> the first fair kept in twenty-eight years,
+> and ribbons fly where the snow still lingers.
+
+*Summer*
+> Bram's bridge stands and the Silverrun clears;
+> warm are the nights over Fernheim's reeds.
+> Long is the light and the fires burn long —
+> summer has come where the Black Tide ran.
+
+*The Midsummer Fires*
+> The fire ship burns by the quay at dusk,
+> the sun-wheel rolls and the mead goes round.
+> Leap the embers and call your name —
+> Midsummer Fires on the shortest night.
+
+*Autumn*
+> Up Mira's lift the leaves turn gold,
+> the Scar's steep road in a russet cloak.
+> Grain in the barn and ale in the cup —
+> autumn counts all the year has given.
+
+*The Harvest Fires*
+> Under the Harvest Arch at the market's door
+> the flyting starts and the forge-off rings.
+> Sheaves on the fire for the year that was —
+> the Harvest Fires burn high and gold.
+
+*Winter*
+> Frost on the grass, but the snow stays thin;
+> low sun bright on the Cinder Chasm.
+> Over Dunn's iron the embers call —
+> a mild winter, and the last road open.
+
+*Yule*
+> The twins' Yule Tree on the Green's south lawn,
+> the Yule goat high and the hall a feast;
+> candles in windows the whole night long —
+> Yule, and the dark is not so deep.
+
+*The true spring* (after the end)
+> The spirits are home and the soul-lines shine;
+> blossom runs out where the light has run.
+> The first true spring since the gate was shut —
+> and children's voices on the Green again.
+
+*The Blossom Feast* (after the end)
+> Lanterns hang on the Clock Square arch,
+> one for each spirit that went home free.
+> The Blossom Feast for the spring that stayed —
+> and the whole saga read on the Green.
+
+### 5.7 The four fjords (Dec 24)
+Every fjord runs the same road — T1 Mira hears of the mine, T2 the harbor's longboat to the castle isle that is now the fjord, T3 the lift up the cliff, T4 the mine's floors, T5 the warden beaten and the Bergmaster freed (they teach the castle's skill), T6 three loads of ore, T7 lift and longboat home with the Bergmaster, T8 the Smeltery, T9 the tray made by the Bergmaster and Mira together — but each has its own puzzles:
+
+| Fjord (realm) | Mine | Bergmaster (teaches) | T1 how you hear | T5 freeing | T6 mining | T8 smelting | Metal |
+|---|---|---|---|---|---|---|---|
+| **Greyhollow** (Gildenmark, Thornwood shore) | the Gilded Adit | **Ulla Stonehand** (Sprint) | Mira's cracked tray | turn the old winch together | fire and strike on the beat | the charcoal clamp, then the bellows | Sea-silver |
+| **Mistfall** (Fernheim, Abbey shore) | the Drowned Drift | **Ivar Deepwater** (Shield Bash) | the Bog Isle trader's last bar, rusted through | pump the sump dry — his lock is under the water | knock for the hollow veins | the bellows | Bog-iron |
+| **Ironwall** (Cragland, Anvil shore) | the Iron Gallery | **Torvald Deepfell** (War Stomp) | Hallvard's ledger | prop the roof before the beams fall | sort ore from waste | pour at straw-gold | Fire-bronze |
+| **Ashmouth** (Cinderheim, Obsidian shore) | the Ember Rails | **Sigrun Emberhand** (Phantom) | Garrick's ingot mark (a flame over a pick) | fire-set the rockfall together | throw the cart switches | white heat with the bellows | Rime-steel |
+
+Since the four mines opened, the isle traders no longer sell the metals ("the last of the old stock"). When all four Bergmasters are home: *The four masters*, and Torvald's seal of the four hammers.
+
+### 5.8 The six elements, the forge and the gems (Dec 24)
+*Before the walls the skalds said the world was woven of six threads, and every blade remembers one of them.*
+
+> Water drowns the fire, fire burns the grass,
+> grass splits the stone, and stone drinks the water;
+> storm and shadow hunt each other round —
+> set the right gem, and the right foe falls.
+
+**The wheel.** Water beats Fire, Fire beats Grass, Grass beats Earth, Earth beats Water; Storm and Shadow beat each other. An element is weak to the one that beats it and resists its own kind and the one it beats. Monsters and gear carry up to **two** elements; a boss carries **one**.
+
+| Step | Mark | Damage (Wayfarer) | When |
+|---|---|---|---|
+| **Bane** | ▲▲ | ×2 — "struck twice over" | two of your weapon's elements both find a weakness |
+| **Weak** | ▲ | ×1.5 | your element beats one of theirs |
+| **Resists** | ▽ | ×0.6 | your element is theirs, or theirs beats it |
+| **Warded** | ▽▽ | ×0.35 — "barely scratched" | both their elements resist yours |
+
+A weapon strikes with its best element; a monster's two elements add up (weak and resist cancel). Bosses take only a nudge (×1.25 weak, ×0.8 resists). A weapon's extra element damage counts only against a foe weak to it. Familiars gain little from a weakness but lose fully to a resistance. Each element also carries a status: fire **burns**, water **slows**, grass **roots**, earth **staggers**, storm **arcs to a second foe**, shadow **drains health**. The mark beside a hit number and the Tome's "weak to / resists" lines show it — never a bare multiplier.
+
+| Element | Beats | Gem · rare gem | Status | Its kenning |
+|---|---|---|---|---|
+| 🔥 Fire | Grass | Ruby · Fire Opal | burns | *the hungry red thread* |
+| 💧 Water | Fire | Sapphire · Pearl | slows | *the cold blue thread* |
+| 🌿 Grass | Earth | Emerald · Heartseed | roots | *the green thread that splits stone* |
+| 🪨 Earth | Water | Amber · Deep Crystal | staggers | *the thread that drinks the rain* |
+| ⚡ Storm | Shadow | Topaz · Skystone | arcs | *the bright thread* |
+| 🌑 Shadow | Storm | Onyx · Moon Shard | drains | *the thread with no light* |
+
+**What each realm is made of** (the monsters' elements, counted from the game): Gildenmark mostly **grass**, then earth and shadow — bring fire. Fernheim mostly **water**, then shadow — bring earth and storm. Cragland mostly **earth**, then storm — bring grass and shadow. Cinderheim mostly **fire**, then shadow and earth — bring water and storm. The boss guardians: the Goblin King (earth), the Dark Warlock (shadow), the Swamp Witch (water), the Storm Mage (storm), the Rock Dragon (earth), the Iron Sentinel (storm), the Lava Titan (fire), the Shadow Lord (shadow); the island guardians grass, water, earth, fire by realm; Surtharn and the volcano, fire.
+
+**Forging at Garrick's.** Each lane starts from a plain blade and climbs one step at a time: the blade before it, **one gem of its element** and gold (200, 500, 1,500, 3,000). Each step waits for its realm — tier 1 from the start, tier 2 once Fernheim is open, tier 3 Cragland, tier 4 Cinderheim — so attack climbs realm by realm (1–8 Gildenmark, 8–14 Fernheim, 14–22 Cragland, 22–32 Cinderheim, 32–45 beyond).
+
+| Lane | Gem | Tier 1 | Tier 2 | Tier 3 | Tier 4 |
+|---|---|---|---|---|---|
+| Fire swords (Iron Sword →) | Ruby | Flame Iron | Inferno Edge | Magma Cleaver | Muspel Blade |
+| Frost swords (Iron Sword →) | Sapphire | Frost Iron | Glacier Sword | Permafrost | Absolute Zero |
+| Storm swords (Iron Sword →) | Topaz | Thunder Iron | Storm Blade | Cyclone Blade | Thunder God |
+| Shadow swords (Iron Sword →) | Onyx | Dusk Iron | Umbral Edge | Nightfang | Void Reaver |
+| Earth axes (Hand Axe →) | Amber | Granite Axe | Quake Axe | Boulder Maul | Mountain's Heart |
+| Grass axes (Hand Axe →) | Emerald | Briar Axe | Thornwood Axe | Wildwood Cleaver | Verdant King |
+
+**Two-element weapons** (1,200 gold each): two finished blades and a rare gem — Stormfire Blade (Magma Cleaver + Storm Blade + Skystone), Tempest Edge (Cyclone Blade + Glacier Sword + Pearl), Magmaheart Axe (Boulder Maul + Inferno Edge + Fire Opal), Avalanche Maul (Boulder Maul + Glacier Sword + Pearl), Nightbloom Axe (Wildwood Cleaver + two Onyx + Moon Shard), and the seven of the paired gems: Ashbloom Glaive (Phoenix Ember), Tidebloom Blade (Lotus Pearl), Abyssal Edge (Abyss Pearl), Hellbrand (Obsidian Heart), Galebriar Axe (Thunderseed), Thunderpeak Maul (Lodestone), Gravewarden Maul (Grave Amber). Bows and crossbows take a base bow and two gems (Ember, Tide, Briar, Granite, Thunder and Shade bows; the war-bows with a paired gem). Staffs are made at the apothecary from a wand and a gem. **The Elemental Sovereign** — all six elements — is forged from the Muspel Blade, Absolute Zero and Thunder God with a Skystone (2,500 gold); the rest of the Sovereign set is earned by great deeds (all four boss dungeons → the axe, all boss towers → the shield, all island guardians → the crossbow, six castles → the bow, all twelve castles → the crown, all sixteen mage towers → the staff, and so on).
+
+**Gem setting** (the jeweler): armor, shields, amulets and rings take up to two elements in all — the first for one gem and 100 gold × the piece's realm, the second for two gems and 250 × realm — each adding resistance to that element.
+
+**Where the gems come from.** Gems are a reward for adventuring, not a purchase:
+
+| Source | What it gives |
+|---|---|
+| A castle warden, tower or mage-tower master, island guardian (first win) | the gems of **its own element(s)** (two of one, or one of each), and Dungeon Coins |
+| A realm boss (first win) | two of its element's gem and its **rare** gem |
+| A treasure site's vault (first win) | the realm's rare gem, a realm gem, raw iron |
+| Chests, caches and camps | the realm's gems — which are the ones **the next realm is weak to** (Gildenmark: emerald, amber, ruby · Fernheim: sapphire, emerald, onyx · Cragland: amber, topaz, sapphire · Cinderheim: ruby, onyx, topaz) |
+| Strong monsters | Alphas and site elites always drop the gem of their element; two-element monsters now and then; any monster rarely (a little more likely each time it does not) |
+| The jeweler (Iva) | one of each common gem at a time, for five times its worth in gold **and** three Dungeon Coins; the shelf refills each time you clear another place; topaz and onyx only from Cragland on; rare gems are never sold |
+| The paired gems | Phoenix Ember (Gildenmark's Ember-and-Thorn warden; fire and grass Alphas), Lotus Pearl (Fernheim's water-and-grass wardens; the Mire Tower), Abyss Pearl (the water-and-shadow warden of Fernheim — now Mistfall's mine warden; the Drowned Lighthouse), Obsidian Heart (Cinderheim's boss guardians; fire and shadow Alphas), Thunderseed (the Rootspire and the Lightning Rod; grass and storm Alphas), Lodestone (Cragland's boss guardians), Grave Amber (the earth-and-shadow warden of Cinderheim — now Ashmouth's mine warden; the Monolith) |
 
 ---
 
