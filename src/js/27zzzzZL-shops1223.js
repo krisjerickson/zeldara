@@ -13,7 +13,7 @@ var ZSHOP1223 = { on: !/[?&]shops1223=0/.test(location.search || ''), TILDA: ['c
   dress: function () { var t = document.getElementById('camp-title'), c = document.getElementById('camp-content'); if (!t || !c) return; t.textContent = '🏪 Tilda\u2019s General Store \u2014 Food, Armor & Trade';
     if (typeof _merchantShopMode !== 'undefined' && _merchantShopMode === 'sell') return; if (c.querySelector('.z1223-cup')) return; var ws = game.scene.getScene('World'), ps = ws && ws.playerState; if (!ps) return;
     ZSHOP1223.TILDA.forEach(function (id) { var item = ITEMS[id]; if (!item || !item.buy) return; var can = ps.gold >= item.buy, d = document.createElement('div'); d.className = 'shop-item z1223-cup';
-      d.innerHTML = '<div class="si-icon">' + (typeof ZIcon !== 'undefined' ? ZIcon.of(item, 1.5) : item.icon) + '</div><div class="si-info"><div class="si-name">' + item.name + '</div><div class="si-desc">' + (item.desc || '') + ' &nbsp;•&nbsp; ' + item.buy + 'g</div></div><button class="si-buy" ' + (can ? '' : 'disabled ') + 'onclick="window._buyItem(\'' + id + '\',' + item.buy + ')">Buy</button>';
+      d.innerHTML = '<div class="si-icon">' + (typeof ZIcon !== 'undefined' ? ZIcon.of(item, 1.5) : item.icon) + '</div><div class="si-info"><div class="si-name">' + item.name + '</div><div class="si-desc">' + (item.desc || '') + ' &nbsp;•&nbsp; ' + item.buy + 'g</div></div><button class="si-buy" ' + (can ? '' : 'disabled ') + 'onclick="window._buyItem(\'' + id + '\',' + item.buy + ')">' + (can ? 'Buy' : 'No gold') + '</button>';
       var first = c.querySelector('.shop-item'); if (first) first.parentNode.insertBefore(d, first); else c.appendChild(d); }); }
 };
 (function () { if (!ZSHOP1223.on) return;

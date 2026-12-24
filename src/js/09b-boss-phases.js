@@ -75,6 +75,9 @@ var BOSS_PHASES={
     (P.allies||[]).forEach(function(a,j){ a.rid=P.rid+'_a'+j; reg(a.rid,a.form,a.kit); }); }); }); })();
 
 var BossPhases={
+  // Dec 24 (deep play-test run 3, R-195): a one-phase guardian's tag says what it is — "Castle warden" only for a castle's warden
+  kindTag:function(scene,key){ if(String(key||'').indexOf('cw_')===0)return 'Castle warden'; if(scene&&scene._isIsland)return 'Island guardian';
+    if(scene&&scene._site&&!scene._site.boss)return 'Side guardian'; return 'Guardian'; },
   count:function(key){ var B=BOSS_PHASES[key]; return B?B.phases.length:1; },
   // start loading the painted pages of a form (and its allies) before it is needed
   warm:function(key,phase){ var B=BOSS_PHASES[key], P=B&&B.phases[phase-1]; if(!P||typeof ZAtlas==='undefined'||!ZAtlas.warm)return; [P.rid].concat((P.allies||[]).map(function(a){ return a.rid; })).forEach(ZAtlas.warm); },
@@ -95,7 +98,7 @@ var BossPhases={
     if(!show){ el.style.display='none'; return; } el.style.display='block'; el.classList.toggle('elite',String(scene._bossKey||'').indexOf('elite_')===0); scene.events.once('shutdown',function(){ el.style.display='none'; }); scene.events.once('sleep',function(){ el.style.display='none'; }); },
   hudTick:function(scene){ var el=document.getElementById('boss-hud'); if(!el||el.style.display==='none')return; var L=(scene._bossGroup||[]).filter(function(m){ return m&&!m.dead; }); var key=scene._bossKey, n=BossPhases.count(key), ph=scene._bossPhase||1;
     var boss=(scene._bossGroup||[])[0]; if(!boss){ el.style.display='none'; return; }
-    var html='<div class="bh-name">'+boss.def.name+(n>1?'<span class="bh-ph">'+Array.from({length:n},function(_,i){ return '<i class="'+(i<ph?'on':'')+'"></i>'; }).join('')+' Phase '+ph+' / '+n+'</span>':'<span class="bh-ph">'+(String(key).indexOf('elite_')===0?'★ Elite':String(key).indexOf('mg_')===0?'🔮 Tower master':'Castle warden')+'</span>')+'</div>';
+    var html='<div class="bh-name">'+boss.def.name+(n>1?'<span class="bh-ph">'+Array.from({length:n},function(_,i){ return '<i class="'+(i<ph?'on':'')+'"></i>'; }).join('')+' Phase '+ph+' / '+n+'</span>':'<span class="bh-ph">'+(String(key).indexOf('elite_')===0?'★ Elite':String(key).indexOf('mg_')===0?'🔮 Tower master':BossPhases.kindTag(scene,key))+'</span>')+'</div>';
     var TR=el._tr||(el._tr={}), now=Date.now(), dtt=Math.min(0.2,(now-(el._trT||now))/1000); el._trT=now;      /* round 102 (Kris ✓ the knotwork bar): a pale trail where damage just landed, notches where the extra bars wake */
     var bar=function(label,v,max,col,dim,notch){ var pc=Math.max(0,Math.min(100,v/max*100)), k=label.replace(/ —.*$/,''), t=TR[k]===undefined?pc:TR[k]; t=t<pc?pc:Math.max(pc,t-Math.max(4,(t-pc)*2.2)*dtt); TR[k]=t;
       return '<div class="bh-bar'+(dim?' dim':'')+'"><s style="width:'+t.toFixed(1)+'%"></s><b style="width:'+pc+'%;background:'+col+'"></b>'+(notch||[]).map(function(a){ return '<u style="left:'+Math.round(a*100)+'%"></u>'; }).join('')+'<span>'+label+'</span></div>'; };

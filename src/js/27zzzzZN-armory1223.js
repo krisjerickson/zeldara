@@ -19,6 +19,8 @@ var ZARM = { on: !/[?&]armory1223=0/.test(location.search || ''), REACH: 1.9, RI
     sc._arm = { D: D, atk: 0, ring: -1, combo: 0, best: 0, blowT: ZARM.BLOW_EVERY, tell: -1, shieldAt: -1, perfect: 0, done: false, said: false,
       keys: sc.input.keyboard.addKeys({ SPACE: K.SPACE, SHIFT: K.SHIFT }), g: sc.add.graphics().setDepth(9300), mark: null };
  },
+  /* Dec 24 (deep play-test run 3, R-200): the drill card closes when you leave the armory */
+  uncard: function () { try { if (typeof ZCARD !== 'undefined' && ZCARD.cur && ZCARD.cur.classList && ZCARD.cur.classList.contains('zc-drill')) ZCARD.close(); } catch (e) {} },
   card: function (sc) {
     var ps = ZARM.ps(sc), sh = ps && ps.equip && ps.equip.shield;
     if (typeof ZCARD !== 'undefined') try { ZCARD.show({ who: 'Sergeant Brask', icon: '⚔️', title: 'Sven, the training dummy', text: 'Swing at Sven (Space). When the ring of runes shines round you, swing again — three in a row is a combo. ' + (sh ? 'When Sven swings back ("!"), raise your shield (Shift) just as the blow lands — a perfect block.' : 'No shield yet? The wooden shield is on my counter — equip it, then raise it (Shift) just as Sven swings.'), cls: 'zc-hint zc-drill', ms: 12000, now: true }); } catch (e) {} },
@@ -50,7 +52,7 @@ var ZARM = { on: !/[?&]armory1223=0/.test(location.search || ''), REACH: 1.9, RI
 (function () { if (!ZARM.on) return;
   try { var st = document.createElement('style'); st.textContent = 'body.ztouch-on #zpz-menu{left:61%}'; document.head.appendChild(st); } catch (e) {}
   setTimeout(function () { if (typeof BuildingScene === 'undefined') return; var B = BuildingScene.prototype, m0 = B._movePlayer, c0 = B.create;
-    B.create = function () { var r = c0.apply(this, arguments); try { this._arm = null; if (this.building && this.building.type === 'armory') ZARM.init(this); } catch (e) {} return r; };
+    B.create = function () { var r = c0.apply(this, arguments); try { this._arm = null; if (this.building && this.building.type === 'armory') { ZARM.init(this); this.events.once('shutdown', ZARM.uncard); this.events.once('sleep', ZARM.uncard); } else ZARM.uncard(); } catch (e) {} return r; };
     B._movePlayer = function (dt) { var r = m0.apply(this, arguments); try { if (this._arm) ZARM.tick(this, dt); } catch (e) {} return r; }; }, 0);
 })();
 // ── Dec 23, night — the title painting shows its top (Kris: "i'm trying to assess if the volcano has embers going now, but i don't see the top of the
