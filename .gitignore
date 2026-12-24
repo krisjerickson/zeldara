@@ -42,3 +42,7 @@ archive/
 audio/library/
 audio/incoming/
 video_requests/
+
+# the nightly visual tour's pictures (large; baselines are per machine)
+tests/vis/out/
+tests/vis/baseline/
