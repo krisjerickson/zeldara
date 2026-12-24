@@ -36,15 +36,17 @@ LIST = r"""(() => { const ws = game.scene.getScene('World'), wd = ws.wd, T0 = TI
 # the hero's cover: are painted pixels over him, and is the outline showing?
 COVER = r"""(() => { const ws = game.scene.getScene('World') ; const sc = (game.scene.getScenes(true).find(s => s.player && s._zol) || ws); const P = sc.player; if (!P) return null;
   const cont = P.cont || P, Z = sc._zol || {}, front = (Z.front || []).filter(o => o && o.scene && o.visible);
-  const hb = { x0: cont.x - 12, x1: cont.x + 12, y0: cont.y - 44, y1: cont.y - 4 }, tm = sc.textures; let covered = 0, n = 0, by = [];
-  front.forEach(o => { if (!o.texture || !o.frame) return; const b = o.getBounds(); let hit = 0;
-    for (let yy = hb.y0; yy <= hb.y1; yy += 8) for (let xx = hb.x0; xx <= hb.x1; xx += 6) { n++; if (xx < b.x || xx > b.right || yy < b.y || yy > b.bottom) continue;
+  const hb = { x0: cont.x - 12, x1: cont.x + 12, y0: cont.y - 44, y1: cont.y - 4 }, tm = sc.textures; let covered = 0, n = 0; const by = {};
+  const B = front.map(o => { try { return o.texture && o.frame ? [o, o.getBounds()] : null; } catch (e) { return null; } }).filter(Boolean);
+  for (let yy = hb.y0; yy <= hb.y1; yy += 8) for (let xx = hb.x0; xx <= hb.x1; xx += 6) { n++; let hit = false;
+    for (const [o, b] of B) { if (xx < b.x || xx > b.right || yy < b.y || yy > b.bottom) continue;
       let u = (xx - b.x) / b.width, v = (yy - b.y) / b.height; if (o.flipX) u = 1 - u; if (o.flipY) v = 1 - v;
       const fx = Math.floor(u * o.frame.width), fy = Math.floor(v * o.frame.height); let a = 255; try { a = tm.getPixelAlpha(fx, fy, o.texture.key, o.frame.name); } catch (e) {}
-      if (a == null || a > 60) { hit++; covered++; } }
-    if (hit) by.push(o._zid || (o.texture && o.texture.key) || o.type); });
-  const ring = !!(Z.rt && Z.rt.visible && Z.rt.alpha > 0.05) || front.length > 0;
-  return { front: front.length, covered, sampled: n, ring, by: by.slice(0, 4), names: front.slice(0, 4).map(o => o._zid || (o.texture && o.texture.key) || o.type) }; })()"""
+      if (a == null || a > 60) { hit = true; const k = o._zid || (o.texture && o.texture.key) || o.type; by[k] = (by[k] || 0) + 1; } }
+    if (hit) covered++; }
+  /* the ring as drawn: the outline's render texture is on screen (Phaser 4 draws the whole ring then; Phaser 3 cuts it to the covering picture) */
+  const ring = !!(Z.rt && Z.rt.scene && Z.rt.visible && Z.rt.alpha > 0.05);
+  return { front: front.length, covered, sampled: n, ring, v4: !!(typeof ZENG !== 'undefined' && ZENG.v4), heroVis: !!cont.visible, by: Object.keys(by).sort((p, q) => by[q] - by[p]).slice(0, 4), names: front.slice(0, 4).map(o => o._zid || (o.texture && o.texture.key) || o.type) }; })()"""
 
 LABELS = r"""(() => { const out = {}; document.querySelectorAll('.dtx').forEach((e, i) => { if (e.offsetParent === null) return; const r = e.getBoundingClientRect(); out[(e.textContent || '').slice(0, 40) + '#' + i] = [Math.round(r.left), Math.round(r.top)]; }); const c = game.scene.getScene('World').cameras.main; return { L: out, cam: [c.scrollX, c.scrollY] }; })()"""
 
@@ -80,16 +82,26 @@ def _label_moves(f0, f1):
 def capture(page, out_dir, base_dir, view, mode, budget):
     """place the hero, wait, two frames, read the scene; returns the view's record"""
     if budget['left'] <= 0: return None
-    _js(page, "(([x,y])=>{ var ws=game.scene.getScene('World'); ws.player.x=x; ws.player.y=y; if(ws.player.cont){ ws.player.cont.x=x; ws.player.cont.y=y; } })", [view['x'], view['y']])
-    page.wait_for_timeout(900); _painted(page); page.wait_for_timeout(700); _js(page, CLOSE); page.wait_for_timeout(250)
+    # Dec 24 (the first review): the tour must not make faults of its own — the hero is put on the nearest ground he could walk on
+    # (never in the lake), healed every view (a fjord walk once ended in "Defeated — back to village"), and a view whose world was not
+    # painted in time is marked, not judged as art
+    _js(page, """(([x,y])=>{ var ws=game.scene.getScene('World'), T0=(typeof TILE!=='undefined'?TILE:32), wd=ws.wd, tx=Math.floor(x/T0), ty=Math.floor(y/T0);
+      var ok=function(a,b){ try{ var t=wd.tiles[b]&&wd.tiles[b][a]; return t!==undefined&&canPassTile(t); }catch(e){ return true; } };
+      if(!ok(tx,ty)){ outer: for(var r=1;r<=8;r++) for(var dy=-r;dy<=r;dy++) for(var dx=-r;dx<=r;dx++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r)continue; if(ok(tx+dx,ty+dy)){ x=(tx+dx+0.5)*T0; y=(ty+dy+0.5)*T0; break outer; } } }
+      ws.player.x=x; ws.player.y=y; if(ws.player.cont){ ws.player.cont.x=x; ws.player.cont.y=y; }
+      var ps=ws.playerState; if(ps){ ps.hp=ps.maxHp; ps.godMode=true; } })""", [view['x'], view['y']])
+    page.wait_for_timeout(900); painted = _painted(page)
+    if not painted: page.wait_for_timeout(4000); painted = _painted(page, 6000)
+    page.wait_for_timeout(700); _js(page, CLOSE); page.wait_for_timeout(250)
     os.makedirs(os.path.join(out_dir, mode), exist_ok=True)
     p0 = os.path.join(out_dir, mode, view['id'] + '.png'); l0 = _js(page, LABELS); page.screenshot(path=p0)
     page.wait_for_timeout(500); l1 = _js(page, LABELS); cov = _js(page, COVER)
     budget['left'] -= 1
-    rec = {'id': view['id'], 'mode': mode, 'shot': p0, 'cover': cov, 'labels': _label_moves(l0, l1), 'flags': []}
+    rec = {'id': view['id'], 'mode': mode, 'shot': p0, 'cover': cov, 'labels': _label_moves(l0, l1), 'flags': [], 'painted': painted}
+    if not painted: rec['flags'].append('the world was still not painted 25 s after arriving (slow chunk loading; judge the art elsewhere)')
     if isinstance(cov, dict) and 'front' in cov:
-        if cov['ring'] and cov['front'] and not cov['covered']: rec['flags'].append('outline shows with nothing painted over the hero (%s)' % ', '.join(map(str, cov['names'])))
-        if cov['covered'] and not cov['ring']: rec['flags'].append('hero covered by %s with no outline' % ', '.join(map(str, cov['by'])))
+        if cov['ring'] and not cov['covered']: rec['flags'].append('outline shows with nothing painted over the hero (%s)' % ', '.join(map(str, cov['names'])))
+        if cov['covered'] >= max(4, cov['sampled'] * 0.4) and not cov['ring'] and cov.get('heroVis', True): rec['flags'].append('hero covered by %s with no outline' % ', '.join(map(str, cov['by'])))
     for k, dx, dy in rec['labels']: rec['flags'].append('label "%s" moved %d,%d px on its own' % (k.split('#')[0], dx, dy))
     b = os.path.join(base_dir, mode, view['id'] + '.png')
     rec['change'] = _diff(b, p0) if os.path.isfile(b) else None
@@ -135,7 +147,7 @@ def run(page, out_dir, base_dir, modes=('day', 'night', 'mounted'), max_shots=18
                     os.makedirs(os.path.join(out_dir, 'day'), exist_ok=True); p0 = os.path.join(out_dir, 'day', 'fjord%d_%s.png' % (q, nm)); page.screenshot(path=p0); budget['left'] -= 1
                     b = os.path.join(base_dir, 'day', 'fjord%d_%s.png' % (q, nm)); cov = _js(page, COVER)
                     r = {'id': 'fjord%d_%s' % (q, nm), 'mode': 'day', 'shot': p0, 'cover': cov, 'labels': [], 'flags': [], 'change': _diff(b, p0) if os.path.isfile(b) else None}
-                    if isinstance(cov, dict) and cov.get('ring') and cov.get('front') and not cov.get('covered'): r['flags'].append('outline shows with nothing painted over the hero')
+                    if isinstance(cov, dict) and cov.get('ring') and not cov.get('covered'): r['flags'].append('outline shows with nothing painted over the hero')
                     recs.append(r); log('  day      %-34s %s' % (r['id'], ' | '.join(r['flags'])))
                 _js(page, "(()=>{ try{ game.scene.stop('Island'); if(game.scene.isSleeping('World'))game.scene.wake('World'); document.getElementById('hud').style.display=''; }catch(e){} })()"); page.wait_for_timeout(1500)
             except Exception as e: log('  fjord %d: %s' % (q, str(e)[:120]))

@@ -15,7 +15,7 @@ def main():
         print('errors', g.errs[:8])
     n = arg('--phone', 30)
     if n:
-        with harness.game(new=True, painted=True, w=844, h=390, query='?lean=1') as g:
+        with harness.game(new=True, painted=True, w=844, h=390, query='?lean=1&touch=1') as g:
             g.wait(2500); g.js(tour.CLOSE)
             recs += tour.run(g.page, os.path.join(out, 'phone'), os.path.join(base, 'phone'), modes=('day',), max_shots=n, isles=False)
     flagged = [r for r in recs if r['flags']]; changed = [r for r in recs if (r.get('change') or 0) > 0.01]
