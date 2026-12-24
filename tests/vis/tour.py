@@ -14,7 +14,7 @@ try:
 except ImportError:      # without Pillow the tour still shoots and reads the scene; the diffs and contact sheets are skipped
     Image = None
 
-CLOSE = "(()=>{ try{ ZDLG._q=[]; for(var i=0;i<6&&ZDLG.open&&ZDLG.cur;i++)ZDLG.cur.close(); }catch(e){} try{ if(typeof _closeAllModals==='function')_closeAllModals(); }catch(e){} try{ if(typeof ZCARD!=='undefined')ZCARD.close(); }catch(e){} })()"
+CLOSE = "(()=>{ try{ ZDLG._q=[]; for(var i=0;i<6&&ZDLG.open&&ZDLG.cur;i++)ZDLG.cur.close(); }catch(e){} try{ if(typeof _closeAllModals==='function')_closeAllModals(); }catch(e){} try{ if(typeof ZCARD!=='undefined')ZCARD.close(); }catch(e){} try{ document.querySelectorAll('body *').forEach(function(e){ if(e.children.length<3&&/INVINCIBLE . test mode/.test(e.textContent||''))e.style.visibility='hidden'; }); }catch(e){} })()"
 
 # every place worth a look, found from the world itself (so new buildings and sites join the tour by themselves)
 LIST = r"""(() => { const ws = game.scene.getScene('World'), wd = ws.wd, T0 = TILE, V = [], seen = {};
@@ -142,8 +142,10 @@ def run(page, out_dir, base_dir, modes=('day', 'night', 'mounted'), max_shots=18
                     page.wait_for_timeout(500)
                     if _js(page, "(()=>{ var I=game.scene.getScene('Island'); return !!(I&&game.scene.isActive('Island')&&I.player&&I._zmine); })()") is True: break
                 page.wait_for_timeout(2500); _js(page, CLOSE)
-                for nm, anchor, dy in (('landing', 'village', 4), ('mine', 'adv', 6)):
-                    _js(page, "([a,dy])=>{ var I=game.scene.getScene('Island'), A=_islAt(ISL_ANCH[a]); I.player.x=A.x*TILE; I.player.y=(A.y+dy)*TILE; }", [anchor, dy]); page.wait_for_timeout(2500); _js(page, CLOSE)
+                for nm, anchor, dy in (('landing', 'village', 4), ('mine', 'adv', 5)):
+                    # Dec 24: the mine view stands below the mine's mouth (the fjord's first site), and waits for the island's ground to be painted
+                    # (in the software browser it took ~10 s after arriving: the first run showed navy "void" where the mountain was not yet drawn)
+                    _js(page, "([a,dy])=>{ var I=game.scene.getScene('Island'), S=(a==='adv'&&I.sites&&I.sites[0])?{x:I.sites[0].tx+1.5,y:I.sites[0].ty}:_islAt(ISL_ANCH[a]); I.player.x=S.x*TILE; I.player.y=(S.y+dy)*TILE; var ps=I.playerState||game.scene.getScene('World').playerState; if(ps){ ps.hp=ps.maxHp; ps.godMode=true; } }", [anchor, dy]); page.wait_for_timeout(12000 if nm == 'landing' else 6000); _js(page, CLOSE)
                     os.makedirs(os.path.join(out_dir, 'day'), exist_ok=True); p0 = os.path.join(out_dir, 'day', 'fjord%d_%s.png' % (q, nm)); page.screenshot(path=p0); budget['left'] -= 1
                     b = os.path.join(base_dir, 'day', 'fjord%d_%s.png' % (q, nm)); cov = _js(page, COVER)
                     r = {'id': 'fjord%d_%s' % (q, nm), 'mode': 'day', 'shot': p0, 'cover': cov, 'labels': [], 'flags': [], 'change': _diff(b, p0) if os.path.isfile(b) else None}
