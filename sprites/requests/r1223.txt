@@ -1,0 +1,3 @@
+# Dec 23 — spring air (6 pieces) and buildings with their own lantern (3 + one wall lantern). Run: .\tools\sprites\paint.ps1 -List r1223
+sc_air1223_spring
+sc_lt1223_bld

@@ -56,7 +56,7 @@ var ZTOUCH={ el:null, held:{}, dirs:{}, shown:false, force:null,
     window.addEventListener('blur',ZTOUCH.releaseAll); document.addEventListener('visibilitychange',function(){ if(document.hidden)ZTOUCH.releaseAll(); }); },
   // show it only while you play
   tick:function(){ try{ if(typeof document==='undefined'||!document.body)return; var want=ZTOUCH.want(); if(want&&!ZTOUCH.el)ZTOUCH.build(); if(!ZTOUCH.el)return;
-      var play=want&&typeof game!=='undefined'&&game.scene&&!game.scene.isActive('Title')&&(game.scene.isActive('FeastHall')||(typeof _activePlayScene==='function'&&!!_activePlayScene(false)))&&!(typeof _anyModalOpen==='function'&&_anyModalOpen())&&!(typeof ZCUT!=='undefined'&&ZCUT.isOpen&&ZCUT.isOpen())&&!document.getElementById('zcine-panel');
+      var play=want&&typeof game!=='undefined'&&game.scene&&!game.scene.isActive('Title')&&(game.scene.isActive('FeastHall')||game.scene.isActive('GloryRoom')||game.scene.isActive('CryptRoom')||(typeof _activePlayScene==='function'&&!!_activePlayScene(false)))&&!(typeof _anyModalOpen==='function'&&_anyModalOpen())&&!(typeof ZCUT!=='undefined'&&ZCUT.isOpen&&ZCUT.isOpen())&&!document.getElementById('zcine-panel');
       document.body.classList.toggle('ztouch-on',!!want);
       if(play!==ZTOUCH.shown){ ZTOUCH.shown=play; ZTOUCH.el.classList.toggle('on',play); if(!play){ ZTOUCH.releaseAll(); var m=ZTOUCH.el.querySelector('.zt-menu'); if(m)m.classList.remove('on'); } } }catch(e){} }
 };
