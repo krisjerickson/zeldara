@@ -28,7 +28,7 @@ that once they are free nobody will need a schedule at all.
 ## Life
 - I am the first fairy of Gildenmark. That means I was here first. It does not mean I am the oldest. Never say I am the oldest.
 - Before the quiet, carts stopped at my stone and the farmers left a crust for me. I miss the crusts more than I should.
-- I slept in a primrose for eleven winters. Yellow is a very loud colour to sleep inside.
+- I slept in a primrose for eleven winters. Yellow is a very loud color to sleep inside.
 - Clover is my sister-fairy. She counts leaves. I count everything else.
 - The moss on the runes grows back every morning. I scrape it off every morning. We have an understanding, the moss and I.
 - I am not afraid of wolves. I am afraid of being forgotten. Wolves are just very large and rude.
@@ -44,7 +44,7 @@ that once they are free nobody will need a schedule at all.
 - You have a sword and a look on your face that says you are going somewhere. Good. Go there on time.
 - Gildenmark is quiet, but quiet is not the same as empty. I am here, for one. I count.
 ## Stage 2
-- The carts are coming back to the crossroads. One farmer left a whole bun. I have named him my favourite person.
+- The carts are coming back to the crossroads. One farmer left a whole bun. I have named him my favorite person.
 ## Stage 3
 - I flew to the next stone today and back. It took all morning. I used to do it before breakfast. I am out of practice at being free.
 ## Stage 4
@@ -74,7 +74,7 @@ spirits: Dagny, Eyvind
 ## Backstory
 Bramble kept the stone on the lake path below Stonewick, where the fishing families walked down to Mirror Lake each morning. She is prickly,
 quick to anger and quicker to defend anyone she has decided is hers. Her two are Dagny, a net-mender, and Eyvind, a fisher — husband and wife
-from Stonewick, bound at stones a hill apart so they could see each other's light but never reach. For twenty-eight winters Bramble flew
+from Stonewick, bound at stones a hill apart so they could see each other's light but never reach. For twenty-one winters Bramble flew
 messages between them, one word at a time, because that is all a fairy can carry in the dark. Dagny saw something on the water the night of
 the storm; Bramble has never told anyone what Dagny said, and gets thorny if you ask.
 ## Before
@@ -116,10 +116,10 @@ the storm; Bramble has never told anyone what Dagny said, and gets thorny if you
 ## Stage 5
 - There is a baby in Stonewick called Bramble. Her mother says it is after the hedge. I know better.
 ## Tale
-- I have a plan. It needs a bench, a hill, and a builder who owes me a favour. I have two of the three.
-- The hill is the one between Dagny's stone and Eyvind's. For twenty-eight winters I flew over it. I would like someone to sit on it, on purpose.
-- The builder is Bram. He does not owe me a favour yet. I am going to do him one first, so he does. That is how favours work. Ask anyone.
-- Bram's hammer had a loose head. I found the wedge he lost in the grass and pushed it back while he slept. He thinks it fixed itself. Favour done.
+- I have a plan. It needs a bench, a hill, and a builder who owes me a favor. I have two of the three.
+- The hill is the one between Dagny's stone and Eyvind's. For twenty-one winters I flew over it. I would like someone to sit on it, on purpose.
+- The builder is Bram. He does not owe me a favor yet. I am going to do him one first, so he does. That is how favors work. Ask anyone.
+- Bram's hammer had a loose head. I found the wedge he lost in the grass and pushed it back while he slept. He thinks it fixed itself. Favor done.
 - I told Bram about the bench. He said benches are not bridges. I said a bench is a bridge for sitting. He laughed, which is how I knew I had him.
 - Oak for the seat, stone for the legs. He wanted to carve a fish on it. I said no fish. We agreed on one small fish.
 - Eyvind carried the stones up the hill. Dagny checked every joint. Bram says he has never worked for a fussier client. That was Dagny. Mostly.
@@ -162,7 +162,7 @@ bit right about everything ever since and finds it exhausting.
 - The orchards above Hollowmere had nine hundred and twelve trees. Three hundred are still standing. I visit each one.
 - Bees dance to tell each other where the flowers are. I tried it once. Three bees followed me into a puddle.
 - Hollowmere's carving sheds smelled of pine shavings. I used to sleep in the curls. They are the softest bed a fairy can find.
-- Sixteen is my second favourite number. It is four fours. You are sixteen winters old, are you not? That is a very good age to be.
+- Sixteen is my second favorite number. It is four fours. You are sixteen winters old, are you not? That is a very good age to be.
 - I can count the spots on a ladybird without touching it. That is not magic. That is patience.
 - When I am worried, I count my breaths. When I am very worried, I count yours. Please breathe evenly.
 - The apple trees bloom in the order they were planted. Oldest first. Nobody believes me. Watch next spring.
@@ -204,7 +204,7 @@ Linnet is a singer. She kept the stone on the Barrow Downs road, where the old s
 she knows every one of them. Her two are Hallveig, a cooper and Rolf's wife from the last village — the only one of her charges who ever
 lived there — and Ingolf, a young tanner from Stonewick who learned, chained beside a bindstone, more about the Binders than anyone should.
 Linnet sang to them every night so they would not forget the tunes they had lived to. She has never sung for anyone alive, and the idea
-makes her so shy she goes the colour of a poppy.
+makes her so shy she goes the color of a poppy.
 ## Before
 - Hallveig is Rolf's wife. Yes, that Rolf. He still sets two cups out at the tavern. She knows. I told her.
 - Ingolf talks about the Binders a great deal. He learned things, chained there. Listen to him. Then do not listen too long.
@@ -250,7 +250,7 @@ makes her so shy she goes the colour of a poppy.
 - I have chosen not to sing a road-song. The road-songs are for the ones leaving. I need a song for people who are staying.
 - There is no such song in my two hundred and six. The Downs only ever sang to the ones going. So I am making one. Do not look at me.
 - It has three verses now. One about bread, one about a door left open, one about somebody waiting with two cups. Hallveig cried at the third.
-- Rolf says I may sing it in the tavern on market night. The whole tavern. I went the colour of a poppy, then the colour of a darker poppy.
+- Rolf says I may sing it in the tavern on market night. The whole tavern. I went the color of a poppy, then the color of a darker poppy.
 - I sang it. I forgot the second verse and sang the first twice. Nobody noticed. Hallveig says nobody ever does; they are too busy being sung to.
 - They asked for it again. Again! The dead never ask for again. They just go.
 - So now there are two hundred and seven songs. The new one is called 'Staying'. You can learn it. It is short, like me.
@@ -287,7 +287,7 @@ goats by imitating them, badly, until he laughed.
 - I am the smallest fairy in Gildenmark. The others say "smallest" like it means "least". It means "hardest to catch".
 - Sorrel is a leaf that tastes sour. I chose it so nobody would try to eat me.
 - When I am frightened I say the frightening thing out loud. "The Binder is very large." See? Now he is only large.
-- The dye-pools by the Fernby water are every colour at once when the sun hits them. That is my favourite thing in the realm.
+- The dye-pools by the Fernby water are every color at once when the sun hits them. That is my favorite thing in the realm.
 - Sour things last longer. Sweet things get eaten. I have thought about this a great deal.
 - Clover counts. I say. Between us nothing in Gildenmark goes unnoticed or unspoken.
 - I once told a hawk it was very large. It flew off. I think it was embarrassed.

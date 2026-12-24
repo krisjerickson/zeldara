@@ -18,10 +18,10 @@
   // ── Master Oswin ──
   A({id:'tankards',giver:'oswin',name:"The Five Tankards",offer:["You've seen the shelf. Five tankards, four upside down. My Ravens rode into Cinderheim the night the sky went red. I came back. They didn't.","If you ever find something of theirs out there — a shield, a horn, a ring, a hood — bring it home. It's the only story I never make bigger."],
     steps:[{k:'fetch',each:{gold:150},sub:"a keepsake of each lost Raven — one in each realm",remind:"Any sign of my Ravens? One keepsake in each realm, I'd wager.",items:[
-      {it:'rv_shield',ic:'🛡️',name:"Sigrid's shield",r:1,at:'site:1',say:["Sigrid's shield. She used to bang it like a drum before a fight. Scared the goblins and the rest of us. (He turns her tankard up.)"]},
-      {it:'rv_horn',ic:'📯',name:"Ulf's horn",r:2,at:'site:2',say:["Ulf's horn. He played it badly and loudly. I'd give a lot to hear it badly and loudly once more. (Another tankard, right side up.)"]},
+      {it:'rv_shield',ic:'🛡️',name:"Astrid's shield",r:1,at:'site:1',say:["Astrid's shield. She used to bang it like a drum before a fight. Scared the goblins and the rest of us. (He turns her tankard up.)"]},
+      {it:'rv_horn',ic:'📯',name:"Erik's horn",r:2,at:'site:2',say:["Erik's horn. He played it badly and loudly. I'd give a lot to hear it badly and loudly once more. (Another tankard, right side up.)"]},
       {it:'rv_ring',ic:'💍',name:"Halla's ring",r:3,at:'site:3',say:["Halla's ring. She swore she'd marry the first troll that beat her at arm-wrestling. None ever did."]},
-      {it:'rv_hood',ic:'🧥',name:"Kettil's hood",r:4,at:'site:4',say:["Kettil's hood. He'd have laughed at me for crying. …The last one. All five stand again."]}]}],
+      {it:'rv_hood',ic:'🧥',name:"Bo's hood",r:4,at:'site:4',say:["Bo's hood. He'd have laughed at me for crying. …The last one. All five stand again."]}]}],
     end:["Five tankards, standing. Thank you. Take this — Raven feathers, sewn by Halla herself. Or the gold we were saving for the feast. Your choice."],
     choice:[{t:'🪶 The Raven-feather cloak',rw:{items:[['raven_cloak',1]]}},{t:'💰 600 gold',rw:{gold:600}}]});
   A({id:'paperwork',giver:'oswin',name:"Proper Paperwork",offer:["A report, sealed, for the steed-of-the-sea's keeper. Deliver it. No — I won't say who. A hero should know a kenning."],

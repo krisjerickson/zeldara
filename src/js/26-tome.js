@@ -102,7 +102,7 @@ var Tome={ ui:{cat:'monster',sel:null,q:0}, _qT:0, _queue:[],
     if(cat==='character'){ var CN=CHAR_BY_ID[id]; if(CN){ var C0=id.indexOf('crafts_')===0?CRAFTSMEN[+id.slice(7)]:null;
         return {name:CN.name,spec:CN.spec,sub:CN.sub.replace(/s$/,'')+' · '+CN.where,hint:'Look for them: '+CN.where,lines:[['Looks',CN.tomeLook||CN.look],['Does',CN.doing]].concat(C0?[['Says',C0.village||''],['Tip','Freeing a craftsman opens the next region and grows the village.']]:CN.extra?[['Also',CN.extra]]:[])}; }
       if(id.indexOf('crafts_')===0){ var C=CRAFTSMEN[+id.slice(7)]; if(!C)return null; return {name:C.n,icon:C.icon,sub:'Craftsman',hint:'A captive in a '+TOME_QN[+id.slice(7)]+' tower',lines:[['About',C.village||''],['Tip','Freeing a craftsman opens the next region and grows the village.']]}; }
-      var nm={tavern:'The Tavern Keeper',shop:'The Shopkeeper',house:'Your Home',forge:'The Blacksmith',guild:'The Guild Master',stables:'The Stable Master',armory:'The Armourer',clothing:'The Tailor',jeweler:'The Jeweler',apothecary:"The Sorcerer's Apothecary",merchant:'The Traveling Merchant'}[id.slice(4)];
+      var nm={tavern:'The Tavern Keeper',shop:'The Shopkeeper',house:'Your Home',forge:'The Blacksmith',guild:'The Guild Master',stables:'The Stable Master',armory:'The Armorer',clothing:'The Tailor',jeweler:'The Jeweler',apothecary:"The Sorcerer's Apothecary",merchant:'The Traveling Merchant'}[id.slice(4)];
       return nm?{name:nm,icon:'🧑',sub:'Villager',hint:'Somewhere in the village',lines:[['About','Walk up to their door and press Tab.']]}:null; }
     return null; },
   // the painted character for a book entry (04f), or null → the old picture

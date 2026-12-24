@@ -11,7 +11,7 @@ var INT_MW=14, INT_MH=10, INT_DOOR=[6,7];
 var INTERIOR_THEMES={
   tavern:    {name:'The Tavern',         npc:'npc_tavern',    wall:'panel', floor:'planks', wallA:'#7a4a2a',wallB:'#5a3418',trim:'#c89048',floorA:'#8a5a34',floorB:'#5a3a1e',light:'#ffb860',rug:'#8a2a1a',rug2:'#e0a040',
     blurb:'Low beams and dark panelling, a long bar with the kegs behind it, a crackling fireplace and round tables with stools. Rolf pours ale behind the bar.'},
-  shop:      {name:'The General Shop',   npc:'npc_shop',      wall:'plaster',floor:'planks',wallA:'#d8c49a',wallB:'#b89c6c',trim:'#6a4a2a',floorA:'#a87a4a',floorB:'#7a5430',light:'#ffe0a0',rug:'#3a7a8a',rug2:'#e8c060',
+  shop:      {name:'The General Store',   npc:'npc_shop',      wall:'plaster',floor:'planks',wallA:'#d8c49a',wallB:'#b89c6c',trim:'#6a4a2a',floorA:'#a87a4a',floorB:'#7a5430',light:'#ffe0a0',rug:'#3a7a8a',rug2:'#e8c060',
     blurb:'Shelves stacked with jars, tins and bolts of rope, crates and grain sacks on the floor and a counter with brass scales. Tilda keeps shop behind the counter.'},
   house:     {name:'Your Home',          npc:null,            wall:'plaster',floor:'planks',wallA:'#e8dcc0',wallB:'#c8b890',trim:'#7a5a3a',floorA:'#b88a5a',floorB:'#8a643a',light:'#ffd8a0',rug:'#4a6aa8',rug2:'#e8d8a0',
     blurb:'A cozy cottage room: a quilted bed, a warm hearth, a small table set for one, a bookshelf and a travel chest. Rest in the bed for free.'},

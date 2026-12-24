@@ -11,7 +11,7 @@ var ZSAGA_SETS={
     realm3:[['pn_saga_stonefall_b','Three years on, Cragland dug too deep for a voice in the stone — and the mountains broke.']],
     realm2:[['pn_saga_blacktide_b','Then the Black Tide: the Silverrun rose black, and the marshes drank the villages.']],
     realm1:[['pn_saga_quiet_b','Only Gildenmark was left — and the Long Quiet, when the dead drifted at the edge of the light.']],
-    gate:[['pn_saga_gate','High above, a golden gate had shut. On Odin\'s high seat sat someone in a golden mask.']] };
+    gate:[['pn_saga_gate','High above, a golden gate had shut. On the high seat of the gods sat someone in a golden mask.']] };
 // round 71 — the two glimpses still missing (doc 30 §11, 16–17): the 30th and the 40th spirit
 ZSAGA_SETS.orbs=[['pn_saga_orbs','In a dark hall far above, two great lights float side by side, asleep — and something in a golden mask keeps watch.']];
 ZSAGA_SETS.tattoo=[['pn_saga_tattoo','Forty spirits free: across all Runeheim the lines of light join into one great tree — and above the lake, the clouds begin to open.']];

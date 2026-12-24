@@ -10,7 +10,7 @@
 // ║  4. Labels never overlap (f1223_labels: "never have overlapping labels … also for mobile and smaller screens"): every frame, after the
 // ║     world labels are placed on screen, any label that would cover another is lifted just above it — the prompts ([Tab] … / Tap …) move,
 // ║     the names stay. Desktop, phone and any zoom alike, in every scene that has world labels.
-// ║  Switches: ?night1223=0 · ?arrive1223=0 · ?floors1223=0 · ?labels1223=0.
+// ║  Switches: ?night1223=0 · ?night1224=0 · ?arrive1223=0 · ?floors1223=0 · ?labels1223=0.
 // ═══════════════════════════════════════════════════════════════════════
 var ZPK1223 = { off: function (k) { try { return new RegExp('[?&]' + k + '=0').test(location.search || ''); } catch (e) { return false; } },
   LAMP: 0.7, GREEN: 0.5,
@@ -23,6 +23,12 @@ var ZPK1223 = { off: function (k) { try { return new RegExp('[?&]' + k + '=0').t
     if (!ZPK1223.off('night1223') && typeof ZV160 !== 'undefined') {
       if (ZV160.lamps) { var l0 = ZV160.lamps; ZV160.lamps = function (ws) { var h = ws && ws._holeImg; if (!h) return l0.apply(this, arguments); var sa = h.setAlpha; h.setAlpha = function (a) { return sa.call(this, a * ZPK1223.LAMP); }; try { return l0.apply(this, arguments); } finally { h.setAlpha = sa; } }; }
       if (ZV160.green) { var g0 = ZV160.green; ZV160.green = function (ws) { var Q = ws && ws._v160, m = Q && Q.gmask; if (!m) return g0.apply(this, arguments); var sa = m.setAlpha; m.setAlpha = function (a) { return sa.call(this, a * ZPK1223.GREEN); }; try { return g0.apply(this, arguments); } finally { m.setAlpha = sa; } }; } }
+    /* 1b · Dec 24, the night budget (Kris: "at night, the village gets way too bright for many of the lanterns and spaces"; Bible §P).
+       Every light cuts the night veil (the hero, windows, doors, lamps, the Green, the lighthouse, the watchman) and the cuts add up, so a
+       busy street lost its night altogether. Now, after every cut of the frame, the veil is laid back over everything at a floor of
+       FLOOR × night: a lamp's pool is lighter than the street, never daylight; and the lamps' own warm glows (ADD) are held to GLOW. */
+    if (!ZPK1223.off('night1224') && typeof ZQF157 !== 'undefined' && ZQF157.night) { var q0 = ZQF157.night;
+      ZQF157.night = function (ws) { var r = q0.apply(this, arguments); try { ZPK1223.budget(ws); } catch (e) { if (!ZPK1223._bw) { ZPK1223._bw = 1; console.warn('night1224', e); } } return r; }; }
     /* 2 · arriving below the stairs */
     if (!ZPK1223.off('arrive1223') && typeof DungeonScene !== 'undefined' && DungeonScene.prototype._buildLabFloor) { var b0 = DungeonScene.prototype._buildLabFloor;
       DungeonScene.prototype._buildLabFloor = function () { var r = b0.apply(this, arguments); try { ZPK1223.below(this); } catch (e) { console.warn('arrive1223', e); } return r; }; }
@@ -37,6 +43,12 @@ var ZPK1223 = { off: function (k) { try { return new RegExp('[?&]' + k + '=0').t
     if (!ZPK1223.off('labels1223') && typeof _dtxProject === 'function') { var d0 = _dtxProject;
       _dtxProject = function (scene) { d0.apply(this, arguments); try { ZPK1223.lay(scene); } catch (e) {} }; }
   }, 0);
+  ZPK1223.FLOOR = 0.28; ZPK1223.GLOW = 0.6; ZPK1223.GREEN2 = 0.35;
+  ZPK1223.budget = function (ws) { var n = ws._night || 0, rt = ws._darkRT; if (!rt || !rt.visible || n < 0.02) return;
+    var ZD = ws._zfx && ws._zfx.key && typeof WZ_DESIGN !== 'undefined' ? WZ_DESIGN[ws._zfx.key] : null;
+    rt.fill(hexNum((ZD && ZD.nightCol) || '#060a1c'), Math.min(1, ZPK1223.FLOOR * n)); var Q = ws._v160, wd = ws.wd;
+    if (Q && Q.gmask && wd && wd.spawnX !== undefined) { Q.gmask.setAlpha(Math.min(1, ZPK1223.GREEN2 * n)); rt.erase(Q.gmask, wd.spawnX - rt.x, wd.spawnY - rt.y); }      /* the Green's tree keeps shining through */
+    if (typeof ZENG !== 'undefined') ZENG.rtDone(rt); (Q && Q.lamps || []).forEach(function (im) { var g = im._v160g; if (!g || !g.visible) return; if (g._zpkA !== undefined && Math.abs(g.alpha - g._zpkA) < 1e-4) return; g.setAlpha(g.alpha * ZPK1223.GLOW); g._zpkA = g.alpha; }); };
   /* the floor straight below the stairs, in front of them */
   ZPK1223.below = function (sc) { if (!sc._spawnPt || !sc.dtiles) return; var t = sc.dtiles, W = t[0].length, H = t.length, F = DNG.FLOOR, seen = sc._labReach;
     var st = sc._arriveAt === 'exit' ? (sc.stairsDownTile || null) : (sc.stairsUpTile || null);

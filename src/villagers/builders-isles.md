@@ -2,14 +2,14 @@
 key: mira
 who: Mira the Mechanic
 meets: 16
-age: 36
+age: 28
 home: a Fernheim tower; then her workshop in the village
 pick: The chaotic optimist
 voice: Fast, bright and fearless; talks in half-finished sentences because her hands have already moved on, and treats every disaster as an interesting design problem.
 ## Backstory
 Mira is the youngest grown woman in Runeheim. She was born in a Cragland forge town six weeks before the gate shut, one of the very last children born anywhere; the baby next door, Joreid, born a week later, was the last in Cragland. The two of them spent their first three summers in the same playpen of scrap. Then the Stone-Fall came, the Great Scar tore the valley open, and Mira's father carried her down the mountain. Joreid did not get out.
 
-Mira grew up in the Fernheim mill-towns among wheels, sluices and lifts, the only child anyone had seen in years, spoiled rotten by a whole valley of engineers. At eight the Black Tide drowned that valley too. She has decided, she says, that the world has used up its bad luck on her early, and everything from now on is going to work.
+Mira grew up in the Fernheim mill-towns among wheels, sluices and lifts, the only child anyone had seen in years, spoiled rotten by a whole valley of engineers. At six the Black Tide drowned that valley too. She has decided, she says, that the world has used up its bad luck on her early, and everything from now on is going to work.
 
 She has spent her life since building things that should not work and do: a clockwork heron, a self-stirring pot for Benno, a lift that once got three goats onto a roof. Surtharn's wardens took her two years ago to build lifts for the Binders' mines and locked her in a Fernheim tower when she refused. She spent the time designing a cage-lift for the Great Scar out of the tower's own bars, which is the first thing she shows you when you open the door.
 ## In the Saga
@@ -235,25 +235,25 @@ Surtharn's wardens took him to forge iron for their bridges. He forged it. He al
 - I crossed out a grudge today. First one in a hundred and seventy years. Felt strange. Felt good.
 - Dalla's home. She read the Book. She said I'm a petty old fool. She's in the good column now. Permanently.
 - Surtharn gets the biggest entry. Bold. Underlined. Never paid. Never forgiven. Some grudges are earned.
-- Garrick and I opened a forge together for the new hamlets. Ploughs, hinges, pots. No chains. No grudges. Well. Small grudges.
+- Garrick and I opened a forge together for the new hamlets. Plows, hinges, pots. No chains. No grudges. Well. Small grudges.
 - The hum in the deep stone is back. I went down and listened for a day. It sounds like the mountain breathing out.
 
 # Captain Vela
 key: vela
 who: Captain Vela
 meets: 4
-age: 47
-home: an Cinderheim tower; then the sky ports
+age: 39
+home: a Cinderheim tower; then Vela's Lookout on the harbor cliffs
 pick: Narrates her own legend
 voice: Swaggering and theatrical; narrates herself in the third person, in the style of a saga — "And then Captain Vela, unbowed…" — and backs every word up.
 ## Backstory
 Vela was eleven on the Ash Night, a girl on the Cinderheim coast whose mother built wind-kites and whose aunt Alfhild was a skald. As the sky went red, her mother strapped her into a glider and threw her off the sea cliffs. She flew over the rising Ember Wall in the firestorm's updraft and came down in a Gildenmark barley field with a broken arm and a story she has been telling, in the third person, ever since.
 
-Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: sky-sailing, wind-kites, a fleet of three small sky-ships out of the harbor islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in an Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
+Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: wind-kites, gliders, a fleet of three small longboats out of the harbor islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in a Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
 
-When you free her, she builds the passes over the Ember Wall, opens the sky ports, and announces, to no one in particular: "And so the twin and Captain Vela, together at last…"
+When you free her, she builds the passes over the Ember Wall, raises Vela's Lookout on the harbor cliffs, and announces, to no one in particular: "And so the twin and Captain Vela, together at last…"
 ## In the Saga
-- Rescued from Cinderheim tower; builds the passes through the Ember Wall; opens the sky ports.
+- Rescued from Cinderheim tower; builds the passes through the Ember Wall; keeps Vela's Lookout above the harbor.
 - The Spyglass riddle (Vela's spyglass).
 - Carries Brask's letter south to Miklagard when the sea roads open.
 - Her aunt Alfhild is one of the forty spirits (Cinderheim skald: "The skalds sang that when the cycle breaks, two will come from the water to mend it. We thought it was only a song.").
@@ -267,20 +267,20 @@ When you free her, she builds the passes over the Ember Wall, opens the sky port
 - And then Captain Vela, unbowed, said hello. The crowd gasped. Well, Corr gasped. He was reading.
 - I was eleven on the Ash Night. My mother strapped me in a glider and threw me off the sea cliffs. I flew over the fire. I've been flying since.
 - I came down in a Gildenmark barley field with a broken arm and a story. The arm healed. The story got better.
-- Three small sky-ships out of the harbor islands. The smallest fleet in the world. The bravest. Obviously.
+- Three small longboats out of the harbor islands. The smallest fleet in the world. The bravest. Obviously.
 - My aunt Alfhild was a skald. She sang that when the cycle breaks, two will come from the water to mend it. I thought it was about me.
 - The wind's a horse you can't see. Ride it gently and it'll take you anywhere.
 - Captain Vela does not fall. Captain Vela descends rapidly with style.
 - Every saga needs a captain. I volunteered.
 - My spyglass sees further than anyone's in Runeheim. I've named every star it can find. Most of them after me.
-- Wind-kites, sky-sailing, gliders and nerve. That's my whole trade.
+- Wind-kites, gliders, longboats and nerve. That's my whole trade.
 - Captain's log: hero looking well. Captain looking better. Morale excellent.
-- Sky-ships sing in a strong wind. Hesk says it's the rigging. I say it's applause.
+- Longboats sing in a strong wind. Hesk says it's the rigging. I say it's applause.
 - Never look down. Unless you're steering. Then always look down.
 - In the third person, everything sounds braver. Try it. "And then the hero bought a sandwich." See? Epic.
 - Captain's log: rain again. Captain unbothered. Captain's hair magnificent regardless.
 - I've crashed eleven gliders. Each crash was an advanced landing technique I invented on the spot.
-- A sky-ship's sail is like a lung. Fill it wrong and it coughs you into a cloud.
+- A longboat's sail is like a lung. Fill it wrong and it coughs you into a cloud.
 - The trick to flying is believing you won't fall. The trick to landing is remembering you will.
 - Captain Vela recommends you never fight a storm. Captain Vela recommends you dance with it, and steer.
 
@@ -299,8 +299,8 @@ When you free her, she builds the passes over the Ember Wall, opens the sky port
 ## Stage 4
 - Captain's log: freed from my tower. Captain was very patient. Captain was very, very patient.
 - The passes through the Ember Wall are open. And then Captain Vela said: "Go on, then." And the hero went.
-- My sky-ships sail where birds fear to flap. The sky ports are open, hero. Fly if you dare.
-- The sky docks, I'm calling them. Defend them, and my ships will carry you between them. A captain's promise.
+- From my Lookout I can see every pass over the Ember Wall. They are open, hero. Walk them if you dare.
+- Vela's Lookout, I'm calling it. Modest. Climb it and you'll see the whole of Cinderheim. A captain's promise.
 - Captain's log: the hero crossed the Ember Wall. Captain wept. Captain claims it was smoke.
 
 ## Stage 5
@@ -308,7 +308,7 @@ When you free her, she builds the passes over the Ember Wall, opens the sky port
 - Alfhild's home. She heard my saga. She said it needs a better ending. Then she said I already wrote one. Then she sang it.
 - Hesk's boats sing on the water. Mine sing in the clouds. We've agreed to a duet.
 - I carried Brask's letter south. The Emperor's guard sent one back. Brask hasn't stopped saluting since.
-- The ports are busy! Sky-ships loading cheese, honey and Pip, who keeps stowing away. Pip asks why we fly. Because we can, Pip.
+- The harbor's busy! Longboats loading cheese, honey and Pip, who keeps stowing away. Pip asks why we sail. Because we can, Pip.
 - Alfhild sings my saga every night now. Third person and everything. Family tradition.
 - I'm going to fly to the top of the Tree. Odin says no. Captain Vela says "watch me".
 
@@ -323,7 +323,7 @@ voice: Gentle, slow and musical; hums to her glass as she works and swears it hu
 ## Backstory
 Sólveig grew up in Glerhavn, a Fernheim glass-town on the sand flats where the Silverrun met the sea, apprenticed at twelve to Oddny, a potter and glass-burner who fired the urns for the village dead. Oddny taught her that glass remembers the fire that made it, and that if you hum to it at the right pitch, it will hum the memory back. Sólveig has never been able to stop hearing it since.
 
-In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the eighth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbor islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
+In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the sixth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbor islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
 
 When the first familiar island's guardian falls, she feels it in the glass. She sails to the village, and the Glimmerhall rises on the Green around her — a hall of glass panes that glow rune-blue — and she sets up her bench as if she had always known it would be there. The soulglass the freed spirits leave behind sings to her louder than anything ever has. She can hear, faintly, who each shard was.
 ## In the Saga
@@ -411,7 +411,7 @@ For thirty years her little black-sailed boats have been the only thread between
 
 She deals in each realm's metal, which is why you come to her for Mira's hearth trays, and she sells at a fair price "because I like you", which she says to everyone. The odd thing about Coral is that every story she tells about herself is a little bit crooked and every deal she makes is perfectly straight.
 ## In the Saga
-- Sells each realm's metal for Mira's hearth trays, and supplies on every isle.
+- Sells each realm's metal for Mira's hearth trays (Gildenmark's last crate is gone — its silver now comes from the Greyhollow mine), and supplies on every isle.
 - The Hacksilver and Cargo side quests ("Five bits of silver. On the beaches. Don't tell the harbormaster." / "My barrels. The legal ones.").
 ## Ties
 - Quill: harbormaster and nemesis; secretly business partners for twenty years.
@@ -574,13 +574,13 @@ voice: Brisk, bright and anatomically specific; tells you every way you could ha
 ## Backstory
 Mael and her sister Nanna were Fernheim's healers: Nanna the midwife, Mael the nurse. Nanna brought babes into the world; Mael patched up the people who'd been in it a while. When the gate shut the babes stopped coming, and Nanna, who had nothing to hold for six years, went to live with her and help with the sick, which was the one work there was more of.
 
-The Black Tide took Nanna in the eighth winter. Mael was on the harbor islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
+The Black Tide took Nanna in the sixth winter. Mael was on the harbor islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
 
 She and Morwen write each other long, rude, admiring letters about each other's methods. Mael thinks potions are "medicine for people who like poetry".
 ## In the Saga
 - Healing at the island wells.
 - The Herbs side quest ("The bleeding waits for no one.").
-- Her sister Nanna is one of the forty spirits (Fernheim midwife: "My hands were for bringing babes into the world. For eight years they had nothing to hold.").
+- Her sister Nanna is one of the forty spirits (Fernheim midwife: "My hands were for bringing babes into the world. For six years they had nothing to hold.").
 - After the end she sails to the village to help the midwives with the first cradles.
 ## Ties
 - Morwen: the letters.
@@ -662,7 +662,7 @@ He gives you island tips the way other people give warnings — urgently, in a w
 ## In the Saga
 - Island guide: tips for each isle.
 - The Stag side quest.
-- His wife Torvi is one of the forty spirits (Fernheim forester: "The marsh trees whispered a name. Not Odin's. A name that sounded like a sun going out.").
+- His wife Torvi is one of the forty spirits (Fernheim forester: "The marsh trees whispered a name. Not a god's name. A name that sounded like a sun going out.").
 ## Ties
 - Coral: guards her landing coves; is certain she's being followed (she is — by Quill).
 - Sister Mael: eleven sets of stitches.

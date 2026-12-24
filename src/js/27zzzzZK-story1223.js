@@ -96,8 +96,8 @@ var ZST1223 = { on: !/[?&]story1223=0/.test(location.search || ''),
         var g = (ps.inventory || []).find(function (id) { var it = ITEMS[id]; return it && it.slot && /^(lHand|rHand|mWeapon|head|body|pants|feet|gauntlets|ring|neck|back|shield)$/.test(it.slot) && worn.indexOf(id) < 0; });
         if (g) { ps.tutEquip = 1; var t = ZST1223.touch(), nm = ITEMS[g].name;
           ZCARD.show({ who: 'New gear', icon: ITEMS[g].icon || '🎒', title: 'Wear your ' + nm, text: t ? 'Open the ☰ menu → Inventory, tap the ' + nm + ', then tap Equip. What you wear shows in the slots around your hero.' : 'Press I (or Esc → Inventory), click the ' + nm + ', then Equip — or double-click it. What you wear shows in the slots around your hero.', cls: 'zc-hint zc-drill', ms: 14000, now: true }); } } } catch (e) {} }, 700);
-  /* the Tome's title still said Runeheim, the land's old name */
-  setInterval(function () { try { var h = document.querySelector('#modal-tome .mhdr'); if (h && /Runeheim Tome/.test(h.innerHTML)) h.innerHTML = h.innerHTML.replace('The Runeheim Tome', 'The Tome'); } catch (e) {} }, 600);
+  /* (Dec 24: the Tome keeps its title, "The Runeheim Tome" — Runeheim is still the land's name; Kris. The Dec 23 rename is undone.) */
+
   /* 3 · a villager at arm's length before a place's story */
   setTimeout(function () { if (typeof WorldScene === 'undefined' || !WorldScene.prototype._checkLandmark) return; var lm0 = WorldScene.prototype._checkLandmark;
     WorldScene.prototype._checkLandmark = function () { try { var px = this.player.x, py = this.player.y; if ((this._villageNPCs || []).some(function (n) { return Math.hypot(px - n.x, py - n.y) < TILE * 1.6; })) { if (this._interactPrompt && this._interactPrompt._lm) { this._interactPrompt.destroy(); this._interactPrompt = null; } return false; } } catch (e) {} return lm0.apply(this, arguments); }; }, 0);

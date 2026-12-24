@@ -213,6 +213,38 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 
 ---
 
+## P — Lighting (Dec 24)
+
+*Mirror of the project copy (`claude/148-the-game-bible.md`, which is authoritative). The world is drawn, a night veil (a dark render texture, depth 11.2) is laid over it, every light cuts a soft hole in it, and warm glows (ADD) sit above it. The budget keeps the sum of all lights inside a night.*
+
+| ID | Element | Expect | Test | Past |
+|---|---|---|---|---|
+| P1 | The night veil | Village #060a1c at 0.6 × night; after every cut the veil is laid back at **0.28 × night** (27zzzzZP `night1224`) | [V] the village at full night | R-27, R-151 |
+| P2 | Light sources | The hero (r 200), windows and doors (ZQF157), lamps and door lanterns (≥ 5 tiles apart; cut at 70 %), the Green (mask at half, re-cut 0.35), the lighthouse, the watchman, fires, story glows — each with its radius and strength | [S] count and spacing | R-59, R-80, R-144, R-147 |
+| P3 | Night brightness | Guild by the Green, full night, winter, 1280×720: mean **60–115**, < 8 % brighter than 150, p90 ≥ mean + 20 (Dec 24 before: 145) | `tests/test_night_budget.py` | R-72, R-151 |
+| P4 | No washout | No ADD light above the hero; lamp glows at 0.6; no halo whitens the ground | [V] by night | R-1, R-47, R-124 |
+| P5 | Calm light | Lamps breathe ≤ 5 %, the Green over 7 s | [T] | R-57, R-61, R-81 |
+| P6 | Indoors and sites | Sconces ~every 5 tiles; exposure steady as you walk | [V] | R-32, R-51, R-55 |
+| P7 | Dusk and dawn | Smooth; lamps stand by day, light only at night | [V] | R-62 |
+| P8 | Weakest machine | Smooth on a laptop's built-in graphics | [T] Kris's PC | R-27, R-53 |
+
+## S — Saga and lore (Dec 24)
+
+*The Saga & Lore Book (`docs/saga-lore-book.md`) is the one story reference; the `zola-lore-check` skill checks the web, phone and desktop builds against it.*
+
+| ID | Element | Expect | Test |
+|---|---|---|---|
+| S1 | The book is current | Rebuilt after any story change (`python3 tools/lore/build_book.py`) | — |
+| S2 | Names | Runeheim, Mirrowby, the four realms, Zola and Zoldor; nothing removed spoken of | `python3 tools/lore/lorecheck.py` (S1, S2) |
+| S3 | The mystery | Before the feast hall: no god named or titled, no secret; Pip and Wren only after the end | lorecheck S3 |
+| S4 | The timeline | 0 · 3 · 6 · 9 · 12 · 28; ages and deaths agree | lorecheck S4 |
+| S5 | Who is who | Family ties agree; the forty are the forty; one name, one person | lorecheck S5, S6 |
+| S6 | The telling | Captions as in the book's Part 6 | [F] sandbox saga rows |
+| S7 | The way you play | Words for touch, keyboard, controller | `tests/test_lore_runtime.py web phone` |
+| S8 | Every build the same | Web and desktop bundles carry the source's lines; desktop holds the newest web commit | `lorecheck.py --bundle …` |
+| S9 | The road to the Lodestar | Every step reachable and told | [F] |
+| S10 | The art keeps the story | Twins the only children pictured before the end; gods never golden or masked | [A] |
+
 ## R — Kris's play-test notes (every one is a regression check)
 
 *Each row: the note in Kris's words (shortened), the element, the fix, and the check that must keep passing. The nightly run re-tests all of them. Backfill: rows for rounds before 178 are being added from the round docs (claude/60–146) by the nightly runs, ten docs a night, until done. **Backfill so far (Dec 22): docs 99, 100, 101, 110, 114, 116, 119, 121, 123, 124. Next: 125–136, then 60–98, then 137–146.***

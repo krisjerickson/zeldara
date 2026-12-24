@@ -8,12 +8,12 @@ kind: cinder pixie
 spirits: Mord, Njal
 ## Backstory
 Ember is Cinderheim fairy who stayed lit. She kept the stone at the gate of Askvald, the greatest of the ember-cities, and on the Ash Night
-she watched it go in a single night of red sky and then grey. She burned as hot as she could to keep the ash off her stone, and has never
+she watched it go in a single night of red sky and then gray. She burned as hot as she could to keep the ash off her stone, and has never
 let herself go dim since — which is exhausting, and which she will never admit. Her two are Mord, a boy from Askvald who remembers only
-that the sky was red, then grey, and then he was here, and Njal, a young stonemason who was building the city wall on the night the Ember
+that the sky was red, then gray, and then he was here, and Njal, a young stonemason who was building the city wall on the night the Ember
 Wall rose — and was on the wrong side of it.
 ## Before
-- Mord was a boy in Askvald. He remembers red, then grey, then chains. That is all. I fill in the rest for him, gently. I leave out the worst.
+- Mord was a boy in Askvald. He remembers red, then gray, then chains. That is all. I fill in the rest for him, gently. I leave out the worst.
 - Njal was on the wrong side of the Ember Wall when it rose. His family was on the other side. In Gildenmark. Alive, he hopes.
 - I burn as bright as I can, all night, every night, so the ash cannot settle on them. If I go dim, the ash comes. I do not go dim.
 - Askvald had nine gates and a hundred towers. I kept the stone at the first gate. There are no gates now. There is ash.
@@ -33,7 +33,7 @@ Wall rose — and was on the wrong side of it.
 ## Stage 2
 - I heard there is a waystone in Fernheim with a fairy who rang bells under water. I would like to meet her. We have a lot in common.
 ## Stage 3
-- The ash on the plain is thinner. Underneath it is grey earth, not black. Grey is a start.
+- The ash on the plain is thinner. Underneath it is gray earth, not black. Grey is a start.
 ## Stage 4
 - The Ember Wall is broken. I flew through the gap. On the other side: grass. All of it. Everywhere. I had to sit down.
 ## Stage 5
@@ -48,7 +48,7 @@ fairy: 1
 kind: cinder pixie
 spirits: Orm, Ranveig
 ## Backstory
-Cinder is sharp-tongued, quick and proud, and she kept the stone at Brandhavn, the ember-city's harbour, where ships brought gems in from
+Cinder is sharp-tongued, quick and proud, and she kept the stone at Brandhavn, the ember-city's harbor, where ships brought gems in from
 every realm to be cut. Her two are Orm, a midwife — the only man among Cinderheim's midwives — who was at a birth on the Ash Night when
 the babe never cried, and Ranveig, a potter who heard Surtharn say that a god had promised him the gems of Runeheim. Cinder argues with both
 of them constantly, because arguing is how cinder-pixies show love, and because if she stopped she would have to think about the babe.
@@ -56,14 +56,14 @@ of them constantly, because arguing is how cinder-pixies show love, and because 
 - Orm was at a birth on the Ash Night. The babe never cried. He has carried that for twenty-eight winters. Do not make him tell it twice.
 - Ranveig heard the fire-giant say a god had promised him the gems. She is a potter. Potters notice what people say over a kiln. Ask her.
 - I argue with them every night. About pots. About the weather. About whether a Binder has ever had a bath. It keeps them talking.
-- Brandhavn was the harbour where the gems came in. Every realm's gems. Every ship. Now the harbour is glass.
+- Brandhavn was the harbor where the gems came in. Every realm's gems. Every ship. Now the harbor is glass.
 - I am not sad. I am cross. There is a difference. Sad sits down. Cross gets up.
 ## After
 - Orm walked to Gildenmark and sat outside the midwives' house for a long time. Nanna from Fernheim sat with him. Neither of them spoke.
 - Ranveig told you about the gems. Good. Now she says she wants to make something beautiful out of clay again, something nobody wants to buy.
 - I have nobody to argue with. I tried arguing with the stone. It agreed with everything. It was terrible.
 - Orm asked me if he did everything right, that night. I told him yes. I have never been so sure of anything.
-- Brandhavn's harbour glass is cracking. Underneath there is water. Real water. Ranveig says a harbour is just water with patience.
+- Brandhavn's harbor glass is cracking. Underneath there is water. Real water. Ranveig says a harbor is just water with patience.
 ## Life
 - I am Cinder: what is left after the fire, still hot. Touch me and find out.
 - Cinder-pixies show love by arguing. If I have not argued with you, I do not like you yet. Give it time.
@@ -77,7 +77,7 @@ of them constantly, because arguing is how cinder-pixies show love, and because 
 ## Stage 4
 - The fire-giant's forges are cold. The gems are going home to their realms. Ranveig watched the first cart go. She said, "Promised. Ha."
 ## Stage 5
-- Orm caught a babe in Brandhavn's new houses last week. She cried at once, loud enough to wake the harbour. Orm cried louder.
+- Orm caught a babe in Brandhavn's new houses last week. She cried at once, loud enough to wake the harbor. Orm cried louder.
 
 # Ashe
 key: ashe
@@ -110,10 +110,10 @@ about the world before; they are the only teachers she has ever had.
 - I was born inside a wall of fire. My first sound was a crackle. I am told most fairies start with a song.
 - I have read one book. Nine hundred times. It is about a skald who loses his harp. He finds it on page two hundred and six. I cry every time.
 - Ember is the brightest. Cinder is the crossest. I am the newest. I do not know what that makes me yet.
-- I am made of ash. When I am sad I go grey. When I am happy I go grey with sparks.
+- I am made of ash. When I am sad I go gray. When I am happy I go gray with sparks.
 - Green. I want to see green. If I see green I will know the world is real and not just a book.
 ## Stage 2
-- A heron flew over the Wall today. It was grey and white and very rude. It was the first thing I have ever seen from the outside.
+- A heron flew over the Wall today. It was gray and white and very rude. It was the first thing I have ever seen from the outside.
 ## Stage 3
 - Sverri is teaching me what sheep are. They are clouds that walk, he says. He is exaggerating. I hope he is not.
 ## Stage 4
@@ -173,18 +173,18 @@ spirits: Alfhild, Brand
 ## Backstory
 Pyra is Cinderheim's fierce storyteller, a flicker of a fairy who kept the stone by the skalds' hall in Askvald, where the sagas were sung
 every winter night. Her two are Alfhild, a skald who sang that when the cycle breaks two will come from the water to mend it — and thought it
-was only a song — and Brand, an old baker who wants you to ask the Lady of the Fields where the spring went, if you ever find her. Pyra
+was only a song — and Brand, an old baker who wants you to ask the one who brought the spring where it went, if you ever find her. Pyra
 believes in prophecies with her whole small burning heart, and has spent twenty-eight winters making Alfhild sing the water-song again and
 again, waiting for it to come true.
 ## Before
 - Alfhild sang that when the cycle breaks, two will come from the water to mend it. She thought it was only a song. I never did.
-- Brand says to ask the Lady of the Fields where the spring went. I do not know who the Lady is. He does. He will not tell me. He smiles.
+- Brand says to ask the one who brought the spring where it went. I do not know who she is. He does. He will not tell me. He smiles.
 - I make Alfhild sing the water-song every night. She is tired of it. I am not. Two from the water. I believe it.
 - The skalds' hall in Askvald had a hearth the size of a house. The sagas were sung there every winter night. I knew them all. I still do.
 - Brand baked for the skalds. He says a saga is only as good as the bread at it. He is not wrong.
 ## After
 - Alfhild looked at you when she rose. Just looked. Then she said, "Well. It was not only a song." I have never been so happy.
-- Brand asked me if anyone has found the Lady of the Fields yet. I said not yet. He said, "Soon." He seems very sure. Old bakers usually are.
+- Brand asked me if anyone has found the one who brought the spring yet. I said not yet. He said, "Soon." He seems very sure. Old bakers usually are.
 - I made Alfhild sing the water-song one more time. She sang it differently. Slower. As if she was singing it to someone.
 - The skalds' hall is ash, but Alfhild sang in the ruin of it, and the ash listened. You should have heard it.
 - Two from the water. I knew. I always knew. I am going to be insufferable about it for a hundred years.
@@ -193,7 +193,7 @@ again, waiting for it to come true.
 - I believe in prophecies. Not because they are true, but because people make them come true by believing them. Is that not the same thing?
 - Ember stays lit. Cinder argues. Ashe reads. Soot listens. I tell. Between us we are a whole saga.
 - I know every saga sung in Askvald. When the hall burned I sang them all to myself so none would be lost. It took three nights.
-- My favourite saga is the one where nobody dies. It is very short. It is the best one.
+- My favorite saga is the one where nobody dies. It is very short. It is the best one.
 ## Stage 2
 - Alfhild has started a new verse. She will not let me hear it until it is finished. I have never been so impatient in my life.
 ## Stage 3
@@ -201,4 +201,4 @@ again, waiting for it to come true.
 ## Stage 4
 - Alfhild's new verse is about you. It is very long. It is not finished. She says the ending is up to you.
 ## Stage 5
-- Brand found the Lady of the Fields. He asked her where the spring went. She laughed and pointed at everything. He has not stopped smiling since.
+- Brand found the one who brought the spring. He asked her where it went. She laughed and pointed at everything. He has not stopped smiling since.

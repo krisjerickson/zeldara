@@ -8,9 +8,9 @@ home: the Adventurers' Guild (the Ravens' old hall)
 lines: draft
 voice: Bluff, loud and fond of kennings; a drill-sergeant who grades your reports. Every story grows a little each time he tells it — except one.
 ## Backstory
-Oswin Hrafnsson was the loudest of the Ravens, a company of five sell-swords and monster-hunters who kept the roads of Runeheim safe when there were still four realms to keep. Sigrid banged her shield like a drum, Ulf played his horn badly and loudly, Halla arm-wrestled trolls and sewed the company's feather cloaks, and Kettil laughed at all of them. Oswin did the talking. He was good at it.
+Oswin Hrafnsson was the loudest of the Ravens, a company of five sell-swords and monster-hunters who kept the roads of Runeheim safe when there were still four realms to keep. Astrid banged her shield like a drum, Erik played his horn badly and loudly, Halla arm-wrestled trolls and sewed the company's feather cloaks, and Bo laughed at all of them. Oswin did the talking. He was good at it.
 
-Twenty-eight winters ago, on the night the sky went red, word came that Cinderheim was burning. The Ravens rode west to bring people out. At the Emberford someone had to hold the horses and keep the road open behind them, and Sigrid chose Oswin — "because you'll talk the fire into waiting". He waited. The Ember Wall rose between him and his friends before dawn, and he rode home alone with four riderless horses. He has told every story of his life bigger every year since, except that one, which he does not tell at all.
+Twenty-eight winters ago, on the night the sky went red, word came that Cinderheim was burning. The Ravens rode west to bring people out. At the Emberford someone had to hold the horses and keep the road open behind them, and Astrid chose Oswin — "because you'll talk the fire into waiting". He waited. The Ember Wall rose between him and his friends before dawn, and he rode home alone with four riderless horses. He has told every story of his life bigger every year since, except that one, which he does not tell at all.
 
 He turned the Ravens' empty hall into the Adventurers' Guild and began to keep "the list": every road out of the village that was shut by something — a tower, a dungeon, a thing in the dark. For twenty-eight years nobody was able to clear a single line of it. On the Ravens' shelf stand five tankards. Four are upside down, the old sign for a comrade who did not come home. He dusts them every morning.
 
@@ -21,7 +21,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - His story arc: the troll grows (Gildenmark) → a Raven's shield goes quiet (Fernheim) → the true Ash Night (Cragland) → the Ravens remembered (Cinderheim) → after the end he tells YOUR story instead, much bigger.
 - Carried the basket up from the pier the dawn the twins were found; he never says more about it than that.
 ## Ties
-- The Ravens: Sigrid (shield), Ulf (horn), Halla (ring), Kettil (hood) — lost beyond the Ember Wall on the Ash Night.
+- The Ravens: Astrid (shield), Erik (horn), Halla (ring), Bo (hood) — lost beyond the Ember Wall on the Ash Night.
 - Old Nell: they stood on the pier together the dawn the basket came out of the lake.
 - Elder Runa: childhood rival at hnefatafl; he has never beaten her.
 - Brask: salutes him though Oswin was never his captain; Oswin hired him the year the realms closed.
@@ -36,7 +36,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - I once held a door shut against twelve draugr with nothing but my back and a sea shanty. The shanty did most of the work.
 - You swing like a farmer. Good. Farmers finish the job.
 - Never fight in a doorway you didn't choose.
-- Eat before you go. Nobody ever won a saga on an empty stomach. Except Ulf. Once. He still complained.
+- Eat before you go. Nobody ever won a saga on an empty stomach. Except Erik. Once. He still complained.
 - I don't hand out praise. I hand out quests. Praise is what happens when you come back.
 - Whale-road, sword-storm, wound-sea. If you can't speak in kennings, at least learn to understand them.
 - A kenning, quickly: what is the 'bane of wood'? …Fire. Good. Now don't stand in it.
@@ -55,7 +55,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - I once won a horse in a riddle-match. Lost it in the next one. The riddle was 'what goes away when you have it'. A horse, apparently.
 - Here. Sit. Tell me about the road. Leave out the boring parts. Leave in the bleeding.
 - Twenty-eight years I kept that list. Do you know how good it feels to cross a line off? Of course you do. You did it.
-- In my day there were no maps. You followed the smell of trouble and the sound of Ulf's horn.
+- In my day there were no maps. You followed the smell of trouble and the sound of Erik's horn.
 - You remind me of someone. Loud. Reckless. Wonderful. …Me, I mean. Obviously me.
 - A hero needs a name. 'Twin' won't do for the skalds. Think on it. Something with 'bane' in it.
 - Show me your hands. Blisters. Good. Blisters mean you're doing it properly.
@@ -128,12 +128,12 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Fenwick says every lamp he lights is one less dark. Then he says the dark always wins. I avoid Fenwick at dusk.
 - Coral swore her silver was 'found on a beach'. Which beach? 'A beach.' I bought it. I'm a fool for confidence.
 - Quill tried to sell me an island. I said I already have a village. He said 'think bigger'. I think he's a menace.
-- Marta says the river was a road, once. She's right. Ulf and I sailed it with a hold full of cheese. Long story. Smelly ending.
+- Marta says the river was a road, once. She's right. Erik and I sailed it with a hold full of cheese. Long story. Smelly ending.
 - Sister Mael patched me up once and told me all the ways I'd nearly died. In detail. Cheerfully. I fainted at number four.
 - Holt sleeps in a tree. I asked why. He said 'because you don't'. Can't argue with that.
 - Bram told me my guild's doorframe was crooked. It was. I've hated him in a friendly way ever since.
 - Sólveig hums to her glass and it hums back. I asked her to hum to my knees. She declined.
-- Mira's never met a problem she couldn't hit with a spanner. She reminds me of Sigrid.
+- Mira's never met a problem she couldn't hit with a spanner. She reminds me of Astrid.
 - Dunn keeps a book of grudges. I'm on page four. I'm very proud of page four.
 - Vela claims she flew over the Ember Wall in a storm with one hand. I've flown nowhere with two. Respect.
 - Morwen and Benno are at it again — something about bread and potions. I'm staying out of it. I'm a coward about dough.
@@ -167,7 +167,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 ## Stage 2
 - The Silverrun troll? Big as a house, that one. Two ladles. I was very tired afterwards.
 - Fernheim, eh? I once wrestled a bog serpent there. It apologized to me. Twice.
-- Fernheim drowned the year Ulf turned forty. We had a party planned. We had it anyway. On a roof.
+- Fernheim drowned the year Erik turned forty. We had a party planned. We had it anyway. On a roof.
 - Keep your boots dry and your eyes drier. The mist lies.
 - A Raven's shield in a sunken site. …Keep it in the guild, out of the rain. That's all. Thank you.
 - Bram's bridge. Never thought I'd cross the Silverrun again in my life. My knees did a little dance. Very little.
@@ -182,7 +182,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 ## Stage 3
 - The troll at the Silverrun was the size of the longhouse, and it had a cousin. I handled them both. Mostly.
 - Up in Cragland I outstared a stone giant. Took three days. I blinked first, but he didn't see.
-- Sit down. No — sit. I'm going to tell you the Ash Night, the true one, once. Sigrid told me to hold the horses. I held the horses. The wall came up. That's the story.
+- Sit down. No — sit. I'm going to tell you the Ash Night, the true one, once. Astrid told me to hold the horses. I held the horses. The wall came up. That's the story.
 - The troll story's done growing. It was a troll. It was big. I was lucky. There.
 - Cragland dug too deep. Every miner I knew said the stone was singing that year. I wish they'd covered their ears.
 - Mira's lift up the Great Scar — I went up it with my eyes shut. Came down with them open. That was worse.
@@ -192,14 +192,14 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - Cragland had the best steel and the worst songs. Mining songs. Forty verses about rocks.
 - You're getting good. I don't say that. I said it. Forget I said it. Remember it on the hard days.
 - Three realms open. Twenty-eight years nothing, and now three. I keep checking the list in case I've misread it.
-- The Scar. We camped on its lip once. Ulf dropped his helmet in. We listened for it to land. We're still listening.
+- The Scar. We camped on its lip once. Erik dropped his helmet in. We listened for it to land. We're still listening.
 
 ## Stage 4
 - The troll… well. It was a big troll. Let's leave it at big.
 - Cinderheim. I rode in there once, with four friends. I came back alone. That one I never tell bigger.
 - You'll pass the Emberford on the way in. Stand there a moment for me. Then keep going. That's what I didn't do.
-- A spirit on the Green remembered a woman with a shield, banging it like a drum, holding the road at the wall so others could run. That was Sigrid. That was my Sigrid.
-- Kettil's hood. He'd laugh at me. Let him. All five stand now.
+- A spirit on the Green remembered a woman with a shield, banging it like a drum, holding the road at the wall so others could run. That was Astrid. That was my Astrid.
+- Bo's hood. He'd laugh at me. Let him. All five stand now.
 - Fire's quick, but it's stupid. Make it chase you round a pillar and it'll eat the pillar first.
 - The forges in the sea… I can see their glow from the guild roof some nights. Go put them out. Please.
 - Whatever's at the end of this — come back. Rule one. I can't lose another one to the west.
@@ -223,7 +223,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 - I've retired from boasting. Today I only told the Surtharn story eleven times. Twelve. It's early.
 - You did it. Both of you. The one who went and the one who stayed. I always knew. I didn't. But I hoped very loudly.
 - The children play at being you two now. One of them made me be Surtharn. I was magnificent. I fell over beautifully.
-- The Ravens are home. On the Green, loud as ever. Ulf asked if I'd kept his seat. I had. Twenty-eight years.
+- The Ravens are home. On the Green, loud as ever. Erik asked if I'd kept his seat. I had. Twenty-eight years.
 - Little ones in the guild asking for swords. I give them wooden ones. And the troll story. The troll's the size of a mountain now.
 - I've retired. Third time this year. The bench keeps calling me back.
 - I'm proud of you. There. I said it. Don't make me say it again, it's bad for my reputation.

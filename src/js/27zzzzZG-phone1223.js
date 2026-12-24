@@ -1,7 +1,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 // ║ 27zzzzZG-phone1223.js — Dec 23: Kris's phone notes.
 // ║  · "On the mobile version I still get the old loading screen": the first load's screen (27zzzi ZR166.one) still said "A new saga ·
-// ║    Runeheim" — the land's name before November — over the round-144 lake painting. A phone fetches its pictures as it needs them, so it
+// ║    Runeheim" over the round-144 lake painting (Runeheim stays the land's name; the screen simply became the title's own). A phone fetches its pictures as it needs them, so it
 // ║    sits on that screen for many seconds (a computer is through it in a moment). Now it is the title's own look: the title painting,
 // ║    the Zola and Zoldor logo, "A new saga" / "Your saga", the bar and a tip.
 // ║  · "Some pixel art not being updated to painted images on mobile … fix the board … and look for other places": a phone (lean

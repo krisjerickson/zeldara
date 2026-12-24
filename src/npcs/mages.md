@@ -168,7 +168,7 @@ Stormhelm was Cragland's battle-mage, captain of the guard on the cliff road to 
 the last stretch of it alone for three days while Highmark's people climbed to safety, and has stood guard in his tower ever since, guarding
 the Blizzard, waiting for orders that never came.
 ## Scene
-Stormhelm before the dark: a battle-mage in storm-grey plate standing on a narrow cliff road above the western sea, lightning-rod staff
+Stormhelm before the dark: a battle-mage in storm-gray plate standing on a narrow cliff road above the western sea, lightning-rod staff
 raised, holding back a rockslide with crackling light while a line of townsfolk climb past him to safety.
 ## After
 - Stand down, you say? Twenty-eight years nobody has said it. Thank you. Take the Blizzard. I would like to sit down now.

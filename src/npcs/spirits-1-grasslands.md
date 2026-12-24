@@ -6,7 +6,7 @@ realm: 1
 kind: a weaver
 ## Backstory
 An old weaver from Fernby at the crossroads, whose looms made the shawls and blankets for every farm on the Fernby road. She died in the second
-winter of the quiet and was bound at the old Fernby stone, where Primrose kept her to a schedule for twenty-eight winters.
+winter of the quiet and was bound at the old Fernby stone, where Primrose has kept her to a schedule ever since.
 ## Life
 - In Fernby every house had one of my blankets on the best bed. I could tell you whose by the pattern, and how many winters they had slept under it.
 - My loom stood by the south window. In the afternoon the light came through the threads and the whole room went gold.
@@ -42,7 +42,7 @@ apart, so that each could see the other's light and never reach it.
 ## Life
 - In Stonewick the nets hung on every fence to dry, and in the morning they were silver with dew. The whole hill looked like it was wearing lace.
 - I could mend a torn net faster than Eyvind could tear one, and believe me, he tried very hard to tear them.
-- For twenty-eight winters I watched his light on the next hill. When it flickered I knew he was tired. When it was bright I knew he was thinking of me.
+- For twenty-one winters I watched his light on the next hill. When it flickered I knew he was tired. When it was bright I knew he was thinking of me.
 - The first thing I did when the chain broke was run. I did not even know spirits could run. I ran all the way to his hill.
 - The night of the storm I saw two little lights on the water, going home. I think about them often. I hope they got there.
 
@@ -69,8 +69,8 @@ group: spirits
 realm: 1
 kind: a beekeeper
 ## Backstory
-A beekeeper in the orchards above Hollowmere, whose straw hives stood between the apple rows. Her bees left the year the sky went quiet; she
-followed them in a way, three winters later, and was bound at a stone in her own orchard.
+A beekeeper, Tob's wife, whose straw hives stood at the edge of his fields by the last village and in the orchards above Hollowmere. Her bees left the year the sky went quiet; she
+followed them in a way, nine winters later, and was bound at a stone in the Hollowmere orchard.
 ## Life
 - Hollowmere honey was the best in Runeheim. Apple blossom and heather. The traders from Fernheim used to come up the road just for it.
 - Bees talk to each other with dances. I used to dance back at them. My neighbours thought I was simple. The bees thought I was rude, but kind.
@@ -85,8 +85,8 @@ group: spirits
 realm: 1
 kind: a carver
 ## Backstory
-An old carver from the sheds of Hollowmere. As a boy, on a summer visit to the last village with his father, he carved the tree into the
-Green's stone — the only work of his that still stood when he died.
+An old carver from the sheds of Hollowmere, and Runa's husband. As a boy, on a summer visit to the last village with his father, he carved the
+tree into the Green's stone; years later he came back for Runa. The tree is the only work of his that still stood when he died.
 ## Life
 - I carved the tree on the Green when I was eleven. My father did the hard parts. I did the roots. I gave it too many roots. Nobody has noticed.
 - In Hollowmere we carved everything — doors, spoons, bed-posts, boats for the children of the lake towns. The sheds smelled of pine all year.
@@ -102,7 +102,7 @@ realm: 1
 kind: a cooper
 ## Backstory
 A cooper of the last village — Rolf's wife, and the only one of the forty who lived there. She walked out to the Barrow Downs to fetch staves
-in the second year of the quiet and did not come back; Linnet sang to her for twenty-eight winters.
+in the second year of the quiet and did not come back; Linnet sang to her for twenty-six winters.
 ## Life
 - I made every barrel in Rolf's cellar. If one leaks, it is not mine. It is from Fernheim. Tell him I said so.
 - I went up the Downs road for oak staves. It was only a day's walk. I have been thinking about that day's walk for a long time.
@@ -134,13 +134,13 @@ realm: 1
 kind: a dyer
 ## Backstory
 A dyer from the pools by the Fernby water, who could match any blue in the world and whose cloth went to every town of Gildenmark. Sorrel
-kept her stone, and the two of them argued about colours for twenty-eight winters.
+kept her stone, and the two of them argued about colors for twenty-eight winters.
 ## Life
-- The dye-pools of Fernby were blue, yellow and red, and on a sunny day the water steamed in three colours. Children used to dare each other to touch them.
+- The dye-pools of Fernby were blue, yellow and red, and on a sunny day the water steamed in three colors. Children used to dare each other to touch them.
 - Woad for blue, weld for yellow, madder for red. Everything else you make from those three, if you are patient and a little stubborn.
 - Every rune in the old days was carved and then painted this blue. My blue. Like your eyes, they say. I do not believe in coincidences.
-- Sorrel thinks the sky is grey-blue. It is not. It is cornflower in the morning and lapis at night. We will never agree.
-- When I get home I am going to dye one bolt of cloth the colour of the Green tonight, so Gildenmark remember what this looked like.
+- Sorrel thinks the sky is gray-blue. It is not. It is cornflower in the morning and lapis at night. We will never agree.
+- When I get home I am going to dye one bolt of cloth the color of the Green tonight, so Gildenmark remember what this looked like.
 
 # Ketil
 key: sp_ketil
@@ -149,7 +149,7 @@ group: spirits
 realm: 1
 kind: a goatherd
 ## Backstory
-A goatherd of the Fernby uplands, gruff and quiet, who knew every goat in the hills by name. When he died the goats would not stop crying; he
+A goatherd of the hills above the last village, out toward the Fernby uplands, and Hana's brother — gruff and quiet, who knew every goat in the hills by name. When he died the goats would not stop crying; he
 was bound at the stone by the Fernby water, beside Jorunn.
 ## Life
 - I kept forty goats on the Fernby uplands. Every one had a name. Most of the names were rude, but they were fond names.

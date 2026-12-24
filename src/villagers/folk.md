@@ -140,7 +140,7 @@ voice: Sly, warm and half-remembered; quotes her grandmother's grandmother, chea
 ## Backstory
 Runa is the oldest person in the last village and the keeper of the Runestone, the old stone on the Green with the World Tree carved into it. She learned the old lore at her grandmother's knee — the cycle of souls, the road the dead walk home, the gods at the top of the tree — and she has been teaching it, garbled and glorious, to anyone who would sit still for eighty years.
 
-Her husband Geir carved the Green's tree into the Runestone when he was a boy, apprenticed to the old carvers; he used to say the roots went further than anyone thought. Geir died in the eleventh winter of the Quiet. Runa sat by the stone the next spring and noticed what nobody else wanted to notice: the tree on the Green had gone dim. The road was shut. The dead were not going home.
+Her husband Geir, a carver from the Hollowmere sheds, carved the Green's tree into the Runestone as a boy on a summer visit, and came back years later for her; he used to say the roots went further than anyone thought. Geir died in the first winter of the Quiet. Runa sat by the stone the next spring and noticed what nobody else wanted to notice: the tree on the Green had gone dim. The road was shut. The dead were not going home.
 
 For twelve years she said nothing about it, because a village with no children did not need to hear that its dead were stuck too. Then the storm came, the lightning walked from runestone to runestone across Gildenmark, and in the morning Oswin carried a basket up from the pier and put two glowing babes in her lap. She says that was the day she started cheating at hnefatafl again. "Hope makes you playful."
 ## In the Saga
@@ -220,7 +220,7 @@ home: the pier
 pick: The tall-tale fisher
 voice: Salty, sly and enormous in her exaggerations — every pike is the size of a boat — except for one story, which she tells small and true.
 ## Backstory
-Nell has fished Mirror Lake for sixty years from the end of the pier, and in that time she has caught, by her own account, a pike the size of a longship, an eel that could whistle, and a trout that bit Oswin. Nobody believes a word. She and her husband Eyvind and her sister Dagny worked the lake together — Eyvind on the water, Dagny mending the nets on the pier, Nell telling everyone how it went.
+Nell has fished Mirror Lake for sixty years from the end of the pier, and in that time she has caught, by her own account, a pike the size of a longship, an eel that could whistle, and a trout that bit Oswin. Nobody believes a word. She and her sister Dagny and Dagny's husband Eyvind worked the lake together — Eyvind on the water, Dagny mending the nets on the pier, Nell telling everyone how it went.
 
 The lake went quiet with the gate. The fish thinned. Eyvind died in the fifth winter of the Quiet and Dagny two winters later, and Nell fished on alone with the net Dagny had mended for her, because "a net's a net and a lake's a lake".
 
@@ -294,14 +294,14 @@ Sixteen years ago, at dawn after the great storm, that net came up heavy. In it,
 key: corr
 who: Watchman Corr
 meets: 3
-age: 44
+age: 36
 home: the village gate
 pick: Writes awful love poems
 voice: Earnest, hopeful and terrible at rhyme; reads his poems aloud to anyone who stands still at the gate.
 ## Backstory
 Corr was eight when the Ash Night came, a boy from Cinderheim's eastern edge visiting the last village with his big brother Njal for the summer fair. Njal went home ahead of him to fetch the cart. The Ember Wall rose that night, and Corr was on one side of it and his brother on the other. He has lived in the village ever since, raised by whoever had a spare bed, which was eventually Brask.
 
-He joined the gate watch at sixteen because, he says, he wanted to be standing at the gate when somebody came back. Nobody ever did. So he started writing poems to pass the nights — love poems, all of them, to the light on the point: Ilsa, the lighthouse keeper, who has lit her lamp every night of the Quiet for ships that never came. He has watched that light from the gate for twenty-eight years. The poems are very bad. "O Ilsa, light of the lighthouse, you are brighter than a… fight mouse." He has three hundred of them.
+He joined the gate watch at sixteen because, he says, he wanted to be standing at the gate when somebody came back. Nobody ever did. So he started writing poems to pass the nights — love poems, all of them, to the light on the point: Ilsa, the lighthouse keeper, who has lit her lamp every night of the Quiet for ships that never came. He has watched that light from the gate for twenty years. The poems are very bad. "O Ilsa, light of the lighthouse, you are brighter than a… fight mouse." He has three hundred of them.
 
 He has never once left his post during a watch. He has never once climbed the hill to the lighthouse.
 ## In the Saga
@@ -381,7 +381,7 @@ voice: Brisk, salty and nostalgic; talks prices and currents in the same breath,
 ## Backstory
 Before the Black Tide, Marta and her husband Magni ran a flat-bottomed trading boat up and down the Silverrun, from the Fernheim mills to the Gildenmark fords — cheese up, eels down, gossip both ways. Magni was a stonemason by trade who built dikes in the off-season, and every year he built them higher.
 
-In the eighth winter of the Quiet the Silverrun rose black from the south. "The water didn't come over the dikes," Magni had told her once, laughing, "if it ever does, it'll come up through." It came up through. Marta was on the boat at the Gildenmark ford; Magni was on the dike. The marshes drank the villages in a night, and the river became a wall.
+In the sixth winter of the Quiet the Silverrun rose black from the south. "The water didn't come over the dikes," Magni had told her once, laughing, "if it ever does, it'll come up through." It came up through. Marta was on the boat at the Gildenmark ford; Magni was on the dike. The marshes drank the villages in a night, and the river became a wall.
 
 She sold the boat, bought a cart, and has spent twenty-eight years selling vegetables in the last village — "a river trader with no river". She comes to the market square once the roads open enough to bring her goods, and she talks about the Silverrun as if it were a person who left without saying goodbye.
 ## In the Saga
@@ -391,7 +391,7 @@ She sold the boat, bought a cart, and has spent twenty-eight years selling veget
 ## Ties
 - Tob: buys his vegetables, refuses to learn their names.
 - Bram: worked with Magni once; she thinks Bram's bridge is "adequate".
-- Oswin: once sailed with Magni and Ulf with a hold full of cheese; she tells it differently.
+- Oswin: once sailed with Magni and Erik with a hold full of cheese; she tells it differently.
 
 ## Talk
 - Turnips, cabbages, onions with opinions! Fresh from the gardens!
@@ -426,7 +426,7 @@ She sold the boat, bought a cart, and has spent twenty-eight years selling veget
 ## Gossip
 - Tob names his vegetables. I refuse to learn the names. We do not discuss it.
 - Bram's bridge is adequate. Magni would've said so too. Adequate's high praise from a river woman.
-- Oswin says he sailed with Magni and Ulf once, with a hold full of cheese. I tell it differently. My version has more cheese.
+- Oswin says he sailed with Magni and Erik once, with a hold full of cheese. I tell it differently. My version has more cheese.
 
 ## Stage 3
 - Back on the square with the cart. Feels like the old trading days. Without the river. With more turnips.
@@ -536,7 +536,7 @@ voice: Watchful and superstitious; reads every gust, spits to the west, and is n
 ## Backstory
 Greta was born in a Fernheim mill-town on the Silverrun, the elder of two miller's daughters. Her little sister Liv took over the family water-mill; Greta, who could not stand the damp, went north to run the last village's windmill. "Water mills are for people who trust rivers."
 
-She was right. In the eighth winter of the Quiet the Silverrun ran black from the south and Liv's mill-wheel, by the account of the one cart that escaped, turned backwards before the water took it. Greta has trusted nothing since but the wind, and she trusts the wind with a passion. A north wind means news. An east wind means guests. A west wind — from Cinderheim — means trouble, and she spits at it.
+She was right. In the sixth winter of the Quiet the Silverrun ran black from the south and Liv's mill-wheel, by the account of the one cart that escaped, turned backwards before the water took it. Greta has trusted nothing since but the wind, and she trusts the wind with a passion. A north wind means news. An east wind means guests. A west wind — from Cinderheim — means trouble, and she spits at it.
 
 She judges the whole village by which way its chimneys smoke, and she has never once been caught in the rain.
 ## In the Saga
@@ -682,7 +682,7 @@ Since the gate shut, he says, the lake has been out of tune. He has been waiting
 ## Stage 5
 - Bodil's home. She said the lake's in tune now. I'd already noticed. I cried into the tar.
 - When Asgard came down onto the lake I heard it in tune. First time in twenty-eight years. The whole lake, one chord.
-- Vela came to see my boats. She said the hull sang better than her sky-ships. I've framed the compliment.
+- Vela came to see my boats. She said the hull sang better than her longboats. I've framed the compliment.
 
 # Old Fenwick
 key: fenwick
@@ -800,7 +800,7 @@ After the end, ships come back. She lights the lighthouse the first night a sail
 - On still nights I've seen a second Green in the water. Lights where there were none. I wrote it down. I never told.
 - Fenwick lights the village; I light the lake. Between us, the dark has to be very determined.
 - I like the hour just before dawn. Everything's waiting. Nothing's decided yet.
-- The sea-chest's nearly full. Twenty-eight years of poems. Maybe I'll read one to you. Maybe.
+- The sea-chest's nearly full. Twenty years of poems. Maybe I'll read one to you. Maybe.
 - Corr walks past every evening. Twenty years. One day he'll come up the hill.
 - Fog is just the lake being shy.
 
@@ -957,6 +957,6 @@ Wren wants to be you. Specifically, she wants to be the one who goes out. She ha
 
 ## Stage 5
 - Where did all the monsters go? Everyone says "home". Monsters have homes? Where?
-- I want to sail on Vela's sky-ship. She said I'm too small. I said I'm the perfect size for a stowaway.
+- I want to sail on Vela's longboat. She said I'm too small. I said I'm the perfect size for a stowaway.
 - The roads are open everywhere now. That means everywhere is an adventure. Everywhere!
-- Vela's taking me up in a sky-ship next spring. She promised. Captains keep promises.
+- Vela's taking me out in her longboat next spring. She promised. Captains keep promises.

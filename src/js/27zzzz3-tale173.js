@@ -11,7 +11,7 @@
 // ═══════════════════════════════════════════════════════════════════════
 if(typeof ZSAGA_SETS!=='undefined')ZSAGA_SETS.glasswright=[
   ['pn_gt173_1','Long ago, before the Binders, the first glasswrights of Runeheim learned to catch a living flame in glass.'],
-  ['pn_gt173_2','Each realm keeps a heart of fire in a forge beneath its mountains. Into that hearth go a lattice of soulglass and a tray of star-metal — and out comes a Heartglass.'],
+  ['pn_gt173_2','Each realm has a heart of fire in a forge of its own, risen from the sea off its coast. Into that hearth go a lattice of soulglass and a tray of star-metal — and out comes a Heartglass.'],
   ['pn_gt173_3','Four Heartglasses, four forge keys and a staff of the four stones: only all of them together open the fire-gate of Muspelheim.'],
   ['pn_gt173_4','The glasswrights never wrote it in a book. Master to apprentice, they etched it as a song on a pane of glass, and sang it at the furnace.'],
   ['pn_gt173_5','The last pane came down to Sólveig. And now, at her bench in the Glimmerhall, she passes the song to you.']];
@@ -19,7 +19,7 @@ var ZGT173={ on:true, R:4.5,
   PAGES:[
     'Sit, {H}. The forges have woken — I felt it in every pane of this hall. Before you go to them, you must hear what the glasswrights hear, the night they take up the pipe. It is old, and it is ours.',
     'Long ago, before the Binders, the first glasswrights learned to catch a living flame in glass. Not fire — <b>heart</b>. The warmth of a whole realm, held still and clear.',
-    'Each realm keeps its heart in a <b>forge</b> beneath its mountains. Bring the forge three things: a <b>lattice of soulglass</b> (I fuse it from the shards your freed spirits leave), a <b>tray of star-metal</b> to carry it through the heat (Mira makes it, from the isle trader\'s metal and a soul gem), and the forge\'s own <b>hearth</b>, lit. What comes out is a <b>Heartglass</b>.',
+    'Each realm\'s heart burns in a <b>forge</b> of its own, risen from the sea off its coast. Bring the forge three things: a <b>lattice of soulglass</b> (I fuse it from the shards your freed spirits leave), a <b>tray of star-metal</b> to carry it through the heat (Mira makes it, from the old mountain metal and a soul gem — the fjord mine\'s metal, or the isle trader\'s while a mine still sleeps), and the forge\'s own <b>hearth</b>, lit. What comes out is a <b>Heartglass</b>.',
     'Four Heartglasses. The four <b>forge keys</b> their keepers hold. And a staff set with the four stones — the <b>Sovereign staff</b>. Only all of them together open the fire-gate of <b>Muspelheim</b>, and only past that gate lies the <b>Lodestar</b>.',
     'We never wrote it in a book — books burn. Master to apprentice, we etched it as a song on a pane of glass and sang it at the furnace. My master\'s master cut the last pane. It came down to me.',
     'And now it is passed to you. Carry it the way we did: one forge at a time. When you hold a Heartglass, hold it up to the light — you will hear me in it.'],

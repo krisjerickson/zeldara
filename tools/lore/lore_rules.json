@@ -1,0 +1,37 @@
+{
+  "_about": "The Saga & Lore Book's checkable rules (docs/saga-lore-book.md, Part 7). Read by tools/lore/lorecheck.py. Edit here when Kris changes canon; the book and the Bible §S point to these ids.",
+  "canon": {
+    "land": "Runeheim",
+    "village": "Mirrowby",
+    "realms": {"1": "Gildenmark", "2": "Fernheim", "3": "Cragland", "4": "Cinderheim"},
+    "heroes": ["Zola", "Zoldor"],
+    "years": {"gate_shut": 0, "stone_fall": 3, "black_tide": 6, "gildenmark_quiet": 9, "storm_basket": 12, "now": 28},
+    "realm_fell_year": {"1": 9, "2": 6, "3": 3, "4": 0},
+    "twins_age": 16
+  },
+  "stale": [
+    {"id": "N1", "sev": "S2", "rx": "\\bZeld(?:ara|or)\\b", "why": "the heroes are Zola and Zoldor (Nov 23)", "fix": "Zola / Zoldor"},
+    {"id": "N2", "sev": "S2", "rx": "\\b(?:Grasslands|Wetlands|Highlands|Ashlands)\\b", "why": "the realms are Gildenmark, Fernheim, Cragland, Cinderheim (Nov 26)", "fix": "the realm's name"},
+    {"id": "N3", "sev": "S2", "rx": "\\bthirty-six (?:winters|years)\\b|\\b36 (?:winters|years)\\b", "why": "28 years since the gate shut (round 137)", "fix": "twenty-eight"},
+    {"id": "N4", "sev": "S2", "rx": "\\bSlag Forge\\b", "why": "renamed the Clinker Forge", "fix": "Clinker Forge"},
+    {"id": "N5", "sev": "S2", "rx": "Xal.zor|Rivendell|Volcano Lord", "why": "renamed Vargrim / The Dusk Hall / Surtharn", "fix": "the new name"},
+    {"id": "N6", "sev": "S3", "rx": "\\ban (?:Cinderheim|Cragland|Fernheim|Gildenmark)\\b", "why": "a name swap left \"an\" before a realm name", "fix": "a Cinderheim …"},
+    {"id": "N7", "sev": "S3", "rx": "\\b(?:Cinderheim|Cragland|Fernheim|Gildenmark) (?:burn|break|drown|fall quiet)\\b", "why": "a name swap left a plural verb after a realm name", "fix": "burns / breaks / drowns / falls quiet"}
+  ],
+  "removed": [
+    {"id": "X1", "sev": "S2", "rx": "\\bsky-?ships?\\b|\\bsky ?ports?\\b|\\bSky Dock\\b|\\bairships?\\b", "why": "the sky ports left the game in round 173 (Vela's Sky Dock became Vela's Lookout)", "fix": "longboats / Vela's Lookout"},
+    {"id": "X2", "sev": "S3", "rx": "general shop|supplies and ammunition", "why": "one seller per item (Dec 23): Tilda's General Store sells food, body armor and buys finds; arrows are at Brask's armory", "fix": "Tilda's General Store"}
+  ],
+  "before_end": {
+    "_about": "Words that must not appear in anything a player can meet before the feast hall (Kris, Dec 24: no names, no titles).",
+    "gods": "\\b(?:Odin|Freya|Allfather|All-father|Gungnir|Br[ií]singamen|Lady of the Fields|Valhalla|F[óo]lkvangr)\\b",
+    "secrets": "\\b(?:impostor|false god|Solmyrk|two sparks|sparks of (?:their|our) light|sent you down|(?:their|our) last gift)\\b",
+    "after_only_people": "\\b(?:Pip|Wren)\\b"
+  },
+  "spelling": {
+    "_about": "US English in every line a player reads (M7). Proper names (Greyhollow, Greysnow) are allowed.",
+    "rx": "\\b(?:colour\\w*|armour\\w*|harbour\\w*|centre\\w*|mould\\w*|favour\\w*|honour\\w*|travell\\w+|grey(?:er|est|ish|ness)?|plough\\w*|draughts?(?= and art)|theatre\\w*|metre\\w*)\\b"
+  },
+  "same_person": [["Ketil", "Ketil"], ["Tumbler Pia", "Pia"], ["Captain Vela", "Vela"]],
+  "children_spirits": ["Bersi", "Ragna", "Joreid", "Mord"]
+}

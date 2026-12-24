@@ -21,7 +21,7 @@
 var ZM170={ on:true, forges:true, resume:false, WARDEN:'Hjalti, chained at the gate', RN:['','Gildenmark','Fernheim','Cragland','Cinderheim'], ICO:['','🌿','💧','⛰','🔥'],
   // what the gate still wants, realm by realm, and where each piece comes from
   list:function(ps){ var inv=(ps&&ps.inventory)||[], c=function(id){ return inv.filter(function(i){ return i===id; }).length; }, L=[], miss=0, M=typeof ZMIRA!=='undefined'?ZMIRA:null;
-    var keys=['n','e','s','w'].filter(function(k){ return inv.indexOf('volcano_key_'+k)>=0; }).length; L.push((keys>=4?'✓':'✗')+' The four forge keys ('+keys+' / 4) — each forge-master gives you its key when you beat them, in any order.'); if(keys<4)miss++;
+    var keys=['n','e','s','w'].filter(function(k){ return inv.indexOf('volcano_key_'+k)>=0; }).length; L.push((keys>=4?'✓':'✗')+' The four forge keys ('+keys+' / 4) — each forge-master gives you its key when you beat them, and each key opens the next forge.'); if(keys<4)miss++;
     for(var q=1;q<=4;q++){ var hg=c('heartglass_'+q)>0; if(hg){ L.push('✓ '+ZM170.ICO[q]+' The '+ZM170.RN[q]+' Heartglass'); continue; } miss++;
       var lat=c('soulglass_lattice_'+q)>0, sh=c('soulglass_'+q), hv=function(id){ return M&&M.has?!!M.has(ps,id):c(id)>0; }, tray=M?hv(M.TRAY(q)):c('hearth_tray_'+q)>0, met=M&&hv(M.METAL[q]), gem=M&&hv(M.GEM[q]), fn=M?M.FORGE[q]:'';
       var steps=[]; steps.push(lat?'lattice ✓':'the lattice — free '+ZM170.RN[q]+'\'s spirits at their bindstones for six shards ('+Math.min(sh,6)+' / 6), and Sólveig fuses them in the Glimmerhall');

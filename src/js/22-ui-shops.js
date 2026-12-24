@@ -21,7 +21,7 @@ function _showTavernMenu(ps, ws){
   if(hasEmptyCup){
     html2+=row('🍶 Fill Cup', 'Take a filled cup. Heals 20 + random 2-min buff when consumed.', 100, "window._tavernAct('fill')");
   } else {
-    html2+='<div style="font-size:9px;color:#665;font-style:italic;margin:8px 0 4px">Buy an empty cup at the General Shop to take drinks to-go.</div>';
+    html2+='<div style="font-size:9px;color:#665;font-style:italic;margin:8px 0 4px">Buy an empty cup at Tilda\'s General Store to take drinks to-go.</div>';
   }
   html2+='<button onclick="window._tavernClose()" style="margin-top:8px;background:#1a1108;border:1px solid #5a3a22;color:#aa8866;padding:7px 18px;border-radius:6px;cursor:pointer;font-family:inherit;font-size:11px">Leave</button>';
   html2+='</div>';

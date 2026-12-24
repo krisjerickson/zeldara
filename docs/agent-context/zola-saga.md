@@ -2,7 +2,9 @@
 
 > **What this file is.** The full, canonical story of the game *The Quests of Zola and Zoldor*. It is meant as the complete context for an AI agent that writes prompts, scripts, captions or cut-scene clips for the game. Its companion file `zola-style.md` covers how everything looks, sounds and reads.
 >
-> **Source of truth.** This file follows the game's story map (`src/js/07zst-saga-story.js`, the Lab tab "The saga, end to end"), which Kris has reviewed. If something here conflicts with an older note, this file wins. Last updated: round 73 (Oct 2026).
+> **Superseded Dec 24, 2026 by the Saga & Lore Book (`docs/saga-lore-book.md`)**, now the one story reference (it also lists every inconsistency found and fixed). This file stays as compact context for prompt-writing agents; where they differ, the book wins.
+>
+> **Source of truth (before Dec 24).** This file follows the game's story map (`src/js/07zst-saga-story.js`, the Lab tab "The saga, end to end"), which Kris has reviewed. If something here conflicts with an older note, this file wins. Last updated: round 73 (Oct 2026).
 
 ---
 
@@ -185,10 +187,10 @@ thirty-six. Every "thirty-six winters" in the game now reads "twenty-eight".)
 | Year | Event |
 |---|---|
 | before | **The cycle of souls.** The dead rise along the World Tree to Asgard (Valhalla for the fallen, Fólkvangr for the rest), and new souls come down it into every newborn. |
-| 0 | **The gate shuts.** Solmyrk, in a golden mask, traps Odin and Freya in two orbs, takes the high seat and Odin's names, and shuts the gate. The same night is **the Ash Night**: Surtharn wakes, Cinderheim burn, the Ember Wall rises and the Cinder Chasm opens. The Binders start chaining the dead to dig. No child is born alive after this night. |
-| 3 | **The Stone-Fall.** Cragland break and the Great Scar opens. |
-| 6 | **The Black Tide.** Fernheim drown and the Silverrun becomes a wall. |
-| 9 | **Gildenmark fall quiet.** The last waystones go dark; Fernby, Stonewick, Hollowmere and the Downs empty; only the last village is left. |
+| 0 | **The gate shuts.** Solmyrk, in a golden mask, traps Odin and Freya in two orbs, takes the high seat and Odin's names, and shuts the gate. The same night is **the Ash Night**: Surtharn wakes, Cinderheim burns, the Ember Wall rises and the Cinder Chasm opens. The Binders start chaining the dead to dig. No child is born alive after this night. |
+| 3 | **The Stone-Fall.** Cragland breaks and the Great Scar opens. |
+| 6 | **The Black Tide.** Fernheim drowns and the Silverrun becomes a wall. |
+| 9 | **Gildenmark falls quiet.** The last waystones go dark; Fernby, Stonewick, Hollowmere and the Downs empty; only the last village is left. |
 | 0–12 | **The Long Quiet.** No child is born alive. The dead drift at the edge of the light, and the Binders come for them. |
 | 12 | **The storm and the basket.** Lightning strikes runestone after runestone across Gildenmark. At dawn a floating basket drifts out of Mirror Lake with two babes whose eyes glow rune-blue. |
 | 28 | **Now.** The twins are sixteen. The game begins. |

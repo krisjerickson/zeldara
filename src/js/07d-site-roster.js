@@ -34,8 +34,8 @@ var CRAFTSMEN={
      village:'Mira: "The Cragland lift runs smooth. Gears never lie."'},
   3:{id:'forger',  n:'Dunn the Dwarf Forger',icon:'⚒️', freed:'Dunn: "Ha! Let me at my anvil — an iron bridge to Cinderheim it is!"',
      village:'Dunn: "That iron bridge will outlast us all."'},
-  4:{id:'captain', n:'Captain Vela',         icon:'🧭', freed:'Vela: "You found me! The sky ports are yours to command."',
-     village:'Vela: "The winds are kind today. The sky ports await you."'}
+  4:{id:'captain', n:'Captain Vela',         icon:'🧭', freed:'Vela: "You found me! The passes over the Ember Wall are yours."',
+     village:'Vela: "The winds are kind today. You can see every pass from my Lookout."'}
 };
 // Lore relic in each bonus site's treasure vault (+3 max HP each, kept forever)
 var SITE_RELICS={

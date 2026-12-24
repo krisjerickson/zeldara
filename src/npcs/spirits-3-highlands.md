@@ -12,7 +12,7 @@ Stone-Fall, as the miners did, and like them did not listen to the fairy who tol
 - In Deepdelve you lived half your life underground. The lamps never went out. We called the sun "the big lamp" and some of us forgot what it looked like.
 - The stone sang that last year. Low and sweet, from very far down. The miners dug toward it. I wove faster, as if that would help.
 - Flint told us not to follow the song. She was right. I have told her so every day since. She says it gets less satisfying each time.
-- I want to weave a blanket the colour of daylight. I have nearly forgotten it, and I would like to have something to remember it by.
+- I want to weave a blanket the color of daylight. I have nearly forgotten it, and I would like to have something to remember it by.
 
 # Bodil
 key: sp_bodil
@@ -43,7 +43,7 @@ chamber under the mountains where light is kept chained like hounds.
 - Kettlecrag nets are fine as hair. The lake fish are small and clever and see a clumsy knot from three fathoms away.
 - I mended nets on the jetty every afternoon. The water was so still you could mend by the reflection of your own hands.
 - There is a chamber under the mountains where light is chained like hounds. I heard it straining. Have you found it yet? Be careful when you do.
-- Aster sat in my lap for twenty-eight winters, glowing a little, so I was never quite in the dark. I do not know how to thank a star.
+- Aster sat in my lap for twenty-five winters, glowing a little, so I was never quite in the dark. I do not know how to thank a star.
 - When the lakes are fished again I will mend every net on that jetty for nothing. Just to feel the knots again.
 
 # Einar
@@ -118,7 +118,7 @@ realm: 3
 kind: a little one of the high moor
 ## Backstory
 The last little one born in Cragland, who lived three summers on the high moor above Kettlecrag. Heather has loved Joreid like her own for
-twenty-eight winters.
+twenty-five winters.
 ## Life
 - I like the purple flowers best. Heather says they are her. I say they are mine. We share.
 - Ingrid made me a little barrel to sit in. I sat in it every day. It is the best chair in Cragland.
@@ -139,8 +139,8 @@ one on the high seat, and Tor has heard him say it four thousand times.
 - Highmark purple came from a lichen on the north cliffs. You scraped it at dawn, with your back to the wind, or you scraped your own fingers.
 - I was going to be the best dyer in Runeheim. Then I heard about Jorunn of Fernby and her blue, and I was going to be the second best.
 - The one on the high seat has one eye too. But his eye has never seen anything. I said it once and they chained me further from the path.
-- Tor never says much. When I said it for the four-thousandth time he said, "Yes." It was the best conversation I had in twenty-eight winters.
-- I would like to meet Jorunn and argue about blue. I have prepared my arguments. Twenty-eight winters' worth.
+- Tor never says much. When I said it for the four-thousandth time he said, "Yes." It was the best conversation I had in twenty-five winters.
+- I would like to meet Jorunn and argue about blue. I have prepared my arguments. Twenty-five winters' worth.
 
 # Lofn
 key: sp_lofn

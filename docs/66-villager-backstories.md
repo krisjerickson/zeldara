@@ -45,9 +45,9 @@ Each villager has a backstory that fits the Saga (docs/agent-context/zola-saga.m
 
 *The legend who keeps growing his stories* — Bluff, loud and fond of kennings; a drill-sergeant who grades your reports. Every story grows a little each time he tells it — except one.
 
-Oswin Hrafnsson was the loudest of the Ravens, a company of five sell-swords and monster-hunters who kept the roads of Runeheim safe when there were still four realms to keep. Sigrid banged her shield like a drum, Ulf played his horn badly and loudly, Halla arm-wrestled trolls and sewed the company's feather cloaks, and Kettil laughed at all of them. Oswin did the talking. He was good at it.
+Oswin Hrafnsson was the loudest of the Ravens, a company of five sell-swords and monster-hunters who kept the roads of Runeheim safe when there were still four realms to keep. Astrid banged her shield like a drum, Erik played his horn badly and loudly, Halla arm-wrestled trolls and sewed the company's feather cloaks, and Bo laughed at all of them. Oswin did the talking. He was good at it.
 
-Twenty-eight winters ago, on the night the sky went red, word came that Cinderheim was burning. The Ravens rode west to bring people out. At the Emberford someone had to hold the horses and keep the road open behind them, and Sigrid chose Oswin — "because you'll talk the fire into waiting". He waited. The Ember Wall rose between him and his friends before dawn, and he rode home alone with four riderless horses. He has told every story of his life bigger every year since, except that one, which he does not tell at all.
+Twenty-eight winters ago, on the night the sky went red, word came that Cinderheim was burning. The Ravens rode west to bring people out. At the Emberford someone had to hold the horses and keep the road open behind them, and Astrid chose Oswin — "because you'll talk the fire into waiting". He waited. The Ember Wall rose between him and his friends before dawn, and he rode home alone with four riderless horses. He has told every story of his life bigger every year since, except that one, which he does not tell at all.
 
 He turned the Ravens' empty hall into the Adventurers' Guild and began to keep "the list": every road out of the village that was shut by something — a tower, a dungeon, a thing in the dark. For twenty-eight years nobody was able to clear a single line of it. On the Ravens' shelf stand five tankards. Four are upside down, the old sign for a comrade who did not come home. He dusts them every morning.
 
@@ -62,7 +62,7 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 
 **Ties**
 
-- The Ravens: Sigrid (shield), Ulf (horn), Halla (ring), Kettil (hood) — lost beyond the Ember Wall on the Ash Night.
+- The Ravens: Astrid (shield), Erik (horn), Halla (ring), Bo (hood) — lost beyond the Ember Wall on the Ash Night.
 - Old Nell: they stood on the pier together the dawn the basket came out of the lake.
 - Elder Runa: childhood rival at hnefatafl; he has never beaten her.
 - Brask: salutes him though Oswin was never his captain; Oswin hired him the year the realms closed.
@@ -75,13 +75,13 @@ Sixteen years ago he was on the pier at dawn when Old Nell's net brought a baske
 
 Benno was born above the bakery, the son of Yrsa, a Fernheim baker who married into the village and never stopped talking about the marsh. Every midsummer Yrsa baked a great braided loaf "for the feast in Asgard" and set it on the Runestone for the gods to take up. The last year anybody remembers, no one came for it. That was the year Benno turned twenty-one, the night the sky went red.
 
-The day before the Ash Night, Yrsa had started a new sourdough and laughed that it would "outlive them all". Benno named it Old Mother. Eight years later Yrsa went home to Fernheim to bury her sister, and the Black Tide took the marsh villages while she was there. She never came back. Benno has fed Old Mother every morning for twenty-eight years, because it is the one thing of hers that is still alive.
+The day before the Ash Night, Yrsa had started a new sourdough and laughed that it would "outlive them all". Benno named it Old Mother. Six years later Yrsa went home to Fernheim to bury her sister, and the Black Tide took the marsh villages while she was there. She never came back. Benno has fed Old Mother every morning for twenty-eight years, because it is the one thing of hers that is still alive.
 
-He took over the shop, then the merchant's trade when the old merchant died in the Long Quiet, because someone had to buy what the few brave hunters brought home. He decided early that a village without children needed somebody to be silly in it, and he has been aggressively, exhaustingly cheerful ever since. He has a shelf of honey-cake moulds — stars, foxes, little boats — that have never been used. He dusts them on Sundays. He tells everyone it is for the shape of the shelf.
+He took over the shop, then the merchant's trade when the old merchant died in the Long Quiet, because someone had to buy what the few brave hunters brought home. He decided early that a village without children needed somebody to be silly in it, and he has been aggressively, exhaustingly cheerful ever since. He has a shelf of honey-cake molds — stars, foxes, little boats — that have never been used. He dusts them on Sundays. He tells everyone it is for the shape of the shelf.
 
 **In the Saga**
 
-- The merchant: buys your loot after almost every trip home; sells bread and food.
+- The bakery: bread for the village. (Since Dec 23 Tilda's General Store sells the food and buys your finds.)
 - Old Mother's Rescue: marsh rye, snow-honey and ember-salt to save the starter.
 - His mother Yrsa is one of the forty bound spirits (Fernheim baker: "Bread for a feast in Asgard, every midsummer. The last year, no one came to take it up.").
 - After the end he bakes the first honey cakes in twenty-eight years, for the first newborns.
@@ -99,7 +99,7 @@ He took over the shop, then the merchant's trade when the old merchant died in t
 
 Morwen was born in a harbor town in the far north of Runeheim and went south at seventeen as a clerk on a trading ship. In Serkland, beyond the sea, she found the man who became her teacher: Zahir, called the Silver-Tongued, an alchemist and trader in rare things who could sell salt to the sea. He taught her distillation, the poetry of measures and the habit of footnotes. Forty years ago she came north with him on his last great caravan, guarded by a young Varangian named Brask.
 
-Zahir traded in more than herbs. In his locked books Morwen once read a song — a binding-song, a verse for chaining a thing that wants to rise. He told her it was "only an old curiosity" and sold it, she believes, to buyers who paid in strange red gold. Four years later the gate shut, the Ash Night came, and Zahir sailed south with the last ship before the walls went up. Morwen stayed. She has never been certain whether she stayed to help, or to hide from what she had read.
+Zahir traded in more than herbs. In his locked books Morwen once read a song — a binding-song, a verse for chaining a thing that wants to rise. He told her it was "only an old curiosity" and sold it, she believes, to buyers who paid in strange red gold. Twelve years later the gate shut, the Ash Night came, and Zahir sailed south with the last ship before the walls went up. Morwen stayed. She has never been certain whether she stayed to help, or to hide from what she had read.
 
 She opened the apothecary, became the village's only healer of note and its most exhausting conversationalist, and made a vow never to sell a draught she could not explain. In the back room she keeps Zahir's three remaining books, wrapped in oilcloth. She has not opened the third since the Ash Night.
 
@@ -145,7 +145,7 @@ They keep score of everything — monsters, spirits, who's ahead. They are ahead
 
 *The cheerfully rude shopkeeper* — Blunt, quick and insulting in the friendliest possible way; she has never said 'please' and has never short-changed anyone.
 
-Tilda took over the general shop from her father at nineteen and has run it with an iron ledger and an iron tongue ever since. She calls every customer "you" — not "dear", not "friend", just "you" — and has been known to refuse to sell a rope to someone because "you'll hang yourself with it, you idiot". She is, everyone agrees, the most honest person in the village. Her prices are fair. Her opinions are not.
+Tilda took over the general store from her father at nineteen and has run it with an iron ledger and an iron tongue ever since. She calls every customer "you" — not "dear", not "friend", just "you" — and has been known to refuse to sell a rope to someone because "you'll hang yourself with it, you idiot". She is, everyone agrees, the most honest person in the village. Her prices are fair. Her opinions are not.
 
 Twenty-eight years ago, on the evening of the Ash Night, a tall Cinderheimer in a gray cloak bought three days' supplies on credit and left her an iron key as surety: "I'll be back for it in a week." The Ember Wall rose that night. He never came back. Tilda has kept the key on a nail behind the counter all this time, partly out of principle — he still owes her eleven silver — and partly because she cannot bring herself to throw away the last thing a Cinderheimer ever gave anyone.
 
@@ -153,7 +153,7 @@ She never married. "Never met a man who could count." She keeps a list in the ba
 
 **In the Saga**
 
-- The general shop: supplies and ammunition all game.
+- Tilda's General Store: food and body armor all game, and the one place that buys your finds.
 - Her arc: rude to you → grudging respect when you bring something rare → the merchants' rivalry with Benno → the mystery key opens something in Cinderheim (side quest) → after the end she writes your name on the REGULARS list, her highest honor.
 
 **Ties**
@@ -176,8 +176,8 @@ He hunts forgeries the way other men hunt deer: fake Cragland steel, false gold,
 **In the Saga**
 
 - The forge: upgrades and crafting all game; the Coal side quest ("six lumps — honest ones").
-- His arc: grump → Dunn is freed and it's dwarf against human pride (the forge-off) → they team up on your best weapon → after the end he beats a sword into a ploughshare for the new hamlets. Throughout: no chains.
-- His sister Thora (an Cinderheim spirit) and wife Ingrid (a Cragland spirit) are among the forty.
+- His arc: grump → Dunn is freed and it's dwarf against human pride (the forge-off) → they team up on your best weapon → after the end he beats a sword into a plowshare for the new hamlets. Throughout: no chains.
+- His sister Thora (a Cinderheim spirit) and wife Ingrid (a Cragland spirit) are among the forty.
 
 **Ties**
 
@@ -192,13 +192,13 @@ He hunts forgeries the way other men hunt deer: fake Cragland steel, false gold,
 
 Brask was born in the cold north of a far country and went south as a young man to join the Varangian guard of the Emperor in Miklagard, the Great City, where the domes are gold and the bread is better. At twenty-three he took leave to guard a caravan north — Zahir the Silver-Tongued, his young apprentice Morwen, and forty mules of rare goods — "a three-month job". It was forty years ago.
 
-Four years after he arrived, the realms closed. The ships stopped. Brask stayed, because Oswin needed someone who knew which end of a spear went where, and because the village needed a wall-guard who could stand still for nine hours. He became the armorer and the village's sergeant of a militia that has never had more than six members. He still keeps his Varangian guard's red cloak folded in a cedar chest, and once a year he puts it on and salutes south.
+Twelve years after he arrived, the realms closed. The ships stopped. Brask stayed, because Oswin needed someone who knew which end of a spear went where, and because the village needed a wall-guard who could stand still for nine hours. He became the armorer and the village's sergeant of a militia that has never had more than six members. He still keeps his Varangian guard's red cloak folded in a cedar chest, and once a year he puts it on and salutes south.
 
-He writes a letter to the Emperor's guard every winter, reporting on the village's defenses in loving detail. He has never been able to send one. There are thirty-five of them in the chest. He is not sure the Emperor he served is still alive. He is sure the bread is still better.
+He writes a letter to the Emperor's guard every winter, reporting on the village's defenses in loving detail. He has never been able to send one. There are twenty-eight of them in the chest. He is not sure the Emperor he served is still alive. He is sure the bread is still better.
 
 **In the Saga**
 
-- The armory: armor all game.
+- The armory: weapons, shields and arrows all game; Brask teaches the combo and the perfect block on Sven the dummy.
 - A Letter to Miklagard: give his letter to Captain Vela, whose ships go south "with the next good wind".
 - After the end, with the sea roads open, he must choose: go home, or stay home.
 
@@ -215,7 +215,7 @@ He writes a letter to the Emperor's guard every winter, reporting on the village
 
 Mira is the youngest grown woman in Runeheim. She was born in a Cragland forge town six weeks before the gate shut, one of the very last children born anywhere; the baby next door, Joreid, born a week later, was the last in Cragland. The two of them spent their first three summers in the same playpen of scrap. Then the Stone-Fall came, the Great Scar tore the valley open, and Mira's father carried her down the mountain. Joreid did not get out.
 
-Mira grew up in the Fernheim mill-towns among wheels, sluices and lifts, the only child anyone had seen in years, spoiled rotten by a whole valley of engineers. At eight the Black Tide drowned that valley too. She has decided, she says, that the world has used up its bad luck on her early, and everything from now on is going to work.
+Mira grew up in the Fernheim mill-towns among wheels, sluices and lifts, the only child anyone had seen in years, spoiled rotten by a whole valley of engineers. At six the Black Tide drowned that valley too. She has decided, she says, that the world has used up its bad luck on her early, and everything from now on is going to work.
 
 She has spent her life since building things that should not work and do: a clockwork heron, a self-stirring pot for Benno, a lift that once got three goats onto a roof. Surtharn's wardens took her two years ago to build lifts for the Binders' mines and locked her in a Fernheim tower when she refused. She spent the time designing a cage-lift for the Great Scar out of the tower's own bars, which is the first thing she shows you when you open the door.
 
@@ -245,7 +245,7 @@ She deals in each realm's metal, which is why you come to her for Mira's hearth 
 
 **In the Saga**
 
-- Sells each realm's metal for Mira's hearth trays, and supplies on every isle.
+- Sells each realm's metal for Mira's hearth trays (Gildenmark's last crate is gone — its silver now comes from the Greyhollow mine), and supplies on every isle.
 - The Hacksilver and Cargo side quests ("Five bits of silver. On the beaches. Don't tell the harbormaster." / "My barrels. The legal ones.").
 
 **Ties**
@@ -261,7 +261,7 @@ She deals in each realm's metal, which is why you come to her for Mira's hearth 
 
 Sólveig grew up in Glerhavn, a Fernheim glass-town on the sand flats where the Silverrun met the sea, apprenticed at twelve to Oddny, a potter and glass-burner who fired the urns for the village dead. Oddny taught her that glass remembers the fire that made it, and that if you hum to it at the right pitch, it will hum the memory back. Sólveig has never been able to stop hearing it since.
 
-In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the eighth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbor islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
+In the years after the gate shut, Oddny's urns never cooled — the dead inside them, she said, were not rising — and in the sixth winter the Black Tide drowned Glerhavn and everyone in it. Sólveig was on the harbor islands selling glass and lived. She has spent twenty-two years in a shack on the isles, singing to bits of sea-glass and listening for voices in them, waiting for something she could not name.
 
 When the first familiar island's guardian falls, she feels it in the glass. She sails to the village, and the Glimmerhall rises on the Green around her — a hall of glass panes that glow rune-blue — and she sets up her bench as if she had always known it would be there. The soulglass the freed spirits leave behind sings to her louder than anything ever has. She can hear, faintly, who each shard was.
 
@@ -284,7 +284,7 @@ When the first familiar island's guardian falls, she feels it in the glass. She 
 
 Rolf is the undefeated flyting champion of the last village — a flyting being a contest of insults in verse, traded across a table until one poet runs out of words. He has been undefeated for twenty-eight years. Before that, he lost exactly once, to a cooper named Hallveig, who called him "a beer-barrel with a beard, bung-holed and bubbling" and then married him.
 
-They ran the tavern together for ten years. Hallveig died in the eighth winter of the Long Quiet, of a fever Morwen could not break. With the gate shut she did not go anywhere; she drifted, as Gildenmark dead did, at the edge of the light, and then the Binders came over the walls for her too. Rolf does not know that last part. He only knows that every night, after closing, he sets two cups on the bar and fills them both.
+They ran the tavern together for ten years. In the second winter of the Long Quiet Hallveig walked up the Downs road for oak staves and never came home; Rolf searched the Barrow Downs for a month. With the gate shut she did not go anywhere; she drifted, as Gildenmark dead did, at the edge of the light, and then the Binders came over the walls for her too. Rolf does not know that last part. He only knows that every night, after closing, he sets two cups on the bar and fills them both.
 
 He brews Skald's Mead from honey, berries and salt, and claims it is the mead of poetry itself. He keeps Oswin's old Raven mug behind the bar and lets no one else drink from it. He has never let a stranger see him sad, and has never once, in twenty-eight years, flyted someone who was already down.
 
@@ -331,7 +331,7 @@ Then, sixteen years ago, she held a dull sapphire near a cradle in Runa's house 
 
 Runa is the oldest person in the last village and the keeper of the Runestone, the old stone on the Green with the World Tree carved into it. She learned the old lore at her grandmother's knee — the cycle of souls, the road the dead walk home, the gods at the top of the tree — and she has been teaching it, garbled and glorious, to anyone who would sit still for eighty years.
 
-Her husband Geir carved the Green's tree into the Runestone when he was a boy, apprenticed to the old carvers; he used to say the roots went further than anyone thought. Geir died in the eleventh winter of the Quiet. Runa sat by the stone the next spring and noticed what nobody else wanted to notice: the tree on the Green had gone dim. The road was shut. The dead were not going home.
+Her husband Geir, a carver from the Hollowmere sheds, carved the Green's tree into the Runestone as a boy on a summer visit, and came back years later for her; he used to say the roots went further than anyone thought. Geir died in the first winter of the Quiet. Runa sat by the stone the next spring and noticed what nobody else wanted to notice: the tree on the Green had gone dim. The road was shut. The dead were not going home.
 
 For twelve years she said nothing about it, because a village with no children did not need to hear that its dead were stuck too. Then the storm came, the lightning walked from runestone to runestone across Gildenmark, and in the morning Oswin carried a basket up from the pier and put two glowing babes in her lap. She says that was the day she started cheating at hnefatafl again. "Hope makes you playful."
 
@@ -378,7 +378,7 @@ He keeps the harbor lights, the boat lists and a box of signal flags he's very p
 
 Mael and her sister Nanna were Fernheim's healers: Nanna the midwife, Mael the nurse. Nanna brought babes into the world; Mael patched up the people who'd been in it a while. When the gate shut the babes stopped coming, and Nanna, who had nothing to hold for six years, went to live with her and help with the sick, which was the one work there was more of.
 
-The Black Tide took Nanna in the eighth winter. Mael was on the harbor islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
+The Black Tide took Nanna in the sixth winter. Mael was on the harbor islands nursing a fever ward, and she stayed there, running the island wells as a healing station ever since. She has seen more wounds than anyone alive, and she has decided that the only sane way to talk about them is cheerfully. "Ooh, that's nearly an artery! Lucky you!" She keeps a ledger of every patient. She has lost very few.
 
 She and Morwen write each other long, rude, admiring letters about each other's methods. Mael thinks potions are "medicine for people who like poetry".
 
@@ -386,7 +386,7 @@ She and Morwen write each other long, rude, admiring letters about each other's 
 
 - Healing at the island wells.
 - The Herbs side quest ("The bleeding waits for no one.").
-- Her sister Nanna is one of the forty spirits (Fernheim midwife: "My hands were for bringing babes into the world. For eight years they had nothing to hold.").
+- Her sister Nanna is one of the forty spirits (Fernheim midwife: "My hands were for bringing babes into the world. For six years they had nothing to hold.").
 - After the end she sails to the village to help the midwives with the first cradles.
 
 **Ties**
@@ -401,7 +401,7 @@ She and Morwen write each other long, rude, admiring letters about each other's 
 
 Hana and her brother Ketil grew up herding goats and horses in the hills above the village, and nobody ever saw one without the other. Ketil talked to the goats; Hana talked to the horses; neither of them talked much to people. When their parents died they took over the village stables and the hill herds together.
 
-In the second winter of the Quiet, Ketil died of a fall in the hills. The goats, Hana says, would not stop crying for a week. Then, fourteen winters later, two babes came out of Mirror Lake, and the village had no mothers and no milk. Hana walked up the hill, milked Ketil's goats, and fed them both, every two hours, for a year. She has never said one sentimental word about it. "The goats did it. I held the bucket."
+In the second winter of the Quiet, Ketil died of a fall in the hills. The goats, Hana says, would not stop crying for a week. Then, ten winters later, two babes came out of Mirror Lake, and the village had no mothers and no milk. Hana walked up the hill, milked Ketil's goats, and fed them both, every two hours, for a year. She has never said one sentimental word about it. "The goats did it. I held the bucket."
 
 These days she keeps a few mounts and a great many opinions, all of which she attributes to Bramble, a bad-tempered old gray mare with a long memory. She remembers the Ravens' four riderless horses coming home from the Emberford, and so, she says, does Bramble. Ketil is one of the forty spirits: "When I died the goats wouldn't stop crying. Funny — goats raised you."
 
@@ -422,7 +422,7 @@ These days she keeps a few mounts and a great many opinions, all of which she at
 
 *The tall-tale fisher* — Salty, sly and enormous in her exaggerations — every pike is the size of a boat — except for one story, which she tells small and true.
 
-Nell has fished Mirror Lake for sixty years from the end of the pier, and in that time she has caught, by her own account, a pike the size of a longship, an eel that could whistle, and a trout that bit Oswin. Nobody believes a word. She and her husband Eyvind and her sister Dagny worked the lake together — Eyvind on the water, Dagny mending the nets on the pier, Nell telling everyone how it went.
+Nell has fished Mirror Lake for sixty years from the end of the pier, and in that time she has caught, by her own account, a pike the size of a longship, an eel that could whistle, and a trout that bit Oswin. Nobody believes a word. She and her sister Dagny and Dagny's husband Eyvind worked the lake together — Eyvind on the water, Dagny mending the nets on the pier, Nell telling everyone how it went.
 
 The lake went quiet with the gate. The fish thinned. Eyvind died in the fifth winter of the Quiet and Dagny two winters later, and Nell fished on alone with the net Dagny had mended for her, because "a net's a net and a lake's a lake".
 
@@ -454,7 +454,7 @@ He gives you island tips the way other people give warnings — urgently, in a w
 
 - Island guide: tips for each isle.
 - The Stag side quest.
-- His wife Torvi is one of the forty spirits (Fernheim forester: "The marsh trees whispered a name. Not Odin's. A name that sounded like a sun going out.").
+- His wife Torvi is one of the forty spirits (Fernheim forester: "The marsh trees whispered a name. Not a god's name. A name that sounded like a sun going out.").
 
 **Ties**
 
@@ -556,13 +556,13 @@ Surtharn's wardens took him to forge iron for their bridges. He forged it. He al
 
 Vela was eleven on the Ash Night, a girl on the Cinderheim coast whose mother built wind-kites and whose aunt Alfhild was a skald. As the sky went red, her mother strapped her into a glider and threw her off the sea cliffs. She flew over the rising Ember Wall in the firestorm's updraft and came down in a Gildenmark barley field with a broken arm and a story she has been telling, in the third person, ever since.
 
-Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: sky-sailing, wind-kites, a fleet of three small sky-ships out of the harbor islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in an Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
+Alfhild used to sing that "when the cycle breaks, two will come from the water to mend it". Vela thought it was a song about her. She has spent her life making sure there's a saga worth singing: wind-kites, gliders, a fleet of three small longboats out of the harbor islands, and a long feud with the Ember Wall's winds. Surtharn's wardens caught her charting a pass over the wall and locked her in a Cinderheim tower, where she narrated her own imprisonment to the guards until they begged to be reassigned.
 
-When you free her, she builds the passes over the Ember Wall, opens the sky ports, and announces, to no one in particular: "And so the twin and Captain Vela, together at last…"
+When you free her, she builds the passes over the Ember Wall, raises Vela's Lookout on the harbor cliffs, and announces, to no one in particular: "And so the twin and Captain Vela, together at last…"
 
 **In the Saga**
 
-- Rescued from Cinderheim tower; builds the passes through the Ember Wall; opens the sky ports.
+- Rescued from Cinderheim tower; builds the passes through the Ember Wall; keeps Vela's Lookout above the harbor.
 - The Spyglass riddle (Vela's spyglass).
 - Carries Brask's letter south to Miklagard when the sea roads open.
 - Her aunt Alfhild is one of the forty spirits (Cinderheim skald: "The skalds sang that when the cycle breaks, two will come from the water to mend it. We thought it was only a song.").
@@ -622,7 +622,7 @@ After the end she comes down to the village to see the spring she sent along the
 
 Corr was eight when the Ash Night came, a boy from Cinderheim's eastern edge visiting the last village with his big brother Njal for the summer fair. Njal went home ahead of him to fetch the cart. The Ember Wall rose that night, and Corr was on one side of it and his brother on the other. He has lived in the village ever since, raised by whoever had a spare bed, which was eventually Brask.
 
-He joined the gate watch at sixteen because, he says, he wanted to be standing at the gate when somebody came back. Nobody ever did. So he started writing poems to pass the nights — love poems, all of them, to the light on the point: Ilsa, the lighthouse keeper, who has lit her lamp every night of the Quiet for ships that never came. He has watched that light from the gate for twenty-eight years. The poems are very bad. "O Ilsa, light of the lighthouse, you are brighter than a… fight mouse." He has three hundred of them.
+He joined the gate watch at sixteen because, he says, he wanted to be standing at the gate when somebody came back. Nobody ever did. So he started writing poems to pass the nights — love poems, all of them, to the light on the point: Ilsa, the lighthouse keeper, who has lit her lamp every night of the Quiet for ships that never came. He has watched that light from the gate for twenty years. The poems are very bad. "O Ilsa, light of the lighthouse, you are brighter than a… fight mouse." He has three hundred of them.
 
 He has never once left his post during a watch. He has never once climbed the hill to the lighthouse.
 
@@ -645,7 +645,7 @@ He has never once left his post during a watch. He has never once climbed the hi
 
 Before the Black Tide, Marta and her husband Magni ran a flat-bottomed trading boat up and down the Silverrun, from the Fernheim mills to the Gildenmark fords — cheese up, eels down, gossip both ways. Magni was a stonemason by trade who built dikes in the off-season, and every year he built them higher.
 
-In the eighth winter of the Quiet the Silverrun rose black from the south. "The water didn't come over the dikes," Magni had told her once, laughing, "if it ever does, it'll come up through." It came up through. Marta was on the boat at the Gildenmark ford; Magni was on the dike. The marshes drank the villages in a night, and the river became a wall.
+In the sixth winter of the Quiet the Silverrun rose black from the south. "The water didn't come over the dikes," Magni had told her once, laughing, "if it ever does, it'll come up through." It came up through. Marta was on the boat at the Gildenmark ford; Magni was on the dike. The marshes drank the villages in a night, and the river became a wall.
 
 She sold the boat, bought a cart, and has spent twenty-eight years selling vegetables in the last village — "a river trader with no river". She comes to the market square once the roads open enough to bring her goods, and she talks about the Silverrun as if it were a person who left without saying goodbye.
 
@@ -659,7 +659,7 @@ She sold the boat, bought a cart, and has spent twenty-eight years selling veget
 
 - Tob: buys his vegetables, refuses to learn their names.
 - Bram: worked with Magni once; she thinks Bram's bridge is "adequate".
-- Oswin: once sailed with Magni and Ulf with a hold full of cheese; she tells it differently.
+- Oswin: once sailed with Magni and Erik with a hold full of cheese; she tells it differently.
 
 ## Tob the Farmer
 
@@ -690,7 +690,7 @@ His most famous vegetable is Sigurd, a turnip of great size and dignity who has 
 
 Greta was born in a Fernheim mill-town on the Silverrun, the elder of two miller's daughters. Her little sister Liv took over the family water-mill; Greta, who could not stand the damp, went north to run the last village's windmill. "Water mills are for people who trust rivers."
 
-She was right. In the eighth winter of the Quiet the Silverrun ran black from the south and Liv's mill-wheel, by the account of the one cart that escaped, turned backwards before the water took it. Greta has trusted nothing since but the wind, and she trusts the wind with a passion. A north wind means news. An east wind means guests. A west wind — from Cinderheim — means trouble, and she spits at it.
+She was right. In the sixth winter of the Quiet the Silverrun ran black from the south and Liv's mill-wheel, by the account of the one cart that escaped, turned backwards before the water took it. Greta has trusted nothing since but the wind, and she trusts the wind with a passion. A north wind means news. An east wind means guests. A west wind — from Cinderheim — means trouble, and she spits at it.
 
 She judges the whole village by which way its chimneys smoke, and she has never once been caught in the rain.
 

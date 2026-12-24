@@ -17,7 +17,7 @@ var ZIN = { on: !/[?&]input1223=0/.test(location.search || ''), last: null,
   TOUCH: { Space: 'the ⚔ button', Tab: 'tap', Alt: 'the roll button', Ctrl: 'the bow button', X: 'the spell button', Z: 'the skill button', Shift: 'the shield button', P: 'the potion button', N: 'the familiar button', M: 'the mount button', C: 'the ammo button', V: 'the Godsbane button',
     B: 'the little map', Q: '☰ → Map & Quests', I: '☰ → Inventory', T: '☰ → Tome', Esc: 'the ☰ menu', WASD: 'the thumbstick', 'WASD/arrows': 'the thumbstick', 'Space bar': 'the ⚔ button' },
   words: function (s) { if (typeof s !== 'string' || !ZIN.on) return s; var m = ZIN.mode();
-    if (m === 'pad') { try { return typeof ZPAD !== 'undefined' && ZPAD.words ? ZPAD.words(s) : s; } catch (e) { return s; } }
+    if (m === 'pad') { s = s.replace(/journal \(Q\)/g, 'journal (Start → Saga)'); try { return typeof ZPAD !== 'undefined' && ZPAD.words ? ZPAD.words(s) : s; } catch (e) { return s; } }      /* Dec 24 (the lore check, S9): the journal's Q on a controller */
     s = s.replace(/journal \(Q\)/g, m === 'touch' ? 'journal (☰ → Saga)' : 'journal (Esc → Saga)');
     if (m !== 'touch') return s; var T = ZIN.TOUCH;
     s = s.replace(/\bEsc opens the menu\b/g, 'the ☰ button opens the menu').replace(/\bEsc\s*\/\s*☰/g, '☰');

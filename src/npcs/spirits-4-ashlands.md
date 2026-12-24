@@ -5,12 +5,12 @@ group: spirits
 realm: 4
 kind: a boy of the ember-city
 ## Backstory
-A boy of Askvald, the greatest of the ember-cities, who remembers only that it was night, that the sky was red and then grey — and then the
+A boy of Askvald, the greatest of the ember-cities, who remembers only that it was night, that the sky was red and then gray — and then the
 stone. Ember stayed lit beside him so he would never be in the dark.
 ## Life
 - Askvald had glass windows in every house. At sunset the whole city lit up orange like a lantern. I thought every city in the world did that.
 - My father cut gems. He let me hold the rough ones. They looked like dirty pebbles until he polished them. Then they looked like stars.
-- It was night, but the sky was red, and then it was grey, and then I was here. That is all of it. I do not remember being scared. I remember being cold.
+- It was night, but the sky was red, and then it was gray, and then I was here. That is all of it. I do not remember being scared. I remember being cold.
 - Ember never let herself go dim, not once, so I could see. She is very tired, I think. Somebody should tell her she can rest now.
 - I want to see a green thing. Ashe says she has never seen one either. We are going to look for one together.
 
@@ -19,12 +19,12 @@ key: sp_njal
 who: Njal of Emberhold
 group: spirits
 realm: 4
-kind: a carter
+kind: a stonemason
 ## Backstory
-A carter of Emberhold who drove ore wagons between the mines and the ember-cities. On the Ash Night the Ember Wall rose out of the ground in one
+A young stonemason of Emberhold, building the city wall, who drove his father's ore wagon between the mines and the ember-cities. On the Ash Night the Ember Wall rose out of the ground in one
 night, and he was on the wrong side of it.
 ## Life
-- I drove the ore road for twenty years. Emberhold to Askvald and back, two days each way. I knew every rut by its sound.
+- I drove my father's ore road every summer since I was ten. Emberhold to Askvald and back, two days each way. I knew every rut by its sound.
 - The Wall came up out of the ground in one night. Black rock, steaming. My wagon was on the outside. My family was on the inside.
 - I drove along it for three days looking for a gap. There was no gap. Then the Binders found me first.
 - Ember says the Wall has a pass in it now. A gate with a road through. I am going to walk through it the slow way and look at every stone.
@@ -37,13 +37,13 @@ group: spirits
 realm: 4
 kind: a midwife
 ## Backstory
-A midwife of Brandhavn, the ember-city's harbour — the only man among Cinderheim's midwives. On the Ash Night he was at a birth, and he does
+A midwife of Brandhavn, the ember-city's harbor — the only man among Cinderheim's midwives. On the Ash Night he was at a birth, and he does
 not speak of how it ended.
 ## Life
 - People laughed at a man midwife. Then they needed one at three in the morning and stopped laughing.
-- In Brandhavn I knew every family on the harbour. The gem-cutters, the sailors, the fishmongers. All of them called me "the big hands".
+- In Brandhavn I knew every family on the harbor. The gem-cutters, the sailors, the fishmongers. All of them called me "the big hands".
 - That night I was working. The gate was already shut. I will not say more than that. Cinder knows. That is enough.
-- Cinder argues with me every day. About the weather, the harbour, the best fish. I think it is how she keeps me talking.
+- Cinder argues with me every day. About the weather, the harbor, the best fish. I think it is how she keeps me talking.
 - Nanna of Reedhaven was a midwife too. I would like to meet her. We could talk shop. Nobody else ever wants to talk shop with a midwife.
 
 # Ranveig
@@ -53,7 +53,7 @@ group: spirits
 realm: 4
 kind: a potter
 ## Backstory
-A potter of Brandhavn whose kiln stood by the harbour gem-houses. She heard Surtharn say, in his own voice, that a god had promised him the gems
+A potter of Brandhavn whose kiln stood by the harbor gem-houses. She heard Surtharn say, in his own voice, that a god had promised him the gems
 of Runeheim — and the Binders chained her for having heard it.
 ## Life
 - Brandhavn clay is red and the kilns burn hotter than anywhere. My glazes came out of the fire looking like little sunsets.
@@ -72,11 +72,11 @@ kind: a shepherd
 An old shepherd of Emberhold, under the Wall, who kept black-faced sheep on the warm slopes. On the Ash Night he saw two lights go out above the
 clouds, like a pair of eyes closing.
 ## Life
-- Ash-sheep have black faces and grey wool, and the wool is warm as a fire. Emberhold cloaks were the warmest in Runeheim.
+- Ash-sheep have black faces and gray wool, and the wool is warm as a fire. Emberhold cloaks were the warmest in Runeheim.
 - The slopes under the mountains were always warm from below. My sheep never needed a barn. They just lay down on the ground in winter.
 - That night I looked up and saw two lights above the clouds go out. One, then the other. Like eyes closing. I have never told anyone but Ashe.
 - Ashe was born on the Ash Night out of a spark. She has never seen grass. I describe it to her every day. She says I make it sound made up.
-- If there is a single ash-sheep left in Cinderheim, I will find her. They are very good at hiding in the grey.
+- If there is a single ash-sheep left in Cinderheim, I will find her. They are very good at hiding in the gray.
 
 # Thora
 key: sp_thora
@@ -104,7 +104,7 @@ kind: a forester
 A young forester of the woods outside Askvald, where now only black trunks stand. Chained in the burned forest, she learned from the Binders'
 talk that Muspelheim and the sky are tied.
 ## Life
-- The Askvald woods were red pines with bark like copper. In the evening the light came through them like through coloured glass.
+- The Askvald woods were red pines with bark like copper. In the evening the light came through them like through colored glass.
 - The forest burned in one night. Every tree. They are still standing, black, like they are waiting for someone to tell them it is over.
 - Muspelheim and the sky are tied. Break the fire and the sky will fall to you. I heard the Binders say it. They were afraid when they said it.
 - Soot listened with me. Nobody notices soot. Nobody noticed me either, chained to a black tree. We heard everything.
@@ -137,7 +137,7 @@ A skald of the hall in Askvald where the sagas were sung every winter night. She
 mend it — and thought it was only a song.
 ## Life
 - The skalds' hall in Askvald had a hearth as long as a ship. Every winter night we sang, and the ember-city listened through the windows.
-- A skald must know every saga, but she is allowed one favourite. Mine was about a mountain that learned to fly. It never happened. It is still my favourite.
+- A skald must know every saga, but she is allowed one favorite. Mine was about a mountain that learned to fly. It never happened. It is still my favorite.
 - I sang the old verse a thousand times and never once thought about what it meant. That is the trouble with songs. They sound like songs.
 - Pyra tells the stories now, with sparks. She is better at it than I was. Do not tell her that. She already knows.
 - Vigdis of Millbrook was the best skald of Fernheim. I would like to sing with her. Two skalds, one hall, every saga twice.
@@ -149,11 +149,11 @@ group: spirits
 realm: 4
 kind: a baker
 ## Backstory
-An old baker of Askvald whose ovens were heated by the warm ground. He asks every traveller the same thing: if you find the Lady of the Fields,
+An old baker of Askvald whose ovens were heated by the warm ground. He asks every traveler the same thing: if you find the one who brought the spring,
 ask her where the spring went.
 ## Life
 - In Askvald you could bake bread by burying it in the warm ground for a night. I did it properly, in an oven. I had standards.
 - Ash-bread is dark and a little smoky. The traders from Gildenmark said it tasted like a campfire. I took it as a compliment.
-- Ask the Lady of the Fields where the spring went. If you ever find her. I have been asking for twenty-eight winters. Nobody has answered.
+- If you ever find the one who brought the spring, ask her where it went. I have been asking for twenty-eight winters. Nobody has answered.
 - Pyra tells my story with sparks and I come out much braver than I was. I let her. A man can be braver in a story.
 - Yrsa of Millbrook and Benno in the last village — bakers, they tell me. Three bakers, three ovens, one long table. That is my idea of heaven.
