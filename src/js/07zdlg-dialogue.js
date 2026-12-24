@@ -126,7 +126,7 @@ var ZDLG={ on:true, style:'rune', CPS:20, PAGE:150, _q:[], open:false,
       pic.appendChild(cv); var tt=0; wrap._pt=setInterval(function(){ if(!cv.isConnected)return clearInterval(wrap._pt); tt++; var x=cv.getContext('2d'); x.clearRect(0,0,96,96); var ok=false; try{ ok=!!o.portrait(x,tt); }catch(e){}
         if(ok&&!drew){ drew=true; Array.prototype.slice.call(pic.childNodes).forEach(function(n){ if(n!==cv)pic.removeChild(n); }); cv.style.display=''; } },120); }
     if(!drew&&!o.portrait)pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase();
-    var showMore=function(){ var last=pi>=P.length-1; more.innerHTML=(P.length>1?'<span>'+(pi+1)+' / '+P.length+'</span>':'')+(last?'<b>Close</b><span>Space</span>':'<b>Next</b><span class="zd-arrow">▼</span><span>Space</span>'); };
+    var showMore=function(){ var last=pi>=P.length-1; more.innerHTML=(P.length>1?'<span>'+(pi+1)+' / '+P.length+'</span>':'')+(last?'<b>Close</b><span>'+ZDLG_KEY()+'</span>':'<b>Next</b><span class="zd-arrow">▼</span><span>'+ZDLG_KEY()+'</span>'); };
     var type=function(){ var page=P[pi]; tx.textContent=''; idx=0; done=false; more.innerHTML='';
       var step=function(){ if(!wrap.isConnected)return; if(idx>=page.length){ done=true; showMore(); return; }
         var ch=page.charAt(idx++); tx.textContent=page.slice(0,idx);
@@ -178,3 +178,8 @@ if(typeof window!=='undefined')window.addEventListener('load',function(){ if(typ
       if(!(_k==='Building'||(_k==='World'&&_np<TILE*4)))return n0.apply(this,arguments);
       ZDLG.say(sp.name,sp.text,{id:npc&&npc.id,icon:(/^\s*([^\w\s"“]{1,3})\s/.exec(String(msg))||[])[1]}); return; } } return n0.apply(this,arguments); }; window.showNotif=showNotif; }
 });
+
+// Dec 24 (deep play-test run 3, R-197; Kris: nothing on a phone names a key): the dialogue's "Next / Close" hint names the control you play with —
+// Tap on a phone, the pad's button on a controller, Space on a keyboard.
+function ZDLG_KEY(){ try{ if(typeof ZPAD!=='undefined'&&ZPAD.active&&ZPAD.active()&&ZPAD.words)return ZPAD.words('Space'); }catch(e){}
+  try{ if(typeof ZTOUCH!=='undefined'&&ZTOUCH.want&&ZTOUCH.want())return 'Tap'; }catch(e){} try{ if(document.body&&document.body.classList.contains('ztouch-on'))return 'Tap'; }catch(e){} return 'Space'; }
