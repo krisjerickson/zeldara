@@ -19,7 +19,7 @@ START = r"""(()=>{ var R=window.__LAG={f:[],t0:performance.now(),last:performanc
     if(d>50){ var c=''; try{ var h=ZPERF&&ZPERF.hist&&ZPERF.hist[ZPERF.hist.length-1]; c=h&&h.cause?h.cause:''; }catch(e){} R.cause.push([Math.round(n-R.t0),Math.round(d),c]); }
     requestAnimationFrame(tick); }; requestAnimationFrame(tick); return 1; })()"""
 STOP = r"""(()=>{ var R=window.__LAG; R.on=false; var S=R.f.slice(1).sort(function(a,b){ return a-b; }), q=function(p){ return S.length?Math.round(S[Math.min(S.length-1,Math.floor(S.length*p))]*10)/10:null; }, secs=(performance.now()-R.t0)/1000;
-  var sc=null; try{ sc=game.scene.getScenes(true).find(function(s){ return s.children&&s.sys.settings.key!=='UI'; }); }catch(e){}
+  var sc=null; try{ sc=(game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon'))||game.scene.getScenes(true).find(function(s){ return s.children&&s.sys.settings.key!=='UI'; }); }catch(e){}
   var vis=0, add=0; if(sc){ sc.children.list.forEach(function(o){ if(o.visible&&o.alpha>0){ vis++; if(o.blendMode===1)add++; } }); }
   var mem=0; try{ Object.keys(game.textures.list).forEach(function(k){ (game.textures.list[k].source||[]).forEach(function(s){ mem+=(s.width||0)*(s.height||0)*4; }); }); }catch(e){}
   var dc=null; try{ dc=typeof ZPERF!=='undefined'&&ZPERF.gl?Math.round(ZPERF.dc/Math.max(1,S.length)):null; }catch(e){}
@@ -53,7 +53,7 @@ def arrive(page, realms=(1, 2, 3, 4)):
     for r in realms:
         if not page.evaluate(TP_WAY, r): continue
         t0 = time.time()
-        while time.time() - t0 < 30:
+        while time.time() - t0 < 15:
             page.wait_for_timeout(100)
             if page.evaluate(PAINTED) is True: break
         out['realm %d' % r] = round((time.time() - t0) * 1000)
@@ -71,6 +71,8 @@ def boss(page, realm=4, ms=10000):
     for _ in range(240):
         page.wait_for_timeout(250)
         if page.evaluate("!!(game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon').monsters&&game.scene.getScene('Dungeon').monsters.some(m=>m.isBoss))"): break
+    # stand a few tiles from the boss, as a player would at the fight's start
+    page.evaluate("(()=>{ var d=game.scene.getScene('Dungeon'), b=d&&d.monsters.find(m=>m.isBoss&&!m.dead); if(!b)return; var x=b.x, y=b.y+TILE*3; for(var k=0;k<24;k++){ var a=k/24*Math.PI*2, xx=b.x+Math.cos(a)*TILE*3, yy=b.y+Math.sin(a)*TILE*3; if(!d._canGoD||d._canGoD(xx,yy)){ x=xx; y=yy; break; } } d.px=x; d.py=y; if(d.pCont)d.pCont.setPosition(x,y); })()")
     page.wait_for_timeout(3000); page.evaluate(START); t, held = 0, None
     while t < ms:
         k = page.evaluate(TOWARD)
