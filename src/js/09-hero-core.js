@@ -409,7 +409,13 @@ function _heroSlow(scene, m, dur, factor){
 }
 function _heroBurn(m, dur, dps, famEl){ var K=m.kit&&m.kit.def; if(K){ if(K.some(function(D){ return D.name==='immune'&&D.p.k==='fire'; }))return; if(famEl){ var R=K.find(function(D){ return D.name==='resist'&&(D.p.el||'fire')===famEl; }); if(R)dps*=1-(R.p.red===undefined?0.75:R.p.red); if(K.some(function(D){ return D.name==='spiritward'; })&&m._m&&m._m.sward>0)return; } if(K.some(function(D){ return D.name==='weak'&&D.p.k==='fire'; }))dps*=2; } m._burnT=Math.max(m._burnT||0,dur); m._burnDps=Math.max(m._burnDps||0,dps); m._burnTick=m._burnTick||0; }
 function _heroStatusTick(scene, dt){
-  var key=scene.sys.settings.key;
+  var key=scene.sys.settings.key, ow=_isOverworld(scene);
+  /* Dec 24 (lag pass): on the overworld ~800 monsters were walked every frame (2 ms) to tick burns and slows almost none of them have, and to
+     store a last position only the sites use — there, only a burning or slowed monster is looked at */
+  if(ow){ var L=_heroCtx(scene).monsters||[]; for(var i=0;i<L.length;i++){ var m0=L[i]; if(!m0||m0.dead||!(m0._burnT>0||m0._slowT>0))continue;
+      if(m0._burnT>0){ m0._burnT-=dt; m0._burnTick+=dt; if(m0._burnTick>=0.5){ m0._burnTick=0; _heroHitMonster(scene,m0,m0._burnDps*0.5,{pure:true,col:'#ff8844',suffix:'🔥'}); } if(m0._burnT<=0)m0._burnDps=0; }
+      if(m0._slowT>0){ m0._slowT-=dt; if(m0._slowT<=0){ m0._slowF=undefined; if(m0.body&&m0.body.setStrokeStyle)m0.body.setStrokeStyle(); } } }
+    return; }
   _heroCtx(scene).monsters.forEach(function(m){
     if(m.dead)return;
     if(m._burnT>0){
