@@ -13,8 +13,6 @@
 
 Severity for findings: **S1** blocks play or loses progress · **S2** wrong behaviour / clearly broken look · **S3** polish · **S4** idea.
 
-> **Dec 24:** the project copy (`claude/148-the-game-bible.md`) is the fuller one — it adds §W (walk through / on top / behind) and the R rows R-77 … R-170. Until this file is synced from it, read both.
-
 ---
 
 ## A — Start, menus, saves
@@ -181,18 +179,149 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | K1 | Music | Per place, ≤ 125 BPM, Nordic folk | [S] tracks per scene | — |
 | K2 | Effects and voices | Two takes per effect; dialogue blips; quiet when away | [S] | — |
 
-## L — Performance and tech
+## L — Latency, loading and lag (critical; Kris, Dec 24: "we are still having issues with lag throughout the game … this also comes up when doing complex battles like boss fights, and matters the most then. Make this a part of the Bible … a critical aspect of the game")
+
+*Lag is judged in three places, because each one shows part of it:*
+- *the **probes** (`tests/probe_walk.py`, `tests/probe_boss.py`, round 72's `probe_*.py`) time the game's own JavaScript per frame with the drawing switched off, and count the calls that stall (style recalcs, texture uploads, GPU read-backs). This is the part that is the same on every machine, scaled by CPU speed; the cloud's CPU is slower than Kris's.*
+- *the **lag pass on Kris's graphics card** (`tests/vis/lag.py`, run by the PC's nightly GPU tour) measures real frames, walking and fighting.*
+- *the in-game **F9 readout** (`?perf=1`, "Copy the last 10 s") on any real device.*
+
+*A frame has 16.7 ms at 60 fps. Every rule below came from a measured cost; every new finding is added as a verse (L-v…), and every fix that holds becomes a rule (L-R…).*
+
+### The budgets (what passes)
+
+| ID | What | Passes when | Test |
+|---|---|---|---|
+| L-B1 | Walking (village and every realm) | On Kris's PC: 95 % of frames ≤ 20 ms, no frame over 50 ms. In the probe: the game's own work ≤ 4 ms a frame at the median, none over 33 ms once the ground is painted | `tests/vis/lag.py walk` on the GPU; `tests/probe_walk.py` |
+| L-B2 | **Boss fights (matter most)** | On Kris's PC: 95 % of frames ≤ 25 ms, the worst ≤ 50 ms, from the first blow to the boss's fall. In the probe: no texture made, no GPU read-back, worst game step ≤ 33 ms | `tests/vis/lag.py boss`; `tests/probe_boss.py` (realm 4's dungeon boss, and one tower boss in rotation) |
+| L-B3 | Arriving (waystone, door, isle) | The screen painted in ≤ 1.5 s on Kris's PC, under the curtain | `lag.py arrive` |
+| L-B4 | Loading | Page to title ≤ 3 s, New Game to standing ≤ 5 s, a site floor ≤ 2 s (Kris's PC) | probe_boot; the daily pass's report |
+| L-B5 | Memory | Graphics memory ≤ 150 MB in the village and ≤ 250 MB on a boss floor (iPhones close tabs above ~300 MB) | the probes' `textureMB` |
+| L-B6 | The baked world is fresh | `world.bin.gz` matches the build (SAME WORLD). A stale bake is **S1** — see L-R3 | the build's warning; `python3 tests/bake_world.py` |
+
+### Elements
 
 | ID | Element | Expect | Test | Past |
 |---|---|---|---|---|
 | L1 | First screen | Ready before you see it (start curtain) | [T] | — |
 | L2 | Floor and island loads | No long black screens; picker answers at once | [T] | R-24, R-40 |
-| L3 | Frame rate | 60 fps on Kris's PC; smooth on a laptop with built-in graphics | Kris's F9 readout | — |
+| L3 | Frame rate | 60 fps on Kris's PC; smooth on a laptop with built-in graphics | [T] the GPU lag pass; Kris's F9 readout | R-201 |
 | L4 | Console | No errors or warnings that repeat | [S] page errors in every run | — |
 | L5 | Size | The Steam download within budget (ledger); no redundant files | [S] `dist/` sizes | — |
 | L6 | Engine | Phaser 4 build plays the same | [F] | — |
 | L7 | Desktop build | Zeldara-desktop builds after each push | [S] Actions run | — |
-| L8 | World bake fresh | `world.bin.gz` matches the code (SAME WORLD) | [S] | — |
+| L8 | World bake fresh | `world.bin.gz` matches the code (SAME WORLD) after every commit | [S] | R-70, R-201 |
+| L9 | Walking lag | L-B1 | [T] | R-201 |
+| L10 | Boss-fight lag | L-B2 | [T] | R-201 |
+| L11 | Arrival | L-B3 | [T] | R-99 |
+| L12 | Graphics memory | L-B5 | [S] | — |
+| L13 | The worker painter | Always on (`ZWP.state` = ready) on every machine that has OffscreenCanvas, stale bake or not; `ZWP.stats.fb` (chunks painted on the main thread) stays 0 | [S] | R-201 |
+
+### The rules (every change to the game keeps these)
+
+- **L-R1 · The ground is painted off the main thread.** Every ground chunk is painted in Web Workers on OffscreenCanvas (`05c2` ZWP, round 72 P1). The main thread only mounts the finished picture.
+- **L-R2 · The workers run even when the bake is stale** (Dec 24, `27zzzzZX`). The world the game generated is encoded once, under the start curtain (≈ 0.25 s), and handed to the workers. Before this, a stale bake switched the workers off without a word.
+- **L-R3 · Re-bake after every change** to `src/js`, the atlas or the scenery index, a painting intake included (`python3 tests/bake_world.py`, then commit `assets/world/world.bin.gz`). The bake's hash covers every game file, so any change makes it stale. A stale bake means a slower New Game (the world generated, ≈ 3.5 s more). The nightly run checks it and re-bakes on its branch.
+- **L-R4 · The first screen is ready before it shows** (the start curtain, `10c3`, round 72). Every chunk on screen and within 360 px is painted and mounted, the painted sheets are in, and the nearby monsters are awake.
+- **L-R5 · Make it before it is needed.** No texture is created, cut from a page or decoded in a frame that matters.
+  - On a last floor, the fx pages are decoded ahead (`img.decode`, off the main thread) and the boss effects (`bfx_*`) are made one a frame while you walk in (Dec 24).
+  - The same goes for critter and water-animation textures (proposal L-P3).
+- **L-R6 · No GPU read-back in play.** No `readPixels` and no `getImageData` on a WebGL canvas: each one waits for the graphics card to finish.
+  - The old behind-things outline did this every frame (round 46, the one-second hitch over gardens).
+  - The lighting's auto-exposure (`27zzy` ZQF157) reads 9 patches every 3 s. It is skipped while a boss is within ~900 px (Dec 24).
+- **L-R7 · Spread the arrivals.**
+  - A chunk's first 40 pictures mount in the frame it arrives, the rest about 3 ms a frame after (round 72 P3).
+  - Monsters wake at most 3 a frame (P5).
+  - The painter's slices stop at the frame's deadline.
+- **L-R8 · Don't draw what can't be seen.**
+  - Off-screen objects are culled (`WR_CULL`, round 45).
+  - Off-screen chunks skip wind and animals (round 44).
+  - All glows sit on one layer so they batch (round 45).
+- **L-R9 · Ask the page once a frame.**
+  - No game code looks up elements or computes styles many times a frame.
+  - "Is any menu open?" (`_openOverlays`) is answered once a frame, from kept element references (Dec 24: 375 → 48 `getElementById` calls a frame).
+  - The HUD writes to the page only when a value changes (proposal L-P5 for `_emitUI`).
+- **L-R10 · Static things are listed once.** Building footprints, walls and collision rectangles are computed once per world (or when it changes), never per call per frame (Dec 24: `ZR166.inBld`, 2 ms a frame → off the list).
+- **L-R11 · Loops touch only what needs it.**
+  - A per-frame loop over all ~800 world monsters, props or tiles is a bug.
+  - Loop over the awake or near ones, or over a list kept up to date (Dec 24: `_heroStatusTick` walks only burning or slowed monsters on the overworld).
+- **L-R12 · Darkness and light maps are small and cheap.**
+  - Site darkness is a quarter-resolution canvas with no render passes (round 49).
+  - Fog is one pixel per tile, redrawn only when you uncover more.
+  - A canvas re-uploaded every frame is a cost to justify (finding L-v7).
+- **L-R13 · Load textures when they are needed, and let them go** (round 72 P4, round 166 memory audit).
+  - Scenery pages go to a worker only when a chunk it paints uses them.
+  - Boss and other-realm monster sheets are not held in the village (finding L-v8).
+- **L-R14 · The world is built once** (round 72 P2). It is shipped as `world.bin.gz` and fetched while the title shows.
+- **L-R15 · Phone mode** (round 72, `10c2`): a softer ground uploaded at half size, one worker, smaller painter slices, 6 chunks parked.
+- **L-R16 · Every new per-frame system states its cost.** Its file header gives its milliseconds a frame in the probe. Anything over 0.5 ms a frame in `probe_walk.py` or `probe_boss.py` needs a reason in the header and a line here.
+
+### How the play-test measures lag (every run)
+
+1. **The probes:** `python3 tests/probe_walk.py` (the village, then two realms just after arriving) and `python3 tests/probe_boss.py` (realm 4's dungeon boss; a tower boss in rotation).
+   - Record the median, 95th percentile and worst step.
+   - Record the top 10 parts and the stalling calls a frame (style recalcs, `getElementById`, texture uploads, read-backs).
+   - Any part that grew by 25 % or more since the last run is a finding.
+2. **The GPU lag pass** on Kris's PC (`tests/vis/lag.py`: walk, boss, arrive), judged against L-B1–L-B3. The cloud run reads its numbers from zeldara-desktop and reports them as "on your GPU".
+3. **The bake and the workers:** SAME WORLD, `ZWP.state` = ready, and `ZWP.stats.fb` = 0 after the walk.
+4. **Report:** the lag table in the Lab's Playtest section, every run, with one new proposal at least (L-P…) or a note why none.
+
+### Findings (verses; newest last)
+
+- **L-v1 (Dec 24) · The stale bake was silently costing the worker painter.**
+  - The bake's hash covers every game file and the painting indexes, so any commit or painting intake without a re-bake made it stale.
+  - With a stale bake, the workers switched off and every ground chunk was painted on the main thread.
+  - Probe, realm 1 just after arriving: game work 24 ms a frame at the median, 74 at the 95th percentile, worst 190.
+  - Main thread after the fix: median 9.4, 95th 27, worst 45. Frames over 33 ms went from 24 to 1.
+  - On main, 44cd61c and 63b7747 shipped stale bakes, and very likely 3c62bb0 too (re-baked from a cloud tree that also held the branch's file).
+  - **Fixed** (L-R2), and L-R3 made a rule.
+- **L-v2 (Dec 24) · About 375 `getElementById` calls a frame.** "Is any menu open?" was asked about 10 times a frame, and checked about 40 overlays each time. **Fixed**: 48 a frame (L-R9).
+- **L-v3 (Dec 24) · `ZR166.inBld`: 2 ms a frame.** It ran about 8 times a frame, testing every world prop with a regular expression. **Fixed** (L-R10).
+- **L-v4 (Dec 24) · `_heroStatusTick`: 2 ms a frame.** It walked all ~800 overworld monsters every frame. **Fixed** for the base loop (L-R11). The wrappers other modules hang on it still cost about 1 ms (L-P6).
+- **L-v5 (Dec 24, boss) · A GPU read-back every 3 s mid-fight.** The lighting's auto-exposure did 9 `readPixels` every 3 s. **Fixed**: none during a boss fight (L-R6).
+- **L-v6 (Dec 24, boss) · The first use of each boss effect cost up to 150 ms mid-fight.**
+  - The effect was cut from an undecoded fx page.
+  - **Fixed** (L-R5).
+  - Surtvald, the Lava Titan (the Molten Isles), probe, game work: worst step 175 → 26 ms, frames over 33 ms 4–7 → 0, median 2.1 → 1.0 ms.
+- **L-v7 (Dec 24, sites) · Two canvases re-uploaded to the graphics card every frame on a lit floor.**
+  - The light map (640 × 360, `27zzw` fx156) and a 499 × 324 one.
+  - About 0.4 Mpx a frame: 12 % of the fight's CPU in the test browser, and a steady upload on Kris's built-in graphics.
+  - **Open:** L-P1.
+- **L-v8 (Dec 24) · Graphics memory: 153 MB in the village, 313 MB on a boss floor.**
+  - Realm 3 and 4 monster sheets and boss sheets (2048 px) are already loaded in the village.
+  - **Open:** L-P2.
+- **L-v9 (Dec 24) · Walking in the village costs about 10 ms a frame of steady game work** (test CPU, ground already painted):
+  - `_movePlayer` 1.6–2.3 ms;
+  - world monsters 1.6–2.1;
+  - `_tickTravel` 1.2–1.4;
+  - the outline 0.75–1.3;
+  - `_emitUI` 0.64 (HUD writes every frame);
+  - `_updateLife` 0.6;
+  - `_runicTick` peaks of 69 ms.
+  - **Open:** L-P4–L-P7.
+- **L-v10 (Dec 24) · First-sight spikes.**
+  - Animated water textures (`ZWE.animTex`): 150–380 ms.
+  - Critter textures (`ZWE.critTex` / `ZScn.texture`): 318 ms.
+  - Mounting a chunk: up to 630 ms when several arrive together.
+  - **Open:** L-P3.
+- **L-v11 (Dec 24, Kris's PC, Intel Iris Xe) · The GPU tour.**
+  - 47–56 fps on the Green, and the night budget passes.
+  - Two places never paint, on the GPU too: bridge_2 and the ground around Rimehall. Not slow painting: a fault (finding F2).
+  - **Open:** L-P8.
+
+### Proposals (biggest first; measured cost → expected effect)
+
+| # | What | Effect | Effort |
+|---|---|---|---|
+| L-P1 | Light map at quarter resolution (it is blurred anyway), redrawn at 30 Hz unless a light moves fast | 4–8× less upload on every lit floor, boss floors included | small |
+| L-P2 | Load monster and boss sheets per realm when you enter it (and on a boss floor), and release the others; a 150 MB cap with least-recently-used release | memory 153 → under 100 MB in the village; fewer stalls on built-in graphics | medium |
+| L-P3 | Pre-warm water and critter textures under the start curtain and the arrival curtain; mount at most one chunk a frame when several are ready | removes the 150–630 ms first-sight spikes while walking | small–medium |
+| L-P4 | `_tickTravel`, `_updateLife`, `_runicTick`: run at 10–20 Hz instead of every frame, or only near their objects | about 2–3 ms a frame back while walking | small |
+| L-P5 | `_emitUI`: write to the HUD only when a value changes (a dirty flag per field) | about 0.6 ms a frame, and fewer style recalcs | small |
+| L-P6 | Fold the wrappers on `_heroStatusTick` (and other per-frame wrappers stacked by later modules) into one registry that skips idle systems | about 1 ms a frame | medium |
+| L-P7 | World monsters: a spatial grid, so collision and wake checks look only at the near cells | about 1–2 ms a frame in busy realms | medium |
+| L-P8 | Find why bridge_2 and Rimehall's ground never paint (a worker error on a kind it lacks? a chunk job that never finishes?) | no blocky ground | small (investigate) |
+| L-P9 | An automatic re-bake on Kris's PC: `paint.ps1` and the daily pass re-bake whenever the build says STALE | L-v1 can't come back | small |
 
 ## M — Art rules (apply to every picture)
 
@@ -214,38 +343,6 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | N2 | The Lab | Every item has a feedback place; the "What still needs you" section is current | [V] |
 
 ---
-
-## P — Lighting (Dec 24)
-
-*Mirror of the project copy (`claude/148-the-game-bible.md`, which is authoritative). The world is drawn, a night veil (a dark render texture, depth 11.2) is laid over it, every light cuts a soft hole in it, and warm glows (ADD) sit above it. The budget keeps the sum of all lights inside a night.*
-
-| ID | Element | Expect | Test | Past |
-|---|---|---|---|---|
-| P1 | The night veil | Village #060a1c at 0.6 × night; after every cut the veil is laid back at **0.28 × night** (27zzzzZP `night1224`) | [V] the village at full night | R-27, R-151 |
-| P2 | Light sources | The hero (r 200), windows and doors (ZQF157), lamps and door lanterns (≥ 5 tiles apart; cut at 70 %), the Green (mask at half, re-cut 0.35), the lighthouse, the watchman, fires, story glows — each with its radius and strength | [S] count and spacing | R-59, R-80, R-144, R-147 |
-| P3 | Night brightness | Guild by the Green, full night, winter, 1280×720: mean **60–115**, < 8 % brighter than 150, p90 ≥ mean + 20 (Dec 24 before: 145) | `tests/test_night_budget.py` | R-72, R-151 |
-| P4 | No washout | No ADD light above the hero; lamp glows at 0.6; no halo whitens the ground | [V] by night | R-1, R-47, R-124 |
-| P5 | Calm light | Lamps breathe ≤ 5 %, the Green over 7 s | [T] | R-57, R-61, R-81 |
-| P6 | Indoors and sites | Sconces ~every 5 tiles; exposure steady as you walk | [V] | R-32, R-51, R-55 |
-| P7 | Dusk and dawn | Smooth; lamps stand by day, light only at night | [V] | R-62 |
-| P8 | Weakest machine | Smooth on a laptop's built-in graphics | [T] Kris's PC | R-27, R-53 |
-
-## S — Saga and lore (Dec 24)
-
-*The Saga & Lore Book (`docs/saga-lore-book.md`) is the one story reference; the `zola-lore-check` skill checks the web, phone and desktop builds against it.*
-
-| ID | Element | Expect | Test |
-|---|---|---|---|
-| S1 | The book is current | Rebuilt after any story change (`python3 tools/lore/build_book.py`) | — |
-| S2 | Names | Runeheim, Mirrowby, the four realms, Zola and Zoldor; nothing removed spoken of | `python3 tools/lore/lorecheck.py` (S1, S2) |
-| S3 | The mystery | Before the feast hall: no god named or titled, no secret; Pip and Wren only after the end | lorecheck S3 |
-| S4 | The timeline | 0 · 3 · 6 · 9 · 12 · 28; ages and deaths agree | lorecheck S4 |
-| S5 | Who is who | Family ties agree; the forty are the forty; one name, one person | lorecheck S5, S6 |
-| S6 | The telling | Captions as in the book's Part 6 | [F] sandbox saga rows |
-| S7 | The way you play | Words for touch, keyboard, controller | `tests/test_lore_runtime.py web phone` |
-| S8 | Every build the same | Web and desktop bundles carry the source's lines; desktop holds the newest web commit | `lorecheck.py --bundle …` |
-| S9 | The road to the Lodestar | Every step reachable and told | [F] |
-| S10 | The art keeps the story | Twins the only children pictured before the end; gods never golden or masked | [A] |
 
 ## R — Kris's play-test notes (every one is a regression check)
 
@@ -330,6 +427,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-71 | (found Dec 22) the Relic Hall's room is bare next to the others | D5 | open — painting suggested | Relic Hall interior |
 | R-72 | (found Dec 22) at night the Green is washed pale green, hardly dark (test browser; to check on Kris's PC) | D17, C11 | open | night on the Green |
 | R-73 | (found Dec 22) foes stand on the fjord's new mountain band | F5 | open | no foe on a cliff tile |
+| R-201 | "we are still having issues with lag throughout the game, with lag happening even just when walking around the map … also comes up when doing complex battles like boss fights, and matters the most then" (Dec 24) | §L | Dec 24, in part (27zzzzZX + 09-hero-core; L-v1–L-v6); open: L-P1–L-P9 | probes and the GPU lag pass every run |
 
 ---
 
@@ -340,3 +438,4 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 3. A run that finds nothing is suspect: it must show the screenshots it judged and why each passed.
 4. Findings go to the Lab's Playtest tab (each with its picture and a feedback box) and, when the fix is clear and safe, are fixed on a branch (PR) the same night.
 5. New elements and new notes from Kris are added here by `zola-game-bible-update`.
+6. **Every run measures lag** (§L): the walking and boss probes, the GPU lag pass, the bake and the workers; each new finding a verse (L-v…), each lasting fix a rule (L-R…).

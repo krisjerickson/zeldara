@@ -39,7 +39,7 @@ with sync_playwright() as p:
         return r.fulfill(body=html, content_type="text/html")
     pg.route("http://zola.test/**", _serve)
     if PHONE: cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
-    pg.goto("http://zola.test/index.html"+(("?quality="+os.environ["QUALITY"]) if os.environ.get("QUALITY") else "")); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=240000)
+    pg.goto(wait_until="domcontentloaded", timeout=180000, url="http://zola.test/index.html"+(("?quality="+os.environ["QUALITY"]) if os.environ.get("QUALITY") else "")); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=240000)
     res = {'mode': 'phone' if PHONE else 'desktop', 'titleMs': round(pg.evaluate("performance.now()")), 'htmlKB': round(len(html) / 1024)}
     pg.evaluate("(()=>{ try{ ZFT.on=false; ZLEAVE.on=false; ZDeath.auto=true; }catch(e){} window.__ng=performance.now(); game.scene.getScene('Title').scene.start('Boot',{newGame:true}); })()")
     pg.wait_for_function("game.scene.isActive('World')&&!!game.scene.getScene('World').player", timeout=300000); res['newGameMs'] = round(pg.evaluate("performance.now()-__ng"))
