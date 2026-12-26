@@ -1,7 +1,7 @@
 {
- "date": "2026-12-22",
- "commit": "62939a8",
- "branch": "playtest/2026-12-22",
+ "date": "2026-12-26",
+ "commit": "2612b2b",
+ "branch": "playtest/2026-12-26",
  "rotation_next": [
   "A1",
   "A3",
@@ -30,6 +30,34 @@
   }
  },
  "backfill_done": [
+  60,
+  61,
+  62,
+  63,
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
   99,
   100,
   101,
@@ -42,67 +70,32 @@
   124
  ],
  "backfill_next": [
-  125,
-  126,
-  127,
-  128,
-  129,
-  130,
-  131,
-  132,
-  133,
-  134
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97
  ],
  "open": [
-  {
-   "id": "R-66",
-   "el": "G12",
-   "sev": "S2",
-   "what": "spells overpowered and homing",
-   "state": "proposal P1-P6 in the Lab, waiting for Kris"
-  },
-  {
-   "id": "R-65",
-   "el": "B5",
-   "sev": "S2",
-   "what": "roll with an arrow held",
-   "state": "not reproduced; safety nets added; re-check with Kris"
-  },
-  {
-   "id": "R-71",
-   "el": "D5",
-   "sev": "S3",
-   "what": "Relic Hall room bare",
-   "state": "suggest a painted room"
-  },
-  {
-   "id": "R-72",
-   "el": "D17",
-   "sev": "S3",
-   "what": "night on the Green washed green",
-   "state": "check on Kris's PC"
-  },
-  {
-   "id": "R-73",
-   "el": "F5",
-   "sev": "S3",
-   "what": "foe on the fjord's cliff band",
-   "state": "next: move spawns off cliff tiles"
-  },
-  {
-   "id": "E3-floor",
-   "el": "E3",
-   "sev": "S3",
-   "what": "clover-grass floors inside towers and the adit",
-   "state": "a look for Kris to decide"
-  },
-  {
-   "id": "media",
-   "el": "I2",
-   "sev": "S4",
-   "what": "made but not in the game: bed clips, wave M, saga clips, title fish, butterfly, Bergmaster panels",
-   "state": "Claude's next work"
-  }
+  "R-111",
+  "R-203",
+  "R-272",
+  "R-273",
+  "R-274",
+  "R-275",
+  "R-276",
+  "R-277",
+  "R-278",
+  "R-279",
+  "R-280",
+  "L-P8",
+  "L-P3 (mount spikes)",
+  "L-P2"
  ],
  "catchup": {
   "when": "2026-12-22 evening",
@@ -117,5 +110,90 @@
    "C8",
    "H11"
   ]
- }
+ },
+ "run": 5,
+ "playthroughs": [
+  {
+   "hero": "Zola",
+   "order": "village, realms 1-2-3-4, fjords G-M-I-A, saga I-IX",
+   "minutes": 56,
+   "reached": "the open sea (end)",
+   "restarts": 8
+  },
+  {
+   "hero": "Zoldor",
+   "order": "village (reverse), realms 3-1-4-2, fjords A-I-G-M, saga X,IV,I,II,III,V-IX",
+   "minutes": 60,
+   "reached": "the open sea (end)",
+   "restarts": 16
+  }
+ ],
+ "lag": {
+  "boss_surtvald_main": [
+   1.4,
+   4.0,
+   17.9,
+   331
+  ],
+  "boss_surtvald_branch": [
+   0.6,
+   3.0,
+   13.9,
+   173
+  ],
+  "tower_malgorath_main": [
+   2.5,
+   6.4,
+   26.0,
+   335
+  ],
+  "tower_malgorath_branch": [
+   0.5,
+   5.1,
+   27.8,
+   184
+  ],
+  "village_walk_main": [
+   3.3,
+   11.9,
+   398.6
+  ],
+  "village_walk_branch": [
+   3.0,
+   13.7,
+   360.0
+  ],
+  "note": "[median, p95, worst ms, texture uploads in the 9 s fight], middle of three runs"
+ },
+ "memory": {
+  "texture_MB_playthrough": [
+   176,
+   322,
+   437,
+   666,
+   810,
+   1012
+  ],
+  "cause": "fx156_faces_N / fx156_map_N never removed (fixed on the branch)"
+ },
+ "visual": {
+  "shots": 305,
+  "no_lines": 557,
+  "s2_confirmed": 247,
+  "downgraded": 31,
+  "cleared": 6
+ },
+ "backfill_done_add": [
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87
+ ],
+ "escape_rate": "2 of 4 notes since run 4"
 }

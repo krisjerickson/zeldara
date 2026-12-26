@@ -21,7 +21,7 @@
 // ║  · Shadows: a light map (half screen size) — dark everywhere, each light cuts its glow through the shape it can actually see, so walls throw
 // ║    shadows that turn as you walk with your light, and a wall's face is lit only by lights in front of it.
 // ═══════════════════════════════════════════════════════════════════════
-var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick:{faces:true, shadows:true, sources:true, sconces:true, heroShadow:true, hero:true},
+var ZFX156={ on:true, LM30:!/[?&]lm30=0/.test((typeof location!=="undefined"&&location.search)||""),      /* Dec 26 (run 5, L-P1): the light map at 30 Hz */      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick:{faces:true, shadows:true, sources:true, sconces:true, heroShadow:true, hero:true},
   AMB:0.6,            // how dark the light map is where no light reaches (0–1)
   FACE:0.55,          // a wall face's height, in tiles
   SCONCE_EVERY:8, SCONCE_MAX:14, WISPS:5,     // a wall torch at most this often along a wall (tiles), and at most this many on a floor; only on walls 3+ tiles long
@@ -79,7 +79,7 @@ var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick
       if(L.glow)L.glow.setAlpha(Math.min(1,0.35+0.5*f)); L.halo.setAlpha(Math.min(0.55,0.16+0.22*f)).setDisplaySize(rr*1.3,rr*0.75);
       L.parts.forEach(function(p){ var q=ZFX156.fbm(t*p.sp+p.ph); p.o.scaleY=p.sy*(0.75+0.45*q); p.o.scaleX=p.sx*(0.9+0.15*ZFX156.n1(t*4+p.ph)); p.o.rotation=0.12*(ZFX156.n1(t*2.2+p.ph)-0.5); p.o.setAlpha(0.6+0.4*q); }); });
     if(S.hero){ S.hero.x=hx; S.hero.y=hy-16; var hf=0.94+0.08*ZFX156.fbm(t*5), near=0; S.L.forEach(function(L){ if(L.kind!=='fire'&&L.kind!=='lava')return; var d=Math.hypot(L.x-hx,L.y-hy); if(d<L.r)near=Math.max(near,1-d/L.r); }); S.hero.intensity=ZFX156.HERO.i*hf*(1-0.55*near);      /* your light gives way beside a fire or lava, so you are not washed white */ S.heroR=ZFX156.HERO.r*(0.97+0.04*hf); }
-    if(S.hs)ZFX156.heroShadow(sc,S); if(S.map){ ZFX156.lightMap(sc,S,t); if(sc._darkRT&&sc._darkRT.visible)sc._darkRT.setVisible(false); } },
+    if(S.hs)ZFX156.heroShadow(sc,S); if(S.map){ /* Dec 26 (run 5, L-P1, L-v17): the light map redrawn and uploaded at most 30 times a second (it is blurred and a quarter size; a light drawn one frame late cannot be seen). ?lm30=0 for every frame */ if(!(ZFX156.LM30&&S._lmT!=null&&t>=S._lmT&&t-S._lmT<0.03)){ ZFX156.lightMap(sc,S,t); S._lmT=t; } if(sc._darkRT&&sc._darkRT.visible)sc._darkRT.setVisible(false); } },
   wake:function(sc,L){ var r=sc.add.image(L.x,L.y+L.h*0.4,'fx156_ring').setBlendMode(Phaser.BlendModes.ADD).setTint(L.col).setDepth(-4.4).setDisplaySize(20,12).setAlpha(0.9);
     sc.tweens.add({targets:r,displayWidth:L.r*2.4,displayHeight:L.r*1.35,alpha:0,duration:1100,ease:'Cubic.out',onComplete:function(){ r.destroy(); }});
     if(L.em)try{ L.em.explode(18); }catch(e){} },
