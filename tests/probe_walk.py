@@ -36,15 +36,21 @@ with harness.game(new=True, painted=True, w=1280, h=720, query=os.environ.get('Q
     def phase(label, keys, setup=None, settle=0, profile=False):
         if setup: g.js(setup)
         if settle: g.wait(settle)
+        # Dec 25 (run 4, L-v16): a realm's first welcome (Runa's "Welcome to Cinderheim!") pauses the World — close it before timing
+        for _ in range(8):
+            if not g.js("(()=>{ try{ return !!(typeof ZDLG!=='undefined'&&ZDLG.open); }catch(e){ return false; } })()"): break
+            pg.keyboard.press('Space'); g.wait(350)
+        g.js("(()=>{ try{ if(game.scene.isPaused('World'))game.scene.resume('World'); }catch(e){} })()")
         if profile: cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 500}); cdp.send("Profiler.start")
         g.js(RESET); walk(keys); r = g.js(REPORT); res[label] = r
+        r['worldRunning'] = g.js("(()=>{ try{ return game.scene.isActive('World')&&!game.scene.isPaused('World'); }catch(e){ return null; } })()")
         if profile:
             prof = cdp.send("Profiler.stop")['profile']; nodes = {n['id']: n for n in prof['nodes']}; cnt = collections.Counter(prof.get('samples', []))
             dt = (prof['endTime'] - prof['startTime']) / 1000 / max(1, len(prof.get('samples', []))); st = collections.Counter()
             for nid, c in cnt.items(): cf = nodes[nid]['callFrame']; st[(cf['functionName'] or '(anon)') + ' :' + str(cf.get('lineNumber', 0) + 1)] += c * dt
             tot = sum(v for k, v in st.items() if not k.startswith('(idle)')) or 1
             r['cpu'] = [[k, round(v), round(100 * v / tot, 1)] for k, v in st.most_common(22) if not k.startswith('(idle)')]
-        print('\n==', label, {k: r[k] for k in ['frames', 'fps', 'stepP50', 'stepP95', 'stepMax', 'over16', 'over33', 'perFrame']}, flush=True)
+        print('\n==', label, {k: r[k] for k in ['frames', 'fps', 'stepP50', 'stepP95', 'stepMax', 'over16', 'over33', 'perFrame', 'worldRunning']}, flush=True)
         for x in r['parts'][:14]: print('    ', x, flush=True)
         for x in r.get('cpu', [])[:14]: print('     cpu', x, flush=True)
     phase('village (walking)', (('ArrowRight', 2500), ('ArrowDown', 2500), ('ArrowLeft', 3000), ('ArrowUp', 3000)), profile=True)

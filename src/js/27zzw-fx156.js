@@ -128,10 +128,11 @@ var ZFX156={ on:true,      /* round 157: Kris ✓ r156-fx_on (all of it) */ pick
       if(best<1e9)pts.push(lx+dx*best,ly+dy*best); });
     return pts; },
   // ── the light map: dark everywhere, each light cutting its glow through what it can see ──
-  mapInit:function(sc,S){ var w=Math.ceil(sc.scale.width/2), h=Math.ceil(sc.scale.height/2), k='fx156_map_'+(++ZFX156._n||(ZFX156._n=1)); S.mapTex=sc.textures.createCanvas(k,w,h); S.mapCtx=S.mapTex.getContext(); S.mapW=w; S.mapH=h;
+  mapInit:function(sc,S){ /* Dec 25 (run 4, L-v13): the light map at a quarter of the screen's width and height, blurred back up (?lmq=2 for the old half size) */
+    var q=+((/[?&]lmq=(\d)/.exec(location.search)||[])[1])||4; S.mapQ=q; var w=Math.ceil(sc.scale.width/q), h=Math.ceil(sc.scale.height/q), k='fx156_map_'+(++ZFX156._n||(ZFX156._n=1)); S.mapTex=sc.textures.createCanvas(k,w,h); S.mapCtx=S.mapTex.getContext(); S.mapW=w; S.mapH=h;
     S.map=sc.add.image(0,0,k).setOrigin(0,0).setScrollFactor(0).setDepth(12.45).setDisplaySize(sc.scale.width,sc.scale.height); S.cache={};
     try{ S.map.enableFilters(); S.map.filters.internal.addBlur(1,2,2,1); }catch(e){} },      /* soft shadow edges */
-  lightMap:function(sc,S,t){ var g=S.mapCtx, cam=sc.cameras.main, V=cam.worldView, k=0.5*cam.zoom, W=S.mapW, H=S.mapH;
+  lightMap:function(sc,S,t){ var g=S.mapCtx, cam=sc.cameras.main, V=cam.worldView, k=cam.zoom/(S.mapQ||2), W=S.mapW, H=S.mapH;
     g.globalCompositeOperation='source-over'; g.clearRect(0,0,W,H); g.fillStyle='rgba(6,8,14,'+(ZFX156.AMB*(S.ambK||1))+')'; g.fillRect(0,0,W,H); g.globalCompositeOperation='destination-out';
     var draw=function(lx,ly,R,inten,key){ if(lx+R<V.x||lx-R>V.right||ly+R<V.y||ly-R>V.bottom)return; var poly=key&&S.cache[key]; if(!poly){ poly=ZFX156.vis(S,lx,ly,R*1.05); if(key)S.cache[key]=poly; }
       g.save(); g.beginPath(); for(var i=0;i<poly.length;i+=2){ var X=(poly[i]-V.x)*k, Y=(poly[i+1]-V.y)*k; if(i)g.lineTo(X,Y); else g.moveTo(X,Y); } g.closePath(); g.clip();

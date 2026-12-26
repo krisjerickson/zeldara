@@ -423,7 +423,10 @@ class DungeonScene extends Phaser.Scene{
       var self2=this, eyes=this._blindEyes, bosses=_bl?this.monsters.filter(function(mo){ return !mo.dead&&mo.isBoss; }):[];
       while(eyes.length<bosses.length*2)eyes.push(this.add.circle(0,0,2.4,0xff60ff,1).setDepth(12.7));
       eyes.forEach(function(e,i){ var b=bosses[i>>1]; if(!b){ e.setVisible(false); return; } e.setVisible(true).setPosition(b.x+((i%2)?5:-5),b.y-(b.def&&b.def.r?b.def.r*1.6:26)).setFillStyle(0xff60ff,0.6+0.4*Math.sin(tt*6+i)); }); }
-    if(this._darkRT&&(_bl||this._labDark>0)){
+    /* Dec 25 (deep play-test run 4, L-v12): while the light map is on it hides this darkness every frame anyway, so it is not drawn or sent
+       to the graphics card at all (?dkskip=0 for the old way) */
+    var _dkSkip=this._fx156&&this._fx156.map&&!/[?&]dkskip=0/.test(location.search); if(_dkSkip&&this._darkRT&&this._darkRT.visible)this._darkRT.setVisible(false);
+    if(this._darkRT&&!_dkSkip&&(_bl||this._labDark>0)){
       var rt=this._darkRT, hole=this._holeImg, v=this.cameras.main.worldView, pad=200;
       var fire=(_heroActiveFamiliars(this.worldScene.playerState).length>0);
       var heroR=m.trialDark!==undefined?(m.heroLight||70)*(fire?1.5:1):Math.max(typeof DNG_HERO_MIN!=='undefined'?DNG_HERO_MIN:230,m.heroLight||0)*(fire?1.3:1);      /* round 157: the least light you carry (ZQF157) */
