@@ -439,3 +439,63 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 4. Findings go to the Lab's Playtest tab (each with its picture and a feedback box) and, when the fix is clear and safe, are fixed on a branch (PR) the same night.
 5. New elements and new notes from Kris are added here by `zola-game-bible-update`.
 6. **Every run measures lag** (§L): the walking and boss probes, the GPU lag pass, the bake and the workers; each new finding a verse (L-v…), each lasting fix a rule (L-R…).
+
+
+## Run 5 additions (Dec 26) — the project copy `claude/148-the-game-bible.md` is the fuller Bible (§L, §M9, §N3, §P, §S, §W and R up to R-280); these are tonight's lines for the repo copy
+
+### §L — new rules, verses and proposals
+- **L-R18 · A texture made for one floor or room goes with it.** Anything a scene makes under a fresh key is removed when the scene shuts down (L-v21).
+- **L-R19 · The light map is redrawn at most 30 times a second** (L-v17).
+- **L-v17 (Dec 26, boss)** the quarter-size light map was still uploaded every frame (320–338 uploads, 18 Mpx, in a 9 s fight). Fixed (`?lm30=0` for the old way): Surtvald 331 → 173 uploads, median 1.4 → 0.6 ms, 95th 4.0 → 3.0 ms; Malgorath 335 → 184, median 2.5 → 0.5 ms.
+- **L-v18 (Dec 26, walking)** village median 2.6–3.6 ms (Dec 25: 9.0–12.9); `ZWE.critTex` first-sight spikes (136–339 ms) fixed — critters made ahead; `World._wrMount` up to 501 ms remains (L-P3).
+- **L-v19 (Dec 26, probe)** the boss probe barely touches the boss (phase 1 only). Proposal L-P12.
+- **L-v20 (Dec 26, probe)** the realm-4 walk timed a paused World in 1 of 3 runs. Proposal L-P13.
+- **L-v21 (Dec 26, memory)** texture memory 176 → 1,012 MB over two realms: each lit floor's `fx156_faces_N` (28 MB) and light map never removed. Fixed (L-R18).
+- **L-P12** the boss probe with a realm-level hero, timed into phase 2 · **L-P13** probe_walk retries the welcome close and drops idle phases · **L-P14** release other realms' monster and boss sheets (~77 MB) and the title canvas in the village.
+
+### §R — new rows
+| # | Kris's note | Element | Fixed in | Check |
+|---|---|---|---|---|
+| R-239 | "his three notes: the newest Ashlands by day, the Mirror Lake village night rewrite, and the new Hearth on its own" (paraphrase) (r78) | K1 | round 123 (doc 78: the 11-14 music intake) | Play the Cinderheim overworld by day, the village at night and the Hearth: each plays its 11-14 file (hash or length against the intake list), and the Hearth plays alone. At least 27 music pieces listed. |
+| R-240 | "All of the pulse, storybook and dream ones are very bad … Keep all of the 'saga' ones" (r79) | I1, I2 | round 124 (doc 79, Lab picks) | Play the five story cut-scenes (first spirit freed, Bram's bridge, Mira's lift, Dunn's bridge, Vela's passes): each in the Saga look (letterbox, teal-and-orange grade). The video list names no Pulse, Storybook or Dream file. |
+| R-241 | "We also need text to come out during each image, which is paced with how you would read it. Some images are also OK not having any text" (r79) | I1, I2, D15 | open (word cues built round 124 for the Lab only) | Play a cut-scene: words build phrase by phrase at about 14 letters a second (never over 17), at least 1.5 s a phrase, fading before each cut; the opening wide shot and the blow shot carry none. |
+| R-242 | "are there visual elements from [the cut-scene images] that we can better incorporate into the overworld" (r79) | M1, C3, C11 | open (round 124: Lab mock-ups only) | 7 summer world shots with the HUD hidden: saturation, vivid color, deep shadow and contrast never below the round-124 baseline (0.36 / 8 % / 3 % / 0.10); lit lanterns and runes visible. |
+| R-243 | "we also need more options for skirmish music, as fighting happens often. Let's create new prompts for 4 new ones" (r79) | K1 | open (round 124: prompts only; mu_fight.b–.e awaited) | The fight cue lists mu_fight and takes .b–.e; five fights in a row rotate the takes, none twice running; a missing take's file is flagged. |
+| R-244 | "right now the game went back to a terrible pixel art version of the game. we need to roll back that change" (r80) | M1, C2, D2 | round 124b (doc 80) | Load painted: the scenery index's pages all exist, no load errors; the village and a site room are painted trees, buildings and ground, no pixel stand-ins. |
+| R-245 | "Find the summons that are still pixel art" (paraphrase) (r82) | E7, E8, M1 | round 127 (doc 82; all already painted) | Trigger each summoned unit (kit summons, phase allies, Muspelheim guards, elites' kin, mirror copies, Asgard risers, forge foes, the volcano swarm): 16 frames after it appears, each a painted sheet. |
+| R-246 | "Give the five seasons their own looks" (paraphrase) (r82) | C9, D13 | round 127 (doc 82; 10zs) | Set progress in turn: new game thaw; Fernheim open summer; Cragland open harvest; Cinderheim open Yule; all spirits home Freya's spring with the Blossom Feast. A village shot in each with the season id. |
+| R-247 | "Rework every boss fight, with area attacks kept inside the arena" (paraphrase) (r82) | E8, G4 | round 127 (doc 82; 09bd) | A site's last-floor boss and a phase-arena boss: every telegraph, beam, ring, burning patch, lava wave and blink spot lies on the arena floor; nothing drawn over walls or outside the room. |
+| R-248 | "realm color grade on natural ground only; sprites, buildings and painted pieces keep their own color" (paraphrase of the r127 answer to Kris's note) (r82) | M1, C2 | open (round 127: Lab only) | With a realm grade on: the hero, villagers, buildings and laid stone keep hue and saturation within ±5 % of an ungraded frame; only natural ground shifts. |
+| R-249 | "no added shadow where the painting already has one" (paraphrase of the r127 answer) (r82) | M1 | open (rounds 127–128: Lab only) | Trees, bushes and characters each have exactly one shadow, from where they touch the ground; flat things (puddles, rugs, stepping stones) cast none. |
+| R-250 | "air calm most of the time; a quarter as much in a fight, never over a boss's telegraphs" (paraphrase of the r127 answer) (r82) | C9, E8 | open (round 127: Lab only) | 120 s outdoors: drifting pieces calm, a gust every 25–40 s; in a fight at most 25 % of calm and none over a boss telegraph. |
+| R-251 | "Dropped as Kris said: cloud shadows, painterly depth" (paraphrase) (r82) | M1 | round 127 (doc 82; never to be built) | World shots: no moving cloud-shadow layer and no painterly depth blur. |
+| R-252 | "i think i need to change the female hero name … (too close to Zelda)" (r84) | A1, B1, J2 | renamed Nov 23 to Zola and Zoldor | Every on-screen line, the title, captions and dialogue: no "Zeld" (internal keys may keep it); the title reads "The Quests of Zola and Zoldor". |
+| R-253 | "especially considering how much AI we've used and any labels we will need to have on the game" (r84) | A1, H8 | open (round 128: proposal only) | The About screen and the credits carry the AI-disclosure sentence; no text claims a person painted the art. |
+| R-254 | "look into all the places we are still using emojis or icons, and make proposals of how to replace these with painted images" (r85) | A6, B11, G9 | partly round 128 (items, trophies, saddles); open (menu, season and shop icons) | Every pause tab, a shop and the journal open: count the distinct emoji on screen (32 in round 128) — 32 or fewer and falling; items, Alpha trophies and saddles 0 emoji. |
+| R-255 | "Increased health, ward and resistances should be part of it" (paraphrase) (r85) | E8, G4, G1 | round 129 (doc 86) | Every boss phase at every difficulty: health multiplier above 1, element resist active; ward, guard and plate bars where kept. |
+| R-256 | "Check every element fits the game: ceiling climbing, walls falling in" (paraphrase) (r85) | E8 | round 129 (doc 86) | Every phase of every boss: no wall or ceiling climbing, no ropes, chandeliers, portcullises or falling bridges; every set piece on the arena floor. |
+| R-257 | "Rank-ordered by difficulty … Each phase selectable on its own" (paraphrase) (r85) | E8, G2 | round 129 (doc 86) | Log each difficulty's patterns: Hearthside's are a subset of Wayfarer's, of Shieldbearer's, of Ragnarök's. |
+| R-258 | "i don't see any proposals for new art or images" (the five seasons) (r85) | C9, D1, D13 | partly round 128 (thaw and Freya's-spring repaints); open (harvest, Yule, thaw set pieces) | In the thaw the _th repaints show, not summer art; in Freya's spring the village repaints show; list missing harvest and Yule set pieces. |
+| R-259 | "there's quite a few picks in there that i don't think i ever picked, and they sound really bad … cross-check this with what is in the game" (r85) | K2 | round 128 (doc 85) | For every sound effect the take played matches Kris's own ★ in the Lab pick data, never an unchosen "Today" take. |
+| R-260 | "all the picks for boss fights are in … let's get it into the game" (r86) | E8, G4 | round 129 (doc 86) | Bosses at each difficulty draw their patterns from 09bx-0-boss-plan2-data.js (97 phases); the attacks he left out never fire. |
+| R-261 | "a share of the list" (his chosen difficulty scheme) (r86) | G2, E8 | round 129 (doc 86) | Per phase: Hearthside uses the top 50 % of each list, Wayfarer 70 %, Shieldbearer 85 %, Ragnarök 100 %, never fewer than 2. |
+| R-262 | "only bosses with magic keep the blink" (paraphrase) (r86) | E8 | round 129 (doc 86) | Only magic users teleport, each with its tell; the Bone King, trolls, dragons, knights and machines leap, charge, dash, dive or burrow instead. |
+| R-263 | "loads of sound effects have a star that i never approved, and old ones i did approve are lost" (r87) | K2 | round 129 (doc 87) | The 12 effects re-picked on Nov 22 play his earlier picks; no Lab preview's end time runs past its file's length. |
+| R-264 | "we thinned out the wrong ones … the default should be tall street lanterns" (Dec 25, Lab) | D14, P2 | open | most lamps the tall metal or wooden street lanterns |
+| R-265 | "we need to do the painted in lanterns for all buildings" (Dec 25, Lab) | D14, D2 | open | every building's painting with its own lantern |
+| R-266 | "take B is best, but i don't think the notch is correct yet" (Dec 25, Lab, harbor take 2) | D10, W3 | open | take B; the notch fitted to the dock |
+| R-267 | "see my notes on the flue imagery and the river passing through the water wheel" (Dec 25, Lab) | D8, W5 | open | the stream through the wheel by the painted flume |
+| R-268 | (run 5) texture memory climbs with every lit site floor (1,012 MB after realm 2) | §L L12 | Dec 26 patch (27zzzzZZ) | `tests/test_pt1226.py` |
+| R-269 | (run 5) the light map uploaded every frame | §L L10 | Dec 26 patch (27zzw, 30 Hz) | `tests/probe_boss.py` |
+| R-270 | (run 5) the first critter on screen cost up to 339 ms | §L L9 | Dec 26 patch | `tests/probe_walk.py` |
+| R-271 | (run 5) the boss card read "PHASE 1 OF 11"; its line under the hotbar | J2, E8 | Dec 26 patch (numbers); the overlap open | `tests/test_pt1226.py` |
+| R-272 | (run 5) the Relic Hall's roof over the home's doorstep | D5, D4, W6 | open (Town tab) | the hero visible at the home's door |
+| R-273 | (run 5) the masters' name labels run together on the Green | J2 | open | label sweep on the Green |
+| R-274 | (run 5) Corsair Isle's landing hides the hero behind the lighthouse | W4, F3 | open | each isle's landing |
+| R-275 | (run 5) boss phase arenas: arrival inside the up-stairs arch | E4 | open | arrival below the stairs |
+| R-276 | (run 5) the hero walks into a boss's body | W6, E8 | open | stopped at the boss's edge |
+| R-277 | (run 5) bosses at 4 % not finished by the sword in 9 s | E8 | open | to check by hand |
+| R-278 | (run 5) boss name plate over "Sealed Exit" | J2 | open | no overlaps on boss floors |
+| R-279 | (run 5) the Hall of Deeds draws the hero 1.90× | M9 | open | the M9 sweep in every room |
+| R-280 | (run 5) Mira's workshop shows "(shut)" while open | D2, J2 | open | the workshop's label |
+| R-208 | (update) Kris said yes to 0.34 | P3, D17 | Dec 26 patch (27zzzzZZ) | `tests/test_pt1226.py` |
