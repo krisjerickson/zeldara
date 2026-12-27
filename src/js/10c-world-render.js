@@ -94,7 +94,7 @@ Object.assign(WorldScene.prototype,{
   _wrMount(o){
     var self=this, tag=o._tag||(this._wrTag||'wc')+(this._wr.seq++), objs=[], keys=[], react=[], x0=o.cx*WCH*LT, y0=o.cy*WCH*LT, tall=[], pend=null;      /* tall: an array from the start, so pictures made later still join it */
     var addTex=function(k,cv){ if(!(o._up&&o._up[k]))gpuTex(self,k,cv); keys.push(k); return k; };      /* L-R23: on the graphics chip already (_wrStage) */
-    var gs=o._up?o._gs:typeof ZQUAL!=='undefined'?ZQUAL.small(o.canvas):null;      /* round 72 (phones): the ground uploaded at half size, shown at full — a quarter of the upload and of the graphics memory */
+    var gs=o._up?o._gs:typeof ZQUAL!=='undefined'&&!o.raw?ZQUAL.small(o.canvas):null;      /* round 72 (phones): the ground uploaded at half size, shown at full — a quarter of the upload and of the graphics memory */
     objs.push(this.add.image(x0,y0,addTex(tag,gs?gs.cv:o.canvas)).setOrigin(0,0).setDepth(-10).setScale(gs?gs.k:1));
     if(o.lavaMask){ var mk=addTex(tag+'_m',o.lavaMask);
       // both flowing layers share ONE bitmap mask (each mask costs extra full-screen passes)
@@ -173,7 +173,7 @@ Object.assign(WorldScene.prototype,{
   _wrStages(o){ var t=performance.now(), any=false; while(this._wrStage(o)){ any=true; if(performance.now()-t>8)break; } return any; },
   // one of a finished chunk's pictures to the graphics chip; false when all are there (then _wrMount uses them)
   _wrStage(o){
-    if(!o._up){ o._up={}; o._tag=(this._wrTag||'wc')+(this._wr.seq++); o._gs=typeof ZQUAL!=='undefined'?ZQUAL.small(o.canvas):null;
+    if(!o._up){ o._up={}; o._tag=(this._wrTag||'wc')+(this._wr.seq++); o._gs=typeof ZQUAL!=='undefined'&&!o.raw?ZQUAL.small(o.canvas):null;
       o._list=[['',o._gs?o._gs.cv:o.canvas],['_a',o.atlas]].concat((o.atlasB||[]).map(function(c,i){ return ['_a'+(i+1),c]; }),[['_fl',o.flip&&o.flip.canvas],['_m',o.lavaMask],['_ck',o.cracks]]).filter(function(q){ return !!q[1]; }); }
     var q=o._list.shift(); if(!q)return false; var k=o._tag+q[0]; if(!q[1]._zkeep){ q[1]._zkeep=true; (o._held||(o._held=[])).push(q[1]); } gpuTex(this,k,q[1]); o._up[k]=1; return true; },      /* the canvases are emptied only after the mount: the guild's glow and the hero's outline cut their shapes from them then */
   _wrLetGo(o){ var self=this; (o._held||[]).forEach(function(c){ delete c._zkeep; if(typeof ZENG!=='undefined'&&ZENG.v4)gpuShrink(self,c); else { c.width=1; c.height=1; } }); o._held=null; },
