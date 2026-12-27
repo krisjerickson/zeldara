@@ -19,10 +19,10 @@
 var ZMG1224 = { on: !/[?&]mg1224=0/.test((typeof location !== 'undefined' && location.search) || ''),
   P: function (id) { try { return typeof ZHUD !== 'undefined' && ZHUD.pic ? ZHUD.pic(id) : null; } catch (e) { return null; } },
   bg: function (el, id, size) { var u = ZMG1224.P(id); if (!el || !u) return false; el.style.backgroundImage = 'url("' + u + '")'; el.style.backgroundSize = size || '100% 100%'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundColor = 'transparent'; el.style.border = 'none'; return true; },
-  img: function (parent, id, cls, css) { var u = ZMG1224.P(id); if (!parent || !u) return null; var im = parent.querySelector('img.' + cls); if (!im) { im = document.createElement('img'); im.className = cls; im.alt = ''; im.style.cssText = css || ''; parent.insertBefore(im, parent.firstChild ? parent.firstChild.nextSibling : null);      /* Dec 27 (R-316): an empty scene has no first child — this threw, and the rock was never drawn */ } if (im.getAttribute('src') !== u) im.src = u; return im; },
+  img: function (parent, id, cls, css) { var u = ZMG1224.P(id); if (!parent || !u) return null; var im = parent.querySelector('img.' + cls); if (!im) { im = document.createElement('img'); im.className = cls; im.alt = ''; im.style.cssText = css || ''; parent.insertBefore(im, parent.firstChild ? parent.firstChild.nextSibling : null);      /* Dec 27 (R-432): an empty scene has no first child — this threw, and the rock was never drawn */ } if (im.getAttribute('src') !== u) im.src = u; return im; },
   /* the shared kit on any game window */
   kit: function (root, panelSel, trackSel, bandSel, markSel, btnSel) { var p = root.querySelector(panelSel);
-    /* Dec 27 (R-314): the panel stretched as one picture, so its frame grew with the window and the words sat on the iron and the gold. In nine
+    /* Dec 27 (R-430): the panel stretched as one picture, so its frame grew with the window and the words sat on the iron and the gold. In nine
        pieces the corners keep their size, the sides and the wood stretch, and the words keep to the wood. */
     var pu = p && ZMG1224.P('mg_panel'); if (pu) { p.style.boxSizing = 'border-box'; p.style.width = 'min(620px,96vw)'; p.style.maxHeight = '96vh'; p.style.background = 'none'; p.style.borderRadius = '0'; p.style.boxShadow = 'none'; p.style.border = '50px solid transparent';
       p.style.borderImage = 'url("' + pu + '") 35% 23% 35% 23% fill / 78px / 0 stretch'; p.style.padding = '8px 26px 10px'; }
@@ -34,7 +34,7 @@ var ZMG1224 = { on: !/[?&]mg1224=0/.test((typeof location !== 'undefined' && loc
   press: function (root) { root.querySelectorAll('button').forEach(function (b) { if (b._mgDn) b._mgDn(); }); },
   /* the mine's games (ZMINE.box makes #zmine) */
   mine: function () { var o = document.getElementById('zmine'); if (!o || o._mg) return; o._mg = 1;
-    ZMG1224.kit(o, '.zm-p', '.zm-bar, .zm-heat', '.zm-bar b, .zm-heat b', '.zm-bar i', 'button:not(.zf-k):not(.zf-b)');      /* Dec 27 (R-315): not the vein stones or the roof beams — as 170 px rune-stone buttons they ran off the window */
+    ZMG1224.kit(o, '.zm-p', '.zm-bar, .zm-heat', '.zm-bar b, .zm-heat b', '.zm-bar i', 'button:not(.zf-k):not(.zf-b)');      /* Dec 27 (R-431): not the vein stones or the roof beams — as 170 px rune-stone buttons they ran off the window */
     var t = (o.querySelector('.zm-t') || {}).textContent || '', p = o.querySelector('.zm-p');
     if (/Fire and strike/.test(t)) { var wrap = document.createElement('div'); wrap.className = 'mg-scene'; wrap.style.cssText = 'position:relative;height:150px;margin:4px 0 2px;display:flex;justify-content:center;align-items:flex-end'; var x = o.querySelector('.zm-x'); x.parentNode.insertBefore(wrap, x.nextSibling);
       o._mgRock = wrap; ZMG1224.rockDraw(o, 0); }

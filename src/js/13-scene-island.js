@@ -104,7 +104,7 @@ function _buildIslandWorld(key,castle){
   var D=_islAt(ISL_ANCH.dock);
   var wd={tiles:tiles,kind:kind,zone:zone,region:region,cls:cls,buildings:[],lines:new Float32Array(0),sites:[site],gates:[],waystones:waystones,caches:[],volcanoAnchors:{},
     props:props,propsByChunk:byChunk,landmarks:landmarks,runeSpots:[{x:ISL_OX+c.sp.x,y:ISL_OY+c.sp.y,zi:255,zone:Z.id}],ley:ley,shafts:shafts,stampParts:stampParts,baseVer:0,
-    spawnX:D.x*TILE+TILE/2,spawnY:(D.y-3)*TILE+TILE/2,islKey:key,pick:pick,design:Z,
+    spawnX:D.x*TILE+TILE/2,spawnY:(D.y-2)*TILE+TILE/2,islKey:key,pick:pick,design:Z,
     box:{x0:ISL_OX,y0:ISL_OY,x1:ISL_OX+ISL_N,y1:ISL_OY+ISL_N}};
   _ISL_WD=wd; return wd;
 }

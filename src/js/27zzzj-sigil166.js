@@ -80,7 +80,7 @@ var ZSIG={ on:true, Q:['the boss dungeon','a mage tower','a side site','the fami
   door:function(r,go){ var d=document.createElement('div'); d.id='zsigdoor'; d.innerHTML='<canvas width="640" height="640"></canvas><p>The four quarters turn in the door…</p>'; (document.getElementById('app')||document.body).appendChild(d); ZSIG.css();
     var cv=d.querySelector('canvas'), g=cv.getContext('2d'), Z=typeof ZScn!=='undefined'?ZScn:null, t0=performance.now(), went=false;
     var fin=function(){ if(went)return; went=true; d.classList.add('out'); setTimeout(function(){ d.remove();
-      /* Dec 27 (R-295): while this scene showed, the World was paused; going in at once put it to sleep and, a step later, the pause's own end woke it
+      /* Dec 27 (R-411): while this scene showed, the World was paused; going in at once put it to sleep and, a step later, the pause's own end woke it
          again — the tower's floor started, was shut down behind it, and you stood outside the open door. The World runs again first, then you go in. */
       try{ _pauseSync(); }catch(e){} var n=0, w=function(){ var ws=ZSIG.ws(); if(ws&&ws.sys&&!ws.sys.isActive()&&++n<60){ setTimeout(w,25); return; } go(); }; w(); },400); };
     var draw=function(now){ if(!d.parentNode)return; var t=(now-t0)/1000, W=640; g.clearRect(0,0,W,W); var open=t>2.2, id=open?'sg_door_open':'sg_door';
