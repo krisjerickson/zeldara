@@ -1,0 +1,22 @@
+{
+ "note": "Play-path coverage (zola-deep-playtest skill): each axis value and the date it was last played. Run 4 (Dec 25) values carried from its report; run 5 (Dec 26) added.",
+ "axes": {
+  "hero": {"Zola": "2026-12-26", "Zoldor": "2026-12-26"},
+  "first realm": {"Gildenmark": "2026-12-26", "Cragland": "2026-12-26", "Fernheim": "2026-12-25", "Cinderheim": "2026-12-25"},
+  "realm order": {"1-2-3-4": "2026-12-26", "3-1-4-2": "2026-12-26"},
+  "first fjord": {"Greyhollow": "2026-12-26", "Ashmouth": "2026-12-26", "Mistfall": "2026-12-25", "Ironwall": null},
+  "difficulty": {"Hearthside": "2026-12-25", "Wayfarer": "2026-12-26", "Shieldbearer": "2026-12-26", "Ragnarök at the doors": "2026-12-25"},
+  "input": {"keyboard": "2026-12-26", "touch (844x390, lean)": "2026-12-25", "controller words": "2026-12-26"},
+  "season at start": {"thaw": "2026-12-26", "winter": "2026-12-26", "autumn": "2026-12-25", "Freya's spring": "2026-12-25", "summer": "2026-12-26"},
+  "time": {"day": "2026-12-26", "night": "2026-12-26", "dusk": null},
+  "weapon lane": {"starting sword": "2026-12-26", "bow": null, "crossbow": null, "axe": null, "staff and spells only": null, "two-element": null},
+  "spells": {"none (bosses by sword)": "2026-12-26", "all": "2026-12-26"},
+  "familiars": {"none": "2026-12-26", "all four": "2026-12-26"},
+  "mounts": {"on foot": "2026-12-26", "alligator": "2026-12-26", "each mount": "2026-12-26"},
+  "saves": {"new game": "2026-12-26", "exported and imported mid-game": "2026-12-26", "older round's save": null},
+  "where": {"web build (cloud)": "2026-12-26", "phone build": "2026-12-25", "desktop bundle": null},
+  "village stage": {"1": "2026-12-26", "2": "2026-12-26", "5 (after the end)": "2026-12-26", "3": null, "4": null}
+ },
+ "walker": {"seed": 1225, "date": "2026-12-25"},
+ "go_first_next": ["Ironwall first", "a bow or crossbow lane", "staff and spells only", "dusk", "an older round's save", "the desktop bundle", "village stages 3 and 4", "the touch phone playthrough"]
+}

@@ -142,7 +142,7 @@ var BossMoments={
     var d=Math.hypot(b.x-S.px,b.y-S.py); if(d<(S._bossPhase>1?9999:400))BossMoments.intro(S,b); },
   intro:function(S,b){ S._bmIntro=true; var key=S._bossKey||'', ph=S._bossPhase||1, n=(typeof BossPhases!=='undefined'&&BossPhases.count(key))||1, D=b.body&&b.body._rig&&b.body._rig.D;
     var nm=(b.def.name||'').replace(/ \(Rematch\)$/,''), i=nm.indexOf(', '), main=i>0?nm.slice(0,i):nm, sub=i>0?nm.slice(i+2):'';
-    var kind=String(key).indexOf('elite_')===0?'Vault guardian':String(key).indexOf('mg_')===0?'Mage-tower master':String(key).indexOf('cw_')===0?'Castle warden':S._isIsland?'Island guardian':(n>1?'Phase '+BossMoments.ROMAN[ph]+' of '+BossMoments.ROMAN[n]:'Guardian');
+    var kind=String(key).indexOf('elite_')===0?'Vault guardian':String(key).indexOf('mg_')===0?'Mage-tower master':String(key).indexOf('cw_')===0?'Castle warden':S._isIsland?'Island guardian':(n>1?'Phase '+ph+' of '+n:'Guardian');      /* Dec 26 (run 5, R-271): plain numbers, as on the boss bar — "Phase I of II" read "PHASE 1 OF 11" in the title face */
     BossMoments.card(main,sub,kind,D&&D.lore||'',D?D.pal.g:'#ffb060');
     S._introT=ph>1?1.2:1.7; ZSFX.play('card'); S.time.delayedCall(ph>1?150:500,function(){ ZSFX.play('roar',{big:D?D.h/150:1}); });
     var cam=S.cameras&&S.cameras.main; if(cam){ var z0=cam.zoom; cam.zoomTo(z0*1.18,500,'Sine.easeInOut'); S.time.delayedCall(1300,function(){ if(cam.zoomTo)cam.zoomTo(z0,600,'Sine.easeInOut'); }); cam.shake(400,0.004); }

@@ -108,7 +108,7 @@ class BuildingScene extends Phaser.Scene{
   _checkBuildingInteraction(){
     var nearNPC=Math.hypot(this.bx-this.npcX,this.by-this.npcY)<TILE*2.4;
     if(nearNPC){
-      var acts={tavern:'[Tab] Rest — 10g',shop:'[Tab] Shop',house:'[Tab] Rest (free)',forge:'[Tab] Forge',guild:'[Tab] Quests',quest_board:'[Tab] Quests',stables:'[Tab] Mounts',armory:'[Tab] Armory',clothing:'[Tab] Clothing',jeweler:'[Tab] Jeweler',apothecary:'[Tab] Apothecary',merchant:'[Tab] Merchant'};
+      var acts={tavern:'[Tab] Rest — 10g',shop:'[Tab] Shop',house:'[Tab] Rest (free)',forge:'[Tab] Forge',guild:'[Tab] Quests',quest_board:'[Tab] Quests',stables:'[Tab] Mounts',armory:'[Tab] Armory',clothing:'[Tab] Clothing',jeweler:'[Tab] Jeweler',apothecary:'[Tab] Apothecary',merchant:'[Tab] Bakery'};
       this.interactPrompt.setText(acts[this.building.type]||'[Tab] Talk').setVisible(true).setPosition(this.bx,this.by-34);
       if(Phaser.Input.Keyboard.JustDown(this.keys.TAB))this._npcInteract();
     } else {

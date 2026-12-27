@@ -415,7 +415,7 @@ function sbAllFood(){
   var ws=_sbWs();if(!ws)return;
   var ps=ws.playerState;
   if(!ps.inventory)ps.inventory=[];
-  var foods=['bread','fish','meat','feast'];
+  var foods=['bread','grilled_fish','roast_meat','feast_platter']; /* Dec 26: the real item ids (fish, meat and feast didn't exist) */
   foods.forEach(function(f){ps.inventory.push(f);ps.inventory.push(f);});
   updateInventoryModal(ps);ws._emitUI();
   showNotif('All food added!','#44ffaa');
@@ -511,7 +511,7 @@ var BUILDING_TITLES={
   clothing:'🧥 Clothing \u2014 Apparel & Footwear',
   jeweler:'💍 Jeweler \u2014 Amulets, Rings & Gems',
   apothecary:'🔮 Sorcerer\u2019s Apothecary \u2014 Spells & Potions',
-  merchant:'🍞 Merchant \u2014 Food & Supplies',
+  merchant:'🍞 Bakery \u2014 Food',
 };
 // Track merchant shop mode globally
 var _merchantShopMode='buy'; // 'buy' or 'sell'
