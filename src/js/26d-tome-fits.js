@@ -122,7 +122,7 @@
 
   // ── 5. journey ─────────────────────────────────────────────────────
   function milestones(q){ var P=ps(), cq=P.completedQuests||[], out=[], C=CRAFTSMEN[q];
-    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens the '+QN[q+1]:', wakes the forges'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
+    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens '+QN[q+1]:', wakes the forges'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
     var rw=null; try{ rw=BOSS_REWARDS['s'+q+'_dungeon']; }catch(e){}
     out.push({ic:'⚔️',zi:'mk_dungeon',n:'★ Dungeon',g:rw&&MOUNTS[rw.mount]?'wins the '+MOUNTS[rw.mount].n:'a mount',won:cq.indexOf('s'+q+'_dungeon')>=0,found:has('place','site_s'+q+'_dungeon')});
     var fe=REL[q]; out.push({ic:'⚓',zi:'mk_harbor',n:'Familiar island',g:'the '+E[fe].n.toLowerCase()+' familiar',won:(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0,found:cq.indexOf('s'+q+'_harbor')>=0||(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0});
@@ -196,7 +196,7 @@
     return '<div class="tome-bigic">'+Tome.pic(cat,id,e,1.5)+'</div><h3>'+e.name+'</h3><div class="tome-sub">'+(e.sub||'')+'</div><dl>'+(e.lines||[]).map(function(l){ return '<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>'; }).join('')+'</dl>'; }
   function detail(){ var pg=PAGES.find(function(p){ return p[0]===F.pg; }), intro='<p class="tome-hint">'+pg[3]+'</p>';
     if(F.sel){ var k=F.sel.split(':');
-      if(F.pg==='stars'){ var S=findStar(F.sel); if(S){ var it=S.it; if(!it.found)return intro+'<h3>?</h3><p class="tome-hint">A '+S.line.toLowerCase()+' star of the '+QN[S.q]+' — still to find.</p>'; return intro+(it.sub?'<div class="tome-sub">'+S.line+' · '+it.sub+' — '+esc(it.name)+'</div>':'')+entryDetail(k[0],k[1]); } }
+      if(F.pg==='stars'){ var S=findStar(F.sel); if(S){ var it=S.it; if(!it.found)return intro+'<h3>?</h3><p class="tome-hint">A '+S.line.toLowerCase()+' star of '+QN[S.q]+' — still to find.</p>'; return intro+(it.sub?'<div class="tome-sub">'+S.line+' · '+it.sub+' — '+esc(it.name)+'</div>':'')+entryDetail(k[0],k[1]); } }
       return intro+entryDetail(k[0],k[1]); }
     if(F.pg==='compass')return intro+detailCompass(F.el); if(F.pg==='grid')return intro+detailGrid(F.el); if(F.pg==='web')return intro+detailWeb(F.el);
     return intro; }

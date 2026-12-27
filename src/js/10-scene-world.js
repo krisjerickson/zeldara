@@ -2769,7 +2769,7 @@ class WorldScene extends Phaser.Scene{
     var hb=document.getElementById('home-btn');if(hb)hb.style.display='none';
     var gate=_bossSiteGate(ps,site,this.wd.sites);
     if(gate&&!gate.open){
-      this._showNotif('🔒 '+site.name+' is sealed — clear the other towers & dungeons of the '+(SECTION_NAMES[site.section]||'region')+' first ('+gate.done+'/'+gate.need+'): '+gate.left.map(function(s){return s.name;}).join(', '),'#ffb080');
+      this._showNotif('🔒 '+site.name+' is sealed — clear the other towers & dungeons of '+(SECTION_NAMES[site.section]||'the region')+' first ('+gate.done+'/'+gate.need+'): '+gate.left.map(function(s){return s.name;}).join(', '),'#ffb080');
       if(hb)hb.style.display=''; return;
     }
     if(site.type==='dungeon'||site.type==='tower'){

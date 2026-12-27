@@ -44,7 +44,7 @@ setTimeout(function(){ if(typeof ZSPIRIT==='undefined')return;
   // Sólveig: the shards of each realm as tiles (six needed), the lattice they make
   ZSPIRIT.solveig=function(ws){ var ps=ws.playerState, btns=[], rows=[];
     for(var q=1;q<=4;q++){ var sh=ZSPIRIT.items(ps,'soulglass_'+q), latK='soulglass_lattice_'+q, lat=ZSPIRIT.items(ps,latK)||((ps.inventory||[]).indexOf('heartglass_'+q)>=0), fr=ZSPIRIT.count(ps,q);
-      rows.push({title:['','🌿','💧','⛰','🔥'][q]+' '+ZSPIRIT.REALM[q]+' <span style="font-weight:400;color:#9aa0b4">· spirits freed '+fr+' / 10</span>',done:lat?'lattice made ✓':'',items:[{k:'soulglass_'+q,have:sh>=ZSPIRIT.NEED,n:sh,need:ZSPIRIT.NEED,where:'free the '+ZSPIRIT.REALM[q]+'\'s bound spirits'}],out:latK});
+      rows.push({title:['','🌿','💧','⛰','🔥'][q]+' '+ZSPIRIT.REALM[q]+' <span style="font-weight:400;color:#9aa0b4">· spirits freed '+fr+' / 10</span>',done:lat?'lattice made ✓':'',items:[{k:'soulglass_'+q,have:sh>=ZSPIRIT.NEED,n:sh,need:ZSPIRIT.NEED,where:'free '+ZSPIRIT.REALM[q]+'\'s bound spirits'}],out:latK});
       if(sh>=ZSPIRIT.NEED&&!lat)(function(q){ btns.push({t:'Fuse the '+ZSPIRIT.REALM[q]+' lattice',f:function(){ ZSPIRIT.fuse(ws,q); }}); })(q); }
     btns.push({t:'Farewell'});
     ZSPIRIT.talk('Sólveig the Glasswright','#9fe8ff','Welcome to the Glimmerhall, '+heroName(ps)+'. Every spirit you free leaves a shard of <b>soulglass</b> — the light the Binders chained. Bring me <b>six shards of one realm</b> and I will fuse them into that realm\'s <b>Soulglass lattice</b>. Its true form can only be made in the heart of a forge.'+ZTALK.grid(rows),btns,ZSPIRIT._drawSolveig()); };
@@ -54,7 +54,7 @@ setTimeout(function(){ if(typeof ZMIRA==='undefined')return;
   var d0=ZMIRA._draw; ZMIRA._draw=function(){ return ZTALK.ch('crafts_2',d0.apply(ZMIRA,arguments)); };
   ZMIRA.talk=function(ws){ var ps=ws.playerState, btns=[], rows=[], c=function(id){ return ZMIRA.has(ps,id); };
     for(var q=1;q<=4;q++){ var m=ZMIRA.METAL[q], g=ZMIRA.GEM[q], tr=ZMIRA.TRAY(q), done=c(tr)||((ps.traysMade||{})[q]), open=(ps.unlockedSections||[1]).indexOf(q)>=0;
-      rows.push({title:['','🌿','💧','⛰','🔥'][q]+' '+ITEMS[tr].name+(open?'':' <span style="font-weight:400;color:#9aa0b4">· the '+ZMIRA.REALM[q]+' is not open yet</span>'),done:done?'made ✓':'',
+      rows.push({title:['','🌿','💧','⛰','🔥'][q]+' '+ITEMS[tr].name+(open?'':' <span style="font-weight:400;color:#9aa0b4">· '+ZMIRA.REALM[q]+' is not open yet</span>'),done:done?'made ✓':'',
         items:[{k:m,have:done||c(m),where:'the '+ZMIRA.ISLE[q]+' trader'},{k:g,have:done||c(g),where:'the '+ZMIRA.REALM[q]+' boss dungeon'}],cost:done?0:ZMIRA.COST,costOk:(ps.gold||0)>=ZMIRA.COST,out:tr});
       if(!done&&c(m)&&c(g))(function(q){ btns.push({t:'Make the '+ITEMS[ZMIRA.TRAY(q)].name+' ('+ZMIRA.COST+'g)',f:function(){ ZMIRA.make(ws,q); }}); })(q); }
     btns.push({t:'Farewell'});

@@ -25,7 +25,7 @@ var ZMIRA={ on:true, COST:150,
     if(document.getElementById('fairy-talk')&&document.getElementById('fairy-talk').style.display!=='none')return;
     for(var q=1;q<=4;q++){ if(ps.soulGems[q]||ps.completedQuests.indexOf('s'+q+'_dungeon')<0)continue; ps.soulGems[q]=1; var gid=ZMIRA.GEM[q]; ps.inventory.push(gid); var G=ZMIRA.GREAT[q], I=ITEMS[gid];
       if(typeof Tome!=='undefined'&&Tome.see)try{ Tome.see('item',gid); }catch(e){}
-      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\'s cruelest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of the '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
+      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\'s cruelest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
       else showNotif('💎 '+G.n+' gives you the '+I.name+'!','#9fe8ff');
       if(typeof ZSAVE!=='undefined')try{ ZSAVE.auto('a soul gem'); }catch(e){} if(ws._emitUI)ws._emitUI(); return; } },
   // ── Mira's workshop door ──
@@ -33,6 +33,7 @@ var ZMIRA={ on:true, COST:150,
   check:function(ws){ if(!ws.player)return false; var D=ZMIRA.door(), ps=ws.playerState; if(!D||Math.hypot(ws.player.x-D.x,ws.player.y-D.y)>TILE*1.6){ if(ws._interactPrompt&&ws._interactPrompt._zsp==='mira'){ ws._interactPrompt.destroy(); ws._interactPrompt=null; } return false; }
     var t=ZMIRA.open(ps)?'[Tab] Enter Mira\'s Workshop':'Mira\'s Workshop (shut)';
     if(!ws._interactPrompt||ws._interactPrompt._zsp!=='mira'){ if(ws._interactPrompt)ws._interactPrompt.destroy(); ws._interactPrompt=domText(ws,D.x,D.y-40,t,{fontSize:'10px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3,align:'center'}).setOrigin(.5,1).setDepth(20); ws._interactPrompt._zsp='mira'; }
+    else if(ws._interactPrompt.setText&&ws._interactPrompt.text!==t)ws._interactPrompt.setText(t);      /* Dec 27 (R-280): it said "(shut)" for as long as you stood there after the workshop opened */
     if(Phaser.Input.Keyboard.JustDown(ws.keys.TAB)){ if(ZMIRA.open(ps))ws._enterBuilding({type:'workshop'});
       else showNotif('⚙ A note on Mira\'s door: "Off fixing the Cragland lift. Clear one of the island castles and come and see me — I have a job for you."','#ffd890'); }
     return true; },
