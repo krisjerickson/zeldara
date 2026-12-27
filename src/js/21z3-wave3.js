@@ -23,7 +23,9 @@
 // ═══════════════════════════════════════════════════════════════════════
 var Z3={ near:function(ws,x,y,r){ return ws&&ws.player&&Math.hypot(ws.player.x-x,ws.player.y-y)<r; },
   img:function(ws,id,x,footY,h){ if(typeof ZScn==='undefined'||!ZScn.has||!ZScn.has(id))return null; var key='z3_'+id;
-    if(!ws.textures.exists(key)){ try{ var it=ZScn.META.items[id], im=ZScn.img[it[0]]; if(!im)return null; var c=document.createElement('canvas'); c.width=it[3]; c.height=it[4]; c.getContext('2d').drawImage(im,it[1],it[2],it[3],it[4],0,0,it[3],it[4]); ws.textures.addCanvas(key,c); }catch(e){ return null; } }
+    if(!ws.textures.exists(key)){ try{ var it=ZScn.META.items[id], im=ZScn.img[it[0]]; if(!im)return null; var c=document.createElement('canvas'); c.width=it[3]; c.height=it[4]; ws.textures.addCanvas(key,c);
+      /* L-R24 (Dec 27): the page is decoded off the game's thread first, then cut — cutting from a page not decoded yet took up to 190 ms in one go (road1_tufts, the village walk) */
+      var cut=function(){ try{ c.getContext('2d',{willReadFrequently:true}).drawImage(im,it[1],it[2],it[3],it[4],0,0,it[3],it[4]); if(ws.textures.exists(key))ws.textures.get(key).refresh(); }catch(e){} }; if(im.decode)im.decode().then(cut,cut); else cut(); }catch(e){ return null; } }
     var t=ws.textures.get(key).getSourceImage(), o=ws.add.image(x,footY,key).setOrigin(0.5,0.96); o.setDisplaySize(h*t.width/t.height,h); o.setDepth(typeof WR_DEPTH==='function'?WR_DEPTH(footY):10); return o; },
   // open ground (no water, rock or building) — whether or not its realm is open yet
   free:function(ws,x,y){ try{ if(typeof _vbBlocked==='function'&&_vbBlocked(ws.wd,x,y,x,y+40))return false; var C=[[x-8,y-6],[x+8,y-6],[x-8,y+6],[x+8,y+6],[x,y]];

@@ -10,6 +10,7 @@
 // ║ Painting is split into small steps so chunks stream in without hitches.
 // ═══════════════════════════════════════════════════════════════════════
 var WCH=32;                 // tiles per render chunk (1024 px)
+var WP_BAND=700;           // L-R23: the height of one atlas band (px)
 var WP_S=12;                // field samples per tile (Lab: 16 → 2 px; here ~2.7 px, smoothed)
 
 // ── Kind registry: shared world kinds + every design's kinds ───────────
@@ -371,12 +372,12 @@ function wpChunkJob(wd,cx,cy){
         out.shafts=(wd.shafts||[]).filter(function(sh){ return inC(sh.x+sh.canvas.width/2,sh.y); });
         phase=6; continue; }
       if(phase===6){ // 7. pack tall sprites into one atlas canvas (so mounting is just an upload)
-        if(out.sprites.length){ var AW=2048, ax=0, ay=0, rowH=0, pos=[];
+        if(out.sprites.length){ var AW=2048, BH=WP_BAND, bn=0, HB=[], ax=0, ay=0, rowH=0, pos=[];      /* L-R23: cut between two rows into bands about 700 px high — a busy village chunk's atlas was one picture of 2048 × 1922, up to 80 ms to hand over */
           var same=new Map();      // sprites sharing one canvas (painted scenery, 04h) share one place in the atlas
-          out.sprites.forEach(function(sp){ var w=sp.canvas.width, h=sp.canvas.height, was=same.get(sp.canvas); if(was){ pos.push(was); return; } if(ax+w>AW){ ax=0; ay+=rowH+2; rowH=0; } var np=[ax,ay]; np.first=sp; same.set(sp.canvas,np); pos.push(np); ax+=w+2; rowH=Math.max(rowH,h); });
-          var AH=Math.min(8192,ay+rowH+2), atlas=mkCanvas(ax>0&&ay===0?Math.min(AW,ax):AW,AH), ag=atlas.getContext('2d');
-          out.sprites.forEach(function(sp,i){ if(pos[i][1]+sp.canvas.height<=AH){ if(pos[i].first===sp)ag.drawImage(sp.canvas,pos[i][0],pos[i][1]); sp.ap=pos[i]; } sp.aw=sp.canvas.width; sp.ah=sp.canvas.height; });
-          out.atlas=atlas; }
+          out.sprites.forEach(function(sp){ var w=sp.canvas.width, h=sp.canvas.height, was=same.get(sp.canvas); if(was){ pos.push(was); return; } if(ax+w>AW){ ax=0; ay+=rowH+2; rowH=0; if(ay>=BH){ HB[bn]=ay; bn++; ay=0; } } var np=[ax,ay]; np.b=bn; np.first=sp; same.set(sp.canvas,np); pos.push(np); ax+=w+2; rowH=Math.max(rowH,h); });
+          HB[bn]=ay+rowH+2; var AT=HB.map(function(h){ return mkCanvas(bn===0&&ax>0&&ay===0?Math.min(AW,ax):AW,Math.min(8192,h)); }), AG=AT.map(function(c){ return c.getContext('2d'); });
+          out.sprites.forEach(function(sp,i){ if(pos[i][1]+sp.canvas.height<=8192){ if(pos[i].first===sp)AG[pos[i].b].drawImage(sp.canvas,pos[i][0],pos[i][1]); sp.ap=[pos[i][0],pos[i][1]]; sp.ab=pos[i].b; } sp.aw=sp.canvas.width; sp.ah=sp.canvas.height; });
+          out.atlas=AT[0]; if(AT.length>1)out.atlasB=AT.slice(1); }
         phase=7; return true; }
       return true;
     }

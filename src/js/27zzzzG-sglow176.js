@@ -21,8 +21,8 @@ var ZSG = { on: false, look: 'B', GOLD: '#ffd25a', PULSE: 2.4, NEAR: 5, live: []
   type: function (zid) { var VB = typeof VB_PAINTED !== 'undefined' ? VB_PAINTED : {}; for (var k in VB) if (VB[k] && zid.indexOf(VB[k]) === 0) return k; return null; },
   /* the glow pictures, made once per building from its own painting: the halo (its outline spread soft, gold) and the wash (its shape, gold) */
   make: function (scene, im, cv, res) { var P = Math.round(26 * res), W = cv.width, H = cv.height, G = ZSG.GOLD;
-    var sil = document.createElement('canvas'); sil.width = W; sil.height = H; var s = sil.getContext('2d'); s.drawImage(cv, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = G; s.fillRect(0, 0, W, H);
-    var halo = document.createElement('canvas'); halo.width = W + P * 2; halo.height = H + P * 2; var h = halo.getContext('2d');
+    var sil = document.createElement('canvas'); sil.width = W; sil.height = H; var s = sil.getContext('2d', { willReadFrequently: true }); s.drawImage(cv, 0, 0); s.globalCompositeOperation = 'source-in'; s.fillStyle = G; s.fillRect(0, 0, W, H);
+    var halo = document.createElement('canvas'); halo.width = W + P * 2; halo.height = H + P * 2; var h = halo.getContext('2d', { willReadFrequently: true });
     for (var r = 3; r >= 1; r--) { h.globalAlpha = 0.07 + (3 - r) * 0.05; var rad = P * r / 3; for (var a = 0; a < 16; a++) { var an = a / 16 * Math.PI * 2; h.drawImage(sil, P + Math.cos(an) * rad, P + Math.sin(an) * rad); } }
     var k = 'sg_' + (ZSG._n = (ZSG._n || 0) + 1); scene.textures.addCanvas(k + 'h', halo); scene.textures.addCanvas(k + 'w', sil);
     return { halo: k + 'h', wash: k + 'w', P: P }; },
@@ -41,7 +41,7 @@ var ZSG = { on: false, look: 'B', GOLD: '#ffd25a', PULSE: 2.4, NEAR: 5, live: []
   seen: function (scene, im, sp) { var t = ZSG.at(scene, im.x, im.y) || ZSG.type(sp.zid || ''); if (!t) return; (scene._sg176 || (scene._sg176 = [])).push({ im: im, sp: sp, t: t, fx: null }); },
   /* the building's own picture as a canvas: from its sprite record, or cut from the chunk's atlas frame (worker-painted chunks) */
   pic: function (im, sp) { var c = sp && sp.canvas; if (c && c.getContext && c.width > 1) return c; var f = im.frame, src = f && f.source && f.source.image; if (!src) return null;
-    var cv = document.createElement('canvas'); cv.width = f.cutWidth; cv.height = f.cutHeight; cv.getContext('2d').drawImage(src, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); return cv; },
+    var cv = document.createElement('canvas'); cv.width = f.cutWidth; cv.height = f.cutHeight; cv.getContext('2d', { willReadFrequently: true }).drawImage(src, f.cutX, f.cutY, f.cutWidth, f.cutHeight, 0, 0, f.cutWidth, f.cutHeight); return cv; },
   light: function (scene, B) { var im = B.im, sp = B.sp, res = sp.res || 1, pc = ZSG.pic(im, sp); if (!pc) return; B.cv = pc; var M = ZSG.make(scene, im, pc, res), d = im.depth, x = im.x, y = im.y, h = pc.height / res, X = {};
     X.halo = scene.add.image(x, y + M.P / res, M.halo).setOrigin(0.5, 1).setScale(1 / res).setDepth(d - 0.02).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8);
     X.wash = scene.add.image(x, y, M.wash).setOrigin(0.5, 1).setScale(1 / res).setDepth(d + 1e-7).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.12);

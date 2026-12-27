@@ -53,9 +53,12 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
      Before, every page that had arrived (190 at the start, 227 in all) was decoded into a bitmap for every worker: about 16 MB each, 3 GB and
      more, 5–7 s of the main thread at the start, and the late-stage crashes. A page this thread does not have yet is reported absent (the chunk
      is painted as before without it, and painted again when the later pictures come, ZScn._lateV). */
+  /* L-R24: a page for a worker, decoded off the game's thread. From an <img> the browser decodes and copies it here (up to 330 ms a page in the walking
+     probe, all pages of a warm-up in one go); from the file's own bytes it does so in the background. The file is in the browser's cache already. */
+  bmp:function(im,opt){ opt=opt||{}; if(typeof fetch!=='function'||!im.src||!/^https?:/.test(im.src))return createImageBitmap(im,opt); return fetch(im.src).then(function(r){ if(!r.ok)throw new Error('page '+r.status); return r.blob(); }).then(function(b){ return createImageBitmap(b,opt); }).catch(function(){ return createImageBitmap(im,opt); }); },
   feed:function(w,pages,done){ var P=[]; w._pg=w._pg||{};
     (pages||[]).forEach(function(p){ if(w._pg[p]){ P.push(w._pg[p]); return; } var im=typeof ZScn!=='undefined'&&ZScn.img[p]; if(!im){ w.postMessage({t:'absent',id:p}); return; }
-      P.push(w._pg[p]=createImageBitmap(im).then(function(b){ ZWP.stats.fed=(ZWP.stats.fed||0)+1; try{ w.postMessage({t:'img',k:'img',id:p,bmp:b},[b]); }catch(e){ w.postMessage({t:'img',k:'img',id:p,bmp:b}); } }).catch(function(){ w.postMessage({t:'absent',id:p}); })); });
+      P.push(w._pg[p]=ZWP.bmp(im).then(function(b){ ZWP.stats.fed=(ZWP.stats.fed||0)+1; try{ w.postMessage({t:'img',k:'img',id:p,bmp:b},[b]); }catch(e){ w.postMessage({t:'img',k:'img',id:p,bmp:b}); } }).catch(function(){ w.postMessage({t:'absent',id:p}); })); });
     Promise.all(P).then(done,done); },
   // the pages workers asked for are remembered on this device, and handed over as soon as the workers are up next time (no second painting)
   learn:function(P){ try{ var K='qoz_wp_pages', L=JSON.parse(localStorage.getItem(K)||'[]'); (P||[]).forEach(function(p){ if(L.indexOf(p)<0)L.push(p); }); if(L.length>80)L=L.slice(-80); localStorage.setItem(K,JSON.stringify(L)); }catch(e){} },
@@ -96,7 +99,7 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
   toCv:function(b){ if(!b||typeof ImageBitmap==='undefined'||!(b instanceof ImageBitmap))return b; var c=mkCanvas(b.width,b.height), r=null;
     try{ r=c.getContext('bitmaprenderer'); }catch(e){} if(r){ r.transferFromImageBitmap(b); return c; }      /* no copy: the canvas shows the worker's bitmap itself */
     var g=c.getContext('2d'); g.drawImage(b,0,0); try{ b.close(); }catch(e){} return c; },
-  unpack:function(wd,o){ var cx=o.cx, cy=o.cy; (ZWP.rawGround?['atlas','lavaMask','ley']:['canvas','atlas','lavaMask','ley']).forEach(function(k){ if(o[k])o[k]=ZWP.toCv(o[k]); });      /* rawGround: the opaque ground goes to the GPU as the bitmap itself */
+  unpack:function(wd,o){ var cx=o.cx, cy=o.cy; (ZWP.rawGround?['atlas','lavaMask','ley']:['canvas','atlas','lavaMask','ley']).forEach(function(k){ if(o[k])o[k]=ZWP.toCv(o[k]); }); if(o.atlasB)o.atlasB=o.atlasB.map(ZWP.toCv);      /* rawGround: the opaque ground goes to the GPU as the bitmap itself */
     var inC=function(x,y){ return x>=cx*WCH*LT&&x<(cx+1)*WCH*LT&&y>=cy*WCH*LT&&y<(cy+1)*WCH*LT; };
     o.particles=o.particles||[]; (wd.stampParts||[]).forEach(function(P){ if(inC(P.area.x+P.area.w/2,P.area.y+P.area.h/2))o.particles.push(P); });
     o.shafts=(wd.shafts||[]).filter(function(sh){ return inC(sh.x+sh.canvas.width/2,sh.y); });
@@ -128,6 +131,7 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
         var need=ZWP.W._col?Object.keys(ZWP.W._col):[]; ZWP.W._col=null; if(need.length&&!m._again){ m._again=1; ZWP.W._pend[m.id]=m; _WPC={}; if(typeof ZScn!=='undefined'){ ZScn._sc={}; ZScn._scq=[]; } postMessage({t:'need',id:m.id,pages:need}); return; }      /* round 166: ask for the pages, then paint again */
         var o=J.out, T=[], res={};
         Object.keys(o).forEach(function(k){ var v=o[k];
+          if(k==='atlasB'&&v){ res[k]=v.map(function(c){ var b1=c.transferToImageBitmap(); T.push(b1); return b1; }); return; }
           if((k==='canvas'||k==='atlas'||k==='lavaMask'||k==='ley')&&v&&v.transferToImageBitmap){ var b=v.transferToImageBitmap(); T.push(b); res[k]=b; return; }
           if(k==='sprites'){ res.sprites=v.map(function(sp){ var c=sp.canvas, s2=ZWP.W.clean(Object.assign({},sp,{canvas:null}),T,0); s2.canvas={width:c?c.width:0,height:c?c.height:0}; return s2; }); return; }
           var x=ZWP.W.clean(v,T,0); if(x!==undefined)res[k]=x; });

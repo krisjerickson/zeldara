@@ -56,10 +56,10 @@ setTimeout(function () { if (!ZNT1227.on || typeof WorldScene === 'undefined' ||
   var P = WorldScene.prototype, c0 = P.create;
   P.create = function () { var r = c0.apply(this, arguments), sc = this;
     try { if (typeof ZScn === 'undefined' || !ZScn.META || (sc.wd && sc.wd.islKey)) return r; var I = ZScn.META.items || {}, B = {};
-      Object.keys(ZWE.ANIM || {}).forEach(function (k) { B[ZWE.ANIM[k]] = 1; }); Object.keys(ZWE.CRITANIM || {}).forEach(function (k) { B[ZWE.CRITANIM[k]] = 1; }); if (typeof ZCRIT !== 'undefined' && ZCRIT.SMOOTH) Object.keys(ZCRIT.SMOOTH).forEach(function (k) { if (typeof ZCRIT.SMOOTH[k] === 'string') B[ZCRIT.SMOOTH[k]] = 1; });
+      if (typeof ZCRIT !== 'undefined' && ZCRIT.SMOOTH) Object.keys(ZCRIT.SMOOTH).forEach(function (k) { if (typeof ZCRIT.SMOOTH[k] === 'string') B[ZCRIT.SMOOTH[k]] = 1; }); Object.keys(ZWE.ANIM || {}).forEach(function (k) { B[ZWE.ANIM[k]] = 1; }); Object.keys(ZWE.CRITANIM || {}).forEach(function (k) { B[ZWE.CRITANIM[k]] = 1; });
       var L = Object.keys(B).filter(function (b) { return ZWE.frames(b) > 1; }), pages = {}; L.forEach(function (b) { for (var i = 1; i <= ZWE.frames(b); i++) { var e = I[b + '_' + i]; if (e && e[0] !== undefined) pages[e[0]] = 1; } });
-      var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im && im.decode ? im.decode().catch(function () {}) : null; }).filter(Boolean), n = 0;
-      ZNT1227.animQ = L; var go = function () { if (!sc.sys || !sc.sys.isActive() || !L.length) { sc.events.off('update', go); return; } if (++n % 2) return; try { ZWE.animTex(sc, L.shift()); } catch (e) {} };
+      var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im ? ZDEC.page(p) : null; }).filter(Boolean), n = 0;
+      ZNT1227.animQ = L; var go = function () { if (!sc.sys || !sc.sys.isActive() || !L.length) { sc.events.off('update', go); return; } if (++n % 2) return; var k = L.shift(); try { ZDEC.cut(function () { ZWE.animTex(sc, k); }); } catch (e) {} };
       Promise.all(D).then(function () { if (sc.sys) sc.events.on('update', go); });
     } catch (e) {} return r; }; }, 0);
 //   R-433 (found by run 6's fresh eyes: "the Glass Heron, the Crystal Crab and the Hollow King are all the same brown troll"): the side sites' twelve
@@ -80,3 +80,11 @@ var ZG1227 = { on: ZNT1227.on, H: 150, K: 1.5,
     if (!m._g1227lay) { m._g1227lay = 1; var L = c.list.filter(function (o) { return o !== b && o !== g && o.y < -4 && o.type !== 'Image' && !(R && (o === R.back || o === R.body)); }); if (L.length) { var low = Math.max.apply(null, L.map(function (o) { return o.y; })), up = g.y - ZG1227.H / ZG1227.K - 12; if (up < low) L.forEach(function (o) { o.y += up - low; }); } } } };
 setTimeout(function () { if (!ZG1227.on || typeof DungeonScene === 'undefined' || typeof ZScn === 'undefined' || typeof ZWP_IN_WORKER !== 'undefined') return; var u0 = DungeonScene.prototype.update;
   DungeonScene.prototype.update = function () { var r = u0.apply(this, arguments); if (ZG1227.on && this.monsters) for (var i = 0; i < this.monsters.length; i++) { var m = this.monsters[i]; if (m && !m.dead && m.def && m.def.sideGuardian) try { ZG1227.dress(this, m); } catch (e) { if (!ZG1227._e) { ZG1227._e = 1; console.warn('nt1227 guardian', e); } } } return r; }; }, 0);
+//   L-R24 (Dec 27; Kris: "ways to further reduce latency in the village for worst step to below 100 ms"): a scenery page is an <img>; the first cut from
+//   one the browser has not decoded (or has let go again) decodes the whole 2048 px page on the game's thread, 40–190 ms on the test machine. The small
+//   pictures made ahead (critters, swaying plants, steam) are now cut from bitmaps decoded in the background; the bitmaps are closed when nothing has
+//   been cut for five seconds.
+var ZDEC = { b: {}, w: {}, page: function (p) { if (ZDEC.b[p]) return Promise.resolve(); if (ZDEC.w[p]) return ZDEC.w[p]; var im = typeof ZScn !== 'undefined' && ZScn.img && ZScn.img[p]; if (!im || typeof ZWP === 'undefined' || !ZWP.bmp || typeof createImageBitmap !== 'function') return Promise.resolve();
+    return (ZDEC.w[p] = ZWP.bmp(im).then(function (b) { ZDEC.b[p] = b; delete ZDEC.w[p]; ZDEC.later(); }, function () { delete ZDEC.w[p]; })); },
+  cut: function (f) { var I = ZScn.img, keep = {}; Object.keys(ZDEC.b).forEach(function (p) { if (I[p]) { keep[p] = I[p]; I[p] = ZDEC.b[p]; } }); try { f(); } finally { Object.keys(keep).forEach(function (p) { I[p] = keep[p]; }); ZDEC.later(); } },
+  later: function () { clearTimeout(ZDEC.t); ZDEC.t = setTimeout(function () { Object.keys(ZDEC.b).forEach(function (p) { try { ZDEC.b[p].close(); } catch (e) {} }); ZDEC.b = {}; }, 5000); } };
