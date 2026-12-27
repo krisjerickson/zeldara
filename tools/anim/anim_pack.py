@@ -27,7 +27,8 @@ if __name__ == '__main__':
         for j in sorted(glob.glob(os.path.join(ST, ch, '*.json'))):
             mv = os.path.basename(j)[:-5]; m = json.load(open(j)); im = Image.open(j[:-5] + '.webp').convert('RGBA')
             ax, ay = feet(im.crop((0, 0, m['cw'], m['h'])))
-            dst = os.path.join(OUT, ch, mv + '.webp'); cols = max(1, min(m['n'], MAXW // m['cw']))
+            dst = os.path.join(OUT, ch, mv + '.webp'); cols = m.get('cols') or max(1, min(m['n'], MAXW // m['cw']))
+            if m.get('cols'): shutil.copyfile(j[:-5] + '.webp', dst); E[mv] = {'n': m['n'], 'w': m['cw'], 'h': m['h'], 'cols': cols, 'body': m['body'], 'loop': bool(m['loop']), 'ax': feet(im.crop((0, 0, m['cw'], m['h'])))[0], 'ay': feet(im.crop((0, 0, m['cw'], m['h'])))[1]}; tot += os.path.getsize(dst); continue      # cut in rows already (Dec 27)
             if cols < m['n']:      # wider than 4096 px (a phone's largest picture): the frames in rows, left to right, top to bottom
                 rows = -(-m['n'] // cols); g = Image.new('RGBA', (cols * m['cw'], rows * m['h']))
                 for i in range(m['n']): g.paste(im.crop((i * m['cw'], 0, (i + 1) * m['cw'], m['h'])), ((i % cols) * m['cw'], (i // cols) * m['h']))
@@ -37,4 +38,10 @@ if __name__ == '__main__':
             tot += os.path.getsize(dst)
             E[mv] = {'n': m['n'], 'w': m['cw'], 'h': m['h'], 'cols': cols, 'body': m['body'], 'loop': bool(m['loop']), 'ax': ax, 'ay': ay}
         print(ch, len(E), 'moves')
+    for ch in idx:      # Dec 27: a one-shot's moving part (act: first and last frame that differ from the first), which the game plays over the move's time
+        for mv, e in idx[ch].items():
+            if e.get('loop') or 'act' in e: continue
+            im = np.asarray(Image.open(os.path.join(OUT, ch, mv + '.webp')).convert('RGBA')).astype(np.float32); c = e.get('cols') or e['n']
+            F = [im[(i // c) * e['h']:(i // c + 1) * e['h'], (i % c) * e['w']:(i % c + 1) * e['w']] for i in range(e['n'])]; d = [np.abs(f - F[0]).mean() for f in F]; th = max(1.0, max(d) * 0.12)
+            m = [i for i, v in enumerate(d) if v > th]; e['act'] = [max(0, m[0] - 1), min(e['n'] - 1, m[-1] + 1)] if m else [0, e['n'] - 1]
     json.dump(idx, open(ip, 'w'), separators=(',', ':')); print('written', ip, '%.1f MB this run' % (tot / 1048576))

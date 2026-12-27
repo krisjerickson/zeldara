@@ -8,14 +8,14 @@
 // ║  3 · near the middle the camera comes 25% closer (1.6 → 2.0) and the arena LOCKS: a glowing rune wall rises along its border and
 // ║      neither you nor the monsters can cross it until the boss falls (Kris: "glowing rune wall"); later phases keep their own arenas,
 // ║      each locked the moment you arrive (Kris: "keep own arenas, locked");
-// ║  4 · bosses smaller: 30% off, then held at 2–3× the hero's height; the very last bosses (Surtharn's forms, Solmyrk) up to 4×
+// ║  4 · bosses smaller: 30% off, then held at 2–3.5× the hero's height; the final bosses (Surtharn's forms, Solmyrk) up to 4.5×
 // ║      (Kris picked C, Lab size1227). A boss already smaller than 2× (a drakeling) keeps its size;
 // ║  5 · the whole arena revealed (no fog in it);
 // ║  6 · rectangular borders: the second-phase arenas' round, moat, island and cross shapes become rectangles, with pits or moats only
 // ║      inside (07u); the site's last room was already a rectangle (07zx ZSP.arena).
 // ║ Off: ?arena1227=0. Parts: ZAR.on (lock, appear, cap), ZAR.SIZE (boss heights), ZAR.RECT (arena shapes).
 // ═══════════════════════════════════════════════════════════════════════
-var ZAR = { on: !/[?&]arena1227=0/.test(location.search), SIZE: true, RECT: true, CAP: 3, ZOOM: 2.0, HERO_BODY: 36.6, CUT: 0.7, LO: 2, HI: 3, HI_LAST: 4,
+var ZAR = { on: !/[?&]arena1227=0/.test(location.search), SIZE: true, RECT: true, CAP: 3, ZOOM: 2.0, HERO_BODY: 36.6, CUT: 0.7, LO: 2, HI: 3.5, HI_LAST: 4.5,      /* Kris, Dec 27 (Lab size1227, after the first build): C, but up to 3.5x, the final bosses (Surtharn, Solmyrk) up to 4.5x */
   LAST: /^(surt_|grim_)/,      /* Surtharn's six forms, Solmyrk's three */
   WALL: 0x9ff4ff,
 
@@ -141,7 +141,24 @@ var ZAR = { on: !/[?&]arena1227=0/.test(location.search), SIZE: true, RECT: true
       hall: function (c) { box(c); } };
     Object.keys(N).forEach(function (k) { S0['_old_' + k] = S0[k]; S0[k] = N[k]; }); S0._r1227 = true; },
 
-  install: function () { if (!ZAR.on) return; ZAR.shapes(); ZAR._n = ZAR.resize(); if (typeof DungeonScene === 'undefined') return; var P = DungeonScene.prototype;
+  // ── the second-phase arenas' lava, water, bog, cloud and void: painted, with soft edges (Kris ✓ arena1227 "paint what lies round them") ──
+  // the game's painted ground textures (the void sites' seas, the lava, the bog) fill the hazard; the edge is feathered (a blurred mask) and
+  // darkened just inside the rim, so the floor meets it softly — no stretched 4-px field with stair-step edges
+  HZ: { lava: ['tx_v_lavasea', 'tx_lava'], metal: ['tx_v_lavasea', 'tx_lava'], water: ['tx_v_deepsea', 'tx_water_deep', 'tx_water'], poison: ['tx_swamp', 'tx_marsh'], sky: ['tx_v_cloudsea'], void: ['@abyss'] },
+  hzPat: function (ctx, kind) { var L = ZAR.HZ[kind] || []; for (var i = 0; i < L.length; i++) { var id = L[i], t = null;
+      if (id === '@abyss') { if (typeof ZVOID !== 'undefined' && ZVOID.tile) try { t = ZVOID.tile('abyss', {}); } catch (e) {} } else if (typeof ZScn !== 'undefined' && ZScn.tile) t = ZScn.tile(id, 160);
+      if (t) return ctx.createPattern(t, 'repeat'); } return null; },
+  hzPaint: function (kind, old) { return function (ctx, c, nz) { var pat = ZAR.hzPat(ctx, kind); if (!pat) return old.apply(this, arguments); var W = c.W, H = c.H, T = LT, w = W * T, h = H * T;
+      var M = mkCanvas(w, h), mx = M.getContext('2d'); mx.fillStyle = '#fff'; for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) if (c.hazard[y * W + x] && !c.g[y * W + x]) mx.fillRect(x * T, y * T, T, T);
+      var Ly = mkCanvas(w, h), lx = Ly.getContext('2d'); lx.fillStyle = pat; lx.fillRect(0, 0, w, h); if (kind === 'metal') { lx.globalCompositeOperation = 'overlay'; lx.fillStyle = 'rgba(255,170,60,0.35)'; lx.fillRect(0, 0, w, h); lx.globalCompositeOperation = 'source-over'; }
+      lx.globalCompositeOperation = 'destination-in'; lx.filter = 'blur(' + Math.round(T * 0.22) + 'px)'; lx.drawImage(M, 0, 0); lx.filter = 'none';
+      var R = mkCanvas(w, h), rx = R.getContext('2d'); rx.drawImage(M, 0, 0); rx.globalCompositeOperation = 'source-out'; rx.fillStyle = '#000'; rx.fillRect(0, 0, w, h);      /* the rim: the floor's shadow falling just inside the edge */
+      var S2 = mkCanvas(w, h), sx = S2.getContext('2d'); sx.filter = 'blur(' + Math.round(T * 0.35) + 'px)'; sx.drawImage(R, 0, 0); sx.filter = 'none'; sx.globalCompositeOperation = 'destination-in'; sx.drawImage(M, 0, 0);
+      ctx.save(); ctx.drawImage(Ly, 0, 0); ctx.globalAlpha = kind === 'sky' ? 0.25 : 0.55; ctx.drawImage(S2, 0, 0); ctx.restore(); }; },
+  paintFields: function () { if (!ZAR.on || !ZAR.RECT) return 0; var n = 0; [typeof BOSS_ARENAS !== 'undefined' ? BOSS_ARENAS : null, typeof ELITE_ARENAS !== 'undefined' ? ELITE_ARENAS : null].forEach(function (G) { if (!G) return;
+      Object.keys(G).forEach(function (k) { var A = G[k]; if (!A || !A.paintHazards || A._hz1227) return; A._hz1227 = true; A.paintHazards = ZAR.hzPaint(A.haz || 'lava', A.paintHazards); n++; }); }); return n; },
+
+  install: function () { if (!ZAR.on) return; ZAR.shapes(); ZAR._hz = ZAR.paintFields(); ZAR._n = ZAR.resize(); if (typeof DungeonScene === 'undefined') return; var P = DungeonScene.prototype;
     var sm = P._spawnMonsters; P._spawnMonsters = function () { var r = sm.apply(this, arguments); try { this._zarR = undefined; this._zarDorm = null; this._zarLock = null; this._zarSeen = false;
         if (this.isLastFloor && !this._trialRun && !(this._inspect && this._inspect.mons) && ZAR.rect(this)) { ZAR.cap(this, false); if (!(this._bossPhase > 1) && !ZAR.inner(ZAR.rect(this), this.px, this.py)) ZAR.hold(this); } } catch (e) { if (window.ZDEBUG) console.warn('arena1227', e); } return r; };
     var u0 = P.update; P.update = function () { var r = u0.apply(this, arguments); try { ZAR.tick(this); } catch (e) {} return r; };

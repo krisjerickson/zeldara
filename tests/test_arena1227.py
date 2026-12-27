@@ -15,9 +15,9 @@ with harness.game(new=True, painted=True, w=1280, h=800) as g:
     check('the module is on', g.js("typeof ZAR!=='undefined'&&ZAR.on"))
     # 4 · sizes (Kris: C)
     s = g.js("({gk:ZAR.heroTimes('boss_goblin_king'), surt:ZAR.heroTimes('surt_6'), grim:ZAR.heroTimes('grim_1'), drake:ZAR.heroTimes('bf_drakeling'), all:BOSS_SLOT_LIST.map(function(k){ return [k,ZAR.heroTimes(k)]; })})")
-    bad = [a for a in s['all'] if a[1] and (a[1] > (4.01 if a[0].startswith(('surt_', 'grim_')) else 3.01))]
-    check('every boss at most 3x the hero (the last forms at most 4x)', not bad, bad[:6])
-    check('Surtharn\'s last form 4x, Grubnash 3x or less', 3.9 < s['surt'] <= 4.01 and s['gk'] <= 3.01, {k: round(v, 2) for k, v in s.items() if k != 'all'})
+    bad = [a for a in s['all'] if a[1] and (a[1] > (4.51 if a[0].startswith(('surt_', 'grim_')) else 3.51))]
+    check('every boss at most 3.5x the hero (the final forms at most 4.5x)', not bad, bad[:6])
+    check('Surtharn\'s last form 4.5x, Grubnash 3.5x or less', 4.4 < s['surt'] <= 4.51 and s['gk'] <= 3.51, {k: round(v, 2) for k, v in s.items() if k != 'all'})
     # 6 · rectangular second-phase arenas
     sh = g.js("(()=>{ var out={}; ['round','ring','moat','islands','bridge','cross','terraces','hall'].forEach(function(k){ var W=30,H=26,c={W:W,H:H,g:new Uint8Array(W*H),hazard:new Uint8Array(W*H),R:rngOf?{i:function(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }}:null}; for(var y=0;y<H;y++)for(var x=0;x<W;x++)if(x<2||y<2||x>=W-2||y>=H-2)c.g[y*W+x]=1; _BP_SHAPES[k](c); var x0=99,y0=99,x1=-1,y1=-1,n=0; for(var y=0;y<H;y++)for(var x=0;x<W;x++)if(!c.g[y*W+x]){ n++; x0=Math.min(x0,x); y0=Math.min(y0,y); x1=Math.max(x1,x); y1=Math.max(y1,y); } out[k]={rect:n===(x1-x0+1)*(y1-y0+1), box:[x0,y0,x1,y1]}; }); return out; })()")
     check('second-phase arenas have rectangular borders (all eight shapes)', all(v['rect'] for v in sh.values()), sh)

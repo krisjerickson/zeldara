@@ -14,7 +14,7 @@ ST = os.path.join(R, 'sprites', 'anim', 'strips'); OUT = os.path.join(R, 'sprite
 NAMES = {'boss_goblin_king': 'Grubnash', 'boss_dark_warlock': 'Morvane', 'boss_swamp_witch': 'Greenteeth', 'boss_storm_mage': 'Tharnwald',
          'boss_rock_dragon': 'Grauldr', 'boss_iron_sentinel': 'Brokkrun', 'boss_lava_titan': 'Surtvald', 'boss_shadow_lord': 'Malgorath',
          'hero_m': 'Zoldor', 'hero_f': 'Zola'}
-FPS = 12; SECS = 8; CELL = (176, 196); BG = (58, 54, 50)
+FPS = 12; SECS = int(os.environ.get("LABSECS", 8)); CELL = (210, 220); BG = (58, 54, 50)
 
 def font(n):
     for p in ['/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf', 'C:/Windows/Fonts/arial.ttf']:
@@ -29,11 +29,18 @@ def strips(chars, moves=None):
             mv = os.path.basename(j)[:-5]
             if moves and mv not in moves: continue
             m = json.load(open(j)); im = Image.open(j[:-5] + '.webp').convert('RGBA')
-            L.append((mv, m, [im.crop((i * m['cw'], 0, (i + 1) * m['cw'], m['h'])) for i in range(m['n'])]))
+            nc = m.get('cols') or m['n']; L.append((mv, m, [im.crop(((i % nc) * m['cw'], (i // nc) * m['h'], (i % nc + 1) * m['cw'], (i // nc + 1) * m['h'])) for i in range(m['n'])]))      # Dec 27: strips in rows
         if L: rows.append((c, L))
     return rows
 
+def wrap(rows, k=8):      # a set with one character and many moves: rows of k moves
+    out = []
+    for c, L in rows:
+        for i in range(0, len(L), k): out.append((c if i == 0 else '', L[i:i + k]))
+    return out
+
 def render(rows, path, title):
+    rows = wrap(rows)
     cols = max(len(L) for _, L in rows); W = 150 + cols * CELL[0]; H = 44 + len(rows) * CELL[1]
     tmp = path + '_f'; shutil.rmtree(tmp, ignore_errors=True); os.makedirs(tmp)
     F, FB = font(14), font(17)
@@ -44,9 +51,7 @@ def render(rows, path, title):
             for k, (mv, m, fr) in enumerate(L):
                 x0 = 150 + k * CELL[0]; n = len(fr)
                 i = t % n if m.get('loop') else min(n - 1, t % (n + 8))      # a one-shot move plays, holds its last frame a moment, and starts again
-                f = fr[i]; s = (CELL[1] - 34) / (m.get('body', 160) * 1.04); f2 = f.resize((max(1, int(f.width * s)), max(1, int(f.height * s))))   # one scale for every strip: the body is the same height in every cell
-                if f2.width > CELL[0] - 4: c0 = (f2.width - CELL[0] + 4) // 2; f2 = f2.crop((c0, 0, c0 + CELL[0] - 4, f2.height))   # wide spell effects are cropped, not shrunk
-                if f2.height > CELL[1] - 28: f2 = f2.crop((0, f2.height - CELL[1] + 28, f2.width, f2.height))       # a tall burst of magic: its top is cut at the cell
+                f = fr[i]; s = min((CELL[0] - 6) / f.width, (CELL[1] - 30) / f.height); f2 = f.resize((max(1, int(f.width * s)), max(1, int(f.height * s))))      # Dec 27 (Kris: the Lab cut the sides off): every frame whole, fitted to its cell
                 img.paste(f2, (x0 + (CELL[0] - f2.width) // 2, y0 + CELL[1] - 26 - f2.height), f2)
                 d.text((x0 + CELL[0] // 2 - d.textlength(mv, font=F) / 2, y0 + CELL[1] - 22), mv, fill=(225, 215, 195), font=F)
         img.save(os.path.join(tmp, '%04d.png' % t))
@@ -77,3 +82,6 @@ if __name__ == '__main__':
     elif s == 'SPELL': render(strips(['hero_m', 'hero_f'], {'meteor_s', 'timeslow_s'}), os.path.join(OUT, 'SPELL.mp4'), 'Meteor and Time-slow, remade with the staff (Dec 21)')
     elif s == 'BED': render(strips(['hero_m', 'hero_f'], {'bed_in_f', 'sleep_f', 'bed_out_f'}), os.path.join(OUT, 'BED.mp4'), 'Going to bed, asleep, getting up (wave B)')
     elif s == 'FLY': fly(os.path.join(OUT, 'FLY.mp4'))
+    elif s in ('C1', 'C2'): Cs = sorted(os.path.basename(p) for p in glob.glob(os.path.join(ST, 'cw_*'))); render(strips(Cs[:6] if s == 'C1' else Cs[6:]), os.path.join(OUT, s + '.mp4'), 'Wave C - the castle wardens, %s of 2' % s[1])
+    elif s == 'A': render(strips(G, {'appear_f', 'appear_q'}), os.path.join(OUT, 'A.mp4'), 'Wave A - the guardians appearing (asked as a dissolve, played backwards)')
+    elif s in ('HM', 'HF'): render(strips(['hero_m' if s == 'HM' else 'hero_f']), os.path.join(OUT, s + '.mp4'), ('Zoldor' if s == 'HM' else 'Zola') + ' - every move, re-cut Dec 27')

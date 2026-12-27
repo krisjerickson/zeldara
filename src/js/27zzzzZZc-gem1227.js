@@ -22,7 +22,7 @@ var ZGEM = { on: !/[?&]gem=0/.test(location.search), B: 'assets/anim/', CH: { he
   // which strip frame: the game's own clock for the move (st._zt restarts when a one-shot move starts)
   frame: function (ch, anim, f, E, st, P) { var N = E.n, t = st._zt || 0, base = anim.split('_')[0];
     if (E.loop) { var per = ZGEM.CYC[base] || ZGEM.CYC[anim] || 0.3, n = (typeof ZAtlas !== 'undefined' && ZAtlas.count(ch, anim, f)) || 4, cyc = per * n; if (base === 'idle' || base === 'rest' || base === 'sleep') cyc = Math.max(ZGEM.IDLE_MIN, cyc); return Math.floor(t / cyc * N) % N; }
-    var dur = base === 'magic' || st.cast > 0 ? (st.castT || 0.4) : (ZGEM.ONE[base] || 0.6); return Math.max(0, Math.min(N - 1, Math.floor(t / dur * N))); },
+    var dur = base === 'magic' || st.cast > 0 ? (st.castT || 0.4) : (ZGEM.ONE[base] || 0.6), a = E.act || [0, N - 1], k = Math.min(1, t / dur); return Math.max(0, Math.min(N - 1, a[0] + Math.floor(k * (a[1] - a[0] + 0.999)))); },      /* Dec 27: a whole clip is cut (the full arc); the game plays its moving part (act) over the move's time */
   apply: function (scene, sprite, st) { if (!ZGEM.on || !sprite || !st || !st.anim || st.zride) return ZGEM.off(sprite);
     var who = typeof _heroWho === 'function' ? _heroWho(scene) : 'm', ch = 'hero_' + who; if (!ZGEM.CH[ch]) return ZGEM.off(sprite);
     if (!ZGEM._pre[ch] && ZGEM.idx && ZGEM.idx[ch]) { ZGEM._pre[ch] = 1; ['idle', 'walk', 'run', 'melee_sword', 'block'].forEach(function (a) { ['f', 's', 'b'].forEach(function (fc) { ZGEM.tex(scene, ch, a + '_' + fc); }); }); }      /* the moves seen every minute, fetched at once so they never start on the old frames */

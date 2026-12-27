@@ -50,24 +50,25 @@ def cut(clip, q):
     sm = [cv2.resize(f, (64, 36)).astype(np.float32) for f in F]; fps = 24
     if q.get('loop'):
         best = (1e9, 0, len(F) - 1)
-        for i in range(0, len(F) - fps):
-            for j in range(i + fps, len(F)):
+        L0 = min(len(F) - 2, int(fps * 1.5))      # Dec 27 (Kris: cut "considering the full arc of their animation"): a loop at least 1.5 s long
+        for i in range(0, len(F) - L0):
+            for j in range(i + L0, len(F)):
                 d = np.abs(sm[i] - sm[j]).mean()
                 if d < best[0]: best = (d, i, j)
         _, i0, i1 = best; N = int(min(16, max(8, round((i1 - i0) / 3)))); idx = np.linspace(i0, i1, N, endpoint=False).round().astype(int)
     else:
-        d = [np.abs(sm[i] - sm[0]).mean() for i in range(len(F))]; th = max(1.5, max(d) * 0.08)
-        mv = [i for i, v in enumerate(d) if v > th]; i0 = max(0, (mv[0] if mv else 0) - 2); i1 = min(len(F) - 1, (mv[-1] if mv else len(F) - 1) + 2)
-        N = int(min(16, max(10, round((i1 - i0) / 3)))); idx = np.linspace(i0, i1, N).round().astype(int)
+        i0, i1 = 0, len(F) - 1      # Dec 27: a one-shot move whole, first frame to last — the full arc, never a trimmed middle
+        N = 20; idx = np.linspace(i0, i1, N).round().astype(int)
     if q.get('reverse'): idx = idx[::-1]      # Dec 27 (wave A): asked as a dissolve, played as the boss gathering out of the light
     S = place([key(F[i]) for i in idx], key(F[0]))
     if not S: return None, 'nothing left after keying'
-    cw = max(s.width for s in S); body = H
-    if cw * len(S) > 16000:      # Dec 27: WebP stops at 16383 px — a very wide move (a slam's shock wave) is cut a little smaller
-        k = 16000 / (cw * len(S)); S = [s.resize((max(1, int(s.width * k)), max(1, int(s.height * k))), Image.LANCZOS) for s in S]; cw = max(s.width for s in S); body = int(H * k)
-    sh = max(s.height for s in S); strip = Image.new('RGBA', (cw * len(S), sh))
-    for n, s in enumerate(S): strip.alpha_composite(s, (n * cw + (cw - s.width) // 2, sh - s.height))
-    return strip, {'n': len(S), 'cw': cw, 'h': sh, 'body': body, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
+    cw = max(s.width for s in S); sh = max(s.height for s in S); body = H
+    if cw > 4096 or sh > 4096:      # a move wider than a phone's largest picture even alone: a little smaller
+        k = 4096 / max(cw, sh); S = [s.resize((max(1, int(s.width * k)), max(1, int(s.height * k))), Image.LANCZOS) for s in S]; cw = max(s.width for s in S); sh = max(s.height for s in S); body = int(H * k)
+    cols = max(1, min(len(S), 4096 // cw)); rows = -(-len(S) // cols)      # Dec 27: the frames in rows, left to right, top to bottom — never wider than 4096 px
+    strip = Image.new('RGBA', (cw * cols, sh * rows))
+    for n, s in enumerate(S): strip.alpha_composite(s, ((n % cols) * cw + (cw - s.width) // 2, (n // cols) * sh + sh - s.height))
+    return strip, {'n': len(S), 'cw': cw, 'h': sh, 'cols': cols, 'body': body, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
 
 done = {}
 for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp4'))):
@@ -75,8 +76,8 @@ for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp
     if (WAVE and w != WAVE) or (CHAR and c != CHAR): continue
     q = P.get(rel, {'loop': mf.split('_')[0] in ('idle', 'walk', 'run', 'move', 'float', 'block')})
     od = os.path.join(OUT, c); os.makedirs(od, exist_ok=True); dst = os.path.join(od, mf + '.webp')
-    want = BODY or (160 if c.startswith('hero_') else 320); old = json.load(open(dst[:-5] + '.json')).get('body') if os.path.isfile(dst[:-5] + '.json') else None
-    if os.path.isfile(dst) and old == want and os.path.getmtime(dst) >= os.path.getmtime(clip): done.setdefault(w, []).append(dst); continue
+    oj = json.load(open(dst[:-5] + '.json')) if os.path.isfile(dst[:-5] + '.json') else {}
+    if os.path.isfile(dst) and oj.get('cols') and os.path.getmtime(dst) >= os.path.getmtime(clip): done.setdefault(w, []).append(dst); continue      # cut the Dec 27 way already
     H = BODY or (160 if c.startswith('hero_') else 320)
     s, info = cut(clip, q)
     if s is None: print('  ✗ %s: %s' % (rel, info)); continue
