@@ -1,7 +1,7 @@
 {
- "date": "2026-12-26",
- "commit": "2612b2b",
- "branch": "playtest/2026-12-26",
+ "date": "2026-12-27",
+ "commit": "5d041f9",
+ "branch": "playtest/2026-12-27",
  "rotation_next": [
   "A1",
   "A3",
@@ -20,7 +20,7 @@
   "C2"
  ],
  "rotation_note": "Day 1 covered B6, B7, B11, C3, C6, C7, C10, D2, D3, D4, D5, D6, D7, D8, D10, D15, D16, E1, E2, E4, E5, E6, E7, E8, E10, E12, F1, F5, L4, L8, N1. Next: the list above, then C4-C17, D1, D9, D11-D14, D17, E3, E9, E11, F2-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L3, L5-L7, M1-M7, N2.",
- "long_flow_next": "a new game's first 15 minutes (real=True)",
+ "long_flow_next": "the first 15 minutes at a player's pace, a shot every few seconds (13 of 15 of Kris's notes escaped there)",
  "timings_test_browser": {
   "site_door_to_floor1_s": 8.5,
   "floor_change_s": 4.7,
@@ -58,6 +58,16 @@
   85,
   86,
   87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
   99,
   100,
   101,
@@ -70,130 +80,140 @@
   124
  ],
  "backfill_next": [
-  88,
-  89,
-  90,
-  91,
-  92,
-  93,
-  94,
-  95,
-  96,
-  97
+  98,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108,
+  109,
+  111
  ],
  "open": [
   "R-111",
   "R-203",
-  "R-272",
   "R-273",
-  "R-274",
-  "R-275",
-  "R-276",
-  "R-277",
-  "R-278",
   "R-279",
-  "R-280",
-  "L-P8",
-  "L-P3 (mount spikes)",
-  "L-P2"
+  "R-435",
+  "R-439",
+  "R-440",
+  "R-441",
+  "R-442",
+  "R-443",
+  "R-444",
+  "R-445",
+  "L-P2",
+  "L-P3 (_wrMount)",
+  "L-P10",
+  "L-P12",
+  "L-P14",
+  "L-P16",
+  "L-P17"
  ],
- "catchup": {
-  "when": "2026-12-22 evening",
-  "done": [
-   "flyers in game",
-   "bed in game (Zoldor bed_out reversed)",
-   "Bergmaster cut-scenes in game",
-   "waves G and M cut, await review"
-  ],
-  "check_next_run": [
-   "B12",
-   "C8",
-   "H11"
-  ]
- },
- "run": 5,
+ "run": 6,
  "playthroughs": [
   {
    "hero": "Zola",
-   "order": "village, realms 1-2-3-4, fjords G-M-I-A, saga I-IX",
-   "minutes": 56,
-   "reached": "the open sea (end)",
-   "restarts": 8
+   "order": "realms 4-1-3-2, towers last; fjords 3-1-4-2; bow; Wayfarer",
+   "minutes": 138,
+   "reached": "the open sea and the wreck (end)",
+   "restarts": 19
   },
   {
    "hero": "Zoldor",
-   "order": "village (reverse), realms 3-1-4-2, fjords A-I-G-M, saga X,IV,I,II,III,V-IX",
-   "minutes": 60,
-   "reached": "the open sea (end)",
-   "restarts": 16
+   "order": "realms 2-4-1-3, towers last; fjords 2-4-3-1; axe; Hearthside; four familiars",
+   "minutes": 142,
+   "reached": "the open sea and the wreck (end)",
+   "restarts": 15
   }
  ],
  "lag": {
-  "boss_surtvald_main": [
-   1.4,
-   4.0,
-   17.9,
-   331
+  "note": "[median, p95, worst ms], middle of the runs; the CPU was about twice as slow in the morning: compare only runs of one hour",
+  "village_walk_main_midnight": [
+   9.6,
+   37.8,
+   555.7
   ],
-  "boss_surtvald_branch": [
-   0.6,
-   3.0,
-   13.9,
-   173
+  "village_walk_module_off_morning": [
+   20.8,
+   49.5,
+   618.8
   ],
-  "tower_malgorath_main": [
-   2.5,
-   6.4,
-   26.0,
-   335
+  "village_walk_branch_morning": [
+   22.3,
+   53.5,
+   146.1
   ],
-  "tower_malgorath_branch": [
-   0.5,
-   5.1,
-   27.8,
-   184
+  "realm1_branch_morning": [
+   15.9,
+   41.2,
+   72.9
   ],
-  "village_walk_main": [
-   3.3,
-   11.9,
-   398.6
+  "realm4_branch_morning": [
+   10.6,
+   40.3,
+   63.2
   ],
-  "village_walk_branch": [
-   3.0,
-   13.7,
-   360.0
+  "boss_surtvald_main_midnight": [
+   1.0,
+   5.4,
+   32.7
   ],
-  "note": "[median, p95, worst ms, texture uploads in the 9 s fight], middle of three runs"
+  "boss_surtvald_branch_morning": [
+   0.9,
+   7.3,
+   55.0
+  ],
+  "tower_malgorath_main_midnight": [
+   0.7,
+   8.1,
+   38.2
+  ],
+  "tower_malgorath_branch_morning": [
+   1.5,
+   11.4,
+   69.5
+  ],
+  "next": "boss probes on main and the branch in the same hour"
  },
  "memory": {
-  "texture_MB_playthrough": [
-   176,
-   322,
-   437,
-   666,
-   810,
-   1012
+  "boss_floor_MB": [
+   560,
+   502
   ],
-  "cause": "fx156_faces_N / fx156_map_N never removed (fixed on the branch)"
+  "cause": "parked overworld ground (L-v23)"
  },
  "visual": {
-  "shots": 305,
-  "no_lines": 557,
-  "s2_confirmed": 247,
-  "downgraded": 31,
-  "cleared": 6
+  "shots": 612,
+  "no_lines": 1286,
+  "s2_confirmed": 540,
+  "downgraded": 125,
+  "cleared": 63
  },
- "backfill_done_add": [
-  78,
-  79,
-  80,
-  81,
-  82,
-  83,
-  84,
-  85,
-  86,
-  87
- ],
- "escape_rate": "2 of 4 notes since run 4"
+ "escape_rate": "about 13 of 15",
+ "gpu": {
+  "pass_": "2026-12-27/pass-01 (main)",
+  "walk_village": [
+   16.8,
+   22.6,
+   42.3
+  ],
+  "arrive_ms": [
+   213,
+   460,
+   15031,
+   15105
+  ],
+  "boss": [
+   16.8,
+   24.5,
+   152.4
+  ],
+  "textureMB": [
+   518,
+   585
+  ]
+ }
 }
