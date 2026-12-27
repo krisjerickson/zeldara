@@ -60,3 +60,21 @@ setTimeout(function () { if (!ZPT1227.on || typeof WorldScene === 'undefined' ||
       ZPT1227.animQ = L; var go = function () { if (!sc.sys || !sc.sys.isActive() || !L.length) { sc.events.off('update', go); return; } if (++n % 2) return; try { ZWE.animTex(sc, L.shift()); } catch (e) {} };
       Promise.all(D).then(function () { if (sc.sys) sc.events.on('update', go); });
     } catch (e) {} return r; }; }, 0);
+//   R-317 (found by run 6's fresh eyes: "the Glass Heron, the Crystal Crab and the Hollow King are all the same brown troll"): the side sites' twelve
+//   guardians were painted (sc_sg175_1–6, two forms each, taken in on Dec 17), but the elite's figure that stood in for them was never taken away.
+//   Now each wears its own painting: the first form, and the second from half health; it faces you, breathes, and leans as it walks. The stand-in
+//   stays underneath, unseen, for its moves, its flashes and its hit box.
+var ZG1227 = { on: ZPT1227.on, H: 150, K: 1.5,
+  id: function (m) { var g = m && m.def && m.def.sideGuardian; if (!g) return null; var two = g + '_2'; return m.maxHp && m.hp <= m.maxHp * 0.5 && ZScn.has(two) ? two : g; },
+  dress: function (sc, m) { var id = ZG1227.id(m), c = m.cont, b = m.spr; if (!id || !c || !c.scene || !c.list || !ZScn.has(id)) return; var g = m._g1227;
+    if (!g || !g.scene || m._g1227id !== id) { var one = ZScn.size(m.def.sideGuardian, 0).h, t = ZScn.texture(sc, id, 220, { shadow: false }); if (!t) return; if (g && g.scene) g.destroy();
+      g = m._g1227 = sc.add.image(0, 0, t.key).setOrigin(0.5, 1); m._g1227id = id; m._g1227h = ZG1227.H * Math.min(1.25, ZScn.size(id, 0).h / one); var at = b ? c.list.indexOf(b) : -1; c.addAt(g, at >= 0 ? at + 1 : c.list.length); m._g1227t = Math.random() * 6; }
+    /* the stand-in out of sight (its rig switches its layers on again when it re-lays them) */
+    var R = b && b._rig, z = c.list.find(function (o) { return o !== g && o.type === 'Image' && o.texture && /^za_/.test(o.texture.key); }); [z, b, R && R.back, R && R.wb, R && R.wf, R && R.pupil].forEach(function (o) { if (o && o !== g && o.visible) o.setVisible(false); });
+    var big = m._sg178 ? ZG1227.K : 1, h = m._g1227h / big, s = h / g.height, now = performance.now() / 1000 + m._g1227t, mv = Math.hypot(c.x - (m._g1227x || c.x), c.y - (m._g1227y || c.y)) > 0.2; m._g1227x = c.x; m._g1227y = c.y;
+    var br = Math.sin(now * 2.1) * 0.015; g.setScale(s * (1 - br), s * (1 + br)); g.y = (R ? R.fy : (m.def.r || 14) * 0.6) + 5; m._g1227r = (m._g1227r || 0) + ((mv ? Math.sin(now * 5) * 0.035 : 0) - (m._g1227r || 0)) * 0.12; g.rotation = m._g1227r; if (z || b) g.setAlpha((z || b).alpha);
+    var dx = sc.px - m.x; if (Math.abs(dx) > 14) g.setFlipX(dx > 0);      /* they are painted facing left */
+    var fl = !!(b && b._zfl && Date.now() - b._zfl < 90) || !!(z && z.isTinted && z.tintTopLeft === 0xffffff); if (fl !== !!g._fl) { g._fl = fl; if (fl) ZENG.tintFill(g, 0xffffff); else g.clearTint(); }
+    if (!m._g1227lay) { m._g1227lay = 1; var L = c.list.filter(function (o) { return o !== b && o !== g && o.y < -4 && o.type !== 'Image' && !(R && (o === R.back || o === R.body)); }); if (L.length) { var low = Math.max.apply(null, L.map(function (o) { return o.y; })), up = g.y - ZG1227.H / ZG1227.K - 12; if (up < low) L.forEach(function (o) { o.y += up - low; }); } } } };
+setTimeout(function () { if (!ZG1227.on || typeof DungeonScene === 'undefined' || typeof ZScn === 'undefined' || typeof ZWP_IN_WORKER !== 'undefined') return; var u0 = DungeonScene.prototype.update;
+  DungeonScene.prototype.update = function () { var r = u0.apply(this, arguments); if (ZG1227.on && this.monsters) for (var i = 0; i < this.monsters.length; i++) { var m = this.monsters[i]; if (m && !m.dead && m.def && m.def.sideGuardian) try { ZG1227.dress(this, m); } catch (e) { if (!ZG1227._e) { ZG1227._e = 1; console.warn('pt1227 guardian', e); } } } return r; }; }, 0);

@@ -58,6 +58,7 @@ var ZLH160={ on:true, TOWER:'lh9_tower_a', DAY:'lh9_tower_day', POSTS:['lh9_post
   find:function(ws){ var wd=ws.wd, T0=ws.tiles; if(!wd||!T0||wd.spawnX===undefined)return null; var TL=typeof TILE!=='undefined'?TILE:32, sx=Math.floor(wd.spawnX/TL), sy=Math.floor(wd.spawnY/TL), H=T0.length, W=T0[0].length, best=null, river=[];
     for(var y=2;y<H-2;y+=2)for(var x=2;x<W-2;x+=2){ if(Math.abs(y-sy)>400||Math.abs(x-sx)>400)continue; var t=T0[y][x]; if(t===T.OCEAN||t===T.DEEP_WATER||t===T.SHALLOW_WATER||t===T.CLIFF||t===T.BUILDING_WALL||t===T.TREE)continue;
       var ocean=T0[y][x+2]===T.OCEAN||T0[y][x-2]===T.OCEAN||(T0[y+2]&&T0[y+2][x]===T.OCEAN)||(T0[y-2]&&T0[y-2][x]===T.OCEAN), d=Math.hypot(x-sx,y-sy);
+      if(wd.islKey&&(t===T.BRIDGE||Math.abs(x-sx)<7))ocean=false;      /* Dec 27 (R-274): on an isle you start on the dock, so the nearest shore was the dock itself — the lighthouse stood on it, over you and the harbor master. It keeps to the shore beside the dock */
       if(ocean&&(!best||d<best[2]))best=[x,y,d];
       var riv=(T0[y][x+1]===T.DEEP_WATER||T0[y][x-1]===T.DEEP_WATER||T0[y][x+1]===T.SHALLOW_WATER||T0[y][x-1]===T.SHALLOW_WATER); if(riv&&d>14&&d<70)river.push([x,y,d]); }
     var posts=[]; river.sort(function(a,b){ return a[2]-b[2]; }).forEach(function(p){ if(posts.length>=ZLH160.N_POSTS)return; if(posts.every(function(q){ return Math.hypot(q[0]-p[0],q[1]-p[1])>9; }))posts.push(p); });

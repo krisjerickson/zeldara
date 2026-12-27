@@ -32,7 +32,7 @@ var ZJOUR={ on:true,
         add({id:'dungeon'+r,r:r,t:'Defeat '+(D?ZJOUR.nm(D):'the boss dungeon')+'\'s guardian'+(mt?' — the '+mt.n.toLowerCase()+(r<4?' crosses '+ZJOUR.RN[r+1]:''):'')+(gem?', and '+gem.name+', which Mira needs':''),done:has('s'+r+'_dungeon'),S:D});
         var n=SP?SP.count(ps,r):0, lat=I('soulglass_lattice_'+r)||hg(r);
         add({id:'spirits'+r,r:r,t:'Free 6 spirits of '+ZJOUR.RN[r]+' at their bindstones'+(lat?'':' ('+Math.min(n,6)+' / 6)'),done:lat||n>=6});
-        add({id:'lattice'+r,r:r,t:'Sólveig fuses '+ZJOUR.RN[r]+'\' lattice in the Glimmerhall',done:lat}); })(r); }
+        add({id:'lattice'+r,r:r,t:'Sólveig fuses '+ZJOUR.RN[r]+'\'s lattice in the Glimmerhall',done:lat}); })(r); }
     var mOpen=M&&M.open(ps);
     add({id:'castle',t:'Clear any island castle — it opens Mira\'s workshop in the village',done:!!mOpen});
     for(var q=1;q<=4;q++){ (function(q){ var metal=M&&ITEMS[M.METAL[q]], gem=M&&ITEMS[M.GEM[q]];
