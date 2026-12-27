@@ -89,7 +89,7 @@ var SBSAGA={
       {n:'Ⅳ',name:'Mira\'s workshop',col:'#ffd890',sub:'soul gems, island metals and the hearth trays',rows:[
         {l:'⚙ Workshop',b:[B('Go',SBSAGA.mira,'The workshop opens (a castle cleared) — to Mira\'s door')]},
         {l:'💎 Soul gem',b:Q(SBSAGA.gem,function(q){ return 'Win the '+SBSAGA.REALM[q]+' boss dungeon: its great spirit gives the '+ZMIRA.GEM[q]; })},
-        {l:'⛏ Metal',b:Q(SBSAGA.metal,function(q){ return 'The '+ZMIRA.ISLE[q]+' trader\'s metal'; })},
+        {l:'⛏ Metal',b:Q(SBSAGA.metal,function(q){ return 'The metal of '+(typeof ZMINE!=='undefined'&&ZMINE.R[q]?ZMINE.R[q].fjord:'the fjord')+', smelted'; })},
         {l:'🔥 Hearth tray',b:Q(SBSAGA.tray,function(q){ return 'Mira\'s tray for the '+ZMIRA.FORGE[q]+' Forge'; })} ]},
       {n:'Ⅴ',name:'The Forges of Muspelheim',col:'#ffaa66',sub:'three floors each: the old challenge, the spirit galleries, the forge-master and the hearth',rows:[
         {l:'🌋 The forges rise',b:[B('Go',SBSAGA.forgesRise,'Four boss dungeons + four builders\' towers done — to the Ember Forge')]}].concat(['Ember','Cinder','Clinker','Ash'].map(function(nm,i){ return {l:'🔥 '+nm,b:[

@@ -503,3 +503,53 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-282 | "Ok for the building sizes to change slightly" (Dec 26, chat, on the building repaints) | D14 | answered: a repaint may come back slightly bigger | the lot and blocking checked per painting when it lands |
 | R-283 | "lanterns painted [unlit], with lighting at night for the night buildings" (Dec 26, chat) | D14, P7 | answered: one unlit painting per building; the game lights the lantern at night | lanterns dark by day, lit at night |
 | R-284 | "propose some additional food items to come from Benno … how to balance food from Benno and other places … unique things and mechanics from each source" (Dec 26, chat) | B11, D5 | proposal in the Lab's Food tab (F1–F9) | — |
+
+## Run 6 additions (Dec 27)
+
+### §L — new rules, verses and proposals
+- **L-R20 · The ground keeps painting while a box holds the world.** A welcome, a card, a dialogue or a menu pauses the World scene, not the painter: chunks in view are still painted behind it (`ZPT1227.step`, L-v22).
+- **L-R21 · The world asleep lets its parked ground go.** 1.5 s into a site or an isle the parked chunks are dropped; at most 8 stay parked (`ZMEM1227`, L-v23).
+- **L-R22 · A wait before a scene change waits for the scene, not for a clock.** Pausing a sleeping scene wakes it: ask, then go only when the old scene is really active or really asleep (R-295).
+- **L-v22 (Dec 27)** Runa's realm welcome paused the World before its ground was painted, and the painter ran inside the World: flat blocks behind the card, arrivals of 15.1 s in realms 3 and 4 on Kris's PC (Dec 26 GPU pass), and the walk probe timing a paused World (L-v16, L-v20). **Fixed** (L-R20); this also closes L-P8.
+- **L-v23 (Dec 27, memory)** 250–340 MB of overworld ground stayed in texture memory under every site floor; a boss floor stood at 560 MB. **Fixed** (L-R21): 502 MB, the rest is monster pages (L-P14).
+- **L-v24 (Dec 27, probe)** the first sight of a moving plant or a critter strip still cost 344–385 ms (`ZWE.animTex`). **Fixed**: the strips of the realm you stand in are made ahead, one a frame, while nothing moves (the second half of L-P3; `_wrMount` remains).
+- **L-P15** (done, L-v23) · **L-P16** a short curtain on "Defeated — back to the village": the village ground is unpainted for 1–3 s after the fall.
+
+### §R — new rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-285 | (run 6) the ground behind a realm's welcome is unpainted blocks | C2, L10 | Dec 27 | `tests/test_pt1227.py` |
+| R-286 | (run 6) beating one phase of a many-phase boss gave Glory and counted a clear | E8, D16 | Dec 27: only when the boss is down for good | `tests/test_pt1227.py` |
+| R-287 | (run 6) Runa's card ran off the bottom of a 1280×720 window | J2 | Dec 27: it moves up over the minimap | `tests/test_pt1227.py` |
+| R-288 | (run 6) the festival's name pushed the day line out of its box | J2 | Dec 27: on its own line | a festival day |
+| R-289 | (run 6) the quest banner over the place banner | J2 | Dec 27: under it | arriving with a new quest |
+| R-290 | (run 6) the difficulty picker at castles and forges had no painted back | E8, J3 | Dec 27 | each door |
+| R-291 | (run 6) lines still said a trader sells the metal | H3, S6 | Dec 27: the fjord mine and the Smeltery | lore check |
+| R-292 | (run 6) the card's icon strip squeezed | J2 | Dec 27 | Runa's card |
+| R-293 | (run 6) "when the Fernheim opens": realm names with "the" | H, S | Dec 27 | lore check |
+| R-294 | (run 6) the Tome said a keeper "opens the Sky Ports" | H, S | Dec 27: "wakes the forges" | lore check |
+| R-295 | (run 6) the first Tab at each realm's boss tower played the sigil scene, then left you outside | E1, E4 | Dec 27 | `tests/test_pt1227.py` |
+| R-296 | "notch C is best, but this needs to be directly painted into the dock" (Dec 26, Lab: Harbor) | F1 | answered: build when the dock's repaint lands | the notch is part of the dock's painting, not laid over it |
+| R-297 | yes to all nine food proposals F1–F9 (Dec 26, Lab: Food) | B11, D5 | answered: to build | one kitchen, one job; food heals slowly, potions at once |
+| R-298 | yes to the building repaints 3–9 (thaw, seasons, cottages, lanterns, full-size halls, Freya's spring, the code mismatches) (Dec 26, Lab: Town) | D14 | answered: to build | each building in each season |
+| R-299 | yes to the tall street lanterns, a ground lantern at one spot in five, and to the Relic Hall's new place (Dec 26, Lab: Light, Town) | P, D14 | built (bdaeb9b) | the home's door is clear; the lamp mix |
+
+Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the home's doorstep. **R-271** the boss card now sits above the hotbar, which hides while it is up. **R-275** you arrive beside the arena's stairs, not in the arch. **R-276** by design (round 64d: the oval under each foe is the only solid part). **R-277** a robot fault: the guards and side bosses finish by plain blows. **R-278** the exit's label steps aside while a boss is near. **R-280** the workshop's prompt follows its door.
+
+### §R — backfill, round docs 88–97
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-300 | (88) hold for power; the arrow keys switch the target while aiming; the default aim rule in Controls | B8, G2, J3 | built | the rule survives a save |
+| R-301 | (88) "click spell or projectile and then a direction": it aims at the strongest foe that way | B8, G2 | built | a spell with two foes in one direction |
+| R-302 | (89) the mana bar stays hidden until the first spell; the aim ring until a ranged weapon; each gets a small ceremony | B2, B8, J2 | built | a new game's first minutes |
+| R-303 | (89) evergreens stay green in fall; the others vary; spring and harvest fields look their season | C11, M | built | the fall and spring tour |
+| R-304 | (91) at least 40 lines a villager; a backstory for each fairy and NPC | H11 | built | lore check |
+| R-305 | (91) a small quest for the shield at the start | B3, H1 | built | the opening |
+| R-306 | (92) go back to a freed fairy and talk; spirits come from other realms' lost cities; hamlets return only after Freya | H4, H8, C14 | built | the second talk at each spirit |
+| R-307 | (92) the Binders' reward from Surtharn | H8 | built | Surtharn's end |
+| R-308 | (93) banners: the thin one kept; 9 and 13 out | J2 | built | no banner 9 or 13 in the build |
+| R-309 | (95–96) names on saves; "Tonight" became "Three things to do next"; the game pauses when the window loses focus | A4, J2, J3 | built | menu words |
+| R-310 | (96) the roll has a cooldown slot; a dodge is a graze; a boss warns 0.85 s before it teleports | B9, G5, E8 | built | a boss fight |
+| R-311 | (96) "Wake at the door" after a fall in a site | A5, E1 | built | a fall in a site |
+| R-312 | (96) Tilda's shop once froze the game | D5 | fixed then | buy in every shop |
+| R-313 | (97) hit numbers easy to read | G3, J2 | built | a hit on snow and on lava |

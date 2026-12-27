@@ -150,7 +150,7 @@
     [1,2,3,4].forEach(function(q){ var open=ul.indexOf(q)>=0, cnt=typeof ZSPIRIT!=='undefined'?ZSPIRIT.count(P,q):0, need=typeof ZSPIRIT!=='undefined'?ZSPIRIT.NEED:6;
       var steps=[{ic:'✦',it:'soulglass_'+q,n:'Soulglass shards',g:cnt+' / '+need+' — free the realm\'s bound spirits at their bindstones',won:lat(q)||cnt>=need,found:fr>0||lat(q)},
         {ic:'💠',it:'soulglass_lattice_'+q,n:nm('soulglass_lattice_'+q,'The lattice'),g:'Sólveig in the Glimmerhall fuses six shards into it',won:lat(q),found:knowLat},
-        {ic:'⚙',it:M&&M.METAL[q],n:M?nm(M.METAL[q],'The metal'):'The metal',g:M?'sold by the '+M.ISLE[q]+' trader':'an island trader',won:tray(q)||(M&&hasI(M.METAL[q])),found:knowTray},
+        {ic:'⚙',it:M&&M.METAL[q],n:M?nm(M.METAL[q],'The metal'):'The metal',g:typeof ZMINE!=='undefined'&&ZMINE.R[q]?'ore from '+ZMINE.R[q].fjord+', smelted at home':'the realm\'s fjord mine',won:tray(q)||(M&&hasI(M.METAL[q])),found:knowTray},
         {ic:'💎',it:M&&M.GEM[q],n:M?nm(M.GEM[q],'The soul gem'):'The soul gem',g:'the great spirit of the realm\'s ★ boss dungeon',won:tray(q)||(M&&hasI(M.GEM[q])),found:knowTray},
         {ic:'🍳',it:'hearth_tray_'+q,n:nm('hearth_tray_'+q,'The hearth tray'),g:'Mira makes it from the metal and the soul gem',won:tray(q),found:knowTray},
         {ic:'🔥',it:'heartglass_'+q,n:nm('heartglass_'+q,'The Heartglass'),g:'the '+(M?M.FORGE[q]:'')+' Forge\'s hearth: lattice on the tray',won:hg(q),found:knowHg}];

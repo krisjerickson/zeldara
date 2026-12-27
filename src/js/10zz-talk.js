@@ -58,7 +58,7 @@ setTimeout(function(){ if(typeof ZMIRA==='undefined')return;
         items:[{k:m,have:done||c(m),where:'the '+ZMIRA.ISLE[q]+' trader'},{k:g,have:done||c(g),where:'the '+ZMIRA.REALM[q]+' boss dungeon'}],cost:done?0:ZMIRA.COST,costOk:(ps.gold||0)>=ZMIRA.COST,out:tr});
       if(!done&&c(m)&&c(g))(function(q){ btns.push({t:'Make the '+ITEMS[ZMIRA.TRAY(q)].name+' ('+ZMIRA.COST+'g)',f:function(){ ZMIRA.make(ws,q); }}); })(q); }
     btns.push({t:'Farewell'});
-    ZSPIRIT.talk('Mira the Mechanic','#ffd890','So you\'re '+heroName(ps)+'. Sólveig tells me you\'re making soulglass for the forges. Glass alone will melt in that heat — it needs a <b>hearth tray</b> under it. Bring me a realm\'s <b>metal</b> from its island trader and its <b>soul gem</b>, and I\'ll make that realm\'s tray.'+ZTALK.grid(rows),btns,ZMIRA._draw()); };
+    ZSPIRIT.talk('Mira the Mechanic','#ffd890','So you\'re '+heroName(ps)+'. Sólveig tells me you\'re making soulglass for the forges. Glass alone will melt in that heat — it needs a <b>hearth tray</b> under it. Bring me a realm\'s <b>metal</b>, smelted from its fjord mine\'s ore, and its <b>soul gem</b>, and I\'ll make that realm\'s tray.'+ZTALK.grid(rows),btns,ZMIRA._draw()); };
 },0);
 
 // ── round 60 (Kris: "when releasing the spirit, it still shows the old pixel art in the pop-up as well as when talking to fairies") ──

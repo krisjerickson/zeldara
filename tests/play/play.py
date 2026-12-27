@@ -176,7 +176,9 @@ def isle_home(b):
     b.settle(15)
     if not b.js("game.scene.isActive('Island')"): return b.home_world()
     n = b.js("(()=>{ var n=(game.scene.getScene('Island')._islNPCs||[]).find(n=>n.kind==='dock'); return n?[n.x,n.y]:null; })()")
-    if n: b.go(n[0], n[1] + 26, 'dock', 2); pr = b.js("RB.prompt()"); b.tab(1200)
+    for _ in range(3):      # the harbor master may have something to say first
+        if not n or not b.js("game.scene.isActive('Island')||game.scene.isPaused('Island')"): break
+        b.settle(12); b.go(n[0], n[1] + 26, 'dock', 2); b.tab(1500)
     if not b.until("game.scene.isActive('World')", 15): b.finding('S3', 'F2', 'robot: "Sail home" did not leave the isle (%s)' % b.js("RB.prompt()")); b.shot('dock_held'); b.home_world()
 def s_castles(b, q):
     """the castle isles (not the fjord): by the voyage screen, the castle, the teacher's skill"""
@@ -213,8 +215,8 @@ def s_fjord(b, q):
         b.go(s[0], s[1], 'lift', 3); b.shot('fjord_%d_mine' % q); rec['lift'] = b.js("RB.prompt()"); b.tab(1200)
         for _ in range(8):
             if b.js("game.scene.isActive('Dungeon')"): break
-            if b.js("!!document.getElementById('zss152')"): b.shot('fjord_%d_door' % q); b.key('Enter'); b.wait(900)
-            else: b.settle(6, leave=('zss152',)); b.tab(900) if not b.js("!!document.getElementById('zss152')") else None
+            if b.js("!!(document.getElementById('zss152')||document.getElementById('zd177'))"): b.shot('fjord_%d_door' % q); b.key('Enter'); b.wait(1500)
+            else: b.settle(6, leave=('zss152', 'zd177')); b.tab(900) if not b.js("!!document.getElementById('zss152')") else None
         if b.floor_ready(25):
             b.shot('fjord_%d_floor1' % q); b.size('mine floor'); b.fight(8); b.settle(6); I = b.js("(()=>{ var d=game.scene.getScene('Dungeon'), i=d.interactables.find(i=>i.type==='stairs_down'); return i?[i.x,i.y]:null; })()"); rec['floor1'] = b.walk(I[0], I[1], 20, 40) if I else None
         else: b.finding('S3', 'F6', 'robot: fjord %d, the lift did not reach the mine (prompt "%s")' % (q, rec['lift'])); b.shot('fjord_nolift')
@@ -239,6 +241,7 @@ def s_fjord(b, q):
             while time.time() - t < 40 and not b.js("(q=>RB.ps().inventory.indexOf('hearth_tray_'+q)>=0||!!(RB.ps().traysMade||{})[q])", q):
                 o = b.js("(()=>{ var B=[...document.querySelectorAll('button')].filter(b=>b.offsetParent&&!b.disabled&&/tray|make|forge it|yes|craft/i.test(b.textContent)&&!b.closest('#hud')); if(B[0]){ B[0].click(); return B[0].textContent.slice(0,40); } return null; })()"); b.wait(500)
                 if o: rec['traybtn'] = o
+                elif not b.js("RB.ui().length") and not b.js("ZDLG.open"): b.walk(n[0], n[1] + 36, 6, 34); b.tab(800); rec['tabs'] = rec.get('tabs', 0) + 1      # nobody is talking: step up to her and Tab again
                 else: b.key('Space'); b.wait(400)
             rec['tray'] = b.js("(q=>RB.ps().inventory.indexOf('hearth_tray_'+q)>=0||!!(RB.ps().traysMade||{})[q])", q); b.shot('tray_%d' % q); b.settle(20); room_visit(b, 'workshop')
             if not rec['tray']: b.finding('S3', 'F7', 'robot: tray %d not made with Mira' % q)
@@ -472,7 +475,7 @@ def main():
                     b.say('step-end', name=n, sec=round(time.time() - t), mem=mem, errs=er[:3], zwp=b.js("[ZWP.state,ZWP.stats.fb]")); 
                     if n not in ('title', 'asgard'): b.save()
                     i += 1; tries = 0; dump(b, state, S, i)
-                    if i < len(S) and n not in ('title', 'asgard', 'collapse') and rss() > 2100 and b.code: b.say('fresh-browser', rss=rss()); break      # the cloud's memory: on in a new browser, from the save
+                    if i < len(S) and n not in ('title', 'asgard', 'collapse') and rss() > 2650 and b.code: b.say('fresh-browser', rss=rss()); break      # the cloud's memory: on in a new browser, from the save
         except Exception as e:
             tries += 1; b.say('browser-died', step=S[i][0] if i < len(S) else 'end', e=str(e)[:200], tries=tries)
             if tries >= 3: b.finding('S3', 'robot', 'step %s given up after 3 browsers: %s' % (S[i][0], str(e)[:120])); i += 1; tries = 0
