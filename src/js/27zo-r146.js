@@ -45,9 +45,15 @@ var ZSPAWN146={ legacy:false }, ZWEAP146={ elWeakOnly:true };      // round 146:
 // 6b (the Tab survey, tests/tab_survey.py: Elder Runa stood 0.9 tiles from the Mirrowby waystone — the case Kris met): village folk keep at least
 //   4 tiles from every waystone, door and gate; one standing closer is moved out along the same line (and its home spot with it).
 setInterval(function(){ try{ var ws=game.scene.getScene('World'); if(!ws||!ws.wd||!ws.sys.isActive())return; var T=TILE, pts=[];
-    (ws.wd.waystones||[]).forEach(function(w){ pts.push([(w.x+0.5)*T,(w.y+0.5)*T]); }); (ws.wd.gates||[]).forEach(function(g){ pts.push([(g.x+0.5)*T,(g.y+0.5)*T]); });
+    (ws.wd.waystones||[]).forEach(function(w){ pts.push([(w.x+0.5)*T,(w.y+0.5)*T,1]); }); (ws.wd.gates||[]).forEach(function(g){ pts.push([(g.x+0.5)*T,(g.y+0.5)*T]); });
     (ws.wd.buildings||[]).forEach(function(b){ if(b.worldX!=null)pts.push([b.worldX+(b.w||0)*T/2,b.worldY+(b.h||0)*T]); });
     (ws._villageNPCs||[]).concat(ws._folk||[]).forEach(function(n){ var o=n.spr||n.cont||n.sprite||n, x=o.x!==undefined?o.x:n.x, y=o.y!==undefined?o.y:n.y; if(x==null)return;
-      pts.forEach(function(p){ var d=Math.hypot(x-p[0],y-p[1]); if(d<4*T){ var k=(4*T-d)+2, ux=(x-p[0])/(d||1), uy=(y-p[1])/(d||1); if(!d){ ux=1; uy=0; }
-          ['x','hx','homeX','sx','spawnX','baseX'].forEach(function(f){ if(typeof n[f]==='number')n[f]+=ux*k; }); ['y','hy','homeY','sy','spawnY','baseY'].forEach(function(f){ if(typeof n[f]==='number')n[f]+=uy*k; });
+      /* Dec 27 (Kris: Elder Runa "goes in an unrealistic loop walking to the left … and then popping over to the right"; "runa is talking about the waystone, but she is not near it"):
+         this push moved a walking villager's CURRENT place every second — a 1–4 tile jump (the pop) — while her wander walked her back (the loop). Now only a
+         villager's home spot is moved and she walks there herself; one with no home spot (a standing NPC) is still moved. Waystones keep folk 2.6 tiles away
+         (out of the stone's Tab reach, near enough to be beside it); doors and gates 4. */
+      pts.forEach(function(p){ var R=(p[2]?2.6:4)*T, d=Math.hypot(x-p[0],y-p[1]); if(d<R){ var k=(R-d)+2, ux=(x-p[0])/(d||1), uy=(y-p[1])/(d||1); if(!d){ ux=1; uy=0; }
+          var home=typeof n.hx==='number'||typeof n.homeX==='number';
+          (home?['hx','homeX']:['x','sx','spawnX','baseX']).forEach(function(f){ if(typeof n[f]==='number')n[f]+=ux*k; }); (home?['hy','homeY']:['y','sy','spawnY','baseY']).forEach(function(f){ if(typeof n[f]==='number')n[f]+=uy*k; });
+          if(home){ if(typeof n.tx==='number'){ n.tx=n.hx; n.ty=n.hy; n.wait=0; } return; }
           if(o!==n){ o.x+=ux*k; o.y+=uy*k; } x+=ux*k; y+=uy*k; } }); }); }catch(e){} },1000);
