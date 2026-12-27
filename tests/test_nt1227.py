@@ -22,7 +22,11 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     check("a side card stays inside a 1280 x 720 window (R-403)", c is None or c['bot'] <= c['H'], c if c else 'no card shown')
     # the sigil door: the first time into a realm's tower takes you in (R-411)
     g.js("""(()=>{ try{ if(ZCARD.cur)ZCARD.cur.remove(); }catch(e){} var ws=game.scene.getScene('World'), ps=ws.playerState; ps.godMode=true; ps.unlockedSections=[1,2,3,4]; ZSIG.st(ps,2).q=[1,1,1,1]; window.__in=0; ZSIG.door(2,function(){ window.__in=1; ZSS152._through=true; ZD177._through=true; try{ var s=ws.wd.sites.find(x=>x.id==='s2_tower'); ws.scene.sleep('World'); ws.scene.launch('Dungeon',{site:s,floor:0,maxFloors:s.floors,worldScene:ws,theme:'tower'}); }finally{ ZSS152._through=ZD177._through=false; } }); })()""")
-    g.wait(9000); st = g.js("({in:window.__in, dungeon:game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon'), asleep:game.scene.isSleeping('World')})")
+    for _ in range(24):      # the scene plays to its end (Space skips it); on a slow test browser it takes a while
+        g.wait(900)
+        if g.js("!!window.__in&&game.scene.isActive('Dungeon')"): break
+        if _ == 6: g.page.keyboard.press('Space')
+    g.wait(1500); st = g.js("({in:window.__in, dungeon:game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon'), asleep:game.scene.isSleeping('World')})")
     check("after a tower's sigil scene you are inside and the World sleeps (R-411)", st['in'] and st['dungeon'] and st['asleep'], st)
     w = g.js("(()=>{ var W=game.scene.getScene('World')._wr; return W?{parked:W.parked.size,cap:WR_PARK}:null; })()")
     check('the parked ground is let go inside a site (L-v23)', w and w['parked'] == 0 and w['cap'] <= 8, w)
