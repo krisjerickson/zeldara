@@ -27,7 +27,7 @@ JSLIB = r"""(()=>{ if(window.RB)return 1; var RB=window.RB={};
  /* the nearest spot the hero can stand on, round (x,y) */
  RB.free=function(x,y,r0,r1){ var s=RB.sc(); for(var r=r0||0;r<=(r1||6);r++)for(var a=0;a<(r?16:1);a++){ var an=a/16*Math.PI*2+Math.PI/2, xx=x+Math.cos(an)*r*TILE*0.6, yy=y+Math.sin(an)*r*TILE*0.6; if(RB.can(s,xx,yy)&&RB.can(s,xx+3,yy)&&RB.can(s,xx-3,yy))return [xx,yy]; } return null; };
  /* a route over half-tile steps; [] when there is none */
- RB.route=function(x,y,near){ var s=RB.sc(), P=RB.pos(s); if(!P)return []; var st=RB.rm[RB.key(s)]?8:16, R=RB.key(s)==='Dungeon'?400:260, ox=P[0], oy=P[1], gx=Math.round((x-ox)/st), gy=Math.round((y-oy)/st), seen=new Map(), q=[[0,0,-1]], best=0, bd=1e9; seen.set('0,0',1); near=(near||st)/st;
+ RB.route=function(x,y,near){ var s=RB.sc(), P=RB.pos(s); if(!P)return []; var st=RB.rm[RB.key(s)]||(RB.key(s)==='Dungeon'&&Math.hypot(x-P[0],y-P[1])<700)?8:16, R=RB.key(s)==='Dungeon'?400:260, ox=P[0], oy=P[1], gx=Math.round((x-ox)/st), gy=Math.round((y-oy)/st), seen=new Map(), q=[[0,0,-1]], best=0, bd=1e9; seen.set('0,0',1); near=(near||st)/st;
    for(var i=0;i<q.length&&i<60000;i++){ var c=q[i], d=Math.hypot(c[0]-gx,c[1]-gy); if(d<bd){ bd=d; best=i; if(d<=near)break; }
      for(var dd of [[1,0],[-1,0],[0,1],[0,-1]]){ var nx=c[0]+dd[0], ny=c[1]+dd[1], k=nx+','+ny; if(Math.abs(nx)>R||Math.abs(ny)>R||seen.has(k))continue; seen.set(k,1); if(!RB.can(s,ox+nx*st,oy+ny*st))continue; q.push([nx,ny,i]); } }
    var out=[], j=best; while(j>0){ out.push([ox+q[j][0]*st,oy+q[j][1]*st]); j=q[j][2]; } out.reverse(); var z=[]; for(i=0;i<out.length;i++){ var a=out[i-1], b=out[i], e=out[i+1]; if(a&&e&&((a[0]===b[0]&&b[0]===e[0])||(a[1]===b[1]&&b[1]===e[1])))continue; z.push(b); } return {p:z,left:bd*st}; };
@@ -221,7 +221,7 @@ class Bot:
         nm = b['name']; r = dict(boss=nm, phases=0, dealt=0, own=0, forced=0); self.js("(()=>{ window.__fr=[]; var l=performance.now(); window.__frOn=1; (function f(){ var n=performance.now(); window.__fr.push(n-l); l=n; if(window.__frOn)requestAnimationFrame(f); })(); })()"); t0 = time.time(); shot = False; guard = 0
         f = self.js("([x,y])=>{ var f=RB.free(x,y+110,0,6); if(f)RB.set(f[0],f[1]); return f; }", [b['x'], b['y']]); self.jump('teleport to the boss')
         G = "(()=>{ var d=game.scene.getScene('Dungeon'); if(!d||!d.monsters)return null; var L=(d._bossGroup&&d._bossGroup.length?d._bossGroup:d.monsters.filter(m=>m.isBoss)).filter(m=>m&&!m.dead); return {over:!!d._bossDefeated,ph:d._bossPhase||1,ready:!!d._ready&&!d._phaseLock,n:L.length,L:L.map(m=>[(m.def||{}).name,Math.round(m.hp),m.maxHp])}; })()"
-        SET = "(()=>{ var d=game.scene.getScene('Dungeon'), L=(d._bossGroup&&d._bossGroup.length?d._bossGroup:d.monsters.filter(m=>m.isBoss)).filter(m=>m&&!m.dead); L.forEach(m=>{ m.hp=Math.max(1,Math.min(m.hp,Math.ceil(m.maxHp*0.04))); (m.bars||[]).forEach(b=>{ b.hp=0; }); }); return L.length; })()"
+        SET = "(()=>{ var d=game.scene.getScene('Dungeon'), L=(d._bossGroup&&d._bossGroup.length?d._bossGroup:d.monsters.filter(m=>m.isBoss)).filter(m=>m&&!m.dead); L.forEach(m=>{ m.hp=Math.max(1,Math.min(m.hp,Math.ceil(m.maxHp*0.04))); if(m._bp){ m._bp._p2hp=m.hp; m._bp.lastHp=m.hp; } (m.bars||[]).forEach(b=>{ b.hp=0; }); }); return L.length; })()"
         seen = set()
         while time.time() - t0 < 300 and guard < 40:
             guard += 1; self.settle(12, quiet=250); b = self.js(G)
@@ -229,7 +229,9 @@ class Bot:
             if not b['n'] or not b['ready']: self.wait(900); continue
             k = b['ph']; key = (k, tuple(sorted(x[0] for x in b['L'])))
             if k not in seen:
-                seen.add(k); r['phases'] += 1; self.wait(1900 if k == 1 else 900); hp0 = sum(x[1] for x in b['L']); self.fight(cap, True)
+                seen.add(k); r['phases'] += 1; self.wait(1900 if k == 1 else 900)
+                if k > 1: self.near_boss()
+                hp0 = sum(x[1] for x in b['L']); self.fight(cap, True)
                 if len(seen) == 1: self.shot('boss_' + (name or nm or '')); self.size('boss floor ' + (name or ''))
                 elif len(seen) == 2: self.shot('boss_%s_ph2' % (name or nm))
                 b2 = self.js(G)
@@ -237,7 +239,7 @@ class Bot:
                 r['dealt'] += max(0, round(hp0 - sum(x[1] for x in b2['L'])))
             self.js(SET); self.jump('boss to 4 %'); t1 = time.time()
             while time.time() - t1 < 14:
-                self.fight(4, True); b3 = self.js(G)
+                self.near_boss(); self.fight(4, True); b3 = self.js(G)
                 if not b3 or b3['over'] or b3['ph'] != k or not b3['n']: break
             b3 = self.js(G)
             if b3 and not b3['over'] and b3['ph'] == k and b3['n']:
@@ -247,6 +249,10 @@ class Bot:
             self.wait(900)
         fr = self.js("(()=>{ window.__frOn=0; var a=window.__fr.slice(5).sort((x,y)=>x-y); return [Math.round(a[Math.floor(a.length/2)]),Math.round(a[Math.floor(a.length*.95)]),Math.round(a[a.length-1]||0)]; })()")
         r.update(frames=fr, sec=round(time.time() - t0), over=bool(self.js("!!(game.scene.getScene('Dungeon')||{})._bossDefeated"))); self.say('boss', site=name, **r); self.done.setdefault('bosses', []).append(dict(site=name, **r)); self.el('E8', 'G4'); return r
+    def near_boss(self):
+        """the robot walks straight at a foe; over lava and gaps it is set down on ground beside the boss instead (a jump, counted)"""
+        r = self.js("(()=>{ var d=game.scene.getScene('Dungeon'), m=(d._bossGroup||[]).find(m=>!m.dead)||d.monsters.find(m=>m.isBoss&&!m.dead); if(!m||Math.hypot(m.x-d.px,m.y-d.py)<130)return 0; for(var r=60;r<=150;r+=15)for(var a=0;a<16;a++){ var x=m.x+Math.cos(a/16*6.283+1.57)*r, y=m.y+Math.sin(a/16*6.283+1.57)*r; if(RB.can(d,x,y)){ d.px=x; d.py=y; return 1; } } return 0; })()")
+        if r: self.jump('set down beside the boss')
     # ── a site, door to door ──
     def enter_site(self, sid, tab=True):
         s = self.js("(id=>{ var ws=game.scene.getScene('World'), s=ws.wd.sites.find(x=>x.id===id); return s?{x:(s.tx+1.5)*TILE,y:(s.ty+(s.type==='harbor'?3:3.4))*TILE,sec:s.section,floors:s.floors,name:s.name}:null; })", sid)
@@ -311,7 +317,11 @@ class Bot:
             if not self.js("game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon')"): break
             c = self.js("(()=>{ var d=game.scene.getScene('Dungeon'), c=d&&d.interactables&&d.interactables.find(i=>i.type==='boss_chest'); return c?[c.x,c.y,!!c.locked]:null; })()")
             if not c: break
-            self.js("([x,y])=>{ var f=RB.free(x,y+30,0,6); if(f)RB.set(f[0],f[1]); }", c[:2]); self.wait(400); pr = self.js("RB.prompt()"); self.tab(800); self.settle(25); self.wait(1800); self.settle(25)
+            f = self.js("([x,y])=>{ for(var r=30;r<=54;r+=8)for(var a=0;a<24;a++){ var X=x+Math.cos(a/24*6.283+1.57)*r, Y=y+Math.sin(a/24*6.283+1.57)*r; if(RB.can(RB.sc(),X,Y))return [X,Y]; } return null; }", c[:2])
+            if f:
+                w = self.walk(f[0], f[1], 14, 12) if i == 0 else None
+                if not (w and w['ok']): self.js("([x,y])=>RB.set(x,y)", f); self.jump('teleport in a site')
+            self.wait(400); pr = self.js("RB.prompt()"); self.tab(800); self.settle(25); self.wait(1800); self.settle(25)
             if i == 2 and self.js("game.scene.isActive('Dungeon')"): self.say('leave-held', site=sid, prompt=pr, locked=c[2]); self.shot('leave_' + sid)
         ok = self.until("!game.scene.isActive('Dungeon')&&(game.scene.isActive('World')||game.scene.isActive('Island'))", 12)
         if not ok:
@@ -327,8 +337,11 @@ class Bot:
         return self.scene()
     def save(self):
         try:
-            c = self.js("(()=>{ var ws=game.scene.getScene('World'); try{ if(ws&&ws._save)ws._save(); }catch(e){} for(var n of ['exportCode','code','export']){ if(ZSave&&typeof ZSave[n]==='function'){ try{ var p=ZSave.cur?ZSave.cur():null; var r=ZSave[n](ZSave.pid||(p&&p.id),ZSave.slot||1); if(r&&String(r).indexOf('ZLD1:')===0)return r; }catch(e){} } } var raw=localStorage.getItem('qoz_v2'); for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i), v=localStorage.getItem(k); if(v&&v.length>400&&/maxHp/.test(v)&&(!raw||v.length>raw.length))raw=v; } return raw?'RAW:'+raw:null; })()")
-            if c: self.code = c
+            if self.scene().startswith('none'): return False
+            c = self.js("(()=>{ var ws=game.scene.getScene('World'); try{ if(ws&&ws._save)ws._save(); }catch(e){} var C=ZSave.current; return C?ZSave.exportCode(C.pid,C.slot):null; })()")
+            if c:
+                self.code = c
+                open(self.out + '/save.txt', 'w').write(c)
             return bool(c)
         except Dead: raise
         except Exception as e: self.say('save-failed', e=str(e)[:200]); return False

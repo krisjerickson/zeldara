@@ -86,16 +86,16 @@ def s_village(b):
     if b.cfg['hero'] == 'm': B.reverse()
     for q in B:
         r = b.go(q['x'], q['y'], q['t'], 4); pr = b.js("RB.prompt()"); b.size('street'); b.tab(400)
-        IN = "game.scene.isActive('Building')||game.scene.isActive('GloryRoom')"
+        IN = "game.scene.isActive('Building')||game.scene.isPaused('Building')||game.scene.isActive('GloryRoom')||game.scene.isPaused('GloryRoom')"
         if not b.until(IN, 9): 
             b.settle(8)
             b.js("([x,y])=>RB.set(x,y)", [q['x'], q['y']]); b.wait(500); pr = b.js("RB.prompt()"); b.tab(400)
             if not b.until(IN, 7): b.finding('S3', 'D2', 'robot: Tab at the %s did not enter (prompt "%s", ui %s)' % (q['t'], pr, b.js("RB.ui()"))); b.shot('nodoor_' + q['t']); continue
-        if b.js("game.scene.isActive('GloryRoom')"): deeds_room(b); continue
+        if b.js("game.scene.isActive('GloryRoom')||game.scene.isPaused('GloryRoom')"): deeds_room(b); continue
         b.until("!!(RB.sc()&&RB.sc()._imap)", 6); room_visit(b, q['t'])
 def deeds_room(b):
     """the Hall of Deeds: up the carpet, the altar, the tapestry's Tab, behind a pillar, out by the door"""
-    b.wait(1200); b.settle(12); rec = dict(size=b.size('Hall of Deeds')); b.shot('hall_of_deeds'); W = b.js("[ZGR153.W,ZGR153.H]"); rec['up'] = b.walk(W[0] / 2, 380, 16, 30); rec['prompt'] = b.js("RB.prompt()"); b.tab(800); rec['ui'] = b.js("RB.ui()"); b.shot('hall_tapestry'); b.key('Escape'); b.wait(400); b.settle(8)
+    b.wait(1200); b.settle(20, quiet=1800); rec = dict(size=b.size('Hall of Deeds')); b.shot('hall_of_deeds'); W = b.js("[ZGR153.W,ZGR153.H]"); rec['up'] = b.walk(W[0] / 2, 380, 16, 30); rec['prompt'] = b.js("RB.prompt()"); b.tab(800); rec['ui'] = b.js("RB.ui()"); b.shot('hall_tapestry'); b.key('Escape'); b.wait(400); b.settle(8)
     rec['pillar'] = b.walk(W[0] * .24, W[1] * .5, 8, 20); b.shot('hall_pillar'); b.walk(W[0] / 2, W[1] * .8, 12, 30); b.g.hold('ArrowDown', 2600); b.wait(700); rec['out'] = b.js("game.scene.isActive('World')")
     if not rec['out']: b.finding('S3', 'D6', 'robot: walking down did not leave the Hall of Deeds'); b.shot('hall_held'); b.home_world()
     b.say('deeds', **rec); b.done.setdefault('rooms', []).append('hall'); b.el('D6', 'M9')
@@ -334,6 +334,12 @@ def s_death(b):
 def s_forge(b, i):
     rec = dict(forge=i + 1, floors=[])
     for f in ((1, 2, 4) if b.cfg['half'] == i % 2 else (3, 4)):
+        if f == 1 or (f == 3 and b.cfg['half'] != i % 2):      # in by its own door first
+            b.jump('forges risen (sandbox)'); b.js("(i=>SBSAGA.go(function(ws,ps){ SBSAGA.rise(ws,ps); for(var j=0;j<i;j++)SBSAGA.add(ps.inventory,SBSAGA.KEYS[j]); }))", i); b.wait(4000); b.settle(12); d = b.js("(i=>{ var d=_volcanoSiteDefs().find(d=>d.id===SBSAGA.VIDS[i]); return d?[(d.tx+1.5)*TILE,(d.ty+3.6)*TILE]:null; })", i)
+            if d:
+                b.go(d[0], d[1], 'forge door', 2); b.wait(500); b.shot('forge%d_door' % (i + 1)); pr = b.js("RB.prompt()"); b.tab(1500); b.settle(25, quiet=1500); b.wait(1500); b.settle(10); rec['door'] = [pr, b.scene()]
+                if not b.js("game.scene.isActive('Dungeon')"): b.finding('S3', 'H6', 'robot: Tab at forge %d (prompt "%s") did not go in' % (i + 1, pr))
+                b.home_world()
         b.jump('forge floor (sandbox)'); b.js("([i,f])=>SBSAGA.forge(i,f)", [i, f])
         if not b.until("(f=>{ var d=game.scene.getScene('Dungeon'); return game.scene.isActive('Dungeon')&&d._ready&&d.floor===f; })(%d)" % (f - 1), 50): b.settle(15); 
         if not b.js("game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon')"): b.finding('S2', 'H6', 'forge %d floor %d did not open (%s)' % (i + 1, f, b.scene())); b.home_world(); continue
@@ -447,6 +453,7 @@ def main():
     i = 0; state = dict(steps={}); w, h = (844, 390) if cfg.get('phone') else (1280, 720); q = ('?touch=1' if cfg.get('phone') else ''); 
     if cfg.get('season'): q += ('&' if q else '?') + 'x=1'
     tries = 0; first = only is None and frm is None
+    if not first and os.path.isfile(out + '/save.txt'): b.code = open(out + '/save.txt').read()
     while i < len(S) and time.time() - b.t0 < budget:
         try:
             with harness.game(new=None, painted=True, w=w, h=h, query=q, real=True) as g:
@@ -465,11 +472,20 @@ def main():
                     b.say('step-end', name=n, sec=round(time.time() - t), mem=mem, errs=er[:3], zwp=b.js("[ZWP.state,ZWP.stats.fb]")); 
                     if n not in ('title', 'asgard'): b.save()
                     i += 1; tries = 0; dump(b, state, S, i)
+                    if i < len(S) and n not in ('title', 'asgard', 'collapse') and rss() > 2100 and b.code: b.say('fresh-browser', rss=rss()); break      # the cloud's memory: on in a new browser, from the save
         except Exception as e:
             tries += 1; b.say('browser-died', step=S[i][0] if i < len(S) else 'end', e=str(e)[:200], tries=tries)
             if tries >= 3: b.finding('S3', 'robot', 'step %s given up after 3 browsers: %s' % (S[i][0], str(e)[:120])); i += 1; tries = 0
         dump(b, state, S, i)
     b.say('END', reached=S[i - 1][0] if i else None, steps='%d/%d' % (i, len(S)), minutes=round((time.time() - b.t0) / 60), findings=len(b.find)); dump(b, state, S, i)
+def rss():
+    m = 0
+    for p in os.listdir('/proc'):
+        if p.isdigit():
+            try:
+                if b'type=renderer' in open('/proc/%s/cmdline' % p, 'rb').read(): m = max(m, int(open('/proc/%s/statm' % p).read().split()[1]) * 4 // 1024)
+            except Exception: pass
+    return m
 def dump(b, state, S, i):
     json.dump(dict(path=b.name, cfg=b.cfg, minutes=round((time.time() - b.t0) / 60, 1), reached=S[i - 1][0] if i else None, steps_done=i, steps=len(S), restarts=b.restarts, jumps=b.jumps, touched=sorted(b.touched), sizes=b.sizes, stuck=b.stuck, findings=b.find, errors=b.errs[:40], done=b.done, timing=state['steps']), open(b.out + '/result.json', 'w'), indent=1, default=str)
 if __name__ == '__main__': main()
