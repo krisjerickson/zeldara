@@ -33,3 +33,20 @@ setTimeout(function () { if (!ZPT1226.on || typeof ZFX156 === 'undefined') retur
   var c0 = ZFX156.clear; ZFX156.clear = function (sc) { var ks = ZPT1226.keysOf(sc && sc._fx156); var r = c0.apply(this, arguments); ZPT1226.drop(ks); return r; };
   if (typeof DungeonScene !== 'undefined') { var cr = DungeonScene.prototype.create;
     DungeonScene.prototype.create = function () { var sc = this; try { sc.events.once('shutdown', function () { ZPT1226.drop(ZPT1226.keysOf(sc._fx156)); }); } catch (e) {} return cr.apply(this, arguments); }; } }, 0);
+//   R-264 (Kris, Lab d1223_lamps, Dec 25: "we thinned out the wrong ones … more tall street lanterns, and not the lanterns sitting on the ground …
+//   the default should be tall street lanterns (the metal one and the wooden one on the left image)"; Dec 26: ground lanterns about 1 in 5):
+//   a tall street lantern (lt7_lamps_1 the iron post, lt7_lamps_2 the wooden post) by every building and round the Green, the separate door
+//   lanterns gone (each building's painting gets its own lantern later, R-265), and a stone ground lantern at about one spot in five. The
+//   spacing rules stay (posts at least 5 tiles apart; nothing within 3 tiles of another light: R-144). ?lamps1226=0 for the Dec 23 thinning.
+var ZLAMP1226 = { on: ZPT1226.on && !(typeof location !== 'undefined' && /[?&]lamps1226=0/.test(location.search)), TALL: ['lt7_lamps_1', 'lt7_lamps_2'], GROUND: ['lt7_lanterns_5', 'lt7_lamps_4'], EVERY: 5 };
+setTimeout(function () { if (!ZLAMP1226.on || typeof ZLAMP1223 === 'undefined') return;
+  /* the districts' posts (27zzze ZD162): the iron post in the market streets, the wooden post round the old heart, both among the homes, a post by every building (the spacing thins them) */
+  if (typeof ZD162 !== 'undefined' && ZD162.D) { var D = ZD162.D; D.market.posts = ['lt7_lamps_1']; D.civic.posts = ['lt7_lamps_2']; D.homes.posts = ['lt7_lamps_2', 'lt7_lamps_1']; ['market', 'civic', 'homes', 'harbour'].forEach(function (k) { if (D[k]) D[k].every = 1; }); }
+  var isGround = function (im) { var k = (im.texture && im.texture.key) || ''; return im._v160 === 'door' || /lanterns_5|lamps_4|lamps_5|vl9_lamp_4/.test(k); };
+  ZLAMP1223.thin = function (ws) { var Q = ws._v160; if (!Q || !Q.lamps || Q.thin1223) return; Q.thin1223 = 1; var TL = TILE, keep = [], drop = [], n = 0, g = 0;
+    var far = function (im, d) { return keep.every(function (k) { return Math.hypot(k.x - im.x, k.y - im.y) >= TL * d; }); };
+    Q.lamps.filter(function (im) { return im._d162 === 'gate'; }).forEach(function (im) { keep.push(im); });      /* the great stone lamps out at the gates stay */
+    Q.lamps.filter(function (im) { return im._d162 !== 'gate' && !isGround(im); }).forEach(function (im) { if (far(im, ZLAMP1223.POST)) { keep.push(im); n++; } else drop.push(im); });      /* the tall street lanterns first, 5 tiles apart */
+    Q.lamps.filter(function (im) { return im._d162 !== 'gate' && isGround(im); }).forEach(function (im) { if (g < Math.floor((n + g + 1) / ZLAMP1226.EVERY) && far(im, ZLAMP1223.NEAR_DOOR)) { keep.push(im); g++; } else drop.push(im); });      /* then a ground lantern at about one light in five, never within 3 tiles of another */
+    drop.forEach(function (im) { [im._v160g, im._v161p, im].forEach(function (o) { try { if (o) o.destroy(); } catch (e) {} }); });
+    Q.lamps = Q.lamps.filter(function (im) { return drop.indexOf(im) < 0; }); ZLAMP1223.last = ZLAMP1226.last = { tall: n, ground: g, dropped: drop.length }; }; }, 0);
