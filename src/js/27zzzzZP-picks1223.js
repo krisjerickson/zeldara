@@ -80,9 +80,16 @@ var ZPK1223 = { off: function (k) { try { return new RegExp('[?&]' + k + '=0').t
   /* lift any label that would cover another; the prompts give way to the names. Measured right after _dtxProject has set each label's
      own place (no lift yet), so the result is the same every frame — Dec 24 (Kris: "the labels are jumping up and down … while you do
      nothing"): the measure took the lift off a rect that never had it, so every other pass flipped between lifted and not. */
+  /* L-R27 (Dec 27): a label's size comes from a ResizeObserver, its place from the numbers _dtxProject just wrote. Asking the page
+     (getBoundingClientRect) every other frame forced a layout there and then, 10 to 1,200 ms on a cold one. */
+  ZPK1223.RO = typeof ResizeObserver === 'function' ? new ResizeObserver(function (es) { es.forEach(function (e) { var b = e.borderBoxSize && (e.borderBoxSize[0] || e.borderBoxSize), t = e.target._zlt; if (t) { t._zlw = b ? b.inlineSize : e.contentRect.width; t._zlh = b ? b.blockSize : e.contentRect.height; } }); }) : null;
+  ZPK1223.rect = function (t) { var el = t._el; if (!ZPK1223.RO) { var b = el.getBoundingClientRect(); return { l: b.left, r: b.right, top: b.top, bot: b.bottom }; }
+    if (!t._zlo) { t._zlo = 1; el._zlt = t; ZPK1223.RO.observe(el); }
+    var m = /translate\((-?[\d.]+)px, ?(-?[\d.]+)px\)/.exec(el.style.transform), w = t._zlw || 0, h = t._zlh || 0; if (!m) return { l: 0, r: 0, top: 0, bot: 0 };
+    var l = +m[1] - t.originX * w, y = +m[2] - t.originY * h; return { l: l, r: l + w, top: y, bot: y + h }; };
   ZPK1223.lay = function (scene) { var L = scene._dtx; if (!L || L.length < 2) return; var fr = (scene._zlayF = (scene._zlayF || 0) + 1);
     var vis = L.filter(function (t) { return t.active && t._el && t._el.style.display !== 'none' && t.scrollFactorX !== 0; });
-    if (fr % 2 === 0 || !scene._zlayK || scene._zlayK !== vis.length) { scene._zlayK = vis.length; var R = vis.map(function (t, i) { var b = t._el.getBoundingClientRect(); return { t: t, i: i, l: b.left, r: b.right, top: b.top, bot: b.bottom, p: ZPK1223.PROMPT.test(String(t.text || '')) ? 1 : 0 }; });
+    if (fr % 2 === 0 || !scene._zlayK || scene._zlayK !== vis.length) { scene._zlayK = vis.length; var R = vis.map(function (t, i) { var b = ZPK1223.rect(t); return { t: t, i: i, l: b.l, r: b.r, top: b.top, bot: b.bot, p: ZPK1223.PROMPT.test(String(t.text || '')) ? 1 : 0 }; });
       R.sort(function (a, b) { return a.p - b.p || a.i - b.i; }); var placed = [];
       R.forEach(function (q) { var dy = 0, w = q.r - q.l, hgt = q.bot - q.top; if (w < 2 || hgt < 2) { q.t._zdy = 0; return; }
         for (var n = 0; n < 8; n++) { var hit = null; for (var k = 0; k < placed.length; k++) { var o = placed[k]; if (q.l < o.r - 1 && q.r > o.l + 1 && q.top + dy < o.bot - 1 && q.bot + dy > o.top + 1) { hit = o; break; } } if (!hit) break; dy = hit.top - q.bot - 2; }

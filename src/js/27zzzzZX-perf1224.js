@@ -52,8 +52,8 @@ var ZPERF1224 = { on: !/[?&]perf1224=0/.test(location.search), els: {}, memo: { 
   if (typeof DungeonScene !== 'undefined' && typeof ZFX !== 'undefined' && ZFX.key) { var cr0 = DungeonScene.prototype.create;
     DungeonScene.prototype.create = function () { var r = cr0.apply(this, arguments); var sc = this;
       try { if (!sc.isLastFloor || typeof ZScn === 'undefined') return r; var I = (ZScn.META || {}).items || {}, ids = Object.keys(I).filter(function (k) { return /^bfx_/.test(k); }), pages = {};
-        ids.forEach(function (k) { var e = I[k]; if (e && e[0]) pages[e[0]] = 1; }); var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im && im.decode ? im.decode().catch(function () {}) : null; }).filter(Boolean);
-        var q = ids.slice(), go = function () { if (!sc.sys || !sc.sys.isActive() || !q.length) { sc.events.off('update', go); return; } var t0 = performance.now(); while (q.length && performance.now() - t0 < 4) { try { ZFX.key(sc, q.shift()); } catch (e) {} } };
+        ids.forEach(function (k) { var e = I[k]; if (e && e[0]) pages[e[0]] = 1; }); var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im && typeof ZDEC !== 'undefined' ? ZDEC.page(p) : im && im.decode ? im.decode().catch(function () {}) : null; }).filter(Boolean);
+        var q = ids.slice(), go = function () { if (!sc.sys || !sc.sys.isActive() || !q.length) { sc.events.off('update', go); return; } var t0 = performance.now(); while (q.length && performance.now() - t0 < 4) { try { var k1 = q.shift(), f1 = function () { ZFX.key(sc, k1); }; if (typeof ZDEC !== 'undefined') ZDEC.cut(f1); else f1(); } catch (e) {} } };
         Promise.all(D).then(function () { if (sc.sys && sc.sys.isActive()) sc.events.on('update', go); });      /* only once the pages are decoded: the first cut from an undecoded page was the 150 ms */ } catch (e) {} return r; }; }
   /* 2 · the building footprints, listed once per world */
   if (typeof ZR166 !== 'undefined' && ZR166.inBld) {
