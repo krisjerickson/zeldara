@@ -242,6 +242,9 @@ function villagePlan(stage,ok,water){
     P('fence',22,8,7,1,{kind:'stone'},true); for(var sh=0;sh<3;sh++)P('sheep',23+sh*2,10,1,1,{},true); }      /* round 86c (Kris: "you can currently walk through some things that you shouldn't … sheep"): the sheep and their dry-stone wall stop you */
   if(st>=3&&LM165.clock)P('ship163',LM165.clock[0],LM165.clock[1],3,3,{id:'vb_clocktower',lm:'clock',light:1},true);
   if(st>=1&&LM165.relic)P('ship163',LM165.relic[0],LM165.relic[1],4,3,{id:'vb_relic_hall',lm:'relic',light:1},true);
+  /* Dec 27 (Kris: "the relic hall needs a landing path below it like the other buildings have"; Bible D-R landing): the paved landing row under its door, as every core building has (171), and the clock tower's too */
+  if(st>=1&&LM165.relic&&!/[?&]land1227=0/.test((typeof location!=='undefined'&&location.search)||''))for(var lr=0;lr<4;lr++)setK(LM165.relic[0]+lr,LM165.relic[1]+3,'vpave');
+  if(st>=3&&LM165.clock&&!/[?&]land1227=0/.test((typeof location!=='undefined'&&location.search)||''))for(var lc=0;lc<3;lc++)setK(LM165.clock[0]+lc,LM165.clock[1]+3,'vpave');
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };

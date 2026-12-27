@@ -15,7 +15,7 @@ var ZIN = { on: !/[?&]input1223=0/.test(location.search || ''), last: null,
   sync: function () { var m = ZIN.mode(), b = document.body; if (!b) return; ['touch', 'kb', 'pad'].forEach(function (k) { b.classList.toggle('zin-' + k, k === m); }); },
   /* the on-screen names of the keys, for touch */
   TOUCH: { Space: 'the ⚔ button', Tab: 'tap', Alt: 'the roll button', Ctrl: 'the bow button', X: 'the spell button', Z: 'the skill button', Shift: 'the shield button', P: 'the potion button', N: 'the familiar button', M: 'the mount button', C: 'the ammo button', V: 'the Godsbane button',
-    B: 'the little map', Q: '☰ → Map & Quests', I: '☰ → Inventory', T: '☰ → Tome', Esc: 'the ☰ menu', WASD: 'the thumbstick', 'WASD/arrows': 'the thumbstick', 'Space bar': 'the ⚔ button' },
+    B: 'the little map', Q: '☰ → Quests', I: '☰ → Inventory', T: '☰ → Tome', Esc: 'the ☰ menu', WASD: 'the thumbstick', 'WASD/arrows': 'the thumbstick', 'Space bar': 'the ⚔ button' },
   words: function (s) { if (typeof s !== 'string' || !ZIN.on) return s; var m = ZIN.mode();
     if (m === 'pad') { s = s.replace(/journal \(Q\)/g, 'journal (Start → Saga)'); try { return typeof ZPAD !== 'undefined' && ZPAD.words ? ZPAD.words(s) : s; } catch (e) { return s; } }      /* Dec 24 (the lore check, S9): the journal's Q on a controller */
     s = s.replace(/journal \(Q\)/g, m === 'touch' ? 'journal (☰ → Saga)' : 'journal (Esc → Saga)');

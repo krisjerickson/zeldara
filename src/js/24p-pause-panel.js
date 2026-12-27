@@ -17,7 +17,7 @@ var ZPAUSE={ on:true, last:'map',
   ws:function(){ try{ return game.scene.getScene('World'); }catch(e){ return null; } },
   shown:function(id){ var e=document.getElementById(id); return !!(e&&e.style.display!=='none'&&e.offsetParent!==null); },
   TABS:[
-    {id:'map',ic:'🗺️',n:'Map & Quests',el:['modal-map','modal-quests'],open:function(){ if(typeof openWorldMap==='function')openWorldMap(); }},
+    {id:'map',ic:'🗺️',n:'Map & Saga',el:['modal-map','modal-quests'],open:function(){ if(typeof openWorldMap==='function')openWorldMap(); }},
     {id:'inventory',ic:'🎒',n:'Inventory',el:['modal-inventory'],is:function(){ return typeof ZINV==='undefined'||!/^(magic|skills|spells)$/.test(ZINV.filter); },open:function(){ if(typeof ZINV!=='undefined'&&/^(magic|skills|spells)$/.test(ZINV.filter))ZINV.filter='all'; ZPAUSE.inv(); }},
     {id:'skills',ic:'✨',n:'Skills & Familiars',el:['modal-inventory'],is:function(){ return typeof ZINV!=='undefined'&&/^(magic|skills|spells)$/.test(ZINV.filter); },open:function(){ if(typeof ZINV!=='undefined'&&!/^(skills|spells)$/.test(ZINV.filter))ZINV.filter='skills'; ZPAUSE.inv(); }},
     {id:'mounts',ic:'🐎',n:'Mounts',el:['modal-mounts'],open:function(){ if(typeof toggleModal==='function')toggleModal('mounts'); }},
@@ -104,7 +104,7 @@ window.doReturnToTitle=function(){ if(!confirm('Save and go back to the title sc
     if(e.key==='Escape'){ if(ZPAUSE.shown('modal-sound')){ e.preventDefault(); e.stopImmediatePropagation(); ZPAUSE.resume(); return; }
       var open=typeof _openOverlays==='function'?_openOverlays().length:0; if(!open&&ZPAUSE.can()&&!((document.getElementById('zdlg')||{}).childElementCount)&&!document.getElementById('zcut')){ var sc=typeof _activePlayScene==='function'?_activePlayScene(false):null; var key=sc&&sc.sys.settings.key;
         if(key==='World'||key==='Dungeon'||key==='Building'||key==='Island'){ e.preventDefault(); e.stopImmediatePropagation(); ZPAUSE.open(); } } return; }
-    if(k==='q'&&!e.ctrlKey&&!e.metaKey&&ZPAUSE.can()){ e.preventDefault(); e.stopImmediatePropagation(); if(ZPAUSE.cur()==='map')ZPAUSE.resume(); else ZPAUSE.go('map'); } },true);
+    if(k==='q'&&!e.ctrlKey&&!e.metaKey&&ZPAUSE.can()){ e.preventDefault(); e.stopImmediatePropagation(); var qt=ZPAUSE.tab('saga')?'saga':'map'; /* Dec 27 (Kris): Q opens Quests, the journal */ if(ZPAUSE.cur()===qt)ZPAUSE.resume(); else ZPAUSE.go(qt); } },true);
   var go=function(){ ZPAUSE.wire(); ZPAUSE.strip(); setInterval(ZPAUSE.sync,220); };
   if(document.readyState==='loading')window.addEventListener('DOMContentLoaded',go); else go();
   window.addEventListener('load',function(){ setTimeout(ZPAUSE.wire,600); });
