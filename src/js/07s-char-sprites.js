@@ -210,7 +210,7 @@ CH('npc','Village shops','npc_jeweler','Iva the Jeweler',['person','polish','#2a
 CH('npc','Village shops','npc_apothecary','Morwen the Sorcerer',['person','stir','#3a2a5a,#1a1a2a,#b070ff,#c0a0ff,#e0d0e0,#1a1a2a','wizard,robe,potion,long'],
   'The Sorcerer\'s Apothecary','A tall sorceress in a starry pointed hat, violet robe and a bubbling potion.','Swirls the potion; purple sparks rise.');
 CH('npc','Village shops','npc_merchant','Benno the Baker',['person','knead','#f0e8d8,#8a6a4a,#d8a050,#201810,#f0c8a0,#8a5a2a','chefhat,apron,bread,rosy,big'],
-  'The Merchant (bakery & food)','Round-cheeked, flour on his apron, a tall chef\'s hat and a fresh loaf.','Kneads and lifts a warm loaf.');
+  'The Bakery','Round-cheeked, flour on his apron, a tall chef\'s hat and a fresh loaf.','Kneads and lifts a warm loaf.');
 
 // ── NPCs · the four craftsmen (freed from the towers) ──
 CH('npc','Craftsmen','crafts_1','Bram the Builder',['person','hammer','#c89040,#4a3a2a,#e8e0c0,#201810,#e8b890,#6a4a2a','cap,beard,belt,hammer,big'],

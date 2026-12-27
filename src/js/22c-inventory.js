@@ -70,8 +70,8 @@ var ZINV={filter:'all',sel:null,timer:null,
     h+='<div class="zv-row">'+ZINV.LOW.map(function(s){ return ZINV.slot(ps,s,true); }).join('')+'<span class="zv-gap"></span>'+
       ZINV.quick('Mount'+(mnt?' — '+mnt.n:' (none)')+' [M]',mnt?ZIcon.of(mnt,1.7):ZIcon.html('ui_mount','🐎',1.7,'zv-empty'),!!mnt,'toggleModal(\'mounts\')')+
       ZINV.quick('Familiar'+(fam?' — '+fam.n:' (none)')+' [N]',fam?ZIcon.of(fam,1.7):ZIcon.html('ui_familiar','🐾',1.7,'zv-empty'),!!fam,'showQuickPick(\'familiar\')')+
-      ZINV.quick('Potion'+(pot?' — '+ITEMS[pot].name:' (none)')+' [P]',pot?ZIcon.item(pot,1.9):ZIcon.html('ui_potion','🧪',1.7,'zv-empty'),!!pot,'showQuickPick(\'potion\')')+
-      ZINV.quick('Food'+(fd?' — '+ITEMS[fd].name:' (none)')+' [O]',fd?ZIcon.item(fd,1.9):ZIcon.html('ui_food','🍞',1.7,'zv-empty'),!!fd,'showQuickPick(\'food\')')+'</div>';
+      ZINV.quick('Potion'+(pot?' — '+ITEMS[pot].name:' (none)'),pot?ZIcon.item(pot,1.9):ZIcon.html('ui_potion','🧪',1.7,'zv-empty'),!!pot,'showQuickPick(\'potion\')')+
+      ZINV.quick('Food'+(fd?' — '+ITEMS[fd].name:' (none)'),fd?ZIcon.item(fd,1.9):ZIcon.html('ui_food','🍞',1.7,'zv-empty'),!!fd,'showQuickPick(\'food\')')+'</div>';
     h+='<div class="zv-rings">'; for(var r=1;r<=10;r++)h+=ZINV.slot(ps,'ring'+r,true); h+='</div>';
     var S=function(ico,fb,lbl,val){ return '<div class="zv-st">'+ZIcon.html(ico,fb,1.25)+'<span>'+lbl+'</span><b>'+val+'</b></div>'; };
     h+='<div class="zv-stats">'+S('ui_heart','❤️','Health',ps.hp+' / '+ps.maxHp)+((ps.equip&&ps.equip.spell)||(ps.spellsLearned||[]).length?S('ui_mana','💧','Mana',Math.floor(ps.mana||0)+' / '+ps.maxMana):'')+S('ui_attack','⚔️','Attack',st.atk)+S('ui_defend','🛡️','Defense',st.def)+S('ui_gold','💰','Gold',ps.gold)+S('ui_xp','⭐','Experience',ps.xp+' / '+(_xpNeed(ps.level)))+

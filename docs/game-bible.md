@@ -74,7 +74,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | ID | Element | Expect | Test | Past |
 |---|---|---|---|---|
 | D1 | Village stages 1–5 | Grows one stage per master builder freed (Bram, Mira, Dunn, Vela): houses, harbour, shipyard, fountains, statues, lighthouse | [V] each stage (sandbox) | — |
-| D2 | Every enterable building | Labeled, enterable from the front, a painted exterior; Tab prompt at the door: tavern, shop, home, forge, guild, armory, clothing, jeweler, apothecary (potion tower), merchant, stables, library, Mira's workshop, Glimmerhall, Hall of Deeds, Relic Hall, town hall, Smeltery | [F] enter and leave each; [V] label + exterior | R-46 |
+| D2 | Every enterable building | Labeled, enterable from the front, a painted exterior; Tab prompt at the door: tavern, shop, home, forge, guild, armory, clothing, jeweler, apothecary (potion tower), bakery (Benno’s; type `merchant` in code), stables, library, Mira's workshop, Glimmerhall, Hall of Deeds, Relic Hall, town hall, Smeltery | [F] enter and leave each; [V] label + exterior | R-46 |
 | D3 | Interiors | 14 × 10 rooms dressed for their trade and the season, painted furniture (no wrong pieces such as cake cases on a relic table) | [V] every interior | R-42 |
 | D4 | Your home | One room (the old second room removed), your bed, your twin's bed (Tab wakes them) | [F] | R-22 |
 | D5 | The Relic Hall | Its own building beside your home from day one; inside: trophy wall (Tab to choose), three tables for relics, chest; out at the bottom to the village | [F][V] | R-38 |
@@ -499,3 +499,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-279 | (run 5) the Hall of Deeds draws the hero 1.90× | M9 | open | the M9 sweep in every room |
 | R-280 | (run 5) Mira's workshop shows "(shut)" while open | D2, J2 | open | the workshop's label |
 | R-208 | (update) Kris said yes to 0.34 | P3, D17 | Dec 26 patch (27zzzzZZ) | `tests/test_pt1226.py` |
+| R-281 | "update from merchant to bakery for Benno" (Dec 26, chat) | D2, D5 | Dec 26 patch c: the sign, the door prompt, the Tome ("The Baker"), the character sheet | `tests/test_food1226.py` |
+| R-282 | "Ok for the building sizes to change slightly" (Dec 26, chat, on the building repaints) | D14 | answered: a repaint may come back slightly bigger | the lot and blocking checked per painting when it lands |
+| R-283 | "lanterns painted [unlit], with lighting at night for the night buildings" (Dec 26, chat) | D14, P7 | answered: one unlit painting per building; the game lights the lantern at night | lanterns dark by day, lit at night |
+| R-284 | "propose some additional food items to come from Benno … how to balance food from Benno and other places … unique things and mechanics from each source" (Dec 26, chat) | B11, D5 | proposal in the Lab's Food tab (F1–F9) | — |
