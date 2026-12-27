@@ -107,6 +107,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | E10 | Leaving | Back in the world at the door; HUD restored | [F] | — |
 | E11 | The rush | The chase/mob at the door by difficulty | [F] | — |
 | E12 | Mine pieces (adit) | Rails flat on open floor under you; carts, rubble, timbers solid against back walls, never blocking a corridor; hidden-hero outline | [V][S] | R-43, R-44b, R-45 |
+| E13 | Boss arenas (Kris, Dec 27) | The site's last room is phase 1; later phases keep their own arenas. Every arena: a rectangular border (pits, moats and pillars only inside); at most 3 other monsters in it; the boss not there until you walk in — near the middle it gathers out of a rune circle in its own color (Gemini clips later, wave A); then the arena locks (a glowing rune wall neither you nor the monsters cross) and the camera comes 25% closer (1.6 → 2.0); the whole arena revealed. Boss heights (pick C): 30% smaller, held at 2–3× the hero, the last forms (Surtharn, Solmyrk) up to 4× | [S] `tests/test_arena1227.py`; [V] the locked arena | R-300 |
 
 ## F — Islands, sea, fjords
 
@@ -564,3 +565,4 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-282 | "Ok for the building sizes to change slightly" (Dec 26, chat, on the building repaints) | D14 | answered: a repaint may come back slightly bigger | the lot and blocking checked per painting when it lands |
 | R-283 | "lanterns painted [unlit], with lighting at night for the night buildings" (Dec 26, chat) | D14, P7 | answered: one unlit painting per building; the game lights the lantern at night | lanterns dark by day, lit at night |
 | R-284 | "propose some additional food items to come from Benno … how to balance food from Benno and other places … unique things and mechanics from each source" (Dec 26, chat) | B11, D5 | proposal in the Lab's Food tab (F1–F9) | — |
+| R-300 | boss arenas: "minimal other monsters … max 3 … walk into the arena area before the boss shows up … zoomed in on by ~25%, and locked … boss sizes … about 2-3 times the height of the heroes … entire arena should always be revealed … borders of the arenas rectangular" (Dec 27, Lab arena1227; answers: C, code now + Gemini later, own arenas locked, rune wall) | E8, E13 | Dec 27 (27zzzzZZb-arena1227) | `tests/test_arena1227.py` |
