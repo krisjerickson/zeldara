@@ -478,6 +478,9 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-433 | (run 6) the twelve side guardians were painted on Dec 17 but still wore the elite's figure (three of realm 2's were the same troll) | E8, M8 | Dec 27: each wears its painting, the second form from half health | `tests/test_nt1227.py`; each side site's boss |
 | R-434 | (run 6) the mines were labeled "(Tower)" | F6 | Dec 27: "(Mine)" | the label at each mine mouth |
 | R-435 | (run 6) dotted yellow pixels on the ground round Cinderheim's tower: slivers of lava a pixel or two wide | C2, M8 | open | the ground west of Dawn Sanctum |
+| R-436 | (run 6) the isles' docks on dry ground, the rowboat on the sand; you landed on top of the harbor master | F2, W3 | Dec 27: the sea comes in round every isle's dock; you land one tile further out | each isle's landing |
+| R-437 | (run 6) the jeweler's six gems in one thin column beside their headings | D5 | Dec 27 (the counter shared a class with the journal) | the jeweler's counter |
+| R-438 | (run 6) the sigil quarter's "Onward" under the hotbar at 1280×720 | E2, J2 | Dec 27: the bars step aside | the first quarter of any realm |
 
 Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the home's doorstep. **R-274** fixed: the isles' lighthouse was put on the nearest shore to where you start, and on an isle that is the dock itself; it now keeps 7 tiles away. **R-271** the boss card now sits above the hotbar, which hides while it is up. **R-275** you arrive beside the arena's stairs, not in the arch. **R-276** by design (round 64d: the oval under each foe is the only solid part). **R-277** a robot fault: the guards and side bosses finish by plain blows. **R-278** the exit's label steps aside while a boss is near. **R-280** the workshop's prompt follows its door.
 
