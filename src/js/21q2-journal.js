@@ -32,11 +32,11 @@ var ZJOUR={ on:true,
         add({id:'dungeon'+r,r:r,t:'Defeat '+(D?ZJOUR.nm(D):'the boss dungeon')+'\'s guardian'+(mt?' — the '+mt.n.toLowerCase()+(r<4?' crosses '+ZJOUR.RN[r+1]:''):'')+(gem?', and '+gem.name+', which Mira needs':''),done:has('s'+r+'_dungeon'),S:D});
         var n=SP?SP.count(ps,r):0, lat=I('soulglass_lattice_'+r)||hg(r);
         add({id:'spirits'+r,r:r,t:'Free 6 spirits of '+ZJOUR.RN[r]+' at their bindstones'+(lat?'':' ('+Math.min(n,6)+' / 6)'),done:lat||n>=6});
-        add({id:'lattice'+r,r:r,t:'Sólveig fuses '+ZJOUR.RN[r]+'\' lattice in the Glimmerhall',done:lat}); })(r); }
+        add({id:'lattice'+r,r:r,t:'Sólveig fuses '+ZJOUR.RN[r]+'\'s lattice in the Glimmerhall',done:lat}); })(r); }
     var mOpen=M&&M.open(ps);
     add({id:'castle',t:'Clear any island castle — it opens Mira\'s workshop in the village',done:!!mOpen});
     for(var q=1;q<=4;q++){ (function(q){ var metal=M&&ITEMS[M.METAL[q]], gem=M&&ITEMS[M.GEM[q]];
-      add({id:'tray'+q,t:'Mira\'s '+ZJOUR.RS[q]+' hearth tray — '+(metal?metal.name:'the metal')+' from '+(M?M.ISLE[q]:'the island')+'\'s trader and '+(gem?gem.name:'the soul gem'),done:I(M?M.TRAY(q):'hearth_tray_'+q)||hg(q)}); })(q); }
+      add({id:'tray'+q,t:'Mira\'s '+ZJOUR.RS[q]+' hearth tray — '+(metal?metal.name:'the metal')+' (ore from '+(typeof ZMINE!=='undefined'&&ZMINE.R[q]?ZMINE.R[q].fjord:'the realm\'s fjord mine')+', smelted at home) and '+(gem?gem.name:'the soul gem'),done:I(M?M.TRAY(q):'hearth_tray_'+q)||hg(q)}); })(q); }
     var forges=typeof ZFR146!=='undefined'&&ZFR146.on?ZFR146.any(ps):(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps)), fd=ps.forgesDone||[], FN=typeof VOLC_ORDER!=='undefined'?VOLC_ORDER:[];
     add({id:'sov',t:'The Sovereign staff from the apothecary (6,000 gold; it can be made once the forges rise)',done:I('sov_staff')||lode});
     ['Ember','Cinder','Clinker','Ash'].forEach(function(F,i){ var vid=FN[i]; add({id:'forge'+(i+1),t:'The '+F+' Forge — win its key, and make '+ZJOUR.RS[i+1]+' Heartglass at its hearth',done:(vid&&fd.indexOf(vid)>=0&&hg(i+1))||lode,S:vid?(wd.sites||[]).find(function(s){ return s.id===vid; }):null}); });
@@ -58,7 +58,7 @@ var ZJOUR={ on:true,
     if(ps.rollQ>0||ps.canRoll||(ps.f170&&ps.f170.err))st.push({id:'roll',t:'The Tumbler\'s Lesson — Pia\'s pins',sub:ps.canRoll?'the roll (Alt) is yours':'on the meadow just north of the village; the reward: the roll',done:!!ps.canRoll,trk:'roll'});
     if(st.length)G.push({n:'Oswin\'s first tasks',L:st});
     if(typeof ZNPCQ!=='undefined'){ var vq=ZNPCQ.journalRows(ws); if(vq.length)G.push({n:'Villagers\' requests',L:vq}); }      /* round 113 */
-    var isl=[]; ul.forEach(function(r){ var S=(wd.sites||[]).find(function(s){ return s.section===r&&s.type==='harbor'&&!s.castle; }); if(!S)return; isl.push({id:S.id,t:(M?M.ISLE[r]:'The island')+' — a familiar',sub:'its trader sells '+(M&&ITEMS[M.METAL[r]]?ITEMS[M.METAL[r]].name:'the realm\'s metal')+', which Mira needs for '+ZJOUR.RS[r]+' tray · Lv '+ZJOUR.LV[r]+'+',done:cq.indexOf('s'+r+'_harbor')>=0,S:S,r:r}); });
+    var isl=[]; ul.forEach(function(r){ var S=(wd.sites||[]).find(function(s){ return s.section===r&&s.type==='harbor'&&!s.castle; }); if(!S)return; isl.push({id:S.id,t:(M?M.ISLE[r]:'The island')+' — a familiar',sub:'it gives you the realm\'s familiar, and one of the four sigil quarters · Lv '+ZJOUR.LV[r]+'+',done:cq.indexOf('s'+r+'_harbor')>=0,S:S,r:r}); });
     if(isl.length)G.push({n:'Islands',L:isl});
     var cas=(wd.sites||[]).filter(function(s){ return s.type==='harbor'&&s.castle&&ex(s); }).map(function(s){ var C=typeof CASTLE_ISLANDS!=='undefined'&&CASTLE_ISLANDS[s.castle], sk=C&&ITEMS[C.skill]; return {id:s.id,t:(C?C.name:'A castle isle'),sub:'a skill'+(sk?': '+sk.name:'')+((ps.castlesDone||[]).length?'':' — the first castle opens Mira\'s workshop (the Saga needs it)'),done:(ps.castlesDone||[]).indexOf(s.castle)>=0,S:s,r:s.section}; });
     if(cas.length)G.push({n:'Castle isles',L:cas,all:typeof CASTLE_ISLANDS!=='undefined'?Object.keys(CASTLE_ISLANDS).length:12});

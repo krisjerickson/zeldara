@@ -19,19 +19,22 @@
 var ZMG1224 = { on: !/[?&]mg1224=0/.test((typeof location !== 'undefined' && location.search) || ''),
   P: function (id) { try { return typeof ZHUD !== 'undefined' && ZHUD.pic ? ZHUD.pic(id) : null; } catch (e) { return null; } },
   bg: function (el, id, size) { var u = ZMG1224.P(id); if (!el || !u) return false; el.style.backgroundImage = 'url("' + u + '")'; el.style.backgroundSize = size || '100% 100%'; el.style.backgroundRepeat = 'no-repeat'; el.style.backgroundColor = 'transparent'; el.style.border = 'none'; return true; },
-  img: function (parent, id, cls, css) { var u = ZMG1224.P(id); if (!parent || !u) return null; var im = parent.querySelector('img.' + cls); if (!im) { im = document.createElement('img'); im.className = cls; im.alt = ''; im.style.cssText = css || ''; parent.insertBefore(im, parent.firstChild.nextSibling); } if (im.getAttribute('src') !== u) im.src = u; return im; },
+  img: function (parent, id, cls, css) { var u = ZMG1224.P(id); if (!parent || !u) return null; var im = parent.querySelector('img.' + cls); if (!im) { im = document.createElement('img'); im.className = cls; im.alt = ''; im.style.cssText = css || ''; parent.insertBefore(im, parent.firstChild ? parent.firstChild.nextSibling : null);      /* Dec 27 (R-432): an empty scene has no first child — this threw, and the rock was never drawn */ } if (im.getAttribute('src') !== u) im.src = u; return im; },
   /* the shared kit on any game window */
   kit: function (root, panelSel, trackSel, bandSel, markSel, btnSel) { var p = root.querySelector(panelSel);
-    if (ZMG1224.bg(p, 'mg_panel')) { p.style.padding = '34px 40px 30px'; p.style.boxShadow = 'none'; }
+    /* Dec 27 (R-430): the panel stretched as one picture, so its frame grew with the window and the words sat on the iron and the gold. In nine
+       pieces the corners keep their size, the sides and the wood stretch, and the words keep to the wood. */
+    var pu = p && ZMG1224.P('mg_panel'); if (pu) { p.style.boxSizing = 'border-box'; p.style.width = 'min(620px,96vw)'; p.style.maxHeight = '96vh'; p.style.background = 'none'; p.style.borderRadius = '0'; p.style.boxShadow = 'none'; p.style.border = '50px solid transparent';
+      p.style.borderImage = 'url("' + pu + '") 35% 23% 35% 23% fill / 78px / 0 stretch'; p.style.padding = '8px 26px 10px'; }
     root.querySelectorAll(trackSel).forEach(function (t) { if (ZMG1224.bg(t, 'mg_track')) { t.style.height = '34px'; t.style.overflow = 'visible'; } });
     root.querySelectorAll(bandSel).forEach(function (b) { ZMG1224.bg(b, 'mg_band'); });
     root.querySelectorAll(markSel).forEach(function (m) { if (ZMG1224.bg(m, 'mg_marker', 'contain')) { m.style.width = '18px'; m.style.marginLeft = '-9px'; m.style.top = '-8px'; m.style.bottom = '-8px'; m.style.backgroundPosition = 'center'; } });
-    root.querySelectorAll(btnSel).forEach(function (b) { if (ZMG1224.bg(b, 'mg_button')) { b.style.minWidth = '170px'; b.style.padding = '12px 20px'; b.style.color = '#fff6d6'; b.style.textShadow = '0 1px 2px #000';
+    root.querySelectorAll(btnSel).forEach(function (b) { if (ZMG1224.bg(b, 'mg_button')) { b.style.minWidth = '170px'; b.style.padding = '12px 30px'; b.style.whiteSpace = 'nowrap'; b.style.flexShrink = '0'; b.style.fontSize = '15px'; b.style.color = '#fff6d6'; b.style.textShadow = '0 1px 2px #000';
       var dn = function () { ZMG1224.bg(b, 'mg_button_down'); setTimeout(function () { ZMG1224.bg(b, 'mg_button'); }, 140); }; b.addEventListener('mousedown', dn); b._mgDn = dn; } }); },
   press: function (root) { root.querySelectorAll('button').forEach(function (b) { if (b._mgDn) b._mgDn(); }); },
   /* the mine's games (ZMINE.box makes #zmine) */
   mine: function () { var o = document.getElementById('zmine'); if (!o || o._mg) return; o._mg = 1;
-    ZMG1224.kit(o, '.zm-p', '.zm-bar, .zm-heat', '.zm-bar b, .zm-heat b', '.zm-bar i', 'button');
+    ZMG1224.kit(o, '.zm-p', '.zm-bar, .zm-heat', '.zm-bar b, .zm-heat b', '.zm-bar i', 'button:not(.zf-k):not(.zf-b)');      /* Dec 27 (R-431): not the vein stones or the roof beams — as 170 px rune-stone buttons they ran off the window */
     var t = (o.querySelector('.zm-t') || {}).textContent || '', p = o.querySelector('.zm-p');
     if (/Fire and strike/.test(t)) { var wrap = document.createElement('div'); wrap.className = 'mg-scene'; wrap.style.cssText = 'position:relative;height:150px;margin:4px 0 2px;display:flex;justify-content:center;align-items:flex-end'; var x = o.querySelector('.zm-x'); x.parentNode.insertBefore(wrap, x.nextSibling);
       o._mgRock = wrap; ZMG1224.rockDraw(o, 0); }
@@ -44,6 +47,7 @@ var ZMG1224 = { on: !/[?&]mg1224=0/.test((typeof location !== 'undefined' && loc
     var u = ZMG1224.P('mg_rock_' + Math.max(0, Math.min(4, n))) || ZMG1224.P('mg_rock_0'); if (r.getAttribute('src') !== u) r.src = u;
     if (shake) { r.style.transform = 'translateX(-4px)'; setTimeout(function () { r.style.transform = 'translateX(4px)'; }, 70); setTimeout(function () { r.style.transform = ''; }, 140); } },
   mineTick: function (o) { var st = (o.querySelector('.zm-st') || {}).textContent || '', x = (o.querySelector('.zm-x') || {}).textContent || '';
+    if (o._mgRock && !o._mgRock.querySelector('img.mg-rock')) ZMG1224.rockDraw(o, Math.max(0, o._mgN || 0));
     if (o._mgRock) { var m = /strikes (\d+) \/ 4/.exec(st), n = m ? +m[1] : 0; if (/A load of ore in the cart/.test(x) && n === 0) n = 4; var miss = /only rings/.test(x) && o._mgLastX !== x; if (n !== o._mgN || miss) { ZMG1224.rockDraw(o, n, miss); o._mgN = n; } o._mgLastX = x; }
     if (o._mgSmelt) { var w = o._mgSmelt, c = /The clamp: (\d+) \/ 5/.exec(st);
       if (c) { var k = +c[1], id = k >= 4 ? 'mg_clamp_2' : k >= 2 ? 'mg_clamp_1' : 'mg_clamp_0'; var im = w.querySelector('img.mg-clamp'); if (ZMG1224.P(id)) { if (!im) { im = document.createElement('img'); im.className = 'mg-clamp'; im.style.height = '120px'; w.appendChild(im); } im.src = ZMG1224.P(id); } }

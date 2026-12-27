@@ -25,7 +25,7 @@ var ZMIRA={ on:true, COST:150,
     if(document.getElementById('fairy-talk')&&document.getElementById('fairy-talk').style.display!=='none')return;
     for(var q=1;q<=4;q++){ if(ps.soulGems[q]||ps.completedQuests.indexOf('s'+q+'_dungeon')<0)continue; ps.soulGems[q]=1; var gid=ZMIRA.GEM[q]; ps.inventory.push(gid); var G=ZMIRA.GREAT[q], I=ITEMS[gid];
       if(typeof Tome!=='undefined'&&Tome.see)try{ Tome.see('item',gid); }catch(e){}
-      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\'s cruelest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of the '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
+      if(typeof ZSPIRIT!=='undefined'&&ZSPIRIT.talk)ZSPIRIT.talk(G.n,ZSPIRIT.COL,'<b>The chains are broken, '+heroName(ps)+'.</b> I was '+G.was+'. The '+ZMIRA.REALM[q]+'\'s cruelest Binder kept me in the deep of his hold — the greatest of the spirits he caught.<br><br>Take this: <b>'+I.name+'</b>, the heart of '+ZMIRA.REALM[q]+'. Mira the Mechanic will know what to do with it.',[{t:'I will take it to her'}],ZSPIRIT._drawSpirit(true));
       else showNotif('💎 '+G.n+' gives you the '+I.name+'!','#9fe8ff');
       if(typeof ZSAVE!=='undefined')try{ ZSAVE.auto('a soul gem'); }catch(e){} if(ws._emitUI)ws._emitUI(); return; } },
   // ── Mira's workshop door ──
@@ -33,6 +33,7 @@ var ZMIRA={ on:true, COST:150,
   check:function(ws){ if(!ws.player)return false; var D=ZMIRA.door(), ps=ws.playerState; if(!D||Math.hypot(ws.player.x-D.x,ws.player.y-D.y)>TILE*1.6){ if(ws._interactPrompt&&ws._interactPrompt._zsp==='mira'){ ws._interactPrompt.destroy(); ws._interactPrompt=null; } return false; }
     var t=ZMIRA.open(ps)?'[Tab] Enter Mira\'s Workshop':'Mira\'s Workshop (shut)';
     if(!ws._interactPrompt||ws._interactPrompt._zsp!=='mira'){ if(ws._interactPrompt)ws._interactPrompt.destroy(); ws._interactPrompt=domText(ws,D.x,D.y-40,t,{fontSize:'10px',color:'#ffd890',fontFamily:'Segoe UI',stroke:'#000',strokeThickness:3,align:'center'}).setOrigin(.5,1).setDepth(20); ws._interactPrompt._zsp='mira'; }
+    else if(ws._interactPrompt.setText&&ws._interactPrompt.text!==t)ws._interactPrompt.setText(t);      /* Dec 27 (R-280): it said "(shut)" for as long as you stood there after the workshop opened */
     if(Phaser.Input.Keyboard.JustDown(ws.keys.TAB)){ if(ZMIRA.open(ps))ws._enterBuilding({type:'workshop'});
       else showNotif('⚙ A note on Mira\'s door: "Off fixing the Cragland lift. Clear one of the island castles and come and see me — I have a job for you."','#ffd890'); }
     return true; },
@@ -42,7 +43,7 @@ var ZMIRA={ on:true, COST:150,
       rows+='<div style="margin:3px 0">'+['','🌿','💧','⛰','🔥'][q]+' <b>'+ITEMS[tr].name+'</b>: '+(done?'<span style="color:#9fe8ff">made ✓</span>':(c(m)?'✓ ':'✗ ')+ITEMS[m].name+(c(m)?'':' <small>(the '+ZMIRA.ISLE[q]+' trader)</small>')+' · '+(c(g)?'✓ ':'✗ ')+ITEMS[g].name+(c(g)?'':' <small>(the '+ZMIRA.REALM[q]+' boss dungeon)</small>'))+'</div>';
       if(!done&&c(m)&&c(g))(function(q){ btns.push({t:'Make the '+ITEMS[ZMIRA.TRAY(q)].name+' ('+ZMIRA.COST+'g)',f:function(){ ZMIRA.make(ws,q); }}); })(q); }
     btns.push({t:'Farewell'});
-    ZSPIRIT.talk('Mira the Mechanic','#ffd890','So you\'re '+heroName(ps)+'. Sólveig tells me you\'re making soulglass for the forges. Glass alone will melt in that heat — it needs a <b>hearth tray</b> under it. Bring me a realm\'s <b>metal</b> from its island trader and its <b>soul gem</b>, and I\'ll make that realm\'s tray.'+'<div style="margin-top:8px;font-size:11px">'+rows+'</div>',btns,ZMIRA._draw()); },
+    ZSPIRIT.talk('Mira the Mechanic','#ffd890','So you\'re '+heroName(ps)+'. Sólveig tells me you\'re making soulglass for the forges. Glass alone will melt in that heat — it needs a <b>hearth tray</b> under it. Bring me a realm\'s <b>metal</b>, smelted from its fjord mine\'s ore, and its <b>soul gem</b>, and I\'ll make that realm\'s tray.'+'<div style="margin-top:8px;font-size:11px">'+rows+'</div>',btns,ZMIRA._draw()); },
   make:function(ws,q){ var ps=ws.playerState, m=ZMIRA.METAL[q], g=ZMIRA.GEM[q]; if(ps.gold<ZMIRA.COST){ showNotif('Mira: "'+ZMIRA.COST+' gold for the coal and the molds, I\'m afraid."','#ffb070'); return; }
     if(!ZMIRA.has(ps,m)||!ZMIRA.has(ps,g))return; ZMIRA.take(ps,m); ZMIRA.take(ps,g); ps.gold-=ZMIRA.COST; ps.inventory.push(ZMIRA.TRAY(q)); ps.traysMade=ps.traysMade||{}; ps.traysMade[q]=1;
     if(typeof ZSFX!=='undefined')try{ ZSFX.play('levelup'); }catch(e){}
@@ -63,7 +64,7 @@ var ZMIRA={ on:true, COST:150,
   var MET=[null,['Sea-silver','🥈',300,'bright silver that never tarnishes in salt'],['Bog-iron','⚙️',450,'dark iron drawn from the bogs, tough as roots'],['Fire-bronze','🥉',600,'red-gold bronze cast in the island\'s vents'],['Rime-steel','🔩',750,'blue-white steel quenched in glacier water']];
   for(var q=1;q<=4;q++){
     ITEMS[ZMIRA.GEM[q]]={name:GEMS[q][0],icon:GEMS[q][1],slot:'key',sell:0,tomeHint:'Given by the great spirit freed when you win the '+R[q]+'\' boss dungeon',desc:'The soul gem of the '+R[q]+': '+GEMS[q][2]+'. Mira sets it in the '+F[q]+' Hearth Tray.'};
-    ITEMS[ZMIRA.METAL[q]]={name:MET[q][0],icon:MET[q][1],slot:'key',sell:0,buy:MET[q][2],tomeHint:'Sold by the trader on '+ZMIRA.ISLE[q],desc:MET[q][3]+'. Mira casts the '+F[q]+' Hearth Tray from it.'};
+    ITEMS[ZMIRA.METAL[q]]={name:MET[q][0],icon:MET[q][1],slot:'key',sell:0,buy:MET[q][2],tomeHint:'Smelted at home from the ore of '+['','Greyhollow Fjord','Mistfall Fjord','Ironwall Fjord','Ashmouth Fjord'][q],desc:MET[q][3]+'. Mira casts the '+F[q]+' Hearth Tray from it.'};
     ITEMS[ZMIRA.TRAY(q)]={name:F[q]+' Hearth Tray',icon:'🍽️',slot:'key',sell:0,tomeHint:'Made by Mira from '+MET[q][0]+' and the '+GEMS[q][0],desc:'A tray of '+MET[q][0]+' with the '+GEMS[q][0]+' set in its heart — it holds against the '+F[q]+' Forge\'s heat. Lay the '+F[q]+' Soulglass Lattice in it at the forge\'s hearth to make its Heartglass.'}; }
   // the familiar islands' traders sell their realm's metal (castle islands copy their realm's island, so they sell it too) — HARBOR_ISLANDS is declared further on
   setTimeout(function(){ if(typeof HARBOR_ISLANDS!=='undefined')for(var k=1;k<=4;k++){ var I=HARBOR_ISLANDS[k]; if(I&&I.shopItems&&I.shopItems.indexOf(ZMIRA.METAL[k])<0)I.shopItems.push(ZMIRA.METAL[k]); } },0);

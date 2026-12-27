@@ -1,0 +1,36 @@
+"""Deep play-test run 6 (Dec 27) — the checks for that night's fixes (src/js/27zzzzZZ1-nt1227.js and the files it names).
+Run after node build.mjs:  python3 tests/test_nt1227.py"""
+import os, sys, time
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+from harness import game
+res = []
+def check(n, ok, info=''):
+    res.append(bool(ok)); print(('  ✓ ' if ok else '  ✗ ') + n + (('  ' + str(info)[:240]) if info != '' else ''), flush=True)
+WAY = "(q=>{ var ws=game.scene.getScene('World'), w=ws.wd.waystones.find(x=>x.region===q); ws.playerState.godMode=true; ws.player.x=w.x*TILE+16; ws.player.y=(w.y+2)*TILE+16; ws.player.cont.setPosition(ws.player.x,ws.player.y); return true; })"
+def arrive(g, q, ms=16000):
+    """the seconds from arriving to a painted screen; the welcome that opens on the way is left open, as a reader leaves it"""
+    g.js('(' + WAY + ')(%d)' % q); g.wait(250); t = time.time(); ok = g.chunks(ms); return round(time.time() - t, 1), ok, g.js("({box:!!ZDLG.open, paused:game.scene.isPaused('World')})")
+with game(new=True, painted=True, w=1280, h=720) as g:
+    g.wait(4000)
+    check('the module is on', g.js("typeof ZNT1227!=='undefined'&&ZNT1227.on"))
+    for q in (3, 4):
+        s, ok, st = arrive(g, q)
+        check('realm %d is painted behind its welcome (L-v22, R-401)' % q, ok, {'s': s, **st})
+        g.js("(()=>{ ZDLG._q=[]; for(var i=0;i<6&&ZDLG.open&&ZDLG.cur;i++)ZDLG.cur.close(); })()"); g.wait(1500)
+    # the side card stays on the screen (R-403)
+    c = g.js("""(async()=>{ if(typeof ZCARD==='undefined'||!ZCARD.show)return null; ZCARD.show({who:'Runa',icon:'📜',text:Array(12).fill('one more line of what this realm holds').join('<br>'),btns:[{t:'Good'}]}); await new Promise(r=>setTimeout(r,600)); var d=ZCARD.cur; if(!d)return null; var r=d.getBoundingClientRect(); return {top:Math.round(r.top),bot:Math.round(r.bottom),H:innerHeight}; })()""")
+    check("a side card stays inside a 1280 x 720 window (R-403)", c is None or c['bot'] <= c['H'], c if c else 'no card shown')
+    # the sigil door: the first time into a realm's tower takes you in (R-411)
+    g.js("""(()=>{ try{ if(ZCARD.cur)ZCARD.cur.remove(); }catch(e){} var ws=game.scene.getScene('World'), ps=ws.playerState; ps.godMode=true; ps.unlockedSections=[1,2,3,4]; ZSIG.st(ps,2).q=[1,1,1,1]; window.__in=0; ZSIG.door(2,function(){ window.__in=1; ZSS152._through=true; ZD177._through=true; try{ var s=ws.wd.sites.find(x=>x.id==='s2_tower'); ws.scene.sleep('World'); ws.scene.launch('Dungeon',{site:s,floor:0,maxFloors:s.floors,worldScene:ws,theme:'tower'}); }finally{ ZSS152._through=ZD177._through=false; } }); })()""")
+    g.wait(9000); st = g.js("({in:window.__in, dungeon:game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon'), asleep:game.scene.isSleeping('World')})")
+    check("after a tower's sigil scene you are inside and the World sleeps (R-411)", st['in'] and st['dungeon'] and st['asleep'], st)
+    w = g.js("(()=>{ var W=game.scene.getScene('World')._wr; return W?{parked:W.parked.size,cap:WR_PARK}:null; })()")
+    check('the parked ground is let go inside a site (L-v23)', w and w['parked'] == 0 and w['cap'] <= 8, w)
+    # a phase is not a clear (R-402)
+    f = g.js("""(async()=>{ var d=game.scene.getScene('Dungeon'), ws=d.worldScene, s=d._site; d.scene.restart(Object.assign({},d._initData,{floor:s.floors-1,floorStates:{},arriveAt:null,bossPhase:1})); await new Promise(r=>setTimeout(r,9000)); d=game.scene.getScene('Dungeon');
+        var ps=ws.playerState, sum=()=>[(ps.siteClears||{})[s.id]||0,((ps.glory||{})[s.id]||[]).reduce((a,b)=>a+(+b||0),0)], n=BossPhases.count(d._bossKey||d._getBossKey())||1, a=sum(), b=d.monsters.find(m=>m.isBoss); if(!b||n<2)return {skip:1,n:n}; b.hp=0; d._onBossDefeated(b); return {phases:n,before:a,after:sum(),down:!!d._bossDefeated}; })()""")
+    check('the first phase of a many-phase boss is not a clear (R-402)', f.get('phases', 0) > 1 and not f['down'] and f['before'] == f['after'], f)
+    errs = [e for e in g.errs if 'favicon' not in e and 'GL Driver' not in e]
+    check('no page errors', not errs, errs[:3])
+print('%d passed, %d failed' % (sum(res), len(res) - sum(res)))
+sys.exit(0 if all(res) else 1)

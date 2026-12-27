@@ -41,10 +41,10 @@ var ZQMAP={ on:true, _c:null, _t:0,
   next:function(ws){ ws=ws||ZQMAP.ws(); if(!ws||!ws.playerState)return null; var ps=ws.playerState, wd=ws.wd, cq=ps.completedQuests||[], has=function(k){ return cq.indexOf(k)>=0; }, RN=function(r){ return (typeof WM_REGION_NAMES!=='undefined'&&WM_REGION_NAMES[r])||('region '+r); };
     for(var r=1;r<=4;r++){ var T=ZQMAP.siteOf(wd,'s'+r+'_tower'), Dn=ZQMAP.siteOf(wd,'s'+r+'_dungeon'); if(has('s'+r+'_tower')&&has('s'+r+'_dungeon'))continue;
       var G=T&&typeof _bossSiteGate==='function'?_bossSiteGate(ps,T,wd.sites):null;
-      if(G&&!G.open&&G.sigil){ var Q=ZQMAP.sigilSites(ws,r); return {t:'Gather the four quarters of the '+RN(r)+'\'s sigil stone ('+G.done+' / '+G.need+') to open its boss tower — the journal (Q) says where',S:Q[0]||null}; }
-      if(G&&!G.open){ var L0=(G.left||[]).filter(function(B){ return B&&B.id!=null&&isFinite(B.tx); }); return {t:'Clear the treasure sites of the '+RN(r)+' ('+G.done+' / '+G.need+') to unseal its boss tower and dungeon',S:L0[0]||null}; }
-      if(!has('s'+r+'_tower'))return {t:'Free the master builder in the '+RN(r)+'\'s boss tower'+(r<4?' — he opens the way into the next realm':''),S:T};
-      if(!has('s'+r+'_dungeon'))return {t:'Defeat the boss of the '+RN(r)+'\'s dungeon'+(Dn&&_wmGives(Dn)?' ('+_wmGives(Dn)+')':''),S:Dn}; }
+      if(G&&!G.open&&G.sigil){ var Q=ZQMAP.sigilSites(ws,r); return {t:'Gather the four quarters of '+RN(r)+'\'s sigil stone ('+G.done+' / '+G.need+') to open its boss tower — the journal (Q) says where',S:Q[0]||null}; }
+      if(G&&!G.open){ var L0=(G.left||[]).filter(function(B){ return B&&B.id!=null&&isFinite(B.tx); }); return {t:'Clear the treasure sites of '+RN(r)+' ('+G.done+' / '+G.need+') to unseal its boss tower and dungeon',S:L0[0]||null}; }
+      if(!has('s'+r+'_tower'))return {t:'Free the master builder in '+RN(r)+'\'s boss tower'+(r<4?' — he opens the way into the next realm':''),S:T};
+      if(!has('s'+r+'_dungeon'))return {t:'Defeat the boss of '+RN(r)+'\'s dungeon'+(Dn&&_wmGives(Dn)?' ('+_wmGives(Dn)+')':''),S:Dn}; }
     if(typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps)){ var fd=(ps.forgesDone||[]).length; if(fd<4)return {t:'The four forges have risen — the next forge awaits ('+fd+' / 4 lit)',S:null}; return {t:'Muspelheim, the Spirit Saga and beyond — see the Quest journal',S:null}; }
     return null; },
   // the side panel block

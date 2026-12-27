@@ -31,6 +31,9 @@ function _islShape(c,o){ var land=o.land||'land', lobes=o.lobes||[[48,50,34,37,0
   var j=function(v){ return v+c.R.i(-3,3); };
   c.line('path',[[48,73],[j(44),66],[j(51),58],[j(45),49],[j(51),39],[j(45),30],[48,23]],1.9,7); c.line('path',[[j(47),56],[j(38),54],[j(30),49],[23,46]],1.6,6); c.line('path',[[j(49),48],[j(58),51],[j(66),47],[73,47]],1.6,6);
   c.blob('plaza',48,77,5.5,0.1,null,3.5); c.blob('plaza',48,20,4,0.1,null,3); c.blob('plaza',38,79,1.8,0.05,null,1.6);
+  /* Dec 27 (R-436): on the wide isles (Sunflower, Frost, Cinder …) the land ran on past the dock: a plank deck on grass and the rowboat on the sand.
+     The sea always comes in round the dock's outer half; the boat (50, 88) floats beside it */
+  for(var sy=84;sy<H;sy++)for(var sx=34;sx<63;sx++){ var de=Math.hypot((sx-48.5)/11,(sy-95)/8.4); if(de<1)c.set(sx,sy,'sea'); else if(de<1.2)c.set(sx,sy,'shallow'); }
   c.rect('pier',47,84,3,8); }
 // the village, the dock and the adventure clearing (shared by every design)
 function _islDress(c,o){ o=o||{};

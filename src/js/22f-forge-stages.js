@@ -21,7 +21,7 @@
   ZForge.realms=function(ps){ var U=(ps&&ps.unlockedSections)||[1]; return Math.max.apply(null,[1].concat(U)); };
   ZForge.lock=function(ps,id){ var s=STAGE[id]; if(!s||!ps)return null;
     if(s==='forges'){ var ok=typeof _finalQuestUnlocked==='function'&&_finalQuestUnlocked(ps); return ok?null:{short:'when the forges rise',why:'The smith can only work the Sovereign heat once the Forges of Muspelheim have risen (all four boss dungeons and all four master builders\' towers).'}; }
-    if(ZForge.realms(ps)>=s)return null; return {short:'when the '+REALM[s]+' open',why:'The smith learns this heat when the '+REALM[s]+' are free — beat the '+REALM[s-1]+'\' boss tower and its master builder teaches it.'}; };
+    if(ZForge.realms(ps)>=s)return null; return {short:'when '+REALM[s]+' opens',why:'The smith learns this heat when '+REALM[s]+' is free — beat '+REALM[s-1]+'\'s boss tower and its master builder teaches it.'}; };
   // the tree: a padlock on locked tiles
   var node0=ZForge.node; ZForge.node=function(ps,id){ var h=node0.apply(ZForge,arguments), L=ZForge.lock(ps,id); if(!L||ZForge.owns(ps,id))return h;
     return h.replace('class="zf-node','class="zf-node zf-lock').replace(/<s>(⚒ ready|forged before)<\/s>/,'').replace(/<\/button>$/,'<s class="zf-lk">🔒 '+L.short+'</s></button>'); };

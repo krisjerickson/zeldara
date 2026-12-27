@@ -37,9 +37,11 @@ with harness.game(new=True, painted=True, w=1280, h=720, query=os.environ.get('Q
         if setup: g.js(setup)
         if settle: g.wait(settle)
         # Dec 25 (run 4, L-v16): a realm's first welcome (Runa's "Welcome to Cinderheim!") pauses the World — close it before timing
-        for _ in range(8):
-            if not g.js("(()=>{ try{ return !!(typeof ZDLG!=='undefined'&&ZDLG.open); }catch(e){ return false; } })()"): break
-            pg.keyboard.press('Space'); g.wait(350)
+        # Dec 27 (run 6, L-P13): the welcome opens a second or two after the arrival, after this check — wait for it, close it and its queue, time only a live World
+        for _ in range(20):
+            if g.js("(()=>{ try{ if(typeof ZDLG!=='undefined'&&(ZDLG.open||(ZDLG._q||[]).length)){ ZDLG._q=[]; if(ZDLG.cur)ZDLG.cur.close(); return true; } return game.scene.isPaused('World'); }catch(e){ return false; } })()"): g.wait(300); continue
+            if _ > 7 or not setup: break
+            g.wait(300)
         g.js("(()=>{ try{ if(game.scene.isPaused('World'))game.scene.resume('World'); }catch(e){} })()")
         if profile: cdp.send("Profiler.enable"); cdp.send("Profiler.setSamplingInterval", {"interval": 500}); cdp.send("Profiler.start")
         g.js(RESET); walk(keys); r = g.js(REPORT); res[label] = r

@@ -27,17 +27,17 @@ var SBSAGA={
   revis:function(s){ var V=s._v; if(!V)return; ['stone','sp','lbl','gang'].forEach(function(k){ if(V[k]&&V[k].destroy)V[k].destroy(); }); if(V.tw)V.tw.stop(); s._v=null; },
   // ── I. the bindstones ──
   stone:function(q){ SBSAGA.go(function(ws,ps){ SBSAGA.open(ws,ps,[q]); var S=ZSPIRIT.shrines(ws).filter(function(s){ return s.q===q; }), s=S.find(function(s){ return !ZSPIRIT.freed(ps,s.id); });
-    if(!s){ showNotif('All ten of the '+SBSAGA.REALM[q]+'\' spirits are free — taking you to one of their stones.','#9fe8ff'); s=S[0]; } if(!s)return;
+    if(!s){ showNotif('All ten of '+SBSAGA.REALM[q]+'\'s spirits are free — taking you to one of their stones.','#9fe8ff'); s=S[0]; } if(!s)return;
     SBSAGA.tp(ws,s.x+180,s.y+70); showNotif('⛓ The bindstone of '+s.zname+' — '+s.spirit+' digs in chains. Walk closer and the Binder rises.','#9fe8ff'); }); },
   freeTen:function(q){ SBSAGA.go(function(ws,ps){ SBSAGA.open(ws,ps,[q]); var n=0; ZSPIRIT.shrines(ws).filter(function(s){ return s.q===q; }).forEach(function(s){ if(ZSPIRIT.freed(ps,s.id))return; ZSPIRIT.paid(ps); ps.spiritsFreed.push(s.id); ps.inventory.push('soulglass_'+s.q); ps.shardsGiven.push(s.id); s._won=true; SBSAGA.revis(s); n++; });
-    if(ws._emitUI)ws._emitUI(); showNotif('✨ '+n+' spirits of the '+SBSAGA.REALM[q]+' freed — '+n+' Soulglass shards in your pack.','#9fe8ff'); }); },
+    if(ws._emitUI)ws._emitUI(); showNotif('✨ '+n+' spirits of '+SBSAGA.REALM[q]+' freed — '+n+' Soulglass shards in your pack.','#9fe8ff'); }); },
   // ── II. the Green ──
   green:function(n){ SBSAGA.go(function(ws,ps){ var S=ZSPIRIT.shrines(ws), by=[[],[],[],[],[]]; S.forEach(function(s){ by[s.q].push(s); }); var L=[]; for(var i=0;i<10;i++)for(var q=1;q<=4;q++)if(by[q][i])L.push(by[q][i]);      // the realms in turn
     ZSPIRIT.paid(ps); ps.spiritsFreed=L.slice(0,n).map(function(s){ return s.id; }); ZSPIRIT.shards(ws,ps,S);      /* round 64d: each spirit freed here pays its own realm's shard */ S.forEach(function(s){ SBSAGA.revis(s); s._won=ps.spiritsFreed.indexOf(s.id)>=0; }); if(typeof ZGREEN!=='undefined')ZGREEN.clear(ws);
     SBSAGA.tp(ws,CENTER_X*TILE+16,(CENTER_Y+11)*TILE); showNotif('🌿 The Runestone Green with '+n+' freed spirits — they wander, and meet in groups ('+Math.min(4,Math.floor(n/7))+' at a time).','#9fe8ff'); }); },
   // ── III. Sólveig and the Glimmerhall ──
   glimmer:function(q){ SBSAGA.go(function(ws,ps){ SBSAGA.add(ps.completedQuests,'s1_harbor'); if(q){ for(var i=0;i<ZSPIRIT.NEED;i++)ps.inventory.push('soulglass_'+q); }
-    setTimeout(function(){ var D=ZSPIRIT.door(); if(D){ SBSAGA.tp(ws,D.x,D.y+TILE*1.2); showNotif(q?'✨ '+ZSPIRIT.NEED+' Soulglass shards of the '+SBSAGA.REALM[q]+' in your pack — [Tab] at the Glimmerhall\'s door and Sólveig fuses them.':'✨ The Glimmerhall stands on the green — [Tab] at its door for Sólveig.','#9fe8ff'); } else showNotif('The Glimmerhall has not risen yet — try again in a moment.','#ffb070'); },1800); }); },
+    setTimeout(function(){ var D=ZSPIRIT.door(); if(D){ SBSAGA.tp(ws,D.x,D.y+TILE*1.2); showNotif(q?'✨ '+ZSPIRIT.NEED+' Soulglass shards of '+SBSAGA.REALM[q]+' in your pack — [Tab] at the Glimmerhall\'s door and Sólveig fuses them.':'✨ The Glimmerhall stands on the green — [Tab] at its door for Sólveig.','#9fe8ff'); } else showNotif('The Glimmerhall has not risen yet — try again in a moment.','#ffb070'); },1800); }); },
   // ── IV. Mira's workshop ──
   mira:function(){ SBSAGA.go(function(ws,ps){ ps.castlesDone=ps.castlesDone||[]; if(!ps.castlesDone.length&&typeof CASTLE_ISLANDS!=='undefined')ps.castlesDone.push(Object.keys(CASTLE_ISLANDS)[0]); ps.rescued=ps.rescued||[]; [1,2].forEach(function(q){ SBSAGA.add(ps.rescued,q); });
     setTimeout(function(){ var D=ZMIRA.door(); if(D){ SBSAGA.tp(ws,D.x,D.y+TILE*1.2); showNotif('⚙ Mira\'s workshop is open — [Tab] at the door.','#ffd890'); } else showNotif('The workshop has not been built yet — try again in a moment.','#ffb070'); },1800); }); },
@@ -79,17 +79,17 @@ var SBSAGA={
   ARCS:function(){ var B=function(t,f,tip){ return {t:t,f:f,tip:tip}; }, T=function(t,what,r){ return {t:t,todo:[what,r]}; }, Q=function(f,tip){ return [1,2,3,4].map(function(q){ return B(String(q),function(){ f(q); },tip?tip(q):SBSAGA.REALM[q]); }); };
     return [
       {n:'Ⅰ',name:'The Bindstones',col:'#9fe8ff',sub:'forty spirits in chains, ten per realm, each held by a Binder',rows:[
-        {l:'⛓ Bindstone',b:Q(SBSAGA.stone,function(q){ return 'Go to an unfreed bindstone in the '+SBSAGA.REALM[q]+' — come close and its Binder rises'; })},
-        {l:'✨ Free all ten',b:Q(SBSAGA.freeTen,function(q){ return 'Free every spirit of the '+SBSAGA.REALM[q]+' (their shards go to your pack)'; })} ]},
+        {l:'⛓ Bindstone',b:Q(SBSAGA.stone,function(q){ return 'Go to an unfreed bindstone in '+SBSAGA.REALM[q]+' — come close and its Binder rises'; })},
+        {l:'✨ Free all ten',b:Q(SBSAGA.freeTen,function(q){ return 'Free every spirit of '+SBSAGA.REALM[q]+' (their shards go to your pack)'; })} ]},
       {n:'Ⅱ',name:'The Runestone Green',col:'#9fe8a8',sub:'the freed spirits wander the green and meet in groups',rows:[
         {l:'🌿 Freed',b:[10,20,30,40].map(function(n){ return B(String(n),function(){ SBSAGA.green(n); },n+' spirits freed, taken to the Green'); })} ]},
       {n:'Ⅲ',name:'Sólveig & the Glimmerhall',col:'#bfe8ff',sub:'the Glasswright fuses six shards into a realm\'s Soulglass Lattice',rows:[
         {l:'🏛 Glimmerhall',b:[B('Go',function(){ SBSAGA.glimmer(0); },'The Glimmerhall rises (a harbor quest done) — to its door')]},
-        {l:'🔷 6 shards →',b:Q(SBSAGA.glimmer,function(q){ return ZSPIRIT.NEED+' Soulglass shards of the '+SBSAGA.REALM[q]+', then to Sólveig'; })} ]},
+        {l:'🔷 6 shards →',b:Q(SBSAGA.glimmer,function(q){ return ZSPIRIT.NEED+' Soulglass shards of '+SBSAGA.REALM[q]+', then to Sólveig'; })} ]},
       {n:'Ⅳ',name:'Mira\'s workshop',col:'#ffd890',sub:'soul gems, island metals and the hearth trays',rows:[
         {l:'⚙ Workshop',b:[B('Go',SBSAGA.mira,'The workshop opens (a castle cleared) — to Mira\'s door')]},
         {l:'💎 Soul gem',b:Q(SBSAGA.gem,function(q){ return 'Win the '+SBSAGA.REALM[q]+' boss dungeon: its great spirit gives the '+ZMIRA.GEM[q]; })},
-        {l:'⛏ Metal',b:Q(SBSAGA.metal,function(q){ return 'The '+ZMIRA.ISLE[q]+' trader\'s metal'; })},
+        {l:'⛏ Metal',b:Q(SBSAGA.metal,function(q){ return 'The metal of '+(typeof ZMINE!=='undefined'&&ZMINE.R[q]?ZMINE.R[q].fjord:'the fjord')+', smelted'; })},
         {l:'🔥 Hearth tray',b:Q(SBSAGA.tray,function(q){ return 'Mira\'s tray for the '+ZMIRA.FORGE[q]+' Forge'; })} ]},
       {n:'Ⅴ',name:'The Forges of Muspelheim',col:'#ffaa66',sub:'three floors each: the old challenge, the spirit galleries, the forge-master and the hearth',rows:[
         {l:'🌋 The forges rise',b:[B('Go',SBSAGA.forgesRise,'Four boss dungeons + four builders\' towers done — to the Ember Forge')]}].concat(['Ember','Cinder','Clinker','Ash'].map(function(nm,i){ return {l:'🔥 '+nm,b:[

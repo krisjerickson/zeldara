@@ -122,7 +122,7 @@
 
   // ── 5. journey ─────────────────────────────────────────────────────
   function milestones(q){ var P=ps(), cq=P.completedQuests||[], out=[], C=CRAFTSMEN[q];
-    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens the '+QN[q+1]:', wakes the forges'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
+    out.push({ic:'🗼',zi:'mk_tower',n:'★ Tower',g:'frees '+(C?C.n:'a craftsman')+(q<4?', opens '+QN[q+1]:', wakes the forges'),won:cq.indexOf('s'+q+'_tower')>=0,found:has('place','site_s'+q+'_tower')});
     var rw=null; try{ rw=BOSS_REWARDS['s'+q+'_dungeon']; }catch(e){}
     out.push({ic:'⚔️',zi:'mk_dungeon',n:'★ Dungeon',g:rw&&MOUNTS[rw.mount]?'wins the '+MOUNTS[rw.mount].n:'a mount',won:cq.indexOf('s'+q+'_dungeon')>=0,found:has('place','site_s'+q+'_dungeon')});
     var fe=REL[q]; out.push({ic:'⚓',zi:'mk_harbor',n:'Familiar island',g:'the '+E[fe].n.toLowerCase()+' familiar',won:(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0,found:cq.indexOf('s'+q+'_harbor')>=0||(P.ownedFamiliars||[]).indexOf(FAM_BY_EL[fe])>=0});
@@ -150,7 +150,7 @@
     [1,2,3,4].forEach(function(q){ var open=ul.indexOf(q)>=0, cnt=typeof ZSPIRIT!=='undefined'?ZSPIRIT.count(P,q):0, need=typeof ZSPIRIT!=='undefined'?ZSPIRIT.NEED:6;
       var steps=[{ic:'✦',it:'soulglass_'+q,n:'Soulglass shards',g:cnt+' / '+need+' — free the realm\'s bound spirits at their bindstones',won:lat(q)||cnt>=need,found:fr>0||lat(q)},
         {ic:'💠',it:'soulglass_lattice_'+q,n:nm('soulglass_lattice_'+q,'The lattice'),g:'Sólveig in the Glimmerhall fuses six shards into it',won:lat(q),found:knowLat},
-        {ic:'⚙',it:M&&M.METAL[q],n:M?nm(M.METAL[q],'The metal'):'The metal',g:M?'sold by the '+M.ISLE[q]+' trader':'an island trader',won:tray(q)||(M&&hasI(M.METAL[q])),found:knowTray},
+        {ic:'⚙',it:M&&M.METAL[q],n:M?nm(M.METAL[q],'The metal'):'The metal',g:typeof ZMINE!=='undefined'&&ZMINE.R[q]?'ore from '+ZMINE.R[q].fjord+', smelted at home':'the realm\'s fjord mine',won:tray(q)||(M&&hasI(M.METAL[q])),found:knowTray},
         {ic:'💎',it:M&&M.GEM[q],n:M?nm(M.GEM[q],'The soul gem'):'The soul gem',g:'the great spirit of the realm\'s ★ boss dungeon',won:tray(q)||(M&&hasI(M.GEM[q])),found:knowTray},
         {ic:'🍳',it:'hearth_tray_'+q,n:nm('hearth_tray_'+q,'The hearth tray'),g:'Mira makes it from the metal and the soul gem',won:tray(q),found:knowTray},
         {ic:'🔥',it:'heartglass_'+q,n:nm('heartglass_'+q,'The Heartglass'),g:'the '+(M?M.FORGE[q]:'')+' Forge\'s hearth: lattice on the tray',won:hg(q),found:knowHg}];
@@ -196,7 +196,7 @@
     return '<div class="tome-bigic">'+Tome.pic(cat,id,e,1.5)+'</div><h3>'+e.name+'</h3><div class="tome-sub">'+(e.sub||'')+'</div><dl>'+(e.lines||[]).map(function(l){ return '<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>'; }).join('')+'</dl>'; }
   function detail(){ var pg=PAGES.find(function(p){ return p[0]===F.pg; }), intro='<p class="tome-hint">'+pg[3]+'</p>';
     if(F.sel){ var k=F.sel.split(':');
-      if(F.pg==='stars'){ var S=findStar(F.sel); if(S){ var it=S.it; if(!it.found)return intro+'<h3>?</h3><p class="tome-hint">A '+S.line.toLowerCase()+' star of the '+QN[S.q]+' — still to find.</p>'; return intro+(it.sub?'<div class="tome-sub">'+S.line+' · '+it.sub+' — '+esc(it.name)+'</div>':'')+entryDetail(k[0],k[1]); } }
+      if(F.pg==='stars'){ var S=findStar(F.sel); if(S){ var it=S.it; if(!it.found)return intro+'<h3>?</h3><p class="tome-hint">A '+S.line.toLowerCase()+' star of '+QN[S.q]+' — still to find.</p>'; return intro+(it.sub?'<div class="tome-sub">'+S.line+' · '+it.sub+' — '+esc(it.name)+'</div>':'')+entryDetail(k[0],k[1]); } }
       return intro+entryDetail(k[0],k[1]); }
     if(F.pg==='compass')return intro+detailCompass(F.el); if(F.pg==='grid')return intro+detailGrid(F.el); if(F.pg==='web')return intro+detailWeb(F.el);
     return intro; }

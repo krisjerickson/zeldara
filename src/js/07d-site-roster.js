@@ -144,7 +144,7 @@ function _bossSiteGate(ps,site,sites){
 function _siteLabel(s){
   if(typeof VOLC_NAMES!=='undefined'&&s&&VOLC_NAMES[s.id])return _volcanoSiteLabel(s);      // round 59 (Kris): the forges and Muspelheim by their names, never "Volcano_mini"
   if(s.mage)return '🔮 '+s.name+' (Mage Tower)';
-  if(s.name)return (s.boss?'★ ':'')+s.name+(s.type==='tower'?' (Tower)':' (Dungeon)');
+  if(s.name)return (s.boss?'★ ':'')+s.name+(typeof ZMINE!=='undefined'&&[1,2,3,4].some(function(q){ return ZMINE.R[q]&&ZMINE.R[q].mine===s.name; })?' (Mine)':s.type==='tower'?' (Tower)':' (Dungeon)');
   if(s.type==='harbor'){ var C=s.castle&&typeof CASTLE_ISLANDS!=='undefined'&&CASTLE_ISLANDS[s.castle]; return C?'Harbor → '+C.name+' (castle)':'Harbor → '+((typeof HARBOR_ISLANDS!=='undefined'&&HARBOR_ISLANDS[s.section])||{name:'Island'}).name+' (familiar)'; }
   return s.type.charAt(0).toUpperCase()+s.type.slice(1);
 }

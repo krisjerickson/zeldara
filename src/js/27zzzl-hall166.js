@@ -40,7 +40,7 @@ var ZH166={ on:true, DN:['Hearthside','Wayfarer','Shieldbearer','Ragnarök'], AL
       '#zh166c table{width:100%;border-collapse:collapse;margin-top:14px}#zh166c th,#zh166c td{text-align:left;padding:6px 6px;border-top:1px solid #3a2a30}#zh166c th{color:#c8a050;font-weight:600}';
     document.head.appendChild(st); } };
 // the record, as each guardian falls
-setTimeout(function(){ if(typeof DungeonScene==='undefined')return; var D=DungeonScene.prototype, b0=D._onBossDefeated; if(!b0)return; D._onBossDefeated=function(){ var r=b0.apply(this,arguments); if(ZH166.on)ZH166.note(this); return r; }; },0);
+setTimeout(function(){ if(typeof DungeonScene==='undefined')return; var D=DungeonScene.prototype, b0=D._onBossDefeated; if(!b0)return; D._onBossDefeated=function(){ var r=b0.apply(this,arguments); if(ZH166.on&&this._bossDefeated)ZH166.note(this);      /* Dec 27 (R-402): not at the end of a phase */ return r; }; },0);
 // the altar and the clickable tapestry in the room
 setTimeout(function(){ if(typeof GloryRoomScene==='undefined')return; var P=GloryRoomScene.prototype, t0=P._tapestry, p0=P._pedestal;
   if(typeof ZGR153!=='undefined'){ ZGR153.SOLID=ZGR153.SOLID.map(function(R){ return (R[0]===690&&R[1]===240)?[ZH166.ALT[0]-ZH166.W/2-6,250,ZH166.ALT[0]+ZH166.W/2+6,ZH166.ALT[1]+14]:R; }); }
