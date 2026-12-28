@@ -14,7 +14,7 @@ try: import cv2
 except ImportError: print('(Not cut here: this Python has no OpenCV. That is fine - Claude cuts them. To cut them yourself: pip install opencv-python)'); sys.exit(0)
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..')); A = os.path.join(R, 'sprites', 'anim'); OUT = os.path.join(A, 'strips')
 arg = lambda k: sys.argv[sys.argv.index('--' + k) + 1] if '--' + k in sys.argv and sys.argv.index('--' + k) + 1 < len(sys.argv) else None
-WAVE, CHAR, H = arg('wave'), arg('char'), 160
+WAVE, CHAR, BODY = arg('wave'), arg('char'), int(arg('body') or 0); H = 160      # Dec 27: the heroes 160 px tall, the bosses 320 (they stand 2-4x the hero, 25% closer in the arena); --body N for all
 P = {q['id']: q for q in json.load(open(os.path.join(A, 'plan.json')))['requests']}
 
 def key(rgb):
@@ -50,20 +50,25 @@ def cut(clip, q):
     sm = [cv2.resize(f, (64, 36)).astype(np.float32) for f in F]; fps = 24
     if q.get('loop'):
         best = (1e9, 0, len(F) - 1)
-        for i in range(0, len(F) - fps):
-            for j in range(i + fps, len(F)):
+        L0 = min(len(F) - 2, int(fps * 1.5))      # Dec 27 (Kris: cut "considering the full arc of their animation"): a loop at least 1.5 s long
+        for i in range(0, len(F) - L0):
+            for j in range(i + L0, len(F)):
                 d = np.abs(sm[i] - sm[j]).mean()
                 if d < best[0]: best = (d, i, j)
         _, i0, i1 = best; N = int(min(16, max(8, round((i1 - i0) / 3)))); idx = np.linspace(i0, i1, N, endpoint=False).round().astype(int)
     else:
-        d = [np.abs(sm[i] - sm[0]).mean() for i in range(len(F))]; th = max(1.5, max(d) * 0.08)
-        mv = [i for i, v in enumerate(d) if v > th]; i0 = max(0, (mv[0] if mv else 0) - 2); i1 = min(len(F) - 1, (mv[-1] if mv else len(F) - 1) + 2)
-        N = int(min(16, max(10, round((i1 - i0) / 3)))); idx = np.linspace(i0, i1, N).round().astype(int)
+        i0, i1 = 0, len(F) - 1      # Dec 27: a one-shot move whole, first frame to last — the full arc, never a trimmed middle
+        N = 20; idx = np.linspace(i0, i1, N).round().astype(int)
+    if q.get('reverse'): idx = idx[::-1]      # Dec 27 (wave A): asked as a dissolve, played as the boss gathering out of the light
     S = place([key(F[i]) for i in idx], key(F[0]))
     if not S: return None, 'nothing left after keying'
-    cw = max(s.width for s in S); sh = max(s.height for s in S); strip = Image.new('RGBA', (cw * len(S), sh))
-    for n, s in enumerate(S): strip.alpha_composite(s, (n * cw + (cw - s.width) // 2, sh - s.height))
-    return strip, {'n': len(S), 'cw': cw, 'h': sh, 'body': H, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
+    cw = max(s.width for s in S); sh = max(s.height for s in S); body = H
+    if cw > 4096 or sh > 4096:      # a move wider than a phone's largest picture even alone: a little smaller
+        k = 4096 / max(cw, sh); S = [s.resize((max(1, int(s.width * k)), max(1, int(s.height * k))), Image.LANCZOS) for s in S]; cw = max(s.width for s in S); sh = max(s.height for s in S); body = int(H * k)
+    cols = max(1, min(len(S), 4096 // cw)); rows = -(-len(S) // cols)      # Dec 27: the frames in rows, left to right, top to bottom — never wider than 4096 px
+    strip = Image.new('RGBA', (cw * cols, sh * rows))
+    for n, s in enumerate(S): strip.alpha_composite(s, ((n % cols) * cw + (cw - s.width) // 2, (n // cols) * sh + sh - s.height))
+    return strip, {'n': len(S), 'cw': cw, 'h': sh, 'cols': cols, 'body': body, 'loop': bool(q.get('loop')), 'from': int(idx[0]), 'to': int(idx[-1]), 'of': len(F)}
 
 done = {}
 for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp4'))):
@@ -71,7 +76,9 @@ for clip in sorted(glob.glob(os.path.join(A, 'requests', '*', '*', '*', 'clip.mp
     if (WAVE and w != WAVE) or (CHAR and c != CHAR): continue
     q = P.get(rel, {'loop': mf.split('_')[0] in ('idle', 'walk', 'run', 'move', 'float', 'block')})
     od = os.path.join(OUT, c); os.makedirs(od, exist_ok=True); dst = os.path.join(od, mf + '.webp')
-    if os.path.isfile(dst) and os.path.getmtime(dst) >= max(os.path.getmtime(clip), os.path.getmtime(__file__)): done.setdefault(w, []).append(dst); continue
+    oj = json.load(open(dst[:-5] + '.json')) if os.path.isfile(dst[:-5] + '.json') else {}
+    if os.path.isfile(dst) and oj.get('cols') and os.path.getmtime(dst) >= os.path.getmtime(clip): done.setdefault(w, []).append(dst); continue      # cut the Dec 27 way already
+    H = BODY or (160 if c.startswith('hero_') else 320)
     s, info = cut(clip, q)
     if s is None: print('  ✗ %s: %s' % (rel, info)); continue
     s.save(dst, quality=90); json.dump(info, open(dst[:-5] + '.json', 'w')); done.setdefault(w, []).append(dst)

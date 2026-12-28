@@ -26,7 +26,7 @@ function _bpArena(o){
   return { id:'arena_'+o.id, name:o.name, seed:o.seed||7, tagline:o.tag, blurb:o.blurb||o.tag, w:o.w||30, h:o.h||26, density:9999, dark:o.dark===undefined?0.45:o.dark,
     layout:function(W,H,R){ var g=new Uint8Array(W*H); for(var y=0;y<H;y++)for(var x=0;x<W;x++)if(x<2||y<2||x>=W-2||y>=H-2)g[y*W+x]=1; return g; },
     hazards:function(c){ (_BP_SHAPES[o.shape]||_BP_SHAPES.round)(c); },
-    paintHazards:_bpHazPaint(o.haz||'lava'),
+    paintHazards:_bpHazPaint(o.haz||'lava'), haz:o.haz||'lava',      /* Dec 27: kept, so the painted fields (27zzzzZZb) know the kind */ 
     pal:o.pal, floorDeco:o.floorDeco||function(ctx,px,py){ ctx.strokeStyle='rgba(0,0,0,.18)'; ctx.lineWidth=1; ctx.strokeRect(px+0.5,py+0.5,LT-1,LT-1); },
     obstacles:function(c){ var n=o.props||0, kind=o.prop||'pillar'; if(o.shape==='hall'){ for(var y=6;y<c.H-6;y+=5)for(var x=5;x<c.W-5;x+=6)c.place(kind,x,y,1,1); return; } for(var i=0;i<n;i++){ var p=c.randomOpen(); if(p&&Math.hypot(p.x-c.W/2,p.y-c.H/2)>3)c.place(kind,p.x,p.y,1,1); } },
     draw:{ pillar:function(m,ctx,x,y,w,h,R,ob,P){ addSprite(m,x+w/2,y+h,40,96,function(cx,cw,ch){ softShadow(cx,cw/2,ch-4,14,5,0.45); var g=cx.createLinearGradient(cw/2-10,0,cw/2+10,0); g.addColorStop(0,shade(P.rockFace,-0.1)); g.addColorStop(0.5,shade(P.rockTop,0.25)); g.addColorStop(1,shade(P.rockFace,-0.3)); cx.fillStyle=g; cx.fillRect(cw/2-10,ch-82,20,78); cx.fillStyle=shade(P.rockTop,0.1); cx.fillRect(cw/2-13,ch-86,26,6); cx.fillRect(cw/2-13,ch-8,26,5); }); },

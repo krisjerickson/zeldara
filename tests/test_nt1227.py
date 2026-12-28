@@ -31,8 +31,12 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     w = g.js("(()=>{ var W=game.scene.getScene('World')._wr; return W?{parked:W.parked.size,cap:WR_PARK}:null; })()")
     check('the parked ground is let go inside a site (L-v23)', w and w['parked'] == 0 and w['cap'] <= 8, w)
     # a phase is not a clear (R-402)
-    f = g.js("""(async()=>{ var d=game.scene.getScene('Dungeon'), ws=d.worldScene, s=d._site; d.scene.restart(Object.assign({},d._initData,{floor:s.floors-1,floorStates:{},arriveAt:null,bossPhase:1})); await new Promise(r=>setTimeout(r,9000)); d=game.scene.getScene('Dungeon');
-        var ps=ws.playerState, sum=()=>[(ps.siteClears||{})[s.id]||0,((ps.glory||{})[s.id]||[]).reduce((a,b)=>a+(+b||0),0)], n=BossPhases.count(d._bossKey||d._getBossKey())||1, a=sum(), b=d.monsters.find(m=>m.isBoss); if(!b||n<2)return {skip:1,n:n}; b.hp=0; d._onBossDefeated(b); return {phases:n,before:a,after:sum(),down:!!d._bossDefeated}; })()""")
+    g.js("(()=>{ var d=game.scene.getScene('Dungeon'), s=d._site; d.scene.restart(Object.assign({},d._initData,{floor:s.floors-1,floorStates:{},arriveAt:null,bossPhase:1})); })()"); g.wait(6000)
+    for _ in range(40):      # the boss waits out of sight until you walk into the arena (27zzzzZZb): a word on the way is read first
+        if g.js("!!ZDLG.open"): g.page.keyboard.press('Space')
+        if g.js("(()=>{ var d=game.scene.getScene('Dungeon'); if((d.monsters||[]).some(m=>m.isBoss))return true; if(typeof ZAR!=='undefined'&&d._zarDorm&&d.pCont){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } return false; })()"): break
+        g.wait(500)
+    f = g.js("""(()=>{ var d=game.scene.getScene('Dungeon'), ws=d.worldScene, s=d._site, ps=ws.playerState, sum=()=>[(ps.siteClears||{})[s.id]||0,((ps.glory||{})[s.id]||[]).reduce((a,b)=>a+(+b||0),0)], n=BossPhases.count(d._bossKey||d._getBossKey())||1, a=sum(), b=d.monsters.find(m=>m.isBoss); if(!b||n<2)return {skip:1,n:n,open:!!ZDLG.open,dorm:!!d._zarDorm,active:game.scene.isActive('Dungeon'),down:false,before:0,after:1}; b.hp=0; d._onBossDefeated(b); return {phases:n,before:a,after:sum(),down:!!d._bossDefeated}; })()""")
     check('the first phase of a many-phase boss is not a clear (R-402)', f.get('phases', 0) > 1 and not f['down'] and f['before'] == f['after'], f)
     # the mine's game windows hold what they show (R-430, R-431, R-432)
     g.js("(()=>{ game.scene.getScene('Dungeon')._exitToWorld(null); })()"); g.wait(3000)
@@ -45,7 +49,8 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     g.js("(()=>{ var o=document.getElementById('zmine'); if(o)o.remove(); try{ clearInterval(ZMINE._iv); }catch(e){} })()")
     # a side guardian wears its own painting (R-433)
     g.js("""(()=>{ var ws=game.scene.getScene('World'), s=ws.wd.sites.find(x=>x.id==='s2_b_moonglass'); ZD177._through=true; ws.scene.sleep('World'); ws.scene.launch('Dungeon',{site:s,floor:s.floors-1,maxFloors:s.floors,worldScene:ws,theme:'dungeon'}); ZD177._through=false; })()"""); g.wait(9000)
-    G = "(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); return {id:m._g1227id,standin:m.cont.list.some(o=>o.type==='Image'&&o.visible&&/^za_/.test(o.texture.key))}; })()"
+    g.js("(()=>{ var d=game.scene.getScene('Dungeon'); if(typeof ZAR!=='undefined'&&d._zarDorm){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } })()"); g.wait(3500)
+    G = "(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); if(!m){ if(d._zarDorm&&d.pCont){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } return {id:null,standin:false}; } return {id:m._g1227id,standin:m.cont.list.some(o=>o.type==='Image'&&o.visible&&/^za_/.test(o.texture.key))}; })()"
     def form(want):
         for _ in range(20):
             if g.js("!!ZDLG.open"): g.page.keyboard.press('Space')

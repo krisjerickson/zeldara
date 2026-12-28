@@ -242,12 +242,18 @@ try {
   //  · the hosted game plays the .mp3 takes only (every browser plays mp3) — the .ogg twins stay in assets/ for local play
   //  · /play3 and /play4 are tiny pages that forward to /play?engine=3 / ?engine=4 (the page already reads ?engine=)
   //  · mu_home take 1 is not shipped (round 92: the game plays take 2 only)
-  fs.writeFileSync(D('dist', 'play', 'index.html'), fs.readFileSync(D('index.html'), 'utf8').replace('var ZAUDIO_INDEX=', 'var ZAUDIO_EXT="mp3";var ZAUDIO_INDEX='));
+  // Dec 27 (Kris ✓ the pixel-art retirement): the play build carries no pixel hero or horse frames — the data in 01-sprite-data.js becomes
+  // empty names (src/js/27zzzzZZd-pixel1227.js makes empty stand-ins) and ZPIX_RETIRED is set; index.html (the tests, the Lab) keeps them
+  const playHtml = (h0) => { const a = h0.indexOf('HERO_WALK_FRAMES_FRONT=['), b0 = a < 0 ? -1 : h0.indexOf('HERO_HORSE_BACK=[', a), b = b0 < 0 ? -1 : h0.indexOf(']', b0);
+    if (b < 0) { console.log('! pixel retirement: sprite data not found — the play build keeps it'); return h0; }
+    const seg = h0.slice(a, b).replace(/"data:image\/[a-z]+;base64,[A-Za-z0-9+/=]+"/g, '""'); const h1 = h0.slice(0, a) + seg + h0.slice(b);
+    console.log('  play build: pixel frames out (' + ((h0.length - h1.length) / 1024).toFixed(0) + ' KB less)'); return h1.replace('var ZATLAS_META=', 'var ZPIX_RETIRED=true;var ZATLAS_META='); };
+  fs.writeFileSync(D('dist', 'play', 'index.html'), playHtml(fs.readFileSync(D('index.html'), 'utf8')).replace('var ZAUDIO_INDEX=', 'var ZAUDIO_EXT="mp3";var ZAUDIO_INDEX='));
   for (const v of ['3', '4']) { fs.mkdirSync(D('dist', 'play' + v), { recursive: true }); fs.writeFileSync(D('dist', 'play' + v, 'index.html'), `<!doctype html><meta charset="utf-8"><title>The Quests of Zola and Zoldor</title><script>(function(){var q=location.search.replace(/^\\?/,'').split('&').filter(function(p){return p&&!/^engine=/.test(p);});q.unshift('engine=${v}');location.replace('/play/?'+q.join('&')+location.hash);})();</script><meta http-equiv="refresh" content="0;url=/play/?engine=${v}"><body style="background:#000;color:#63f2dc;font-family:sans-serif"><p style="padding:2em"><a style="color:#63f2dc" href="/play/?engine=${v}">Zola (Phaser ${v})</a></p>`); }
   const SKIP = { audio: f => /\.ogg$/i.test(f) || /^mu_home\.(mp3|ogg)$/.test(f) };
   const copyAsset = k => { const from = D('assets', k); if (!fs.existsSync(from)) return; const to = D('dist', 'play', 'assets', k); fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (SKIP[k] && SKIP[k](e.name)) continue; if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name)); else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name)); } };
-  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title', 'critters'].forEach(copyAsset);   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
+  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title', 'critters', 'anim'].forEach(copyAsset);      /* Dec 27: assets/hero/bed is NOT copied: those clips are the canopy-bed ones Kris cut (Lab bed1227); the hosted game keeps the plain sleep until the new bed clips are made */   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
   // round 167 (l_cache ✓): the hosted game keeps its pictures between visits — a service worker answers /play/assets/ from the browser's
   // cache first. Its cache is named for the assets' version (every file's name, size and first and last 64 KB), so a new build's files
   // are fetched fresh and the old cache is dropped. Sounds and clips (fetched in ranges) are left to the browser.
