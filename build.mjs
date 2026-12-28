@@ -253,7 +253,7 @@ try {
   const SKIP = { audio: f => /\.ogg$/i.test(f) || /^mu_home\.(mp3|ogg)$/.test(f) };
   const copyAsset = k => { const from = D('assets', k); if (!fs.existsSync(from)) return; const to = D('dist', 'play', 'assets', k); fs.mkdirSync(to, { recursive: true });
     for (const e of fs.readdirSync(from, { withFileTypes: true })) { if (SKIP[k] && SKIP[k](e.name)) continue; if (e.isDirectory()) copyDir(path.join(from, e.name), path.join(to, e.name)); else fs.copyFileSync(path.join(from, e.name), path.join(to, e.name)); } };
-  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title', 'critters', 'anim', 'hero/bed'].forEach(copyAsset);      /* Dec 27: the Gemini bed clips (assets/hero/bed) were never copied (404 in the hosted game); the old pixel PNGs in assets/hero stay out */   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
+  ['atlas', 'scenery', 'audio', 'video', 'story', 'world', 'ui', 'title', 'critters', 'anim'].forEach(copyAsset);      /* Dec 27: assets/hero/bed is NOT copied: those clips are the canopy-bed ones Kris cut (Lab bed1227); the hosted game keeps the plain sleep until the new bed clips are made */   /* sprites (r30 scenery), music and sounds (r73), cut-scene clips, story frames (r82), the baked world (r72) */
   // round 167 (l_cache ✓): the hosted game keeps its pictures between visits — a service worker answers /play/assets/ from the browser's
   // cache first. Its cache is named for the assets' version (every file's name, size and first and last 64 KB), so a new build's files
   // are fetched fresh and the old cache is dropped. Sounds and clips (fetched in ranges) are left to the browser.
