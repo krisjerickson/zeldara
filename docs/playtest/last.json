@@ -1,23 +1,28 @@
 {
- "date": "2026-12-27",
- "commit": "5d041f9",
- "branch": "playtest/2026-12-27",
+ "date": "2026-12-28",
+ "commit": "e190cc8 (tested) → 31019bd + report (fixes)",
+ "branch": "main (PC; no branch, no PR — Kris pushes)",
  "rotation_next": [
-  "A1",
-  "A3",
-  "A4",
-  "A6",
-  "A7",
-  "A8",
-  "B1",
-  "B2",
-  "B3",
-  "B4",
-  "B8",
-  "B9",
-  "B10",
-  "B12",
-  "C2"
+  "C3",
+  "C4",
+  "C5",
+  "C6",
+  "C7",
+  "C8",
+  "C9",
+  "C10",
+  "C11",
+  "C12",
+  "C13",
+  "C14",
+  "C15",
+  "C16",
+  "C17",
+  "D1",
+  "D2",
+  "D3",
+  "D4",
+  "D5"
  ],
  "rotation_note": "Day 1 covered B6, B7, B11, C3, C6, C7, C10, D2, D3, D4, D5, D6, D7, D8, D10, D15, D16, E1, E2, E4, E5, E6, E7, E8, E10, E12, F1, F5, L4, L8, N1. Next: the list above, then C4-C17, D1, D9, D11-D14, D17, E3, E9, E11, F2-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L3, L5-L7, M1-M7, N2.",
  "long_flow_next": "the first 15 minutes at a player's pace, a shot every few seconds (13 of 15 of Kris's notes escaped there)",
@@ -68,19 +73,10 @@
   95,
   96,
   97,
+  98,
   99,
   100,
   101,
-  110,
-  114,
-  116,
-  119,
-  121,
-  123,
-  124
- ],
- "backfill_next": [
-  98,
   102,
   103,
   104,
@@ -89,11 +85,30 @@
   107,
   108,
   109,
-  111
+  110,
+  111,
+  114,
+  116,
+  119,
+  121,
+  123,
+  124
+ ],
+ "backfill_next": [
+  112,
+  113,
+  115,
+  117,
+  118,
+  120,
+  122,
+  137,
+  138,
+  139
  ],
  "open": [
   "R-111",
-  "R-203",
+  "R-203 (names: Lab Mine)",
   "R-273",
   "R-279",
   "R-435",
@@ -104,79 +119,76 @@
   "R-443",
   "R-444",
   "R-445",
+  "R-500",
+  "R-501",
+  "R-502",
+  "R-503",
+  "R-504",
+  "R-505",
+  "R-112",
   "L-P2",
   "L-P3 (_wrMount)",
   "L-P10",
   "L-P12",
   "L-P14",
   "L-P16",
-  "L-P17"
+  "L-P17",
+  "L-P18"
  ],
- "run": 6,
+ "run": 7,
  "playthroughs": [
   {
+   "path": "P3",
    "hero": "Zola",
-   "order": "realms 4-1-3-2, towers last; fjords 3-1-4-2; bow; Wayfarer",
-   "minutes": 138,
-   "reached": "the open sea and the wreck (end)",
-   "restarts": 19
+   "input": "phone",
+   "reached": "end",
+   "steps": "49/49",
+   "minutes": 137
   },
   {
+   "path": "P4",
    "hero": "Zoldor",
-   "order": "realms 2-4-1-3, towers last; fjords 2-4-3-1; axe; Hearthside; four familiars",
-   "minutes": 142,
-   "reached": "the open sea and the wreck (end)",
-   "restarts": 15
+   "input": "keyboard",
+   "reached": "end",
+   "steps": "49/49 (22+27)",
+   "minutes": 163
   }
  ],
  "lag": {
-  "note": "[median, p95, worst ms], middle of the runs; the CPU was about twice as slow in the morning: compare only runs of one hour",
-  "village_walk_main_midnight": [
-   9.6,
-   37.8,
-   555.7
+  "village_walk": [
+   5.6,
+   22.1,
+   75
   ],
-  "village_walk_module_off_morning": [
-   20.8,
-   49.5,
-   618.8
+  "realm1": [
+   5.2,
+   15.6,
+   31
   ],
-  "village_walk_branch_morning": [
-   22.3,
-   53.5,
-   146.1
+  "realm4": [
+   5.8,
+   19.5,
+   36
   ],
-  "realm1_branch_morning": [
-   15.9,
-   41.2,
-   72.9
-  ],
-  "realm4_branch_morning": [
-   10.6,
-   40.3,
-   63.2
-  ],
-  "boss_surtvald_main_midnight": [
-   1.0,
-   5.4,
-   32.7
-  ],
-  "boss_surtvald_branch_morning": [
-   0.9,
-   7.3,
-   55.0
-  ],
-  "tower_malgorath_main_midnight": [
+  "boss_surtvald": [
    0.7,
-   8.1,
-   38.2
+   3.3,
+   7.3
   ],
-  "tower_malgorath_branch_morning": [
-   1.5,
-   11.4,
-   69.5
+  "boss_malgorath": [
+   0.4,
+   4.5,
+   10.6
   ],
-  "next": "boss probes on main and the branch in the same hour"
+  "uploads_per_fight": [
+   150,
+   155
+  ],
+  "boss_floor_MB": [
+   449,
+   506
+  ],
+  "hour": "03:20-03:45 PST"
  },
  "memory": {
   "boss_floor_MB": [
@@ -192,28 +204,21 @@
   "downgraded": 125,
   "cleared": 63
  },
- "escape_rate": "about 13 of 15",
+ "escape_rate": {
+  "kris_notes_since_last": 45,
+  "flagged_before": 0
+ },
  "gpu": {
-  "pass_": "2026-12-27/pass-01 (main)",
-  "walk_village": [
-   16.8,
-   22.6,
-   42.3
-  ],
+  "pass": "2026-12-28 pass-01 (e190cc8)",
+  "walk_village_p95": 22.3,
+  "walk_village_worst": 39.6,
   "arrive_ms": [
-   213,
-   460,
-   15031,
-   15105
+   197,
+   1635,
+   1491,
+   1332
   ],
-  "boss": [
-   16.8,
-   24.5,
-   152.4
-  ],
-  "textureMB": [
-   518,
-   585
-  ]
+  "boss": "did not run (fixed in lag.py)",
+  "textureMB_village": 535
  }
 }
