@@ -364,8 +364,8 @@ ZD28.signs = function (ws) { var L = ws.children.list, P = ws.player; if (!P) re
 var ZFIRE28 = { on: typeof location !== 'undefined' && /[?&]fire28=1/.test(location.search || ''), KEYS: /lm_brazier|vl9_lamp_4|vp_door_torch|fd_night_(torch|brazier)|cp_campfire(?!_out)|ly_(bonfire|torch)|cf_(torch|brazier)|lp_torch|crypt_brazier|ar_brazier|bp_brazier/, L: [], box: {},
   /* the painted flame's box in the picture (fractions of its width and height), measured once per picture */
   flame: function (sc, key) { if (ZFIRE28.box[key] !== undefined) return ZFIRE28.box[key]; var b = null;
-    try { var src = sc.textures.get(key).getSourceImage(), w = src.width, h = src.height, c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.drawImage(src, 0, 0); var d = g.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1, n = 0;
-      for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) { var p = (y * w + x) * 4, R = d[p], G = d[p + 1], B = d[p + 2]; if (d[p + 3] > 120 && R > 210 && G > 100 && B < 150 && R - B > 90) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    try { var fr = sc.textures.getFrame(key), src = fr.source.image, w = Math.round(fr.cutWidth), h = Math.round(fr.cutHeight), c = document.createElement('canvas'); c.width = w; c.height = h; var g = c.getContext('2d'); g.drawImage(src, fr.cutX, fr.cutY, w, h, 0, 0, w, h); var d = g.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = -1, y1 = -1, n = 0;
+      for (var y = 0; y < Math.round(h * 0.55); y++) for (var x = 0; x < w; x++) { var p = (y * w + x) * 4, R = d[p], G = d[p + 1], B = d[p + 2]; if (d[p + 3] > 120 && R > 210 && G > 100 && B < 150 && R - B > 90) { n++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
       if (n > 12) b = { x: (x0 + x1) / 2 / w, y1: y1 / h, w: (x1 - x0 + 1) / w, h: (y1 - y0 + 1) / h }; } catch (e) {}
     return (ZFIRE28.box[key] = b); },
   mount: function (sc, o) { if (o._f28 || typeof ZFIRE147 === 'undefined' || !ZFIRE147.ready || !ZFIRE147.ready()) return; o._f28 = 1; var B = ZFIRE28.flame(sc, o.texture.key); if (!B) return;
