@@ -45,14 +45,14 @@ with harness.game(painted=True, w=844, h=390, query='?touch=1') as g:
 
 with harness.game(painted=True, w=1280, h=720) as g:
     g.wait(5000)
-    # 10 · a fjord's landing: the well-keeper is not labelled "Healing well", no castle guide (R-203)
+    # 10 · a fjord's landing: the well-keeper is not labeled "Healing well", no castle guide (R-203)
     g.js("ZFJ.sb(3,'fjord')")
     for _ in range(40):
         g.wait(1000)
         if g.js("(()=>{ var I=game.scene.getScene('Island'); return !!(I&&I._islNPCs&&I._islNPCs.length); })()"): break
     g.wait(2500)
     r = g.js("(()=>{ var I=game.scene.getScene('Island'); var L=[].slice.call(document.querySelectorAll('.dtx')).map(e=>e.textContent); return {kinds:(I._islNPCs||[]).map(n=>n.kind), labels:L.filter(t=>/well|guide|Trader|Harbor/i.test(t))}; })()")
-    check('a fjord landing has no castle guide and no person labelled "Healing well" (R-203)', r and 'guide' not in r['kinds'] and not any('Healing well' in t or 'Castle guide' in t for t in r['labels']), r)
+    check('a fjord landing has no castle guide and no person labeled "Healing well" (R-203)', r and 'guide' not in r['kinds'] and not any('Healing well' in t or 'Castle guide' in t for t in r['labels']), r)
     g.js("(()=>{ try{ var I=game.scene.getScene('Island'); if(I&&I.scene.isActive()){ I.scene.stop(); game.scene.wake('World'); } }catch(e){} })()"); g.wait(2000)
     # 6 · the familiars' chips step aside while a panel is open
     g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.ownedFamiliars=['seasprite']; ps.activeFamiliars=['seasprite']; ps.activeFamiliar='seasprite'; })()"); g.wait(1500)
