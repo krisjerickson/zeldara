@@ -7,6 +7,7 @@
 var WR_DEPTH=function(y){ return 10+y/100000; };
 var WR_LIGHT_D=10.9;
 var WR_PARK=14;      // round 46: how many off-screen chunks stay parked on the GPU (about 4 MB each)
+var WR_STAGE=!(typeof location!=='undefined'&&/[?&]stage=0/.test(location.search));      // L-R23: a chunk's pictures one a frame (?stage=0: all at once, as before)
 var WR_SP_NOW=40;      // round 72 (P3): pictures a chunk makes in the frame it is mounted; the rest follow over the next frames
 function WR_CULL(scene){ var cam=scene.cameras.main, v=cam.worldView, id=cam.id, mx=160, x0=v.x-mx, x1=v.right+mx, y0=v.y-mx, y1=v.bottom+mx*1.8, L=scene.children.list, n=0;
   for(var i=0;i<L.length;i++){ var o=L[i], out; if(o.scrollFactorX!==1||o.scrollFactorY!==1||o.type==='Graphics'||o.type==='ParticleEmitter'||o.type==='Layer'||o._noCull)continue;
@@ -31,7 +32,7 @@ Object.assign(WorldScene.prototype,{
      ['leaf',10,function(x){ x.fillStyle='#fff'; x.beginPath(); x.ellipse(5,3,5,2.2,0.4,0,Math.PI*2); x.fill(); }],
      ['zring',32,function(x){ x.strokeStyle='rgba(235,248,255,1)'; x.lineWidth=2; x.beginPath(); x.ellipse(16,8,14,6.5,0,0,Math.PI*2); x.stroke(); }]].forEach(function(q){      // zring: round 40 rain rings on the water
       if(self.textures.exists(q[0]))return; var c=mkCanvas(q[1],q[0]==='leaf'?6:q[0]==='zring'?16:q[1]); q[2](c.getContext('2d')); self.textures.addCanvas(q[0],c); });
-    this.events.once('shutdown',function(){ self._wr.chunks.forEach(function(ch){ self._wrUnmount(ch); }); self._wr.chunks.clear(); if(self._wr.parked){ self._wr.parked.forEach(function(ch){ self._wrUnmount(ch); }); self._wr.parked.clear(); } });
+    this.events.once('shutdown',function(){ (self._wr.ready||[]).forEach(function(r){ self._wrUnstage(r.out); }); self._wr.chunks.forEach(function(ch){ self._wrUnmount(ch); }); self._wr.chunks.clear(); if(self._wr.parked){ self._wr.parked.forEach(function(ch){ self._wrUnmount(ch); }); self._wr.parked.clear(); } });
   },
   // Keys of chunks the camera needs (visible first), plus a one-chunk halo
   _wrNeeded(){
@@ -62,7 +63,10 @@ Object.assign(WorldScene.prototype,{
     var QB=typeof ZQUAL!=='undefined'?ZQUAL.budget:[6,14], budget=sync?1e9:(missingVis?QB[1]:QB[0]),      /* round 72: smaller on phones (10c2-quality.js) */ t0=performance.now(), PF=typeof ZPERF!=='undefined'&&ZPERF.on;
     // round 44 (lag): a finished chunk is mounted at the start of a later frame, one per frame — mounting uploads big pictures to the GPU, and doing
     // it in the same frame as painting made a long frame every time a chunk was finished
-    W.ready=W.ready||[]; if(W.ready.length){ var R0=W.ready.shift(), tm=performance.now(); if(keep[R0.key]||sync){ var old0=W.chunks.get(R0.key); if(old0)this._wrUnmount(old0); W.chunks.set(R0.key,this._wrMount(R0.out)); } if(PF)ZPERF.note('mount',performance.now()-tm); if(!sync)t0=performance.now()-Math.min(budget,performance.now()-tm)*0.5; }
+    // L-R23 (Dec 27; Kris: the village's worst step below 100 ms): mounting a busy chunk handed up to six pictures (a 2048 × 1900 atlas, the water's
+    // flipbook, the ground …) to the graphics chip in one frame. Now they go one a frame, and the chunk is mounted once all are there.
+    W.ready=W.ready||[]; if(!sync&&W.ready.length&&WR_STAGE&&keep[W.ready[0].key]&&this._wrStages(W.ready[0].out)){ t0=performance.now()-budget*0.5; }
+    else if(W.ready.length){ var R0=W.ready.shift(), tm=performance.now(); if(keep[R0.key]||sync){ var old0=W.chunks.get(R0.key); if(old0)this._wrUnmount(old0); W.chunks.set(R0.key,this._wrMount(R0.out)); if(R0.out._held)this._wrLetGo(R0.out); } else this._wrUnstage(R0.out); if(PF)ZPERF.note('mount',performance.now()-tm); if(!sync)t0=performance.now()-Math.min(budget,performance.now()-tm)*0.5; }
     for(var i=0;i<need.length;i++){ var n=need[i], J=W.jobs.get(n.key); if(!J)continue; if(sync&&!n.vis)continue;
       var left=budget-(performance.now()-t0); if(left<=0)break; var ts=performance.now(), fin=J.job.step(left); if(PF)ZPERF.note('paint',performance.now()-ts);
       if(fin){ W.jobs.delete(n.key); if(sync){ var old=W.chunks.get(n.key); if(old)this._wrUnmount(old); W.chunks.set(n.key,this._wrMount(J.job.out)); } else W.ready.push({key:n.key,out:J.job.out}); } }
@@ -88,9 +92,9 @@ Object.assign(WorldScene.prototype,{
   },
   _createChunk(cx,cy){ this._refreshChunkAt(cx*WCH,cy*WCH); },
   _wrMount(o){
-    var self=this, tag=(this._wrTag||'wc')+(this._wr.seq++), objs=[], keys=[], react=[], x0=o.cx*WCH*LT, y0=o.cy*WCH*LT, tall=[], pend=null;      /* tall: an array from the start, so pictures made later still join it */
-    var addTex=function(k,cv){ gpuTex(self,k,cv); keys.push(k); return k; };
-    var gs=typeof ZQUAL!=='undefined'?ZQUAL.small(o.canvas):null;      /* round 72 (phones): the ground uploaded at half size, shown at full — a quarter of the upload and of the graphics memory */
+    var self=this, tag=o._tag||(this._wrTag||'wc')+(this._wr.seq++), objs=[], keys=[], react=[], x0=o.cx*WCH*LT, y0=o.cy*WCH*LT, tall=[], pend=null;      /* tall: an array from the start, so pictures made later still join it */
+    var addTex=function(k,cv){ if(!(o._up&&o._up[k]))gpuTex(self,k,cv); keys.push(k); return k; };      /* L-R23: on the graphics chip already (_wrStage) */
+    var gs=o._up?o._gs:typeof ZQUAL!=='undefined'&&!o.raw?ZQUAL.small(o.canvas):null;      /* round 72 (phones): the ground uploaded at half size, shown at full — a quarter of the upload and of the graphics memory */
     objs.push(this.add.image(x0,y0,addTex(tag,gs?gs.cv:o.canvas)).setOrigin(0,0).setDepth(-10).setScale(gs?gs.k:1));
     if(o.lavaMask){ var mk=addTex(tag+'_m',o.lavaMask);
       // both flowing layers share ONE bitmap mask (each mask costs extra full-screen passes)
@@ -103,8 +107,8 @@ Object.assign(WorldScene.prototype,{
     if(o.ley){ var ls=typeof ZQUAL!=='undefined'?ZQUAL.small(o.ley):null, li=this.add.image(x0,y0,addTex(tag+'_ley',ls?ls.cv:o.ley)).setOrigin(0,0).setScale(ls?ls.k:1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.8).setDepth(-5); objs.push(li);
       this.tweens.add({targets:li,alpha:0.5,duration:2200,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
     // sprites → the chunk's atlas (packed by the paint job)
-    if(o.atlas){ var at=addTex(tag+'_a',o.atlas), tex=this.textures.get(at);
-      var mkSp=function(sp,i){ if(!sp.ap)return; var fn='s'+i; tex.add(fn,0,sp.ap[0],sp.ap[1],sp.aw,sp.ah);
+    if(o.atlas){ var ats=[o.atlas].concat(o.atlasB||[]).map(function(c,i){ var k=addTex(tag+'_a'+(i||''),c); return [k,self.textures.get(k)]; });
+      var mkSp=function(sp,i){ if(!sp.ap)return; var at=ats[sp.ab||0][0], tex=ats[sp.ab||0][1], fn='s'+i; tex.add(fn,0,sp.ap[0],sp.ap[1],sp.aw,sp.ah);
         var im=self.add.image(sp.x,sp.y,at,fn).setOrigin(sp.ox!==undefined?sp.ox:0.5,sp.oy!==undefined?sp.oy:1).setDepth(sp.flat?-6:sp.depth!==undefined&&sp.depth>=7000?WR_DEPTH(sp.y)+0.5:WR_DEPTH(sp.depth!==undefined?sp.depth:sp.y));
         if(sp.res){ im.setScale(1/sp.res); if(!tex._zlin){ tex._zlin=true; try{ tex.setFilter(Phaser.Textures.FilterMode.LINEAR); }catch(e){} } }      // painted scenery (04h): drawn at 2 ×, shown at half size, smoothed
         if(sp.zid&&typeof ZMOVE!=='undefined')ZMOVE.on(self,im,sp);
@@ -157,12 +161,24 @@ Object.assign(WorldScene.prototype,{
       Object.keys(CS).forEach(function(f){ if(Z[f])each(Z[f],PT(f),CS[f][0],CS[f][1],CS[f][2],f); });
       if(Z.steam)mk(Z.steam,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'steam',tex:'glow'}):'glow',{lifespan:{min:2200,max:3200},speedX:{min:-3,max:7},speedY:{min:-30,max:-16},scale:{start:0.3,end:1.15},alpha:soft(0.3),tint:0xf2f2ee,frequency:650},WR_DEPTH(y0+WCH*LT));      // round 43: steam from the vents
       if(Z.embers)mk(Z.embers,typeof ZPZ!=='undefined'?ZPZ.tex(self,{kind:'ember'}):'dot',{lifespan:1600,speedX:{min:-8,max:8},speedY:{min:-45,max:-20},scale:{start:0.45,end:0},alpha:{start:1,end:0},tint:[0xffd070,0xff8a30,0xffe8a0],frequency:220,blendMode:'ADD'},-3); }
-    var crit=this._zcMount?this._zcMount(o,objs):null;      // round 43: the animals (10n)
+    var crit=null;      // round 43: the animals (10n) — L-R23: one kind a frame, over the next frames
+    if(this._zcMount&&o.zfx&&o._up){ (pend||(pend=[])); Object.keys(ZCRIT.KINDS).forEach(function(f){ if(!o.zfx[f]||!o.zfx[f].length)return; pend.push(function(){ var z={}, n0=objs.length; z[f]=o.zfx[f]; var L=self._zcMount(Object.assign({},o,{zfx:z}),objs); if(L&&L.length)ch.crit=(ch.crit||[]).concat(L); if(ch._off)objs.slice(n0).forEach(function(q){ if(q&&q.scene){ q._wrPv=q.visible; q.setVisible(false); } }); return null; }); }); }
+    else crit=this._zcMount?this._zcMount(o,objs):null;
     if(o.cracks){ var ck=this.add.image(x0,y0,addTex(tag+'_ck',o.cracks)).setOrigin(0,0).setDisplaySize(WCH*LT,WCH*LT).setBlendMode(Phaser.BlendModes.ADD).setDepth(-8.7).setAlpha(0.15); objs.push(ck);      // round 41: the cracks in the crust pulse
       this.tweens.add({targets:ck,alpha:0.85,duration:1300,yoyo:true,repeat:-1,ease:'Sine.inOut'}); }
     var ch={objs:objs,keys:keys,react:react,cx:o.cx,cy:o.cy,lava:o.lavaCells&&o.lavaCells.length?o.lavaCells:null,flip:flip,live:live&&live.length?live:null,tall:tall,crit:crit,pend:pend};
     if(pend)(this._wrPend||(this._wrPend=[])).push(ch); return ch;
   },
+  // as many of them as fit in 8 ms (a fast graphics card takes several a frame, a slow one a single one): true while any was handed over
+  _wrStages(o){ var t=performance.now(), any=false; while(this._wrStage(o)){ any=true; if(performance.now()-t>8)break; } return any; },
+  // one of a finished chunk's pictures to the graphics chip; false when all are there (then _wrMount uses them)
+  _wrStage(o){
+    if(!o._up){ o._up={}; o._tag=(this._wrTag||'wc')+(this._wr.seq++); o._gs=typeof ZQUAL!=='undefined'&&!o.raw?ZQUAL.small(o.canvas):null;
+      o._list=[['',o._gs?o._gs.cv:o.canvas],['_a',o.atlas]].concat((o.atlasB||[]).map(function(c,i){ return ['_a'+(i+1),c]; }),[['_fl',o.flip&&o.flip.canvas],['_m',o.lavaMask],['_ck',o.cracks]]).filter(function(q){ return !!q[1]; }); }
+    var q=o._list.shift(); if(!q)return false; var k=o._tag+q[0]; if(!q[1]._zkeep){ q[1]._zkeep=true; (o._held||(o._held=[])).push(q[1]); } gpuTex(this,k,q[1]); o._up[k]=1; return true; },      /* the canvases are emptied only after the mount: the guild's glow and the hero's outline cut their shapes from them then */
+  _wrLetGo(o){ var self=this; (o._held||[]).forEach(function(c){ delete c._zkeep; if(typeof ZENG!=='undefined'&&ZENG.v4)gpuShrink(self,c); else { c.width=1; c.height=1; } }); o._held=null; },
+  // a chunk staged but no longer wanted: its pictures go again
+  _wrUnstage(o){ var self=this; if(o&&o._up)Object.keys(o._up).forEach(function(k){ if(self.textures.exists(k))self.textures.remove(k); }); if(o&&o._held)this._wrLetGo(o); },
   // A Lab particle spec → Phaser emitter over an area (world px)
   _wrEmitter(p,a){
     if(!a)return null;

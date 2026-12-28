@@ -53,9 +53,12 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
      Before, every page that had arrived (190 at the start, 227 in all) was decoded into a bitmap for every worker: about 16 MB each, 3 GB and
      more, 5–7 s of the main thread at the start, and the late-stage crashes. A page this thread does not have yet is reported absent (the chunk
      is painted as before without it, and painted again when the later pictures come, ZScn._lateV). */
+  /* L-R24: a page for a worker, decoded off the game's thread. From an <img> the browser decodes and copies it here (up to 330 ms a page in the walking
+     probe, all pages of a warm-up in one go); from the file's own bytes it does so in the background. The file is in the browser's cache already. */
+  bmp:function(im,opt){ opt=opt||{}; if(typeof fetch!=='function'||!im.src||!/^https?:/.test(im.src))return createImageBitmap(im,opt); return fetch(im.src).then(function(r){ if(!r.ok)throw new Error('page '+r.status); return r.blob(); }).then(function(b){ return createImageBitmap(b,opt); }).catch(function(){ return createImageBitmap(im,opt); }); },
   feed:function(w,pages,done){ var P=[]; w._pg=w._pg||{};
     (pages||[]).forEach(function(p){ if(w._pg[p]){ P.push(w._pg[p]); return; } var im=typeof ZScn!=='undefined'&&ZScn.img[p]; if(!im){ w.postMessage({t:'absent',id:p}); return; }
-      P.push(w._pg[p]=createImageBitmap(im).then(function(b){ ZWP.stats.fed=(ZWP.stats.fed||0)+1; try{ w.postMessage({t:'img',k:'img',id:p,bmp:b},[b]); }catch(e){ w.postMessage({t:'img',k:'img',id:p,bmp:b}); } }).catch(function(){ w.postMessage({t:'absent',id:p}); })); });
+      P.push(w._pg[p]=ZWP.bmp(im).then(function(b){ ZWP.stats.fed=(ZWP.stats.fed||0)+1; try{ w.postMessage({t:'img',k:'img',id:p,bmp:b},[b]); }catch(e){ w.postMessage({t:'img',k:'img',id:p,bmp:b}); } }).catch(function(){ w.postMessage({t:'absent',id:p}); })); });
     Promise.all(P).then(done,done); },
   // the pages workers asked for are remembered on this device, and handed over as soon as the workers are up next time (no second painting)
   learn:function(P){ try{ var K='qoz_wp_pages', L=JSON.parse(localStorage.getItem(K)||'[]'); (P||[]).forEach(function(p){ if(L.indexOf(p)<0)L.push(p); }); if(L.length>80)L=L.slice(-80); localStorage.setItem(K,JSON.stringify(L)); }catch(e){} },
@@ -64,7 +67,7 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
   fail:function(why){ ZWP.state='failed'; ZWP.why=why; var cbs=ZWP.cb; ZWP.cb={}; Object.keys(cbs).forEach(function(k){ cbs[k]({t:'err',why:why}); }); ZWP.pool.forEach(function(w){ try{ w.terminate(); }catch(e){} }); ZWP.pool=[]; },
   // the painted scenery pages and textures that have arrived on the main thread → the workers (as ImageBitmaps; each one once)
   sendImgs:function(){ if(typeof ZScn==='undefined'||!ZWP.pool.length)return; (ZWP.LAZY?['timg']:['img','timg']).forEach(function(k){ var O=ZScn[k]||{}; Object.keys(O).forEach(function(id){ var key=k+':'+id, im=O[id]; if(ZWP.sent[key]===im||!im)return; ZWP.sent[key]=im; ZWP.imgPend++;
-      createImageBitmap(im).then(function(b){ ZWP.imgPend--; ZWP.pool.forEach(function(w){ w.postMessage({t:'img',k:k,id:id,bmp:b}); }); }).catch(function(){ ZWP.imgPend--; }); }); }); },
+      ZWP.bmp(im).then(function(b){ ZWP.imgPend--; ZWP.pool.forEach(function(w){ w.postMessage({t:'img',k:k,id:id,bmp:b}); }); }).catch(function(){ ZWP.imgPend--; }); }); }); },
   active:function(wd){ return ZWP.state==='ready'&&!ZWP.hold&&!!wd&&wd===(typeof _worldData!=='undefined'?_worldData:null)&&ZWP.pool.some(function(w){ return w._ready; }); },
   pick:function(){ var b=null; ZWP.pool.forEach(function(w){ if(w._ready&&w._busy<ZWP.QMAX&&(!b||w._busy<b._busy))b=w; }); return b; },
   // a kind's fingerprint: its id and all its settings (the order kinds are registered in differs between this thread and a worker —
@@ -72,7 +75,7 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
   sig:function(k){ if(!k)return ''; if(k._zsig)return k._zsig; var o=[]; Object.keys(k).sort().forEach(function(p){ if(p[0]==='_')return; var v=k[p]; if(typeof v==='function'){ o.push(p+':f'+String(v).length); return; } try{ o.push(p+':'+JSON.stringify(v)); }catch(e){ o.push(p+':?'); } }); return (k._zsig=o.join(',')); },
   // the worker puts its kinds in this thread's order (a few drawings take their pattern from a kind's number); until it has, no jobs go to it
   kinds:function(w){ var L=WK_REG.list; if(w._kn===L.length&&!w._kwait)return true; if(w._kwait)return false; w._kwait=true; w._kn=L.length; w.postMessage({t:'kinds',sigs:L.map(ZWP.sig)}); return false; },
-  cfg:function(){ return {scnOff:typeof ZScn!=='undefined'?!!ZScn.off:true, scnV:typeof ZScn!=='undefined'?(ZScn._lateV||0):0, zwe:typeof ZWE!=='undefined'?!!ZWE.on:false, season:typeof ZSEASON!=='undefined'?(ZSEASON.on?ZSEASON.cur:'su'):'su'}; },
+  cfg:function(){ return {raw:!(typeof ZQUAL!=='undefined'&&ZQUAL.ground<1)&&WR_STAGE, scnOff:typeof ZScn!=='undefined'?!!ZScn.off:true, scnV:typeof ZScn!=='undefined'?(ZScn._lateV||0):0, zwe:typeof ZWE!=='undefined'?!!ZWE.on:false, season:typeof ZSEASON!=='undefined'?(ZSEASON.on?ZSEASON.cur:'su'):'su'}; },
   // a job with the same face as wpChunkJob: step() until true, then .out
   job:function(wd,cx,cy){ var phase=0, done=false, failed=false, fb=null, out=null, self={out:null,phase:function(){ return fb?fb.phase():phase; }};
     self.step=function(budget){ if(fb){ var r=fb.step(budget); self.out=fb.out; return r; } if(done)return true;
@@ -96,7 +99,7 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
   toCv:function(b){ if(!b||typeof ImageBitmap==='undefined'||!(b instanceof ImageBitmap))return b; var c=mkCanvas(b.width,b.height), r=null;
     try{ r=c.getContext('bitmaprenderer'); }catch(e){} if(r){ r.transferFromImageBitmap(b); return c; }      /* no copy: the canvas shows the worker's bitmap itself */
     var g=c.getContext('2d'); g.drawImage(b,0,0); try{ b.close(); }catch(e){} return c; },
-  unpack:function(wd,o){ var cx=o.cx, cy=o.cy; (ZWP.rawGround?['atlas','lavaMask','ley']:['canvas','atlas','lavaMask','ley']).forEach(function(k){ if(o[k])o[k]=ZWP.toCv(o[k]); });      /* rawGround: the opaque ground goes to the GPU as the bitmap itself */
+  unpack:function(wd,o){ var cx=o.cx, cy=o.cy; (o.raw?['atlas','lavaMask','ley']:['canvas','atlas','lavaMask','ley']).forEach(function(k){ if(o[k])o[k]=ZWP.toCv(o[k]); }); if(o.atlasB)o.atlasB=o.atlasB.map(ZWP.toCv);      /* rawGround: the opaque ground goes to the GPU as the bitmap itself */
     var inC=function(x,y){ return x>=cx*WCH*LT&&x<(cx+1)*WCH*LT&&y>=cy*WCH*LT&&y<(cy+1)*WCH*LT; };
     o.particles=o.particles||[]; (wd.stampParts||[]).forEach(function(P){ if(inC(P.area.x+P.area.w/2,P.area.y+P.area.h/2))o.particles.push(P); });
     o.shafts=(wd.shafts||[]).filter(function(sh){ return inC(sh.x+sh.canvas.width/2,sh.y); });
@@ -128,6 +131,9 @@ var ZWP={ on:true, LAZY:true, state:'off', why:'', pool:[], seq:0, cb:{}, QMAX:2
         var need=ZWP.W._col?Object.keys(ZWP.W._col):[]; ZWP.W._col=null; if(need.length&&!m._again){ m._again=1; ZWP.W._pend[m.id]=m; _WPC={}; if(typeof ZScn!=='undefined'){ ZScn._sc={}; ZScn._scq=[]; } postMessage({t:'need',id:m.id,pages:need}); return; }      /* round 166: ask for the pages, then paint again */
         var o=J.out, T=[], res={};
         Object.keys(o).forEach(function(k){ var v=o[k];
+          if(k==='atlasB'&&v){ res[k]=v.map(function(c){ var b1=c.transferToImageBitmap(); T.push(b1); return b1; }); return; }
+          /* L-R26: the ground goes to the graphics chip as the worker's own bitmap, already turned over (WebGL leaves a bitmap as it is); as a canvas it was read back first */
+          if(k==='canvas'&&m.cfg.raw&&v&&v.transferToImageBitmap){ var fc=new OffscreenCanvas(v.width,v.height), fx=fc.getContext('2d'); fx.translate(0,v.height); fx.scale(1,-1); fx.drawImage(v,0,0); var fb=fc.transferToImageBitmap(); T.push(fb); res.canvas=fb; res.raw=1; return; }
           if((k==='canvas'||k==='atlas'||k==='lavaMask'||k==='ley')&&v&&v.transferToImageBitmap){ var b=v.transferToImageBitmap(); T.push(b); res[k]=b; return; }
           if(k==='sprites'){ res.sprites=v.map(function(sp){ var c=sp.canvas, s2=ZWP.W.clean(Object.assign({},sp,{canvas:null}),T,0); s2.canvas={width:c?c.width:0,height:c?c.height:0}; return s2; }); return; }
           var x=ZWP.W.clean(v,T,0); if(x!==undefined)res[k]=x; });

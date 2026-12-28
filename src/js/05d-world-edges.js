@@ -152,7 +152,7 @@ var ZWE={
   // the frames of an animation as one game texture (frames '0'…'n-1', lined up on their standing point); null until they are painted
   animTex:function(scene,base){ var n=ZWE.frames(base); if(n<2)return null; var key='zan_'+base; if(scene.textures.exists(key))return scene._zan&&scene._zan[key];
     var RS=ZScn.RES, Z=[], l=0, r=0, u=0, dn=0; for(var i=0;i<n;i++){ var z=ZScn.size(base+'_'+(i+1),0); Z.push(z); l=Math.max(l,z.ax); r=Math.max(r,z.w-z.ax); u=Math.max(u,z.ay); dn=Math.max(dn,z.h-z.ay); }
-    var W=Math.ceil(l+r)+2, Hh=Math.ceil(u+dn)+2, c=document.createElement('canvas'); c.width=W*RS*n; c.height=Hh*RS; var g=c.getContext('2d'); g.scale(RS,RS);
+    var W=Math.ceil(l+r)+2, Hh=Math.ceil(u+dn)+2, c=document.createElement('canvas'); c.width=W*RS*n; c.height=Hh*RS; var g=c.getContext('2d',{willReadFrequently:true});      /* L-R24 */ g.scale(RS,RS);
     for(i=0;i<n;i++)ZScn.draw(g,base+'_'+(i+1),i*W+1+l,1+u,Z[i].h); var t=scene.textures.addCanvas(key,c); for(i=0;i<n;i++)t.add(String(i),0,i*W*RS,0,W*RS,Hh*RS); try{ t.setFilter(Phaser.Textures.FilterMode.LINEAR); }catch(e){}
     var o={key:key,n:n,ox:(1+l)/W,oy:(1+u)/Hh,h:Z[0].h,w:Z[0].w,fh:Hh,scale:1/RS}; (scene._zan||(scene._zan={}))[key]=o;
     if(scene.anims&&!scene.anims.exists(key)){ var cf=Object.keys(ZWE.CRITANIM).filter(function(f){ return ZWE.CRITANIM[f]===base; })[0]; try{ scene.anims.create({key:key,frames:scene.anims.generateFrameNames(key,{start:0,end:n-1}),frameRate:(cf&&ZWE.CRITFPS[cf])||ZWE.LOOP[base]||6,repeat:-1}); }catch(e){} }

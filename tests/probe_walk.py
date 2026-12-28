@@ -31,6 +31,7 @@ with harness.game(new=True, painted=True, w=1280, h=720, query=os.environ.get('Q
     pg = g.page; g.wait(4000); res = {}
     cdp = pg.context.new_cdp_session(pg)
     res['wrapped'] = g.js(HOOK); g.js("(()=>{ window.__render=game.renderer.render; game.renderer.render=function(){}; })()")
+    g.js("(()=>{ try{ var gl=game.renderer.gl; gl.finish(); var b=new Uint8Array(4); gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b); }catch(e){} })()"); g.wait(1500)      # Dec 27: the last frames drawn in software are still being painted; the first picture handed over waited for them (up to 400 ms, not the game's)
     def walk(keys):
         for k, ms in keys: pg.keyboard.down(k); pg.wait_for_timeout(ms); pg.keyboard.up(k)
     def phase(label, keys, setup=None, settle=0, profile=False):

@@ -54,7 +54,7 @@ with sync_playwright() as p:
     pg.evaluate("(()=>{ try{ ZFT.on=false; ZLEAVE.on=false; ZDeath.auto=true; ZCUT.on=false; }catch(e){} game.scene.getScene('Title').scene.start('Boot',{newGame:true}); })()")
     pg.wait_for_function("game.scene.isActive('World')&&!!game.scene.getScene('World').player", timeout=300000); pg.wait_for_timeout(4000)
     res = {'mode': 'phone' if PHONE else 'desktop', 'site': pg.evaluate(LAUNCH, [TYP, SEC])}
-    pg.wait_for_function("game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon').monsters&&game.scene.getScene('Dungeon').monsters.some(m=>m.isBoss)", timeout=120000)
+    pg.wait_for_function("game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon').monsters&&(function(d){ if(d.monsters.some(m=>m.isBoss))return true; if(typeof ZAR!=='undefined'&&d._zarDorm&&d.pCont){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } return false; })(game.scene.getScene('Dungeon'))", timeout=120000)
     pg.wait_for_timeout(5000); print('fight:', res['site'], pg.evaluate(STATE), flush=True)
     # stand the hero a few tiles from the boss (the floor's way to it is not the probe's business)
     pg.evaluate("(()=>{ var d=game.scene.getScene('Dungeon'), b=d.monsters.find(m=>m.isBoss&&!m.dead); if(!b)return; var x=b.x, y=b.y+TILE*3; for(var k=0;k<24;k++){ var a=k/24*Math.PI*2, xx=b.x+Math.cos(a)*TILE*3, yy=b.y+Math.sin(a)*TILE*3; if(!d._canGoD||d._canGoD(xx,yy)){ x=xx; y=yy; break; } } d.px=x; d.py=y; if(d.pCont)d.pCont.setPosition(x,y); if(d.player&&d.player.cont)d.player.cont.setPosition(x,y); })()")
