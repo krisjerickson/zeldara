@@ -7,13 +7,15 @@
 # It sends scenery sheets (shots, story frames, seasons…) and character sheets (villagers, monsters…) alike, and keeps going,
 # pass after pass, until everything is in or a whole pass brings nothing new. A request that hangs is abandoned after 4 minutes and
 # tried again, so the run never stalls. The key is read from this window and never written to disk.
-param([string]$Ids = '', [string]$List = '', [int]$Passes = 6, [switch]$NewKey)
+param($Ids = '', [string]$List = '', [int]$Passes = 6, [switch]$NewKey)
 # Round 129: -NewKey asks for a fresh key even if this window (or Windows) already holds one; and if OpenAI says the key is expired or wrong,
 # the script asks for a new one once and tries the pass again.
 Set-Location (Join-Path $PSScriptRoot '..\..')
 # round 145: the build's warnings are shown (a request list that could not be written used to fail silently: "0 saved, 0 failed")
 $bo = @(node build.mjs 2>&1 | ForEach-Object { "$_" }); $bo | Where-Object { $_ -match '^!' } | ForEach-Object { Write-Host $_ -ForegroundColor Yellow }
 if ($List) { $Ids = ((Get-Content "sprites\requests\$List.txt") | Where-Object { $_ -and -not $_.StartsWith('#') }) -join ',' }
+# Dec 28: -Ids a,b arrives as an array in PowerShell (it was joined with a space into one unknown id); join it with commas
+if ($Ids -is [array]) { $Ids = ($Ids | ForEach-Object { "$_" }) -join ',' } else { $Ids = "$Ids" }
 if (-not $Ids) { Write-Host 'Give -List name or -Ids a,b'; exit 1 }
 $todo = $Ids.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 $missing = { @($todo | Where-Object { -not (Test-Path "sprites\incoming\$_.png") }) }

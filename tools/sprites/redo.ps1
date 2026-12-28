@@ -9,10 +9,12 @@
 #   .\tools\sprites\redo.ps1 -List redo84                                 the list Claude wrote in sprites\requests\redo84.txt
 # The key is read from this window and never written to disk. Safe to run again: a picture already moved is kept, and only what is
 # missing is sent.
-param([string]$Ids = '', [string]$List = '', [switch]$NewKey)      # round 129: -NewKey asks for a fresh key even if one is already set
+param($Ids = '', [string]$List = '', [switch]$NewKey)      # round 129: -NewKey asks for a fresh key even if one is already set
 Set-Location (Join-Path $PSScriptRoot '..\..')
 node build.mjs | Out-Null
 if ($List) { $Ids = ((Get-Content "sprites\requests\$List.txt") | Where-Object { $_ -and -not $_.StartsWith('#') }) -join ',' }
+# Dec 28: -Ids a,b arrives as an array in PowerShell (it was joined with a space into one unknown id); join it with commas
+if ($Ids -is [array]) { $Ids = ($Ids | ForEach-Object { "$_" }) -join ',' } else { $Ids = "$Ids" }
 if (-not $Ids) { Write-Host 'Give -Ids a,b or -List name'; exit 1 }
 $todo = $Ids.Split(',') | ForEach-Object { $_.Trim() } | Where-Object { $_ }
 New-Item -ItemType Directory -Force -Path 'sprites\_replaced_redo' | Out-Null
