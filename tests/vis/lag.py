@@ -68,9 +68,12 @@ def boss(page, realm=4, ms=10000):
     """a boss fight on the realm's dungeon boss floor (god mode); returns stats for the approach+fight"""
     name = page.evaluate(LAUNCH, realm)
     if not name: return {'error': 'no dungeon in realm %d' % realm}
-    for _ in range(240):
+    HAS = "!!(game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon').monsters&&game.scene.getScene('Dungeon').monsters.some(m=>m.isBoss))"
+    for i in range(240):
         page.wait_for_timeout(250)
-        if page.evaluate("!!(game.scene.isActive('Dungeon')&&game.scene.getScene('Dungeon').monsters&&game.scene.getScene('Dungeon').monsters.some(m=>m.isBoss))"): break
+        if page.evaluate(HAS): break
+        # run 7: since Dec 27 (E13) the boss gathers only when you walk into its arena — step in by its chest once the floor is up
+        if i in (16, 60, 120): page.evaluate("(()=>{ var d=game.scene.getScene('Dungeon'); if(!d||!d.pCont||typeof ZAR==='undefined'||!d._zarDorm)return; var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; })()")      # as probe_boss.py does
     # stand a few tiles from the boss, as a player would at the fight's start
     page.evaluate("(()=>{ var d=game.scene.getScene('Dungeon'), b=d&&d.monsters.find(m=>m.isBoss&&!m.dead); if(!b)return; var x=b.x, y=b.y+TILE*3; for(var k=0;k<24;k++){ var a=k/24*Math.PI*2, xx=b.x+Math.cos(a)*TILE*3, yy=b.y+Math.sin(a)*TILE*3; if(!d._canGoD||d._canGoD(xx,yy)){ x=xx; y=yy; break; } } d.px=x; d.py=y; if(d.pCont)d.pCont.setPosition(x,y); })()")
     page.wait_for_timeout(3000); page.evaluate(START); t, held = 0, None

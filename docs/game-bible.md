@@ -682,4 +682,29 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-490 | (111, found) the crypt pieces were never painted — their sheet shared an older sheet's name | D7, M8 | r148 (renamed sc_crypt145_pieces) | no two sheets share a name (`tools` index check) |
 | R-491 | (111) the feast hall's braziers and trench flames: six painted frames each, stepping about 5 a second | H8, I3 | r148 (ZFIRE147) | the feast hall: the flames move, each at its own point in the loop |
 
+### §R — run 7's rows (found tonight)
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-492 | (found Dec 28, run 7, P3 on a phone) every site's foot line read "WASD: Move · SPACE: Attack · Tab: Interact" — plain page text, never reworded | J6 | fixed (27zzzzZZg §1) | `tests/test_pt1228.py`: no WASD or SPACE in the line on a phone |
+| R-493 | (found run 7) the site and harbor screens said "↑ ↓ to choose · Enter · Esc" on a phone | J6, E1, F1 | fixed (§3) | test_pt1228 |
+| R-494 | (found run 7) the lines at the top (showNotif) never took the phone's words: "press M out there" | J6 | fixed (§5) | test_pt1228 |
+| R-495 | (found run 7) the fjord mines were told as towers: "▼ Floor 2 · Go Down to Floor 2" on floor 3, "Climb Up" for the way on, a tower's 🗼 in the bar | E4, F6 | fixed (§2, words only) | test_pt1228 at Greyhollow's deep floor |
+| R-496 | (found run 7) the familiars' chips (#fam-hud) stood over the festival board, its games and the dialogue box, and mid-screen on a phone | J2, J5 | fixed (§4, §6) | test_pt1228: hidden while a dialogue is open |
+| R-497 | (found run 7) the hosted build asked for the cut canopy-bed clips (assets/hero/bed/bed.json): a 404 and a console error on every play page | L4, B12 | fixed (§7) | test_pt1225, test_pt1227: no page errors |
+| R-498 | (found run 7) on a phone Runa's side card rose under the ? button and over the little map | J5, J2 | fixed (§8) | test_pt1228 |
+| R-499 | (found run 7) mouse words on a phone: "Press Space (or click)", "Double-click to equip", "click for details · N to switch", "click to add/remove" | J6 | fixed (§9) | test_pt1228 |
+| R-500 | (found run 7) on a phone the forge door's prompt clamps to the top left over the HUD when the forge is above the view | J2, J5 | open | the forge doors on a phone |
+| R-501 | (found run 7, your GPU) arriving in realm 2 took 1,635 ms (Dec 27: 460) | L11 | open — watch | `lag.py arrive` |
+| R-502 | (found run 7) "Sealed — defeat the guardian" over a boss's name bar; monster names piled at the forge hearth; two labels on the hero's head at the Ashmouth mine; three at a bindstone | J2 | open (R-145, R-278 kin) | the label sweep on site floors and at bindstones |
+| R-503 | (found run 7, on your GPU too) a plank strip across a Gildenmark lake, stair-stepped, ending in open water (the tour's bridge_1) | C2, W3, W5 | open | every bridge cell: a painted deck that reaches land at both ends |
+| R-504 | (found run 7, on your GPU too) Cinderheim's lava meets the ground in square stair-steps (bridge_5) | C2, C3 | open | the lava's edges soft, never along the tile grid |
+| R-505 | (found run 7) two flat white spikes on Ironwall's landing | M1, F5 | open | Ironwall's landing: no flat white shape |
+
+- **J6 in the robot's phone runs (run 7):** the robot presses keys, and the game then words everything for the keyboard. A phone path now fixes "Controls shown for: Touch" (ZIN.setPref), and the nightly also reads every page-text line and window on a phone (site lines, screens' foot lines, the lines at the top, the festival games, the inventory) for key names.
+
+### §L — run 7's lines
+- **L-v25 (Dec 28) · The GPU boss pass measured nothing.** Since Dec 27 (E13) a boss gathers only when the hero walks into its arena; `tests/vis/lag.py` waited for a boss that never came (0 frames, the Molten Isles). **Fixed:** it steps into the arena as `probe_boss.py` does.
+- **L-v26 (Dec 28) · The quiet-hour probes.** Village walk 5.6 / 22.1 / 75 ms (Dec 27 midnight 9.6 / 37.8 / 556); realm arrivals 5–6 ms at the median; boss fights 0.4–0.7 / 3.3–5.3 / 7–12 ms, no frame over 33 ms in seven fights, 150–155 uploads a fight. Boss-floor textures 449–506 MB (L-B5: 250) — L-P2 / L-P14 open.
+- **L-P18 · The light map only when something moved.** A dirty flag beside the 30 Hz cap (L-R19): redraw when a light, the hero or a wall's light changed. Expected: about half a boss fight's uploads when you stand and fight. Small.
+
 *Backfill so far (Dec 28): docs 60–111 done (102 and 103 held no play notes; 110 earlier), 114, 116, 119, 121, 123–136. Next: 112, 113, 115, 117, 118, 120, 122, then 137–146.*

@@ -74,6 +74,7 @@ class Bot:
     def finding(self, sev, el, what, shot=None): self.find.append(dict(sev=sev, el=el, what=what, shot=shot)); self.say('FINDING', sev=sev, el=el, what=what)
     def adopt(self, g):
         self.g = g; self.drawing = True; self.js(JSLIB)
+        if self.cfg.get('phone'): self.js("(()=>{ try{ ZIN.setPref('touch'); }catch(e){} })()")      # run 7: the robot presses keys, which turned a phone's words to the keyboard's — a phone path keeps the touch words, as a player's would
     # ── boxes: answered as a player does; anything a key cannot close is a finding ──
     def settle(self, sec=25, leave=(), quiet=700):
         t = time.time(); last = None; same = 0; calm = 0; seen = []

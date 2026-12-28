@@ -19,6 +19,12 @@ with harness.game(painted=True, w=844, h=390, query='?touch=1') as g:
     check('a line at the top says "the mount button", not "press M", on a phone', 'press M' not in (t or '') and 'mount button' in (t or ''), (t or '')[-200:])
     # 3 · the site screen's foot line hidden on a phone
     check('the site screen\'s "↑ ↓ to choose · Enter · Esc" is hidden on a phone', g.js("(()=>{ var b=document.createElement('div'); b.className='zss-b'; b.innerHTML='<small>↑ ↓ to choose · Enter · Esc</small>'; document.body.appendChild(b); var v=getComputedStyle(b.querySelector('small')).display; b.remove(); return v==='none'; })()"))
+    # 9 · words inside the festival games and the inventory on a phone
+    r = g.js("(()=>{ var d=document.createElement('div'); d.id='zfest-ui'; d.innerHTML='<p>Press <b>Space</b> (or click) when the rune is over the gold.</p><div class=zv-hint>Double-click to equip, eat, drink or take off.</div>'; document.body.appendChild(d); ZPT1228.touchWords(d); var t=d.textContent; d.remove(); return t; })()")
+    check('the festival game and the inventory speak of taps on a phone', 'Space' not in r and 'click' not in r.lower() and 'Tap when' in r, r)
+    # 8 · the side card sits below the top buttons on a phone
+    r = g.js("(()=>{ var c=document.createElement('div'); c.className='zcard'; c.style.top='130px'; c.innerHTML='<div class=zc-t>'+'A long list. '.repeat(60)+'</div>'; (document.getElementById('app')||document.body).appendChild(c); var b=c.getBoundingClientRect(); var o={top:b.top,bottom:b.bottom,right:b.right,h:innerHeight,w:innerWidth}; c.remove(); return o; })()")
+    check('the side card stays below the top buttons and above the round buttons on a phone', r['top'] >= 50 and r['bottom'] <= r['h'] - 150 and r['right'] <= r['w'] - 80, r)
     # 2 · a mine: Greyhollow's deep floor
     g.js("ZFJ.sb(1,'bm')")
     ok = False
@@ -39,6 +45,15 @@ with harness.game(painted=True, w=844, h=390, query='?touch=1') as g:
 
 with harness.game(painted=True, w=1280, h=720) as g:
     g.wait(5000)
+    # 10 · a fjord's landing: the well-keeper is not labelled "Healing well", no castle guide (R-203)
+    g.js("ZFJ.sb(3,'fjord')")
+    for _ in range(40):
+        g.wait(1000)
+        if g.js("(()=>{ var I=game.scene.getScene('Island'); return !!(I&&I._islNPCs&&I._islNPCs.length); })()"): break
+    g.wait(2500)
+    r = g.js("(()=>{ var I=game.scene.getScene('Island'); var L=[].slice.call(document.querySelectorAll('.dtx')).map(e=>e.textContent); return {kinds:(I._islNPCs||[]).map(n=>n.kind), labels:L.filter(t=>/well|guide|Trader|Harbor/i.test(t))}; })()")
+    check('a fjord landing has no castle guide and no person labelled "Healing well" (R-203)', r and 'guide' not in r['kinds'] and not any('Healing well' in t or 'Castle guide' in t for t in r['labels']), r)
+    g.js("(()=>{ try{ var I=game.scene.getScene('Island'); if(I&&I.scene.isActive()){ I.scene.stop(); game.scene.wake('World'); } }catch(e){} })()"); g.wait(2000)
     # 6 · the familiars' chips step aside while a panel is open
     g.js("(()=>{ var ps=game.scene.getScene('World').playerState; ps.ownedFamiliars=['seasprite']; ps.activeFamiliars=['seasprite']; ps.activeFamiliar='seasprite'; })()"); g.wait(1500)
     g.js("(()=>{ var el=document.getElementById('fam-hud'); if(!el){ el=document.createElement('div'); el.id='fam-hud'; el.innerHTML='<div class=fh>x</div>'; document.body.appendChild(el); } el.style.display='flex'; })()")
