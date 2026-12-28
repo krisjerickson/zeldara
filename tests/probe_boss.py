@@ -50,7 +50,7 @@ with sync_playwright() as p:
         return r.fulfill(body=html, content_type="text/html")
     pg.route("http://zola.test/**", _serve)
     if PHONE: cdp.send("Emulation.setCPUThrottlingRate", {"rate": 4})
-    pg.goto("http://zola.test/index.html" + ("?touch=1" if PHONE else ""), wait_until="domcontentloaded", timeout=180000); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=240000)
+    pg.goto("http://zola.test/index.html" + ("?touch=1" if PHONE else "") + (("&" if PHONE else "?") + os.environ["QUERY"].lstrip("?") if os.environ.get("QUERY") else ""), wait_until="domcontentloaded", timeout=180000); pg.wait_for_function("typeof game!=='undefined'&&game.scene&&game.scene.isActive('Title')", timeout=240000)
     pg.evaluate("(()=>{ try{ ZFT.on=false; ZLEAVE.on=false; ZDeath.auto=true; ZCUT.on=false; }catch(e){} game.scene.getScene('Title').scene.start('Boot',{newGame:true}); })()")
     pg.wait_for_function("game.scene.isActive('World')&&!!game.scene.getScene('World').player", timeout=300000); pg.wait_for_timeout(4000)
     res = {'mode': 'phone' if PHONE else 'desktop', 'site': pg.evaluate(LAUNCH, [TYP, SEC])}

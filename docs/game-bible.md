@@ -633,3 +633,53 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 ### The nightly, from Dec 28 (Kris: "i want all the playtesting and updates to be done through this thread")
 - The nightly runs in the day session's thread (a reminder at 12:30 am Pacific), on Kris's PC, committing on `main` — no play-test branches, no pull requests; Kris pushes in the morning. Up to 12 hours.
 - Every night it also runs `tests/test_dec28.py` and checks, across the whole village: Q-R4 (every quest row's arrow and glow), W8-R2 (the standing sweep), W9-R1 (the misplaced-object sweep: lamps, hanging lanterns, signs by their buildings), W4-R2 (no outline away from anything), E8-R3 / M9 (every strip's size), M10-R2 (people-sized pieces in every room) and T-R1 (the teachers' table above: one more element given its teacher each night until none is missing).
+
+## Run 7 additions (Dec 28, the first nightly in Kris's thread, on PC main)
+
+### §R — backfill, round docs 98, 102–109, 111 (run 7, Dec 28)
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-450 | (98) the corner cards "lag and distract. Take them out" — a ? at the top right with a count of unread things; nothing important only there | A7, J4 | built r142 (ZHELP) | no corner card on screen except the drill counter; the ? badge counts new items |
+| R-451 | (98) "an awesome loading screen, unique to each site, with tips (including how to restart)" | A4, A5 | built r142 (ZLOADS) | each site kind's loading screen: its painting, name, realm, floor, a true tip |
+| R-452 | (98) the end-of-site screen "can't be left … should pause the game … cover the load back"; ~6 frames so fire and candles flicker | E10, J4 | built r142 (ZHEARTH, `zhearth` in PAUSE_OVERLAYS) | Enter/Space/Esc leaves the hearth; the world waits behind it |
+| R-453 | (98) "Glades heal too much" — about one heart, once a game day each, halved for each further glade that day | B8 | built r142 | three glades in a day: 10, 5, 0 HP |
+| R-454 | (98) "The hero should flash red when hit" | B6, G4 | built r142 (ZHURT) | a hit: solid red 70 ms, then a red cast to 180 ms, both engines |
+| R-455 | (98) halve the Runestone Crawler's armor | G3 | built r142 (red 0.48) | a blow keeps about half its damage |
+| R-456 | (98) Cindra is "always red" | E8, M6 | built r142 (the white-flash tint cleared) | a boss after a spell hit keeps its painted colors |
+| R-457 | (98) "Remove the puddle and the 'tire tracks'" (mud ruts) | C2 | built r142 | no lt_puddle or lt_mud in the world |
+| R-458 | (98) Runa's board needs a [Tab] prompt | J2, D11 | built r142 | "[Tab] Read Runa's board" within 2.2 tiles |
+| R-459 | (98) "The sheep still don't move" | C8, H1 | built r142 (ticked every frame) | a sheep moves ≥ 40 px in 9 s |
+| R-460 | (98) world take 5: Vela's landmark "confused how you move across it … much wider"; Bram and Dunn span the whole river or lava | C5, W3 | asked r142_wr5; open | walk across each landmark: a clear way through, spanning its water |
+| R-461 | (98) "We completed all the NPC lines" — not yet | D11 | open (lines by batch) | villagers' line counts against the target |
+| R-462 | (104) secret walls: "some sort of trick to opening the secret wall, like a key in a chest or cabinet or other object in the room" | E3, E5 | built later (sites remade) | each secret wall opens from a found key or lever in its room |
+| R-463 | (104) levers that need a familiar "should be uncommon, and there should be some hint" | E3, G5 | built later | familiar levers rare and signed |
+| R-464 | (104) pushing blocks onto plates: "we would need to add ability to move things around" | E3 | built later | a block pushed onto a plate holds its door |
+| R-465 | (104) the painted map edge outside the walls ✗; sky and far land ✓; the abyss with a glow ✓ | E3, M1 | built later | towers show far land outside the walls, dungeons a lit abyss; no parchment edge |
+| R-466 | (104) health and mana gauges: "the dark obelisk … tighter and narrower, and the numbers easier to see" | J1 | built later | the gauges' numbers clear of the frame's carving |
+| R-467 | (104) site length "scaled to the importance of the site as well as which realm it is in" | E3, G11 | built later (sites remade) | floors per site by realm and importance (★ ◆ ○ table) |
+| R-468 | (104) "where there are puzzles, there are few to no enemies … but they also follow you to puzzle areas" | E3, C15 | built later | puzzle rooms hold 0–1 foes of their own; chasers follow you in; the way out stays open |
+| R-469 | (104) "the world tree to rise up at the end … a way to take a boat out to see it … also … out to the ocean" | H8, F2 | built (the rising, Dunn's longboat, the open sea) | after the end: the isle in Mirror Lake, the boat from the pier, the sea and the wreck |
+| R-470 | (105) killed foes came back white after a building visit | C15 | fixed r146 (the timer off; respawns clean) | a foe brought back has no white tint and full health |
+| R-471 | (105) "not all enemies should be in the overworld. some are only in adventure sites" | C15 | built r146 | no site-only kind roams the overworld |
+| R-472 | (105) "make sure we are not limiting the overall spread of enemies in the overworld … it's actually pretty balanced" | C15 | built r146 (hunting grounds over today's spread) | foes per region as before; the same foe at the same spot every game |
+| R-473 | (105) "Tome saying approximately where is good"; hunting grounds with "fun ways to label spaces" | J3, C17 | built r146 | each ground named on first entry; the Tome's "Where" line per foe |
+| R-474 | (105) respawns: about 50 % when the realm's builder is freed (25 % after a site); none after the mini-volcano; sites stop after Surtharn | C15, E7 | built r146 | the counts after each event; a never-beaten foe stays |
+| R-475 | (105) chests: never spell tomes, skill scrolls, shards, metals, keys or rare materials; what's inside grows with how hard the chest was to find | E9 | built r146 (golden chests: a tier potion and forge iron) | chest contents by difficulty of reach; no unique-source item in a chest |
+| R-476 | (105) weapons grow slower — realm attack bands; element damage only against foes weak to it | G7, G1 | built r146 | Gildenmark weapons ≤ 8 attack; first-realm foes take 3–5 hits |
+| R-477 | (105) scenery variety: 5 painted kinds of each very common thing, 3 of the fairly common | C2, M1 | built r146 (ZScn.vary) | varieties chosen by spot, no shimmer between visits |
+| R-478 | (106) rewards map take 1 "was not a holistic proposal, as it didn't consider things on island. remake this considering the harbors and things on islands" | E9, F3, F4 | take 2 r146 (one kind of reward per kind of place; bonus sites give the realm's armor) | no reward kind from two kinds of place; each bonus site's armor piece |
+| R-479 | (106) "a way to distinguish between the main dungeon and tower, that are needed for the realm, vs. the bonus sites" | C14, E1, H2 | built later (beacon, markers, door words, journal) | the realm's sites: crowned marker, "needed to go on" at the door; bonus sites under Side adventures |
+| R-480 | (107) camps and sites "somewhat thematic in terms of elements … not so much that it's easy with cold weapons versus fire enemies … not solely monsters of that element … match the boss" | G1, C15, E7 | built r146 (27zz-elem146: ~40 % main, ~18 % second, ~42 % other) | `tests/test_round146.py` shares per site and camp; the site's main element = its boss's |
+| R-481 | (108) lengths: "screen all of this by 1: side sites are 1-2, unique rewards 2-3, realm sites 3-4. this can go up by 1 for the 3rd and 4th realms" | E3, G11 | built r147 (ZS147) | floors per site: ○ 1/1/2/2, ◆ 2/2/3/3, ★ 3/3/4/4 by realm |
+| R-482 | (108) outside the walls: layered depth and "the walls are the world" — "these are both great" | E3, M1 | built r147 in part; the painted layers a paint wave | each remade site's outside as in its table |
+| R-483 | (108) telling the realm's sites apart: all five ways, A to E | C14, E1, H2, J3 | built r147 (ZMARK147) | beacon over the realm sites (out once cleared); crowned marker; door words; Side adventures in the journal |
+| R-484 | (108) side adventures no longer seal the boss sites (flagged ✓/✗ in the Lab) | H5, H2 | built r147 | a new realm: "Next on your path" goes straight to the tower |
+| R-485 | (108) walk-on stairs: step off the stairs you arrived by first; Tab still works | E4 | built r147 | arrive, step off, walk on: down; no bounce back up |
+| R-486 | (109) "make sure all the sites are getting completed so they all get the updated format" | E3 | built r147b (all 47 sites: stair puzzle, hidden room, trap) | `tests/test_round147.py`; a stair puzzle on every floor but the last |
+| R-487 | (109) "have a way of archiving the old sites in case we ever want to go back" | N1, E3 | built r147b (ZS147.ARCH; Site Lab → Layouts) | the switch brings back Silverwood's old 5 floors and back again |
+| R-488 | (109) title frame loop "is bad, it needs to be multiple images compiled into a video, not just weird moving things" | A1, I3 | r147c (12 painted frames), later the title video | the title plays painted frames or the video, no warping pieces |
+| R-489 | (111) "Checking that all adventure sites are in and complete? … little descriptions and visuals for all the puzzles, include any pop-ups … single level adventure sites?" | E3, N2 | r148 (every floor: puzzle, hidden room, trap; one-floor sites: the puzzle opens the hidden room) | every floor of every site can be finished; a one-floor site's puzzle pop-up says a hidden door gives |
+| R-490 | (111, found) the crypt pieces were never painted — their sheet shared an older sheet's name | D7, M8 | r148 (renamed sc_crypt145_pieces) | no two sheets share a name (`tools` index check) |
+| R-491 | (111) the feast hall's braziers and trench flames: six painted frames each, stepping about 5 a second | H8, I3 | r148 (ZFIRE147) | the feast hall: the flames move, each at its own point in the loop |
+
+*Backfill so far (Dec 28): docs 60–111 done (102 and 103 held no play notes; 110 earlier), 114, 116, 119, 121, 123–136. Next: 112, 113, 115, 117, 118, 120, 122, then 137–146.*

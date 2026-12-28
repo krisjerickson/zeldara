@@ -206,7 +206,10 @@ def s_fjord(b, q):
     J('mira'); b.wait(2500); b.settle(8); D = b.js("(()=>{ var D=ZMIRA.door(); return D?[D.x,D.y]:null; })()")
     if not D: b.jump('Mira freed'); b.js("SBSAGA.mira()"); b.wait(5000); b.settle(8); J('mira'); b.wait(3000); D = b.js("(()=>{ var D=ZMIRA.door(); return D?[D.x,D.y]:null; })()")
     if D:
-        b.go(D[0], D[1] + 30, 'workshop', 1); rec['door'] = b.js("RB.prompt()"); b.tab(500)
+        b.go(D[0], D[1] + 30, 'workshop', 1); rec['door'] = b.js("RB.prompt()")
+        if '(shut)' in (rec['door'] or ''):      # run 7: on a fjords-first road Mira is not home yet — the sandbox frees her (realm 2's builder), then in by her door
+            b.jump('Mira freed'); b.js("SBSAGA.mira()"); b.wait(5000); b.settle(8); J('mira'); b.wait(3000); b.go(D[0], D[1] + 30, 'workshop', 1); rec['door'] = b.js("RB.prompt()")
+        b.tab(500)
         if b.until("game.scene.isActive('Building')", 8): b.settle(8); n = b.js("[RB.sc().npcX,RB.sc().npcY]"); b.walk(n[0], n[1] + 36, 8, 44); b.tab(500); b.shot('mira_hears_%d' % q); b.settle(25); room_visit(b, 'workshop')
         else: b.finding('S3', 'D9', 'robot: Tab at the workshop did not enter (prompt "%s")' % rec['door']); b.shot('workshop_door')
         rec['heard'] = b.js("(q=>ZMINE.st(RB.ps(),q).s)", q)
@@ -221,7 +224,11 @@ def s_fjord(b, q):
             b.shot('fjord_%d_floor1' % q); b.size('mine floor'); b.fight(8); b.settle(6); I = b.js("(()=>{ var d=game.scene.getScene('Dungeon'), i=d.interactables.find(i=>i.type==='stairs_down'); return i?[i.x,i.y]:null; })()"); rec['floor1'] = b.walk(I[0], I[1], 20, 40) if I else None
         else: b.finding('S3', 'F6', 'robot: fjord %d, the lift did not reach the mine (prompt "%s")' % (q, rec['lift'])); b.shot('fjord_nolift')
     b.home_world(); J('bm'); 
-    if b.until("(()=>{ var d=game.scene.getScene('Dungeon'); return game.scene.isActive('Dungeon')&&d&&d._ready&&d.monsters.some(m=>m.isBoss); })()", 45):
+    # run 7: since Dec 27 (E13) a boss is not in its arena until you walk in — walk to its chest first, then wait for the warden
+    if b.until("(()=>{ var d=game.scene.getScene('Dungeon'); return game.scene.isActive('Dungeon')&&d&&d._ready; })()", 45):
+        b.wait(1500); b.settle(10); c0 = b.js("(()=>{ var d=game.scene.getScene('Dungeon'), c=d.interactables.find(i=>i.type==='boss_chest'); return c?[c.x,c.y]:null; })()")
+        if c0: b.js("([x,y])=>{ var f=RB.free(x,y+90,0,8); if(f)RB.set(f[0],f[1]); }", c0); b.jump('teleport in a site'); b.wait(800); b.go(c0[0], c0[1] + 60, 'the warden\'s arena', 2)
+    if b.until("(()=>{ var d=game.scene.getScene('Dungeon'); return game.scene.isActive('Dungeon')&&d&&d._ready&&d.monsters.some(m=>m.isBoss); })()", 25):
         b.wait(1500); b.settle(10); b.js("RB.ps().godMode=true"); rec['warden'] = b.boss(12, 'mine%d' % q); b.settle(10); c = b.js("(()=>{ var d=game.scene.getScene('Dungeon'), c=d.interactables.find(i=>i.type==='boss_chest'); return c?[c.x,c.y]:null; })()")
         if c: b.go(c[0], c[1] + 26, 'chest', 1); b.tab(900); t = time.time(); 
         while time.time() - t < 240 and b.js("game.scene.isActive('Dungeon')||game.scene.isPaused('Dungeon')"):

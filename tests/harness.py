@@ -4,7 +4,7 @@ Setup once:  pip install playwright && playwright install chromium
              cd tests && mkdir .phaser && cd .phaser && npm pack phaser@3.60.0 && tar xzf phaser-3.60.0.tgz
 Run:         python tests/test_phase1_core.py   (from the repo root, after node build.mjs)
 """
-import re, contextlib, os
+import re, contextlib, os, sys
 from playwright.sync_api import sync_playwright
 
 import os
@@ -56,7 +56,9 @@ def game(new=True, w=1280, h=800, save=None, painted=False, query='', lead=False
                     return r.fulfill(status=206, body=body, headers={'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Content-Range': 'bytes %d-%d/%d' % (a0, b0, n), 'Content-Length': str(len(body))})
                 return r.fulfill(path=f, headers={'Accept-Ranges': 'bytes', 'Content-Type': 'video/mp4'})
             if u.startswith('assets/') and os.path.isfile(f): return r.fulfill(path=f)
-            if u.startswith('assets/'): return r.fulfill(status=404, body='')
+            if u.startswith('assets/'):
+                if os.environ.get('QOZ_404'): print('404:', u, file=sys.stderr, flush=True)      # run 7: name the missing file
+                return r.fulfill(status=404, body='')
             return r.fulfill(body=html, content_type="text/html")
         pg.route("http://zola.test/**", _serve)
         pg.goto("http://zola.test/index.html" + query)   # query: e.g. ?scenery=fake (stand-in pictures for scenery not painted yet)

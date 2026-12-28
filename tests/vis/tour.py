@@ -44,8 +44,10 @@ COVER = r"""(() => { const ws = game.scene.getScene('World') ; const sc = (game.
       const fx = Math.floor(u * o.frame.width), fy = Math.floor(v * o.frame.height); let a = 255; try { a = tm.getPixelAlpha(fx, fy, o.texture.key, o.frame.name); } catch (e) {}
       if (a == null || a > 60) { hit = true; const k = o._zid || (o.texture && o.texture.key) || o.type; by[k] = (by[k] || 0) + 1; } }
     if (hit) covered++; }
-  /* the ring as drawn: the outline's render texture is on screen (Phaser 4 draws the whole ring then; Phaser 3 cuts it to the covering picture) */
-  const ring = !!(Z.rt && Z.rt.scene && Z.rt.visible && Z.rt.alpha > 0.05);
+  /* the ring as drawn: the outline's render texture is on screen. Phaser 3 cuts it to the covering picture; on Phaser 4 the Dec 28 mask (27zzzzZZf §9, Z.inv4) cuts it too,
+     so a ring that is on with nothing painted over him draws nothing (run 7: ten false flags on the GPU tour of e190cc8). cut = the mask ran this frame. */
+  const cut = !!(Z.inv4 && typeof ZD28 !== 'undefined' && ZD28.olCut);
+  const ring = !!(Z.rt && Z.rt.scene && Z.rt.visible && Z.rt.alpha > 0.05) && !(cut && covered === 0);
   return { front: front.length, covered, sampled: n, ring, v4: !!(typeof ZENG !== 'undefined' && ZENG.v4), heroVis: !!cont.visible, by: Object.keys(by).sort((p, q) => by[q] - by[p]).slice(0, 4), names: front.slice(0, 4).map(o => o._zid || (o.texture && o.texture.key) || o.type) }; })()"""
 
 LABELS = r"""(() => { const out = {}; document.querySelectorAll('.dtx').forEach((e, i) => { if (e.offsetParent === null) return; const r = e.getBoundingClientRect(); out[(e.textContent || '').slice(0, 40) + '#' + i] = [Math.round(r.left), Math.round(r.top)]; }); const c = game.scene.getScene('World').cameras.main; return { L: out, cam: [c.scrollX, c.scrollY] }; })()"""
