@@ -49,6 +49,9 @@ with harness.game(new=True, painted=True, w=1280, h=860) as g:
     g.js("(()=>{ var ws=game.scene.getScene('World'); var b=ws.buildings.find(b=>b.type==='guild'); ws._enterBuilding(b); })()"); g.wait(3500)
     rk = g.js("""(()=>{ var m=game.scene.getScene('Building')._imap; return (m.sprites||[]).filter(s=>s.zid&&ZPT1227.PEOPLE[s.zid]).map(s=>[s.zid,Math.round(s.zh),Math.round(ZPT1227.P*ZPT1227.PEOPLE[s.zid])]); })()""")
     check('the guild\'s people-sized pieces stand at their share of a person (M10)', rk and all(x[1] >= x[2] - 1 for x in rk), rk)
+    # Dec 28: the first fight ends with the first wolf — no second wolf, no shield, no word of the wood taking a bite
+    w2 = g.js("(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState; ps.equip.shield=null; var said=[]; var c0=ZFWIN.card; ZFWIN.card=function(t){ said.push(t); }; ZFWIN.won(ws,false); ZFWIN.card=c0; var n=(ws.worldMonsters||[]).filter(m=>m&&!m.dead&&m.def&&/Young bramble wolf/.test(m.def.name||'')).length; return {fw:ps.firstWin, wolves:n, shield:ps.equip.shield||null, said:said.join(' | '), last:ZPT1227.oswinLast&&ZPT1227.oswinLast.t}; })()")
+    check('after the first wolf: no second wolf, no shield given, no shield words (Kris, Dec 28)', w2['fw'] == 4 and w2['wolves'] == 0 and not w2['shield'] and 'Shift' not in w2['said'] and 'wood' not in (w2['said'] + str(w2['last'])), w2)
     errs = [e for e in g.errs if 'favicon' not in e and 'GL Driver' not in e]
     check('no page errors', not errs, errs[:3])
 print('%d passed, %d failed' % (sum(res), len(res) - sum(res))); sys.exit(0 if all(res) else 1)

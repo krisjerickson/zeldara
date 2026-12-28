@@ -49,7 +49,7 @@ Object.assign(WorldScene.prototype,{
     var turnTo=function(h,rate){ if(c.rh===undefined)c.rh=h; var dh=((h-c.rh+Math.PI*3)%(Math.PI*2))-Math.PI; c.rh+=dh*Math.min(1,dt*rate); return c.rh; };
     if(f==='butterflies'){
       if(c.st==='rest'){ c.z=Math.max(2,c.z-dt*10); var o=0.5+0.5*Math.cos(t*1.3+c.ph); if(lk.n>1){ im.setFrame(String(o>0.5?0:Math.min(lk.n-1,2))); im.setScale(s); } else im.setScale(s*(0.3+0.7*o),s); if(c.t<=0){ c.st='go'; c.t=R(4,8); } }
-      else { c.dh=(c.dh||0)+(R(-1,1)*1.2-(c.dh||0)*0.8)*dt; c.h+=c.dh*dt*1.6; leash(80,1.4); var sp=15; c.x+=Math.cos(c.h)*sp*dt; c.y+=Math.sin(c.h)*sp*dt; c.z=16+4*Math.sin(t*1.5+c.ph)+1.5*Math.sin(t*3.1+c.ph); var op=cycle(4); if(op!==null)flapTo(op);
+      else { c.dh=(c.dh||0)+(R(-1,1)*1.2-(c.dh||0)*0.8)*dt; c.h+=c.dh*dt*1.6; leash(80,1.4); var sp=15; c.x+=Math.cos(c.h)*sp*dt; c.y+=Math.sin(c.h)*sp*dt; c.z=16+2.2*Math.sin(t*0.9+c.ph);      /* Dec 28 (Kris: "the dragonflies and butterflies also have this weird bouncing oscillation"): one slow, gentle rise and fall */ var op=cycle(4); if(op!==null)flapTo(op);
         if(c.t<=0){ if(Math.random()<0.5){ c.st='rest'; c.t=R(2.5,5); } else c.t=R(3,6); } }
       im.setRotation(turnTo(c.h,2.5)+Math.PI/2+Math.sin(t*1.6+c.ph)*0.1); }
     else if(f==='dragonflies'){

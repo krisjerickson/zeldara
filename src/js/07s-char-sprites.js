@@ -248,6 +248,9 @@ CH('npc','Village folk','vf_keeper','Ilsa the Lighthouse Keeper',['person','look
 // round 114 (Kris: "I also see a missing Glasswright NPC sprite"): Sólveig had only her still painting (np_solveig) in the Glimmerhall
 CH('npc','Village folk','vf_glass','Sólveig the Glasswright',['person','work','#3a5a8a,#6a4a2a,#9fe8ff,#201810,#f0d2b0,#e8dcb8','braids,long,apron,silver,gloves'],
   'The Glimmerhall (from the first familiar island on)','A tall, kind glassmaker in her fifties with long silver-blond braids, a deep blue dress under a scorched leather apron, thick gloves tucked in her belt and a small glowing light-blue shard of glass in one hand.','Holds a shard of soulglass up to the light and hums to it, then sets it into a lattice.');
+// Dec 28 (Kris: "old sigurd and tob the farmer are using the same NPC. need to update to have different ones"): Old Sigurd, the shepherd of the first wolf fight, gets his own look
+CH('npc','Village folk','vf_shepherd','Old Sigurd the Shepherd',['person','work','#8a7a5a,#5a4a2a,#e8e0d0,#201810,#e0b090,#6a5a3a','beard,crook,hood,belt'],
+  'The lambs\' field by the Green (from the first wolf on)','A stooped, kindly old shepherd in his seventies with a long white beard, a brown wool hood, a cream sheepskin vest over a faded brown tunic, a rope belt with a small horn, and a tall wooden shepherd\'s crook in one hand.','Leans on his crook and counts his lambs, then shades his eyes to look over the field.');
 
 // ── NPCs · harbor islands ──
 CH('npc','Harbor islands','isl_harbor','Harbormaster Quill',['person','wave','#2a4a6a,#1a2a3a,#e8c040,#201810,#d8a888,#8a8a8a','tricorn,grey,moustache,key'],

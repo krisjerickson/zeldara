@@ -107,7 +107,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | E10 | Leaving | Back in the world at the door; HUD restored | [F] | — |
 | E11 | The rush | The chase/mob at the door by difficulty | [F] | — |
 | E12 | Mine pieces (adit) | Rails flat on open floor under you; carts, rubble, timbers solid against back walls, never blocking a corridor; hidden-hero outline | [V][S] | R-43, R-44b, R-45 |
-| E13 | Boss arenas (Kris, Dec 27) | The site's last room is phase 1; later phases keep their own arenas. Every arena: a rectangular border (pits, moats and pillars only inside); at most 3 other monsters in it; the boss not there until you walk in — near the middle it gathers out of a rune circle in its own color (Gemini clips later, wave A); then the arena locks (a glowing rune wall neither you nor the monsters cross) and the camera comes 25% closer (1.6 → 2.0); the whole arena revealed. Boss heights (pick C, then Kris's refinement): 30% smaller, held at 2–3.5× the hero, the final bosses (Surtharn, Solmyrk) up to 4.5×. The second-phase arenas' lava, water, bog, cloud and void are the painted ground textures with feathered edges | [S] `tests/test_arena1227.py`; [V] the locked arena | R-300 |
+| E13 | Boss arenas (Kris, Dec 27) | The site's last room is phase 1; later phases keep their own arenas. Every arena: a rectangular border (pits, moats and pillars only inside); at most 3 other monsters in it; the boss not there until you walk in — near the middle it gathers out of a rune circle in its own color (Gemini clips later, wave A); then the arena locks (a glowing rune wall neither you nor the monsters cross) and the camera comes 25% closer (1.6 → 2.0); the whole arena revealed. Boss heights (pick C): 30% smaller, held at 2–3× the hero, the last forms (Surtharn, Solmyrk) up to 4× | [S] `tests/test_arena1227.py`; [V] the locked arena | R-300 |
 
 ## F — Islands, sea, fjords
 
@@ -448,20 +448,9 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 - **L-R20 · The ground keeps painting while a box holds the world.** A welcome, a card, a dialogue or a menu pauses the World scene, not the painter: chunks in view are still painted behind it (`ZNT1227.step`, L-v22).
 - **L-R21 · The world asleep lets its parked ground go.** 1.5 s into a site or an isle the parked chunks are dropped; at most 8 stay parked (`ZMEM1227`, L-v23).
 - **L-R22 · A wait before a scene change waits for the scene, not for a clock.** Pausing a sleeping scene wakes it: ask, then go only when the old scene is really active or really asleep (R-411).
-- **L-R23 · A ground chunk is handed to the GPU over several frames.** Its textures go up first (`WR_STAGE`, at most 8 ms a frame), its pieces are placed after, its critters one kind a frame. The small pieces' atlas is cut into bands of 700 px.
-- **L-R24 · Pictures are decoded off the game's thread.** From the file's own bytes (`ZWP.bmp`: fetch, blob, `createImageBitmap`), never from an `<img>` handed to WebGL or a canvas: that decodes it on the game's thread, 70–180 ms a 2048 px page. Bitmaps are made upside down for WebGL (`imageOrientation:'flipY'`); WebGL does not turn a bitmap itself. Actor pages go up one per 90 ms, heroes first.
-- **L-R25 · Small cuts stay in memory.** A canvas that is cut and read again is made with `willReadFrequently:true`.
-- **L-R26 · The painted ground arrives as a bitmap already turned over**, with no copy through a canvas (`o.raw`; not on a phone, whose ground is halved first).
-- **L-R27 · Never ask the page for a size in the walk.** A label's size comes from a `ResizeObserver`, its place from the numbers `_dtxProject` wrote. `getBoundingClientRect` forced a layout on the spot, 10 to 1,242 ms.
-- **L-R28 · Nothing is asked for all at once.** Sounds are fetched one per 40 ms (they held a frame 26–82 ms); a scenery piece is cut from its page's bitmap (`ZDEC`), not from an `<img>` decoded twice.
 - **L-v22 (Dec 27)** Runa's realm welcome paused the World before its ground was painted, and the painter ran inside the World: flat blocks behind the card, arrivals of 15.1 s in realms 3 and 4 on Kris's PC (Dec 26 GPU pass), and the walk probe timing a paused World (L-v16, L-v20). **Fixed** (L-R20); this also closes L-P8.
 - **L-v23 (Dec 27, memory)** 250–340 MB of overworld ground stayed in texture memory under every site floor; a boss floor stood at 560 MB. **Fixed** (L-R21): 502 MB, the rest is monster pages (L-P14).
 - **L-v24 (Dec 27, probe)** the first sight of a moving plant or a critter strip still cost 344–385 ms (`ZWE.animTex`). **Fixed**: the strips of the realm you stand in are made ahead, one a frame, while nothing moves (the second half of L-P3; `_wrMount` remains).
-- **L-v25 (Dec 27, probe)** a STALE bake costs more than its first load: the ground is then painted on the game's own thread. Village walk on the same branch: `_updateChunks` 14.2 ms a frame stale, 5.1 ms after the re-bake.
-- **L-v26 (Dec 27, probe; Kris: "worst step to below 100 ms")** the village walk on main 88cbb46 and on the branch, taken in turn. Worst step by the clock: main 140–882 ms (7 runs, middle 216), branch 59–97 ms in 8 of 9 runs and 145 in one. The step's own processor time: 43–55 → 25–42 ms. The longest single piece of work on the game's thread: 156–173 → 32–52 ms. **Fixed** (L-R23 to L-R28). The clock time on the test machine includes waits for its two shared processors. New probe: `tests/probe_walk_cpu.py`.
-- **B6-R, addition (Dec 27)** the guard against lights over the hero reads its list again as soon as anything is added to the World (`ZPT1227.adds`, `n`): a light brought by a new chunk lay over him for up to 12 frames.
-- **L-v27 (Dec 27, probe)** cutting the boss effects from bitmaps instead of decoded `<img>`s put a 145 ms step in the boss fight (an effect asked for before the ahead-cutting reached it). Tried and taken back; the fight's worst step stays 27–31 ms (main 21.5 in one run).
-- **L-P17** with a stale bake, still hand the ground to the painter's workers (expected: 14 → about 5 ms a frame in the village; only the first load stays slow).
 - **L-P15** (done, L-v23) · **L-P16** a short curtain on "Defeated — back to the village": the village ground is unpainted for 1–3 s after the fall.
 
 ### §R — new rows
@@ -493,13 +482,6 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-436 | (run 6) the isles' docks on dry ground, the rowboat on the sand; you landed on top of the harbor master | F2, W3 | Dec 27: the sea comes in round every isle's dock; you land one tile further out | each isle's landing |
 | R-437 | (run 6) the jeweler's six gems in one thin column beside their headings | D5 | Dec 27 (the counter shared a class with the journal) | the jeweler's counter |
 | R-438 | (run 6) the sigil quarter's "Onward" under the hotbar at 1280×720 | E2, J2 | Dec 27: the bars step aside | the first quarter of any realm |
-| R-439 | (run 6) the rider on the dragon is painted about two thirds the size of the rider on every other mount | M9, G6 | open | the six mounts side by side, facing down |
-| R-440 | (run 6) one or two dark squares with a diagonal line (a missing picture) beside a harbor after an isle's site; not seen again in a short test | F2 | open | back from each familiar isle |
-| R-441 | (run 6) second-phase arenas: blurred lava, water and void with stair-step edges; a third of the screen empty | E8, M8 | open (Sites tab) | each tower's phase 2 |
-| R-442 | (run 6) foes' names are drawn under the dark: dark red on dark, over each other | J2, E8 | open (Combat tab) | a fight with five foes |
-| R-443 | (run 6) the seal under a boss sits on a hard-edged square of another floor | E8 | open | every boss floor |
-| R-444 | (run 6) the plate says "The Harbor" at the Stables, the Apothecary, the Hall of Deeds and the Bakery | J2, D1 | open | walk round inside the wall |
-| R-445 | (run 6) the Jeweler stands over the crypt's door at village stage 3 | D14, H9 | open | the crypt door at each stage |
 
 Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the home's doorstep. **R-274** fixed: the isles' lighthouse was put on the nearest shore to where you start, and on an isle that is the dock itself; it now keeps 7 tiles away. **R-271** the boss card now sits above the hotbar, which hides while it is up. **R-275** you arrive beside the arena's stairs, not in the arch. **R-276** by design (round 64d: the oval under each foe is the only solid part). **R-277** a robot fault: the guards and side bosses finish by plain blows. **R-278** the exit's label steps aside while a boss is near. **R-280** the workshop's prompt follows its door.
 
@@ -584,5 +566,70 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-283 | "lanterns painted [unlit], with lighting at night for the night buildings" (Dec 26, chat) | D14, P7 | answered: one unlit painting per building; the game lights the lantern at night | lanterns dark by day, lit at night |
 | R-284 | "propose some additional food items to come from Benno … how to balance food from Benno and other places … unique things and mechanics from each source" (Dec 26, chat) | B11, D5 | proposal in the Lab's Food tab (F1–F9) | — |
 | R-300 | boss arenas: "minimal other monsters … max 3 … walk into the arena area before the boss shows up … zoomed in on by ~25%, and locked … boss sizes … about 2-3 times the height of the heroes … entire arena should always be revealed … borders of the arenas rectangular" (Dec 27, Lab arena1227; answers: C, code now + Gemini later, own arenas locked, rune wall) | E8, E13 | Dec 27 (27zzzzZZb-arena1227) | `tests/test_arena1227.py` |
-| R-301 | pixel art: "look for any other left over pixel art … old buildings, lighting … execute this all in one go" (Dec 27, Lab pixel1227) | M8, M11 | Dec 27 (27zzzzZZd: the play build carries no pixel hero/horse frames — 424 KB less; no monster or person is drawn in pixels; sizes from a measured table) | `tests/test_pixel1227.py` |
-| R-302 | animations: "when bosses, as well as hero's, have magic that goes outside of the square … re-cut … the full arc"; "almost every animation has incorrect cuts and cutting of sides"; "timeslow cuts off at the edges" (Dec 27, Lab g1227/m1227/spell1227) | B1, I2 | Dec 27: every strip re-cut whole (frames in rows, nothing cropped; the Lab's videos fit every frame); 109 moves whose spell left Gemini's own picture asked again with the character at 62 % (tools/anim/anim_edges.py, anim_remake.py) | `tools/anim/anim_edges.py --wave X`: no clip touches its edge |
+
+## Dec 28 additions (Kris's notes, the day session; `src/js/27zzzzZZf-dec28.js`, `tests/test_dec28.py`)
+
+### New rules (verses) — each is a nightly check from now on
+- **Q-R4 · Where a quest points is where it is done.** Every quest row (village rows, side quests, the Saga) points its arrow at the door of the building, or the person, where it is finished — never at a building the story has moved away from (the sword moved from the general store to Brask's armory on Dec 23, and the village row kept pointing at the store). The building of the current quest glows gold (the story glow) until that quest is done. Check: every row's target within 1 tile of its building's door; the glow names that building (`test_dec28`).
+- **W8-R2 · Everything that stands on the ground takes up room where it touches the ground** — lamp posts, tents, wells, notice boards, carts, ruins and every piece placed one by one, even the ones you can walk behind. Only flat things (rugs, mats, inlays, paths, tufts, puddles) let you walk over them. A big piece (a ruin, a building drawn as one picture) is solid across its lower part, not only at one point. Check: walk into the foot of every standing piece near the Green and the roads from below — refused (`test_dec28`, the standing sweep).
+- **W4-R2 · Behind something tall, the outline shows only the part of you that is hidden.** The ring is cut to the shape of what stands in front; standing near a tree's empty corner shows no outline. Every standing piece taller than the hero's head counts — the `z3_` pieces (Pia's tent) as well as `zs_`.
+- **W8-R3 · People are solid in every room, not only outdoors.** The other twin, every shopkeeper (Oswin in his guild, Brask behind his counter), and anyone walking — in the world, in each house, in the Hall of Deeds. A scripted walk goes round you, never through.
+- **W9-R1 · Nothing stands in front of something else by mistake.** A street lamp never stands in front of a well, a drying rack, a building or any standing piece (it steps aside, or goes); no lantern hangs from a bracket with no wall. Check: the misplaced-object sweep over the whole village (`test_dec28`: lamps against every standing piece 56 px or taller; hanging lanterns 0).
+- **W9-R2 · A building's sign and name stand by the building.** A painted building drawn away from its lot carries its name over its own roof; a quarter's carved sign stands beside the building it belongs to (the harbour sign by Nell's hut).
+- **E8-R3 · One size in every move.** A Gemini strip is scaled by its first painted frame's height against the standing frame's, so a crouch, a block or a roll is shorter and nobody grows. Check: `ZD28.k` — idle 1, block/roll below 1; the M9 sweep compares heights.
+- **M10-R2 · Things made for people are people-sized by what they are**, read from each piece's own painting words (bench, chair, stand, rack, mannequin, mirror, ladder, pegs of clothes, armour, a helmet on a trophy…), not from a hand-made list — the list missed the home hall's spring piece (a helmet on a bench).
+- **T-R1 · Every key game element is taught by a person, in dialogue, when it first matters** — and a skill lesson waits until you have done it right (Brask: raise the shield, block, perfect block; after the iron sword: swing, combo). No lesson card shows before its teacher has spoken. The first mount: Hana says where it may not go. The first item bought: equipping it is shown (proposal in the Lab). Check: the teachers' audit (every element below has its teacher and its line), and the armory walk-through (`test_dec28`).
+- **C3-R2 · Mist only over broad water**: no fog, mist or wisps on a stream two tiles wide.
+- **K-R3 · The skirmish only in a fight**: a monster that has noticed you does not start fight music; a blow given or taken in the last 8 s does.
+- **H-R4 · Dialogue waits for its moment**: Oswin's Five Tankards (his lost Ravens) only after your first adventure site; when the village and beyond-the-wall side quests are done, Oswin turns you to the Saga wherever you are.
+
+### The teachers (T-R1) — who teaches what
+| Element | Teacher, today | State |
+|---|---|---|
+| Moving, swinging, the map, the guild | Oswin (the first walk) | dialogue |
+| The waystone and travel | Elder Runa | dialogue |
+| The shield and the perfect block | Brask, on first entering the armory | dialogue, waits for each step (Dec 28) |
+| The sword combo | Brask, once the iron sword is yours | dialogue, waits for the combo (Dec 28) |
+| The roll, the counter | Pia | dialogue |
+| The Tome and the Saga | your twin | dialogue |
+| The journal and the Saga quests | Oswin | dialogue (the turn to the Saga, Dec 28) |
+| The first mount, where it may not go | Hana | dialogue (Dec 28) |
+| Equipping what you buy | Brask | **missing — proposal in the Lab (Fixes)** |
+| Shops and selling, potions, the tavern, bed, camps, sites, bows, elements, seasons, bindstones, familiars, skills, spells, crafts, wards, forges | lesson cards with a speaker (21t) | **to audit one by one** (Lab: "Every key element has a teacher") |
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-310 | "we need to get rid of this line from oswin, as it's too early" + "the wood takes the bite … refers to … the shield (which you don't have)" + "2 wolves during a pause screen" | H, G | Dec 28: the first fight ends after one wolf; no shield words, no second wolf | `test_pt1227` |
+| R-311 | "brask at the armory my current quest … the other side of the green … the building wasn't lit up in yellow" | Q-R4, D | fixed: the row points at the armory; the building glows | `test_dec28` |
+| R-312 | "when the quests pop up after talking to Oswin, i can't select any as my current quest" | J | not reproduced; the click now counts wherever it lands on the button | — |
+| R-313 | "brask is supposed to teach … this needs to be dialogue … waiting for you to do it right"; "he should welcome you … ask if you want to buy a sword"; "i should not get the notifications off on the side until he talks" | T-R1 | built (ZBR) | `test_dec28` |
+| R-314 | "i get this rune ring showing, but i don't see the sword swing animation" (armory) | B | fixed: the swing plays whole, facing Sven | `test_dec28` |
+| R-315 | "in the overworld, i don't see these [the ring, the shield bubble]" | B, G | fixed: the ring after every swing; the bubble under the hero | — |
+| R-316 | "zoldor still walked directly through me when leaving the library"; "our twin should get the animated versions … he does not occupy space" | W8-R3, B | built: the twin's strips, solid everywhere, walks round you | `test_dec28` |
+| R-317 | "i was able to walk directly though this lamp post"; "walk right through pia's tent, and you don't get the blue outline"; "walk all the way through the smelter ruins" | W8-R2, W4-R2 | built | `test_dec28` |
+| R-318 | "the lamp-post is still in front of the well … a random latern hanging on nothing"; "still in front of the linen's drying rack" | W9-R1 | built (lamps step aside or go) | `test_dec28` |
+| R-319 | "a blue outline from just standing in the middle of nowhere … only … the part … actually behind the object" | W4-R2 | built (the cut ring on Phaser 4) | `test_dec28` |
+| R-320 | "this rune still had its light turn off when i approached it"; "at night … lights are turning on and off in the buildings as you walk around them" | B6, P | built: a glow that would hide under its own stone or house stays lit (dims only where you show over it) | — |
+| R-321 | "in the hall of deeds, i shouldn't need to go to the side of the altar to view the tapestry" | D | built | — |
+| R-322 | "when going to tumbler pia, you seem to get skirmish music" | K-R3 | built | `test_dec28` |
+| R-323 | "the shield animation shows zola slightly larger … she also loses her cape"; "the roll … you get much bigger" | E8-R3, M9 | sizes built; the cape: the painted defend sheets are asked again with the cape, then the clips | `test_dec28` |
+| R-324 | "he's talking about the ravens … this dialogue should wait until later" | H-R4 | built | `test_dec28` |
+| R-325 | "once you complete the ready in the village and beyond the wall side quests, oswin should say … focusing now on the saga quests … liberate runeheim" | H-R4 | built | — |
+| R-326 | "old sigurd and tob the farmer are using the same NPC" | D | Sigurd's own sheet asked (vf_shepherd); until it is in he wears Old Fenwick's | — |
+| R-327 | "some of the animations of the birds … oscillate up and down"; "the dragonflies and butterflies also … bouncing … the dragonfly … gets much larger" | C | built: strips held steady (crit1228_steady.py), sized, a gentler bob | — |
+| R-328 | "the mist effect here at the stream is bad" | C3-R2 | built | — |
+| R-329 | "this bench and objects on it are too small … there was supposed to be a bible verse" | M10-R2 | built | — |
+| R-330 | "why is the sign for the harbor … so far away from nell's fishing pier" | W9-R2 | built | — |
+| R-331 | "when you get your first mount, the NPC should talk to you …" | T-R1 | built (Hana) | — |
+| R-332 | "i don't think the saddle does anything" | D | it does: every mount 5 % faster per saddle; now said on the row, and shown only once you own a mount | — |
+| R-333 | "the first time i buy an item with brask, he should teach me how to equip it" | T-R1 | proposal in the Lab | — |
+| R-334 | "animate any fire objects … like asgards hall" | P | prototype (?fire28=1) and proposal in the Lab | — |
+| R-335 | "we still need a larger little pond that the spring feeds into … color match the stream to the spring" | C | open: the painted pools (sm_pool_a/b) go under the spring next | — |
+| R-336 | "we need to get the updated docks in" | D10 | open: take B (hb6_dock_b) laid as the village pier next (R-266) | — |
+| R-337 | "this old rune pixel image needs to be updated to a painted image" (by a broken cart) | M11 | open: to find and repaint | — |
+| R-338 | "the NPCs look weird compared to the heros … plan … updating all of our NPCs to animations … estimate the cost" | B, D | plan and cost in the Lab (Anim) | — |
+
+### The nightly, from Dec 28 (Kris: "i want all the playtesting and updates to be done through this thread")
+- The nightly runs in the day session's thread (a reminder at 12:30 am Pacific), on Kris's PC, committing on `main` — no play-test branches, no pull requests; Kris pushes in the morning. Up to 12 hours.
+- Every night it also runs `tests/test_dec28.py` and checks, across the whole village: Q-R4 (every quest row's arrow and glow), W8-R2 (the standing sweep), W9-R1 (the misplaced-object sweep: lamps, hanging lanterns, signs by their buildings), W4-R2 (no outline away from anything), E8-R3 / M9 (every strip's size), M10-R2 (people-sized pieces in every room) and T-R1 (the teachers' table above: one more element given its teacher each night until none is missing).

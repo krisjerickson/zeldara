@@ -53,17 +53,13 @@ ZPT1227.gate = function (t) { var ws = null, ps = null; try { ws = game.scene.ge
     ZFWIN.card = function (t, btn) { t = ZPT1227.gate(t); if (!t) return; var now = Date.now(); if (now < ZPT1227.until || ZPT1227.Q.length) { ZPT1227.Q.push([t, btn]); return; }
       ZPT1227.until = now + Math.max(4500, t.length * 65); return c0.call(ZFWIN, t, btn); };
     setInterval(function () { if (!ZPT1227.Q.length || Date.now() < ZPT1227.until) return; if (typeof ZDLG !== 'undefined' && ZDLG.open) return; var q = ZPT1227.Q.shift(); ZPT1227.until = Date.now() + Math.max(4500, q[0].length * 65); c0.call(ZFWIN, q[0], q[1]); }, 250);
-    // the shield and the shield lesson's wolf together
-    ZFWIN.won = function (ws, helped) { var ps = ws.playerState; ps.firstWin = 3; ps.inventory = ps.inventory || []; if (!ps.equip.shield) ps.equip.shield = 'wood_shield'; else if (ps.inventory.indexOf('wood_shield') < 0) ps.inventory.push('wood_shield'); try { ws.calcPlayerStats(); } catch (e) {}
-      if (typeof ZSFX !== 'undefined') try { ZSFX.play('quest'); } catch (e) {} if (typeof showNotif === 'function') showNotif('🛡️ Master Oswin gives you a Wood Shield (+3 DEF) — it is on your arm.', '#ffe9a8');
-      var L = ZFWIN.lamb || { x: ws.player.x + 60, y: ws.player.y }; ZFWIN.W = { m: ZFWIN.wolf(ws, L.x + 190, L.y + 70, 2), hp0: ps.hp, t0: Date.now() + 4000 };
-      if (typeof ZR166 !== 'undefined') ZR166._fwSaid = 1;
-      ZFWIN.card((helped ? 'There — off it goes. ' : 'Ha! Look at it run. ') + 'You stood your ground. Now learn to hold it: here, your first shield — a Wood Shield, already on your arm.');
-      ZFWIN.card('Another is creeping up. Hold Shift and let it bite the wood, then answer with your blade.');
-      setTimeout(function () { try { if (typeof ZLES !== 'undefined') ZLES.teach('shield'); } catch (e) {} }, 2500); };
+    // Dec 28 (Kris: "we need to get rid of this line from oswin, as it's too early in the game"; "2 wolves during a pause screen"): the first
+    // fight ends with the first wolf — no shield given here, no second wolf, no shield lesson; Sigurd thanks you, then Oswin speaks
+    ZFWIN.won = function (ws, helped) { ZFWIN.W = null; if (typeof ZR166 !== 'undefined') ZR166._fwSaid = 1; if (typeof ZSFX !== 'undefined') try { ZSFX.play('quest'); } catch (e) {}
+      ZFWIN.card(helped ? 'There — off it goes. You stood your ground.' : 'Ha! Look at it run. You stood your ground.'); ZFWIN.done(ws); };
     // Sigurd first, Oswin after
     var d0 = ZFWIN.done; ZFWIN.done = function (ws) { var ps = ws.playerState; ps.firstWin = 4; ps.lamb = 1; ZFWIN.W = null; try { if (ws._save) ws._save(); } catch (e) {}
-      ZPT1227.oswinLast = { t: 'Good. The wood takes the bite, and you give it back. And look — the lambs are safe in their field, thanks to you.', at: Date.now() }; };
+      ZPT1227.oswinLast = { t: 'And look — the lambs are safe in their field, thanks to you.', at: Date.now() }; };      /* Dec 28 (Kris): no word of the wood taking a bite — you have no shield yet */
     setInterval(function () { var O = ZPT1227.oswinLast; if (!O) return; var paid = ZPT1227.sigPaid || typeof ZSHEP === 'undefined' || !ZSHEP.on, late = Date.now() - O.at > 40000;
       if ((paid || late) && !(typeof ZDLG !== 'undefined' && ZDLG.open)) { ZPT1227.oswinLast = null; ZFWIN.card(O.t); } }, 300);
     if (typeof ZF170 !== 'undefined' && ZF170.says) { var s0 = ZF170.says; ZF170.says = function (who, L, o, done) { if (typeof ZSHEP !== 'undefined' && who === ZSHEP.NAME && L === ZSHEP.LINES) { var d = done; done = function () { if (d) d.apply(this, arguments); setTimeout(function () { ZPT1227.sigPaid = 1; }, 600); }; } return s0.call(ZF170, who, L, o, done); }; }
