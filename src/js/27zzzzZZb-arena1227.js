@@ -59,6 +59,8 @@ var ZAR = { on: !/[?&]arena1227=0/.test(location.search), SIZE: true, RECT: true
   hold: function (S) { if (!S.monsters || S._bossPhase > 1 || S._zarDorm) return 0; var L = S.monsters.filter(function (m) { return ZAR.fight(m) && !m.dead; }); if (!L.length) return 0;
     L.forEach(function (m) { var i = S.monsters.indexOf(m); if (i >= 0) S.monsters.splice(i, 1); if (m.cont) m.cont.setVisible(false); });
     S._zarDorm = L; if (typeof BossPhases !== 'undefined') try { BossPhases.hud(S, false); } catch (e) {} return L.length; },
+  // the tests (and the sandbox): bring a waiting boss onto the floor at once, without the appearance
+  wake: function (S) { var L = S && S._zarDorm; if (!L) return 0; S._zarDorm = null; L.forEach(function (m) { if (m.cont) m.cont.setVisible(true).setAlpha(1); if (!m.dead && S.monsters.indexOf(m) < 0) S.monsters.push(m); }); return L.length; },
   appear: function (S) { var L = S._zarDorm; if (!L) return; S._zarDorm = null; var R = ZAR.rect(S), b = L.find(function (m) { return m.isBoss && !m.bossAlly && !m.eliteKin; }) || L[0];
     var D = b && b.body && b.body._rig && b.body._rig.D, col = Phaser.Display.Color.HexStringToColor((D && D.pal && D.pal.g) || '#ffc860').color;
     ZAR.lock(S); ZAR.burst(S, b.x, b.y, col, D ? D.h : 100);
