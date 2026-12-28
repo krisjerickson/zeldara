@@ -17,7 +17,7 @@ with harness.game(new=True, painted=True, w=1280, h=800) as g:
     g.js("(()=>{ var ws=game.scene.getScene('World'); window.__w=MX.spawn(ws,'bramble_wolf',ws.player.x+140,ws.player.y,{q:1,temp:true}); })()")
     for _ in range(12):
         g.js("(()=>{ var ws=game.scene.getScene('World'), m=window.__w; ZAtlas.mon(ws,m,null,0.016,0,0); })()"); g.wait(400)
-    r = g.js(%r); r['errs'] = [e for e in g.errs if 'favicon' not in e][:3]
+    r = g.js(%r); r['errs'] = [e for e in g.errs if 'favicon' not in e and '404' not in e][:3]      # the bed clips stay out of the play build (404 by design)
     g.shot(%r)
     print('JSON' + json.dumps(r))
 """ % (HERE, index, PROBE, '/tmp/pixel1227_%s.png' % ('play' if 'dist' in index else 'test'))
