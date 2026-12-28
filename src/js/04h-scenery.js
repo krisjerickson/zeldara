@@ -126,7 +126,7 @@ var ZScn={
     addSprite(m,cx,cy,W*RS,H*RS,function(ctx){ ctx.scale(RS,RS); ZScn.draw(ctx,id,1+Z.ax,1+Z.ay,0,o); }); var sp=m.sprites[m.sprites.length-1]; sp.res=RS; sp.ox=0.5; sp.oy=0.5; sp.flat=true; return Z; },
   // a game texture holding one painted object at 2 ×, bottom centre = its standing point; returns {key, w, h} (world px) or null
   texture:function(scene,id,h,o){ if(!ZScn.has(id))return null; o=o||{}; var Z=ZScn.size(id,h,o), key='zs_'+id+'_'+Math.round(Z.h)+(o.shadow===false?'n':''), RS=ZScn.RES, half=Math.ceil(Math.max(Z.ax,Z.w-Z.ax))+3, W=half*2, H=Math.ceil(Z.ay)+6;
-    if(!scene.textures.exists(key)){ var c=document.createElement('canvas'); c.width=W*RS; c.height=H*RS; var x=c.getContext('2d'); x.scale(RS,RS); if(o.shadow!==false&&typeof softShadow==='function')softShadow(x,W/2,H-6,Math.min(half,Z.w*0.44),Math.max(4,Z.w*0.09),0.4); ZScn.draw(x,id,W/2,H-5,h,o);
+    if(!scene.textures.exists(key)){ var c=document.createElement('canvas'); c.width=W*RS; c.height=H*RS; var x=c.getContext('2d',{willReadFrequently:true})      /* L-R24: a small canvas kept in memory: handing one over from the graphics chip made the game wait for it, 50–220 ms on the test machine */; x.scale(RS,RS); if(o.shadow!==false&&typeof softShadow==='function')softShadow(x,W/2,H-6,Math.min(half,Z.w*0.44),Math.max(4,Z.w*0.09),0.4); ZScn.draw(x,id,W/2,H-5,h,o);
       var t=scene.textures.addCanvas(key,c); try{ t.setFilter(Phaser.Textures.FilterMode.LINEAR); }catch(e){} }
     return {key:key,w:Z.w,h:Z.h,scale:1/RS}; },
   // a painted object as a scene image standing on (x, footY); mult scales its designed size (ZScn.K for objects, ZScn.KB for buildings); null when the picture is not there

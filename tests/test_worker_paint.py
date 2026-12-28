@@ -9,8 +9,8 @@ def check(n, ok, info=''):
     res.append(bool(ok)); print(('PASS ' if ok else 'FAIL ') + n + ('  ' + str(info)[:600] if info != '' else ''), flush=True)
 COMPARE = r"""async ([keys,scnOff])=>{ const so=ZScn.off; ZScn.off=scnOff; _WPC={}; ZScn._sc={}; ZScn._scq=[]; ZScn._pat={};      /* the cached pattern tiles were made with the other setting */
   const run=async(job)=>{ for(let i=0;i<40000;i++){ if(job.step(30))return job.out; await new Promise(r=>setTimeout(r,4)); } return null; };
-  const px=(cv)=>{ const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); g.drawImage(cv,0,0); return g.getImageData(0,0,c.width,c.height).data; };
-  const diff=(a,b)=>{ if(!a&&!b)return {n:0,max:0,mean:0,big:0}; if(!a||!b||a.width!==b.width||a.height!==b.height)return {n:-1,max:999,why:'size '+(a&&a.width)+'x'+(a&&a.height)+' / '+(b&&b.width)+'x'+(b&&b.height)}; const A=px(a),B=px(b); let n=0,mx=0,sum=0,big=0; for(let i=0;i<A.length;i+=4){ let d=Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]),Math.abs(A[i+3]-B[i+3])); if(d){ n++; if(d>mx)mx=d; sum+=d; if(d>64)big++; } } return {n:n,max:mx,of:A.length/4,mean:sum/(A.length/4),big:big/(A.length/4)}; };
+  const px=(cv,up)=>{ const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); if(up){ g.translate(0,cv.height); g.scale(1,-1); } g.drawImage(cv,0,0); return g.getImageData(0,0,c.width,c.height).data; };
+  const diff=(a,b,up)=>{ if(!a&&!b)return {n:0,max:0,mean:0,big:0}; if(!a||!b||a.width!==b.width||a.height!==b.height)return {n:-1,max:999,why:'size '+(a&&a.width)+'x'+(a&&a.height)+' / '+(b&&b.width)+'x'+(b&&b.height)}; const A=px(a),B=px(b,up); let n=0,mx=0,sum=0,big=0; for(let i=0;i<A.length;i+=4){ let d=Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]),Math.abs(A[i+3]-B[i+3])); if(d){ n++; if(d>mx)mx=d; sum+=d; if(d>64)big++; } } return {n:n,max:mx,of:A.length/4,mean:sum/(A.length/4),big:big/(A.length/4)}; };
   const spk=(s)=>[Math.round(s.x),Math.round(s.y),s.ap&&s.ap.join(','),s.aw,s.ah,s.depth,!!s.flat,s.res||1,!!s.zed,s.ox,s.oy,!!s.bob,s.spin||0].join('|');
   const lk=(L)=>[Math.round(L.x),Math.round(L.y),L.r,L.col,L.a].join('|');
   const ws=game.scene.getScene('World'), wd=ws.wd, out=[];
@@ -18,7 +18,7 @@ COMPARE = r"""async ([keys,scnOff])=>{ const so=ZScn.off; ZScn.off=scnOff; _WPC=
     const tA=performance.now(); const A=await run(_wpChunkJob0(wd,cx,cy)); const ta=performance.now()-tA;
     const tB=performance.now(); const B=await run(ZWP.job(wd,cx,cy)); const tb=performance.now()-tB;
     if(!A||!B){ out.push({k:k,err:'no out '+!!A+' '+!!B}); continue; }
-    const r={k:k, ground:diff(A.canvas,B.canvas), atlas:diff(A.atlas,B.atlas), lava:diff(A.lavaMask,B.lavaMask), ley:diff(A.ley,B.ley),
+    const r={k:k, ground:diff(A.canvas,B.canvas,B.raw), atlas:diff(A.atlas,B.atlas), lava:diff(A.lavaMask,B.lavaMask), ley:diff(A.ley,B.ley),
       sp:[A.sprites.length,B.sprites.length], spSame:A.sprites.map(spk).join(';')===B.sprites.map(spk).join(';'),
       li:[A.lights.length,B.lights.length], liSame:A.lights.map(lk).join(';')===B.lights.map(lk).join(';'),
       pa:[(A.particles||[]).length,(B.particles||[]).length], live:[(A.live||[]).length,(B.live||[]).length], lc:[(A.lavaCells||[]).length,(B.lavaCells||[]).length],
@@ -65,8 +65,8 @@ with game(new=True, query='?wp=1', painted=True) as g:
         const sea=WSK.wdeep._gi; for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++)wd.kind[(y+dy)*WORLD_W+x+dx]=sea;
         const run=async(job)=>{ for(let i=0;i<40000;i++){ if(job.step(30))return job.out; await new Promise(r=>setTimeout(r,4)); } return null; };
         const so=ZScn.off; ZScn.off=true; _WPC={}; const A=await run(_wpChunkJob0(wd,cx,cy)), B=await run(ZWP.job(wd,cx,cy)); ZScn.off=so; for(let dy=0;dy<4;dy++)for(let dx=0;dx<4;dx++)wd.kind[(y+dy)*WORLD_W+x+dx]=old;
-        const px=(cv)=>{ const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); g.drawImage(cv,0,0); return g.getImageData(0,0,c.width,c.height).data; };
-        const a=px(A.canvas), b=px(B.canvas); let n=0; for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++; return n; }""")
+        const px=(cv,up)=>{ const c=document.createElement('canvas'); c.width=cv.width; c.height=cv.height; const g=c.getContext('2d'); if(up){ g.translate(0,cv.height); g.scale(1,-1); } g.drawImage(cv,0,0); return g.getImageData(0,0,c.width,c.height).data; };
+        const a=px(A.canvas), b=px(B.canvas,B.raw); let n=0; for(let i=0;i<a.length;i+=4)if(a[i]!==b[i]||a[i+1]!==b[i+1]||a[i+2]!==b[i+2])n++; return n; }""")
     check('A tile changed during play (land turned to water) shows in the worker\'s picture too (%s px differ)' % r, r == 0, r)
     # the main thread's time per frame while the hero travels: on the worker vs here
     def travel(mode):

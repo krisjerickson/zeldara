@@ -18,8 +18,8 @@ setTimeout(function () { if (!ZPT1226.on || typeof WorldScene === 'undefined' ||
     try { if (typeof ZScn === 'undefined' || !ZScn.META || (sc.wd && sc.wd.islKey)) return r;
       var I = ZScn.META.items || {}, kinds = Object.keys(ZWE.CRIT), pages = {};
       kinds.forEach(function (f) { ZWE.CRIT[f].forEach(function (id) { var e = I[id]; if (e && e[0] !== undefined) pages[e[0]] = 1; }); });
-      var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im && im.decode ? im.decode().catch(function () {}) : null; }).filter(Boolean);
-      var q = kinds.slice(), go = function () { if (!sc.sys || !sc.sys.isActive() || !q.length) { sc.events.off('update', go); return; } try { ZWE.critTex(sc, q.shift()); } catch (e) {} };
+      var D = Object.keys(pages).map(function (p) { var im = ZScn.img && ZScn.img[p]; return im && typeof ZDEC !== 'undefined' ? ZDEC.page(p) : im && im.decode ? im.decode().catch(function () {}) : null; }).filter(Boolean);
+      var q = kinds.slice(), go = function () { if (!sc.sys || !sc.sys.isActive() || !q.length) { sc.events.off('update', go); return; } var k = q.shift(), f = function () { ZWE.critTex(sc, k); }; try { if (typeof ZDEC !== 'undefined') ZDEC.cut(f); else f(); } catch (e) {} };
       ZPT1226.critQ = q; Promise.all(D).then(function () { if (sc.sys) sc.events.on('update', go); });
     } catch (e) {} return r; }; }, 0);
 //   L-v21 / L-R18 (graphics memory, L-B5): every lit site floor made two canvases with fresh keys — the wall faces (the whole floor: W×H

@@ -206,9 +206,9 @@ ZPT1227.sizeRoom = function (m) { if (!m || !m.sprites || typeof ZScn === 'undef
 // ║    is put just under him while it does, and goes back when he walks on. Lights still light the ground and the things round him.
 // ║    ZPT1227.glowOver(ws) lists any that would still be over him (tests/test_pt1227.py sweeps the village).
 // ═══════════════════════════════════════════════════════════════════════
-ZPT1227.adds = function (ws) { var f = ws.game.loop.frame; if (ws._pt1227A && f - ws._pt1227A.f < 12) return ws._pt1227A.L; var L = [];
+ZPT1227.adds = function (ws) { var f = ws.game.loop.frame, nc = ws.children.list.length; if (ws._pt1227A && f - ws._pt1227A.f < 12 && ws._pt1227A.n === nc) return ws._pt1227A.L; var L = [];      /* n: a chunk just shown brings its lights with it, so the list is read again at once */
   ws.children.list.forEach(function (o) { if (o.blendMode === 1 && o.type !== 'Graphics' && o.depth > 0.5 && o.depth < 11.5 && (o.scrollFactorX === undefined || o.scrollFactorX === 1)) L.push(o); });
-  ws._pt1227A = { f: f, L: L }; return L; };
+  ws._pt1227A = { f: f, L: L, n: nc }; return L; };
 ZPT1227.heroBox = function (ws) { var p = ws.player; return { x: p.x - 22, y: p.y - 60, r: p.x + 22, b: p.y + 8 }; };
 ZPT1227.glowGuard = function (ws) { try { if (!ws.player || !ws.player.cont) return; var c = ws.player.cont, hd = c.depth, B = ZPT1227.heroBox(ws), P = ws.player;
     ZPT1227.adds(ws).forEach(function (o) { if (!o.scene || !o.visible) return; if (Math.abs(o.x - P.x) > 400 || Math.abs(o.y - P.y) > 400) { if (o._pt1227d !== undefined) { o.setDepth(o._pt1227d); o._pt1227d = undefined; } return; }

@@ -9,7 +9,7 @@
 // ║ height (16 : 9 needs exactly 4 %); on a screen wider still (21 : 9), the bottom stays at 900 and the cut  ║
 // ║ moves to the top. 3 : 2 and taller screens are unchanged. ?t207=0 turns it off; ?tdy= still wins.        ║
 // ╚═══════════════════════════════════════════════════════════════════════════════════════════════════════╝
-var ZT207 = { on: !/[?&]t207=0\b/.test((typeof location !== 'undefined' && location.search) || ''), IW: 1536, IH: 1024, KEEP: 900, MAXSQ: 0.04,
+var ZT207 = { on: !/[?&]t207=0\b/.test((typeof location !== 'undefined' && location.search) || ''), IW: 1536, IH: 1024, KEEP: 975, MAXSQ: 0.11,      /* Dec 28 (Kris: "i still don't see the owl, fox, and hare … stretching the canvas a bit"): rows 0–975 kept (the animals whole, the volcano's mouth too), squeezed up to 11 % */
   // the frame for a W × H screen: ky (the height squeeze, 1 = none) and top (the first painting row shown)
   frame: function (W, H) { var IW = ZT207.IW, rows = IW * H / W; if (!(W > 0 && H > 0) || W / H <= IW / ZT207.IH || rows >= ZT207.KEEP) return { ky: 1, top: 0 };
     var ky = Math.max(1 - ZT207.MAXSQ, rows / ZT207.KEEP), shown = rows / ky; return { ky: ky, top: Math.max(0, ZT207.KEEP - shown) }; } };

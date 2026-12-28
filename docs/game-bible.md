@@ -448,9 +448,20 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 - **L-R20 · The ground keeps painting while a box holds the world.** A welcome, a card, a dialogue or a menu pauses the World scene, not the painter: chunks in view are still painted behind it (`ZNT1227.step`, L-v22).
 - **L-R21 · The world asleep lets its parked ground go.** 1.5 s into a site or an isle the parked chunks are dropped; at most 8 stay parked (`ZMEM1227`, L-v23).
 - **L-R22 · A wait before a scene change waits for the scene, not for a clock.** Pausing a sleeping scene wakes it: ask, then go only when the old scene is really active or really asleep (R-411).
+- **L-R23 · A ground chunk is handed to the GPU over several frames.** Its textures go up first (`WR_STAGE`, at most 8 ms a frame), its pieces are placed after, its critters one kind a frame. The small pieces' atlas is cut into bands of 700 px.
+- **L-R24 · Pictures are decoded off the game's thread.** From the file's own bytes (`ZWP.bmp`: fetch, blob, `createImageBitmap`), never from an `<img>` handed to WebGL or a canvas: that decodes it on the game's thread, 70–180 ms a 2048 px page. Bitmaps are made upside down for WebGL (`imageOrientation:'flipY'`); WebGL does not turn a bitmap itself. Actor pages go up one per 90 ms, heroes first.
+- **L-R25 · Small cuts stay in memory.** A canvas that is cut and read again is made with `willReadFrequently:true`.
+- **L-R26 · The painted ground arrives as a bitmap already turned over**, with no copy through a canvas (`o.raw`; not on a phone, whose ground is halved first).
+- **L-R27 · Never ask the page for a size in the walk.** A label's size comes from a `ResizeObserver`, its place from the numbers `_dtxProject` wrote. `getBoundingClientRect` forced a layout on the spot, 10 to 1,242 ms.
+- **L-R28 · Nothing is asked for all at once.** Sounds are fetched one per 40 ms (they held a frame 26–82 ms); a scenery piece is cut from its page's bitmap (`ZDEC`), not from an `<img>` decoded twice.
 - **L-v22 (Dec 27)** Runa's realm welcome paused the World before its ground was painted, and the painter ran inside the World: flat blocks behind the card, arrivals of 15.1 s in realms 3 and 4 on Kris's PC (Dec 26 GPU pass), and the walk probe timing a paused World (L-v16, L-v20). **Fixed** (L-R20); this also closes L-P8.
 - **L-v23 (Dec 27, memory)** 250–340 MB of overworld ground stayed in texture memory under every site floor; a boss floor stood at 560 MB. **Fixed** (L-R21): 502 MB, the rest is monster pages (L-P14).
 - **L-v24 (Dec 27, probe)** the first sight of a moving plant or a critter strip still cost 344–385 ms (`ZWE.animTex`). **Fixed**: the strips of the realm you stand in are made ahead, one a frame, while nothing moves (the second half of L-P3; `_wrMount` remains).
+- **L-v25 (Dec 27, probe)** a STALE bake costs more than its first load: the ground is then painted on the game's own thread. Village walk on the same branch: `_updateChunks` 14.2 ms a frame stale, 5.1 ms after the re-bake.
+- **L-v26 (Dec 27, probe; Kris: "worst step to below 100 ms")** the village walk on main 88cbb46 and on the branch, taken in turn. Worst step by the clock: main 140–882 ms (7 runs, middle 216), branch 59–97 ms in 8 of 9 runs and 145 in one. The step's own processor time: 43–55 → 25–42 ms. The longest single piece of work on the game's thread: 156–173 → 32–52 ms. **Fixed** (L-R23 to L-R28). The clock time on the test machine includes waits for its two shared processors. New probe: `tests/probe_walk_cpu.py`.
+- **B6-R, addition (Dec 27)** the guard against lights over the hero reads its list again as soon as anything is added to the World (`ZPT1227.adds`, `n`): a light brought by a new chunk lay over him for up to 12 frames.
+- **L-v27 (Dec 27, probe)** cutting the boss effects from bitmaps instead of decoded `<img>`s put a 145 ms step in the boss fight (an effect asked for before the ahead-cutting reached it). Tried and taken back; the fight's worst step stays 27–31 ms (main 21.5 in one run).
+- **L-P17** with a stale bake, still hand the ground to the painter's workers (expected: 14 → about 5 ms a frame in the village; only the first load stays slow).
 - **L-P15** (done, L-v23) · **L-P16** a short curtain on "Defeated — back to the village": the village ground is unpainted for 1–3 s after the fall.
 
 ### §R — new rows
@@ -482,6 +493,13 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | R-436 | (run 6) the isles' docks on dry ground, the rowboat on the sand; you landed on top of the harbor master | F2, W3 | Dec 27: the sea comes in round every isle's dock; you land one tile further out | each isle's landing |
 | R-437 | (run 6) the jeweler's six gems in one thin column beside their headings | D5 | Dec 27 (the counter shared a class with the journal) | the jeweler's counter |
 | R-438 | (run 6) the sigil quarter's "Onward" under the hotbar at 1280×720 | E2, J2 | Dec 27: the bars step aside | the first quarter of any realm |
+| R-439 | (run 6) the rider on the dragon is painted about two thirds the size of the rider on every other mount | M9, G6 | open | the six mounts side by side, facing down |
+| R-440 | (run 6) one or two dark squares with a diagonal line (a missing picture) beside a harbor after an isle's site; not seen again in a short test | F2 | open | back from each familiar isle |
+| R-441 | (run 6) second-phase arenas: blurred lava, water and void with stair-step edges; a third of the screen empty | E8, M8 | open (Sites tab) | each tower's phase 2 |
+| R-442 | (run 6) foes' names are drawn under the dark: dark red on dark, over each other | J2, E8 | open (Combat tab) | a fight with five foes |
+| R-443 | (run 6) the seal under a boss sits on a hard-edged square of another floor | E8 | open | every boss floor |
+| R-444 | (run 6) the plate says "The Harbor" at the Stables, the Apothecary, the Hall of Deeds and the Bakery | J2, D1 | open | walk round inside the wall |
+| R-445 | (run 6) the Jeweler stands over the crypt's door at village stage 3 | D14, H9 | open | the crypt door at each stage |
 
 Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the home's doorstep. **R-274** fixed: the isles' lighthouse was put on the nearest shore to where you start, and on an isle that is the dock itself; it now keeps 7 tiles away. **R-271** the boss card now sits above the hotbar, which hides while it is up. **R-275** you arrive beside the arena's stairs, not in the arch. **R-276** by design (round 64d: the oval under each foe is the only solid part). **R-277** a robot fault: the guards and side bosses finish by plain blows. **R-278** the exit's label steps aside while a boss is near. **R-280** the workshop's prompt follows its door.
 
