@@ -234,7 +234,7 @@ var ZP28 = { on: !/[?&]play1228=0/.test(location.search || ''),
   ZP28.FLAT_D = 0.95;
   ZP28.flat = function (ws) { if (typeof ZD28 === 'undefined' || !ZD28.standing) return; ws.children.list.forEach(function (o) { if (o._p28fl || o.type !== 'Image' || !o._zcv || o.blendMode !== 0 || o.depth < 1 || o.depth > 11.5) return;
       if (/_tent|_hut|_lamp|_tree|_sign|_house|_hall|_wall|_rack$/.test(o.texture.key || '')) return; if (o.displayHeight > 90 || ZD28.standing(o)) return; o._p28fl = 1; (ZP28.flatL = ZP28.flatL || []).push(o.texture.key); o.setDepth(ZP28.FLAT_D); ZP28.flats = (ZP28.flats || 0) + 1; }); };
-  ZP28.flatSorted = function (ws) { return ws.children.list.filter(function (o) { return o.type === 'Image' && o._zcv && o.visible && o.blendMode === 0 && o.depth >= 1 && o.depth <= 11.5 && !ZD28.standing(o); }).map(function (o) { return o.texture.key; }); };
+  ZP28.flatSorted = function (ws) { return ws.children.list.filter(function (o) { return o.type === 'Image' && o._zcv && o.visible && o.blendMode === 0 && o.depth >= 1 && o.depth <= 11.5 && o.displayHeight <= 90 && !/_tent|_hut|_lamp|_tree|_sign|_house|_hall|_wall|_rack$|gate/.test(o.texture.key || '') && !ZD28.standing(o); }).map(function (o) { return o.texture.key; }); };
   ZP28.lampGap = function (ws) { var Q = ws._v160, P = ws.player; if (!Q || !Q.lamps || !P || typeof _vbBlockRects !== 'function') return; var R = _vbBlockRects(ws.wd), G = (typeof TILE !== 'undefined' ? TILE : 32);
     Q.lamps.forEach(function (im) { if (!im.scene || im._p28g || Math.abs(im.x - P.x) > 600 || Math.abs(im.y - P.y) > 450) return; im._p28g = 1; var hw = Math.max(10, im.displayWidth * 0.3);
       for (var i = 0; i < R.length; i++) { var r = R[i]; if (im.y < r[1] - 16 || im.y > r[3] + 16) continue; var gapL = r[0] - (im.x + hw), gapR = (im.x - hw) - r[2]; if (gapL >= G || gapR >= G || (im.x > r[0] && im.x < r[2])) continue;
@@ -362,7 +362,7 @@ ZP28.offRoad = function (ws) { if (typeof ZR140 === 'undefined' || !ZR140.road |
   ws.children.list.forEach(function (o) { if (o._p28rd || o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.depth < -7 || o.depth > 11.5) return; if (Math.abs(o.x - P.x) > 900 || Math.abs(o.y - P.y) > 700) return;
     var k = o.texture.key || ''; if (!/^(zs_|zan_)/.test(k) || ZP28.ROADKEEP.test(k) || o.displayHeight > 90 || o.displayWidth > 140) return; o._p28rd = 1;
     var fy = o.y - o.originY * o.displayHeight + o.displayHeight - 4; if (ZR140.road(ws.wd, o.x, fy, 0)) { o.setVisible(false); ZP28.roadGone = (ZP28.roadGone || 0) + 1; (ZP28.roadL = ZP28.roadL || []).push(k); } }); };
-ZP28.onRoad = function (ws) { return ws.children.list.filter(function (o) { if (o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.displayHeight > 90) return false; var k = o.texture.key || ''; if (!/^(zs_|zan_)/.test(k) || ZP28.ROADKEEP.test(k)) return false; return ZR140.road(ws.wd, o.x, o.y - o.originY * o.displayHeight + o.displayHeight - 4, 0); }).map(function (o) { return o.texture.key; }); };
+ZP28.onRoad = function (ws) { var P = ws.player; return ws.children.list.filter(function (o) { if (P && (Math.abs(o.x - P.x) > 900 || Math.abs(o.y - P.y) > 700)) return false; if (o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.displayHeight > 90) return false; var k = o.texture.key || ''; if (!/^(zs_|zan_)/.test(k) || ZP28.ROADKEEP.test(k)) return false; return ZR140.road(ws.wd, o.x, o.y - o.originY * o.displayHeight + o.displayHeight - 4, 0); }).map(function (o) { return o.texture.key; }); };
 // ── 39 · a voice from outside waits until you are outside (found by the Dec 28 test: Hana's "two hundred gold … come to the stables" spoke over
 //    Brask's welcome inside the armory). A line from someone who is not in the room you are in waits until you are back out in the world and
 //    nobody else is talking.
@@ -401,3 +401,115 @@ ZP28.folkSize = function (ws) { var out = []; (ws._folk || []).forEach(function 
 //    seasons) once its painting is in, else the old one; a later round setting VB_PAINTED.stables still wins over the old picture.
 (function () { if (typeof VB_PAINTED === 'undefined') return; var keep = VB_PAINTED.stables;
   try { Object.defineProperty(VB_PAINTED, 'stables', { configurable: true, enumerable: true, get: function () { var Zs = typeof _scn === 'function' ? _scn() : (typeof ZScn !== 'undefined' ? ZScn : null); return (keep === 'vb_stables' && Zs && Zs.has && Zs.has('vb_stables2')) ? 'vb_stables2' : keep; }, set: function (v) { keep = v; } }); } catch (e) {} })();
+
+// ── 42 · the villagers and teachers move like the heroes (Kris, Lab an1228_npc ✓: "The first villagers and teachers moving (25 of 174
+//    clips)"). Oswin (idle, talk, work, walking three ways), Brask, the smith, Tilda, Pia, and the castle teachers of petal, roll, sprint
+//    and whirlwind now play their Gemini strips (assets/anim/<who>/) wherever their painted figure shows — idle breathing, talking, at their
+//    work, and walking — at the painted figure's own size and feet (the same rule as the twin's strips). Anyone without a strip yet keeps
+//    the painted frames. ?npcanim1229=0 turns it off.
+(function () { if (/[?&]npcanim1229=0/.test(typeof location !== 'undefined' ? location.search : '')) return; setTimeout(function () { if (typeof ZAtlas === 'undefined' || typeof ZD28 === 'undefined' || !ZD28.npcSet) return; var s0 = ZAtlas.set;
+  ZAtlas.set = function (img, ch, anim, f, i) { var r = s0.apply(this, arguments); try { if (ch !== 'hero_m' && ch !== 'hero_f' && img && img.scene && img.type === 'Image' && typeof ZGEM !== 'undefined' && ZGEM.idx && ZGEM.idx[ch]) ZD28.npcSet(img, ch, anim, f); } catch (e) {} return r; }; }, 120); })();
+
+// ── 43 · the freed master teaches you her spell, in person (Kris: "whom teaches me the spell? was it the defeated boss? … make proposals of
+//    how to close these understanding gaps"; his pick: "the freed master should … but we need to show the freed master, and create an NPC
+//    with pixel art for them. we can make a generic one that just changes color to make less images and animations"). When her "before
+//    the dark" scene closes, the master stands there in the tower, freed — one robed master figure (the apothecary sorcerer's) washed in her
+//    own tower's colors — and teaches the spell in the dialogue box: what it is, the key, and the mana. Then she stays until you leave.
+ZP28.MASTER_CH = 'npc_apothecary';
+ZP28.masterCol = function (M) { try { var sp = M.spec || M[8], C = String(sp && sp[2] || '').split(','), c = C[3] || C[1] || C[0]; if (!c) return 0x8fb8ff; var v = parseInt(c.replace('#', ''), 16), r = v >> 16 & 255, g = v >> 8 & 255, bl = v & 255, k = 0.35; r = Math.round(r + (255 - r) * k); g = Math.round(g + (255 - g) * k); bl = Math.round(bl + (255 - bl) * k); return (r << 16) | (g << 8) | bl; } catch (e) { return 0xbfe8ff; } };
+ZP28.masterTint = function (im, col) { try { im._p28col = col; if (typeof ZENG !== 'undefined' && ZENG.tint) ZENG.tint(im, col); else im.setTint(col); } catch (e) {} if (im.scene && !im._p28tk) { im._p28tk = 1; im.scene.events.on('update', function () { if (im.scene && im.tintTopLeft !== col) try { im.setTint(col); } catch (e) {} }); } };
+ZP28.master = function (M, tome) { var sc = typeof _activePlayScene === 'function' ? _activePlayScene(false) : null; if (!sc || !sc.add) { try { sc = ['Dungeon', 'Island', 'World'].map(function (k) { return game.scene.getScene(k); }).find(function (s) { return s && (s.sys.isActive() || s.sys.isPaused()) && !s.sys.isSleeping() && (s.pCont || s.player); }); } catch (e) {} } if (!sc || !sc.add || typeof CHX === 'undefined') return;
+  var x = (typeof sc.px === 'number' ? sc.px : sc.player && sc.player.x) + 42, y = (typeof sc.py === 'number' ? sc.py : sc.player && sc.player.y); if (isNaN(x) || isNaN(y)) { ZP28.masterWhy = 'no hero'; return; }
+  var im = CHX.sprite(sc, ZP28.MASTER_CH, x, y + 12, 1.3, { face: false, act: false }); if (!im) return; var col = ZP28.masterCol(M);
+  ZP28.masterTint(im, col); im.setFlipX(true).setAlpha(0).setDepth((sc.pCont ? sc.pCont.depth : 10) - 0.001);
+  var gl = sc.add.image(x, y - 10, 'glow').setBlendMode(Phaser.BlendModes.ADD).setTint(col).setAlpha(0).setScale(0.9).setDepth(im.depth - 0.001);
+  sc.tweens.add({ targets: im, alpha: 1, duration: 900 }); sc.tweens.add({ targets: gl, alpha: 0.5, duration: 900, yoyo: true, hold: 600 });
+  var nm = (M.bossName || M[6] || 'The master') + ', freed', it = typeof ITEMS !== 'undefined' && ITEMS[tome], sp = it ? it.name.replace(/\s*(tome|scroll)$/i, '') : 'spell', touch = typeof ZT28 !== 'undefined' && ZT28.touch && ZT28.touch();
+  var L = ['You broke the chains I could not. For the first time in twenty-eight winters, my tower is quiet — and so am I.',
+    'This is mine to give, and now it is yours: the ' + sp + '. ' + (touch ? 'Tap the spell button' : 'Press X') + ' to cast it at whatever stands before you.',
+    'It drinks your mana — the blue bar. Let it fill again between casts, and choose your moment. Go on. Show the dark what it taught me.'];
+  var i = 0, nx = function () { if (i >= L.length) return; var t = L[i++]; if (typeof ZDLG !== 'undefined' && ZDLG.on) ZDLG.say(nm, t, { id: ZP28.MASTER_CH, icon: '✦', done: nx }); else { showNotif('✦ ' + nm + ': ' + t, '#cfe8ff'); nx(); } };
+  setTimeout(nx, 950); ZP28.masterIm = im; };
+(function () { setTimeout(function () { if (typeof ZMSCENE === 'undefined' || !ZMSCENE.show || typeof MAGE_TOWERS === 'undefined') return; var s0 = ZMSCENE.show;
+  ZMSCENE.show = function (k) { var r = s0.apply(this, arguments); try { if (r) { var M = MAGE_TOWERS.find(function (m) { return 'mg_' + (m.key || m[0]) === k; }); if (M) { var tome = M.spell || M[3], w = function () { if (document.querySelector('.zmage-scene')) return setTimeout(w, 300); ZP28.master(M, tome); }; setTimeout(w, 800); } } } catch (e) {} return r; }; }, 220); })();
+
+// ── 44 · the spring's little pond and the turquoise stream (Kris, Dec 28 night: "the current spring needs to be kept, and then use pixel art
+//    to show a little pond that connects to the pixel art streams"; ✓ "whole stream, spring turquoise"). When the world is made (so the
+//    baked world and a fresh one agree), a small round pond of wadeable water is cut at the spring, opening into the stream; the pond and
+//    the whole stream down to the wheel and the lake take their own water look — the spring's clear turquoise — instead of the lake's
+//    green-gray shallows. The painted spring stays as it is, at the pond's head.
+var ZPOND = { on: !/[?&]pond1229=0/.test(typeof location !== 'undefined' ? location.search : ''), K: null, RX: 3.0, RY: 2.0 };
+if (ZPOND.on && typeof _wkInit === 'function' && typeof W_SHALLOW === 'function') { var _p28wk = _wkInit; _wkInit = function () { var first = !WK_REG.ready, r = _p28wk.apply(this, arguments);
+    if (first && !ZPOND.K) { try { var K = W_SHALLOW('#1e8db8', '#29a6d0'); K.shore = '#dff8f4'; ZPOND.K = K; _wkReg(K); } catch (e) {} } return r; }; }
+ZPOND.cut = function (wd) { var S = wd && wd.smelt178; if (!ZPOND.on || !S || !S.head || !wd.tiles || wd._pond1229) return; wd._pond1229 = 1; if (typeof _wkInit === 'function') _wkInit();
+  var T0 = wd.tiles, W = WORLD_W, h = S.head, p = S.prev || S.wheel, dx = p[0] - h[0], dy = p[1] - h[1], L = Math.hypot(dx, dy) || 1, cx = h[0] + dx / L * 1.2, cy = h[1] + dy / L * 1.2 + 1.0;
+  var bad = function (t) { return t === T.BUILDING_WALL || t === T.DOOR || t === T.VILLAGE_FLOOR || t === T.STONE_FLOOR || t === T.STABLES_FLOOR || t === T.CLIFF || t === T.OCEAN || t === T.PATH || t === T.BRIDGE; }, cells = [];
+  for (var y = Math.floor(cy - ZPOND.RY - 1); y <= Math.ceil(cy + ZPOND.RY + 1); y++) for (var x = Math.floor(cx - ZPOND.RX - 1); x <= Math.ceil(cx + ZPOND.RX + 1); x++) { var row = T0[y]; if (!row) continue;
+    var e = ((x + 0.5 - cx - 0.5) / ZPOND.RX) * ((x + 0.5 - cx - 0.5) / ZPOND.RX) + ((y + 0.5 - cy - 0.5) / ZPOND.RY) * ((y + 0.5 - cy - 0.5) / ZPOND.RY); if (e > 1 || bad(row[x])) continue;
+    if ((wd.buildings || []).some(function (b) { var bx = b.worldX / TILE, by = b.worldY / TILE; return x >= bx - 1 && x <= bx + b.w && y >= by - 1 && y <= by + b.h; })) continue;
+    if (row[x] !== T.SHALLOW_WATER && row[x] !== T.DEEP_WATER) row[x] = T.SHALLOW_WATER; cells.push([x, y]); }
+  /* the stream: every shallow cell joined to the pond (stops at the lake's broad water) */
+  var seen = {}, q = cells.slice(), wet = function (x, y) { var r = T0[y]; return r && (r[x] === T.SHALLOW_WATER); }, broad = function (x, y) { var n = 0; for (var j = -2; j <= 2; j++) for (var i = -2; i <= 2; i++) { var r = T0[y + j]; if (r && (r[x + i] === T.SHALLOW_WATER || r[x + i] === T.DEEP_WATER)) n++; } return n > 14; };
+  cells.forEach(function (c) { seen[c[1] * W + c[0]] = 1; }); var all = cells.slice();
+  while (q.length && all.length < 400) { var c = q.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var x = c[0] + d[0], y = c[1] + d[1], k = y * W + x; if (seen[k] || !wet(x, y)) return; seen[k] = 1; if (broad(x, y) && Math.hypot(x - cx, y - cy) > 4) return; all.push([x, y]); q.push([x, y]); }); }
+  if (wd.kind && ZPOND.K && ZPOND.K._gi !== undefined) all.forEach(function (c) { wd.kind[c[1] * W + c[0]] = ZPOND.K._gi; });
+  var cutK = {}; cells.forEach(function (c) { cutK[c[1] * W + c[0]] = 1; }); var wetP = function (o) { var ox = o.x !== undefined ? Math.floor(o.x) : o.tx, oy = o.y !== undefined ? Math.floor(o.y) : o.ty; if (ox === undefined) return false; for (var yy = 0; yy < (o.h || 1); yy++) for (var xx = 0; xx < (o.w || 1); xx++) if (cutK[(oy + yy) * W + ox + xx]) return true; return false; };
+  if (Array.isArray(wd.props)) wd.props = wd.props.filter(function (o) { return !(o && !o.vill && wetP(o)); });
+  if (wd.propsByChunk) for (var ck in wd.propsByChunk) { var Lc = wd.propsByChunk[ck]; if (Array.isArray(Lc)) wd.propsByChunk[ck] = Lc.filter(function (o) { return !(o && !o.vill && wetP(o)); }); }
+  S.pond = { x: cx, y: cy, n: cells.length, turq: all.length }; return wd; };
+if (ZPOND.on && typeof generateWorld === 'function') { var _p28gw = generateWorld; generateWorld = function () { var wd = _p28gw.apply(this, arguments); try { ZPOND.cut(wd); } catch (e) { if (typeof console !== 'undefined') console.warn('pond1229', e); } return wd; }; }
+
+// ── 45 · no stray white spikes on an isle (run 7, R-505: "two flat white spikes on Ironwall's landing" — sprite wi3b_1_0_a s12, a pale ice
+//    shard cut from the isle's own art, standing in autumn on a copper fjord). An isle's small cut-out pieces that are almost all bare white
+//    or pale violet (ice shards, frost) are hidden outside winter. ZP28.whiteBits(sc) lists any still shown.
+ZP28._wh = {};
+ZP28.HIDE_ISLE = { 'wi3b_1_0_a|s12': 1 };      /* the isle's cut-out kept its pixels only on the graphics card (its canvas freed), so it is named here: Ironwall's two white spikes */
+ZP28.isWhite = function (o) { var key = o.texture.key + '|' + o.frame.name; if (ZP28._wh[key] !== undefined) return ZP28._wh[key]; var w = false;
+  try { var fr = o.frame, c = document.createElement('canvas'); c.width = Math.max(1, fr.cutWidth >> 1); c.height = Math.max(1, fr.cutHeight >> 1); var g = c.getContext('2d'); g.drawImage(fr.source.image, fr.cutX, fr.cutY, fr.cutWidth, fr.cutHeight, 0, 0, c.width, c.height);
+    var d = g.getImageData(0, 0, c.width, c.height).data, n = 0, wn = 0; for (var i = 0; i < d.length; i += 4) { if (d[i + 3] < 60) continue; n++; var mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (mn > 170 && mx - mn < 70) wn++; } w = n > 30 && wn / n > 0.7; } catch (e) { w = false; }
+  return (ZP28._wh[key] = w); };
+ZP28.whiteSweep = function (sc, hide) { var out = []; var s = typeof ZSEASON !== 'undefined' && ZSEASON.cur; if (s === 'wi') return out;
+  sc.children.list.forEach(function (o) { if (o.type !== 'Image' || !o.visible || !o.texture || !/_a$/.test(o.texture.key) || o.displayHeight > 140) return; if (ZP28.HIDE_ISLE[o.texture.key + '|' + o.frame.name] || ZP28.isWhite(o)) { out.push([o.texture.key, String(o.frame.name)]); if (hide) o.setVisible(false); } }); return out; };
+ZP28.whiteBits = function (sc) { return ZP28.whiteSweep(sc, false); };
+(function () { setTimeout(function () { if (typeof IslandScene === 'undefined') return; var u0 = IslandScene.prototype.update; IslandScene.prototype.update = function () { var r = u0 ? u0.apply(this, arguments) : undefined; try { if (this.game.loop.frame % 90 === 17) ZP28.whiteSweep(this, true); } catch (e) {} return r; }; }, 250); })();
+
+// ── 46 · no bridge ends in open water (run 7, R-503: "a plank strip across a Gildenmark lake, stair-stepped, ending in open water"). When the
+//    world is made, every run of bridge boards is measured along its own length: the boards that reach out past the last place it touches
+//    land are taken back into the water (they led nowhere), so every bridge reaches land at both ends or stops at the shore it starts from.
+//    Bible C2-R2; ZBRIDGE.dead(wd) lists any still hanging over water.
+var ZBRIDGE = { on: !/[?&]bridge1229=0/.test(typeof location !== 'undefined' ? location.search : ''), MIN: 6,
+  comps: function (wd) { var Tt = wd.tiles, H = Tt.length, W = Tt[0].length, seen = new Uint8Array(W * H), out = [];
+    for (var y = 1; y < H - 1; y++) for (var x = 1; x < W - 1; x++) { if (Tt[y][x] !== T.BRIDGE || seen[y * W + x]) continue; var q = [[x, y]], cells = []; seen[y * W + x] = 1;
+      while (q.length) { var c = q.pop(); cells.push(c); for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var nx = c[0] + dx, ny = c[1] + dy; if (Tt[ny] && Tt[ny][nx] === T.BRIDGE && !seen[ny * W + nx]) { seen[ny * W + nx] = 1; q.push([nx, ny]); } } }
+      out.push(cells); } return out; },
+  water: function (t) { return t === T.SHALLOW_WATER || t === T.DEEP_WATER || t === T.OCEAN || t === T.LILY || t === T.REED || t === T.REEF; },
+  land: function (t) { return t !== undefined && !ZBRIDGE.water(t) && t !== T.BRIDGE && t !== T.CLIFF && t !== T.DEEP_MAGMA && t !== T.THIN_MAGMA; },
+  axis: function (cells) { var n = cells.length, mx = 0, my = 0; cells.forEach(function (c) { mx += c[0]; my += c[1]; }); mx /= n; my /= n; var a = 0, b = 0, d = 0; cells.forEach(function (c) { var X = c[0] - mx, Y = c[1] - my; a += X * X; b += X * Y; d += Y * Y; });
+    var th = 0.5 * Math.atan2(2 * b, a - d); return { mx: mx, my: my, ux: Math.cos(th), uy: Math.sin(th) }; },
+  overhang: function (wd, cells) { var Tt = wd.tiles, A = ZBRIDGE.axis(cells), pr = function (c) { return (c[0] - A.mx) * A.ux + (c[1] - A.my) * A.uy; }, lo = 1e9, hi = -1e9, clo = 1e9, chi = -1e9;
+    cells.forEach(function (c) { var p = pr(c); if (p < lo) lo = p; if (p > hi) hi = p; var touch = false; for (var dy = -1; dy <= 1 && !touch; dy++) for (var dx = -1; dx <= 1; dx++) { var r = Tt[c[1] + dy]; if (r && ZBRIDGE.land(r[c[0] + dx])) { touch = true; break; } } if (touch) { if (p < clo) clo = p; if (p > chi) chi = p; } });
+    var o = clo > chi ? cells.slice() : cells.filter(function (c) { var p = pr(c); return p > chi + 1.2 || p < clo - 1.2; });
+    /* only boards with open water all round them: a run that ends against a cliff, lava or anything else (a stair, a ledge) is a way somewhere */
+    var open = o.every(function (c) { for (var dy = -1; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var r = Tt[c[1] + dy], t = r && r[c[0] + dx]; if (t !== undefined && t !== T.BRIDGE && t !== T.DEEP_WATER && t !== T.OCEAN && t !== T.REEF) return false; } return true; });      /* shallow water can be waded: a walk that ends in it still goes on */
+    return open ? o : []; },
+  dead: function (wd) { var out = []; ZBRIDGE.comps(wd).forEach(function (C) { if (C.length < ZBRIDGE.MIN || ZBRIDGE.keep(wd, C)) return; var o = ZBRIDGE.overhang(wd, C); if (o.length >= 3) out.push([C[0], C.length, o.length]); }); return out; },
+  /* piers and docks run into the water on purpose: the village's (inside the walls and a little beyond) and every harbor's or landing's are left alone */
+  keep: function (wd, C) { var c = C[0], R = (typeof VILLAGE_RADIUS !== 'undefined' ? VILLAGE_RADIUS : 40) + 14; if (Math.hypot(c[0] - CENTER_X, c[1] - CENTER_Y) < R) return true;
+    return (wd.sites || []).some(function (s) { var sx = s.tx !== undefined ? s.tx : s.x, sy = s.ty !== undefined ? s.ty : s.y; return /harbor|harbour|dock|isle|fjord|landing/.test(String(s.type || '') + String(s.kind || '')) && Math.hypot(c[0] - sx, c[1] - sy) < 30; }); },
+  fix: function (wd) { if (!ZBRIDGE.on || !wd || !wd.tiles || wd._bridge1229) return; wd._bridge1229 = 1; var Tt = wd.tiles, W = WORLD_W, n = 0, gone = {};
+    ZBRIDGE.comps(wd).forEach(function (C) { if (C.length < ZBRIDGE.MIN || ZBRIDGE.keep(wd, C)) return; var o = ZBRIDGE.overhang(wd, C); if (o.length < 3) return;
+      o.forEach(function (c) { var best = null, bk = null; for (var r = 1; r <= 4 && best === null; r++) for (var dy = -r; dy <= r && best === null; dy++) for (var dx = -r; dx <= r; dx++) { var row = Tt[c[1] + dy]; if (row && ZBRIDGE.water(row[c[0] + dx])) { best = row[c[0] + dx]; bk = wd.kind ? wd.kind[(c[1] + dy) * W + c[0] + dx] : null; break; } }
+        if (best === null) return; (wd._bridgeLog = wd._bridgeLog || []).push(c); Tt[c[1]][c[0]] = best; if (wd.kind && bk !== null) wd.kind[c[1] * W + c[0]] = bk; gone[c[1] * W + c[0]] = 1; n++; }); });
+    if (n) { var wet = function (o) { var ox = o.x !== undefined ? Math.floor(o.x) : o.tx, oy = o.y !== undefined ? Math.floor(o.y) : o.ty; return ox !== undefined && gone[oy * W + ox]; };
+      if (Array.isArray(wd.props)) wd.props = wd.props.filter(function (o) { return !(o && !o.vill && wet(o)); });
+      if (wd.propsByChunk) for (var ck in wd.propsByChunk) { var Lc = wd.propsByChunk[ck]; if (Array.isArray(Lc)) wd.propsByChunk[ck] = Lc.filter(function (o) { return !(o && !o.vill && wet(o)); }); } }
+    wd._bridgeCut = n; return wd; } };
+if (ZBRIDGE.on && typeof generateWorld === 'function') { var _p28gb = generateWorld; generateWorld = function () { var wd = _p28gb.apply(this, arguments); try { ZBRIDGE.fix(wd); } catch (e) { if (typeof console !== 'undefined') console.warn('bridge1229', e); } return wd; }; }
+// ── 42b · the villagers' strips at their painted size (found by test_n1228: Brask's strip drew 94 px where his painted figure is 66 — the
+//    strips were sized by the heroes' body height, 112, not by the villager's own). Each villager's strip body now matches the height of his
+//    own painted standing frame, and no move of a villager draws him taller than he stands (Bible M9-R3).
+(function () { setTimeout(function () { if (typeof ZAtlas === 'undefined' || !ZAtlas.META || typeof ZD28 === 'undefined') return; var F = ZAtlas.META.frames || {}, C = ZAtlas.META.chars || {};
+  ['npc_armory', 'npc_forge', 'npc_guild', 'npc_shop', 'tc_petal', 'tc_roll', 'tc_sprint', 'tc_whirlwind', 'npc_stables', 'npc_tavern', 'npc_clothing', 'npc_jeweler', 'npc_apothecary', 'npc_merchant'].forEach(function (ch) { var I = F[ch + '/idle/f/0']; if (C[ch] && I && I[4] > 0) C[ch].h0 = I[4]; });
+  /* the painted size of a villager is ZAtlas's own measure (kIm), read every draw — not the last scale seen, which another path may have just set */
+  var nd0 = ZD28.npcDraw; ZD28.npcDraw = function (N) { try { var img = N && N.img; if (img && /^(npc_|tc_)/.test(N.ch) && img._zo && ZAtlas.kIm) { img._zgBase = ZAtlas.kIm(img, N.ch); img._zgLast = img.scaleX; } } catch (e) {} return nd0.apply(this, arguments); };
+  var k0 = ZD28.k; ZD28.k = function (ch, mv) { var v = k0.apply(this, arguments); return /^(npc_|tc_)/.test(ch) ? Math.min(1, v) : v; }; ZD28._k = {}; }, 300); })();

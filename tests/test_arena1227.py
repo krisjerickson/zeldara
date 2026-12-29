@@ -29,6 +29,7 @@ with harness.game(new=True, painted=True, w=1280, h=800) as g:
     check('the boss is not there before you walk in (point 2)', st['dorm'] >= 1 and st['visBoss'] == 0 and st['hud'] in ('none', ''), st)
     check('not locked, normal zoom before you walk in', not st['lock'] and abs(st['zoom'] - 1.6) < 0.05, st)
     # walk in: put the hero just inside the arena's middle
+    g.js("(()=>{ var d=%s; if(typeof ZS147G!=='undefined'&&ZS147G.pz&&ZS147G.pz(d))ZS147G.st(d).solved=true; })()" % D)      # Dec 29 (E-R12): the boss waits for the floor's puzzle — solved first
     g.js("(()=>{ var d=%s, R=ZAR.rect(d), P=ZAR.px(R); d.px=(P.x0+P.x1)/2; d.py=(P.y0+P.y1)/2+TILE*2; d.pCont.setPosition(d.px,d.py); })()" % D)
     g.wait(400)
     a = g.js("(()=>{ var d=%s; return {dorm:!!d._zarDorm, lock:!!d._zarLock, wall:(d._zarWall||[]).length}; })()" % D)

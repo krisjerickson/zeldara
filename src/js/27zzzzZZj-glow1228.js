@@ -53,3 +53,6 @@ var ZGLOW28 = { on: !/[?&]glow1228=0/.test(location.search || ''),
          the ground. So the lamp never goes dark and no light is ever added over a pixel of the hero. */
       var lo = hd - 0.0005; coreOff(); if (!ZGLOW28.cut(ws, o, s, B, base, lo)) { o.setDepth(lo); } }); ZGLOW28.prune(); } catch (e) {} };
 }, 260); })();
+
+// the light with a hero-sized hole (ZGLOW28.cut) lights none of his pixels: the B6-R sweep (ZPT1227.glowOver) does not count it
+(function () { setTimeout(function () { if (typeof ZPT1227 === 'undefined' || !ZPT1227.glowOver) return; var g0 = ZPT1227.glowOver; ZPT1227.glowOver = function () { return (g0.apply(this, arguments) || []).filter(function (r) { return !/^zg28c_/.test(String(r[0] || '')); }); }; }, 270); })();

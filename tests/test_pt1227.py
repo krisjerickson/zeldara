@@ -33,7 +33,7 @@ with harness.game(new=True, painted=True, w=1280, h=860) as g:
     # 3 · Sigurd first, Oswin after; no shield words without a shield
     q = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState; ps.equip.shield=null; ps.inventory=(ps.inventory||[]).filter(i=>!ITEMS[i]||ITEMS[i].slot!=='shield'); return ZPT1227.gate('Another one — hold Shift and let it bite the wood, then answer. Swing (Space) when it comes close, roll away (Alt) when it crouches.'); })()""")
     check('no Shift / shield / roll words before you have them', 'Shift' not in q and 'Alt' not in q, q)
-    s = g.js("""(()=>{ var ws=game.scene.getScene('World'); ZFWIN.done(ws); return {pending:!!ZPT1227.oswinLast}; })()""")
+    s = g.js("""(()=>{ var ws=game.scene.getScene('World'); ZFWIN.done(ws); return {pending:!!ZPT1227.oswinLast||!!(typeof ZORD!=='undefined'&&ZORD.last)}; })()""")      # Dec 28 night: ZORD holds the line until the shepherd has spoken
     check("Oswin's last words wait for Sigurd", s['pending'], s)
     # 5 · side quests in the map list
     sq = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState; ps.walk='done'; ps.oswin=1; ZOSW.give(ws); ZQMAP._c=null; return ZQMAP.list(ws).map(q=>q.id); })()""")

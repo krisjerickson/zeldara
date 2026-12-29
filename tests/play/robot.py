@@ -14,6 +14,8 @@ PATHS = {
  'P2': dict(hero='m', realms=[2, 4, 1, 3], fjords=[2, 4, 3, 1], lane='axe', diff=0, spells='mixed', fam=4, half=1, start='boot', order='towers last', night=True, season='au'),
  'P3': dict(hero='f', realms=[1, 3, 2, 4], fjords=[4, 2, 1, 3], lane='staff', diff=2, spells='only spells', fam=1, half=0, start='boot', order='fjords first', night=False, season='bl', phone=True),
  'P4': dict(hero='m', realms=[3, 2, 4, 1], fjords=[1, 3, 2, 4], lane='crossbow', diff=3, spells='none', fam=2, half=1, start='boot', order='fjords first', night=True, season='wi'),
+ 'P5': dict(hero='m', realms=[2, 1, 4, 3], fjords=[2, 1, 3, 4], lane='bow', diff=0, spells='one element', fam=3, half=0, start='title', order='towers first', night=False, season='su'),      # run 8 (Dec 29): towers first, the bow, Hearthside, summer, from the title
+ 'P6': dict(hero='f', realms=[4, 2, 3, 1], fjords=[3, 4, 1, 2], lane='sword', diff=1, spells='mixed', fam=0, half=1, start='boot', order='towers first', night=True, season='th'),      # run 8: towers first, the sword, Wayfarer, the thaw, Zola
 }
 GEAR = {'bow': ['longbow', 'arrow_fire', 'arrow_normal'], 'crossbow': ['heavy_crossbow', 'dart_fire', 'dart_normal'], 'axe': ['great_axe'], 'staff': ['arcane_staff'], 'sword': ['great_sword']}
 SCN = "(()=>{ for(const k of ['FeastHall','GloryRoom','CryptRoom','Dungeon','Building','Island','World']){ if(game.scene.isActive(k))return k; } for(const k of ['VolcanoMaze','VolcanoEscape','Dungeon','Building','Island','World']){ if(game.scene.isPaused(k))return k+'*'; } return game.scene.getScenes(true).map(s=>s.sys.settings.key).join('+')||'none'; })()"

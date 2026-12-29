@@ -443,7 +443,8 @@ def plan(c):
     if c['order'] == 'fjords first': S += fj
     for i, q in enumerate(c['realms']):
         S += [('realm%d' % q, lambda b, q=q: s_realm(b, q))]; sides = ('sides%d' % q, lambda b, q=q: s_sides(b, q)); dun = ('dungeon%d' % q, lambda b, q=q: s_dungeon(b, q)); isle = ('isle%d' % q, lambda b, q=q: s_isle(b, q)); cas = ('castle%d' % q, lambda b, q=q: s_castles(b, q)); tow = ('tower%d' % q, lambda b, q=q: s_tower(b, q))
-        S += [sides, dun, isle, cas, tow] if i % 2 == 0 else [isle, dun, cas, sides, tow]
+        if c['order'] == 'towers first': S += [tow, dun, sides, isle, cas] if i % 2 == 0 else [tow, isle, cas, dun, sides]      # run 8: the realm's tower before anything else (its sigil gate decides what the robot can open)
+        else: S += [sides, dun, isle, cas, tow] if i % 2 == 0 else [isle, dun, cas, sides, tow]
         if i == 1: S += [('kit', s_kit), ('deeds', s_deeds)]
         if i == 2: S += [('season', s_season), ('night', s_night), ('death', s_death)]
     if c['order'] != 'fjords first': S += fj

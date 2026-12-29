@@ -158,7 +158,7 @@ function _wpField(D,stage,r0,r1){
       if(KT.pat[ku]||KT.wall[ku]||KT.pat[kw]||KT.wall[kw])kw=kAt(Math.floor(fx+dwx*0.45),Math.floor(fy+dwy*0.45));
       if(KT.road[kw])kw=ku;
       // round 84c (invisible walls): where ground you can walk meets ground you cannot, the outline wanders less, and a blocked tile is never painted as walkable ground
-      if(KT.blk[ku]!==KT.blk[kw]){ kw=kAt(Math.floor(fx+dwx*0.35),Math.floor(fy+dwy*0.35)); if(KT.blk[ku]&&!KT.blk[kw])kw=ku; }
+      if(KT.blk[ku]!==KT.blk[kw]){ kw=kAt(Math.floor(fx+dwx*0.35),Math.floor(fy+dwy*0.35)); if(KT.blk[ku]&&!KT.blk[kw]&&KT.cls[ku]!==4&&KT.cls[kw]!==4)kw=ku; }      /* Dec 29 (run 7, R-504: "Cinderheim's lava meets the ground in square stair-steps"): lava and the ground beside it wander into each other a little (a third of a tile), so the lava's edge is never the tile grid */
       kb[py*SW+pxx]=(KT.nowarp[ku]||KT.nowarp[kw])?ku:kw; }
     return;
   }
