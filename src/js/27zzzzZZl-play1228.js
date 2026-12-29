@@ -137,7 +137,6 @@ var ZP28 = { on: !/[?&]play1228=0/.test(location.search || ''),
     //      ravens' gossip; he simply finds you and names the errands you finished.
     if (typeof ZD28 !== 'undefined' && ZD28.SAGA_LINES) ZD28.SAGA_LINES[0] = 'Ah — there you are. My purse home, Nell\'s net back on her pier, Brask\'s lesson, Pia\'s roll, the Tome in your hands. Every task I set you, done.';
     // 22 · the stables picture with the doorway clear (vb_stables2 and its seasons, ordered Dec 28) is used as soon as it is in
-    if (typeof VB_PAINTED !== 'undefined') { var Zs = typeof _scn === 'function' ? _scn() : null; if (Zs && Zs.has && Zs.has('vb_stables2')) VB_PAINTED.stables = 'vb_stables2'; }
     // 23 · after Oswin's Saga talk, the Quests open with the first Saga quest made current (Kris: "your quests should pop-up and the first saga
     //      quest should turn into your main quest after his dialogue"). Once (ps.zp28saga), as soon as his last line closes.
     setInterval(function () { try { var ws = game.scene.getScene('World'), ps = ws && ws.playerState; if (!ps || ps.zd28saga !== 1 || ps.zp28saga) return; if (typeof ZDLG !== 'undefined' && ZDLG.open) { ZP28._sq = 0; return; } if ((ZP28._sq = (ZP28._sq || 0) + 1) < 3) return; ps.zp28saga = 1;
@@ -389,3 +388,16 @@ ZP28.folkEven = function (ws) { (ws._folk || []).forEach(function (f) { var o = 
     var k = Math.max(0.82, Math.min(1.18, med / h)), s = R.base * k; if (Math.abs(Math.abs(o.scaleX) - s) > 1e-4) o.setScale(s * Math.sign(o.scaleX || 1), s * Math.sign(o.scaleY || 1)); }); };
 ZP28.folkSize = function (ws) { var out = []; (ws._folk || []).forEach(function (f) { var o = f.im; if (!o || !o.scene) return; var d = Math.abs(o.scaleY) * ZP28.frameH(o), R = f._p28d || (f._p28d = []); if (d) R.push(d); if (R.length > 60) R.shift(); var mx = Math.max.apply(null, R), mn = Math.min.apply(null, R); if (R.length > 5 && (mx - mn) / mx > 0.04) out.push([f.F.id, Math.round(mn), Math.round(mx)]); }); return out; };
 (function () { setTimeout(function () { if (typeof WorldScene === 'undefined') return; var u0 = WorldScene.prototype.update; WorldScene.prototype.update = function () { var r = u0.apply(this, arguments); try { ZP28.folkEven(this); } catch (e) {} return r; }; }, 250); })();
+
+// ── 41 · straight to the pack after the first buy (Kris, Lab equip_b1228: "you need to pop directly to the inventory once buying the sword,
+//    and right now you need to close the window that shows what you can buy at the armory"). The shop's window closes by itself and the
+//    inventory opens at once, with the keeper's line said over it (no waiting for the line to end first).
+(function () { setTimeout(function () { if (typeof ZT28 === 'undefined' || !ZT28.eqStart) return; ZT28.eqStart = function () { var E = ZT28.eq; if (!E) return;
+    try { if (typeof ZSHOP !== 'undefined') ZSHOP.last = null; if (typeof closeModal === 'function') closeModal('camp'); var m = document.getElementById('modal-camp'); if (m) m.style.display = 'none'; } catch (e) {}
+    var first = E.kp === 'npc_armory' && /sword|axe|shield|mace|spear/i.test(E.id) ? 'Iron does nothing in a pack. Let\'s put it on you.' : 'That does nothing in a pack. Let\'s put it on you.';
+    setTimeout(function () { ZT28.eqOpen(); }, 60); ZT28.say(E.kp, first); }; }, 230); })();
+
+// ── 22b · the doorway-clear stables, read whenever a building is painted (in the page and in the world painter alike): vb_stables2 (and its
+//    seasons) once its painting is in, else the old one; a later round setting VB_PAINTED.stables still wins over the old picture.
+(function () { if (typeof VB_PAINTED === 'undefined') return; var keep = VB_PAINTED.stables;
+  try { Object.defineProperty(VB_PAINTED, 'stables', { configurable: true, enumerable: true, get: function () { var Zs = typeof _scn === 'function' ? _scn() : (typeof ZScn !== 'undefined' ? ZScn : null); return (keep === 'vb_stables' && Zs && Zs.has && Zs.has('vb_stables2')) ? 'vb_stables2' : keep; }, set: function (v) { keep = v; } }); } catch (e) {} })();

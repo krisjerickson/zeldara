@@ -1,0 +1,4 @@
+# Dec 29: the Smeltery redrawn whole with its water (inlet left, flume to the wheel top, wheel-pit, tailrace out bottom-right) — day, lit, ruin
+sc_smelt1229
+sc_smelt1229_lit
+sc_smelt1229_ruin
