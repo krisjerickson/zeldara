@@ -1,31 +1,31 @@
 {
- "date": "2026-12-28",
- "commit": "e190cc8 (tested) → 31019bd + report (fixes)",
+ "date": "2026-12-29",
+ "commit": "146d636 (tested) → 004b9bb, 11baffc + report (fixes)",
  "branch": "main (PC; no branch, no PR — Kris pushes)",
  "rotation_next": [
-  "C3",
-  "C4",
-  "C5",
-  "C6",
-  "C7",
-  "C8",
-  "C9",
-  "C10",
-  "C11",
-  "C12",
-  "C13",
-  "C14",
-  "C15",
-  "C16",
-  "C17",
-  "D1",
-  "D2",
-  "D3",
-  "D4",
-  "D5"
+  "D6",
+  "D7",
+  "D8",
+  "D9",
+  "D10",
+  "D11",
+  "D12",
+  "D13",
+  "D14",
+  "D15",
+  "D16",
+  "D17",
+  "E1",
+  "E2",
+  "E3",
+  "E4",
+  "E5",
+  "E6",
+  "E7",
+  "E8"
  ],
- "rotation_note": "Day 1 covered B6, B7, B11, C3, C6, C7, C10, D2, D3, D4, D5, D6, D7, D8, D10, D15, D16, E1, E2, E4, E5, E6, E7, E8, E10, E12, F1, F5, L4, L8, N1. Next: the list above, then C4-C17, D1, D9, D11-D14, D17, E3, E9, E11, F2-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L3, L5-L7, M1-M7, N2.",
- "long_flow_next": "the first 15 minutes at a player's pace, a shot every few seconds (13 of 15 of Kris's notes escaped there)",
+ "rotation_note": "Run 8 covered C3-C17 and D1-D5 (P5 touched 78 elements, P6 73). Next: the list above, then E9-E12, F1-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L8, M1-M7, N1-N2.",
+ "long_flow_next": "a night in the village at a player's pace (shots every few seconds), then the fjord chain from Ironwall",
  "timings_test_browser": {
   "site_door_to_floor1_s": 8.5,
   "floor_change_s": 4.7,
@@ -87,24 +87,32 @@
   109,
   110,
   111,
-  114,
-  116,
-  119,
-  121,
-  123,
-  124
- ],
- "backfill_next": [
   112,
   113,
+  114,
   115,
+  116,
   117,
   118,
+  119,
   120,
+  121,
   122,
+  123,
+  124,
+  139
+ ],
+ "backfill_next": [
   137,
   138,
-  139
+  101,
+  102,
+  103,
+  104,
+  105,
+  106,
+  107,
+  108
  ],
  "open": [
   "R-111",
@@ -122,73 +130,55 @@
   "R-500",
   "R-501",
   "R-502",
-  "R-503",
-  "R-504",
-  "R-505",
   "R-112",
   "L-P2",
-  "L-P3 (_wrMount)",
   "L-P10",
   "L-P12",
   "L-P14",
   "L-P16",
   "L-P17",
-  "L-P18"
+  "L-P18",
+  "R-157 (town wall across the Smeltery, Lab Mine smeltwall1229)",
+  "run8-6 (hero under the HUD at arena edges)",
+  "run8-7 (bonus vault black until solved)",
+  "L-P19 (GPU runner Continue)"
  ],
- "run": 7,
- "playthroughs": [
-  {
-   "path": "P3",
-   "hero": "Zola",
-   "input": "phone",
-   "reached": "end",
-   "steps": "49/49",
-   "minutes": 137
-  },
-  {
-   "path": "P4",
-   "hero": "Zoldor",
-   "input": "keyboard",
-   "reached": "end",
-   "steps": "49/49 (22+27)",
-   "minutes": 163
-  }
- ],
+ "run": 8,
+ "playthroughs": {
+  "P5": "Zoldor, bow, Hearthside, towers first, summer, from the title: 49/49 in 118+32+32 min",
+  "P6": "Zola, sword, Wayfarer, towers first, the thaw at night, from boot: 49/49 in 115+42 min"
+ },
  "lag": {
-  "village_walk": [
-   5.6,
-   22.1,
-   75
+  "walk_village": [
+   18.1,
+   43.1,
+   98.7
   ],
   "realm1": [
-   5.2,
-   15.6,
-   31
+   9.3,
+   23.6,
+   32.1
   ],
   "realm4": [
-   5.8,
-   19.5,
-   36
+   11.0,
+   33.2,
+   58.2
   ],
   "boss_surtvald": [
-   0.7,
-   3.3,
-   7.3
+   1.5,
+   6.5,
+   16.4
   ],
   "boss_malgorath": [
-   0.4,
-   4.5,
-   10.6
+   2.0,
+   7.3,
+   27.6
   ],
-  "uploads_per_fight": [
-   150,
-   155
+  "boss_textureMB": [
+   457,
+   505
   ],
-  "boss_floor_MB": [
-   449,
-   506
-  ],
-  "hour": "03:20-03:45 PST"
+  "note": "cloud 3-5x slower than run 7; same with modules off (L-R12)"
  },
  "memory": {
   "boss_floor_MB": [
@@ -209,16 +199,16 @@
   "flagged_before": 0
  },
  "gpu": {
-  "pass": "2026-12-28 pass-01 (e190cc8)",
-  "walk_village_p95": 22.3,
-  "walk_village_worst": 39.6,
+  "pass": "2026-12-29 pass-01",
+  "walk_village_p95": 21.8,
+  "walk_village_worst": 43.4,
+  "walk_realm4_p95": 21.2,
   "arrive_ms": [
-   197,
-   1635,
-   1491,
-   1332
+   185,
+   1599,
+   1446,
+   1200
   ],
-  "boss": "did not run (fixed in lag.py)",
-  "textureMB_village": 535
+  "boss": "0 frames (Molten Isles not reached; runner Continue dead, L-P19)"
  }
 }
