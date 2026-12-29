@@ -1,0 +1,391 @@
+// ═══════════════════════════════════════════════════════════════════════
+// ║ 27zzzzZZl-play1228.js — Dec 28, night: Kris's notes from playing the first hour (Zoldor). ?play1228=0 turns all of it off.
+// ║  1. Brask: "we don't have a shield yet, needs to wait for this line until you have a shield" — his closing line names the shield only
+// ║     when one is on your arm.
+// ║  2. "there's some other pop-up that says something about you're on your way for quests after talking to runa. remove this" — gone.
+// ║  3. "i can't walk behind my house now": a building's solid band is its front half (Bible: impassable front, walk-behind back) — it was
+// ║     60 % of the painting's height (round 46), which with the taller paintings reached past the walls into the roof; and a street lamp
+// ║     keeps a walking gap of a tile from a building's solid band (the one by your Home closed the way round its corner).
+// ║  4. "we need to label whom sven is in the armory" — "Sven" over the training dummy.
+// ║  5. The Hall of Deeds: "this line is wrong, they have not yet woven the first quest" — before any saga quest is won your twin says
+// ║     the tapestry will carry them; after the first, the old words.
+// ║  6. The saga book: "we have 2 different ways the saga's tell us stuff, we need to only have 1 … just the blue dialogue box at the
+// ║     bottom, and have an image of the saga book" — reading the great saga speaks only in the dialogue box, as "The oldest saga", with
+// ║     the saga's own picture (the lectern's book until the painted book in r1228h arrives); no line at the top.
+// ║  8. The small warm light at the front of every building ("goes away when you get close enough … needs to be removed") is hidden.
+// ║ 10. The crypt of echoes stands behind the guild hall ("the crypt shouldn't be placed on the road").
+// ║ 11. No standing piece is hidden more than half by a taller one in front (the tree over the tavern's lamp): the smaller one steps aside.
+// ║ 12. Brazier fire follows its bowl every frame and is painted in the brazier's orange and gold (was white light, left behind).
+// ║ 13. All three of Pia's pins glow (the glint sat a band under its pin).  14. Pia's meadow plays the gentle village day tune.
+// ║ 15. Monster walls and traps expire after a fight too (the 'pixel waystone and green flag' by Oswin's purse).  16. Flat pieces (Pia's mat) always lie under the hero.
+// ║ 17. The twins' beds on opposite sides of the Home; the rug between, clear of all.  18. No room piece straddles a wall (apothecary bench, wands).
+// ║ 19. A side card that is a person speaking (Oswin's "come back to my guild", the twin's call) is said in the bottom dialogue box instead.
+// ║ 20. No fog, mist or wisps beside narrow streams (they were seeded on the bank's reeds and mud, which the Dec 28 rule never looked at).
+// ║ 25. Calm music under every cut-scene (a cut-scene without its own tune kept the skirmish that played before it).
+// ║ 26. Calm music after a Binder falls: his called-up helpers fade with him; the skirmish counts only foes you can see.
+// ║ 27. No breathing dark lines on dry grass: a chunk's moving-water flipbook is cleared everywhere more than a tile from open water.
+// ║ 28. No play-time guesses for adventure sites anywhere (door prompts, the little map, side-site lists, welcome-back goals).
+// ║ 29. The Saga's teal arrow shows paces too; both arrows keep below the little map's season line.
+// ║ 30. Always drawn on top of a site's stairs when near them (was only while standing on the stair tile itself).
+// ║  7. "when your twin exits the library, they go right first, the wrong way, and then go left" — the twin's way out starts left.
+// ═══════════════════════════════════════════════════════════════════════
+var ZP28 = { on: !/[?&]play1228=0/.test(location.search || ''),
+  ps: function () { try { var ws = game.scene.getScene('World'); return ws && ws.playerState; } catch (e) { return null; } },
+  shield: function (ps) { return !!(ps && ps.equip && ps.equip.shield); },
+  /* the saga book's picture for the dialogue box: the painted book (pt_saga_book) when it is in, else the lectern's open book */
+  bookImg: null,
+  book: function () { if (ZP28.bookImg) return ZP28.bookImg; var u = null; try { u = (typeof Z2 !== 'undefined' && Z2.pic) ? (Z2.pic('pt_saga_book') || Z2.pic('if_saga_lectern')) : null; } catch (e) {}
+    if (!u) return null; var im = new Image(); im.src = u; ZP28.bookImg = im; return im; },
+  portrait: function (x, t) { var im = ZP28.book(); if (!im || !im.complete || !im.naturalWidth) return false; var k = Math.min(88 / im.naturalWidth, 88 / im.naturalHeight), w = im.naturalWidth * k, h = im.naturalHeight * k;
+    x.drawImage(im, (96 - w) / 2, (96 - h) / 2 + Math.sin(t * 0.25) * 0.6, w, h); return true; } };
+(function () { if (!ZP28.on) return;
+  // 3 · the front half of a building is solid (set before the first world is drawn; the rectangles are cached per world)
+  if (typeof VB_FRAC !== 'undefined') VB_FRAC = 0.5;
+  setTimeout(function () {
+    // 1 · Brask's closing words
+    if (typeof ZBR !== 'undefined' && ZBR.say) { var bs0 = ZBR.say; ZBR.say = function (L, d, x) { try { if (!ZP28.shield(ZP28.ps())) { L = [].concat(L).map(function (t) { return t === 'Shield up as the blow lands, and strike on the ring. Now go and show the wolves.' ? 'Strike on the ring, every time. Now go and show the wolves.' : t; }); } } catch (e) {} return bs0.call(this, L, d, x); }; }
+    // 2 · no "You're on your way" banner
+    if (typeof ZJOUR !== 'undefined' && ZJOUR.banner) { var bn0 = ZJOUR.banner; ZJOUR.banner = function (a) { if (/^You're on your way/.test(String(a || ''))) return; return bn0.apply(this, arguments); }; }
+    // 5 · the tapestry's first words
+    if (typeof ZDLG !== 'undefined' && ZDLG.say) { var ds0 = ZDLG.say; ZDLG.say = function (name, text, opt) { try { if (text === 'Look — the tapestry. They wove our first quest into it!') { var ps = ZP28.ps(), G = (ps && ps.glory) || {}, any = Object.keys(G).some(function (k) { return (G[k] || []).length; });
+            if (!any) arguments[1] = 'Look — the tapestry. Every saga quest we finish, they will weave into it. Ours are still to come!'; }
+          if (/woven our first quest into the tapestry/.test(String(text || ''))) { var ps2 = ZP28.ps(), G2 = (ps2 && ps2.glory) || {}; if (!Object.keys(G2).some(function (k) { return (G2[k] || []).length; })) arguments[1] = String(text).replace(/They've woven our first quest into the tapestry\./, 'Every saga quest we finish gets woven into its tapestry.'); } } catch (e) {} return ds0.apply(this, arguments); }; }
+    // 6 · the saga book speaks in the dialogue box only
+    if (typeof ZLIB !== 'undefined' && ZLIB.read) { ZLIB.read = function () { ZLIB._r = ((ZLIB._r || 0) + 1) % ZLIB.READ.length; var t = ZLIB.READ[ZLIB._r];
+        if (typeof ZDLG !== 'undefined' && ZDLG.on) ZDLG.say('The oldest saga', t, { icon: '📖', portrait: ZP28.portrait }); else if (typeof showNotif === 'function') showNotif('📖 ' + t, '#cfeaff'); }; }
+    // 3 · lamps keep a tile's gap from a building's solid band
+    if (typeof WorldScene !== 'undefined') { var u0 = WorldScene.prototype.update; WorldScene.prototype.update = function () { var r = u0 ? u0.apply(this, arguments) : undefined; try { if (this.game.loop.frame % 45 === 11) { ZP28.lampGap(this); ZP28.noFront(this); ZP28.unhide(this); ZP28.fxAge(this); ZP28.flat(this); ZP28.offRoad(this); } } catch (e) {} return r; }; }
+    // 4 · Sven's name
+    if (typeof ZARM !== 'undefined' && ZARM.init) { var in0 = ZARM.init; ZARM.init = function (sc) { var had = !!sc._arm, r = in0.apply(this, arguments); try { if (!had && sc._arm && sc._arm.D && !sc._armSven && typeof domText === 'function') { var D = sc._arm.D;
+            sc._armSven = domText(sc, D.x, D.y - 78, 'Sven', { fontSize: '11px', color: '#ffe9a8', fontFamily: 'Segoe UI', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9400); } } catch (e) {} return r; }; }
+    // 7 · the twin's way to the Hall of Deeds starts to the left: road points to the right of where the twin stands are skipped
+    if (typeof ZHALL155 !== 'undefined' && ZHALL155.walk) { var hw0 = ZHALL155.walk; ZHALL155.walk = function (ws) { var r = hw0.apply(this, arguments); try { var T = ws._h155t; if (T && T.path && T.im) { var x0 = T.im.x, n = T.path.length; T.path = T.path.filter(function (p, i) { return i === n - 1 || p[0] <= x0 + 4; }); } } catch (e) {} return r; }; }
+    // 9 · the page's falling leaves follow the season too (Kris: "i'm still getting orange leaves next to the relic hall … we talked about
+    //     this earlier, so check into why this wasn't fixed yet"). Why: Dec 27 made the world's drifting leaves seasonal, but the page's own
+    //     leaf layer (round 178, ZAIR178) still painted its leaves from a fixed autumn list in every season. Now it takes the season's list
+    //     (green leaves and white petals in the thaw, petals in the Blossom Feast, frost in winter, reds and golds only in autumn) and
+    //     repaints when the season turns.
+    if (typeof ZAIR178 !== 'undefined' && ZAIR178.paint) { var pa0 = ZAIR178.paint; ZAIR178.paint = function (el) { try { var s = typeof ZSEASON !== 'undefined' && ZSEASON.on && ZSEASON.cur ? ZSEASON.cur : 'sp', L = (typeof ZPT1227 !== 'undefined' && ZPT1227.LEAF && ZPT1227.LEAF[s]) || ['ed_leaf_green', 'air_petal_white'];
+          if (ZP28._leafS !== s) { ZP28._leafS = s; ZAIR178.LEAVES = [0, 1, 2, 3, 4, 5].map(function (i) { return L[i % L.length]; }); [].slice.call(el.children).forEach(function (d) { d._air178 = 0; }); } } catch (e) {} return pa0.apply(this, arguments); }; }
+    // 10 · the crypt of echoes behind the guild hall (Kris: "the crypt shouldn't be placed on the road. let's put it behind the guild hall"):
+    //      its foot a tile behind the hall's back wall, centred on the hall, when that ground is clear (5 × 4 tiles); else round 140's search.
+    if (typeof ZECHO !== 'undefined' && ZECHO.spot) { var sp0 = ZECHO.spot; ZECHO.spot = function (ws) { if (ws._zcrypt) return ws._zcrypt; try { var gb = (ws.buildings || []).find(function (b) { return b.type === 'guild'; });
+          if (gb && typeof Z3 !== 'undefined') { var cx = gb.worldX + gb.w * TILE / 2; for (var k = 0; k < 5; k++) { var x = cx + [0, -TILE, TILE, -2 * TILE, 2 * TILE][k], y = gb.worldY - TILE * 0.6, ok = true;
+              for (var j = 0; j <= 3 && ok; j++) for (var i = -2; i <= 2; i++) if (!Z3.free(ws, x + i * TILE, y - j * TILE)) { ok = false; break; }
+              if (ok) return (ws._zcrypt = { x: x, y: y, behind: 'guild' }); } } } catch (e) {} return sp0.apply(this, arguments); }; }
+    // 12 · the braziers' moving fire stays on its bowl and takes the painting's colors (Kris: "the fire animations here are not lined up
+    //      properly, and the coloration does not match the painted image" · "the fire location also changed when i talked to pia … look into
+    //      correcting this for all fires that we have added in"). Each fire was placed once, where its brazier stood when first seen, as
+    //      light added on top (white-yellow on a GPU at night); it now re-reads its brazier's place and size every frame (so nothing that
+    //      moves, scales or re-sorts the brazier can leave the fire behind), keeps scroll 1, and is painted in the brazier's own orange and
+    //      gold (normal blending, with only a faint warm glow added). ZP28.fireOff(ws) lists any fire more than 3 px off its bowl.
+    if (typeof ZFIRE1228 !== 'undefined' && ZFIRE1228.mount) { var fm0 = ZFIRE1228.mount, ft0 = ZFIRE1228.tick;
+      ZFIRE1228.mount = function (sc, o) { var n0 = ZFIRE1228.L.length, r = fm0.apply(this, arguments); var F = ZFIRE1228.L[ZFIRE1228.L.length - 1]; if (ZFIRE1228.L.length > n0 && F && F.src === o) { try {
+            F.rel = F.parts.map(function (e) { return { dx: e.o.x - F.x, dy: e.o.y - F.y }; }); F.ow = o.displayWidth; F.oh = o.displayHeight; F.fx = (F.x - (o.x - o.originX * o.displayWidth)) / o.displayWidth; F.fy = (F.y - (o.y - o.originY * o.displayHeight)) / o.displayHeight;
+            F.parts.forEach(function (e, i) { e.o.setScrollFactor(1); if (e.k === 'f') { var front = i === F.parts.length - 1; e.o.setBlendMode(Phaser.BlendModes.NORMAL).setTint(front ? 0xffc43c : 0xff7a1e, front ? 0xffd860 : 0xff8c28, front ? 0xff9a2a : 0xe8561a, front ? 0xff9a2a : 0xe8561a); e.sx = e.o.scaleX * (front ? 0.62 : 0.8); e.sy = e.o.scaleY * (front ? 0.66 : 0.86); }
+              else if (e.k === 'c') { e.o.setTint(0xff9a40); e.a = 0.3; } else if (e.k === 'g') { e.o.setTint(0xff8a30); e.a = 0.14; } }); } catch (e) {} } return r; };
+      ZFIRE1228.tick = function (sc, t) { try { ZFIRE1228.L.forEach(function (F) { if (F.sc !== sc || !F.rel || !F.src.scene) return; var o = F.src, dw = o.displayWidth, dh = o.displayHeight, k = F.ow ? dw / F.ow : 1;
+              var cx = o.x - o.originX * dw + F.fx * dw, cy = o.y - o.originY * dh + F.fy * dh; if (Math.abs(cx - F.x) < 0.01 && Math.abs(cy - F.y) < 0.01 && Math.abs(k - 1) < 0.001) return;
+              F.parts.forEach(function (e, i) { var R = F.rel[i]; e.o.x = cx + R.dx * k; e.o.y = cy + R.dy * k; if (Math.abs(k - 1) > 0.001 && e.sx) { e.sx *= k; e.sy *= k; } if (e.o.depth < o.depth) e.o.setDepth(o.depth + 0.00002); });
+              F.parts.forEach(function (e) { if (e.k !== 'f' && Math.abs(k - 1) > 0.001) e.o.setScale(e.o.scaleX * k, e.o.scaleY * k); }); F.x = cx; F.y = cy; F.ow = dw; F.oh = dh; }); } catch (e) {} return ft0.apply(this, arguments); }; }
+    ZP28.fireOff = function (ws) { var out = []; (typeof ZFIRE1228 !== 'undefined' ? ZFIRE1228.L : []).forEach(function (F) { if (F.sc !== ws || !F.rel || !F.src.scene) return; var o = F.src, cx = o.x - o.originX * o.displayWidth + F.fx * o.displayWidth, cy = o.y - o.originY * o.displayHeight + F.fy * o.displayHeight, e = F.parts[F.parts.length - 1].o, R = F.rel[F.parts.length - 1];
+        var d = Math.hypot(e.x - (cx + R.dx), e.y - (cy + R.dy)); if (d > 3 || e.scrollFactorX !== 1) out.push([o.texture.key, Math.round(o.x), Math.round(o.y), Math.round(d)]); }); return out; };
+    // 13 · Pia's pins all glow alike (Kris: "2 out of 3 juggling pins had a glow behind them. this should be all 3"): each pin's glint sat a
+    //      whole band below its pin (WR_DEPTH − 0.01), so grass, flowers or a ground piece sorted between them covered one; it now sits a
+    //      hair under its own pin and is re-shown with it.
+    if (typeof ZROLL !== 'undefined' && ZROLL.pinImage) { var pi0 = ZROLL.pinImage; ZROLL.pinImage = function (ws, k, x, y) { var im = pi0.apply(this, arguments); try { if (im && im._glow) { im._glow.setDepth(im.depth - 0.0001); im._glow._zp28pin = 1; } } catch (e) {} return im; }; }
+    // 14 · gentle music for Pia's meadow (Kris: "while doing pia's pin pickup, it sounds like skirmish music, which is too intense, this needs
+    //      to be updated to simpler music"): within 20 tiles of her camp, no fight on, the meadow plays the village's day tune (lute, flute,
+    //      light hand drum) instead of the Gildenmark's driving fiddle-and-drum theme; at night, the Gildenmark's own calm night tune.
+    if (typeof ZAUDIO !== 'undefined' && ZAUDIO.decide) { var dz0 = ZAUDIO.decide; ZAUDIO.decide = function () { var r = dz0.apply(this, arguments); try { if (!r || !/^mu_grass_day$/.test(r.m)) return r; var ws = game.scene.getScene('World'), N = typeof ZROLL !== 'undefined' && ZROLL.npc;
+          if (ws && ws.player && N && Math.hypot(ws.player.x - N.x, ws.player.y - N.y) < TILE * 20) return { m: 'mu_village_day', a: r.a }; } catch (e) {} return r; }; }
+    // 25 · calm music under every cut-scene (Kris: "when doing the cut-scenes, you should go back to calm music, not the intense skirmish
+    //      music"): a cut-scene with no tune of its own used to fall through to whatever played before it — the skirmish, when it followed a
+    //      fight. While a cut-scene (or a story card that pauses the world) is up, the skirmish gives way to the place's calm tune.
+    if (typeof ZAUDIO !== 'undefined' && ZAUDIO.decide) { var dc0 = ZAUDIO.decide; ZAUDIO.decide = function () { var r = dc0.apply(this, arguments); try { if (!r || r.m !== 'mu_fight') return r;
+          var cut = (typeof ZCUT !== 'undefined' && ZCUT.isOpen && ZCUT.isOpen()) || (typeof ZSTORY !== 'undefined' && ZSTORY.open) || !!document.querySelector('.zcut-on, #zcut[style*="block"], #cutscene[style*="block"]'); if (!cut) return r;
+          ZAUDIO._fightT = 0; var ws = game.scene.getScene('World'), ps = ws && ws.playerState || {}, x = ws && ws.player ? ws.player.x : 0, y = ws && ws.player ? ws.player.y : 0, night = ws && (ws._night || 0) > 0.5;
+          if (typeof _inVillagePx === 'function' && _inVillagePx(x, y, 4)) return { m: ps.spiritsHome ? 'mu_green' : night ? 'mu_village_night' : 'mu_village_day', a: null };
+          var q = typeof getTileSection === 'function' ? getTileSection(Math.floor(x / TILE), Math.floor(y / TILE)) || 1 : 1; return { m: ZAUDIO.realmCue[q] + (night ? '_night' : '_day'), a: null }; } catch (e) { return r; } }; }
+    // 17 · the twins' beds on opposite sides of the Home, the rug clear of both (Kris: "i tried to go to sleep, and just woke zola instead. move
+    //      the twins beds to different sides of the room in your home, and reposition the rug so nothing overlaps"): your bed stays by the
+    //      west wall; your twin's goes to the east side, below the bookshelf (its headboard clear of it), and the rug lies between them, clear
+    //      of the beds, the table, the chest and the hearth.
+    if (typeof INTERIOR_LAYOUTS !== 'undefined' && INTERIOR_LAYOUTS.house) { var H = INTERIOR_LAYOUTS.house; H.props = H.props.map(function (p) { if (p[5] && p[5].twinBed) { p = p.slice(); p[1] = 11; p[2] = 4; } return p; }); H.rug = [4, 4, 4, 3]; }
+    // 18 · nothing straddles a wall inside (Kris, the apothecary: "the bench on the far left … is straddled between the wall and the room. needs
+    //      to be brought into the room. also the wands on the back wall … look like they are somewhat mounted on the wall, somewhat on the
+    //      floor. make them smaller so they fit just on the wall"). In every room: a floor piece poking past a side wall steps in; a wall piece
+    //      hanging down past the wall's foot is made smaller (from its top) until it fits on the wall. ZP28.roomCheck(sc) lists any left.
+    if (typeof BuildingScene !== 'undefined') { var BP = BuildingScene.prototype, cr0 = BP.create; BP.create = function () { var r = cr0.apply(this, arguments); var self = this; try { ZP28.room(self); } catch (e) {} if (this.time) this.time.delayedCall(300, function () { try { ZP28.room(self); } catch (e) {} }); return r; }; }
+    // 19 · spoken words come in the dialogue box (Kris: "important pop-ups like oswin telling you to come back should not be a text box on
+    //      the side, this should be a dialogue box from oswin, like when you talk to him. anything that is important like this needs to be
+    //      updated to be a dialogue box that pop-ups on the bottom middle"). A side card that is a person speaking (a name, words in quotes,
+    //      no buttons or keys to learn) — Oswin's "you are ready", your twin's "come to the library", and the like — is said in the blue
+    //      dialogue box at the bottom middle with that person's portrait instead. Drills, lessons with keys and cards with buttons stay cards.
+    if (typeof ZCARD !== 'undefined' && ZCARD.show) { var cs0 = ZCARD.show; ZCARD.show = function (o) { try { if (o && o.who && !o.btns && !o.keys && typeof o.text === 'string' && /^["“]/.test(o.text) && typeof ZDLG !== 'undefined' && ZDLG.on && ZDLG.say) {
+          var who = String(o.who), txt = o.text.replace(/^["“]|["”]$/g, ''), go = function () { if (ZDLG.open) return setTimeout(go, 500); ZDLG.say(who, txt, { icon: o.icon }); }; go(); ZP28.spoken = (ZP28.spoken || 0) + 1; return; } } catch (e) {} return cs0.apply(this, arguments); }; }      /* never over someone already speaking: it waits for that talk to end */
+    // 20 · no mist on streams, for real (Kris: "the mist from the stream is still here, even though we talked about removing it. get rid of it,
+    //      and look into why this didn't happen already"). Why: Dec 28's rule dropped the mist only on points that were themselves water
+    //      tiles; the drifting fog, the mist puffs and the teal marsh wisps are seeded on the reeds, mud and lily cells along the banks, so all
+    //      of them stayed. Now fog, mist and wisps are made only out on broad water or a true marsh: at least 15 wet cells (water, reeds, mud,
+    //      lilies) among the 24 round the point. ZP28.streamMist(ws) counts any emitter still standing by narrow water.
+    if (typeof WorldScene !== 'undefined') { var WP = WorldScene.prototype, wm0 = WP._wrMount; WP._wrMount = function (out) { try { var tl = this.wd && this.wd.tiles; if (out && out.zfx && tl) { var wet = function (x, y) { var t = tl[y] && tl[y][x]; return t === T.SHALLOW_WATER || t === T.DEEP_WATER || t === T.REED || t === T.MUD || t === T.LILY || t === T.OCEAN; };
+          var broad = function (c) { var tx = Math.floor(c[0] / TILE), ty = Math.floor(c[1] / TILE), n = 0; for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) if ((dx || dy) && wet(tx + dx, ty + dy)) n++; return n >= 15; };
+          ['fog', 'mist', 'wisps'].forEach(function (k) { if (out.zfx[k]) { var n0 = out.zfx[k].length; out.zfx[k] = out.zfx[k].filter(broad); ZP28.mistCut = (ZP28.mistCut || 0) + n0 - out.zfx[k].length; if (!out.zfx[k].length) delete out.zfx[k]; } }); } } catch (e) {} return wm0.apply(this, arguments); }; }
+    // 21 · Oswin's Saga talk keeps to the Saga (Kris: "once completing the quest for the fishing net, oswin can pop-up to talk about doing
+    //      main saga quests, but he should not pop up to talk about other things like the ravens"): its opening no longer jokes about the
+    //      ravens' gossip; he simply finds you and names the errands you finished.
+    if (typeof ZD28 !== 'undefined' && ZD28.SAGA_LINES) ZD28.SAGA_LINES[0] = 'Ah — there you are. My purse home, Nell\'s net back on her pier, Brask\'s lesson, Pia\'s roll, the Tome in your hands. Every task I set you, done.';
+    // 22 · the stables picture with the doorway clear (vb_stables2 and its seasons, ordered Dec 28) is used as soon as it is in
+    if (typeof VB_PAINTED !== 'undefined') { var Zs = typeof _scn === 'function' ? _scn() : null; if (Zs && Zs.has && Zs.has('vb_stables2')) VB_PAINTED.stables = 'vb_stables2'; }
+    // 23 · after Oswin's Saga talk, the Quests open with the first Saga quest made current (Kris: "your quests should pop-up and the first saga
+    //      quest should turn into your main quest after his dialogue"). Once (ps.zp28saga), as soon as his last line closes.
+    setInterval(function () { try { var ws = game.scene.getScene('World'), ps = ws && ws.playerState; if (!ps || ps.zd28saga !== 1 || ps.zp28saga) return; if (typeof ZDLG !== 'undefined' && ZDLG.open) { ZP28._sq = 0; return; } if ((ZP28._sq = (ZP28._sq || 0) + 1) < 3) return; ps.zp28saga = 1;
+        var st = typeof ZJOUR !== 'undefined' && ZJOUR.steps ? ZJOUR.steps(ws) : [], c = st.find(function (x) { return x.cur && /^s\d_/.test(x.id || ''); }) || st.find(function (x) { return /^s\d_/.test(x.id || '') && !x.done; });
+        if (c && c.id) ps.tracked = c.id; if (ws._emitUI) ws._emitUI(); if (typeof ZG28 !== 'undefined' && ZG28.openQuests) ZG28.openQuests(); } catch (e) {} }, 700);
+    // 26 · the fight music ends with the Binder (Kris: "even after freeing the spirit and defeating the binder, intense skirmish music is still
+    //      going. needs to be chill music again"). When a spirit goes free, whatever the Binder had called up (bound to that stone) fades away
+    //      with him; and the skirmish only counts a foe you can see — alive, shown, and inside the view.
+    if (typeof ZSPIRIT !== 'undefined' && ZSPIRIT.free) { var fr0 = ZSPIRIT.free; ZSPIRIT.free = function (ws, sp) { var r = fr0.apply(this, arguments); try { (ws.worldMonsters || []).slice().forEach(function (m) { if (!m || m.dead || m._binder !== sp.id) return;
+            try { var c = ws.add.circle(m.x, m.y, 10, 0x6fe3f5, 0.5).setDepth(WR_DEPTH(m.y)); ws.tweens.add({ targets: c, radius: 46, alpha: 0, duration: 500, onComplete: function () { c.destroy(); } }); } catch (e) {} ZSPIRIT._drop(ws, m); });
+          if (typeof ZAUDIO !== 'undefined') ZAUDIO._fightT = 0; if (typeof ZD28 !== 'undefined') ZD28.combatT = 0; } catch (e) {} return r; }; }
+    if (typeof ZPT1227 !== 'undefined' && ZPT1227.fightNow) { ZPT1227.fightNow = function (ws) { try { var x = ws.player.x, y = ws.player.y, V = ws.cameras.main.worldView;
+          return (ws.worldMonsters || []).some(function (m) { if (!m || m.dead || !(m._engT && Date.now() - m._engT < 5000) || Math.hypot(m.x - x, m.y - y) >= 420) return false; if ((m.hp !== undefined && m.hp <= 0)) return false; var c = m.cont || m.spr; if (c && (c.visible === false || c.alpha < 0.05 || !c.scene)) return false;
+            return !V || (m.x > V.x - 40 && m.x < V.right + 40 && m.y > V.y - 40 && m.y < V.bottom + 60); }); } catch (e) { return false; } }; }
+    // 27 · no breathing lines on dry grass (Kris: "these dark black lines in the middle of the grass that breathe darker and lighter need to be
+    //      removed"). They were drawn into a chunk's moving-water flipbook (05d) — water-edge strokes along a thin wet trace — and that layer
+    //      cross-fades between its frames, so they pulsed. The flipbook is now kept only over open water (shallow, deep, sea, lilies, reeds):
+    //      every other tile's square is cleared from all of its frames before the chunk is shown.
+    if (typeof WorldScene !== 'undefined') { var WP2 = WorldScene.prototype, wf0 = WP2._wrMount; WP2._wrMount = function (o) { try { var tl = this.wd && this.wd.tiles; if (o && o.flip && o.flip.canvas && tl && !o.flip._p28) { o.flip._p28 = 1;
+          var FL = o.flip.L, nf = o.flip.nf, cv = o.flip.canvas, g = cv.getContext('2d'), k = FL / WCH, tx0 = o.cx * WCH, ty0 = o.cy * WCH, wet = function (x, y) { var t = tl[y] && tl[y][x]; return t === T.SHALLOW_WATER || t === T.DEEP_WATER || t === T.OCEAN || t === T.LILY || t === T.REED || t === T.REEF; }, n = 0;
+          for (var ty = 0; ty < WCH; ty++) for (var tx = 0; tx < WCH; tx++) { if (wet(tx0 + tx, ty0 + ty)) continue; var near = false; for (var dy = -1; dy <= 1 && !near; dy++) for (var dx = -1; dx <= 1; dx++) if (wet(tx0 + tx + dx, ty0 + ty + dy)) { near = true; break; } if (near) continue;
+            for (var q = 0; q < nf; q++) g.clearRect(Math.floor(tx * k), q * FL + Math.floor(ty * k), Math.ceil(k), Math.ceil(k)); n++; } ZP28.flipCut = (ZP28.flipCut || 0) + n; } } catch (e) {} return wf0.apply(this, arguments); }; }
+    // 28 · no play-time guesses anywhere (Kris: "i don't like the reference to amount of time the adventure site will take, let's remove all of
+    //      these"): the "⏱ ≈ 8 min (yours: …)" on a site's door prompt and the little map's line, the "about 8 min" in the side-site lists and
+    //      a site's notes, and the "≈ 8 min" under "Clear …" in the welcome-back goals are gone.
+    if (typeof ZSITET !== 'undefined') ZSITET.on = false;
+    if (typeof ZS147 !== 'undefined' && ZS147.est) ZS147.est = function () { return null; };
+    if (typeof ZRECAP !== 'undefined' && ZRECAP.goals) { var rg0 = ZRECAP.goals; ZRECAP.goals = function () { var G = rg0.apply(this, arguments); try { (G || []).forEach(function (g) { if (/^≈ .* min$/.test(g[2] || '')) g[2] = 'the nearest adventure site'; }); } catch (e) {} return G; }; }
+    // 29 · the Saga's teal arrow shows its paces, and both arrows keep clear of the season line (Kris: "the blue arrow for showing main saga
+    //      quests needs to have a number to show proximity, and not be overlapping with the season, as you can hardly see it"). The arrows
+    //      now ride a box inside the little map's edge whose top sits below the season-and-day line, and each shows the paces left beside it.
+    if (typeof ZJOUR !== 'undefined' && ZJOUR.mark) { ZJOUR.mark = function (ctx, cv, ws, T, kind) { var C = ZJOUR.COL[kind], cw = cv.width, ch = cv.height, dx = T.x - ws.player.x, dy = T.y - ws.player.y, d = Math.hypot(dx, dy) / TILE, a = Math.atan2(dy, dx), t = Date.now() / 1000;
+        ctx.save(); ctx.translate(cw / 2, ch / 2);
+        if (d < 3) { ctx.strokeStyle = 'rgba(' + C.r + ',' + (0.6 + 0.3 * Math.sin(t * 5)) + ')'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(0, 0, kind === 'main' ? 18 : 13, 0, Math.PI * 2); ctx.stroke(); ctx.restore(); return; }
+        var inset = kind === 'main' ? 22 : 30, top = ch * 0.22 + (kind === 'main' ? 0 : 8), hx = cw / 2 - inset, hyU = ch / 2 - top, hyD = ch / 2 - inset, c = Math.cos(a), sn = Math.sin(a), hy = sn < 0 ? hyU : hyD;
+        var k = Math.min(Math.abs(c) > 1e-6 ? hx / Math.abs(c) : 1e9, Math.abs(sn) > 1e-6 ? hy / Math.abs(sn) : 1e9), px = c * k, py = sn * k;
+        ctx.translate(px, py); ctx.rotate(a); ctx.fillStyle = C.f; ctx.strokeStyle = C.s; ctx.lineWidth = 3; ctx.shadowColor = C.g; ctx.shadowBlur = 10 + 4 * Math.sin(t * 4);
+        if (kind === 'main') { ctx.beginPath(); ctx.moveTo(18, 0); ctx.lineTo(2, -11); ctx.lineTo(-12, 0); ctx.lineTo(2, 11); ctx.closePath(); ctx.stroke(); ctx.fill();
+          ctx.shadowBlur = 0; ctx.strokeStyle = C.s; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(10, 0); ctx.moveTo(3, 0); ctx.lineTo(-2, -5); ctx.moveTo(3, 0); ctx.lineTo(-2, 5); ctx.stroke(); }
+        else { ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -12); ctx.lineTo(-4, 0); ctx.lineTo(-10, 12); ctx.closePath(); ctx.stroke(); ctx.fill(); }
+        ctx.restore();
+        var n = Math.round(d), lbl = n >= 1000 ? (Math.round(n / 100) / 10) + 'k' : String(n), k2 = Math.max(0, k - 26), tx = cw / 2 + c * k2, ty = ch / 2 + sn * k2;
+        ctx.save(); ctx.font = 'bold 15px "Segoe UI",sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineWidth = 4; ctx.strokeStyle = kind === 'main' ? 'rgba(0,30,28,.92)' : 'rgba(30,18,0,.9)'; ctx.strokeText(lbl, tx, ty); ctx.fillStyle = kind === 'main' ? '#7ff8e6' : '#ffe27a'; ctx.fillText(lbl, tx, ty); ctx.restore(); }; }
+    // 30 · always on top of the stairs (Kris, at a tower's exit: "issue with sometimes being on top of, sometime below an object, in this
+    //      instance stairs. needs to be fixed"). Dec 24 drew the hero over the stairs picture only while his feet were ON the stair tile; the
+    //      picture hangs a tile or more below that tile, so standing just in front of it (where you arrive and where you press Tab) he went
+    //      behind it. The ground behind the stairs is blocked, so any overlap is you in front: within a tile to either side and from a tile
+    //      above to two tiles below the stair, you are drawn over it.  Bible W10-R.
+    if (typeof ZPK1223 !== 'undefined' && ZPK1223.onStair) { ZPK1223.onStair = function (sc) { var t = sc.dtiles; if (!t) return false; var x = Math.floor(sc.px / TILE), y = Math.floor((sc.py + ((typeof ZFEET !== 'undefined' && ZFEET.D) || 0)) / TILE);
+        for (var dy = -2; dy <= 1; dy++) for (var dx = -1; dx <= 1; dx++) { var v = t[y + dy] && t[y + dy][x + dx]; if (v === DNG.UP || v === DNG.DOWN) return true; } return false; }; }
+  }, 160);
+  ZP28.roomBox = function (sc) { var L = sc.children.list.filter(function (o) { return o.type === 'Image' && o.texture && /^spr_/.test(o.texture.key); }), fl = null, wb = null;
+    L.forEach(function (o) { if (o.displayWidth > 300 && o.displayHeight > 150 && (!fl || o.displayWidth * o.displayHeight > fl.displayWidth * fl.displayHeight)) fl = o; });
+    if (!fl) return null; var fx0 = fl.x - fl.originX * fl.displayWidth, fy0 = fl.y - fl.originY * fl.displayHeight;
+    L.forEach(function (o) { if (o !== fl && o.displayWidth > 300 && o.displayHeight < 80 && o.y < fy0 + 4 && (!wb || o.y < wb.y)) wb = o; });
+    var wy = wb ? wb.y - wb.originY * wb.displayHeight + wb.displayHeight : fy0; return { L: L, fl: fl, x0: fx0, x1: fx0 + fl.displayWidth, y0: fy0, wall: wy }; };
+  ZP28.room = function (sc) { var R = ZP28.roomBox(sc); if (!R) return; R.L.forEach(function (o) { if (o === R.fl || o._p28r || o.originY < 0.9 || o.displayWidth > 300) return; var w = o.displayWidth, h = o.displayHeight, l = o.x - o.originX * w, rr = l + w, top = o.y - h;
+      if (o.y > R.y0 + 10) { if (l < R.x0 - 2) { o.x += R.x0 - l + 2; o._p28r = 1; } else if (rr > R.x1 + 2) { o.x -= rr - R.x1 + 2; o._p28r = 1; } return; }
+      if (R.wall < R.y0 - 6 && top < R.wall - 4 && o.y > R.wall + 2 && o.y <= R.y0 + 6) { var k = (R.wall - 1 - top) / h; if (k > 0.4) { o.setScale(o.scaleX * k, o.scaleY * k); o.y = R.wall - 1; o._p28r = 1; } } }); };
+  ZP28.roomCheck = function (sc) { var R = ZP28.roomBox(sc), out = []; if (!R) return out; R.L.forEach(function (o) { if (o === R.fl || o.originY < 0.9 || o.displayWidth > 300) return; var w = o.displayWidth, l = o.x - o.originX * w, top = o.y - o.displayHeight;
+      if (o.y > R.y0 + 10 && (l < R.x0 - 2 || l + w > R.x1 + 2)) out.push(['side', o.texture.key, Math.round(o.x), Math.round(o.y)]); else if (o.y <= R.y0 + 6 && R.wall < R.y0 - 6 && top < R.wall - 4 && o.y > R.wall + 2) out.push(['wall', o.texture.key, Math.round(o.x), Math.round(o.y)]); }); return out; };
+  /* 8 · "when you approach them, there's a slight glowing light at the front of the building that goes away when you get close enough. this
+     glow needs to be removed for consistent lighting": each painted building carried a small warm light at its front (07k's vbuild light, from
+     before the windows were lit from the paintings). It is hidden; the windows' own light and the street lamps stay. */
+  ZP28.noFront = function (ws) { var B = ws.buildings || [], P = ws.player; if (!B.length || !P) return;
+    ws.children.list.forEach(function (o) { if (o._p28f || o.blendMode !== 1 || o.type !== 'Image' || !o.texture || o.texture.key !== 'glow' || Math.abs(o.x - P.x) > 700 || Math.abs(o.y - P.y) > 500) return;
+      var tc = o.tintTopLeft, warm = tc === 0xffc870 || tc === 0xffc871; if (!warm) return;
+      for (var i = 0; i < B.length; i++) { var b = B[i], cx = b.worldX + b.w * TILE / 2, foot = b.worldY + b.h * TILE; if (Math.abs(o.x - cx) < 26 && o.y > foot - 60 && o.y < foot - 12) { o._p28f = 1; o.setVisible(false); o.setAlpha(0); ZP28.fronts = (ZP28.fronts || 0) + 1; return; } } }); };
+  /* 11 · "this tree here covers up the lamp post as well as something else behind it … its OK for them to partially overlap, but still
+     considering their keep-out zones, but they should never fully obscure or obscure more than 50% of other objects" (Bible W9-R3): a
+     standing piece hidden more than half by a taller one in front of it steps sideways (the smaller one moves; a building never does),
+     just far enough to show at least half, onto clear ground; if there is no such spot near, it is taken away (a lamp, a sign, a prop). */
+  ZP28.box = function (o) { var dw = o.displayWidth, dh = o.displayHeight; return { x: o.x - o.originX * dw, y: o.y - o.originY * dh, w: dw, h: dh }; };
+  ZP28.cov = function (A, B) { var x0 = Math.max(A.x, B.x), y0 = Math.max(A.y, B.y), x1 = Math.min(A.x + A.w, B.x + B.w), y1 = Math.min(A.y + A.h, B.y + B.h); return x1 <= x0 || y1 <= y0 ? 0 : (x1 - x0) * (y1 - y0) / (B.w * B.h); };
+  ZP28.unhide = function (ws) { if (typeof ZD28 === 'undefined' || !ZD28.standing) return; var P = ws.player; if (!P) return; var L = ws.children.list.filter(function (o) { return !o._p28u && ZD28.standing(o) && Math.abs(o.x - P.x) < 640 && Math.abs(o.y - P.y) < 460; });
+    var LA = ws.children.list.filter(function (o) { return o.type === 'Image' && o.visible && o.blendMode === 0 && (o._zcv || ZD28.standing(o)) && o.depth >= 1 && o.depth <= 11 && Math.abs(o.x - P.x) < 700 && Math.abs(o.y - P.y) < 520; });
+    var isBld = function (o) { return /^z3_sp\d|^vb_|_homes|house|hall/.test(o.texture.key || '') && o.displayWidth > 120; };
+    L.forEach(function (B) { if (isBld(B) || B.displayHeight > 200) return; var bb = ZP28.box(B), worst = null, wc = 0;
+      LA.forEach(function (A) { if (A === B || A.depth <= B.depth || A.displayHeight < B.displayHeight * 0.8) return; var c = ZP28.cov(ZP28.box(A), bb); if (c > wc) { wc = c; worst = A; } });
+      if (!worst || wc <= 0.5) return; B._p28u = 1; var ab = ZP28.box(worst), parts = [B, B._v160g, B._v161p, B._glow];
+      var need = function (dx) { var b2 = { x: bb.x + dx, y: bb.y, w: bb.w, h: bb.h }; return ZP28.cov(ab, b2) <= 0.45 && (typeof Z3 === 'undefined' || Z3.free(ws, B.x + dx, B.y - 4)); };
+      var dx = null; for (var st = 8; st <= 160 && dx === null; st += 8) { if (need(-st)) dx = -st; else if (need(st)) dx = st; }
+      if (dx === null) { parts.forEach(function (o) { if (o && o !== B) try { o.destroy(); } catch (e) {} }); B.setVisible(false); ZP28.gone = (ZP28.gone || 0) + 1; return; }
+      parts.forEach(function (o) { if (o) o.x += dx; }); if (B._v161p && B._v161p._base) B._v161p._base.x = B._v161p.x; ZP28.shifted = (ZP28.shifted || 0) + 1; }); };
+  /* 15 · a monster's stone wall and trap go when their time is up, fight or no fight (Kris: "we still have the pixel art image of the waystone
+     and a pixel green flag here. both need to be removed" — beside the camp chest of Oswin's purse). They were a guard's raised stone wall
+     and mine trap: their timers only ran while the monster engine ran its fight, so once the guards were beaten they stayed for good. */
+  ZP28.fxAge = function (ws) { var F = ws._mxFx; if (!F) return; var now = ws.time.now; ['walls', 'traps'].forEach(function (k) { F[k] = (F[k] || []).filter(function (w) { if (!w.g || !w.g.scene) return false; if (!w._p28t) w._p28t = now;
+      if (now - w._p28t > ((w.t || 6) + 2) * 1000) { try { w.g.destroy(); } catch (e) {} ZP28.fxGone = (ZP28.fxGone || 0) + 1; return false; } return true; }); }); };
+  /* 16 · on top of a flat thing, always (Kris: "there's weird overlap going on for pia's objects. i sometimes am on top of, sometime behind
+     this mat and pins. needs to be consistent, and should be on top of. check for any other objects that have inconsistency"). Pia's
+     target mat with its little pin stand was a flat piece (W-rules: you stand on it) but sorted by its foot like a standing one, so the hero
+     went behind it when north of that line. Every painted piece the walk rules call flat but that sat in the sorted band now lies under
+     everyone (Bible W10-R); ZP28.flatSorted(ws) lists any still sorted. */
+  ZP28.FLAT_D = 0.95;
+  ZP28.flat = function (ws) { if (typeof ZD28 === 'undefined' || !ZD28.standing) return; ws.children.list.forEach(function (o) { if (o._p28fl || o.type !== 'Image' || !o._zcv || o.blendMode !== 0 || o.depth < 1 || o.depth > 11.5) return;
+      if (/_tent|_hut|_lamp|_tree|_sign|_house|_hall|_wall|_rack$/.test(o.texture.key || '')) return; if (o.displayHeight > 90 || ZD28.standing(o)) return; o._p28fl = 1; (ZP28.flatL = ZP28.flatL || []).push(o.texture.key); o.setDepth(ZP28.FLAT_D); ZP28.flats = (ZP28.flats || 0) + 1; }); };
+  ZP28.flatSorted = function (ws) { return ws.children.list.filter(function (o) { return o.type === 'Image' && o._zcv && o.visible && o.blendMode === 0 && o.depth >= 1 && o.depth <= 11.5 && !ZD28.standing(o); }).map(function (o) { return o.texture.key; }); };
+  ZP28.lampGap = function (ws) { var Q = ws._v160, P = ws.player; if (!Q || !Q.lamps || !P || typeof _vbBlockRects !== 'function') return; var R = _vbBlockRects(ws.wd), G = (typeof TILE !== 'undefined' ? TILE : 32);
+    Q.lamps.forEach(function (im) { if (!im.scene || im._p28g || Math.abs(im.x - P.x) > 600 || Math.abs(im.y - P.y) > 450) return; im._p28g = 1; var hw = Math.max(10, im.displayWidth * 0.3);
+      for (var i = 0; i < R.length; i++) { var r = R[i]; if (im.y < r[1] - 16 || im.y > r[3] + 16) continue; var gapL = r[0] - (im.x + hw), gapR = (im.x - hw) - r[2]; if (gapL >= G || gapR >= G || (im.x > r[0] && im.x < r[2])) continue;
+        var dx = gapL > gapR ? -(G - gapL + 2) : (G - gapR + 2); [im, im._v160g, im._v161p].forEach(function (o) { if (o) o.x += dx; }); if (im._v161p && im._v161p._base) im._v161p._base.x = im._v161p.x; ZP28.moved = (ZP28.moved || 0) + 1; break; } }); };
+})();
+
+// ── 24 · Tob walks you to the stables, and Hana gives you the horse for his crows (Kris: "when defeating the scarecrows for the farmer, he says
+//    to come with him to get your mount. he should lead you to the stables after this"; Kris's pick, Dec 28 night: "Hana gives it as his
+//    reward"). When Tob's "Crows and Goblins" is done: Tob says Hana owes him, walks ahead to the stables door (waiting when you fall behind,
+//    like Oswin's walk), and at the door Hana gives you the horse as Tob's thanks, then her talk about where a horse may not go.
+//    Switch: ?tob1228=0.
+var ZTOB = { on: !/[?&]tob1228=0/.test(location.search || ''), SPD: 88,
+  LINE: 'And you two — Hana at the stables owes me a cartload of carrots. Come with me; I\'ll see you get a horse for this. Stay close!',
+  door: function (ws) { var b = (ws.buildings || []).find(function (b) { return b.type === 'stables'; }); if (!b) return null; var x = b.worldX + b.w * TILE / 2, y = b.worldY + b.h * TILE + TILE * 0.8;
+    for (var r = 0; r < 5; r++) for (var dx = -r; dx <= r; dx++) if (ws._canGo(x + dx * TILE, y + r * TILE, null)) return { x: x + dx * TILE, y: y + r * TILE }; return { x: x, y: y }; },
+  start: function (ws) { var ps = ws.playerState; if (!ZTOB.on || !ps || ps.tobLead || (ps.ownedMounts || []).indexOf('horse') >= 0) return; ps.tobLead = 1; var d = ZTOB.door(ws); if (!d || typeof CHX === 'undefined' || typeof ZWALK === 'undefined') return ZTOB.give(ws);
+    var P = ws.player, at = { x: P.x + TILE * 1.5, y: P.y }; if (!ws._canGo(at.x, at.y, null)) at = { x: P.x - TILE * 1.5, y: P.y };
+    var im = CHX.sprite(ws, 'vf_farmer', at.x, at.y + 12, 1.45); if (!im) return ZTOB.give(ws); var tag = typeof domText === 'function' ? domText(ws, at.x, at.y - 44, 'Tob the Farmer', { fontSize: '9px', color: '#ffe9a8', fontFamily: 'Segoe UI', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(20) : null;
+    ZTOB.T = { ws: ws, im: im, tag: tag, x: at.x, y: at.y, path: ZWALK.route(ws, at, d), i: 0, wait: false, t: 0 };
+    if (!ws._tobHook) { ws._tobHook = 1; ws.events.on('update', function (t, dt) { try { ZTOB.step(ws, (dt || 16) / 1000); } catch (e) {} }); ws.events.once('shutdown', function () { ws._tobHook = 0; if (ZTOB.T) { ZTOB.T = null; ps.tobLead = 0; } }); } },
+  step: function (ws, dt) { var O = ZTOB.T; if (!O || O.ws !== ws || !O.im.active) return; if (typeof ZDLG !== 'undefined' && ZDLG.open) return; var P = ws.player, dP = Math.hypot(P.x - O.x, P.y - O.y), moving = false;
+    if (dP > TILE * 5) O.wait = true; else if (dP < TILE * 3) O.wait = false;
+    if (O.wait) { O.t += dt; if (O.t > 7) { O.t = 0; showNotif('Tob waits for you — walk up to him and he leads on to the stables', '#ffe9a8'); } O.im.setFlipX(P.x < O.x); }
+    else { var tg = O.path[O.i]; if (tg) { var dx = tg.x - O.x, dy = tg.y - O.y, L = Math.hypot(dx, dy), st = ZTOB.SPD * dt; if (L <= st) { O.x = tg.x; O.y = tg.y; O.i++; } else { O.x += dx / L * st; O.y += dy / L * st; O.im.setFlipX(dx < 0); } moving = true; }
+      else { ZTOB.end(ws); return; } }
+    var bob = moving ? Math.abs(Math.sin(Date.now() / 110)) * 2 : 0; O.im.setPosition(O.x, O.y + 12 - bob).setDepth(WR_DEPTH(O.y)); if (O.tag) O.tag.setPosition(O.x, O.y - 44 - bob); },
+  end: function (ws) { var O = ZTOB.T; ZTOB.T = null; var say = function (n, id, t, done) { if (typeof ZDLG !== 'undefined' && ZDLG.on) ZDLG.say(n, t, { id: id, done: done }); else { showNotif(n + ': ' + t, '#ffe9a8'); if (done) done(); } };
+    say('Tob the Farmer', 'vf_farmer', 'Hana! These two saved Sigurd and Gudrun from the crows. That squares the carrots, I reckon.', function () {
+      try { if (O) { O.im.destroy(); if (O.tag) O.tag.destroy(); } } catch (e) {}
+      say('Hana the Stable Master', 'npc_stables', 'Saved the scarecrows, did you? Then Tob\'s carrots buy you this — she\'s yours, no gold asked.', function () { ZTOB.give(ws); }); }); },
+  give: function (ws) { var ps = ws.playerState; if (!ps) return; ps.ownedMounts = ps.ownedMounts || []; if (ps.ownedMounts.indexOf('horse') < 0) ps.ownedMounts.push('horse'); if (!ps.activeMount) ps.activeMount = 'horse';
+    try { var at = typeof _stablesEdgePx === 'function' ? _stablesEdgePx(ws) : null; if (at && !ps.parkedMount) { ps.parkedMount = { id: 'horse', x: at.x, y: at.y, map: 'world' }; if (ws._pmBuild) ws._pmBuild(); } } catch (e) {}
+    showNotif('🐎 A horse of your own — M to ride, out past the wall', '#88ffcc'); if (ws._emitUI) ws._emitUI(); if (ws._save) ws._save();
+    if (typeof ZD28 !== 'undefined' && ZD28.mountTalk) ZD28.mountTalk(ws); } };
+(function () { if (!ZTOB.on) return; setTimeout(function () { if (typeof ZNPCQ === 'undefined' || !ZNPCQ.finish) return; var f0 = ZNPCQ.finish, p0 = ZNPCQ.pay;
+  ZNPCQ.finish = function (ws, q) { if (q && q.id === 'crows' && q.end && q.end.indexOf(ZTOB.LINE) < 0) { var keep = q.end; q.end = keep.concat([ZTOB.LINE]); try { return f0.apply(this, arguments); } finally { q.end = keep; } } return f0.apply(this, arguments); };
+  ZNPCQ.pay = function (ws, rw, q) { var r = p0.apply(this, arguments); try { if (q && q.id === 'crows') setTimeout(function () { ZTOB.start(ws); }, 300); } catch (e) {} return r; }; }, 200); })();
+
+// ── 31 · the level-up moment (Kris: "i like the little pop-up for acheiving the next level, but let's make it bigger, and dissapate in a cool
+//    way, and pause the game momentarily so you can appreciate it and not worry about things in the game. let's center the visual, and also
+//    add in one of the banner frames we developed like when you discover a new area"). The level banner is now the saga banner frame (the
+//    painted frames Kris picked for a new realm), large in the middle of the screen; the world holds still for 1.8 s while it shows (no foe
+//    moves, no blow lands), then it rises, flares gold and breaks into drifting rune-sparks as play resumes. Switch: ?lvl1228=0.
+var ZLVL = { on: !/[?&]lvl1228=0/.test(location.search || ''), HOLD: 1800,
+  css: function () { if (document.getElementById('zlvl-css')) return; var st = document.createElement('style'); st.id = 'zlvl-css'; st.textContent =
+    '#zlvl{position:fixed;inset:0;z-index:9800;display:flex;align-items:center;justify-content:center;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,214,110,.16),rgba(4,6,10,.35) 60%,rgba(4,6,10,.5));animation:zlvlBg .4s ease-out}' +
+    '#zlvl .zl-b{position:relative;width:min(760px,88vw);animation:zlvlIn .55s cubic-bezier(.2,1.4,.4,1) both}#zlvl .zl-b img{width:100%;display:block;filter:drop-shadow(0 0 22px rgba(255,210,90,.55)) drop-shadow(0 10px 30px rgba(0,0,0,.7))}' +
+    '#zlvl .zl-t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}#zlvl .zl-t b{font:700 clamp(40px,6vw,72px) "Eagle Lake",Georgia,serif;color:#ffe9a8;letter-spacing:2px;text-shadow:0 0 18px rgba(255,200,80,.9),0 4px 10px #000}' +
+    '#zlvl .zl-t small{margin-top:6px;font:600 clamp(15px,1.8vw,22px) Georgia,serif;color:#f4f0e2;text-shadow:0 2px 6px #000}#zlvl .zl-k{position:absolute;left:50%;top:50%;width:6px;height:6px;border-radius:50%;background:#ffe27a;box-shadow:0 0 10px #ffd24a;opacity:0}' +
+    '#zlvl.out{animation:zlvlBgOut .9s ease-in forwards}#zlvl.out .zl-b{animation:zlvlOut .9s ease-in forwards}#zlvl.out .zl-k{animation:zlvlK 1.1s ease-out forwards}' +
+    '@keyframes zlvlBg{from{opacity:0}to{opacity:1}}@keyframes zlvlBgOut{to{opacity:0}}@keyframes zlvlIn{0%{opacity:0;transform:scale(.55) translateY(30px)}100%{opacity:1;transform:none}}' +
+    '@keyframes zlvlOut{0%{opacity:1;transform:none;filter:none}35%{opacity:1;transform:scale(1.06) translateY(-8px);filter:brightness(1.8)}100%{opacity:0;transform:scale(1.18) translateY(-60px);filter:brightness(2.4) blur(6px)}}' +
+    '@keyframes zlvlK{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3)}}';
+    document.head.appendChild(st); },
+  show: function (title, sub) { if (!ZLVL.on || typeof document === 'undefined') return false; ZLVL.css(); var old = document.getElementById('zlvl'); if (old) old.remove();
+    var I = typeof ZBANNER !== 'undefined' && ZBANNER.ids ? ZBANNER.ids() : [], pic = I.length && typeof Z2 !== 'undefined' ? Z2.pic(I[0]) : null;
+    var d = document.createElement('div'); d.id = 'zlvl'; var sparks = ''; for (var i = 0; i < 26; i++) { var a = i / 26 * Math.PI * 2, r = 160 + (i % 5) * 50; sparks += '<i class="zl-k" style="--dx:' + Math.round(Math.cos(a) * r) + 'px;--dy:' + Math.round(Math.sin(a) * r * 0.6 - 40) + 'px;animation-delay:' + (i % 6) * 0.04 + 's"></i>'; }
+    d.innerHTML = '<div class="zl-b">' + (pic ? '<img src="' + pic + '" alt="">' : '<div style="height:200px;border:2px solid #ffe27a;border-radius:14px;background:linear-gradient(180deg,#1c1a28,#0e0c16)"></div>') + '<div class="zl-t"><b></b><small></small></div>' + sparks + '</div>';
+    d.querySelector('b').textContent = title || ''; d.querySelector('small').textContent = sub || ''; (document.getElementById('app') || document.body).appendChild(d);
+    var sc = null; try { sc = typeof _activePlayScene === 'function' ? _activePlayScene(false) : game.scene.getScene('World'); } catch (e) {} var held = false;
+    try { if (sc && sc.scene && sc.scene.isActive() && !sc.scene.isPaused()) { sc.scene.pause(); held = true; ZLVL._sc = sc; } } catch (e) {}
+    setTimeout(function () { try { if (held && sc && sc.scene && sc.scene.isPaused() && ZLVL._sc === sc) sc.scene.resume(); } catch (e) {} ZLVL._sc = null; d.classList.add('out'); setTimeout(function () { d.remove(); }, 1150); }, ZLVL.HOLD);
+    return true; } };
+(function () { if (!ZLVL.on) return; setTimeout(function () { if (typeof ZLogo === 'undefined' || !ZLogo.banner) return; var b0 = ZLogo.banner;
+  ZLogo.banner = function (id, title, sub) { try { if (/^Level \d+/.test(String(title || '')) && ZLVL.show(title, sub)) return; } catch (e) {} return b0.apply(this, arguments); }; }, 200); })();
+
+// ── 32 · the boss waits for the floor's puzzle (Kris, the Rime Spire's top floor: "the boss should not have appeared until i solved the floor,
+//    and the door became accessible"). On a last floor that has a puzzle (a sealed door), the boss's rune circle does not wake until the
+//    puzzle is solved; walking into the arena before that only shows the sealed door.  Bible E-R12.
+(function () { setTimeout(function () { if (typeof ZAR === 'undefined' || !ZAR.appear || typeof ZS147G === 'undefined') return; var ap0 = ZAR.appear;
+  ZAR.appear = function (S) { try { var p = ZS147G.pz && ZS147G.pz(S); if (p && !ZS147G.st(S).solved) { if (!S._p28seal || S.time.now - S._p28seal > 9000) { S._p28seal = S.time.now; showNotif('The arena is sealed — solve this floor first', '#cfe8ff'); } return; } } catch (e) {} return ap0.apply(this, arguments); }; }, 220); })();
+
+// ── 33 · the arena's rune wall, painted (Kris: "the rune wall is nice, but we need to update to painted images, instead of just this pixel
+//    art"). Ordered Dec 28 night (sc_rw1228: a straight wall piece, its upright, and a corner runestone); when they are in, the wall is built
+//    from them along the arena's border (pieces repeat along each side, a runestone at each corner, glowing and breathing as before).
+(function () { setTimeout(function () { if (typeof ZAR === 'undefined' || !ZAR.wall) return; var w0 = ZAR.wall;
+  ZAR.wall = function (S, P) { var Zs = typeof _scn === 'function' ? _scn() : null; if (!Zs || !Zs.has || !Zs.has('rw_wall_h') || !Zs.has('rw_wall_v') || !Zs.has('rw_post')) return w0.apply(this, arguments);
+    try { var L = [], kH = Zs.texture(S, 'rw_wall_h', 40), kV = Zs.texture(S, 'rw_wall_v', 96), kP = Zs.texture(S, 'rw_post', 56); if (!kH || !kV || !kP) return w0.apply(this, arguments);
+      var put = function (k, x, y, d, sx, sy) { var o = S.add.image(x, y, k.key).setOrigin(0.5, 1).setScale(k.scale * (sx || 1), k.scale * (sy || 1)).setDepth(d); L.push(o); return o; };
+      var wH = kH.w || 128, hV = kV.h || 128, x, y;
+      for (x = P.x0 + wH / 2; x < P.x1; x += wH) { put(kH, x, P.y0 + 10, 4.95); put(kH, x, P.y1 + 4, 12.2); }
+      for (y = P.y0 + hV; y < P.y1 + hV / 2; y += hV) { put(kV, P.x0, Math.min(y, P.y1 + 4), 4.96); put(kV, P.x1, Math.min(y, P.y1 + 4), 4.96); }
+      [[P.x0, P.y0 + 10, 4.97], [P.x1, P.y0 + 10, 4.97], [P.x0, P.y1 + 6, 12.3], [P.x1, P.y1 + 6, 12.3]].forEach(function (c) { put(kP, c[0], c[1], c[2]); });
+      L.forEach(function (o) { o.setAlpha(0); S.tweens.add({ targets: o, alpha: 1, duration: 700 }); }); S.tweens.add({ targets: L, alpha: { from: 1, to: 0.8 }, delay: 800, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+      S._zarWall = L; } catch (e) { return w0.apply(this, arguments); } }; }, 220); })();
+
+// ── 34 · no words under the buttons (Kris, the Rime Witch's scene after her tower: "the words are obscured by my buttons on the bottom, so
+//    this needs to be updated. also bible verse to make sure we don't have words under these buttons"). While a full-screen story scene is
+//    up (a master's "before the dark", a story card, a cut-scene caption), the action bar and the button row step out of sight, and the
+//    scene's words sit in a dark band well above where the buttons were.  Bible J-R8; ZP28.underHud() lists any shown text under a button.
+(function () { if (typeof document === 'undefined') return; var st = document.createElement('style'); st.textContent =
+  'body.zp28-scene #action-icon-bar,body.zp28-scene #action-bar{visibility:hidden!important}' +
+  '.zmage-scene{z-index:9700!important}.zms-cap{bottom:16%!important;background:linear-gradient(180deg,rgba(6,8,14,.55),rgba(6,8,14,.8));padding:12px 26px 14px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.5)}';
+  document.head.appendChild(st);
+  setInterval(function () { var on = !!document.querySelector('.zmage-scene:not(.out), .zbanner, #zlvl, .zcut-on'); if (document.body.classList.contains('zp28-scene') !== on) document.body.classList.toggle('zp28-scene', on); }, 150); })();
+ZP28.underHud = function () { var B = [].slice.call(document.querySelectorAll('#action-bar button, #action-icon-bar .aib-slot')).filter(function (b) { var r = b.getBoundingClientRect(), cs = getComputedStyle(b); return r.width > 20 && r.top > innerHeight * 0.7 && cs.visibility !== 'hidden' && cs.display !== 'none'; }).map(function (b) { return b.getBoundingClientRect(); }), out = [];
+  [].slice.call(document.querySelectorAll('p, .zms-cap, .zb-t, .zd-text, small')).forEach(function (t) { var r = t.getBoundingClientRect(); if (!r.width || getComputedStyle(t).visibility === 'hidden') return; if (B.some(function (b) { return !(b.right < r.left || b.left > r.right || b.bottom < r.top || b.top > r.bottom); })) out.push((t.textContent || '').slice(0, 40)); }); return out; };
+
+// ── 35 · the pond at the foot of the spring (Kris: "the larger pond at the foot of the spring was not made. fix this, and look into why this
+//    wasn't done"). Why: the two painted pools were made on Dec 24 (sm_pool_a, sm_pool_b) and R-335 said "go under the spring next", but no
+//    round placed them. Kris's pick (Dec 28 night): see both in the Lab first. ?pool1228=a puts Pool A at the spring's foot (the rock spring
+//    pours into it); ?pool1228=b puts Pool B in the spring's place (its bubbling middle is the spring). Until he picks, neither shows.
+//    The stream takes the spring's turquoise (Kris ✓ "whole stream, spring turquoise"): ZP28.TURQ tints the stream's water there.
+ZP28.POOL = (function () { var m = /[?&]pool1228=([ab])/.exec(typeof location !== 'undefined' ? location.search : ''); return m ? m[1] : (typeof localStorage !== 'undefined' && (function () { try { return localStorage.getItem('zp28pool'); } catch (e) { return null; } })()) || ''; })();
+ZP28.pool = function (ws) { if (!ZP28.POOL || ws._p28pool) return; var sp = ws.children.list.find(function (o) { return o.type === 'Image' && o.texture && /^zs_sm_spring/.test(o.texture.key); }); if (!sp || typeof ZScn === 'undefined' || !ZScn.has) return;
+  var id = ZP28.POOL === 'b' ? 'sm_pool_b' : 'sm_pool_a'; if (!ZScn.has(id)) return; ws._p28pool = 1;
+  if (ZP28.POOL === 'b') { var k = ZScn.texture(ws, id, sp.displayHeight * 1.15); if (!k) return; var im = ws.add.image(sp.x, sp.y + 6, k.key).setOrigin(0.5, 1).setScale(k.scale).setDepth(sp.depth); im._zcv = true; sp.setVisible(false); ws._p28poolIm = im; }
+  else { var k2 = ZScn.texture(ws, id, sp.displayHeight * 1.05); if (!k2) return; var im2 = ws.add.image(sp.x + 6, sp.y + sp.displayHeight * 0.85, k2.key).setOrigin(0.5, 1).setScale(k2.scale).setDepth(-3.2); ws._p28poolIm = im2; } };
+(function () { setTimeout(function () { if (typeof WorldScene === 'undefined') return; var u0 = WorldScene.prototype.update; WorldScene.prototype.update = function () { var r = u0.apply(this, arguments); try { if (ZP28.POOL && this.game.loop.frame % 60 === 31) ZP28.pool(this); } catch (e) {} return r; }; }, 240); })();
+
+// ── 36 · no "rest to the title" after a site (Kris: "when you rest to the title screen after defeating an adventure site, it says you may lose
+//    progress, and then you go all the way back to the title screen! this needs to be removed. i should not have an option to rest by the
+//    hearth"). The site's end screen keeps Onward (and the saga card); "🔥 Rest by the hearth" is gone. What it was for and what else could
+//    replace it is in the Lab (rest1228).
+// ── 37 · a still loading picture (Kris: "when we are loading, the title image should not move in and out, as lag causes it to pulse at
+//    different levels of zoom"): the loading screen's background no longer drifts and zooms; it holds still at one size.
+(function () { if (typeof document === 'undefined') return; var st = document.createElement('style'); st.textContent = '.zhh-b .zh-rest{display:none!important}#zload .zl-bg{animation:none!important;transform:scale(1.04)!important}'; document.head.appendChild(st);
+  setTimeout(function () { if (typeof ZHEARTH !== 'undefined') ZHEARTH.rest = function () { var ws = typeof Z2 !== 'undefined' ? Z2.ws() : null; try { if (ws && ws._save) ws._save(); } catch (e) {} }; }, 200); })();
+
+// ── 38 · nothing small stands on the road (Kris: "these objects need to be removed from the road" — a rune stone, two mossy logs and a pebble
+//    stack on the Waystone Road). Any little ground piece (under 90 px: stones, logs, tufts, pebble stacks, small rune stones) whose foot
+//    lands on a road's stones is taken away; lamps, signs, posts and anything a quest uses are left. Bible W9-R5; ZP28.onRoad(ws) lists any.
+ZP28.ROADKEEP = /lamp|sign|post|well|board|stone_wp|waystone|crypt|chest|camp|npc|pin|gate|fence|bridge|harbor|dock|pier|boat|tent|stall|cart/;
+ZP28.offRoad = function (ws) { if (typeof ZR140 === 'undefined' || !ZR140.road || !ws.wd) return; var P = ws.player; if (!P) return;
+  ws.children.list.forEach(function (o) { if (o._p28rd || o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.depth < -7 || o.depth > 11.5) return; if (Math.abs(o.x - P.x) > 900 || Math.abs(o.y - P.y) > 700) return;
+    var k = o.texture.key || ''; if (!/^(zs_|zan_)/.test(k) || ZP28.ROADKEEP.test(k) || o.displayHeight > 90 || o.displayWidth > 140) return; o._p28rd = 1;
+    var fy = o.y - o.originY * o.displayHeight + o.displayHeight - 4; if (ZR140.road(ws.wd, o.x, fy, 0)) { o.setVisible(false); ZP28.roadGone = (ZP28.roadGone || 0) + 1; (ZP28.roadL = ZP28.roadL || []).push(k); } }); };
+ZP28.onRoad = function (ws) { return ws.children.list.filter(function (o) { if (o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.displayHeight > 90) return false; var k = o.texture.key || ''; if (!/^(zs_|zan_)/.test(k) || ZP28.ROADKEEP.test(k)) return false; return ZR140.road(ws.wd, o.x, o.y - o.originY * o.displayHeight + o.displayHeight - 4, 0); }).map(function (o) { return o.texture.key; }); };
+// ── 39 · a voice from outside waits until you are outside (found by the Dec 28 test: Hana's "two hundred gold … come to the stables" spoke over
+//    Brask's welcome inside the armory). A line from someone who is not in the room you are in waits until you are back out in the world and
+//    nobody else is talking.
+(function () { setTimeout(function () { if (typeof ZF170 === 'undefined' || !ZF170.say) return; var s0 = ZF170.say, HERE = { 'Brask the Armorer': 'armory', 'Sergeant Brask': 'armory' };
+  ZF170.say = function (who, t, o, done) { var self = this, args = arguments; try { var inB = game.scene.isActive('Building'), bt = inB && game.scene.getScene('Building').building && game.scene.getScene('Building').building.type;
+      if (/Hana/.test(String(who)) && (inB || (typeof ZDLG !== 'undefined' && ZDLG.open))) { var go = function () { var b = game.scene.isActive('Building'); if (b || (typeof ZDLG !== 'undefined' && ZDLG.open)) return setTimeout(go, 700); s0.apply(self, args); }; setTimeout(go, 700); return; } } catch (e) {} return s0.apply(this, arguments); }; }, 210); })();
+
+// ── 40 · walking folk keep one size (Kris: "the fair gal here was getting smaller and then larger while walking across the green. need to be
+//    consistent size … a bible verse to keep the same size for moving NPCs as well as a check during play testing"). A villager's frames are
+//    separate paintings; a few are painted a little smaller or larger than the others, so the figure seemed to breathe in size as it walked.
+//    Each frame's drawn height (its opaque pixels, read once) is now evened out against the character's own median frame (within ±18 %),
+//    so the figure stays one size whatever frame it shows.  Bible M9-R3; ZP28.folkSize(ws) lists any villager whose drawn height still
+//    swings by more than 4 %.
+ZP28._fh = {};
+ZP28.frameH = function (o) { var key = o.texture.key + '|' + o.frame.name; if (ZP28._fh[key] !== undefined) return ZP28._fh[key]; var h = 0;
+  try { var fr = o.frame, src = fr.source.image, w = fr.cutWidth, hh = fr.cutHeight, c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w / 2)); c.height = Math.max(1, Math.round(hh / 2)); var g = c.getContext('2d'); g.drawImage(src, fr.cutX, fr.cutY, w, hh, 0, 0, c.width, c.height);
+    var d = g.getImageData(0, 0, c.width, c.height).data, top = -1, bot = -1; for (var y = 0; y < c.height && top < 0; y++) for (var x = 0; x < c.width; x++) if (d[(y * c.width + x) * 4 + 3] > 100) { top = y; break; }
+    for (var y2 = c.height - 1; y2 >= 0 && bot < 0; y2--) for (var x2 = 0; x2 < c.width; x2++) if (d[(y2 * c.width + x2) * 4 + 3] > 100) { bot = y2; break; } h = top >= 0 ? (bot - top + 1) * 2 : 0; } catch (e) { h = 0; }
+  return (ZP28._fh[key] = h); };
+ZP28.folkEven = function (ws) { (ws._folk || []).forEach(function (f) { var o = f.im; if (!o || !o.scene || o.type !== 'Image' || o._zgNpc) return; var h = ZP28.frameH(o); if (!h) return;
+    var R = o._p28fe || (o._p28fe = { hs: {}, base: null }); R.hs[o.frame.name] = h; var L = Object.keys(R.hs).map(function (k) { return R.hs[k]; }).sort(function (a, b) { return a - b; }), med = L[Math.floor(L.length / 2)];
+    if (R.base === null || (R.key !== o.texture.key)) { R.key = o.texture.key; R.base = Math.abs(o.scaleX) * h / med; R.hs = {}; R.hs[o.frame.name] = h; med = h; }
+    var k = Math.max(0.82, Math.min(1.18, med / h)), s = R.base * k; if (Math.abs(Math.abs(o.scaleX) - s) > 1e-4) o.setScale(s * Math.sign(o.scaleX || 1), s * Math.sign(o.scaleY || 1)); }); };
+ZP28.folkSize = function (ws) { var out = []; (ws._folk || []).forEach(function (f) { var o = f.im; if (!o || !o.scene) return; var d = Math.abs(o.scaleY) * ZP28.frameH(o), R = f._p28d || (f._p28d = []); if (d) R.push(d); if (R.length > 60) R.shift(); var mx = Math.max.apply(null, R), mn = Math.min.apply(null, R); if (R.length > 5 && (mx - mn) / mx > 0.04) out.push([f.F.id, Math.round(mn), Math.round(mx)]); }); return out; };
+(function () { setTimeout(function () { if (typeof WorldScene === 'undefined') return; var u0 = WorldScene.prototype.update; WorldScene.prototype.update = function () { var r = u0.apply(this, arguments); try { ZP28.folkEven(this); } catch (e) {} return r; }; }, 250); })();

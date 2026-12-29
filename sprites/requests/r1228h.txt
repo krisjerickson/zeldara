@@ -1,2 +1,12 @@
 # Dec 28: the harbor take B with the notch (iron cradle) painted into its end landing
 sc_hb1228_dock
+# Dec 28 night: the stables with the hitching rail and bucket moved to the side wall (base + four seasons)
+sc_stab1228
+sc_stab1228_th
+sc_stab1228_sp
+sc_stab1228_au
+sc_stab1228_wi
+# Dec 28 night: the oldest saga's portrait for its dialogue box
+sc_sagabook1228
+# Dec 28 night: the boss arena's rune wall, painted
+sc_rw1228

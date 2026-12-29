@@ -332,7 +332,7 @@ function _wmRenderSide(ws){
   if(title)title.textContent=from?'🔷 '+from.name+' — travel':'🗺️ World Map';
   var h='';
   if(from){
-    h+='<h4>Travel to</h4><div class="wm-note">Free within a region · gold to cross into another region · home is always free. 💰 '+ps.gold+'g</div>';
+    h+='<h4>Travel to</h4><div class="wm-note">'+(WM_FREE?'Travel is free: step to any waystone you have woken.':'Free within a region · gold to cross into another region · home is always free. 💰 '+ps.gold+'g')+'</div>';      /* Dec 28 (Kris): the gold to cross regions is a removed mechanic — the note no longer speaks of it */
     [0,1,2,3,4].forEach(function(r){
       var list=allW.filter(function(w){return w.region===r&&act.indexOf(w.id)>=0;}); if(!list.length)return;
       h+='<h4>'+(r===0?'Village':WM_REGION_NAMES[r])+'</h4>';

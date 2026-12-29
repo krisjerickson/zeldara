@@ -232,10 +232,10 @@ ZD28.lamps = function (ws) { var Q = ws._v160, P = ws.player; if (!Q || !Q.lamps
 // ── 9 · the outline only where you are hidden (Phaser 4: the ring is cut by the pictures in front, through render textures) ──
 (function () { if (!ZD28.on) return; setTimeout(function () { if (typeof ZOL === 'undefined' || typeof ZENG === 'undefined' || !ZENG.v4) return;
   ZOL._covers = function (o, b) { try { if (o._zolPart) return true; return (o.displayHeight || 0) >= (b.bt - b.y) * 0.5; } catch (e) { return false; } };
-  var d0 = ZOL._draw; ZOL._draw = function (scene, cont, parts, b, S, depth) { var r = d0.apply(this, arguments); try { if (!S.rt || !S.rt.visible || S.front.some(function (o) { return o._zolPart; })) return r;
+  var d0 = ZOL._draw; ZOL._draw = function (scene, cont, parts, b, S, depth) { var r = d0.apply(this, arguments); try { if (ZD28.olCutOn === false || !S.rt || !S.rt.visible || S.front.some(function (o) { return o._zolPart; })) return r;
       var rt = S.rt, m = S.mrt, x0 = rt.x, y0 = rt.y, w = rt.width, h = rt.height; if (m.width < w || m.height < h) m.resize(Math.max(w, m.width), Math.max(h, m.height));
       var inv = S.inv4; if (!inv || !inv.scene) { inv = S.inv4 = scene.add.renderTexture(0, 0, w, h).setOrigin(0, 0).setVisible(false); inv._zolSkip = true; } if (inv.width < w || inv.height < h) inv.resize(Math.max(w, inv.width), Math.max(h, inv.height));
-      m.clear(); S.front.forEach(function (o) { ZOL._d(m, o, o.x - x0, o.y - y0); });
+      m.clear(); S.front.forEach(function (o) { ZOL._d(m, o, -x0, -y0); });      /* Dec 28 night: a game object drawn into a render texture is moved BY x, y (an offset), not to it — at o.x − x0 the pictures landed off the texture, the mask was empty, and the whole ring was erased (Kris: "the blue outline … got removed") */
       inv.clear(); inv.fill(0xffffff, 1); if (inv.render) inv.render(); ZOL._e(inv, m, 0, 0); ZOL._e(rt, inv, 0, 0); ZD28.olCut = (ZD28.olCut || 0) + 1; } catch (e) { ZD28.olErr = e && e.message; } return r; };
 }, 130); })();
 

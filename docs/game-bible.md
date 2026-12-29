@@ -754,3 +754,88 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-508 | "make sure we have 4 different variations of these lines. And then another 10 individual lines related to their backstory" | F7-R1 | built | `test_teach1228` |
 | R-509 | (found Dec 28 evening) on every isle the village's story stone ("[Tab] Geode village") stood over the trader and the well | F7-R1 | fixed | `test_teach1228` |
 | R-505 | (run 7) the white spikes on Ironwall's landing — **reproduced Dec 28 evening**: just south of the lamp post by the trader, the landing's own sprite `wi3b_1_0_a` s12 (50 × 90) | M1, F5 | open — for run 8 | — |
+
+## Dec 28 night additions (Kris playing live; `src/js/27zzzzZZi-order1228.js` … `27zzzzZZn-guide1228.js`, `27zzzzZZl-play1228.js`)
+
+### New rules (verses) — each is a nightly check from now on
+- **W4-R3 — the outline is never lost.** Whenever a standing picture covers any of the hero, the light-blue ring shows on the covered part (on foot and mounted). The tour must FAIL when a covering picture exists and the ring drew nothing (run 7's tour change "cut && covered===0 ⇒ no ring" hid the Dec 28 erase-cut regression; the cut is now off, `ZD28.olCutOn=false`, and `ZOL28` keeps only pictures whose own pixels cover him). Check: `ZOL` ring visible behind Home's back wall; `ZOL28` rejects a bush that only touches his box.
+- **M9-R2 — the size sweep includes every state.** The hero's drawn height and feet are measured in dialogue, paused, mid-cut-scene, mid-lesson, and while an NPC talks to him, not only while walking. (Missed: "when oswin talks to you, you somehow change to a smaller size" — the sweep only walked.) Headless shows 64–67 px through Oswin's talk; Kris's GPU showed ~30 % smaller: the sweep also runs on his PC (F9) each week.
+- **W9-R3 — nothing hides another thing by more than half.** Two standing pieces may overlap, each keeping its keep-out zone, but no piece may cover more than 50 % of another; the smaller one steps aside or is taken away (`ZP28.unhide`). Check: the tree by the tavern's lamp; nightly sweep lists `ZP28.shifted/gone`.
+- **W9-R4 — placed like the real world.** Pieces that belong together (chair and table, bench and wall, lamp and door) stand at the distance they would in life — a chair beside or tucked at a table, never on it; a lamp beside a doorway, never in the way of a door or a walk.
+- **W10-R — on top or behind, always the same.** A flat piece (mat, rug, target, puddle) always lies under everyone; a site's stairs always draw under the hero when he is near them (`ZPK1223.onStair` now a tile either side, one above, two below). Nightly: `ZP28.flatSorted(ws)` must be empty; a walk across Pia's mat and onto each site's stairs from all four sides.
+- **W11-R — inside, nothing straddles a wall.** A floor piece never pokes past a side wall; a wall piece never hangs down past the wall's foot (`ZP28.roomCheck(sc)` empty in every building).
+- **J-R7 — text stays up long enough to read.** Any text that goes away by itself stays at least max(1.6 s, 70 ms per character); combo words 50 % longer than before. Speech in a side card becomes the bottom dialogue box (`ZP28.spoken`).
+- **H-R9 — no line says what hasn't happened.** Dialogue is read against the save: "they wove our first quest" before any glory mark is false. Each nightly reads every line spoken in the first hour against the state at that moment.
+- **S-R6 — no out-of-date text.** Removed mechanics never show in words: waystone travel fees (travel is free), site time guesses (removed Dec 28 night), "You're on your way" banners. Nightly grep of all shown strings against the removed list.
+- **K-R4 — calm unless you can see a fight.** The skirmish plays only with a foe in view that you are fighting; it gives way under every cut-scene, when a Binder falls (his helpers fade), and on Pia's meadow (the village day tune).
+- **C10-R — mist only over broad water.** Fog, mist and wisps only where 15 of the 24 cells round a point are wet; the moving-water flipbook only within a tile of open water (no "breathing" lines on grass). Missed because Dec 28 filtered water tiles only, and the mist sits on the reeds and mud of the bank.
+- **C9-R2 — every leaf layer follows the season** (the page's falling-leaf layer too; it kept a fixed autumn list).
+- **B6-R3 — the hero never puts a light out.** A light he walks near or behind stays lit on its own picture; it is only kept off his own pixels (`ZGLOW28.cut`). Front-of-building warm pools are gone (consistent lighting).
+- **C8-R2 — fires stay on their bowls.** Every moving fire re-reads its brazier each frame and is painted in the brazier's colors (`ZP28.fireOff(ws)` empty).
+- **T-R4 — first-time lessons come from a person.** Oswin teaches "make current" and the yellow arrow's distance; Runa teaches picking the next quest; the twin opens Quests → Tome → Saga, pointing at each; after Oswin's Saga talk the Quests open with the first Saga quest current.
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-510 | "we need to wait for the world to load before we start oswin's intro" | A, T | fixed (ZORD.ready) | first-walk test |
+| R-511 | "oswin says 3 good hits … update to 2 hits" | H | fixed | text |
+| R-512 | "this line needs to wait until the shepard thanks you" (Come along; lambs) | H-R9 | fixed (ZORD queue) | order test |
+| R-513 | "when facing back, your cloak is in front of you" | B, M9 | open — remakes prepped (Anim) | Lab |
+| R-514 | "when oswin talks to you, you somehow change to a smaller size" | M9-R2 | open — on Kris's GPU only | weekly PC sweep |
+| R-515 | "the crypt shouldn't be placed on the road … behind the guild hall" | D | fixed (ZECHO.spot) | bake |
+| R-516 | "the runes at the center green still lose their light" | B6-R3 | fixed (ZGLOW28) | `ZGLOW28.dark` |
+| R-517 | "the chair … is effectively on top of the table" | W9-R4 | open | guild interior |
+| R-518 | "this is actually a teaching moment for oswin … current quest … yellow arrow … how far" | T-R4 | built (ZG28) | guide test |
+| R-519 | "terrible lag for chosing it" (Make current) | L | open — not reproduced headless | PC F9 |
+| R-520 | "you're on your way … remove this" | S-R6 | fixed | text |
+| R-521 | "referring to needing to pay to travel from waystones needs to be removed" | S-R6 | fixed | text sweep |
+| R-522 | "for your first completed quest, the quest menu should pop-up … runa should instruct you" | T-R4 | built | guide test |
+| R-523 | "the area occupied by buildings has gotten too large … the blue outline … got removed!!!" | W4-R3 | fixed (VB_FRAC 0.5; outline back) | tour |
+| R-524 | "Quests (Q), then Tome … tome go yellow … then the same thing for … saga" | T-R4 | built | guide test |
+| R-525 | "we have 2 different ways the saga's tell us stuff, we need to only have 1" | J | built; portrait `pt_saga_book` ordered | text |
+| R-526 | "when your twin exits the library, they go right first" | N-M | fixed | walk test |
+| R-527 | "birds are still flying weird, and bouncing up and down" | C | open | motion frames |
+| R-528 | "they have not yet woven the first quest" | H-R9 | fixed | text |
+| R-529 | "weird pink artifact flying around zeldor while he is standing" | B, M | open — idle strip re-despeck | Lab |
+| R-530 | "more precise cutting around the laterns in the relic hall" | W4, M | open | Relic Hall |
+| R-531 | "we need to label whom sven is" | D | fixed | armory |
+| R-532 | "we need to actually have timed blows … 0.5 second … faint to bold" (✓ 0.55 s / 0.80 s ± 0.1) | G | built (ZCOMBO) | combo test |
+| R-533 | "we don't have a shield yet, needs to wait for this line" | H-R9 | fixed | armory |
+| R-534 | "pink dialogue about sven … disappears before you can read it" | J-R7 | fixed | text timing |
+| R-535 | "the text that pops up … combo … needs to stay about 50% longer" | J-R7 | fixed | hit numbers |
+| R-536 | "the door of the armory glows slightly yellow … same for all the buildings" | B6-R3 | fixed (front pools hidden) | `ZP28.fronts` |
+| R-537 | "i'm still getting orange leaves next to the relic hall … check into why" | C9-R2 | fixed (page leaf layer) | season walk |
+| R-538 | "this tree here covers up the lamp post … never … more than 50%" | W9-R3 | built | `ZP28.unhide` |
+| R-539 | "weird overlap going on for pia's objects … should be on top of" | W10-R | fixed | `ZP28.flatSorted` |
+| R-540 | "the fire animations here are not lined up … coloration does not match" / "the fire location also changed when i talked to pia" | C8-R2 | fixed | `ZP28.fireOff` |
+| R-541 | "2 out of 3 juggling pins had a glow" | D | fixed | pins |
+| R-542 | "pia's pin pickup … sounds like skirmish music" | K-R4 | fixed | music |
+| R-543 | "important pop-ups like oswin telling you to come back … should be a dialogue box" | J-R7 | fixed (side speech → box) | `ZP28.spoken` |
+| R-544 | "when walking close to a latern or building at night, you extinguish their light … don't cause other hero miscoloration" | B6-R3 | fixed (light with a hero-sized hole) | glow sweep |
+| R-545 | "a little version of zoldor … with a blue outline" | W4-R3 | expected gone with the erase cut off — watch | tour |
+| R-546 | "the pixel art image of the waystone and a pixel green flag" (a guard's stone wall and mine trap left after the fight) | M11, G | fixed (they expire) | camp walk |
+| R-547 | "after defeating the scarecrows … he should lead you to the stables" (✓ Hana gives the horse as Tob's reward) | T, D | built (ZTOB) | walk test |
+| R-548 | "the horse post and water in front of the stables … blocks your entrance" | W9-R4 | ordered (vb_stables2 + seasons) | — |
+| R-549 | "the bench … in the apothecary … straddled … the wands … somewhat on the floor" | W11-R | fixed | `ZP28.roomCheck` |
+| R-550 | "i tried to go to sleep, and just woke zola instead. move the twins beds" | D | fixed | home |
+| R-551 | "the mist from the stream is still here … look into why" | C10-R | fixed | mist count |
+| R-552 | "the larger pond at the foot of the spring was not made … look into why" (pools painted Dec 24 but never placed) | C | open — both in the Lab (Kris's pick) | Lab |
+| R-553 | "these dark black lines in the middle of the grass that breathe" | C10-R | fixed (flipbook only near water) | diff |
+| R-554 | "oswin … should not pop up to talk about other things like the ravens" / "your quests should pop-up and the first saga quest should turn into your main quest" | H-R9, T-R4 | fixed | text |
+| R-555 | "when doing the cut-scenes, you should go back to calm music" / "after freeing the spirit and defeating the binder, intense skirmish music is still going" | K-R4 | fixed | music |
+| R-556 | "the blue arrow for … main saga quests needs to have a number … not be overlapping with the season" | J | fixed | minimap |
+| R-557 | "i don't like the reference to amount of time the adventure site will take" | S-R6 | fixed (all removed) | text sweep |
+| R-558 | "sometimes being on top of, sometime below … stairs" | W10-R | fixed | stairs walk |
+| R-559 | "the little pop-up for acheiving the next level … bigger … pause … centered … banner frames" | J | built (ZLVL) | level test |
+| R-560 | "the keeper … was not walking, just hovering" | B, G | open — walk clip to order | Anim |
+| R-561 | "the rune wall is nice, but we need to update to painted images" / "the boss should not have appeared until i solved the floor" | E-R12, M | wall ordered (sc_rw1228); boss waits for the puzzle | arena test |
+| R-562 | "the words are obscured by my buttons on the bottom … bible verse … whom teaches me the spell?" | J-R8, T | words above the bar, bar hidden in scenes; who teaches — Lab (spell1228) | `ZP28.underHud` |
+| R-563 | "when you rest to the title screen after defeating an adventure site … i should not have an option to rest by the hearth" | A | removed; proposal in the Lab (rest1228) | site end screen |
+| R-564 | "when we are loading, the title image should not move in and out" | L, A | still background | loading screen |
+| R-565 | "these objects need to be removed from the road" | W9-R5 | removed (`ZP28.offRoad`) | `ZP28.onRoad` |
+| R-566 | "the fair gal here was getting smaller and then larger while walking" | M9-R3 | evened per frame | `ZP28.folkSize` |
+
+- **J-R8 — no words under the buttons.** No text a player must read sits under the action bar or the button row; full-screen story scenes hide both and keep their words in a band above (nightly `ZP28.underHud()` empty in every overlay).
+- **E-R12 — the boss waits for the floor.** On a last floor with a puzzle, the boss's circle wakes only after the puzzle is solved.
+- **W9-R5 — nothing small on the road.** No stones, logs, tufts or small rune stones on a road's stones (`ZP28.onRoad(ws)` empty on a walk along every road).
+- **M9-R3 — moving NPCs keep one size.** A villager's drawn height changes by no more than 4 % across its frames while walking (`ZP28.folkSize(ws)`).

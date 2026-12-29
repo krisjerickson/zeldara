@@ -1,4 +1,4 @@
-# Scenery — 3037 sheets, 8320 objects and textures (13 sheets in the pilot)
+# Scenery — 3045 sheets, 8330 objects and textures (13 sheets in the pilot)
 
 Made by build.mjs from `src/js/07zt-scenery.js`. Send with `tools\sprites\scenery.ps1`; results go to `sprites/incoming/<sheet id>.png`.
 
@@ -127,6 +127,7 @@ Made by build.mjs from `src/js/07zt-scenery.js`. Send with `tools\sprites\scener
 | 181 | Round 181 (Dec 24, evening) | 2 | 4 |
 | 182 | Round 182 (Dec 25) | 1 | 2 |
 | 183 | Round 183 (Dec 25) | 1 | 6 |
+| 184 | Round 184 (Dec 28) | 8 | 10 |
 
 ## sc_vill_core_1 (pilot)
 
@@ -39633,6 +39634,162 @@ Layout: exactly 6 objects in a grid of 3 columns × 2 rows, evenly spaced, in th
 4. The wheel pit — The stone-lined pit under a water wheel (the wheel itself not in the picture): a long narrow channel of churning white-foamed water between mossy stone walls, opening at its lower-right end into a stream that runs out of the picture. The water is clear bright cyan with white foam, exactly the blue of the attached Smeltery painting's wheel pool. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 4.8× the hero's height).
 5. The tailrace, a straight length — A straight length of a small rocky stream (a mill tailrace) about two paces wide, with grassy banks, a few stones and ripples, running from upper left to lower right, ends open so lengths join. The water is clear bright cyan with white foam, exactly the blue of the attached Smeltery painting's wheel pool. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 4.8× the hero's height).
 6. The tailrace, a bend — A bend of the same small rocky stream, coming in at the top and turning to leave at the right, grassy banks, stones and ripples, ends open so it joins the straight lengths. The water is clear bright cyan with white foam, exactly the blue of the attached Smeltery painting's wheel pool. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.7× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_hb1228_dock
+
+The village harbor, take B, with the notch (the iron cradle) painted into its end landing (Dec 28). · wave 184 · 1 items, 1 × 1 · 1024x1536
+
+- `hb7_dock_b` Take B with the notch painted in — 760 × 1000 px
+
+Attach: style_hero, style_centaur, sc_hb1225_dock, sc_notch_opts
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The village harbor, take B, with the notch (the iron cradle) painted into its end landing (Dec 28)..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Take B with the notch painted in — The village harbor on Mirror Lake as ONE painted picture (not pieces) — exactly the dock of the attached harbor picture's RIGHT-hand take (take B), redrawn whole: one single very long, wide timber dock on thick posts. It starts at the TOP-RIGHT corner of the picture at a short stone stair (the village shore is off the picture's top-right) and runs DIAGONALLY down and to the left, at about 45 degrees, all the way to the BOTTOM-LEFT corner — like the hour hand of a clock pointing at 8 o'clock. FOUR long side piers branch off the upper-left side only, at right angles to the dock, evenly spaced with wide gaps of open water, each about a third as long as the dock with mooring posts and a small lantern at its end. The near side of the dock has a plank walkway with rope coils and a few crates. At the dock's far end (bottom-left), a plain square timber landing, wider than the dock, with a low rail on three sides and the side facing the open lake left open. In the MIDDLE of that landing, built into its boards as part of the dock (not a separate object set on top): the notch — a small dark-iron cradle bolted through the planks, shaped to hold a tall staff upright, its two curved iron arms rising about knee-high on a person, with a ring of six small rune-plates set flush into the boards round it, the plates faintly glowing rune-blue. Old, weathered, clearly made when the dock was built. Nothing stands in the cradle. No rune-post, no tall stone and no lantern on the landing itself (the lanterns stay on the side piers), so the cradle reads clearly from above. The water is NOT painted (transparent all round the timber), and there are NO boats and NO people in the picture.  Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 15.9× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_stab1228
+
+The stables with the doorway clear (Dec 28). · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `vb_stables2` Stables, doorway clear — 232 × 320 px
+
+Attach: style_hero, style_centaur, sc_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The stables with the doorway clear (Dec 28)..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Stables, doorway clear — The village STABLES exactly as the Stables in the attached picture (the long low wooden stable with its mossy shingle roof, the two half-doors, one open with hay visible, the hay-loft hatch under the gable), redrawn alone and whole, every made detail kept — with ONE change: its hitching rail and its wooden water bucket no longer stand in front of the doors; they stand against the building's RIGHT-hand side wall, beside the corner, so the whole doorway and the ground in front of it are clear and open to walk into. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_stab1228_th
+
+The stables with the doorway clear — the thaw. · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `vb_stables2_th` Stables, doorway clear (the thaw) — 232 × 320 px
+
+Attach: style_hero, style_centaur, sc_seas_th_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The stables with the doorway clear — the thaw..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Stables, doorway clear (the thaw) — The village STABLES exactly as the Stables in the attached picture (the long low wooden stable with its mossy shingle roof, the two half-doors, one open with hay visible, the hay-loft hatch under the gable), redrawn alone and whole, every made detail kept — with ONE change: its hitching rail and its wooden water bucket no longer stand in front of the doors; they stand against the building's RIGHT-hand side wall, beside the corner, so the whole doorway and the ground in front of it are clear and open to walk into. Keep the season exactly as in the attached picture (its snow, slush, leaves or flowers on the roof and ground). Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_stab1228_sp
+
+The stables with the doorway clear — spring. · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `vb_stables2_sp` Stables, doorway clear (spring) — 232 × 320 px
+
+Attach: style_hero, style_centaur, sc_seas_sp_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The stables with the doorway clear — spring..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Stables, doorway clear (spring) — The village STABLES exactly as the Stables in the attached picture (the long low wooden stable with its mossy shingle roof, the two half-doors, one open with hay visible, the hay-loft hatch under the gable), redrawn alone and whole, every made detail kept — with ONE change: its hitching rail and its wooden water bucket no longer stand in front of the doors; they stand against the building's RIGHT-hand side wall, beside the corner, so the whole doorway and the ground in front of it are clear and open to walk into. Keep the season exactly as in the attached picture (its snow, slush, leaves or flowers on the roof and ground). Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_stab1228_au
+
+The stables with the doorway clear — autumn. · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `vb_stables2_au` Stables, doorway clear (autumn) — 232 × 320 px
+
+Attach: style_hero, style_centaur, sc_seas_au_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The stables with the doorway clear — autumn..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Stables, doorway clear (autumn) — The village STABLES exactly as the Stables in the attached picture (the long low wooden stable with its mossy shingle roof, the two half-doors, one open with hay visible, the hay-loft hatch under the gable), redrawn alone and whole, every made detail kept — with ONE change: its hitching rail and its wooden water bucket no longer stand in front of the doors; they stand against the building's RIGHT-hand side wall, beside the corner, so the whole doorway and the ground in front of it are clear and open to walk into. Keep the season exactly as in the attached picture (its snow, slush, leaves or flowers on the roof and ground). Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_stab1228_wi
+
+The stables with the doorway clear — winter. · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `vb_stables2_wi` Stables, doorway clear (winter) — 232 × 320 px
+
+Attach: style_hero, style_centaur, sc_seas_wi_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The stables with the doorway clear — winter..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: Stables, doorway clear (winter) — The village STABLES exactly as the Stables in the attached picture (the long low wooden stable with its mossy shingle roof, the two half-doors, one open with hay visible, the hay-loft hatch under the gable), redrawn alone and whole, every made detail kept — with ONE change: its hitching rail and its wooden water bucket no longer stand in front of the doors; they stand against the building's RIGHT-hand side wall, beside the corner, so the whole doorway and the ground in front of it are clear and open to walk into. Keep the season exactly as in the attached picture (its snow, slush, leaves or flowers on the roof and ground). Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 5.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_sagabook1228
+
+The oldest saga — a portrait for its dialogue box (Dec 28). · wave 184 · 1 items, 1 × 1 · 1024x1024
+
+- `pt_saga_book` The oldest saga (portrait) — 256 × 256 px
+
+Attach: style_hero, style_centaur, sc_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a single piece of scenery — The oldest saga — a portrait for its dialogue box (Dec 28)..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: the object alone, centred, filling most of the image with a clear margin all round.
+Subject: The oldest saga (portrait) — A portrait for a dialogue box: a huge, very old open saga book seen from the front and a little above, its thick leather cover dark brown with worn iron corners and a teal rune-glow rising softly from its pages, the pages yellowed with faint unreadable ink lines (no real letters), a red ribbon marker hanging down; it fills the picture, centered, square framing. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 4.1× the hero's height).
+View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
+Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
+Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
+Background: fully transparent (real alpha channel).
+```
+
+## sc_rw1228
+
+The boss arena's rune wall — a straight piece, its upright, a corner runestone (Dec 28). · wave 184 · 3 items, 3 × 1 · 1536x1024
+
+- `rw_wall_h` Rune wall, straight (left-right) — 256 × 64 px
+- `rw_wall_v` Rune wall, upright (front-to-back) — 64 × 256 px
+- `rw_post` Rune wall corner runestone — 96 × 128 px
+
+Attach: style_hero, style_centaur, sc_vill_core_1
+
+```
+Create ONE image for a 2D top-down action RPG called The Quests of Zola and Zoldor: a sheet of 3 separate pieces of scenery — The boss arena's rune wall — a straight piece, its upright, a corner runestone (Dec 28)..
+The reference images show the game's characters; use them only for the art style (outline weight, flat shading, teal highlights, magenta rim). Do not draw the characters.
+Layout: exactly 3 objects in a grid of 3 columns × 1 rows, evenly spaced, in this order (left to right, top row first):
+1. Rune wall, straight (left-right) — A low magical barrier seen from the front: a row of short carved dark-stone pegs joined by a band of bright ice-blue rune-light, small glowing diamond runes floating along it, soft cyan glow; the piece is long and low (about four times as wide as tall) and both ends fade cleanly so copies set side by side join into one long wall. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about as tall as the hero).
+2. Rune wall, upright (front-to-back) — The same magical barrier seen running away from the viewer: carved dark-stone pegs one behind another joined by a band of bright ice-blue rune-light, glowing diamond runes along it, soft cyan glow; tall and narrow (about a quarter as wide as tall), both ends fading cleanly so copies stacked end to end join into one long wall. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 4.1× the hero's height).
+3. Rune wall corner runestone — A short carved dark-stone runestone post, knee high, a bright ice-blue diamond rune glowing on its face and a small cyan flame of rune-light on top; the corner post of the glowing rune wall. Hand-painted Norse storybook-cartoon style matching the attached pictures (thick clean dark outline, teal rune-light on upper-left edges, a thin magenta-violet rim on the lower-right), seen from the game's slight three-quarter top-down view, alone on a transparent background, no text, no letters, no numbers, no pixel art. (about 2× the hero's height).
 View: classic top-down RPG three-quarter view — the camera looks down from the front at about 45°, so you see the front face and the top of every object; vertical things stand upright. The bottom edge of each object is where it meets the ground.
 Art style (match the attached reference images exactly — they show the game's characters; paint the scenery so it belongs in the same picture): bold hand-drawn cartoon game art, NOT pixel art and NOT 3D render. Thick, confident dark outlines (near-black, heavier on the outer silhouette, thinner inside). Flat cel shading with 2–3 clean tones per material, no soft gradients, no painterly texture, no noise, no photo detail. Chunky, slightly exaggerated storybook proportions: thick beams, fat roof tiles, big simple shapes that read at small size. SIGNATURE: bright teal / cyan highlights (#3fe6f2) as crisp shapes on the upper-left edges of roofs, stone, leaves and metal, as if lit by teal rune-light, plus a thin magenta-violet rim (#c04be0) on the lower-right shadow edges. Runes, crystals, magic and enchanted things glow white-cyan with a soft teal halo; fire and lamps glow warm orange. Saturated but limited palette. Light comes from the upper left.
 Rules: every object is separate, sits fully inside its own cell with clear empty space on all sides, and is centred in its cell; nothing touches or crosses into a neighbouring cell. All objects on the sheet share one line weight, one palette and one viewing angle. Draw every object as large as its cell comfortably allows, keeping its own proportions (the game scales each one to its real size). Draw only the object: no ground, no grass patch, no cast shadow on the ground, no scenery behind it, no people, no frame, no grid lines, no numbers, no labels, no text, no watermark.
