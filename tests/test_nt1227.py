@@ -49,7 +49,7 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     g.js("(()=>{ var o=document.getElementById('zmine'); if(o)o.remove(); try{ clearInterval(ZMINE._iv); }catch(e){} })()")
     # a side guardian wears its own painting (R-433)
     g.js("""(()=>{ var ws=game.scene.getScene('World'), s=ws.wd.sites.find(x=>x.id==='s2_b_moonglass'); ZD177._through=true; ws.scene.sleep('World'); ws.scene.launch('Dungeon',{site:s,floor:s.floors-1,maxFloors:s.floors,worldScene:ws,theme:'dungeon'}); ZD177._through=false; })()"""); g.wait(9000)
-    g.js("(()=>{ var d=game.scene.getScene('Dungeon'); if(typeof ZAR!=='undefined'&&d._zarDorm){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } })()"); g.wait(3500)
+    g.js("(()=>{ var d=game.scene.getScene('Dungeon'); if(typeof ZS147G!=='undefined'&&ZS147G.pz&&ZS147G.pz(d))ZS147G.st(d).solved=true; if(typeof ZAR!=='undefined'&&d._zarDorm){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } })()"); g.wait(3500)
     G = "(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); if(!m){ if(d._zarDorm&&d.pCont){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } return {id:null,standin:false}; } return {id:m._g1227id,standin:m.cont.list.some(o=>o.type==='Image'&&o.visible&&/^za_/.test(o.texture.key))}; })()"
     def form(want):
         for _ in range(20):
