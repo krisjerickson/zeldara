@@ -67,5 +67,29 @@ with harness.game(painted=True, w=1280, h=760) as g:
         g.wait(300); hs.append(g.js("(()=>{ var sc=game.scene.getScene('Building'), o=sc._npcSpr; return o?[o.texture.key, Math.round(o.displayHeight)]:null; })()"))
     r = [hs[-1][0], max(h[1] for h in hs), min(h[1] for h in hs)] if hs[-1] else None
     check('Brask moves on his own Gemini strip, at a person\'s size', r and r[0].startswith('zgem_npc_armory') and 60 <= r[2] and r[1] <= 120 and (r[1] - r[2]) / r[1] < 0.2, r)
+    # run 8: inside the armory, the shop window hides the skill row and the lesson pill (no words under or over a window)
+    g.js("(()=>{ ZT28.task('Open your pack (I) and double-click a potion or food'); toggleModal('camp'); })()"); g.wait(600)
+    r = g.js("(()=>{ var a=document.getElementById('action-icon-bar'), t=document.getElementById('zt28-task'); return [_openOverlays(), a&&getComputedStyle(a).visibility, t&&getComputedStyle(t).visibility]; })()")
+    check('an open shop window hides the round skill buttons and the lesson pill (run 8)', r[0] and r[1] == 'hidden' and r[2] == 'hidden', r)
+    g.js("(()=>{ try{ _closeAllOverlays(); }catch(e){ toggleModal('camp'); } ZT28.task(''); })()"); g.wait(400)
+    g.js("(()=>{ var sc=game.scene.getScene('Building'); try{ sc._exitBuilding?sc._exitBuilding():sc._leave&&sc._leave(); }catch(e){} })()"); g.wait(3000)
+    # run 8: with someone talking, Q does not open the quests over the words
+    g.js("ZDLG.say('Sólveig the Glasswright','Sit. The forges have woken — I felt it in every pane of this hall.')"); g.wait(900); g.key('q'); g.wait(800)
+    r = g.js("[ZDLG.open, _openOverlays()]")
+    check('while the talk box is open, Q opens nothing over it (run 8)', r[0] and 'modal-quests' not in r[1], r)
+    g.key('Escape'); g.wait(600); r = g.js("[ZDLG.open, isGamePaused(), _openOverlays()]")
+    check('… and one Esc closes the talk and the game runs again', not r[0] and not r[1], r)
+    # run 8: after a defeat a dark veil covers the move home until the ground is painted
+    g.js("(()=>{ var ws=game.scene.getScene('World'); if(!game.scene.isActive('World'))return; ws.player.x=ws.wd.spawnX+TILE*90; ws.player.y=ws.wd.spawnY+TILE*40; })()"); g.wait(2500); g.chunks(15000)
+    g.js("(()=>{ ZDeath.auto=true; var ws=game.scene.getScene('World'); ws.playerState.hp=0; ws._dying=false; ws._worldPlayerDied(); })()")
+    v = []
+    for _ in range(14):
+        g.wait(300); v.append(g.js("(()=>{ var b=document.getElementById('zdeath-btn'); if(b&&b.offsetParent)b.click(); var V=document.getElementById('zp28-veil'); return [V?+V.style.opacity:null, ZP28.veilMs||null]; })()"))
+    check('after a defeat the move home is under a dark veil that lifts once the ground is painted (run 8)', g.js('!!ZP28.veilAt') and v[-1][0] == 0 and v[-1][1] and 500 <= v[-1][1] <= 3100, v[-4:])
+    # run 8: the "Put on …" pill goes once anything new is worn in that slot, and away from the village
+    r = g.js("""(()=>{ var ps=ZT28.ps(); ZT28.eq={id:'iron_sword',slot:'lHand',kp:'npc_armory',step:'inv',t0:Date.now(),nag:1,was:JSON.stringify(ps.equip||{})}; ZT28.task('Put on the Iron Sword — click it in your pack, then Equip');
+        var e=ps.equip||(ps.equip={}); var k=Object.keys(e).find(k=>/hand|weapon/i.test(k))||'lHand'; e[k]='steel_sword_test'; return k; })()"""); g.wait(700)
+    r = [r, g.js("[!!ZT28.eq, !!document.getElementById('zt28-task')]")]
+    check('the "Put on the Iron Sword" pill goes once other gear is worn in that hand (run 8)', r[1] == [False, False], r)
     check('no page errors', len([e for e in g.errs if 'PAGEERR' in e]) == 0, [e for e in g.errs if 'PAGEERR' in e][:3])
 print('%d passed, %d failed' % (sum(res), len(res) - sum(res)))

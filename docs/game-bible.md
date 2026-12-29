@@ -839,3 +839,56 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 - **E-R12 — the boss waits for the floor.** On a last floor with a puzzle, the boss's circle wakes only after the puzzle is solved.
 - **W9-R5 — nothing small on the road.** No stones, logs, tufts or small rune stones on a road's stones (`ZP28.onRoad(ws)` empty on a walk along every road).
 - **M9-R3 — moving NPCs keep one size.** A villager's drawn height changes by no more than 4 % across its frames while walking (`ZP28.folkSize(ws)`).
+
+## Run 8 additions (Dec 29, nightly in Kris's thread, PC main)
+
+### New rules (verses)
+- **M9-R3 (extended) — a villager's walk is one size.** Every walking frame of a painted villager is held to the height of that villager's own standing frame (a table measured off the atlas, the same in every build); nightly `ZP28.folkSize(ws)` empty while folk walk. Found: Marta's (vf_vendor) stride frame is 86 px against her 113-px stance.
+- **M9-R4 — a villager's Gemini strip is his painted size.** The strip is scaled by ZAtlas's own measure of the painted figure every draw; no villager move draws him taller than he stands. Check: Brask's strip 60–120 px and steady within 20 % (test_n1228).
+- **C2-R2 — no bridge into deep water.** Boards that run past a bridge's last land contact into deep water are taken back into the water when the world is made (piers, docks and harbor landings are left alone); `ZBRIDGE.dead(wd)` lists any left. Found: 3 places (Gildenmark lake R-503, a Fernheim river, one more).
+- **C3-R2 — lava edges are never the tile grid.** Lava and the ground beside it wander a third of a tile into each other (R-504).
+- **T-R5 — the freed master teaches her spell.** After a mage tower's "before the dark" scene, the master stands in the tower (one robed figure recolored per tower) and teaches the spell, its key and its mana in the dialogue box.
+- **C11-R — the spring's pond and its stream.** A small pond of wadeable water at the spring's foot, the whole stream in the spring's turquoise (its own water kind); test_n1228.
+- **L-R12 — measure A/B before blaming new code.** When the cloud test machine is slower than the night before, run the probe with the newest modules switched off; tonight both runs were alike (village p50 18.7 ms on, 27 ms off), so the slowdown was the machine, not the code.
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-567 | (Lab an1228_npc ✓) "The first villagers and teachers moving (25 of 174 clips)" | B, D | in the game | test_n1228 (Brask) |
+| R-568 | (Lab an1228_cape / an1228_z62 ✓) Zola's cape remakes and 62 % remakes | B | in the game | anim index |
+| R-569 | (Lab an1228_bed) "these are still all bad. zoldor gets taller … does not look like him … redone" | B, M9 | open — Lab question bed1229 | — |
+| R-570 | (Lab equip_b1228) "pop directly to the inventory once buying the sword … close the window that shows what you can buy" | T-R2 | fixed | test_teach1228 |
+| R-571 | (Lab sm1228) "create a fresh new smelter image with everything … inlet and outlet for the stream" | D, C | painted (vb_smelt2/_lit/_ruin); Lab question smelt1229 | — |
+| R-572 | "the freed master should … show the freed master … a generic one that just changes color" | T-R5 | built | test_n1228 |
+| R-573 | "use pixel art to show a little pond that connects to the pixel art streams" | C11-R | built | test_n1228 |
+| R-503 | (run 7) plank strip ending in open water | C2-R2 | **fixed** | `ZBRIDGE.dead` |
+| R-504 | (run 7) lava stair-steps | C3-R2 | **fixed** | tour bridge_5 |
+| R-505 | (run 7) Ironwall's white spikes | M1 | **fixed** (hidden by name; its canvas is freed after upload, so it cannot be read) | — |
+| R-574 | (run 8) Marta shrinks on one stride frame | M9-R3 | fixed | `ZP28.folkSize` |
+| R-575 | (run 8) Brask's strip drew 40 % larger than his painting at times | M9-R4 | fixed | test_n1228 |
+
+### Backfill (run 8): Kris's notes in round docs 112, 113, 115, 117, 118, 120, 122
+| Row | Note (doc) | Elements | Check |
+|---|---|---|---|
+| R-576 | "remove the mini-volcanoes' key requirements" (112) | F | `_forgeNeeds(r)` returns nothing |
+| R-577 | "spread single toilers" (112) | F | `ZF149.solo` — 7 single bound spirits a forge floor |
+| R-578 | "2.5D rugs" (112) / 2.5D floor pieces ✓ (113) | M | `ZPERSP.RX` matches rug, mosaic, starmap, rune_circle, stage, dais, pool |
+| R-579 | "six saves per player" (112) | K | `ZSave.SLOTS === 6` |
+| R-580 | "Old Grimmar's drawn face" (112) | B, S | `ZPORT149.miss` empty; audit check 11 |
+| R-581 | "go back to only the mana gauge once you get the first spell" (112, 149b) | H | `ZVIT.THREE149 === false` |
+| R-582 | gear-slot filter (112) | H | `ZINV.only` exists |
+| R-583 | "12 painted frames is really bad" (112, 149b) | A | `ZT147.on === false` |
+| R-584 | "feast hall fires now hover awkwardly above the braziers" (112, 149b) | N | `ZFIRE147.SINK` 0.12–0.2 (foot in the bowl) |
+| R-585 | title hold "only 1.0 seconds" (113) | A | `ZTP149.HOLD === 1.0` |
+| R-586 | forge rising, pick B (113) | F | `ZR150` present; a forge needs tower + dungeon + one island |
+| R-587 | the site screen only from Tab at a site's door; visit difficulty (115) | E | `ZSS152` present |
+| R-588 | gold where it piles up (115, eco151 picks) | G | `ZG152` present; a site cleared twice pays no gold |
+| R-589 | "what are ways we could make zeldara more visually appealing …" (117) | M, L | the looks are on (`ZLOOK.on`) with the frame-rate watch |
+| R-590 | look_alive: "make sure this doesn't add a bunch of lag" (118) | L | `ZLOOK.watch` exists |
+| R-591 | "a separate hall … not a doorway in the back of the library" (118) | D | `ZGR153.LIBDOOR === false`; `ZHALL155` present |
+| R-592 | "don't get any parts of the game too dark" (120) | P | night budget test; underground median ≥ 45 |
+| R-593 | "a weird flashlight effect through a pinhole where the walls meet" / "the chest didn't seem to have any height" / "lava should provide a light source" (120) | P | `ZFX156.on`; `ZFX156.SOLID` lists chest, pillar … |
+| R-594 | "make an estimate on the total file size … as a download on steam" → "budget can be up to 2.5 GB" (122, 123) | L | `tools/size/size_budget.py` total under 2.5 GB |
+| R-595 | "the new layouts of all of the adventure sites …" (122) | E | the site atlas (Lab: Adventure sites) |
+| R-596 | "make sure the lab gets updated for all items i need to address, and add any lab tabs, as needed" (139) | N3 | every ask in its theme tab (this report lists them) |
+| R-597 | "go back to individual image and video requests, instead of the composite script, and just tell me all of the commands to enter" (139) | Run | every message lists commands one at a time |

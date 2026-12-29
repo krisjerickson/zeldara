@@ -284,7 +284,7 @@ def s_kit(b):
 def s_season(b):
     out = {}
     for s in (['au', 'bl'] if b.cfg['half'] == 0 else ['wi', 'su', 'sp']):
-        b.jump('season set'); b.js("s=>{ ZSEASON.force=s; try{ ZSEASON.turn&&ZSEASON.turn(s); }catch(e){} try{ ZSEASON.set(s); }catch(e){} RB.ps().seasStart=null; }", s); b.go(*b.js("[(CENTER_X+0.5)*TILE,(CENTER_Y+4)*TILE]"), 'green', 1); b.wait(2500); b.settle(15); b.until("(()=>{ var ws=game.scene.getScene('World'); return ws._wrNeeded().filter(n=>n.vis).every(n=>ws._wr.chunks.has(n.key))&&!ws._wr.jobs.size; })()", 40); b.shot('season_' + s)
+        b.jump('season set'); b.js("s=>{ ZSEASON.force=s; try{ ZSEASON.turn(game.scene.getScene('World'),s); }catch(e){ try{ ZSEASON.set(s); }catch(e2){} } RB.ps().seasStart=null; }", s); b.go(*b.js("[(CENTER_X+0.5)*TILE,(CENTER_Y+4)*TILE]"), 'green', 1); b.wait(2500); b.settle(15); b.until("(()=>{ var ws=game.scene.getScene('World'); return ws._wrNeeded().filter(n=>n.vis).every(n=>ws._wr.chunks.has(n.key))&&!ws._wr.jobs.size; })()", 40); b.shot('season_' + s)
         b.js("s=>{ var d=ZDAY.fest; ZDAY.fest=function(){ return s; }; ZFEST.tick(); ZDAY._f0=ZDAY._f0||d; }", s); b.wait(1500); B = b.js("(()=>{ var B=game.scene.getScene('World')._zfestBoard; return B?[B.x,B.y]:null; })()"); rec = {}
         if B:
             b.go(B[0], B[1] + 24, 'festival', 1); b.wait(900); b.tab(800); b.shot('festival_' + s); rec['open'] = b.js("RB.ui()"); g = ['toss', 'memory', 'run'][len(out) % 3]

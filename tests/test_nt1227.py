@@ -48,6 +48,7 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     check('Fire and strike shows its rock and its fire', g.js("document.querySelectorAll('#zmine img.mg-rock, #zmine img.mg-fire').length") == 2)
     g.js("(()=>{ var o=document.getElementById('zmine'); if(o)o.remove(); try{ clearInterval(ZMINE._iv); }catch(e){} })()")
     # a side guardian wears its own painting (R-433)
+    g.js("(()=>{ ['Dungeon','Island'].forEach(function(k){ try{ if(game.scene.isActive(k)||game.scene.isPaused(k)||game.scene.isSleeping(k))game.scene.stop(k); }catch(e){} }); try{ game.scene.wake('World'); }catch(e){} })()"); g.wait(2500)      # run 8: the last floor's Dungeon could still be closing, and a launch over it was dropped
     g.js("""(()=>{ var ws=game.scene.getScene('World'), s=ws.wd.sites.find(x=>x.id==='s2_b_moonglass'); ZD177._through=true; ws.scene.sleep('World'); ws.scene.launch('Dungeon',{site:s,floor:s.floors-1,maxFloors:s.floors,worldScene:ws,theme:'dungeon'}); ZD177._through=false; })()"""); g.wait(9000)
     g.js("(()=>{ var d=game.scene.getScene('Dungeon'); if(typeof ZS147G!=='undefined'&&ZS147G.pz&&ZS147G.pz(d))ZS147G.st(d).solved=true; if(typeof ZAR!=='undefined'&&d._zarDorm){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } })()"); g.wait(3500)
     G = "(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); if(!m){ if(d._zarDorm&&d.pCont){ var R=ZAR.rect(d); d.px=d.pCont.x=(R.x0+R.x1+1)/2*TILE; d.py=d.pCont.y=(R.y0+R.y1+1)/2*TILE; } return {id:null,standin:false}; } return {id:m._g1227id,standin:m.cont.list.some(o=>o.type==='Image'&&o.visible&&/^za_/.test(o.texture.key))}; })()"
@@ -58,7 +59,9 @@ with game(new=True, painted=True, w=1280, h=720) as g:
             if x['id'] == want and not x['standin']: break
             g.wait(500)
         return x
-    a = form('s2g5_moonglass'); g.js("(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); m.hp=m.maxHp*0.4; })()"); b = form('s2g5_moonglass_2'); r = {'first': a['id'], 'second': b['id'], 'standin': a['standin'] or b['standin']}
+    a = form('s2g5_moonglass')
+    if not a['id']: print('  DEBUG', g.js("(()=>{ var d=game.scene.getScene('Dungeon'); return {act:game.scene.getScenes(true).map(s=>s.sys.settings.key), dorm:!!(d&&d._zarDorm), mons:d&&d.monsters&&d.monsters.length, dlg:ZDLG.open, ov:_openOverlays(), paused:isGamePaused(), solved:d&&typeof ZS147G!=='undefined'?ZS147G.st(d).solved:null, zcut:!!document.getElementById('zcut'), scene:!!document.querySelector('.zmage-scene')}; })()"))
+    g.js("(()=>{ var d=game.scene.getScene('Dungeon'), m=d.monsters.find(m=>m.isBoss); m.hp=m.maxHp*0.4; })()"); b = form('s2g5_moonglass_2'); r = {'first': a['id'], 'second': b['id'], 'standin': a['standin'] or b['standin']}
     check('the Glass Heron is her own painting, and her second form from half health (R-433)', r['first'] == 's2g5_moonglass' and r['second'] == 's2g5_moonglass_2' and not r['standin'], r)
     g.js("(()=>{ game.scene.getScene('Dungeon')._exitToWorld(null); })()"); g.wait(3000)
     # every isle: water round the outer dock, the boat afloat, the lighthouse off the dock (R-274, R-436)

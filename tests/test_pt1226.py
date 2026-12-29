@@ -17,8 +17,13 @@ with game(new=True, painted=True, w=1280, h=720) as g:
     check("the night veil's floor is 0.34 on the Green (Kris's yes, R-208)", f['green'] == 0.34 and f['edge'] == 0.34, f)
     check('… easing back to the village floor 0.28 by 14 tiles', f['far'] == 0.28 and 0.28 < f['mid'] < 0.34, f)
     check('… the guild (by the Green) between the two, never darker than the Green', 0.28 <= f['guild'] <= 0.34, f)
-    g.wait(3000)
-    c = g.js("(()=>({left:(ZPT1226.critQ||[]).length, made:Object.keys(game.textures.list).filter(k=>/^zs_ed_(butterfly|fish|crow|gull|frog|dragonfly|firefly|crab|wisp|leaf)/.test(k)).length}))()")
+    # run 8: the queue starts only once the pages are decoded, which the cloud's software browser does slower some nights (L-R12) — wait up to 10 s and report the time
+    import time as _t; t0 = _t.time()
+    while True:
+        g.wait(500)
+        c = g.js("(()=>({left:(ZPT1226.critQ||[]).length, made:Object.keys(game.textures.list).filter(k=>/^zs_ed_(butterfly|fish|crow|gull|frog|dragonfly|firefly|crab|wisp|leaf)/.test(k)).length}))()")
+        if c['left'] == 0 or _t.time() - t0 > 10: break
+    c['sec'] = round(_t.time() - t0, 1)
     check('the critter textures are made ahead, one kind a frame (L-P3)', c['left'] == 0 and c['made'] >= 5, c)
     # floors: the wall-faces and light-map textures go when the floor goes (L-v21)
     g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState; ps.godMode=true; var site=ws.wd.sites.find(s=>s.type==='tower'&&s.section===2); var mf=site.floors||4;

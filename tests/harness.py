@@ -61,6 +61,7 @@ def game(new=True, w=1280, h=800, save=None, painted=False, query='', lead=False
                 return r.fulfill(status=404, body='')
             return r.fulfill(body=html, content_type="text/html")
         pg.route("http://zola.test/**", _serve)
+        query = query + ((("&" if query else "?") + os.environ["QOZ_QUERY"]) if os.environ.get("QOZ_QUERY") else "")      # run 8: extra switches for any suite (QOZ_QUERY=run8=0)
         pg.goto("http://zola.test/index.html" + query)   # query: e.g. ?scenery=fake (stand-in pictures for scenery not painted yet)
         if save is not None:
             pg.evaluate("s=>localStorage.setItem('qoz_v2',s)", save)
