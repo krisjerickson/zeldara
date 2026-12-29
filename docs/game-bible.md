@@ -708,3 +708,49 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 - **L-P18 · The light map only when something moved.** A dirty flag beside the 30 Hz cap (L-R19): redraw when a light, the hero or a wall's light changed. Expected: about half a boss fight's uploads when you stand and fight. Small.
 
 *Backfill so far (Dec 28): docs 60–111 done (102 and 103 held no play notes; 110 earlier), 114, 116, 119, 121, 123–136. Next: 112, 113, 115, 117, 118, 120, 122, then 137–146.*
+
+## Dec 28 evening additions (Kris's Lab answers; `src/js/27zzzzZZh-teach1228.js`, `tests/test_teach1228.py`)
+- **T-R1, as built:** every lesson that used to fall to Oswin is spoken by the person it belongs to, in their own words; a lesson about something you *do* waits for you to do it (a task line at the top until you have), as Brask's does.
+- **T-R2 · Equipping is taught once, by the seller (Kris ✓ A).** The first time a piece of gear you bought is not worn: the seller says so, the pack opens by itself, the new piece pulses gold with an arrow ("Click it, then Equip"; on a phone "Tap it, then Equip"), its slot glows, and the arrow moves to the Equip button when the piece is picked. When it is on: "There — that's how it's done …". The pack stays open; a drill that follows (Brask's swing) waits until it is closed. A later first piece from another shop: one line from that keeper.
+- **T-R3 · Lessons for what we had forgotten:** the festivals (Elder Runa), the mount a boss dungeon gives you and the next realm's ground it crosses (Hana), the secrets (Old Fenwick). The crypt's echoes were already told (ZF170, the first guardian beaten).
+- **C8-R1 · Every fire burns like the feast hall's (Kris ✓ round 154 option C):** drawn flames growing from a semicircle at the painting's own flame, a tight glow, a gentle sway, each fire on its own time; only fires in view are animated.
+- **F7-R1 · The fjord folk have names and stories:** each fjord's trader and well-keeper wears a name; the first talk of a visit is one of four greetings, each talk after that one more of their ten lines, then Trade (or Drink) or Goodbye. On every isle, the people at the landing win over the village's story stone.
+
+### The teachers (T-R1) — Dec 28 evening
+| Element | Teacher | Waits for you |
+|---|---|---|
+| Equipping | the seller (Brask first) | yes — until it is on |
+| Shops and selling | the keeper of the shop you are in (Tilda / Pell / Benno / Brask after his drill) | — |
+| Potions and food | Morwen | yes, when you are hurt — drink or eat |
+| The tavern | Rolf | — |
+| Camps | Watchman Corr | — |
+| The bow | Brask (outdoors, bow in hand) | yes — loose an arrow |
+| Elements, spells and mana | Morwen | spells: yes — cast |
+| Seasons, waystones, bindstones, festivals | Elder Runa | — |
+| Soulglass and the Glimmerhall | Sólveig | — |
+| Familiars, Together! | a fairy of your familiar's realm | familiars: yes — choose one |
+| Skills | the castle master | yes — use it |
+| Mounts; the boss dungeon's mount and the next realm | Hana | — |
+| Sky ports | Captain Vela | — |
+| The forges, the great hearth | Dunn | — |
+| The crafts | Garrick / Iva / Morwen, by shop | — |
+| Secrets | Old Fenwick | — |
+| Moving, the map, the guild, bed, sites and floors, death, wards | Oswin (the guild's own) | — |
+
+### The fjord folk (F7-R1)
+| Fjord | Trader | Well-keeper |
+|---|---|---|
+| Greyhollow (Gildenmark) | Asgeir | Torunn |
+| Mistfall (Fernheim) | Eydis | Arne |
+| Ironwall (Cragland) | Halvor | Gyda |
+| Ashmouth (Cinderheim) | Svala (was proposed "Bersa": too close to the hamlet's Bersi) | Kolfinna (was "Rannveig": too close to the hamlet's Ranveig) |
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-333 | "the first time i buy an item with brask, he should teach me how to equip it in inventory … dialogue … inventory popping up and visual help" (✓ A) | T-R2 | built | `test_teach1228` |
+| R-506 | "execute this plan, but also think about how to expand for other game elements, like what the festivals do, how mounts help you move around the next unlocked region, and anything else we may have forgotten" | T-R1, T-R3 | built | `test_teach1228` |
+| R-507 | "i want the pixel art version for these … look back at the development of the fire we did for the feast hall" | C8-R1 | built | `test_teach1228` (the flames move) |
+| R-508 | "make sure we have 4 different variations of these lines. And then another 10 individual lines related to their backstory" | F7-R1 | built | `test_teach1228` |
+| R-509 | (found Dec 28 evening) on every isle the village's story stone ("[Tab] Geode village") stood over the trader and the well | F7-R1 | fixed | `test_teach1228` |
+| R-505 | (run 7) the white spikes on Ironwall's landing — **reproduced Dec 28 evening**: just south of the lamp post by the trader, the landing's own sprite `wi3b_1_0_a` s12 (50 × 90) | M1, F5 | open — for run 8 | — |

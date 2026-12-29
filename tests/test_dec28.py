@@ -56,7 +56,7 @@ with harness.game(painted=True, w=1280, h=760) as g:
 with harness.game(painted=True, w=1280, h=760) as g:
     g.wait(4500)
     # 3 / 4 · Brask: the welcome, the shield lesson, the offer, the sword lesson; the swing plays whole
-    r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ZF170.st(ps); S.err=1; S.arm=0; S.drill=0; S.sw=0; ps.inventory=(ps.inventory||[]).filter(function(i){ return i!=='iron_sword'; }); ps.equip.shield=ps.equip.shield||'wood_shield'; ps.gold=200; ZD28.dlgClear(); window._said=[]; var s0=ZDLG.say; ZDLG.say=function(n,t){ window._said.push(n+': '+t); return s0.apply(this,arguments); };
+    r = g.js("""(()=>{ var ws=game.scene.getScene('World'), ps=ws.playerState, S=ZF170.st(ps); S.err=1; S.arm=0; S.drill=0; S.sw=0; ps.inventory=(ps.inventory||[]).filter(function(i){ return i!=='iron_sword'; }); ps.equip.shield=ps.equip.shield||'wood_shield'; ps.gold=200; ZLES.seen(ps).equip=1; ps.eqLine={npc_armory:1}; ZD28.dlgClear(); window._said=[]; var s0=ZDLG.say; ZDLG.say=function(n,t){ window._said.push(n+': '+t); return s0.apply(this,arguments); };
       var b=ws.buildings.find(function(b){ return b.type==='armory'; }); ws._enterBuilding(b); return 1; })()""")
     g.wait(2500)
     said = g.js("(window._said||[]).join(' | ')")
