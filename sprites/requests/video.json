@@ -5,200 +5,227 @@
   {
    "id": "pn_forges_lodestar",
    "wave": 1,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The camera slowly pushes in toward the anvil. The four glowing heart-glasses circle once around the staff and pour streams of green, blue, amber and red light into the star on its crown; the star flares brilliant white, sparks burst outward, lava glows brighter in the rivers below.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The camera slowly pushes in toward the anvil. The four glowing heart-glasses circle once around the staff and pour streams of green, blue, amber and red light into the star on its crown; the star flares brilliant white, sparks burst outward, lava glows brighter in the rivers below.",
    "frame": "assets/scenery/rooms/pn_forges_lodestar.webp",
    "where": "the moment the Lodestar is first made at the great hearth (when it first comes into your hands)",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The camera slowly pushes in toward the anvil. The four glowing heart-glasses circle once around the staff and pour streams of green, blue, amber and red light into the star on its crown; the star flares brilliant white, sparks burst outward, lava glows brighter in the rivers below."
   },
   {
    "id": "pn_binders_free",
    "wave": 1,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The glowing chains snap and burst apart from the bindstone, links flying outward in slow motion; the pale spirit rises gently out of the stone toward the sky, eyes closed and at peace, the ember sparks fading; the dark shape in the mist slinks away.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The glowing chains snap and burst apart from the bindstone, links flying outward in slow motion; the pale spirit rises gently out of the stone toward the sky, eyes closed and at peace, the ember sparks fading; the dark shape in the mist slinks away.",
    "frame": "assets/scenery/rooms/pn_binders_free.webp",
    "where": "the first spirit you free (then the line of light)",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The glowing chains snap and burst apart from the bindstone, links flying outward in slow motion; the pale spirit rises gently out of the stone toward the sky, eyes closed and at peace, the ember sparks fading; the dark shape in the mist slinks away."
   },
   {
    "id": "pn_build_bram",
    "wave": 1,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Bram lifts his hammer in triumph; the first travelers and the cart roll across the new bridge; the river flows and glitters in the sunrise; the heron rises from the reeds and flies away.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Bram lifts his hammer in triumph; the first travelers and the cart roll across the new bridge; the river flows and glitters in the sunrise; the heron rises from the reeds and flies away.",
    "frame": "assets/scenery/rooms/pn_build_bram.webp",
    "where": "freeing Bram — the Silverrun bridge",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Bram lifts his hammer in triumph; the first travelers and the cart roll across the new bridge; the river flows and glitters in the sunrise; the heron rises from the reeds and flies away."
   },
   {
    "id": "pn_fh_cast_twins",
    "wave": 1,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The beam of white-gold light from the twins grows stronger and rises into the place where the two orbs meet; cracks of light spread across the orbs; the gods inside stir.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The beam of white-gold light from the twins grows stronger and rises into the place where the two orbs meet; cracks of light spread across the orbs; the gods inside stir.",
    "frame": "assets/scenery/rooms/pn_fh_cast_twins.webp",
    "where": "the feast hall — the twins cast Godsbane together",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The beam of white-gold light from the twins grows stronger and rises into the place where the two orbs meet; cracks of light spread across the orbs; the gods inside stir."
   },
   {
    "id": "pn_world_tree",
    "wave": 1,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. A very slow descent toward the lake; the glowing World Tree under the water pulses gently, light flowing along its roots and branches like breath; ripples cross the glassy surface; village lights twinkle.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. A very slow descent toward the lake; the glowing World Tree under the water pulses gently, light flowing along its roots and branches like breath; ripples cross the glassy surface; village lights twinkle.",
    "frame": "assets/scenery/rooms/pn_world_tree.webp",
    "where": "all forty spirits free, after the end",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "A very slow descent toward the lake; the glowing World Tree under the water pulses gently, light flowing along its roots and branches like breath; ripples cross the glassy surface; village lights twinkle."
   },
   {
    "id": "pn_lines_life",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The camera glides slowly forward along the glowing line of light; as the light passes, fresh green grass and small white flowers spring up along it and the faint path brightens; the dawn ahead grows warmer.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The camera glides slowly forward along the glowing line of light; as the light passes, fresh green grass and small white flowers spring up along it and the faint path brightens; the dawn ahead grows warmer.",
    "frame": "assets/scenery/rooms/pn_lines_life.webp",
    "where": "the first spirit you free, after the chains fall",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The camera glides slowly forward along the glowing line of light; as the light passes, fresh green grass and small white flowers spring up along it and the faint path brightens; the dawn ahead grows warmer."
   },
   {
    "id": "pn_build_mira",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Mira pulls the great brass lever; the gears turn and the chains run; the wooden cage-lift begins to climb the cliff face, the lantern swinging; mist drifts below.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Mira pulls the great brass lever; the gears turn and the chains run; the wooden cage-lift begins to climb the cliff face, the lantern swinging; mist drifts below.",
    "frame": "assets/scenery/rooms/pn_build_mira.webp",
    "where": "freeing Mira — the lift up the Great Scar",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Mira pulls the great brass lever; the gears turn and the chains run; the wooden cage-lift begins to climb the cliff face, the lantern swinging; mist drifts below."
   },
   {
    "id": "pn_build_dunn",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Dunn swings his hammer down on the last glowing rivet; a burst of sparks; the iron bridge settles with a deep shudder; the lava glows and smoke drifts across the orange sky.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Dunn swings his hammer down on the last glowing rivet; a burst of sparks; the iron bridge settles with a deep shudder; the lava glows and smoke drifts across the orange sky.",
    "frame": "assets/scenery/rooms/pn_build_dunn.webp",
    "where": "freeing Dunn — the Cinder Chasm bridge",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Dunn swings his hammer down on the last glowing rivet; a burst of sparks; the iron bridge settles with a deep shudder; the lava glows and smoke drifts across the orange sky."
   },
   {
    "id": "pn_twin_teach_m",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift.",
    "frame": "assets/scenery/rooms/pn_twin_teach_m.webp",
    "where": "the twin's lesson — Godsbane (you play Zoldor)",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift."
   },
   {
    "id": "pn_twin_teach_f",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift.",
    "frame": "assets/scenery/rooms/pn_twin_teach_f.webp",
    "where": "the twin's lesson — Godsbane (you play Zola)",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The twin at the desk traces the glowing rune on the page with a finger; the rune glows brighter and the star on the Lodestar answers with the same light; candle flames flicker, dust motes drift."
   },
   {
    "id": "pn_saga_orbs",
    "wave": 2,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. A slow push-in toward the two orbs; the pale light inside them breathes slowly; the golden chains of light shimmer; the twins stand still, their cloaks stirring.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. A slow push-in toward the two orbs; the pale light inside them breathes slowly; the golden chains of light shimmer; the twins stand still, their cloaks stirring.",
    "frame": "assets/scenery/rooms/pn_saga_orbs.webp",
    "where": "the thirtieth spirit — a glimpse of the orbs",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "A slow push-in toward the two orbs; the pale light inside them breathes slowly; the golden chains of light shimmer; the twins stand still, their cloaks stirring."
-  },
-  {
-   "id": "pn_saga_storm_b",
-   "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in.",
-   "frame": "assets/scenery/rooms/pn_saga_storm_b.webp",
-   "where": "the opening — the storm",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
-   "motion": "Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in."
-  },
-  {
-   "id": "pn_saga_basket",
-   "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly.",
-   "frame": "assets/scenery/rooms/pn_saga_basket.webp",
-   "where": "the opening — the basket on the lake",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
-   "motion": "The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly."
   },
   {
    "id": "pn_saga_sendoff",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The villagers wave; cloaks and banners stir in the wind; the morning light grows; a slow pull-back.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The villagers wave; cloaks and banners stir in the wind; the morning light grows; a slow pull-back.",
    "frame": "assets/scenery/rooms/pn_saga_sendoff.webp",
    "where": "the opening — the village sends you out",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The villagers wave; cloaks and banners stir in the wind; the morning light grows; a slow pull-back."
   },
   {
    "id": "pn_saga_ashnight_b",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Ash falls and embers drift; the fires glow and flicker; smoke rolls across the sky.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Ash falls and embers drift; the fires glow and flicker; smoke rolls across the sky.",
    "frame": "assets/scenery/rooms/pn_saga_ashnight_b.webp",
    "where": "the Ashlands' first freed spirit — the Ash Night",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Ash falls and embers drift; the fires glow and flicker; smoke rolls across the sky."
   },
   {
    "id": "pn_saga_stonefall_b",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Rocks tumble and dust billows down the mountainside; a slow shake of the camera.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Rocks tumble and dust billows down the mountainside; a slow shake of the camera.",
    "frame": "assets/scenery/rooms/pn_saga_stonefall_b.webp",
    "where": "the Highlands' first freed spirit — the Stone-Fall",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Rocks tumble and dust billows down the mountainside; a slow shake of the camera."
   },
   {
    "id": "pn_saga_blacktide_b",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The black water surges and swirls; mist creeps over the marsh; lightning in the distance.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The black water surges and swirls; mist creeps over the marsh; lightning in the distance.",
    "frame": "assets/scenery/rooms/pn_saga_blacktide_b.webp",
    "where": "the Wetlands' first freed spirit — the Black Tide",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The black water surges and swirls; mist creeps over the marsh; lightning in the distance."
   },
   {
    "id": "pn_fh_shards",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The orbs burst into glittering shards that drift and spin slowly through the golden light.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The orbs burst into glittering shards that drift and spin slowly through the golden light.",
    "frame": "assets/scenery/rooms/pn_fh_shards.webp",
    "where": "the feast hall — the orbs burst",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The orbs burst into glittering shards that drift and spin slowly through the golden light."
   },
   {
    "id": "pn_fh_gods",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. Odin and Freya stand free and look up; the light around them settles; the raven ruffles its feathers; the falcon-feather cloak stirs.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Odin and Freya stand free and look up; the light around them settles; the raven ruffles its feathers; the falcon-feather cloak stirs.",
    "frame": "assets/scenery/rooms/pn_fh_gods.webp",
    "where": "the feast hall — Odin and Freya free",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "Odin and Freya stand free and look up; the light around them settles; the raven ruffles its feathers; the falcon-feather cloak stirs."
   },
   {
    "id": "pn_end_gods_lead",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The gods walk slowly forward along the bright road; the light grows; cloaks flow.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The gods walk slowly forward along the bright road; the light grows; cloaks flow.",
    "frame": "assets/scenery/rooms/pn_end_gods_lead.webp",
    "where": "the gods lead you home",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The gods walk slowly forward along the bright road; the light grows; cloaks flow."
   },
   {
    "id": "pn_cel_feast",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The villagers feast and laugh; lanterns sway; firelight flickers; the camera drifts slowly along the tables.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The villagers feast and laugh; lanterns sway; firelight flickers; the camera drifts slowly along the tables.",
    "frame": "assets/scenery/rooms/pn_cel_feast.webp",
    "where": "the celebration — the feast",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The villagers feast and laugh; lanterns sway; firelight flickers; the camera drifts slowly along the tables."
   },
   {
    "id": "pn_cel_children",
    "wave": 3,
-   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. The children run and play in the sunlight; grass and flowers sway; a slow, warm drift.",
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The children run and play in the sunlight; grass and flowers sway; a slow, warm drift.",
    "frame": "assets/scenery/rooms/pn_cel_children.webp",
    "where": "the celebration — the children",
-   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, face changes, distorted hands, camera cuts, scene change, photorealism, 3D render look, style change, flicker",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
    "motion": "The children run and play in the sunlight; grass and flowers sway; a slow, warm drift."
+  },
+  {
+   "id": "pn_saga_cradles",
+   "wave": 4,
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. A very slow push-in along the row of empty cradles; candlelight flickers; dust drifts in a thin shaft of grey light; a curtain stirs in a draught. Quiet and still.",
+   "frame": "assets/scenery/rooms/pn_saga_cradles.webp",
+   "where": "",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
+   "motion": "A very slow push-in along the row of empty cradles; candlelight flickers; dust drifts in a thin shaft of grey light; a curtain stirs in a draught. Quiet and still."
+  },
+  {
+   "id": "pn_saga_storm_b",
+   "wave": 4,
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in.",
+   "frame": "assets/scenery/rooms/pn_saga_storm_b.webp",
+   "where": "the opening — the storm",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
+   "motion": "Lightning flashes across the storm clouds, rain sweeps across the lake, the waves heave; a very slow push-in."
+  },
+  {
+   "id": "pn_saga_basket",
+   "wave": 4,
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly.",
+   "frame": "assets/scenery/rooms/pn_saga_basket.webp",
+   "where": "the opening — the basket on the lake",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
+   "motion": "The basket rocks gently on the water as the storm calms, the clouds parting a little; the glow around it pulses softly."
+  },
+  {
+   "id": "pn_saga_raised",
+   "wave": 4,
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The villagers gather round the two small children with warm smiles; firelight flickers on faces; a slow, gentle drift sideways; the grown-ups lean in fondly.",
+   "frame": "assets/scenery/rooms/pn_saga_raised.webp",
+   "where": "",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
+   "motion": "The villagers gather round the two small children with warm smiles; firelight flickers on faces; a slow, gentle drift sideways; the grown-ups lean in fondly."
+  },
+  {
+   "id": "pn_saga_eyes",
+   "wave": 4,
+   "request": "Animate this exact painting as one continuous cinematic shot of about 8 seconds. Keep the painted style, colors, lighting and composition of the image; the characters keep exactly the same faces, clothes and proportions. Gentle, slow camera movement; natural motion of cloth, hair, mist, fire and light. No text, no captions, no logos, no camera cuts, no new characters. It stays a 2D hand-painted cartoon illustration from first frame to last — the same bold outlines, flat painted colours and storybook faces as the frame: never photorealistic, never live action, no real-looking people, no 3D render (round 173: one clip turned realistic). No people appear who are not in the frame, and no children except the two twins. The twins' eyes glow softly as the runes on the old stones answer, lighting one after another with a pale blue glow; mist curls round the stones; a slow push-in.",
+   "frame": "assets/scenery/rooms/pn_saga_eyes.webp",
+   "where": "",
+   "neg": "text, captions, subtitles, logos, watermark, extra people, new characters, extra children, kids, face changes, distorted hands, camera cuts, scene change, photorealism, realistic people, live action, photograph, 3D render look, style change, flicker",
+   "motion": "The twins' eyes glow softly as the runes on the old stones answer, lighting one after another with a pale blue glow; mist curls round the stones; a slow push-in."
   }
  ]
 }

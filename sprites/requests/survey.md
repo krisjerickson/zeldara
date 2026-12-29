@@ -1,4 +1,4 @@
-# Character survey — 542 characters, 1194 sheets (833 core), 8289 poses
+# Character survey — 543 characters, 1196 sheets (835 core), 8305 poses
 
 Made by build.mjs from the game data. Kit modules with no animation mapping: none.
 
@@ -8,7 +8,7 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | rider | 22 | 22 | 22 | 176 |
 | monster | 252 | 642 | 398 | 4049 |
 | boss | 97 | 274 | 157 | 2042 |
-| npc | 109 | 148 | 148 | 1184 |
+| npc | 110 | 150 | 150 | 1200 |
 | mount | 11 | 11 | 11 | 88 |
 | familiar | 4 | 4 | 4 | 32 |
 | fairy | 23 | 23 | 23 | 184 |
@@ -403,19 +403,20 @@ Made by build.mjs from the game data. Kit modules with no animation mapping: non
 | crafts_1 | Bram the Builder | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Taps a peg with his mallet — raised the Fernheim bridge.) | 1 |
 | crafts_2 | Mira the Mechanic | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Spins the wrench and gives a thumbs-up — built the Cragland lift.) | 1 |
 | crafts_3 | Dunn the Dwarf Forger | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Swings the hammer overhead — forged the iron bridge to the Cinderheim.) | 1 |
-| crafts_4 | Captain Vela | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: look ×4 (Scans the horizon with her spyglass — commands the sky ports.) | 1 |
+| crafts_4 | Captain Vela | Craftsmen | f | Idle ×2; Talk ×2 (when you speak to them); Work: look ×4 (Scans the horizon with her spyglass from her Lookout.) | 1 |
 | vf_elder | Elder Runa | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Leans on her staff; the rune pulses when you pass.); Move ×4 (walks around the village) | 2 |
 | vf_farmer | Tob the Farmer | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: dig ×4 (Turns the soil in the tidy garden rows.); Move ×4 (walks around the village) | 2 |
 | vf_fisher | Old Nell the Fisher | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: fish ×4 (Casts the line and waits for a bite.); Move ×4 (walks around the village) | 2 |
 | vf_kid1 | Pip | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: play ×4 (Tosses the ball and chases it round the fountain.); Move ×4 (walks around the village) | 2 |
 | vf_boatwright | Hesk the Boatwright | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: hammer ×4 (Hammers planks on a hull.); Move ×4 (walks around the village) | 2 |
-| vf_guard | Watchman Corr | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: stand ×4 (Stands watch; salutes when you pass the gate.); Move ×4 (walks around the village) | 2 |
+| vf_guard | Watchman Corr | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: stand ×4 (Stands watch at the gate by day. At night he walks a slow round past every door with his lantern, calling the hour — "Midnight, and all is well!"); Move ×4 (walks around the village) | 2 |
 | vf_miller | Greta the Miller | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: carry ×4 (Hauls sacks of flour from the mill.); Move ×4 (walks around the village) | 2 |
 | vf_kid2 | Wren | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: play ×4 (Skips between the market carts.); Move ×4 (walks around the village) | 2 |
 | vf_vendor | Marta the Cart Vendor | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Calls out the day's prices.); Move ×4 (walks around the village) | 2 |
 | vf_lamplighter | Old Fenwick | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: light ×4 (Walks the streets at dusk lighting each lantern.); Move ×4 (walks around the village) | 2 |
 | vf_keeper | Ilsa the Lighthouse Keeper | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: look ×4 (Watches the lake for boats.); Move ×4 (walks around the village) | 2 |
 | vf_glass | Sólveig the Glasswright | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: work ×4 (Holds a shard of soulglass up to the light and hums to it, then sets it into a lattice.); Move ×4 (walks around the village) | 2 |
+| vf_shepherd | Old Sigurd the Shepherd | Village folk | f | Idle ×2; Talk ×2 (when you speak to them); Work: work ×4 (Leans on his crook and counts his lambs, then shades his eyes to look over the field.); Move ×4 (walks around the village) | 2 |
 | isl_harbor | Harbormaster Quill | Harbor islands | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Rings you back to the mainland ferry.) | 1 |
 | isl_trader | Coral the Island Trader | Harbor islands | f | Idle ×2; Talk ×2 (when you speak to them); Work: wave ×4 (Shows off exotic wares; the parrot squawks.) | 1 |
 | isl_well | Sister Mael | Harbor islands | f | Idle ×2; Talk ×2 (when you speak to them); Work: heal ×4 (Blesses the well; green motes rise and heal you.) | 1 |
