@@ -1,0 +1,4 @@
+# Dec 30: harbor take C (seven berths you can walk to, open pier ends, moorings along the main dock's right side); the heroes lying without the bed (bed option A's last picture)
+sc_hb1230_dock
+sc_bed1230_lie
+sc_hm_back1230
