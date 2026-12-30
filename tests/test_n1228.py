@@ -65,6 +65,7 @@ with harness.game(painted=True, w=1280, h=760) as g:
     hs = []
     for _ in range(8):
         g.wait(300); hs.append(g.js("(()=>{ var sc=game.scene.getScene('Building'), o=sc._npcSpr; return o?[o.texture.key, Math.round(o.displayHeight)]:null; })()"))
+    print("    brask heights", hs)
     r = [hs[-1][0], max(h[1] for h in hs), min(h[1] for h in hs)] if hs[-1] else None
     check('Brask moves on his own Gemini strip, at a person\'s size', r and r[0].startswith('zgem_npc_armory') and 60 <= r[2] and r[1] <= 120 and (r[1] - r[2]) / r[1] < 0.2, r)
     # run 8: inside the armory, the shop window hides the skill row and the lesson pill (no words under or over a window)

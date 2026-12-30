@@ -918,9 +918,9 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-610 | "this line from oswin needs to wait until i've tried rolling … at least 2 seconds until after i've rolled for the first time" (Dec 30) | J-R | fixed (item 55) | — |
 | R-611 | "when i went to the runestone with elder runa and pressed tab, the quests popped up first instead of the map … waystone map first, then the quests" (Dec 30) | J-R, T | fixed (item 56) | — |
 | R-612 | "zoldor doesn't walk out of the library anymore to show me the hall of deeds" (Dec 30) | J | fixed: the library talk was rewritten (guide1228) and lost the twin's walk-out hook | — |
-| R-613 | "something is wrong with the bush, it looks like its burning … moving smoke" (Dec 30) | C3 | open — traced to soft gray puffs drawn over one bush by the Blacksmith; source still being found | — |
-| R-614 | "the light from the runes in the town center is still going on and off when you are close to it" (Dec 30, night) | P, B6-R3 | open — the Green's rune lights at night are not the chunk lights; being traced | — |
-| R-615 | "clicking on quests in your quest journal still takes about a second" (Dec 30) | L, R-519 | open — to profile | — |
+| R-613 | "something is wrong with the bush, it looks like its burning … moving smoke" (Dec 30) | C3 | fixed run 9 (5f891f2): the first village's chimney puffs were still placed at the OLD drawn forge's top-right corner — the bush there; gone with the painted buildings (item 57) | tests/test_r9.py |
+| R-614 | "the light from the runes in the town center is still going on and off when you are close to it" (Dec 30, night) | P, B6-R3 | open — run 9: the eight rune glows round the Green keep their alpha, depth and size with the hero beside, below or behind the lower and upper stones (test browser, forced night); to look at on your GPU (added to the tour) | — |
+| R-615 | "clicking on quests in your quest journal still takes about a second" (Dec 30) | L, R-519 | run 9: not seen in the test browser (handled in 3–28 ms, lit in 9–54 ms, no redraw while open); the button now answers the press and every press is timed (item 58) — to confirm on your PC | ZP28.clk; tests/test_r9.py |
 
 ### Backfill, run 9 (round doc 125 — round 162)
 | Row | Note | Elements | State | Check |
@@ -933,3 +933,19 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-621 | "now the pulsing of light seems to almost be gone. let's go somewhere in between" (125) | P | fixed r162 (4 % breath) | ZL159.DEPTH 0.04 |
 | R-622 | the Returning Player button's words smaller than New Player's (125) | A1 | fixed r162 (blank buttons, words drawn by the game) | title shot: both buttons' words the same size |
 | R-623 | "the zola and zoldor title image to slightly pulse and glow" (125) | A1 | fixed r162 (ZT162.logo) | title: the logo breathes |
+
+## Run 9 additions (Dec 30)
+
+### New rules (verses)
+- **C3-R4 — no smoke where no painted chimney stands.** Smoke, steam and sparks come from a painted piece that shows them (a chimney, a vent, a forge mouth) and follow that piece: hidden, moved or replaced, its smoke goes with it. Nothing placed for an old drawn building survives its painting.
+- **L-R13 — a button answers the press.** A button in a window changes on pointerdown, and the click that follows the same press never repeats it. Presses are timed; over 300 ms to the changed button is a finding.
+- **K-R5 — notices never cover the hero.** On a short screen (500 px tall or less) the notices sit at the left under the hearts, two at most; nothing but the talk box may cover the middle of the screen.
+- **Run-R3 — a test names the build it tested, and checks it.** The GPU pass stops when its copy is not origin/main's commit (it tested e190cc8 from Dec 28 to Dec 30 because the checkout silently refused).
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-624 | (run 9, P8 on the phone) two notices stack over the hero in the middle of an 844 × 390 screen | K, M | fixed run 9 (item 59) | phone shot: notices at the left |
+| R-625 | (run 9) the GPU pass on your PC has tested the Dec 28 build every night since Dec 28 | Run | fixed run 9 (Zeldara-desktop 001ced1: forced checkout, stops on a mismatch) | report.md names origin/main |
+| R-626 | (run 9 reviewer) labels run together at the top of the Green ("…rf ForgerCaptain Vela"); two Tab prompts at once on the Green | K, A | open — S3 | Green shot |
+| R-627 | (run 9, P8 after a tower) the village ground showed as flat grey squares 9 s after coming back from a site, drawing off (robot) | C, B9 | open — S3, to check on your PC | village after a site |

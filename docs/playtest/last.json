@@ -1,31 +1,31 @@
 {
- "date": "2026-12-29",
- "commit": "146d636 (tested) → 004b9bb, 11baffc + report (fixes)",
+ "date": "2026-12-30",
+ "commit": "5f891f2 (tested) + run 9 report",
  "branch": "main (PC; no branch, no PR — Kris pushes)",
  "rotation_next": [
-  "D6",
-  "D7",
-  "D8",
-  "D9",
-  "D10",
-  "D11",
-  "D12",
-  "D13",
-  "D14",
-  "D15",
-  "D16",
-  "D17",
-  "E1",
-  "E2",
-  "E3",
-  "E4",
-  "E5",
-  "E6",
-  "E7",
-  "E8"
+  "E9",
+  "E10",
+  "E11",
+  "E12",
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "G1",
+  "G2",
+  "G3",
+  "G4",
+  "G5",
+  "G6",
+  "G7",
+  "G8"
  ],
- "rotation_note": "Run 8 covered C3-C17 and D1-D5 (P5 touched 78 elements, P6 73). Next: the list above, then E9-E12, F1-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L8, M1-M7, N1-N2.",
- "long_flow_next": "a night in the village at a player's pace (shots every few seconds), then the fjord chain from Ironwall",
+ "rotation_note": "Run 9 covered D6-D17 and E1-E8 (P7 touched 77 elements, P8 71). Next: E9-E12, F1-F8, G1-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L8, M1-M7, N1-N2.",
+ "long_flow_next": "the fjord chain from Ironwall at a player's pace, then every building in and out on a phone",
  "timings_test_browser": {
   "site_door_to_floor1_s": 8.5,
   "floor_change_s": 4.7,
@@ -100,19 +100,20 @@
   122,
   123,
   124,
+  125,
   139
  ],
  "backfill_next": [
-  137,
-  138,
-  101,
-  102,
-  103,
-  104,
-  105,
-  106,
-  107,
-  108
+  126,
+  127,
+  128,
+  129,
+  130,
+  131,
+  132,
+  133,
+  134,
+  135
  ],
  "open": [
   "R-111",
@@ -141,7 +142,11 @@
   "R-157 (town wall across the Smeltery, Lab Mine smeltwall1229)",
   "run8-6 (hero under the HUD at arena edges)",
   "run8-7 (bonus vault black until solved)",
-  "L-P19 (GPU runner Continue)"
+  "L-P19 (GPU runner Continue)",
+  "R-614",
+  "R-615 (confirm on PC)",
+  "R-626",
+  "R-627"
  ],
  "run": 8,
  "playthroughs": {
@@ -210,5 +215,45 @@
    1200
   ],
   "boss": "0 frames (Molten Isles not reached; runner Continue dead, L-P19)"
+ },
+ "gpu_note": "Dec 28-30 GPU passes tested e190cc8 (stale worktree); fixed in Zeldara-desktop 001ced1.",
+ "lag_run9": {
+  "village_walk": [
+   12.5,
+   48.1,
+   99
+  ],
+  "realm1_arrive": [
+   16.8,
+   30.5,
+   45.9
+  ],
+  "realm4_arrive": [
+   [
+    16.5,
+    18.4
+   ],
+   [
+    29.6,
+    40.1
+   ],
+   [
+    42.7,
+    68.2
+   ]
+  ],
+  "boss_surtvald": [
+   1.6,
+   6.4,
+   18.5
+  ],
+  "boss_uploads": 210,
+  "readPixels": 0,
+  "textureMB_boss": 460,
+  "textureMB_tower": 503,
+  "getElementById_per_frame": [
+   42.5,
+   46.1
+  ]
  }
 }

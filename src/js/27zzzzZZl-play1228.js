@@ -640,3 +640,10 @@ ZP28.FIRE_DY = { vl9_lamp_4: -0.12 };
   window.addEventListener('click', function (e) { try { if (own) return; var b = e.target && e.target.closest && e.target.closest('#modal-quests .zj-trk'); if (!b || !last) return;
       if (performance.now() - last.t < 1500) { e.stopImmediatePropagation(); e.preventDefault(); ZP28.swallowed = (ZP28.swallowed || 0) + 1; } } catch (er) {} }, true);
   ZP28.press58 = true; })();
+
+// ── 59 · Run 9 (P8 on the phone, 844 × 390): the notices stack at the top middle, and on a short screen two of them (the quest's line
+// and the fjord's) reach down to the middle of the screen — over the hero. On a screen 500 px tall or less they now sit at the left under
+// the hearts, narrower and smaller, two at most (the newest), so the hero in the middle stays in sight. Bible K-R5. ?notif59=0 turns it off.
+(function () { if (typeof document === 'undefined' || /[?&]notif59=0/.test(location.search)) return;
+  try { var st = document.createElement('style'); st.textContent = '@media (max-height:500px){#notif-area{left:8px!important;top:80px!important;transform:none!important;min-width:0!important;max-width:min(44vw,360px);align-items:flex-start}' +
+      '#notif-area .notif{font-size:12px!important;padding:5px 10px!important;text-align:left}#notif-area .notif:nth-last-child(n+3){display:none}#notif-area.below-boss{top:118px!important}}'; document.head.appendChild(st); ZP28.notif59 = true; } catch (e) {} })();
