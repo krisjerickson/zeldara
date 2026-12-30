@@ -605,3 +605,38 @@ ZP28.FIRE_DY = { vl9_lamp_4: -0.12 };
     if (!opened) { finish(); return true; }
     var t0 = Date.now(); (function wait() { var open = typeof _openOverlays === 'function' && _openOverlays().indexOf('modal-map') >= 0; if ((!open && Date.now() - t0 > 600) || Date.now() - t0 > 120000) { finish(); return; } setTimeout(wait, 200); })(); return true; };
   ZP28.stoneMapFirst = true; }, 300); })();
+
+// ── 57 · Run 9 (Kris, Dec 30: "something is wrong with the bush, it looks like its burning, there's some moving smoke thing on it"): the
+// first village's chimney smoke (10-scene-world _initVillageEffects) puffs from the top-right corner of the OLD drawn tavern, forge, houses
+// and armory, where their chimneys were. The painted buildings have their chimneys elsewhere (the Blacksmith's on its left), so the forge's
+// thick grey puffs rose from the bush standing at that corner, and thinner ones from bare roofs and grass by every house. With the
+// buildings painted those old puffs are gone; a painted chimney piece (lm_chimney) keeps its own smoke, and that smoke now also follows its
+// chimney every frame (no chimney showing, no smoke). ?smoke57=0 turns both off.
+(function () { if (typeof window === 'undefined' || /[?&]smoke57=0/.test(location.search)) return;
+  setTimeout(function () { if (typeof WorldScene !== 'undefined' && WorldScene.prototype._initVillageEffects) { var iv0 = WorldScene.prototype._initVillageEffects;
+      WorldScene.prototype._initVillageEffects = function () { var r = iv0.apply(this, arguments); try { var painted = typeof ZScn !== 'undefined' && ZScn.has && (ZScn.has('vb_forge') || ZScn.has('vb_tavern') || typeof VB_PAINTED !== 'undefined');
+          if (painted && this._smokeEmitters && this._smokeEmitters.length) { ZP28.smokeOff = this._smokeEmitters.length; this._smokeEmitters.length = 0; if (this._smokeParticles) this._smokeParticles.length = 0; } } catch (e) {} return r; }; }
+    if (typeof ZMOVE === 'undefined' || !ZMOVE.CODE || !ZMOVE.CODE.lm_chimney || ZMOVE.CODE.lm_chimney._z57) return;
+    var shown = function (im) { if (!im || !im.scene || !im.visible || im.alpha < 0.15) return false; var p = im.parentContainer; while (p) { if (!p.visible || p.alpha < 0.15) return false; p = p.parentContainer; } return true; };
+    var f = ZMOVE.CODE.lm_chimney, g = function (scene, im) { var before = scene && scene.children ? scene.children.list.length : 0; var r = f.apply(this, arguments);
+      try { var L = scene.children.list, E = []; for (var i = before; i < L.length; i++) if (L[i] && L[i].type === 'ParticleEmitter') E.push(L[i]);
+        if (E.length) { var tick = function () { if (!im.scene) { scene.events.off('postupdate', tick); return; } var on = shown(im); E.forEach(function (e) { if (!e.scene) return; if (e.visible !== on) e.setVisible(on); if (e.emitting !== on) { if (on) e.start(); else e.stop(); } }); };
+          scene.events.on('postupdate', tick); im.once('destroy', function () { scene.events.off('postupdate', tick); }); ZP28.smokeTied = (ZP28.smokeTied || 0) + E.length; tick(); } } catch (e) {} return r; };
+    g._z57 = 1; ZMOVE.CODE.lm_chimney = g; }, 0); ZP28.smoke57 = true; })();
+
+// ── 58 · Run 9 (Kris, Dec 30: "clicking on quests in your quest journal still takes about a second before it processes the click and
+// updates"): the test browser handles the click in 3–28 ms and shows the lit button in 21–54 ms, with nothing re-drawing the list while it is
+// open, so the second is lost before the click arrives (a click only counts when the press and the release land on the same element, and a
+// busy frame on a slower graphics card stretches the gap between them). The button now answers the PRESS: "☆ Make current" changes on
+// pointerdown, and the click that follows the same press is swallowed so it never toggles twice. Each press is timed (ZP28.clk: the wait
+// before the game saw it, the work, the time to the lit button) and anything over 300 ms is written to the console. ?press58=0 turns it off.
+(function () { if (typeof window === 'undefined' || /[?&]press58=0/.test(location.search)) return;
+  var last = null, own = false;
+  window.addEventListener('pointerdown', function (e) { try { if (e.button !== 0) return; var b = e.target && e.target.closest && e.target.closest('#modal-quests .zj-trk'); if (!b) return;
+      var t0 = performance.now(), wait = e.timeStamp ? Math.max(0, t0 - e.timeStamp) : 0, id = b.dataset.trk; last = { id: id, t: t0 };
+      own = true; try { b.click(); } finally { own = false; } var t1 = performance.now();
+      requestAnimationFrame(function () { var t2 = performance.now(), r = { id: id, wait: Math.round(wait), work: Math.round(t1 - t0), shown: Math.round(t2 - t0 + wait) }; (ZP28.clk = ZP28.clk || []).push(r); if (ZP28.clk.length > 10) ZP28.clk.shift();
+        if (r.shown > 300) console.warn('journal press slow', JSON.stringify(r)); }); } catch (er) {} }, true);
+  window.addEventListener('click', function (e) { try { if (own) return; var b = e.target && e.target.closest && e.target.closest('#modal-quests .zj-trk'); if (!b || !last) return;
+      if (performance.now() - last.t < 1500) { e.stopImmediatePropagation(); e.preventDefault(); ZP28.swallowed = (ZP28.swallowed || 0) + 1; } } catch (er) {} }, true);
+  ZP28.press58 = true; })();

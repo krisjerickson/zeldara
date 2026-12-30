@@ -921,3 +921,15 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-613 | "something is wrong with the bush, it looks like its burning … moving smoke" (Dec 30) | C3 | open — traced to soft gray puffs drawn over one bush by the Blacksmith; source still being found | — |
 | R-614 | "the light from the runes in the town center is still going on and off when you are close to it" (Dec 30, night) | P, B6-R3 | open — the Green's rune lights at night are not the chunk lights; being traced | — |
 | R-615 | "clicking on quests in your quest journal still takes about a second" (Dec 30) | L, R-519 | open — to profile | — |
+
+### Backfill, run 9 (round doc 125 — round 162)
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-616 | "the night watchman is terrible. this needs to be a person sprite, not a spirit" (125) | P, C | fixed r162 (Watchman Corr, vf_guard) | night shot: a painted person with a lantern, no spirit |
+| R-617 | "walk slowly … go throughout the village during the night, like its doing a route" (125) | P | fixed r162 (14 door stops, ~4 min a lap) | ZW162 moves between stops at night, gone by day |
+| R-618 | "this lab still shows things at like 4x speed" (125) | Lab | fixed r162 (virtual clock in the recorder) | Lab videos at game speed |
+| R-619 | "the middle part of the tree seems to still get lighter than the rest" (125) | P, C | fixed r162 (glow weighed against the painting) | night shot of the Green: the tree's middle no brighter than its roots |
+| R-620 | "laterns and village lighting seems to be placed randomly. create thesis …" (125) | P, D | fixed r162 (lamps by district, ZD162) | night shots: each district's lamp kind; seams.py lamp checks |
+| R-621 | "now the pulsing of light seems to almost be gone. let's go somewhere in between" (125) | P | fixed r162 (4 % breath) | ZL159.DEPTH 0.04 |
+| R-622 | the Returning Player button's words smaller than New Player's (125) | A1 | fixed r162 (blank buttons, words drawn by the game) | title shot: both buttons' words the same size |
+| R-623 | "the zola and zoldor title image to slightly pulse and glow" (125) | A1 | fixed r162 (ZT162.logo) | title: the logo breathes |
