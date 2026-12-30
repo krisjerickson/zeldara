@@ -8618,6 +8618,156 @@
    "move": "wheel_lit",
    "face": "f",
    "loop": true
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "idle",
+   "face": "b",
+   "now": 2,
+   "loop": true,
+   "id": "H2/hero_m/idle_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "walk",
+   "face": "b",
+   "now": 6,
+   "loop": true,
+   "id": "H2/hero_m/walk_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "run",
+   "face": "b",
+   "now": 2,
+   "loop": true,
+   "id": "H2/hero_m/run_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "block",
+   "face": "b",
+   "now": 2,
+   "loop": true,
+   "id": "H2/hero_m/block_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "roll",
+   "face": "b",
+   "now": 3,
+   "loop": false,
+   "id": "H2/hero_m/roll_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "melee_sword",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/melee_sword_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "melee_axe",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/melee_axe_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "ranged_bow",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/ranged_bow_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "ranged_xbow",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/ranged_xbow_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "magic_hand",
+   "face": "b",
+   "now": 2,
+   "loop": false,
+   "id": "H2/hero_m/magic_hand_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "magic_staff",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/magic_staff_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "magic_wand",
+   "face": "b",
+   "now": 2,
+   "loop": false,
+   "id": "H2/hero_m/magic_wand_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "magic_lodestar",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/magic_lodestar_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "shieldbash",
+   "face": "b",
+   "now": 3,
+   "loop": false,
+   "id": "H2/hero_m/shieldbash_b",
+   "key": "magenta"
+  },
+  {
+   "wave": "H2",
+   "char": "hero_m",
+   "move": "godsbane",
+   "face": "b",
+   "now": 4,
+   "loop": false,
+   "id": "H2/hero_m/godsbane_b",
+   "key": "magenta"
   }
  ]
 }
