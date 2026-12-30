@@ -892,3 +892,18 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-595 | "the new layouts of all of the adventure sites …" (122) | E | the site atlas (Lab: Adventure sites) |
 | R-596 | "make sure the lab gets updated for all items i need to address, and add any lab tabs, as needed" (139) | N3 | every ask in its theme tab (this report lists them) |
 | R-597 | "go back to individual image and video requests, instead of the composite script, and just tell me all of the commands to enter" (139) | Run | every message lists commands one at a time |
+
+## Dec 30 additions (Kris's notes and Lab picks after run 8)
+
+### New rules (verses)
+- **M9-R5 — front and back clips follow the side you last headed.** A clip seen from the back or the front that is painted turned a little to one side is mirrored when the one moving last headed the other way (hero, twin, villagers, teachers; walk, run, idle, block, roll, attacks, spells, shield bash, Godsbane). Fixed scenes (bed, sleep) are not. Check: test_n1228 (walk away after heading left → mirrored; after heading right → as painted).
+- **D-R9 — a building outside the wall stays outside every stage's wall.** Anything placed "outside the walls" is measured against the largest wall the village will ever build (octagon radius VR.wallR plus the yard bulge), two tiles clear. Check: test_n1228 (the Smeltery).
+- **C11-R2 — a painting's water meets the world's water.** A building painted with its own channels (the Smeltery's inlet and outlet) has the stream cut to touch each channel, reaching under the picture's edge, and never vanishing under a road.
+
+### New rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-598 | "when walking away from the screen, i always saw zeldor with his feet slightly off to the right. if he is facing left, we should see the feet slightly off to the left … think of other places where a mirror image of the animation could be used" (Dec 30) | B, M9-R5 | built (`ZMIR`, `?mirror=0`) | test_n1228 |
+| R-599 | (Lab smelt1229 ✓) "these are great! however, we might need the mirror image, such that the stream lines up better with the inlet for the smelter" | D, C11-R2 | built (`ZSM30`, `?smelt2=0`) | test_n1228 |
+| R-600 | (Lab smeltwall1229) "A" — move the Smeltery outside the largest wall | D-R9 | built | test_n1228 |
+| R-601 | "i still don't see a harbor one, so not sure if we have the updated harbor with notch to review yet" (Dec 30) | N3 | the dock1229 question moved to the Harbor tab with the painting (it had none) | Lab |

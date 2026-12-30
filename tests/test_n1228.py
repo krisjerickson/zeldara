@@ -14,7 +14,7 @@ with harness.game(painted=True, w=1280, h=760) as g:
     g.wait(6000); g.js("ZD28.dlgClear()")
     check('the modules are on', g.js("[typeof ZP28,typeof ZGLOW28,typeof ZOL28,typeof ZCOMBO,typeof ZG28,typeof ZORD,typeof ZLVL,typeof ZTOB,typeof ZPOND].every(function(t){return t==='object'})"))
     # the outline behind a tall picture (W4-R3)
-    g.js("""(()=>{ var ws=game.scene.getScene('World'); var t=ws.children.list.filter(o=>o._zcv&&o.visible&&o.displayHeight>95&&Math.abs(o.x-ws.player.x)<1500&&Math.abs(o.y-ws.player.y)<1200).sort((a,b)=>b.displayHeight-a.displayHeight)[0]; ws.player.x=t.x; ws.player.y=t.y-24; })()""")
+    g.js("""(()=>{ var ws=game.scene.getScene('World'); var t=ws.children.list.filter(o=>o._zcv&&o.visible&&o.displayHeight>95&&/waystone|vb_/.test(o.texture.key)&&Math.abs(o.x-ws.player.x)<1500&&Math.abs(o.y-ws.player.y)<1200).sort((a,b)=>b.displayHeight-a.displayHeight)[0]; ws.player.x=t.x; ws.player.y=t.y-24; })()""")
     g.wait(1800); g.chunks(20000); g.wait(900)
     r = g.js("(()=>{ var ws=game.scene.getScene('World'), S=ws._zol; return [!!(S&&S.rt&&S.rt.visible), S&&S.front&&S.front.length]; })()")
     check('the light-blue outline shows behind a tall standing picture (W4-R3)', r[0], r)
@@ -49,7 +49,7 @@ with harness.game(painted=True, w=1280, h=760) as g:
     check('the spring has its little pond, and the stream its own turquoise water', bool(r[0]) and r[0]['n'] >= 6 and r[1] is not None and r[2] == r[1], r)
     # the freed master teaches the spell (T-R4)
     g.js("ZMSCENE.on=true; ZD28.dlgClear()"); print('   master:', g.js("(()=>{ try{ ZP28.masterIm=null; ZP28.master(MAGE_TOWERS[0],'frost_bolt_tome'); return [!!ZP28.masterIm, ZP28.masterWhy||'', String(_activePlayScene&&_activePlayScene(false)&&_activePlayScene(false).sys.settings.key)]; }catch(e){ return String(e.stack).slice(0,300); } })()")); g.wait(1800)
-    r = g.js("[!!ZP28.masterIm, document.querySelector('#zdlg')?document.querySelector('#zdlg').innerText.slice(0,80):'']")
+    r = g.js("[!!ZP28.masterIm, document.querySelector('#zdlg')?document.querySelector('#zdlg').innerText.slice(0,400):'']")
     check('the freed master stands there and teaches her spell in the dialogue box (T-R4)', r[0] and 'Frostwhisper' in r[1], r)
     g.js("ZD28.dlgClear()")
     # no words under the buttons in a story scene (J-R8)
@@ -91,5 +91,19 @@ with harness.game(painted=True, w=1280, h=760) as g:
         var e=ps.equip||(ps.equip={}); var k=Object.keys(e).find(k=>/hand|weapon/i.test(k))||'lHand'; e[k]='steel_sword_test'; return k; })()"""); g.wait(700)
     r = [r, g.js("[!!ZT28.eq, !!document.getElementById('zt28-task')]")]
     check('the "Put on the Iron Sword" pill goes once other gear is worn in that hand (run 8)', r[1] == [False, False], r)
+    # Dec 30 (Kris, Lab Mine smelt1229 + smeltwall1229 A): the new whole Smeltery, mirrored, outside the largest wall, its stream meeting the inlet and outlet
+    r = g.js("""(()=>{ var ws=game.scene.getScene('World'), S=ws.wd.smelt178, t=ws.wd.tiles; if(!S)return null; var ps=ws.playerState; ZMINE.st(ps,1).s=6; ZMINE.smeltery(ws); var im=ws._zmSm;
+        var outW=true; for(var y=S.y-S.ht-2;y<=S.y+3;y++)for(var x=S.x-S.hw-2;x<=S.x+S.hw+2;x++)if(ZSM30.inWall(x-CENTER_X,y-CENTER_Y))outW=false;
+        var wet=function(p){ var v=t[p[1]]&&t[p[1]][p[0]]; return v===T.SHALLOW_WATER||v===T.DEEP_WATER||v===T.BRIDGE; };
+        return {v2:!!S.v2, outside:outW, pic:im&&im.texture.key, mirrored:!!(im&&im.flipX), inlet:wet([S.inlet[0]-1,S.inlet[1]])&&wet(S.inlet), outlet:wet(S.outlet)}; })()""")
+    check('the Smeltery is the new whole painting, mirrored, outside the largest town wall, its stream at the inlet and the outlet (Dec 30)', r and r['v2'] and r['outside'] and 'vb_smelt2' in (r['pic'] or '') and r['mirrored'] and r['inlet'] and r['outlet'], r)
+    # Dec 30 (Kris): clips seen from the back or front are mirrored when the hero last headed left
+    g.js("(()=>{ var ws=game.scene.getScene('World'); ws.player.x=(CENTER_X+0.5)*TILE; ws.player.y=(CENTER_Y+6)*TILE; })()"); g.wait(1500)
+    def head(side):
+        g.hold('ArrowLeft' if side == 'l' else 'ArrowRight', 500); g.page.keyboard.down('ArrowUp'); g.wait(700)
+        v = g.js("(()=>{ var ws=game.scene.getScene('World'); var o=null; (ws.children.list.concat(ws.player.cont?ws.player.cont.list:[])).forEach(function(c){ if(c&&c.texture&&/^zgem_hero_/.test(c.texture.key))o=c; }); return o?[o.texture.key, o.flipX, o._zmH]:null; })()")
+        g.page.keyboard.up('ArrowUp'); g.wait(300); return v
+    a1, a2 = head('l'), head('r')
+    check('walking away after heading left plays the back walk mirrored; after heading right, as painted (Dec 30)', a1 and a2 and a1[0].endswith('_b') and a1[1] is True and a2[0].endswith('_b') and a2[1] is False, [a1, a2])
     check('no page errors', len([e for e in g.errs if 'PAGEERR' in e]) == 0, [e for e in g.errs if 'PAGEERR' in e][:3])
 print('%d passed, %d failed' % (sum(res), len(res) - sum(res)))

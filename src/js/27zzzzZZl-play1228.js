@@ -202,9 +202,9 @@ var ZP28 = { on: !/[?&]play1228=0/.test(location.search || ''),
      glow needs to be removed for consistent lighting": each painted building carried a small warm light at its front (07k's vbuild light, from
      before the windows were lit from the paintings). It is hidden; the windows' own light and the street lamps stay. */
   ZP28.noFront = function (ws) { var B = ws.buildings || [], P = ws.player; if (!B.length || !P) return;
-    ws.children.list.forEach(function (o) { if (o._p28f || o.blendMode !== 1 || o.type !== 'Image' || !o.texture || o.texture.key !== 'glow' || Math.abs(o.x - P.x) > 700 || Math.abs(o.y - P.y) > 500) return;
+    ws.children.list.forEach(function (o) { if ((o._p28f && !o.visible) || o.blendMode !== 1 || o.type !== 'Image' || !o.texture || o.texture.key !== 'glow' || Math.abs(o.x - P.x) > 700 || Math.abs(o.y - P.y) > 500) return;
       var tc = o.tintTopLeft, warm = tc === 0xffc870 || tc === 0xffc871; if (!warm) return;
-      for (var i = 0; i < B.length; i++) { var b = B[i], cx = b.worldX + b.w * TILE / 2, foot = b.worldY + b.h * TILE; if (Math.abs(o.x - cx) < 26 && o.y > foot - 60 && o.y < foot - 12) { o._p28f = 1; o.setVisible(false); o.setAlpha(0); ZP28.fronts = (ZP28.fronts || 0) + 1; return; } } }); };
+      for (var i = 0; i < B.length; i++) { var b = B[i], cx = b.worldX + b.w * TILE / 2, foot = b.worldY + b.h * TILE; if (Math.abs(o.x - cx) < 26 && o.y > foot - 60 && o.y < foot - 12) { if (!o._p28f) ZP28.fronts = (ZP28.fronts || 0) + 1; o._p28f = 1; o.setVisible(false); o.setAlpha(0); return;      /* Dec 30: and again if the night's lights show it once more */ } } }); };
   /* 11 · "this tree here covers up the lamp post as well as something else behind it … its OK for them to partially overlap, but still
      considering their keep-out zones, but they should never fully obscure or obscure more than 50% of other objects" (Bible W9-R3): a
      standing piece hidden more than half by a taller one in front of it steps sideways (the smaller one moves; a building never does),
@@ -543,3 +543,19 @@ var ZP28R8 = !(typeof location !== 'undefined' && /[?&]run8=0/.test(location.sea
 /* 49b: the pause panel's own letter keys (Q quests, M map, I pack, T tome …) listen on the document's capture ahead of the talk box — while it is open they are held back here, on the window, before any document listener */
 if (typeof window !== 'undefined') window.addEventListener('keydown', function (e) { try { if (!ZP28R8 || typeof ZDLG === 'undefined' || !ZDLG.open || (typeof ZDeath !== 'undefined' && ZDeath.busy)) return; var k = e.key || '';
   if (k.length === 1 && /[a-df-z0-9]/i.test(k) && !e.ctrlKey && !e.metaKey && !e.altKey) { e.stopImmediatePropagation(); e.preventDefault(); ZP28.dlgBlocked = (ZP28.dlgBlocked || 0) + 1; } } catch (x) {} }, true);
+/* 50 (Dec 30, Kris: "when walking away from the screen, i always saw zeldor with his feet slightly off to the right. if he is facing left, we should see the feet slightly off to the left … think of other places where a mirror image of the animation could be used").
+   Every clip seen from the front or the back (walk, run, idle, block, roll, the attacks, spells, shield bash, Godsbane) is drawn turned a little to the right. It is now mirrored whenever the one moving last headed left —
+   the hero, the twin who follows, every villager and teacher on a Gemini strip, and the painted atlas frames of anyone walking toward you or away. The bed, sleep and fixed scenes are not mirrored. ?mirror=0 turns it off. */
+var ZMIR = { on: !(typeof location !== 'undefined' && /[?&]mirror=0/.test(location.search)), MV: /^(walk|run|idle|block|roll|melee_\w+|ranged_\w+|magic_\w+|shieldbash|godsbane|talk|work|move|still)_[bf]$/, n: 0,
+  /* the side someone last headed: from their own movement, or from a side-facing frame */
+  track: function (o, wx, sideFlip) { if (sideFlip !== undefined) { o._zmH = sideFlip ? 'l' : 'r'; o._zmX = wx; return; } if (o._zmX !== undefined) { var d = wx - o._zmX; if (Math.abs(d) > 0.35) o._zmH = d < 0 ? 'l' : 'r'; } o._zmX = wx; },
+  wx: function (o) { var P = o.parentContainer; return (P ? P.x : 0) + o.x; },
+  flip: function (o, ax, ay) { if (o._zmH === undefined) return; var fl = o._zmH === 'l';      /* never moved yet: leave it as its caller set it */ if (o.flipX !== fl) o.setFlipX(fl); if (ax !== undefined) o.setOrigin(fl ? 1 - ax : ax, ay); if (fl) ZMIR.n++; } };
+(function () { if (!ZMIR.on) return; setTimeout(function () {
+  if (typeof ZGEM !== 'undefined' && ZGEM.apply) { var a0 = ZGEM.apply; ZGEM.apply = function (scene, sprite, st) { var r = a0.apply(this, arguments); try { if (!r || !sprite || !st || !st.gem) return r; var fc = st.gem.slice(-1), wx = ZMIR.wx(sprite);
+      if (fc === 's') ZMIR.track(sprite, wx, !!sprite.flipX); else { ZMIR.track(sprite, wx); if (ZMIR.MV.test(st.gem)) { var ch = 'hero_' + (typeof _heroWho === 'function' ? _heroWho(scene) : 'm'), E = ZGEM.idx && ZGEM.idx[ch] && ZGEM.idx[ch][st.gem]; if (E) ZMIR.flip(sprite, E.ax, E.ay); } } } catch (e) {} return r; }; }
+  if (typeof ZD28 !== 'undefined' && ZD28.npcDraw) { var d0 = ZD28.npcDraw; ZD28.npcDraw = function (N) { var r = d0.apply(this, arguments); try { var img = N && N.img; if (!img || !img.scene || !N.mv) return r; var fc = N.mv.slice(-1), wx = ZMIR.wx(img);
+      if (fc === 's') ZMIR.track(img, wx, !!img.flipX); else { ZMIR.track(img, wx); if (ZMIR.MV.test(N.mv)) { var E = ZGEM.idx && ZGEM.idx[N.ch] && ZGEM.idx[N.ch][N.mv]; if (E) ZMIR.flip(img, E.ax, E.ay); } } } catch (e) {} return r; }; }
+  if (typeof ZAtlas !== 'undefined' && ZAtlas.set) { var s0 = ZAtlas.set; ZAtlas.set = function (img, ch, anim, f, i) { var r = s0.apply(this, arguments); try { if (!r || !img || !img.scene || img._zgOn || img._zgNpc || !/^(walk|move|idle|still|talk)$/.test(anim || '')) return r; var wx = ZMIR.wx(img);
+      if (f === 's') ZMIR.track(img, wx, !!img.flipX); else if (f === 'b' || f === 'f') { ZMIR.track(img, wx); if (Math.abs(img.originX - 0.5) < 0.06) ZMIR.flip(img); } } catch (e) {} return r; }; }
+}, 700); })();
