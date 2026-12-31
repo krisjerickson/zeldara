@@ -562,7 +562,7 @@ var ZMIR = { on: !(typeof location !== 'undefined' && /[?&]mirror=0/.test(locati
 /* 51 (Dec 30, Kris: "i picked zola, and the first image shows zoldor, once oswin stopped talking it snapped to zola" · "the small version of the hero still shows up when oswin talks … and it shows zoldor"). The opening's talk pauses the World before its first frame has run, so the hero kept the sprite he was made with — the boy's old, smaller painted frame — until the talk ended. While the World is paused or asleep (a talk, a cut-scene, a window), the hero is now drawn by the same painter every 120 ms, standing still: the chosen twin, at the one size of every move (M9). */
 (function () { setInterval(function () { try { if (typeof game === 'undefined' || !game.scene) return; var ws = game.scene.getScene('World'); if (!ws || !ws.sys || !ws.player || !ws.player.sprite || !ws.player.sprite.scene || !ws.playerState) return;
     if (!game.scene.isPaused('World') && ws._zp51ok) return;      /* running and already drawn once: its own update draws him */
-    var p = ws.player; if (typeof ZAtlas !== 'undefined' && ZAtlas.hero) { if (ZAtlas.hero(ws, p.sprite, p, 0, 0, 0, 0, 0)) { p.sprite._zpOK = 1; if (p.sprite._zpHid) { p.sprite._zpHid = 0; p.sprite.setAlpha(1); } } } if (game.scene.isActive('World') && !game.scene.isPaused('World')) ws._zp51ok = 1; ZP28.heroDrawnPaused = (ZP28.heroDrawnPaused || 0) + 1; } catch (e) {} }, 120); })();
+    var p = ws.player; if (typeof ZAtlas !== 'undefined' && ZAtlas.hero) { if (ZAtlas.hero(ws, p.sprite, p, 0, 0, 0, 0, 0)) { p.sprite._zpOK = 1; if (p.sprite._zpHid) { p.sprite._zpHid = 0; p.sprite.setAlpha(1); } } else if (!p.sprite._zpOK && !p.sprite._zpHid) { p.sprite._zpHid = 1; p.sprite.setAlpha(0); ZP28.hid62 = (ZP28.hid62 || 0) + 1; } }      /* 62 (Dec 31): never the old small drawn hero while the World waits for his painted page */ if (game.scene.isActive('World') && !game.scene.isPaused('World')) ws._zp51ok = 1; ZP28.heroDrawnPaused = (ZP28.heroDrawnPaused || 0) + 1; } catch (e) {} }, 120); })();
 /* 52 (Dec 30, Kris: "when attacking, the animation is now totally messed up, and cut very wrong" · "the blue outline … around a small version of zoldor"). When a move's painted page was not loaded yet (the first sword swing, the first steps after a load), the hero fell back for a moment to the old drawn hero — a small figure in the boy's colors — and the outline was cut from it. Once the hero has been painted he now holds his last painted frame until the new one is in, and before his first painted frame he waits unseen (at most 6 s), so the old drawn hero is never shown. ?heldframe=0 turns it off. */
 (function () { if (typeof location !== 'undefined' && /[?&]heldframe=0/.test(location.search)) return; setTimeout(function () { if (typeof _heroAnimate !== 'function' || typeof ZAtlas === 'undefined' || !ZAtlas.hero) return;
   var hA = _heroAnimate, t0 = Date.now();
@@ -582,7 +582,7 @@ var ZMIR = { on: !(typeof location !== 'undefined' && /[?&]mirror=0/.test(locati
                  { b: 878, pts: [[1156,581],[1130,582],[1125,590],[1125,604],[1131,607],[1131,621],[1124,626],[1114,638],[1115,648],[1116,684],[1121,690],[1127,697],[1144,697],[1150,690],[1154,684],[1155,648],[1157,640],[1145,626],[1140,621],[1140,607],[1156,607]] }];
   var s0 = ZDH178.stand; ZDH178.stand = function (sc) { var r = s0.apply(this, arguments); try { if (r) ZDH178.LANT.forEach(function (L, i) { var key = ZDH178.cut(sc, 'dh1230_lan' + i, L.pts); if (!key) return; var t = sc.textures.get(key); sc.add.image(t._x0, t._y0, key).setOrigin(0, 0).setScale(1 / t._k).setDepth(L.b)._zcv = true; }); } catch (e) {} return r; }; })();
 /* 54 (Dec 30, Kris: "the fire still doesn't line-up to these braziers, it needs to be higher"): the Green's stone brazier pillars (vl9_lamp_4) burn their flames higher in the cage — the measured rim sat at the cage's floor. And (Kris, 3rd note: "i still have the orange fall leaves next to the hall of deeds") the drifting leaves' painted flipbook (an_leaf, orange) bypassed the season's leaf list; outside autumn it is not used, so the season's own leaves (green in the thaw, petals in the Blossom Feast, frost in winter) drift instead. */
-ZP28.FIRE_DY = { vl9_lamp_4: -0.12 };
+ZP28.FIRE_DY = { vl9_lamp_4: -0.22 };      /* Dec 31 (Kris: "the fire in the braziers at pia's area … need to be higher on top of the fire portion"): -0.12 still sat mid-cage */
 (function () { setTimeout(function () {
   if (typeof ZFIRE1228 !== 'undefined' && ZFIRE1228.mount) { var fm1 = ZFIRE1228.mount; ZFIRE1228.mount = function (sc, o) { var n0 = ZFIRE1228.L.length, r = fm1.apply(this, arguments); try { var F = ZFIRE1228.L[ZFIRE1228.L.length - 1]; if (ZFIRE1228.L.length > n0 && F && F.src === o && F.fy !== undefined) { var k = String(o.texture.key || '').replace(/^zs_/, '').replace(/_\d+$/, ''), d = ZP28.FIRE_DY[k]; if (d) F.fy += d; } } catch (e) {} return r; }; }
   if (typeof ZWE !== 'undefined') { var autumn = function () { return typeof ZSEASON !== 'undefined' && ZSEASON.on && ZSEASON.cur === 'au'; };
@@ -647,3 +647,63 @@ ZP28.FIRE_DY = { vl9_lamp_4: -0.12 };
 (function () { if (typeof document === 'undefined' || /[?&]notif59=0/.test(location.search)) return;
   try { var st = document.createElement('style'); st.textContent = '@media (max-height:500px){#notif-area{left:8px!important;top:80px!important;transform:none!important;min-width:0!important;max-width:min(44vw,360px);align-items:flex-start}' +
       '#notif-area .notif{font-size:12px!important;padding:5px 10px!important;text-align:left}#notif-area .notif:nth-last-child(n+3){display:none}#notif-area.below-boss{top:118px!important}}'; document.head.appendChild(st); ZP28.notif59 = true; } catch (e) {} })();
+
+// ── 60 · Dec 31 (Kris, live: "oswin started too large, about 2x normal size, for just a few frames" · "both he and Runa got large for a few
+// frames" · "NPCs go back and forth getting large and small as they move around" · the outline "is the same wrong size outline of a single
+// pose that is not the right pose"). Measured: Oswin's walking strip drew 99 px at his painted scale (0.592) where his strip's own size is
+// 69 px (0.411): something in the frame's update writes the painted scale back, and the strip loop that corrects it ran on its own timer,
+// after the frame was already drawn. Likewise the outline was cut from the hero's frame of the update before (frame 4 drawn while he showed
+// frame 9). Now both run last, just before each frame is drawn (the game's prerender): every Gemini figure is set to its strip's size, and
+// the outline is redrawn from the frame actually on screen. Bible M9-R6, W4-R6. ?last60=0 turns it off.
+(function () { if (typeof window === 'undefined' || /[?&]last60=0/.test(location.search)) return; var bound = false, lastOL = {};
+  var bind = function () { if (bound || typeof game === 'undefined' || !game.events) return; bound = true;
+    if (typeof ZOL !== 'undefined' && ZOL.tick) { var t0 = ZOL.tick; ZOL.tick = function (scene, cont, depth) { if (scene && scene.sys) lastOL[scene.sys.settings.key] = [scene, cont, depth]; return t0.apply(this, arguments); }; ZOL._t60 = t0; }
+    game.events.on('prerender', function () { try { if (typeof ZD28 !== 'undefined' && ZD28.NPC && ZD28.npcDraw) ZD28.NPC.forEach(function (N) { if (N.img && N.img.scene && N.img.visible) ZD28.npcDraw(N); }); } catch (e) {}
+      try { for (var k in lastOL) { var a = lastOL[k], sc = a[0]; if (!sc.sys || !sc.sys.isActive() || !a[1] || !a[1].scene) { delete lastOL[k]; continue; } if (sc._zol && sc._zol.rt && sc._zol.rt.visible) ZOL._t60.call(ZOL, sc, a[1], a[2]); } } catch (e) {}
+      ZP28.pre60 = (ZP28.pre60 || 0) + 1; }); ZP28.last60 = true; };
+  var tryBind = function () { if (typeof game !== 'undefined' && game.events && typeof ZD28 !== 'undefined') bind(); else setTimeout(tryBind, 200); }; setTimeout(tryBind, 800); })();
+
+// ── 61 · Dec 31 (Kris: "while oswin is talking, he is stuck in a walking animation instead of the resting animation. when NPCs talk, they
+// should always be in the resting animation"): a villager's walking strip played whenever his walk set it, even standing still at the end
+// of a walk and through a whole talk. Standing still for a fifth of a second, or while the talk box is open, he plays his talking strip
+// (or his standing one) facing you. ?rest61=0 turns it off.
+(function () { if (typeof window === 'undefined' || /[?&]rest61=0/.test(location.search)) return; setTimeout(function () { if (typeof ZD28 === 'undefined' || !ZD28.npcSet || typeof ZGEM === 'undefined') return;
+  var s0 = ZD28.npcSet; ZD28.npcSet = function (img, ch, anim, f) { try { if (img && /^(move|walk|run)$/.test(anim || '')) { var now = Date.now(), wx = img.x + (img.parentContainer ? img.parentContainer.x : 0), wy = img.y + (img.parentContainer ? img.parentContainer.y : 0);
+        if (img._r61x === undefined || Math.abs(wx - img._r61x) > 0.6 || Math.abs(wy - img._r61y) > 0.6) { img._r61x = wx; img._r61y = wy; img._r61t = now; }
+        var talking = typeof ZDLG !== 'undefined' && ZDLG.open, still = now - (img._r61t || now) > 200, I = ZGEM.idx && ZGEM.idx[ch] || {};
+        if (talking || still) { var a2 = talking && (I.talk_f || I.talk_s) ? 'talk' : 'idle', f2 = I[a2 + '_' + (ZD28.FACE[f] || 'f')] ? f : 'f'; if (I[a2 + '_' + (ZD28.FACE[f2] || 'f')]) { ZP28.rest61 = (ZP28.rest61 || 0) + 1; return s0.call(this, img, ch, a2, f2); } } } } catch (e) {} return s0.apply(this, arguments); }; }, 400); })();
+
+// ── 63 · Dec 31 (Kris: "the shepard is on top of the wall instead of behind it" · "zoldor should be behind the rune, not on top of it" · "i also
+// am now walking on top of the well"). Cause: run 8's flat-piece rule (item 16) laid every piece under everyone unless ZD28.standing called it
+// standing — and that knew only named pictures 40 px or taller. Every piece baked into the world's chunks (wc… pages: rune stones, wells,
+// stumps, bushes) and every low named piece (the shepherd's stone wall) went under the hero: 81 near the Green alone, none taking up room.
+// Now, per Kris's answers (Dec 31): only pieces that ARE flat by name (mats, rugs, targets, paths, flowers… ZD28.FLAT) lie under you; all
+// others are sorted by their foot (you pass behind them). Taking up room: upright chunk pieces (rune stones, wells: at least 40 px and 1.1 ×
+// as tall as wide) and low walls and fences along their length; knee-high plants and bushes do not (walk through, drawn over you). Bible W11.
+// ?stand63=0 turns it off.
+(function () { if (typeof window === 'undefined' || /[?&]stand63=0/.test(location.search)) return; setTimeout(function () { if (typeof ZD28 === 'undefined' || !ZD28.standing || typeof ZP28.flat !== 'function') return;
+  var st0 = ZD28.standing; ZD28.standing = function (o) { if (st0(o)) return true; try { if (!o || !o.visible || o.type !== 'Image' || !o.texture || o.blendMode !== 0 || o.alpha < 0.3 || !o._zcv) return false; var k = o.texture.key || '', dh = o.displayHeight || 0, dw = o.displayWidth || 1, d = o._p63d !== undefined ? o._p63d : o.depth;
+      if (d < 1 || d > 11.5 || o.originY < 0.85) return false; if (/^wc\d/.test(k)) return dh >= 40 && dh >= dw * 1.1; if (/^(zs_|z3_)/.test(k) && /wall|fence/.test(k) && !ZD28.FLAT.test(k)) return dh >= 18; return false; } catch (e) { return false; } };
+  ZP28.flat = function (ws) { ws.children.list.forEach(function (o) { if (o.type !== 'Image' || !o.texture) return; var k = o.texture.key || '';
+      if (o._p28fl && !ZD28.FLAT.test(k)) { o._p28fl = 0; if (typeof WR_DEPTH === 'function') { o.setDepth(WR_DEPTH(o.y)); o._p63d = o.depth; } ZP28.unflat63 = (ZP28.unflat63 || 0) + 1; return; }      /* run 8's rule laid it flat: back to its foot */
+      if (o._p28fl || !o._zcv || o.blendMode !== 0 || o.depth < 1 || o.depth > 11.5 || !/^(zs_|z3_)/.test(k) || !ZD28.FLAT.test(k)) return; o._p28fl = 1; o.setDepth(ZP28.FLAT_D); ZP28.flats = (ZP28.flats || 0) + 1; }); };
+  ZP28.flatSorted = function (ws) { return ws.children.list.filter(function (o) { return o.type === 'Image' && o._zcv && o.visible && o.blendMode === 0 && o.depth >= 1 && o.depth <= 11.5 && /^(zs_|z3_)/.test(o.texture.key || '') && ZD28.FLAT.test(o.texture.key || ''); }).map(function (o) { return o.texture.key; }); }; }, 500); })();
+
+// ── 64 · Dec 31 (Kris: "the burning bush still hasn't been fixed!! … make sure we figure out why these issues are not getting closed"). A tab
+// left open keeps the game it loaded, so a push never reaches it until the page is reloaded. The game now reads the build's version
+// (play/version.json, written by build.mjs) when it starts and every five minutes; when a newer build is out it says so at the top
+// ("A new version is ready — reload to play it; your progress is saved"). The build's commit shows small in the title's corner. ?ver64=0 off.
+(function () { if (typeof window === 'undefined' || /[?&]ver64=0/.test(location.search) || typeof fetch !== 'function') return; var mine = null;
+  var get = function (cb) { fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(cb).catch(function () {}); };
+  var show = function (v) { if (document.getElementById('zver64')) return; var d = document.createElement('div'); d.id = 'zver64'; d.textContent = 'A new version of the game is ready \u2014 reload the page to play it (your progress is saved).';
+    d.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#14303a;color:#e8fbff;border:1px solid #6fe3f5;border-radius:8px;padding:7px 14px;font:600 13px Segoe UI,sans-serif;cursor:pointer';
+    d.onclick = function () { location.reload(); }; document.body.appendChild(d); };
+  var stamp = function (v) { try { var s = document.getElementById('zbuild64') || document.createElement('div'); s.id = 'zbuild64'; s.textContent = 'build ' + (v.c || v.v || '?'); s.style.cssText = 'position:fixed;right:6px;bottom:4px;z-index:9;color:rgba(255,255,255,.35);font:10px Segoe UI,sans-serif;pointer-events:none'; if (!s.parentNode) document.body.appendChild(s);
+      var tick = function () { var on = typeof game !== 'undefined' && game.scene && game.scene.isActive('Title'); s.style.display = on ? '' : 'none'; }; tick(); setInterval(tick, 1000); } catch (e) {} };
+  setTimeout(function () { get(function (v) { if (!v) return; mine = v; ZP28.build64 = v; stamp(v); setInterval(function () { get(function (n) { if (n && mine && n.v && n.v !== mine.v) show(n); }); }, 300000); }); }, 3000); })();
+
+// ── 65 · Dec 31: with the old chimney puffs (57), the first village's other drawn leftovers go too — the door torches flanking every old door
+// tile and the laundry line by the old tavern — drawn on the same layer at the old buildings' places; the painted buildings carry their own
+// lamps and the drying rack. ?old65=0 keeps them.
+(function () { if (typeof window === 'undefined' || /[?&]old65=0/.test(location.search)) return; setTimeout(function () { if (typeof WorldScene === 'undefined' || !WorldScene.prototype._initVillageEffects) return; var iv = WorldScene.prototype._initVillageEffects;
+  WorldScene.prototype._initVillageEffects = function () { var r = iv.apply(this, arguments); try { if (typeof VB_PAINTED !== 'undefined') { ZP28.old65 = [(this._torchData || []).length, (this._laundryItems || []).length]; if (this._torchData) this._torchData.length = 0; if (this._laundryItems) this._laundryItems.length = 0; } } catch (e) {} return r; }; }, 0); })();

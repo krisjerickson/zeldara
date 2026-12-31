@@ -949,3 +949,41 @@ Changed rows: **R-272** fixed on Dec 26 (bdaeb9b): the Relic Hall is off the hom
 | R-625 | (run 9) the GPU pass on your PC has tested the Dec 28 build every night since Dec 28 | Run | fixed run 9 (Zeldara-desktop 001ced1: forced checkout, stops on a mismatch) | report.md names origin/main |
 | R-626 | (run 9 reviewer) labels run together at the top of the Green ("…rf ForgerCaptain Vela"); two Tab prompts at once on the Green | K, A | open — S3 | Green shot |
 | R-627 | (run 9, P8 after a tower) the village ground showed as flat grey squares 9 s after coming back from a site, drawing off (robot) | C, B9 | open — S3, to check on your PC | village after a site |
+
+## W11 — Every object: walk on, pass behind, or walk round (Dec 31, Kris: "create a bible chapter that speaks to the blue outline requirement, difference of objects that we walk on top of and ones we go behind and ones that take up volume … every object should be categorized … a check for if an object touches the ground")
+
+Every painted object in the world, in buildings and in sites belongs to exactly one of these kinds. The kind decides three things: whether the hero (and every NPC) is drawn over it or can pass behind it, whether it takes up room where it touches the ground, and whether the light-blue outline shows when it covers someone.
+
+| Kind | Examples | Drawn | Takes up room | Outline |
+|---|---|---|---|---|
+| **Flat** | mats, rugs, Pia's target, paths, puddles, flowers lying flat, floor inlays, rune circles on the ground | always under everyone | no | never |
+| **Low plant** (Kris: walk through, drawn over you) | bushes, tall grass tufts, flower clumps, ferns | sorted by its foot: in front of you when you are north of it | no | no (too small) |
+| **Standing** | rune stones, wells, crates, barrels, stumps, statues, waystones, braziers, lamp posts, trees | sorted by its foot | yes, an ellipse at its foot | yes, only the covered part |
+| **Low wall / fence** (Kris: solid, behind them from the north) | the shepherd's stone wall, pen fences, garden walls | sorted by its foot | yes, along its whole length | yes, on the covered legs |
+| **Hanging** (Kris: post solid, the hanging part drawn over you) | lanterns on brackets, signs, banners, the Deeds hall's lanterns | the post sorted by its foot; the hanging part over anyone passing under or behind | only the post's foot | yes, only where the hanging part covers |
+| **Building** | every house, hall and shop | sorted by its foot line; the front half blocks, the back half you walk behind | the front half (doorway open) | yes |
+| **Person / creature** | NPCs, monsters, the twin, animals | sorted by feet like the hero | yes, a small foot ellipse (NPCs and the hero both) | yes, when it covers the hero |
+
+### Rules (verses)
+- **W11-R1 — the kind is decided by what the object is, never by its picture's size alone.** Named pictures say it in their name (ZD28.FLAT for flat; wall/fence for walls; the hanging list for brackets). Pieces baked into the world's chunks (wc… pages) are sorted by their foot; they take up room only when upright (at least 40 px and 1.1 × as tall as wide). Run 8's rule broke this (it laid 81 chunk pieces and the low walls under everyone) — fixed Dec 31, item 63.
+- **W11-R2 — touching the ground.** Anything whose painted bottom rests on the ground (its lowest opaque row within 6 px of its anchor) is Standing, a Low wall, a Low plant or a Building — never Flat. Only things painted lying down are Flat.
+- **W11-R3 — NPCs obey the same kinds as the hero.** A villager north of a wall is behind it; no NPC stands on a wall, a rune stone or a well.
+- **W11-R4 — changes keep the kinds.** Moving, repainting or re-baking a piece keeps its kind; every play-test lists, near the Green, the harbor, the shepherd's field and each building's front, any piece whose kind changed (`ZP28.flatSorted`, `ZD28.standing`).
+- **W4-R6 — the outline is cut from the frame on screen.** The outline is drawn at the last moment before each frame shows (play1228 item 60), from the hero's current Gemini frame, at his own size; the play-test compares the outline's frame with the hero's frame while walking behind a building (they must match).
+- **M9-R6 — every figure is set to its strip's size last.** Villagers' and the twin's Gemini strips are sized just before each frame shows, so nothing in the frame's update can draw them at their painted picture's scale (Oswin drew 99 px instead of 69).
+- **J-R10 — a talking NPC rests.** While the talk box is open, or once a villager has stood still a fifth of a second, he plays his talking or standing strip facing you, never his walk.
+- **Run-R4 — the build you test is the build that was pushed.** The game names its build in the title's corner and asks you to reload when a newer one is out (item 64); a "still there" note is checked against that build first.
+- **B-R12 — strips carry no haze.** No hero or villager move keeps pixels fainter than alpha 28 away from the figure, nor a pink (key) fringe; spells' and skills' smoke and glow are left as painted (tools/anim/anim_haze.py).
+
+### Rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-628 | "oswin started too large, about 2x normal size … both he and Runa got large … NPCs go back and forth getting large and small" (Dec 31) | M9 | fixed (item 60) | Oswin 69 px through the opening (was 99) |
+| R-629 | "while oswin is talking, he is stuck in a walking animation" (Dec 31) | J | fixed (item 61) | |
+| R-630 | "the blue outline … the same wrong size outline of a single pose that is not the right pose" (Dec 31) | W4 | fixed (item 60): the ring was cut from the frame before | outline frame = hero frame |
+| R-631 | "the shepard is on top of the wall" · "zoldor should be behind the rune" · "walking on top of the well" (Dec 31) | W11 | fixed (item 63) | no chunk piece flat near the Green |
+| R-632 | "the weird artifacts, now blue, that move across the screen" · "pink features that move across the hero" (Dec 31) | B | fixed (anim_haze.py; back moves lossless) | idle_b: 0 pink px |
+| R-633 | "the fire in the braziers at pia's area still didn't get fixed" (Dec 31) | N | raised to −22 % (item 54) | |
+| R-634 | "the burning bush still hasn't been fixed!!" (Dec 31) | C3 | the old chimney puffs are off in the pushed build; the old door torches and laundry now too (item 65); to confirm after a reload on the new build | build stamp |
+| R-635 | "make sure we figure out why these issues are not getting closed" (Dec 31) | Run | four causes found (fixes too narrow; checked only in a fresh test game; timing hidden by the 3–5 fps test browser; run 8's flat rule); build stamp + reload banner (item 64) | |
+| R-636 | crypt too close to the guild; guild hall and library too small for their doors; guild chair on the desk; wolf nearer the sheep and chasing; Zola not walking to the Relic Hall; Deeds-hall leaves; NPC talk animations in the dialog window (Dec 31) | D, J, A | open — run 10 | |

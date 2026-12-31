@@ -266,7 +266,10 @@ self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.a
 self.addEventListener('fetch',e=>{ const r=e.request, u=new URL(r.url); if(r.method!=='GET'||u.origin!==location.origin||!u.pathname.startsWith('/play/assets/')||r.headers.has('range')||!/\.(webp|png|jpg|jpeg|json)$/i.test(u.pathname))return;
   e.respondWith(caches.open(V).then(c=>c.match(r,{ignoreSearch:true}).then(hit=>hit||fetch(r).then(n=>{ if(n.status===200)c.put(r,n.clone()).catch(()=>{}); return n; }))).catch(()=>fetch(r))); });
 `);
-    console.log('✓ dist/play/sw.js — assets version ' + V); }
+    console.log('✓ dist/play/sw.js — assets version ' + V);
+    /* Dec 31 (Kris: fixes "not getting closed" — a tab left open keeps the old game): the build's version for the game to compare (play1228 item 64) */
+    { let c = (process.env.VERCEL_GIT_COMMIT_SHA || '').slice(0, 7); if (!c) { try { c = (await import('node:child_process')).execSync('git rev-parse --short=7 HEAD', { cwd: D('.') }).toString().trim(); } catch (e) { c = ''; } }
+      fs.writeFileSync(D('dist', 'play', 'version.json'), JSON.stringify({ v: V + ':' + crypto.createHash('sha1').update(fs.readFileSync(D('dist', 'play', 'index.html'))).digest('hex').slice(0, 12), c: c, at: new Date().toISOString() })); console.log('✓ dist/play/version.json — build ' + (c || '?')); } }
   // round 176c (Kris: "mobile version also lost its full-screen button … i can't go to full-screen mode"): an iPhone's browser cannot make a
   // page full screen; added to the Home Screen the game opens full screen (this manifest, and the apple-mobile-web-app tags in the page)
   fs.writeFileSync(D('dist', 'play', 'manifest.webmanifest'), JSON.stringify({ name: 'The Quests of Zola and Zoldor', short_name: 'Zola & Zoldor', start_url: '/play/', scope: '/play/', display: 'fullscreen', orientation: 'landscape', background_color: '#05080c', theme_color: '#05080c',
