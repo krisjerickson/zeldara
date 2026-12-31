@@ -98,6 +98,12 @@ with harness.game(painted=True, w=1280, h=760) as g:
         var wet=function(p){ var v=t[p[1]]&&t[p[1]][p[0]]; return v===T.SHALLOW_WATER||v===T.DEEP_WATER||v===T.BRIDGE; };
         return {v2:!!S.v2, outside:outW, pic:im&&im.texture.key, mirrored:!!(im&&im.flipX), inlet:wet([S.inlet[0]-1,S.inlet[1]])&&wet(S.inlet), outlet:wet(S.outlet)}; })()""")
     check('the Smeltery is the new whole painting, mirrored, outside the largest town wall, its stream at the inlet and the outlet (Dec 30)', r and r['v2'] and r['outside'] and 'vb_smelt2' in (r['pic'] or '') and r['mirrored'] and r['inlet'] and r['outlet'], r)
+    # Dec 31 (Kris: "i didn't see the updated smelter as a scene"): the stream below the outlet is the spring's turquoise down to the lake
+    r = g.js("(()=>{ var wd=game.scene.getScene('World').wd, S=wd.smelt178, W=WORLD_W, n=0, t=0; for(var y=S.outlet[1];y<S.outlet[1]+4;y++)for(var x=S.outlet[0]-2;x<=S.outlet[0]+3;x++){ if(wd.tiles[y][x]===T.SHALLOW_WATER){ t++; if(wd.kind[y*W+x]===ZPOND.K._gi)n++; } } return [n,t]; })()")
+    check('the stream below the Smeltery\'s outlet is the spring\'s turquoise, two tiles wide (Dec 31)', r and r[1] >= 7 and r[0] == r[1], r)
+    # Dec 31 (Kris: "birds are still flying weird, and bouncing up and down"): only the calm flying moves, at 24 pictures a second
+    r = g.js("(()=>{ var j=ZC178.j||{}, o={}; ['butterfly','dragonfly','crow','gull'].forEach(function(w){ var M=(j[w]&&j[w].moves)||{}; o[w]=Object.keys(M).map(function(m){ return m+':'+M[m].fps; }); }); return o; })()")
+    check('the flyers keep only their calm moves, each at 24 pictures a second (Dec 31)', r and not any(m.split(':')[0] in ('flap', 'dart') or float(m.split(':')[1]) < 20 for L in r.values() for m in L) and len(r.get('crow', [])) == 2, r)
     # Dec 30 (Kris): clips seen from the back or front are mirrored when the hero last headed left
     g.js("(()=>{ var ws=game.scene.getScene('World'); ws.player.x=(CENTER_X+0.5)*TILE; ws.player.y=(CENTER_Y+6)*TILE; })()"); g.wait(1500)
     def head(side):

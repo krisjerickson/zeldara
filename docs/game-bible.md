@@ -335,6 +335,8 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | M5 | Depth and height right everywhere (front/behind, on top of walls never) | [V] |
 | M6 | Colours of the hero and NPCs true (no glow wash) | [V] |
 | M7 | US English in every line | [S] text search |
+| M-R14 | A spell's light is cut from the magenta screen by un-mixing (alpha from the green channel for light, the hero solid in his own colours), never by the colour-distance key, and its box takes every pixel above 3 %: its faint glow and rays are never cut at a hard edge or left pink (Kris, Dec 31, Lab h2_1231) | [V] `tools/anim/anim_spellcut.py`; Lab compare |
+| M-R15 | A flyer's moves never change its size or flip its view within a move, and play at 24 pictures a second (moves that do are left out) (Kris, Dec 22–31) | [S] `test_n1228` |
 
 ## N — Sandbox and Lab
 
@@ -1009,3 +1011,8 @@ Every painted object in the world, in buildings and in sites belongs to exactly 
 | R-615 | the journal's one-second click | L | on Kris's GPU: 7–94 ms from press to the lit button (item 58) — close if not seen again | ZP28.clk |
 | R-641 | harbor take C into the village (Kris's Lab pick dock1230) | D, F | next round: the walkable boards re-laid under the slanted picture, seven berths, the notch at the end landing | |
 | R-642 | bed: wait for option C (Kris's Lab note bed1230) | A | waits for the Gemini spend cap | |
+| R-643 | "i didn't see the updated smelter as a scene, if we can create that, making sure it looks right and positioned correctly with the stream inlet and outlet as well as how the spring with the little pond looks" (Dec 31) | C10-R, W9-R5 | fixed (item 71): the stream below the outlet is the spring's turquoise, two tiles wide, nothing growing in it; the spring's painting steps off the road, its spout in its pond; scene in the Lab (✅ Check · chk_smelt) | `test_n1228` |
+| R-644 | "let's also create lab inputs for all visual components i've requested updating to show how these have been fixed … do this for all fixes i've requested over the past 4 days" (Dec 31) | N3 | built: the Lab's ✅ Check tab, one picture and one question per fix (17) | Lab |
+| R-645 | (Lab h2_1231) "new ranged bow b has the arrow fly off to the right, while zoldor aims to the left … the new spell ones seem to cut off without including all of the images of spell effects" | B, M | fixed: the bow's stray arrow frames cleaned; the spells and Godsbane cut again with `tools/anim/anim_spellcut.py` (light un-mixed from the screen, the box takes every pixel above 3 %); all 15 back moves in the game | Lab (h2_compare4) |
+| R-527 | "birds are still flying weird, and bouncing up and down" | C | **fixed Dec 31**: the jerky extra moves taken out (gull flap and right roll, crow banks, dragonfly dart and banks); the calm ones blended to 24 pictures a second | `test_n1228` |
+| R-646 | (found Dec 31, making the check pictures) a building's old front light could glow again for up to a second before it was hidden (1 test in 3) | B6-R3 | fixed (item 72: held hidden every frame) | `test_n1228` |

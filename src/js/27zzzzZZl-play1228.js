@@ -762,3 +762,36 @@ if (ZDOOR66.on && typeof _vbPicW === 'function') { var _p66w = _vbPicW; _vbPicW 
   var setH0 = function () { if (typeof ZGEM === 'undefined' || !ZGEM.idx) return false; var n = 0; Object.keys(ZGEM.idx).forEach(function (ch) { if (/^hero_/.test(ch)) return; var I = F[ch + '/idle/f/0']; if (C[ch] && I && I[4] > 0 && C[ch].h0 !== I[4]) { C[ch].h0 = I[4]; n++; } }); ZP28.h070 = n; ZD28._k = {}; return true; };
   if (!setH0()) { var tries = 0, iv = setInterval(function () { if (setH0() || ++tries > 60) clearInterval(iv); }, 500); }
   var k1 = ZD28.k; ZD28.k = function (ch, mv) { var v = k1.apply(this, arguments); return /^hero_/.test(ch) ? v : Math.min(1, v); }; ZD28._k = {}; }, 900); })();
+
+// ── 71 · Dec 31 (Kris: "i didn't see the updated smelter as a scene … making sure it looks right and positioned correctly with the stream
+// inlet and outlet as well as how the spring with the little pond looks"). The scene showed two faults: the stream below the Smeltery's
+// outlet took the lake's pale shallow water (its own colour lost: Kris chose "whole stream, spring turquoise"), so it hardly read as water;
+// and the spring's painting reached a tile onto the road. Now the stream from the outlet down to the lake is the spring's turquoise too,
+// and the spring's painting steps off the road, its spout still in its pond. Bible W-R (nothing on a road), C10-R. ?sm71=0 turns it off.
+var ZSM71 = { on: !/[?&]sm71=0/.test(typeof location !== 'undefined' ? location.search : ''), n: 0, shift: 0 };
+if (ZSM71.on && typeof ZPOND !== 'undefined' && ZPOND.cut) { var _p71cut = ZPOND.cut; ZPOND.cut = function (wd) { var r = _p71cut.apply(this, arguments);
+  try { var S = wd && wd.smelt178, T0 = wd && wd.tiles, W = WORLD_W; if (!S || !S.outlet || !T0 || !wd.kind || !ZPOND.K || ZPOND.K._gi === undefined) return r;
+    var wet = function (x, y) { var q = T0[y]; return q && q[x] === T.SHALLOW_WATER; }, broad = function (x, y) { var n = 0; for (var j = -2; j <= 2; j++) for (var i = -2; i <= 2; i++) { var q = T0[y + j]; if (q && (q[x + i] === T.SHALLOW_WATER || q[x + i] === T.DEEP_WATER)) n++; } return n > 14; };
+    var seen = {}, q = [], all = []; [S.outlet, S.wheel, [S.outlet[0], S.outlet[1] + 1], [S.outlet[0] - 1, S.outlet[1]]].forEach(function (p) { if (p && wet(p[0], p[1]) && !seen[p[1] * W + p[0]]) { seen[p[1] * W + p[0]] = 1; q.push(p); all.push(p); } });
+    while (q.length && all.length < 200) { var c = q.pop(); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var x = c[0] + d[0], y = c[1] + d[1], k = y * W + x; if (seen[k] || !wet(x, y)) return; seen[k] = 1; if (broad(x, y)) return; all.push([x, y]); q.push([x, y]); }); }
+    /* one tile wide, the painter's shore swallows it: the stream below the outlet is two tiles wide, and nothing grows in it or at its edge */
+    var add = []; all.forEach(function (c) { var y = c[1]; if (y < S.outlet[1]) return; [1, -1].some(function (sx) { var x = c[0] + sx, q = T0[y]; if (!q || seen[y * W + x]) return false; if (q[x] === T.GRASS) { q[x] = T.SHALLOW_WATER; seen[y * W + x] = 1; add.push([x, y]); return true; } return false; }); });
+    all = all.concat(add); var near = {}; all.forEach(function (c) { for (var j = -1; j <= 1; j++) for (var i = -1; i <= 1; i++) near[(c[1] + j) * W + c[0] + i] = 1; });
+    var dry = function (o) { if (!o || o.vill) return true; var ox = o.x !== undefined ? Math.floor(o.x) : o.tx, oy = o.y !== undefined ? Math.floor(o.y) : o.ty; if (ox === undefined) return true; return !near[(oy + (o.h || 1) - 1) * W + ox]; };
+    if (Array.isArray(wd.props)) wd.props = wd.props.filter(dry); if (wd.propsByChunk) for (var ck in wd.propsByChunk) if (Array.isArray(wd.propsByChunk[ck])) wd.propsByChunk[ck] = wd.propsByChunk[ck].filter(dry);
+    all.forEach(function (c) { wd.kind[c[1] * W + c[0]] = ZPOND.K._gi; }); ZSM71.n = all.length; } catch (e) { if (typeof console !== 'undefined') console.warn('sm71', e); } return r; }; }
+ZSM71.spring = function (ws) { if (!ZSM71.on || !ws || !ws.wd || !ws.wd.smelt178 || ws._zsm71) return; var sp = null; ws.children.list.forEach(function (o) { if (!sp && o && o.texture && /sm_spring/.test(o.texture.key) && o.active) sp = o; }); if (!sp) return; ws._zsm71 = 1;
+  var T0 = ws.wd.tiles, road = function (o, dx) { var x0 = Math.floor((o.x + dx - o.displayWidth * o.originX) / TILE), x1 = Math.floor((o.x + dx + o.displayWidth * (1 - o.originX) - 1) / TILE), y1 = Math.floor((o.y + o.displayHeight * (1 - o.originY) - 1) / TILE), y0 = Math.floor(y1 - o.displayHeight * 0.45 / TILE), n = 0;
+    for (var y = y0; y <= y1; y++) for (var x = x0; x <= x1; x++) { var v = T0[y] && T0[y][x]; if (v === T.PATH || v === T.BRIDGE) n++; } return n; };
+  var road2 = function (dx, dy) { sp.y += dy; var n = road(sp, dx); sp.y -= dy; return n; }, spout = function (dx, dy) { var sx = sp.x + dx + (sp.flipX ? -1 : 1) * sp.displayWidth * 0.17, sy = sp.y + dy - sp.displayHeight * 0.06 - TILE * 0.2, q = T0[Math.floor(sy / TILE)]; return q && q[Math.floor(sx / TILE)] === T.SHALLOW_WATER; };
+  var best = null; if (road(sp, 0) > 0) { for (var dy = 0; dy <= 96; dy += 8) for (var dx = -96; dx <= 64; dx += 8) { if (road2(dx, dy) || !spout(dx, dy)) continue; var c = Math.abs(dx) + Math.abs(dy); if (!best || c < best[2]) best = [dx, dy, c]; } }
+  if (best) { sp.x += best[0]; sp.y += best[1]; if (sp.setDepth && typeof WR_DEPTH === 'function') sp.setDepth(WR_DEPTH(sp.y)); ZSM71.shift = best; } ZSM71.left = road(sp, 0); };
+(function () { var tick = function () { try { var ws = typeof game !== 'undefined' && game.scene && game.scene.getScene('World'); if (ws && ws.sys && ws.sys.isActive()) ZSM71.spring(ws); } catch (e) {} }; setInterval(tick, 1000); })();
+
+// ── 72 · Dec 31 (found making the Lab's check pictures; Kris, Dec 28: "a slight glowing light at the front of the building that goes away
+// when you get close"): item 8 hides each building's old front light, but it ran every 45th frame, so when the night's lights showed one
+// again it could glow for up to a second (a third of the time in the test). Each front light it has found is now held hidden every frame.
+(function () { if (typeof ZP28 === 'undefined' || !ZP28.noFront) return; var nf = ZP28.noFront; ZP28._fl = [];
+  ZP28.noFront = function (ws) { var r = nf.apply(this, arguments); try { ws.children.list.forEach(function (o) { if (o._p28f && !o._p72) { o._p72 = 1; ZP28._fl.push(o); } }); } catch (e) {} return r; };
+  var hook = function () { if (typeof game === 'undefined' || !game.events) return setTimeout(hook, 500); game.events.on('prerender', function () { var L = ZP28._fl; for (var i = L.length - 1; i >= 0; i--) { var o = L[i]; if (!o.scene) { L.splice(i, 1); continue; } if (o.visible || o.alpha > 0) { o.setVisible(false); o.setAlpha(0); } } }); };
+  hook(); })();
