@@ -20,7 +20,7 @@ foreach ($c in $clips) {
   try {
     $kp = if ($c.keypic) { "$in\$($c.keypic)" } else { "$in\$($c.id)_key.png" }; $b64 = [Convert]::ToBase64String([IO.File]::ReadAllBytes((Resolve-Path $kp)))
     $body = @{ model = 'gemini-omni-1.2-flash'; input = @(@{ type = 'image'; mime_type = 'image/png'; data = $b64 }, @{ type = 'text'; text = $c.words }); response_format = @{ type = 'video'; duration = '4s'; resolution = '720p'; aspect_ratio = '16:9' } } | ConvertTo-Json -Depth 6
-    $r = Invoke-RestMethod -Method Post -Uri 'https://generativelanguage.googleapis.com/v1beta/interactions' -Headers @{ 'x-goog-api-key' = $key } -ContentType 'application/json' -Body $body -TimeoutSec 900
+    $r = Invoke-RestMethod -Method Post -Uri 'https://generativelanguage.googleapis.com/v1beta/interactions' -Headers @{ 'x-goog-api-key' = $key } -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body)) -TimeoutSec 900
     $vid = $null; foreach ($s in $r.steps) { if ($s.type -eq 'model_output') { foreach ($k in $s.content) { if ($k.type -eq 'video') { $vid = $k.data } } } }
     if (-not $vid -and $r.output_video) { $vid = $r.output_video.data }
     if (-not $vid) { Write-Host '  no video in the answer:' ($r | ConvertTo-Json -Depth 3).Substring(0, 400) -ForegroundColor Red; continue }
