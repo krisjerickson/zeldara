@@ -199,7 +199,7 @@ var INTERIOR_LAYOUTS={
     props:[['forgehearth',4,2,4,1],['anvil',7,5,1,1],['barrel',9,5,1,1,{water:true,col:'#5a4a3a'}],['rack',11,3,2,1,{items:'mixed'}],['coalpile',1,3,2,1],['crates',1,6,2,1],['rack',11,6,2,1,{items:'sword'}],['barrel',3,7,1,1]],
     lights:[[6,2.8,200,0.45,{flicker:0.3}],[7.5,5,80,0.3,{flicker:0.4}]], particles:'sparks', dark:0.1 },
   guild:{ deco:[['banner',1.4,1,'#2a4a2a'],['trophy',3,1],['window',5,1],['banner',6.8,0.8,'#c8a050'],['window',8,1],['painting',10,1.8],['banner',12,1,'#2a4a2a']], rug:[4,5,6,3], npc:[7,3.2],
-    props:[['desk',6,3,3,1],['bookshelf',1,2,2,1],['bookshelf',11,2,2,1],['maptable',4,6,3,1],['noticeboard',9,6,3,1],['chair',3,6,1,1],['candelabra',1,5,1,1],['candelabra',12,4,1,1],['plant',12,8,1,1]],
+    props:[['desk',6,3,3,1],['bookshelf',1,2,2,1],['bookshelf',11,2,2,1],['maptable',4,6,3,1],['noticeboard',9,6,3,1],['chair',3,7,1,1],['candelabra',1,5,1,1],['candelabra',12,4,1,1],['plant',12,8,1,1]],
     lights:[[1.5,4,110,0.35,{flicker:0.2}],[12.5,4,110,0.35,{flicker:0.2}],[6,1.5,150,0.25,{}],[7.5,3,100,0.25,{pulse:0.15}]] },
   quest_board:{ deco:[['window',2,1],['banner',5,1,'#5a2a2a'],['banner',8,1,'#5a2a2a'],['window',10,1]], rug:[4,5,6,3], npc:[7,3.4],
     props:[['noticeboard',5,2,4,1],['lectern',7,4,1,1],['bench',3,6,3,1],['bench',9,6,3,1],['candelabra',1,3,1,1],['candelabra',12,3,1,1],['plant',1,7,1,1],['plant',12,7,1,1]],

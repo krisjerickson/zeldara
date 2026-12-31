@@ -707,3 +707,36 @@ ZP28.FIRE_DY = { vl9_lamp_4: -0.22 };      /* Dec 31 (Kris: "the fire in the bra
 // lamps and the drying rack. ?old65=0 keeps them.
 (function () { if (typeof window === 'undefined' || /[?&]old65=0/.test(location.search)) return; setTimeout(function () { if (typeof WorldScene === 'undefined' || !WorldScene.prototype._initVillageEffects) return; var iv = WorldScene.prototype._initVillageEffects;
   WorldScene.prototype._initVillageEffects = function () { var r = iv.apply(this, arguments); try { if (typeof VB_PAINTED !== 'undefined') { ZP28.old65 = [(this._torchData || []).length, (this._laundryItems || []).length]; if (this._torchData) this._torchData.length = 0; if (this._laundryItems) this._laundryItems.length = 0; } } catch (e) {} return r; }; }, 0); })();
+
+// ── 66 · Dec 31 (Kris: "the guild hall is too small compared to other buildings, make sure that the door size sets the scale for the
+// buildings, as guild hall is a larger building overall" · "the library also needs to be bigger. check the size of its doors"). Each
+// painting is sized to its plot's width, so the guild's narrow 4-tile plot drew its door about two thirds of the others' (≈45 px where the
+// tavern's, the armory's and the store's are ≈55 against a 64 px hero). By the door rule (Bible D-R10: every building's door the same share
+// of a person's height), the guild is drawn 1.3 ×, the library 1.12 ×; the door stays on its plot's door tile, and the footprint you walk
+// round follows the picture. ?door66=0 turns it off (with a re-bake).
+var ZDOOR66 = { on: !(typeof location !== 'undefined' && /[?&]door66=0/.test(location.search)), K: { guild: 1.3, library: 1.12 } };
+if (ZDOOR66.on && typeof _vbPicW === 'function') { var _p66w = _vbPicW; _vbPicW = function (Zs, o, w) { var v = _p66w.apply(this, arguments); var k = o && o.core && ZDOOR66.K[o.core]; return k ? v * k : v; }; }
+
+// ── 67 · Dec 31 (Kris: "crypt needs to be pushed back away from the guild hall so you can easily walk between them"). The crypt stood with
+// its foot half a tile behind the guild's plot — under the guild's own roof, as painted. It now stands two tiles clear of the guild
+// PICTURE's top (its painted height, at item 66's size), on free ground, trying a little further back and to the sides if needed.
+(function () { setTimeout(function () { if (typeof ZECHO === 'undefined' || !ZECHO.spot) return; var sp1 = ZECHO.spot;
+  ZECHO.spot = function (ws) { if (ws._zcrypt67) return ws._zcrypt67; try { var gb = (ws.buildings || []).find(function (b) { return b.type === 'guild'; }), Zs = typeof _scn === 'function' ? _scn() : null;
+      if (gb && Zs && typeof Z3 !== 'undefined' && typeof VB_PAINTED !== 'undefined') { var w = gb.w * TILE, Z = Zs.size(VB_PAINTED.guild, 0, { w: _vbPicW(Zs, { core: 'guild' }, w) }), top = gb.worldY + gb.h * TILE - (Z ? Z.h : gb.h * TILE), cx = gb.worldX + w / 2;
+        for (var back = 0; back < 5; back++) for (var k = 0; k < 5; k++) { var x = cx + [0, -TILE, TILE, -2 * TILE, 2 * TILE][k], y = top - TILE * (2 + back), ok = true;
+          for (var j = 0; j <= 3 && ok; j++) for (var i = -2; i <= 2; i++) if (!Z3.free(ws, x + i * TILE, y - j * TILE)) { ok = false; break; }
+          if (ok) { ws._zcrypt = ws._zcrypt67 = { x: x, y: y, behind: "guild" }; ZP28.crypt67 = [Math.round((y - top) / TILE), k]; return ws._zcrypt67; } } } } catch (e) {} return sp1.apply(this, arguments); }; }, 1200); })();
+
+// ── 68 · Dec 31 (Kris: "start the wolf closer to the sheep and make it somewhat chasing them around"). The lesson wolf came out at the lamb,
+// but the world's wander moved it off while you were still on your way (in Kris's picture it stood ~11 tiles right of the flock). Until
+// you are 4 tiles from it, the wolf now prowls the lamb by the pen — circling a tile or two off it, darting in, the lamb skittering away
+// and back toward the flock — and only then turns on you as before. ?prowl68=0 turns it off.
+(function () { if (typeof window === 'undefined' || /[?&]prowl68=0/.test(location.search)) return; setTimeout(function () { if (typeof WorldScene === 'undefined' || typeof ZFWIN === 'undefined') return; var u0 = WorldScene.prototype.update, t = 0;
+  WorldScene.prototype.update = function (time, dt) { var r = u0.apply(this, arguments); try { var W = ZFWIN.W, m = W && W.m, P = this.player; if (!m || m.dead || !P || !m.cont || !m.cont.scene) return r;
+      var L = ZFWIN.lamb && ZFWIN.lamb.active ? ZFWIN.lamb : null, A = L ? { x: L._p68x !== undefined ? L._p68x : L.x, y: L._p68y !== undefined ? L._p68y : L.y } : (typeof ZFW178 !== 'undefined' ? ZFW178.at(this) : null); if (!A) return r;
+      if (L && L._p68x === undefined) { L._p68x = L.x; L._p68y = L.y; }
+      if (Math.hypot(P.x - m.x, P.y - m.y) < TILE * 4) { if (L) { L.x += (L._p68x - L.x) * 0.1; L.y += (L._p68y - L.y) * 0.1; } return r; }      /* you are here: the fight is yours */
+      t += (dt || 16) / 1000; var ph = t * 0.9, dart = Math.max(0, Math.sin(t * 1.7)) * 0.6, rad = TILE * (1.9 - dart), tx = A.x + Math.cos(ph) * rad, ty = A.y + Math.sin(ph) * rad * 0.55;
+      var nx = m.x + (tx - m.x) * 0.08, ny = m.y + (ty - m.y) * 0.08; if (m.spr && Math.abs(nx - m.x) > 0.2) m.spr.setFlipX(nx < m.x); m.x = nx; m.y = ny; m.cont.setPosition(nx, ny);
+      if (L) { var ax = L._p68x - (tx - A.x) * 0.18, ay = L._p68y - (ty - A.y) * 0.12; L.x += (ax - L.x) * 0.12; L.y += (ay - L.y) * 0.12; }      /* the lamb shies away from where the wolf is */
+      ZP28.prowl68 = (ZP28.prowl68 || 0) + 1; } catch (e) {} return r; }; }, 900); })();
