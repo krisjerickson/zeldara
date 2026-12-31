@@ -795,3 +795,12 @@ ZSM71.spring = function (ws) { if (!ZSM71.on || !ws || !ws.wd || !ws.wd.smelt178
   ZP28.noFront = function (ws) { var r = nf.apply(this, arguments); try { ws.children.list.forEach(function (o) { if (o._p28f && !o._p72) { o._p72 = 1; ZP28._fl.push(o); } }); } catch (e) {} return r; };
   var hook = function () { if (typeof game === 'undefined' || !game.events) return setTimeout(hook, 500); game.events.on('prerender', function () { var L = ZP28._fl; for (var i = L.length - 1; i >= 0; i--) { var o = L[i]; if (!o.scene) { L.splice(i, 1); continue; } if (o.visible || o.alpha > 0) { o.setVisible(false); o.setAlpha(0); } } }); };
   hook(); })();
+
+// ── 73 · Dec 31 (Kris, Lab chk_lvl: "close, but we should expand it out to the entire screen, and rotate which screen banner to use"). The
+// level-up banner now fills the screen (as large as fits, its words grown to match), and each level-up takes the next of the 19 painted
+// banners Kris picked (round 140), in turn, remembered between sessions.
+(function () { if (typeof ZLVL === 'undefined' || !ZLVL.show) return; ZLVL.pick = function () { var I = typeof ZBANNER !== 'undefined' && ZBANNER.ids ? ZBANNER.ids() : []; if (!I.length) return null;
+    var n = 0; try { n = (parseInt(localStorage.getItem('zlvl_n') || '0', 10) || 0); localStorage.setItem('zlvl_n', String(n + 1)); } catch (e) { n = (ZLVL._n = (ZLVL._n || 0) + 1); } return I[n % I.length]; };
+  var s0 = ZLVL.show; ZLVL.show = function (title, sub) { var ok = s0.apply(this, arguments); if (!ok) return ok;
+    try { if (!document.getElementById('zlvl73-css')) { var st = document.createElement('style'); st.id = 'zlvl73-css'; st.textContent = '#zlvl .zl-b{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}#zlvl .zl-b img{width:98vw;height:96vh;object-fit:contain}#zlvl .zl-t b{font-size:clamp(56px,10vw,150px)}#zlvl .zl-t small{font-size:clamp(20px,2.6vw,38px);margin-top:14px}'; document.head.appendChild(st); }
+      var id = ZLVL.pick(), im = document.querySelector('#zlvl .zl-b img'); if (id && im && typeof Z2 !== 'undefined' && Z2.pic) { var u = Z2.pic(id); if (u) im.src = u; ZLVL.last = id; } } catch (e) {} return ok; }; })();

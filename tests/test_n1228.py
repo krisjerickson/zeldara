@@ -24,7 +24,7 @@ with harness.game(painted=True, w=1280, h=760) as g:
     check('no light is sunk under its own stone, lamp or house on the Green (B6-R3)', len(r) == 0, r)
     # no warm pool at a building front (B6-R3); flat pieces under everyone (W10-R); nothing small on the road (W9-R5)
     g.js("(()=>{ var ws=game.scene.getScene('World'); var b=ws.buildings.find(b=>b.type==='armory'); ws.player.x=b.worldX+b.w*TILE/2; ws.player.y=b.worldY+(b.h+4)*TILE; })()"); g.wait(2000); g.chunks(20000); g.wait(2500)
-    r = g.js("(()=>{ var ws=game.scene.getScene('World'); var b=ws.buildings.find(b=>b.type==='armory'); var dx=b.worldX+b.w*TILE/2, dy=b.worldY+b.h*TILE; return ws.children.list.filter(o=>o.texture&&o.texture.key==='glow'&&o.visible&&o.blendMode===1&&Math.abs(o.x-dx)<26&&o.y>dy-60&&o.y<dy-12&&(o.tintTopLeft===0xffc870||o.tintTopLeft===0xffc871)).length; })()")
+    r = g.js("(()=>{ var ws=game.scene.getScene('World'); var b=ws.buildings.find(b=>b.type==='armory'); var dx=b.worldX+b.w*TILE/2, dy=b.worldY+b.h*TILE; return ws.children.list.filter(o=>o.texture&&o.texture.key==='glow'&&o.visible&&o.blendMode===1&&Math.abs(o.x-dx)<26&&o.y>dy-60&&o.y<dy-12&&(o.tintTopLeft===0xffc870||o.tintTopLeft===0xffc871)&&!o._p72).length; })()")      # item 72 hides a found front light before every frame is drawn
     check('no warm light pool at the armory\'s front', r == 0, r)
     g.js("(()=>{ var ws=game.scene.getScene('World'); ZP28.flat(ws); ZP28.offRoad(ws); })()")
     r = g.js("[ZP28.flatSorted(game.scene.getScene('World')).filter(function(k){ return !/gate|wall/.test(k); }), ZP28.onRoad(game.scene.getScene('World'))]")

@@ -336,7 +336,7 @@ Severity for findings: **S1** blocks play or loses progress · **S2** wrong beha
 | M6 | Colours of the hero and NPCs true (no glow wash) | [V] |
 | M7 | US English in every line | [S] text search |
 | M-R14 | A spell's light is cut from the magenta screen by un-mixing (alpha from the green channel for light, the hero solid in his own colours), never by the colour-distance key, and its box takes every pixel above 3 %: its faint glow and rays are never cut at a hard edge or left pink (Kris, Dec 31, Lab h2_1231) | [V] `tools/anim/anim_spellcut.py`; Lab compare |
-| M-R15 | A flyer's moves never change its size or flip its view within a move, and play at 24 pictures a second (moves that do are left out) (Kris, Dec 22–31) | [S] `test_n1228` |
+| M-R15 | A flyer's moves never change its size or flip its view within a move, and play at 24 pictures a second (moves that do are left out); every frame holds the flyer's BODY on one spot (not its centre of mass), so only the wings move and the game moves and turns the body about its middle (Kris, Dec 22–31) | [S] `test_n1228`; `crit1231_body.py` |
 
 ## N — Sandbox and Lab
 
@@ -1016,3 +1016,6 @@ Every painted object in the world, in buildings and in sites belongs to exactly 
 | R-645 | (Lab h2_1231) "new ranged bow b has the arrow fly off to the right, while zoldor aims to the left … the new spell ones seem to cut off without including all of the images of spell effects" | B, M | fixed: the bow's stray arrow frames cleaned; the spells and Godsbane cut again with `tools/anim/anim_spellcut.py` (light un-mixed from the screen, the box takes every pixel above 3 %); all 15 back moves in the game | Lab (h2_compare4) |
 | R-527 | "birds are still flying weird, and bouncing up and down" | C | **fixed Dec 31**: the jerky extra moves taken out (gull flap and right roll, crow banks, dragonfly dart and banks); the calm ones blended to 24 pictures a second | `test_n1228` |
 | R-646 | (found Dec 31, making the check pictures) a building's old front light could glow again for up to a second before it was hidden (1 test in 3) | B6-R3 | fixed (item 72: held hidden every frame) | `test_n1228` |
+| R-647 | (Lab chk_smelt) "the water inlet to the top of the smelter needs to be gravity fed … Replace the spring with an entire new scene that is a small rocky mountain with the spring on top, and a waterfall … a pool, which the smelter water inlet is connected to … toggled by the barrier being raised or lowered. remake as 1 entire object" (✓ mountain on the right; the gate rises on its own when rebuilt; the curving road by the spring ends at the Smeltery) | C10-R | ordered (r1231: vb_smelt3 / _lit / _ruin); laid out when it arrives | Lab |
+| R-648 | (Lab chk_fly) "the seagull has a beak for a butt … the dragonfly grows an extra long butt … the movement needs to center around the body of the flyer" | C, M-R15 | crow and butterfly held by the body (`crit1231_body.py`); a new gull painting (an_gull3_1) and five dragonfly clips with a fixed body ordered | Lab |
+| R-649 | (Lab chk_lvl) "expand it out to the entire screen, and rotate which screen banner to use" | J | fixed (item 73) | Lab |

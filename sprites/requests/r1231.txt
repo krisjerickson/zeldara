@@ -1,0 +1,5 @@
+# Dec 31 (r1231): the Smeltery and its mountain (day, night, ruin) and a new gull seen from above
+sc_smelt1231
+sc_smelt1231_lit
+sc_smelt1231_ruin
+sc_gull1231
