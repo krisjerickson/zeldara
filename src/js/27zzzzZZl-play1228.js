@@ -715,6 +715,10 @@ ZP28.FIRE_DY = { vl9_lamp_4: -0.22 };      /* Dec 31 (Kris: "the fire in the bra
 // of a person's height), the guild is drawn 1.3 ×, the library 1.12 ×; the door stays on its plot's door tile, and the footprint you walk
 // round follows the picture. ?door66=0 turns it off (with a re-bake).
 var ZDOOR66 = { on: !(typeof location !== 'undefined' && /[?&]door66=0/.test(location.search)), K: { guild: 1.3, library: 1.12 } };
+/* every painted building's picture as a box (its plot's foot, centred, at its drawn size), grown by a tile — for things placed near buildings */
+ZDOOR66.hitsPic = function (ws, Zs, x0, y0, x1, y1) { try { var wd = ws.wd; if (!wd || !wd.props || typeof _vbPaintedId !== 'function') return false; var G = typeof LT !== 'undefined' ? LT : 32;
+    return wd.props.some(function (p) { if (p.prop !== 'vbuild') return false; var w = p.w * G, o = p.o || {}, id = _vbPaintedId(Zs, o, w); if (!id) return false; var Z = Zs.size(id, 0, { w: _vbPicW(Zs, o, w) }); if (!Z) return false;
+      var cx = (p.x + p.w / 2) * G, foot = (p.y + p.h) * G, L = cx - Z.w / 2 - G, R = cx + Z.w / 2 + G, T = foot - Z.h - G, B = foot + G * 0.5; return !(x1 < L || x0 > R || y1 < T || y0 > B); }); } catch (e) { return false; } };
 if (ZDOOR66.on && typeof _vbPicW === 'function') { var _p66w = _vbPicW; _vbPicW = function (Zs, o, w) { var v = _p66w.apply(this, arguments); var k = o && o.core && ZDOOR66.K[o.core]; return k ? v * k : v; }; }
 
 // ── 67 · Dec 31 (Kris: "crypt needs to be pushed back away from the guild hall so you can easily walk between them"). The crypt stood with
@@ -725,6 +729,7 @@ if (ZDOOR66.on && typeof _vbPicW === 'function') { var _p66w = _vbPicW; _vbPicW 
       if (gb && Zs && typeof Z3 !== 'undefined' && typeof VB_PAINTED !== 'undefined') { var w = gb.w * TILE, Z = Zs.size(VB_PAINTED.guild, 0, { w: _vbPicW(Zs, { core: 'guild' }, w) }), top = gb.worldY + gb.h * TILE - (Z ? Z.h : gb.h * TILE), cx = gb.worldX + w / 2;
         for (var back = 0; back < 5; back++) for (var k = 0; k < 5; k++) { var x = cx + [0, -TILE, TILE, -2 * TILE, 2 * TILE][k], y = top - TILE * (2 + back), ok = true;
           for (var j = 0; j <= 3 && ok; j++) for (var i = -2; i <= 2; i++) if (!Z3.free(ws, x + i * TILE, y - j * TILE)) { ok = false; break; }
+          if (ok && ZDOOR66.hitsPic(ws, Zs, x - 1.8 * TILE, y - 3.6 * TILE, x + 1.8 * TILE, y + 0.4 * TILE)) ok = false;      /* run 10: never inside another building's picture (it stood behind the Glimmerhall) */
           if (ok) { ws._zcrypt = ws._zcrypt67 = { x: x, y: y, behind: "guild" }; ZP28.crypt67 = [Math.round((y - top) / TILE), k]; return ws._zcrypt67; } } } } catch (e) {} return sp1.apply(this, arguments); }; }, 1200); })();
 
 // ── 68 · Dec 31 (Kris: "start the wolf closer to the sheep and make it somewhat chasing them around"). The lesson wolf came out at the lamb,
@@ -740,3 +745,20 @@ if (ZDOOR66.on && typeof _vbPicW === 'function') { var _p66w = _vbPicW; _vbPicW 
       var nx = m.x + (tx - m.x) * 0.08, ny = m.y + (ty - m.y) * 0.08; if (m.spr && Math.abs(nx - m.x) > 0.2) m.spr.setFlipX(nx < m.x); m.x = nx; m.y = ny; m.cont.setPosition(nx, ny);
       if (L) { var ax = L._p68x - (tx - A.x) * 0.18, ay = L._p68y - (ty - A.y) * 0.12; L.x += (ax - L.x) * 0.12; L.y += (ay - L.y) * 0.12; }      /* the lamb shies away from where the wolf is */
       ZP28.prowl68 = (ZP28.prowl68 || 0) + 1; } catch (e) {} return r; }; }, 900); })();
+
+// ── 69 · run 10 (test_w11): at a low frame rate one step can carry you clean across a standing piece's thin foot ellipse (its depth is a
+// tenth of its height), so on a slow device — and in the test browser — you walked through a rune stone. A step now counts as entering a
+// footprint if any point along it lies inside, not only where it ends.
+(function () { setTimeout(function () { if (typeof ZD28 === 'undefined' || !ZD28.into) return; var in0 = ZD28.into;
+  ZD28.into = function (cx, cy, nx, ny, bx, by, rx, ry) { if (in0(cx, cy, nx, ny, bx, by, rx, ry)) return true; var L = Math.hypot(nx - cx, ny - cy); if (L < Math.min(rx, ry)) return false;
+    var d0 = Math.pow((cx - bx) / rx, 2) + Math.pow((cy - by) / ry, 2); if (d0 < 1) return false;      /* already inside: let him walk out */
+    for (var k = 1; k < 8; k++) { var t = k / 8, x = cx + (nx - cx) * t, y = cy + (ny - cy) * t; if (Math.pow((x - bx) / rx, 2) + Math.pow((y - by) / ry, 2) < 1) { ZP28.tunnel69 = (ZP28.tunnel69 || 0) + 1; return true; } } return false; }; }, 400); })();
+
+// ── 70 · run 10, on Kris's own graphics card (the desktop app's browser, 75ccf65): Oswin held 66–69 px through the opening (was 99), but
+// Elder Runa's walking-toward-you and working strips drew 76 px against her standing 68 (+12 %): item 42b's "no move draws a villager
+// taller than he stands" and its own-height rule only named the first fourteen villagers (npc_ / tc_). Every non-hero character on a
+// Gemini strip now gets both: his standing frame's height as his strip's body, and no move taller than that. Bible M9-R3.
+(function () { setTimeout(function () { if (typeof ZAtlas === 'undefined' || !ZAtlas.META || typeof ZD28 === 'undefined' || !ZD28.k) return; var F = ZAtlas.META.frames || {}, C = ZAtlas.META.chars || {};
+  var setH0 = function () { if (typeof ZGEM === 'undefined' || !ZGEM.idx) return false; var n = 0; Object.keys(ZGEM.idx).forEach(function (ch) { if (/^hero_/.test(ch)) return; var I = F[ch + '/idle/f/0']; if (C[ch] && I && I[4] > 0 && C[ch].h0 !== I[4]) { C[ch].h0 = I[4]; n++; } }); ZP28.h070 = n; ZD28._k = {}; return true; };
+  if (!setH0()) { var tries = 0, iv = setInterval(function () { if (setH0() || ++tries > 60) clearInterval(iv); }, 500); }
+  var k1 = ZD28.k; ZD28.k = function (ch, mv) { var v = k1.apply(this, arguments); return /^hero_/.test(ch) ? v : Math.min(1, v); }; ZD28._k = {}; }, 900); })();

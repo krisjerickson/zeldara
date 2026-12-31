@@ -987,3 +987,25 @@ Every painted object in the world, in buildings and in sites belongs to exactly 
 | R-634 | "the burning bush still hasn't been fixed!!" (Dec 31) | C3 | the old chimney puffs are off in the pushed build; the old door torches and laundry now too (item 65); to confirm after a reload on the new build | build stamp |
 | R-635 | "make sure we figure out why these issues are not getting closed" (Dec 31) | Run | four causes found (fixes too narrow; checked only in a fresh test game; timing hidden by the 3–5 fps test browser; run 8's flat rule); build stamp + reload banner (item 64) | |
 | R-636 | crypt too close to the guild; guild hall and library too small for their doors; guild chair on the desk; wolf nearer the sheep and chasing; Zola not walking to the Relic Hall; Deeds-hall leaves; NPC talk animations in the dialog window (Dec 31) | D, J, A | open — run 10 | |
+
+## Run 10 additions (Dec 31)
+
+### New rules (verses)
+- **D-R10 — the door sets a building's size.** Every painted building is drawn so its door is the same share of a person's height (about 0.85 × the hero); a building on a narrow plot is drawn larger than its plot rather than shrinking its door (the guild 1.3 ×, the library 1.12 ×; play1228 item 66).
+- **D-R11 — nothing stands inside another building's picture.** Anything placed near buildings (the crypt, lamps, signs) is checked against every painted building's drawn box plus a tile, not only its plot (item 67's ZDOOR66.hitsPic: the crypt stood behind the Glimmerhall).
+- **W11-R5 — a footprint holds at any frame rate.** A step counts as entering a footprint if any point along it lies inside; only a jump of more than 90 px (a teleport) skips the footprints (item 69).
+- **Run-R5 — test on Kris's graphics card each night.** The run opens the pushed build in the desktop app's browser pane on Kris's PC and checks sizes (hero, Oswin, Runa), the outline's frame and the journal press there.
+
+### Rows
+| Row | Note | Elements | State | Check |
+|---|---|---|---|---|
+| R-636 | crypt too close to the guild; guild and library small for their doors; guild chair on the map table; wolf far from the sheep; the twin not walking out of the library | D, J | fixed run 10 (75ccf65): items 66–68, 07v chair row, guide1228 closes windows before the walk | P9 shots: chair below the table; wolf at the flock |
+| R-637 | (run 10, P9) the crypt stood behind the Glimmerhall once the hall rose | D | fixed (D-R11) | crypt clear of every building box |
+| R-638 | (run 10, P9) Sólveig's tale read "…it is ours.1 / 6" (its old page counter inside the talk box) | K | fixed (tale173) | |
+| R-639 | (run 10, test_w11) at a low frame rate you walked through a rune stone | W11 | fixed (item 69) | test_w11 |
+| R-640 | (run 10, on Kris's GPU) Runa's walking and working strips drew 76 px against her standing 68 | M9 | fixed (item 70) | GPU check: one height per villager |
+| R-626 | labels side by side read as one ("…rf ForgerCaptain Vela") | K | fixed (6 px gap, picks1223) | |
+| R-614 | the Green's lower rune going dark near the hero | P | open — not seen in the test browser or in the GPU check's frames; waiting for a picture with the build stamp | |
+| R-615 | the journal's one-second click | L | on Kris's GPU: 7–94 ms from press to the lit button (item 58) — close if not seen again | ZP28.clk |
+| R-641 | harbor take C into the village (Kris's Lab pick dock1230) | D, F | next round: the walkable boards re-laid under the slanted picture, seven berths, the notch at the end landing | |
+| R-642 | bed: wait for option C (Kris's Lab note bed1230) | A | waits for the Gemini spend cap | |

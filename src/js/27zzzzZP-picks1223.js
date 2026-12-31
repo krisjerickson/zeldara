@@ -92,7 +92,7 @@ var ZPK1223 = { off: function (k) { try { return new RegExp('[?&]' + k + '=0').t
     if (fr % 2 === 0 || !scene._zlayK || scene._zlayK !== vis.length) { scene._zlayK = vis.length; var R = vis.map(function (t, i) { var b = ZPK1223.rect(t); return { t: t, i: i, l: b.l, r: b.r, top: b.top, bot: b.bot, p: ZPK1223.PROMPT.test(String(t.text || '')) ? 1 : 0 }; });
       R.sort(function (a, b) { return a.p - b.p || a.i - b.i; }); var placed = [];
       R.forEach(function (q) { var dy = 0, w = q.r - q.l, hgt = q.bot - q.top; if (w < 2 || hgt < 2) { q.t._zdy = 0; return; }
-        for (var n = 0; n < 8; n++) { var hit = null; for (var k = 0; k < placed.length; k++) { var o = placed[k]; if (q.l < o.r - 1 && q.r > o.l + 1 && q.top + dy < o.bot - 1 && q.bot + dy > o.top + 1) { hit = o; break; } } if (!hit) break; dy = hit.top - q.bot - 2; }
-        q.t._zdy = dy; placed.push({ l: q.l, r: q.r, top: q.top + dy, bot: q.bot + dy }); }); }
+        for (var n = 0; n < 8; n++) { var hit = null; for (var k = 0; k < placed.length; k++) { var o = placed[k]; if (q.l < o.r + 6 && q.r > o.l - 6 && q.top + dy < o.bot + 1 && q.bot + dy > o.top - 1) { hit = o; break; } } if (!hit) break; dy = hit.top - q.bot - 2; }
+        /* run 10 (R-626: "…rf ForgerCaptain Vela" read as one name): two labels side by side now keep 6 px apart, else the later one lifts */ q.t._zdy = dy; placed.push({ l: q.l, r: q.r, top: q.top + dy, bot: q.bot + dy }); }); }
     vis.forEach(function (t) { var dy = t._zdy || 0; if (dy) t._el.style.transform += ' translateY(' + Math.round(dy) + 'px)'; }); };
 })();

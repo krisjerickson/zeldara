@@ -27,7 +27,7 @@ var ZGT173={ on:true, R:4.5,
   ready:function(ps){ try{ return !!ps&&typeof ZFR146!=='undefined'&&ZFR146.ids(ps).length>0; }catch(e){ return false; } },
   door:function(){ var G=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.glimmerAt; if(!G||!VR_EXTRA.glimmer)return null; return {x:(CENTER_X+G[0]+G[2]/2)*TILE,y:(CENTER_Y+G[1]+G[3]+0.5)*TILE}; },
   page:function(ws,i,again){ var ps=ws.playerState, P=ZGT173.PAGES, last=i>=P.length-1, H=typeof heroName==='function'?heroName(ps):'traveller';
-    ZSPIRIT.talk('Sólveig the Glasswright — the Glasswrights\' Tale','#9fe8ff',P[i].replace('{H}',H)+'<div style="margin-top:8px;font-size:10px;opacity:.7">'+(i+1)+' / '+P.length+'</div>',
+    ZSPIRIT.talk('Sólveig the Glasswright — the Glasswrights\' Tale','#9fe8ff',P[i].replace('{H}',H)+((typeof ZDLG!=='undefined'&&ZDLG.on)?'':'<div style="margin-top:8px;font-size:10px;opacity:.7">'+(i+1)+' / '+P.length+'</div>')      /* run 10: the talk box counts its own pages — the old counter read as "ours.1 / 6" */,
       last?[{t:'I will carry it',f:function(){ ZGT173.end(ws,again); }}]:[{t:'Go on',f:function(){ ZGT173.page(ws,i+1,again); }},{t:'Later',f:function(){ ZGT173._snooze=Date.now(); }}],ZSPIRIT._drawSolveig()); },
   end:function(ws,again){ var ps=ws.playerState; ps.gt173=2; ZGT173._snooze=0;
     try{ if(typeof ZHELP!=='undefined'&&ZHELP.add)ZHELP.add({icon:'🔮',title:'The Glasswrights\' Tale',text:'Each forge: a soulglass lattice (Sólveig) + a star-metal tray (Mira) + the forge\'s hearth lit → that realm\'s Heartglass. All four Heartglasses + the four forge keys + the Sovereign staff → Muspelheim\'s gate → the Lodestar.'}); }catch(e){}
