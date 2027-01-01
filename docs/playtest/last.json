@@ -126,7 +126,9 @@
   "run11: game still paused after the pause panel closes (A9)",
   "R-500",
   "R-501",
-  "R-502"
+  "R-502",
+  "Jan 1 GPU check (Intel Iris Xe, d638d77 live): take C's picture has darker water baked into its lower edge - a straight line in the lake under the dock end (water 79 vs 88 brightness, day and night). Make the picture's water pixels clear or fade its last ~40 px.",
+  "Jan 1 GPU check: a dialogue that pauses the World right after a jump (Corr's evening line) leaves the ground unpainted (flat tiles) behind the box until it closes - keep the painter running while a dialogue pauses the scene, or paint before the line opens."
  ],
  "run": 11,
  "playthroughs": {
@@ -288,5 +290,45 @@
     1216
    ]
   }
+ },
+ "gpu_jan1": {
+  "renderer": "Intel Iris Xe (ANGLE D3D11)",
+  "build": "d638d77 on zeldara.vercel.app",
+  "pane_fps_cap": "~30 (33.3 ms frames)",
+  "walk_6s": {
+   "p50": 33.3,
+   "p95": 50,
+   "worst": 133.5,
+   "over100ms": 2,
+   "longtask_ms": [
+    103
+   ]
+  },
+  "night": {
+   "green": [
+    86,
+    3.4
+   ],
+   "guild": [
+    84,
+    2.7
+   ],
+   "pier_foot": [
+    72.4,
+    0.6
+   ],
+   "wall_2": [
+    83.1,
+    1.0
+   ],
+   "pier_end": [
+    56.1,
+    0.1
+   ]
+  },
+  "hero_px": 64,
+  "heap_mb": 196,
+  "take_c": "placed ox -29 oy 23, no flip, boards draw, hero stands on the end",
+  "daily_pass_jan1": "did not start at all (worktree untouched since Dec 31 08:00Z, last_tested 21c1605) - Task Scheduler did not fire it; Kris to check the task's History"
  }
 }
