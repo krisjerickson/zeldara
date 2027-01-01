@@ -1,0 +1,4 @@
+# Jan 1 (r0101): the Smeltery and its mountain once more - day with the furnace glowing and the outflow from the wheel-pit pool; then night and ruin painted from it so all three line up
+sc_smelt0101
+sc_smelt0101_lit
+sc_smelt0101_ruin

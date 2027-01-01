@@ -471,7 +471,7 @@
   "id": "title_goose_flap",
   "who": "goose",
   "move": "flap",
-  "words": "The greylag goose flies in place: one strong, steady wingbeat repeating smoothly — wings up high, sweeping down below the body, and up again — its neck stretched forward. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The greylag goose flies in place: one strong, steady wingbeat repeating smoothly \u2014 wings up high, sweeping down below the body, and up again \u2014 its neck stretched forward. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "blue",
   "keypic": "title_goose_key.png",
   "track": false
@@ -480,7 +480,7 @@
   "id": "title_crane_flap",
   "who": "crane",
   "move": "flap",
-  "words": "The common crane flies in place: one slow, deep wingbeat repeating smoothly — wings up, sweeping down, and up again — neck stretched forward, legs trailing straight behind. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The common crane flies in place: one slow, deep wingbeat repeating smoothly \u2014 wings up, sweeping down, and up again \u2014 neck stretched forward, legs trailing straight behind. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "magenta",
   "keypic": "title_crane_key.png",
   "track": false
@@ -489,7 +489,7 @@
   "id": "title_bird_flap",
   "who": "bird",
   "move": "flap",
-  "words": "The dark bird flies in place: one full, strong wingbeat repeating smoothly — wings fully up, sweeping down below the body, and back up. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
+  "words": "The dark bird flies in place: one full, strong wingbeat repeating smoothly \u2014 wings fully up, sweeping down below the body, and back up. It stays in the same place. The camera is completely still (locked off, no zoom, no pan). The animal stays exactly the same size and in exactly the same place; only the moving part moves, slowly and smoothly, like a real animal resting. It starts in this exact pose and ends back in this exact pose. The flat background stays one plain colour. Keep the painted storybook style, colours, outlines and proportions exactly; no new objects, no text, no shadow, no camera cuts.",
   "key": "green",
   "keypic": "title_bird_key.png",
   "track": false
@@ -498,7 +498,7 @@
   "id": "title_fish_hop",
   "who": "fish",
   "move": "hop",
-  "words": "The silver fish springs out of the water in one quick, low hop — just above the pool, a short arc to the right — and slips straight back in nose first with a small splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
+  "words": "The silver fish springs out of the water in one quick, low hop \u2014 just above the pool, a short arc to the right \u2014 and slips straight back in nose first with a small splash. The camera is completely still (locked off, no zoom, no pan). The little splash pool stays exactly where it is at the bottom of the picture, the same size. Only one fish, the same fish, the same size all the way through. The flat magenta background stays one plain colour everywhere above and around the water. Keep the painted storybook style, colours and dark outlines exactly; no new objects, no text, no shadow, no camera cuts. It ends with the fish gone under the water and only the small calm ripple rings left, still for the last second.",
   "key": "magenta",
   "keypic": "title_fish_key.png",
   "track": false
@@ -843,5 +843,115 @@
   "track": false,
   "crit": "an_dragonfly2_1",
   "r": "1231"
+ },
+ {
+  "id": "crit_dragonfly3_hover",
+  "who": "dragonfly",
+  "move": "hover",
+  "words": "The four wings shimmer in fast, even little forward-and-back sweeps, a soft blur, like a dragonfly hovering. The dragonfly is seen from DIRECTLY ABOVE and stays exactly like the start picture: its head, thorax and long thin abdomen keep EXACTLY the same length, thickness, shape, color and place for the whole clip; the body never grows, stretches, shrinks, bends, turns or tilts, and never moves in the frame. ONLY the four clear wings move, hinged at the thorax, and they stay FLAT in the picture: they swing a little FORWARD and BACK like the hands of a clock, never tilting toward or away from the camera, so every wing keeps EXACTLY its own length, width and shape in every frame (no wing ever looks longer, shorter, wider or thinner). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_dragonfly3_slow",
+  "who": "dragonfly",
+  "move": "slow",
+  "words": "The four wings sweep slowly and evenly forward and back, the front pair and the back pair a little out of step. The dragonfly is seen from DIRECTLY ABOVE and stays exactly like the start picture: its head, thorax and long thin abdomen keep EXACTLY the same length, thickness, shape, color and place for the whole clip; the body never grows, stretches, shrinks, bends, turns or tilts, and never moves in the frame. ONLY the four clear wings move, hinged at the thorax, and they stay FLAT in the picture: they swing a little FORWARD and BACK like the hands of a clock, never tilting toward or away from the camera, so every wing keeps EXACTLY its own length, width and shape in every frame (no wing ever looks longer, shorter, wider or thinner). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_dragonfly3_pause",
+  "who": "dragonfly",
+  "move": "pause",
+  "words": "The wings rest still for a moment, then give a few quick sweeps, then rest again. The dragonfly is seen from DIRECTLY ABOVE and stays exactly like the start picture: its head, thorax and long thin abdomen keep EXACTLY the same length, thickness, shape, color and place for the whole clip; the body never grows, stretches, shrinks, bends, turns or tilts, and never moves in the frame. ONLY the four clear wings move, hinged at the thorax, and they stay FLAT in the picture: they swing a little FORWARD and BACK like the hands of a clock, never tilting toward or away from the camera, so every wing keeps EXACTLY its own length, width and shape in every frame (no wing ever looks longer, shorter, wider or thinner). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_dragonfly3_flick",
+  "who": "dragonfly",
+  "move": "flick",
+  "words": "Quick little flicks of the four wings, two short bursts of sweeps with brief still moments between them. The dragonfly is seen from DIRECTLY ABOVE and stays exactly like the start picture: its head, thorax and long thin abdomen keep EXACTLY the same length, thickness, shape, color and place for the whole clip; the body never grows, stretches, shrinks, bends, turns or tilts, and never moves in the frame. ONLY the four clear wings move, hinged at the thorax, and they stay FLAT in the picture: they swing a little FORWARD and BACK like the hands of a clock, never tilting toward or away from the camera, so every wing keeps EXACTLY its own length, width and shape in every frame (no wing ever looks longer, shorter, wider or thinner). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_dragonfly3_glide",
+  "who": "dragonfly",
+  "move": "glide",
+  "words": "The wings hold still, spread flat, with only a faint quiver at their tips, as if gliding. The dragonfly is seen from DIRECTLY ABOVE and stays exactly like the start picture: its head, thorax and long thin abdomen keep EXACTLY the same length, thickness, shape, color and place for the whole clip; the body never grows, stretches, shrinks, bends, turns or tilts, and never moves in the frame. ONLY the four clear wings move, hinged at the thorax, and they stay FLAT in the picture: they swing a little FORWARD and BACK like the hands of a clock, never tilting toward or away from the camera, so every wing keeps EXACTLY its own length, width and shape in every frame (no wing ever looks longer, shorter, wider or thinner). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_dragonfly_key.png",
+  "track": false,
+  "crit": "an_dragonfly2_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_gull3_flap",
+  "who": "gull",
+  "move": "flap",
+  "words": "The gull flaps with slow, strong, even beats. The gull is seen from DIRECTLY ABOVE, head at the TOP of the frame, exactly like the start picture: its head, body and fan tail keep EXACTLY the same size, shape, color and place for the whole clip; the body never grows, shrinks, turns, rolls or moves in the frame, and the head always stays at the top with its beak pointing up. The wings stay joined at the shoulders and keep EXACTLY their own length: the beat shows as the wings lifting and lowering with their shading and feather tips flexing, never as the wings getting longer, shorter or changing shape. It stays the same cartoon gull in every frame (never more realistic). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull3_key.png",
+  "track": false,
+  "crit": "an_gull3_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_gull3_glide",
+  "who": "gull",
+  "move": "glide",
+  "words": "The gull glides on still, level wings, only the wingtip feathers flexing a little in the wind. The gull is seen from DIRECTLY ABOVE, head at the TOP of the frame, exactly like the start picture: its head, body and fan tail keep EXACTLY the same size, shape, color and place for the whole clip; the body never grows, shrinks, turns, rolls or moves in the frame, and the head always stays at the top with its beak pointing up. The wings stay joined at the shoulders and keep EXACTLY their own length: the beat shows as the wings lifting and lowering with their shading and feather tips flexing, never as the wings getting longer, shorter or changing shape. It stays the same cartoon gull in every frame (never more realistic). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull3_key.png",
+  "track": false,
+  "crit": "an_gull3_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_gull3_soar",
+  "who": "gull",
+  "move": "soar",
+  "words": "The gull soars: two slow beats, then a long still glide on spread wings. The gull is seen from DIRECTLY ABOVE, head at the TOP of the frame, exactly like the start picture: its head, body and fan tail keep EXACTLY the same size, shape, color and place for the whole clip; the body never grows, shrinks, turns, rolls or moves in the frame, and the head always stays at the top with its beak pointing up. The wings stay joined at the shoulders and keep EXACTLY their own length: the beat shows as the wings lifting and lowering with their shading and feather tips flexing, never as the wings getting longer, shorter or changing shape. It stays the same cartoon gull in every frame (never more realistic). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull3_key.png",
+  "track": false,
+  "crit": "an_gull3_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_gull3_bankl",
+  "who": "gull",
+  "move": "bankl",
+  "words": "The gull tips its LEFT wing slightly down and its right wing slightly up, as if leaning into a gentle left turn, then levels out again, the body staying in place. The gull is seen from DIRECTLY ABOVE, head at the TOP of the frame, exactly like the start picture: its head, body and fan tail keep EXACTLY the same size, shape, color and place for the whole clip; the body never grows, shrinks, turns, rolls or moves in the frame, and the head always stays at the top with its beak pointing up. The wings stay joined at the shoulders and keep EXACTLY their own length: the beat shows as the wings lifting and lowering with their shading and feather tips flexing, never as the wings getting longer, shorter or changing shape. It stays the same cartoon gull in every frame (never more realistic). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull3_key.png",
+  "track": false,
+  "crit": "an_gull3_1",
+  "r": "0101"
+ },
+ {
+  "id": "crit_gull3_bankr",
+  "who": "gull",
+  "move": "bankr",
+  "words": "The gull tips its RIGHT wing slightly down and its left wing slightly up, as if leaning into a gentle right turn, then levels out again, the body staying in place. The gull is seen from DIRECTLY ABOVE, head at the TOP of the frame, exactly like the start picture: its head, body and fan tail keep EXACTLY the same size, shape, color and place for the whole clip; the body never grows, shrinks, turns, rolls or moves in the frame, and the head always stays at the top with its beak pointing up. The wings stay joined at the shoulders and keep EXACTLY their own length: the beat shows as the wings lifting and lowering with their shading and feather tips flexing, never as the wings getting longer, shorter or changing shape. It stays the same cartoon gull in every frame (never more realistic). It starts in this exact pose and ends back in exactly this same pose, place and size, so the clip loops and any of these clips can follow any other seamlessly. The camera is completely still (locked off, no zoom, no pan). Keep the painted storybook cartoon style, colors, outlines and proportions exactly (never more realistic); the flat background stays one plain color; no new objects, no text, no shadow, no camera cuts.",
+  "key": "magenta",
+  "keypic": "crit_gull3_key.png",
+  "track": false,
+  "crit": "an_gull3_1",
+  "r": "0101"
  }
 ]
