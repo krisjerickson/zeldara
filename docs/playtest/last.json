@@ -1,30 +1,30 @@
 {
- "date": "2026-12-31",
- "commit": "75ccf65 (tested; GPU check on Kris's PC) + run 10 report",
+ "date": "2027-01-01",
+ "commit": "d8c4668 (origin/main, tested; GPU check in the desktop app's browser on d8c4668) + run 11 fixes",
  "branch": "main (PC; no branch, no PR — Kris pushes)",
  "rotation_next": [
-  "G9",
-  "G10",
-  "G11",
-  "G12",
-  "H1",
-  "H2",
-  "H3",
-  "H4",
-  "H5",
-  "H6",
-  "H7",
-  "H8",
-  "H9",
-  "H10",
-  "H11",
-  "I1",
-  "I2",
-  "I3",
-  "J1",
-  "J2"
+  "K1",
+  "K2",
+  "L1",
+  "L2",
+  "L3",
+  "L4",
+  "L5",
+  "L6",
+  "L7",
+  "L8",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5",
+  "M6",
+  "M7",
+  "N1",
+  "N2",
+  "A1"
  ],
- "rotation_note": "Run 10 covered E9-E12, F1-F8, G1-G8 (P9 touched 79 elements, P10 70). Next: G9-G12, H1-H11, I1-I3, J1-J5, K1-K2, L1-L8, M1-M7, N1-N2.",
+ "rotation_note": "Run 11 covered G9-G12, H1-H11, I1-I3, J1-J5 (P11 touched 74 elements, P12 83). Next: K1-K2, L1-L8, M1-M7, N1-N2, then A again.",
  "long_flow_next": "the fjord chain from Ironwall at a player's pace, then every building in and out on a phone",
  "timings_test_browser": {
   "site_door_to_floor1_s": 8.5,
@@ -116,74 +116,47 @@
   135
  ],
  "open": [
-  "R-111",
-  "R-203 (names: Lab Mine)",
-  "R-273",
-  "R-279",
-  "R-435",
-  "R-439",
-  "R-440",
-  "R-441",
-  "R-442",
-  "R-443",
-  "R-444",
-  "R-445",
+  "R-614 (not reproduced; guard widened, item 74)",
+  "R-641 harbor take C: in (check the three right-side moorings, Lab Harbor)",
+  "R-642 bed C",
+  "L-P20 getElementById ~35/frame",
+  "run11: night/dusk shots on the phone path look like day (robot state; night budget OK)",
+  "run11: feast hall not finished by its own keys (robot)",
+  "run11: citadel floor 1 (robot)",
+  "run11: game still paused after the pause panel closes (A9)",
   "R-500",
   "R-501",
-  "R-502",
-  "R-112",
-  "L-P2",
-  "L-P10",
-  "L-P12",
-  "L-P14",
-  "L-P16",
-  "L-P17",
-  "L-P18",
-  "R-157 (town wall across the Smeltery, Lab Mine smeltwall1229)",
-  "run8-6 (hero under the HUD at arena edges)",
-  "run8-7 (bonus vault black until solved)",
-  "L-P19 (GPU runner Continue)",
-  "R-614",
-  "R-614",
-  "R-641 (harbor take C)",
-  "R-642 (bed C)"
+  "R-502"
  ],
- "run": 8,
+ "run": 11,
  "playthroughs": {
-  "P5": "Zoldor, bow, Hearthside, towers first, summer, from the title: 49/49 in 118+32+32 min",
-  "P6": "Zola, sword, Wayfarer, towers first, the thaw at night, from boot: 49/49 in 115+42 min"
+  "P11": "Zola, crossbow, Shieldbearer, fjords first, three familiars, summer, realms 4-3-2-1: 49/49 in 141 min (one restart after the session idled)",
+  "P12": "Zoldor, axe, Hearthside, towers last, winter night, on a phone, realms 1-2-3-4: 49/49 in 130 min"
  },
  "lag": {
   "walk_village": [
-   18.1,
-   43.1,
-   98.7
+   6.5,
+   23.9,
+   57.3
   ],
   "realm1": [
-   9.3,
-   23.6,
-   32.1
+   5.1,
+   15.0,
+   54.6
   ],
   "realm4": [
-   11.0,
-   33.2,
-   58.2
+   4.7,
+   17.5,
+   41.6
   ],
-  "boss_surtvald": [
-   1.5,
-   6.5,
-   16.4
+  "boss": [
+   1.0,
+   4.0,
+   27.8
   ],
-  "boss_malgorath": [
-   2.0,
-   7.3,
-   27.6
-  ],
-  "boss_textureMB": [
-   457,
-   505
-  ],
-  "note": "cloud 3-5x slower than run 7; same with modules off (L-R12)"
+  "boss_uploads": 175,
+  "boss_textureMB": 461,
+  "getElementById_per_frame": 36.8
  },
  "memory": {
   "boss_floor_MB": [

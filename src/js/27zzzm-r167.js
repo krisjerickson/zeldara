@@ -18,9 +18,13 @@ if(typeof ZR166!=='undefined')ZR166.ROUND=167;
 
 // ── 1 · the village pier ───────────────────────────────────────────────────────────────────────────────────────────────────────
 ZR167.pier=function(ws){ if(!ZR167.on||!ws||!ws.wd||typeof VR_EXTRA==='undefined')return; var Z=typeof _scn==='function'?_scn():null; if(!Z||!Z.has('hb3_pier_mid'))return;
-  var ps=ws.playerState||{}, ad=!!ps.asgardDown, X=VR_EXTRA, sig=JSON.stringify([X.pierStart,X.pierCells&&X.pierCells.length,X.fingerSet&&X.fingerSet.length,X.pier2&&X.pier2.c.length,ad,ws.wd.villageStage]);
+  /* Jan 1: no street lamp or stone lantern on the painted take-C dock's boards (it has its own lanterns) — one set there is taken away, whenever the lamps are (re)placed */
+  if(VR_EXTRA.takeC&&ws._v160&&ws._v160.lamps&&ws._v160._d31!==ws._v160.lamps.length){ var CS=ZR167.cellSet(VR_EXTRA); ws._v160.lamps=ws._v160.lamps.filter(function(o){ var lx=Math.floor(o.x/TILE)-CENTER_X, ly=Math.floor((o.y-4)/TILE)-CENTER_Y, on=false; for(var j=-1;j<=1;j++)for(var i=-1;i<=1;i++)if(CS[(lx+i)+','+(ly+j)])on=true; if(!on)return true; try{ if(o._v160g)o._v160g.destroy(); if(o._v161p)o._v161p.destroy(); o.destroy(); }catch(e){} return false; }); ws._v160._d31=ws._v160.lamps.length; }
+  var ps=ws.playerState||{}, ad=!!ps.asgardDown, X=VR_EXTRA, sig=JSON.stringify([X.takeC,X.pierStart,X.pierCells&&X.pierCells.length,X.fingerSet&&X.fingerSet.length,X.pier2&&X.pier2.c.length,ad,ws.wd.villageStage]);
   var Q=ws._r167p; if(Q&&Q.sig===sig&&Q.wd===ws.wd)return; if(Q)Q.list.forEach(function(o){ try{ if(o&&o.scene)o.destroy(); }catch(e){} }); Q=ws._r167p={sig:sig,wd:ws.wd,list:[]};
   var TL=TILE, CX=CENTER_X, CY=CENTER_Y, add=function(o){ if(o)Q.list.push(o); return o; }, D=ZR167.DEPTH;
+  /* Jan 1 (Kris, Lab dock1230 ✓): the painted take-C dock, one picture, laid where its boards were set (07l2-dock1231.js) */
+  if(X.takeC&&typeof ZDOCK31!=='undefined'&&Z.has(ZDOCK31.ID)){ var T3=X.takeC, im3=add(Z.image(ws,ZDOCK31.ID,(CX+T3.ox)*TL+ZDOCK31.PW/2,(CY+T3.oy)*TL+ZDOCK31.PH-5,1,D.dock)); if(im3){ if(T3.flip)im3.setFlipX(true); im3._zdock31=1; } if(ws._asgNotch&&ws._asgNotch.setAlpha)ws._asgNotch.setAlpha(0); return; }
   var px=function(tx,ty){ return [(CX+tx+0.5)*TL,(CY+ty+0.5)*TL]; };
   var one=function(start,cells,dv,main){ if(!start||!cells||!cells.length||!dv)return; var L=0; cells.forEach(function(c){ var k=(c[0]-start[0])*dv[0]+(c[1]-start[1])*dv[1]; if(k>L)L=k; });
     var ox=-dv[1]/2, oy=dv[0]/2, at=function(k){ return px(start[0]+dv[0]*k+ox,start[1]+dv[1]*k+oy); };

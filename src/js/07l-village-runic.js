@@ -73,7 +73,8 @@ function villagePlan(stage,ok,water){
     var pierFrom=function(sx0,sy0,len,stopU){ var dv=dirTo(sx0,sy0), cells=[], ends=null, prev=[sx0,sy0]; for(var k=1;k<=len;k++){ var cx=Math.round(sx0+dv[0]*k), cy=Math.round(sy0+dv[1]*k), cx2=Math.round(sx0+dv[0]*k-dv[1]), cy2=Math.round(sy0+dv[1]*k+dv[0]);
         if(!isW(cx,cy)||(stopU&&(used[key(cx,cy)]||used[key(cx2,cy2)])))break; join(prev,[cx,cy],cells); cells.push([cx,cy]); if(isW(cx2,cy2))cells.push([cx2,cy2]); ends=[cx,cy]; prev=[cx,cy]; } return {cells:cells,end:ends,dir:dv}; };
     H={anchor:A,dir:[ux,uy]};
-    H.pier1=pierFrom(A.x,A.y,22);      // Dec 24 (Kris: "we probably need to build a longer harbor dock"): up to twenty-two boards · round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
+    H.pier1=pierFrom(A.x,A.y,22);
+    /* Jan 1 (Kris, Lab dock1230 ✓): the painted take-C dock, its boards laid under the painting (07l2-dock1231.js) */ var tc31=(typeof ZDOCK31!=='undefined'&&ZDOCK31.on)?ZDOCK31.fit(A,isW,land,[ux,uy]):null; if(tc31){ H.pier1={cells:tc31.cells,end:tc31.end,dir:tc31.dir}; H.takeC=tc31; }      // Dec 24 (Kris: "we probably need to build a longer harbor dock"): up to twenty-two boards · round 144 (Kris: "the pier needs to be much longer"): sixteen boards out (was eight)
     VR_EXTRA.pierEnd=H.pier1&&H.pier1.end?H.pier1.end.slice():null; VR_EXTRA.pierStart=[A.x,A.y];      /* round 175e (from round 166): the quay — the summer fire ship stands on the shore by it */ VR_EXTRA.pierDir=H.pier1?H.pier1.dir:null;      // round 59: the notch at the end of the pier (16e, the Bifröst)
     // boardwalk: water cells along the shore within 12 tiles of the anchor
     H.walk=[]; shore.forEach(function(q){ if(Math.hypot(q.x-A.x,q.y-A.y)>12)return; [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(o){ var x=q.x+o[0], y=q.y+o[1]; if(isW(x,y)&&!used[key(x,y)]){ used[key(x,y)]=1; H.walk.push([x,y]); } }); });
@@ -104,6 +105,7 @@ function villagePlan(stage,ok,water){
     H.loft=landNear(3,3,5,13,function(x,y,d){ return H.slip?Math.abs(Math.hypot(x-H.slip[0],y-H.slip[1])-5):d; });
     H.crane=landNear(2,2,3,16,function(x,y,d){ var n=wn(x,y,2,2); return n<2?1e9:d-n*0.3; });
     VR_EXTRA._H=H; H.pier3=null; shore.filter(function(q){ var d=Math.hypot(q.x-A.x,q.y-A.y); return d>=12&&d<=17; }).sort(function(a,b){ return b.a-a.a; }).some(function(q){ var pr=pierFrom(q.x,q.y,9,true); if(pr.cells.length>=8){ H.pier3=pr; return true; } return false; }); if(H.pier3)H.pier3.cells.forEach(function(c){ used[key(c[0],c[1])]=1; });
+    if(H.takeC){ H.pier2=null; H.pier3=null; }      /* Jan 1: take C has its own side piers and moorings */
   })();
   /* round 165, kept in round 175e: the clock tower on the north road by the Green (stage 3) and Zola and Zoldor's Relic Hall beside your house (stage 2) —
      their lots kept free from the start (Kris r166: "it should be right next to zola's house") */
@@ -248,11 +250,11 @@ function villagePlan(stage,ok,water){
   // ── the harbour, growing with the village ──
   plan.walk=[];
   if(H){ var pc=function(list){ (list||[]).forEach(function(c){ setK(c[0],c[1],'vpier'); plan.walk.push(c); }); };
-    var p1=H.pier1.cells.slice(0,st>=2?99:8); pc(p1);
+    var p1=H.pier1.cells.slice(0,(st>=2||H.takeC)?999:8); pc(p1);      /* Jan 1: the painted dock is old — all of it from the first stage */
     /* Dec 24 (Kris: "we also still have the old pixel art harbor"): round 175e brought back the round-163 town, and with it the piers as plain
        boards in the ground — the painted pier (round 167, 27zzzm ZR167.pier) had nothing to lay itself on. It is told the piers again: the
        main pier and, from stage 3, the second; the boards under them become water and the painted pier stands on them. */
-    VR_EXTRA.pierCells=p1.slice(); VR_EXTRA.pierDir1=H.pier1.dir; VR_EXTRA.fingerSet=[];
+    VR_EXTRA.pierCells=p1.slice(); VR_EXTRA.pierDir1=H.pier1.dir; VR_EXTRA.fingerSet=[]; VR_EXTRA.takeC=H.takeC?H.takeC.pic:null;
     VR_EXTRA.pier2=(st>=3&&H.pier2&&H.pier2.cells.length)?{s:[H.pier2.cells[0][0]-H.pier2.dir[0],H.pier2.cells[0][1]-H.pier2.dir[1]],c:H.pier2.cells.slice(),d:H.pier2.dir}:null;
     if(H.hut)P('vbuild',H.hut[0],H.hut[1],4,4,{style:'wood',roof:'#4f7a44',roofPat:'shingle',sign:'#4a9ad0',doorX:2,chimney:true,smoke:true,nl:1,pid:'vb_fishing_hut'},true);
     if(H.hut){ P('vdress',H.hut[0]+4,H.hut[1]+3,1,1,{id:'vp_fish_rack'},true); P('vdress',H.hut[0]-1,H.hut[1]+3,1,1,{id:'vp_nets'},false); }
@@ -263,7 +265,7 @@ function villagePlan(stage,ok,water){
     // round 144 (Kris: "the notch needs to not be covered by anything. currently i can't see it"): the lighthouse no longer stands on the pier's end — it
     // stands in the water beside the pier, a third of the way out; no lantern, boat or board-side prop within three boards of the end
     if(st>=5&&H.pier1.end){ var e=H.pier1.end, dvl=H.pier1.dir, lk=Math.max(2,Math.round(p1.length*0.18)), lc=null; for(var lj=lk;lj<p1.length-4&&!lc;lj++){ var b0=p1[lj]; [[-dvl[1],dvl[0]],[dvl[1],-dvl[0]]].forEach(function(o){ if(lc)return; [3,4].forEach(function(m){ if(lc)return; var x=Math.round(b0[0]+o[0]*m), y=Math.round(b0[1]+o[1]*m); if(WA(x,y)&&WA(x,y+1)&&WA(x,y-1)&&!plan.walk.some(function(c){ return Math.abs(c[0]-x)<=1&&Math.abs(c[1]-y)<=1; })&&![H.boathouse,H.stilt].some(function(r){ return r&&x>=r[0]-1&&x<=r[0]+4&&y>=r[1]-1&&y<=r[1]+3; }))lc=[x,y]; }); }); }
-      if(lc&&!(VR.f175.slates&&!(VR_EXTRA.town||{}).light))P('lighthouse',lc[0],lc[1],1,1,{},true);      /* round 175h: Hallvard's bloom project — it stands once funded */ for(var li=2;li<p1.length;li+=4){ if(Math.hypot(p1[li][0]-e[0],p1[li][1]-e[1])<3.5)continue; P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); } }
+      if(lc&&!(VR.f175.slates&&!(VR_EXTRA.town||{}).light))P('lighthouse',lc[0],lc[1],1,1,{},true);      /* round 175h: Hallvard's bloom project — it stands once funded */ if(!H.takeC)for(var li=2;li<p1.length;li+=4){ if(Math.hypot(p1[li][0]-e[0],p1[li][1]-e[1])<3.5)continue; P('lantern',p1[li][0],p1[li][1],1,1,{col:'#ffd27a'},false); } }
     // boats moored beside the piers
     var boatSpots=[], taken={}; plan.walk.forEach(function(c){ taken[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)taken[(r[0]+i)+','+(r[1]+j)]=1; });
     [H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).forEach(function(pr){ if(!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(i%3!==2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return; var put=false; [2,3,4].forEach(function(k){ if(put)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(put)return; var x=Math.round(c[0]+o[0])-1, y=Math.round(c[1]+o[1]);
@@ -280,6 +282,8 @@ function villagePlan(stage,ok,water){
     var piers=[H.pier1].concat(st>=3&&H.pier2?[H.pier2]:[]).concat(st>=5&&H.pier3?[H.pier3]:[]), fleet=[];
     var A0=H.pier1&&H.pier1.end?{x:Math.round((H.anchor.x+H.pier1.end[0])/2),y:Math.round((H.anchor.y+H.pier1.end[1])/2)}:H.anchor, tk={}; plan.walk.forEach(function(c){ tk[c[0]+','+c[1]]=1; }); [H.boathouse,H.stilt].forEach(function(r){ if(r)for(var j=-1;j<4;j++)for(var i=-1;i<5;i++)tk[(r[0]+i)+','+(r[1]+j)]=1; });      /* its own reservations (the old boat spots above are not used when ships fit) */
     FLEET.forEach(function(F){ var bw=F[1], bh=Math.ceil(bw*0.8)+1, done=false, tried=0;
+      if(H.takeC)H.takeC.berths.some(function(B){ if(B.used)return false; var x=B[2]==='pier'?B[0]+6-bw:B[0], y=B[1], ok=true, W3=(typeof ZDOCK31!=='undefined'&&ZDOCK31.W)||WA; for(var j=-2;j<=0&&ok;j++)for(var i2=-1;i2<=bw&&ok;i2++){ if(!W3(x+i2,y+j)||tk[(x+i2)+','+(y+j)])ok=false; }      /* Jan 1: take C's berths first — a hull three tiles deep moored at a side pier's open end (the painted boats stand about three tiles tall) */
+        if(ok){ for(var j2=-2;j2<=0;j2++)for(var i3=-1;i3<=bw;i3++)tk[(x+i3)+','+(y+j2)]=1; fleet.push([x,y,bw,F[0]]); B.used=1; done=true; return true; } return false; });
       piers.forEach(function(pr){ if(done||!pr||!pr.dir)return; var dv=pr.dir; pr.cells.forEach(function(c,i){ if(done||i<2)return; if(pr===H.pier1&&pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<4.5)return;
         [2,3,4,5,6,7,8,9,10,11,12,13,14].forEach(function(k){ if(done)return; [[-dv[1]*k,dv[0]*k],[dv[1]*k,-dv[0]*k]].forEach(function(o){ if(done)return; var x=Math.round(c[0]+o[0])-Math.floor(bw/2), y=Math.round(c[1]+o[1]);
           tried++; var ok=true; for(var j=-bh+1;j<=1&&ok;j++)for(var i2=-1;i2<=bw&&ok;i2++){ if(!WA(x+i2,y+j)||((j>-bh+1&&j<1&&i2>=0&&i2<bw)&&tk[(x+i2)+','+(y+j)]))ok=false; }      /* the hull's own box; the one round it is kept for the next ship */
@@ -295,8 +299,8 @@ function villagePlan(stage,ok,water){
     if(st>=2&&H.slip)P('ship163',H.slip[0],H.slip[1],3,4,{id:'sl2_slip_'+Math.min(4,st-1)},true);
     if(st>=4&&H.loft)P('ship163',H.loft[0],H.loft[1],3,3,{id:'hb2_loft',light:1},true);
     if(st>=4&&H.crane)P('ship163',H.crane[0],H.crane[1],2,2,{id:'bo2_crane'},true);
-    if(st>=3)piers.forEach(function(pr){ (pr&&pr.cells||[]).forEach(function(c,i){ if(i%5===3&&!(pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<3.5))P('ship163',c[0],c[1],1,1,{id:'hb2_posts',small:1},false); }); });
-    if(st>=5&&H.pier1.end){ var fe=H.pier1.cells; [Math.floor(fe.length*0.35),Math.floor(fe.length*0.6)].forEach(function(fi){ var c=fe[fi]; if(c)P('ship163',c[0],c[1],1,1,{id:'hb2_flags',small:1},false); }); }
+    if(st>=3&&!H.takeC)piers.forEach(function(pr){ (pr&&pr.cells||[]).forEach(function(c,i){ if(i%5===3&&!(pr.end&&Math.hypot(c[0]-pr.end[0],c[1]-pr.end[1])<3.5))P('ship163',c[0],c[1],1,1,{id:'hb2_posts',small:1},false); }); });
+    if(st>=5&&H.pier1.end&&!H.takeC){ var fe=H.pier1.cells; [Math.floor(fe.length*0.35),Math.floor(fe.length*0.6)].forEach(function(fi){ var c=fe[fi]; if(c)P('ship163',c[0],c[1],1,1,{id:'hb2_flags',small:1},false); }); }
     plan.landmarks.push({x:H.anchor.x-1,y:H.anchor.y-1,w:3,h:3,text:st>=4?'Mirror Harbor — stone quay, boathouse and piers. Boats sail from here across the lake.':'The fishing pier — the village\'s way onto Mirror Lake.'});
   }
   // trees, bushes and flowers around the edge; banners & festival lights at the end

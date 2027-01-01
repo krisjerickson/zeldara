@@ -26,6 +26,8 @@ function villageApply(wd,stage){
     return okCls(wd.cls[(cy+dy)*W+cx+dx]); };
   // round 44: water is where the ground painted is water (its kind), not only where the coarse map says lake — they differ at the shore, which put boats on the grass
   var KLv=WK_REG.list, water=function(dx,dy){ if(Math.hypot(dx+0.5,dy+0.5)>RM)return false; var b=baseT[dx+','+dy], K=b&&KLv[b[3]]; return wd.cls[(cy+dy)*W+cx+dx]===WM.LAKE&&!!(K&&K.liquid&&!K.lava); };
+  /* Jan 1 (Kris, Lab dock1230 ✓): the painted take-C dock reaches past the town's edge into the lake — its fit reads the lake beyond it too */
+  if(typeof ZDOCK31!=='undefined')ZDOCK31.W=function(dx,dy){ if(Math.hypot(dx+0.5,dy+0.5)<=RM)return water(dx,dy); var x=cx+dx, y=cy+dy, k=y*W+x; if(!wd.tiles[y]||x<0||x>=W)return false; var K=KLv[wd.kind[k]]; return wd.cls[k]===WM.LAKE&&!!(K&&K.liquid&&!K.lava); };
   var plan=villagePlan(stage,ok,water), vg=G(WSK.vgrass);
   wd._vbase.forEach(function(c){ var dx=c[0], dy=c[1], d=Math.hypot(dx+0.5,dy+0.5); if(d>plan.disk)return; var x=cx+dx, y=cy+dy, k=y*W+x;
     if(coreSet[dx+','+dy]){ wd.kind[k]=vg; return; }
@@ -35,7 +37,8 @@ function villageApply(wd,stage){
   /* round 167 (Kris: "the painted image for the dock"): where the painted pier is laid (27zzzm ZR167.pier), the ground under its boards stays the water it was,
      so only the painted pier shows; still walkable (BRIDGE). Without the painting the boards are painted in the ground as before. */
   var pp=typeof ZR167!=='undefined'&&ZR167.on&&typeof ZScn!=='undefined'&&!ZScn.off&&ZScn.has&&ZScn.has('hb3_pier_mid')&&typeof VR_EXTRA!=='undefined'?ZR167.cellSet(VR_EXTRA):null;
-  (plan.walk||[]).forEach(function(q){ var x=cx+q[0], y=cy+q[1]; if(Math.hypot(q[0]+0.5,q[1]+0.5)>RM)return; wd.tiles[y][x]=T.BRIDGE; var b=pp&&pp[q[0]+','+q[1]]&&baseT[q[0]+','+q[1]]; wd.kind[y*W+x]=b?b[3]:G(VR_KINDS.vpier); });
+  var tc31=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.takeC;      /* Jan 1: take C's boards past the town's edge are walkable too, over the lake's own water */
+  (plan.walk||[]).forEach(function(q){ var x=cx+q[0], y=cy+q[1], far=Math.hypot(q[0]+0.5,q[1]+0.5)>RM; if(far&&!(tc31&&pp&&pp[q[0]+','+q[1]]))return; if(!wd.tiles[y])return; wd.tiles[y][x]=T.BRIDGE; if(far)return; var b=pp&&pp[q[0]+','+q[1]]&&baseT[q[0]+','+q[1]]; wd.kind[y*W+x]=b?b[3]:G(VR_KINDS.vpier); });
   plan.solid.forEach(function(q){ if(coreSet[q[0]+','+q[1]])return; var x=cx+q[0], y=cy+q[1]; if(Math.hypot(q[0]+0.5,q[1]+0.5)>RM)return; wd.tiles[y][x]=T.PROP; });
   // props, landmarks, ley lines
   wd.props=wd.props.filter(function(p){ return !p.vill; });

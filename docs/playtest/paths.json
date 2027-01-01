@@ -109,11 +109,17 @@
  },
  "go_first_next": [
   "controller words",
-  "dusk",
-  "two-element weapon",
+  "a two-element weapon",
   "crossbow + gems set",
   "a save made by round 170 code",
-  "phone at night",
-  "Freya's spring at dusk"
- ]
+  "Freya's spring at dusk",
+  "Ragnarok at the doors",
+  "staff and spells only at night"
+ ],
+ "played": {
+  "2027-01-01": {
+   "P11": "Zola crossbow Shieldbearer fjords-first 3 familiars summer 4-3-2-1",
+   "P12": "Zoldor axe Hearthside towers-last winter night phone 1-2-3-4"
+  }
+ }
 }

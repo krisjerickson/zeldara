@@ -60,7 +60,7 @@ var ZLH160={ on:true, TOWER:'lh9_tower_a', DAY:'lh9_tower_day', POSTS:['lh9_post
       var ocean=T0[y][x+2]===T.OCEAN||T0[y][x-2]===T.OCEAN||(T0[y+2]&&T0[y+2][x]===T.OCEAN)||(T0[y-2]&&T0[y-2][x]===T.OCEAN), d=Math.hypot(x-sx,y-sy);
       if(wd.islKey&&(t===T.BRIDGE||Math.abs(x-sx)<7))ocean=false;      /* Dec 27 (R-274): on an isle you start on the dock, so the nearest shore was the dock itself — the lighthouse stood on it, over you and the harbor master. It keeps to the shore beside the dock */
       if(ocean&&(!best||d<best[2]))best=[x,y,d];
-      var riv=(T0[y][x+1]===T.DEEP_WATER||T0[y][x-1]===T.DEEP_WATER||T0[y][x+1]===T.SHALLOW_WATER||T0[y][x-1]===T.SHALLOW_WATER); if(riv&&d>14&&d<70)river.push([x,y,d]); }
+      var riv=(T0[y][x+1]===T.DEEP_WATER||T0[y][x-1]===T.DEEP_WATER||T0[y][x+1]===T.SHALLOW_WATER||T0[y][x-1]===T.SHALLOW_WATER); var below=T0[y+1]&&T0[y+1][x]; if(below===T.DEEP_WATER||below===T.SHALLOW_WATER||below===T.OCEAN||t===T.BRIDGE)riv=false;      /* run 11 (seams, R-W3 lh9_post_2): a post's foot is its tile's lower edge — the tile below must be ground too, or it stands in the water */ if(riv&&d>14&&d<70)river.push([x,y,d]); }
     var posts=[]; river.sort(function(a,b){ return a[2]-b[2]; }).forEach(function(p){ if(posts.length>=ZLH160.N_POSTS)return; if(posts.every(function(q){ return Math.hypot(q[0]-p[0],q[1]-p[1])>9; }))posts.push(p); });
     return {tower:best, posts:posts}; },
   place:function(ws){ var Q=ws._lh160||(ws._lh160={}); if(Q.done)return; var Z=ZV160.Z(); if(!Z||!Z.has(ZLH160.TOWER))return; Q.done=1; var F=ZLH160.find(ws); if(!F)return; var TL=typeof TILE!=='undefined'?TILE:32;

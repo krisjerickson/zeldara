@@ -804,3 +804,36 @@ ZSM71.spring = function (ws) { if (!ZSM71.on || !ws || !ws.wd || !ws.wd.smelt178
   var s0 = ZLVL.show; ZLVL.show = function (title, sub) { var ok = s0.apply(this, arguments); if (!ok) return ok;
     try { if (!document.getElementById('zlvl73-css')) { var st = document.createElement('style'); st.id = 'zlvl73-css'; st.textContent = '#zlvl .zl-b{width:100vw;height:100vh;display:flex;align-items:center;justify-content:center}#zlvl .zl-b img{width:98vw;height:96vh;object-fit:contain}#zlvl .zl-t b{font-size:clamp(56px,10vw,150px)}#zlvl .zl-t small{font-size:clamp(20px,2.6vw,38px);margin-top:14px}'; document.head.appendChild(st); }
       var id = ZLVL.pick(), im = document.querySelector('#zlvl .zl-b img'); if (id && im && typeof Z2 !== 'undefined' && Z2.pic) { var u = Z2.pic(id); if (u) im.src = u; ZLVL.last = id; } } catch (e) {} return ok; }; })();
+
+// ── 74 · R-614 (Kris, Dec 30: "the light from the runes in the town center is still going on and off when you are close to it. notice the
+// difference in the light for the lower rune (it turned off when i went close to it)"). The guard of 27zzzzZZj keeps a light over its own
+// stone when the hero is near — but it finds "its own stone" only among pictures flagged as painted buildings and props (_zcv). A stone
+// that came in with the ground's chunk pieces has no flag, so near it the guard found no stone and set the light just under the hero —
+// and with the hero standing behind that stone (north of the lower rune), that is under the stone: the rune went dark. Chunk and scenery
+// pieces (wc*, zs_, z3_, lm_, vb_) now count as a light's stone too. ?rune74=0 turns it off.
+(function () { if (/[?&]rune74=0/.test(typeof location !== 'undefined' ? location.search : '') || typeof ZGLOW28 === 'undefined') return;
+  var PICT = /^(wc\d|zs_|z3_|lm_|vb_|zr_)/;
+  ZGLOW28.owner = function (L, o, base) { var best = null; L.forEach(function (s) { if (s === o || !s.visible || s.type !== 'Image' || s.blendMode !== 0 || s.depth >= base) return;
+      if (!s._zcv && !(s.texture && PICT.test(s.texture.key) && s.displayHeight > 20)) return;
+      if (Math.abs(s.x - o.x) > s.displayWidth * 0.55) return; if (o.y > s.y + 6 || o.y < s.y - s.displayHeight - 6) return; if (!best || s.depth > best.depth) best = s; }); return best; }; })();
+
+// ── 75 · run 11 (both playthroughs, and run 10's too: "the voyage to q2_d / q3_d / q3_c did not land"). Three castle isles' own harbors
+// (Fernheim's Tangle Isle, Cragland's two) stand with their doors facing the sea: the row in front of the door is reef, which no one can
+// stand on. Sailing to one of those isles from another harbor's voyage list set you down on that reef first ("the longboat takes you round
+// the coast"), and coming home from the isle put you back there — stuck in the dark with the ground unpainted under you. Now the longboat
+// sets you down on the nearest ground you can stand on beside that harbor, and on coming home from any isle or site, a hero standing on
+// reef, rock or wall is moved to the nearest open ground. Bible F4-R (every voyage lands and comes home on open ground). ?shore75=0.
+var ZSHORE75 = { on: !/[?&]shore75=0/.test(typeof location !== 'undefined' ? location.search : ''), n: 0,
+  ok: function (ws, tx, ty) { var r = ws.wd.tiles[ty], t = r && r[tx]; if (t === undefined) return false; try { return canPassTile(t, null) && t !== T.SHALLOW_WATER && t !== T.DEEP_WATER && t !== T.DOOR; } catch (e) { return !ALWAYS_BLOCKED.has(t); } },
+  /* open ground: a tile you can stand on that joins the wide world (not a harbor's own little dock cut off by reef) */
+  wide: function (ws, x0, y0, bad) { var seen = {}, q = [[x0, y0]], n = 0; seen[x0 + ',' + y0] = 1; while (q.length && n < 300) { var c = q.shift(); n++; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (o) { var x = c[0] + o[0], y = c[1] + o[1], k = x + ',' + y; if (seen[k] || !ZSHORE75.ok(ws, x, y)) return; seen[k] = 1; q.push([x, y]); }); }
+    if (n < 300) for (var k in seen) bad[k] = 1; return n >= 300; },
+  near: function (ws, tx, ty, R) { var bad = {}; for (var r = 0; r <= (R || 14); r++) for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx++) { if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue; var x = tx + dx, y = ty + dy; if (bad[x + ',' + y] || !ZSHORE75.ok(ws, x, y)) continue; if (ZSHORE75.wide(ws, x, y, bad)) return [x, y]; } return null; },
+  put: function (ws) { if (!ZSHORE75.on || !ws || !ws.player || !ws.wd || ws.wd.islKey) return false; var tx = Math.floor(ws.player.x / TILE), ty = Math.floor(ws.player.y / TILE); if (ZSHORE75.ok(ws, tx, ty) && ZSHORE75.wide(ws, tx, ty, {})) return false;
+    var t = ws.wd.tiles[ty] && ws.wd.tiles[ty][tx]; if (t === T.SHALLOW_WATER || t === T.DEEP_WATER || t === T.OCEAN) return false;      /* on water the longboat or a swimmer's own rules hold */
+    var p = ZSHORE75.near(ws, tx, ty, 14); if (!p) return false; ws.player.x = (p[0] + 0.5) * TILE; ws.player.y = (p[1] + 0.5) * TILE; if (ws.player.cont && ws.player.cont.setPosition) ws.player.cont.setPosition(ws.player.x, ws.player.y); ZSHORE75.n++; return true; } };
+(function () { if (!ZSHORE75.on) return; setTimeout(function () {
+  if (typeof ZHB178 !== 'undefined' && ZHB178.go) { var g0 = ZHB178.go; ZHB178.go = function () { var ws = ZHB178.ws, s = ZHB178.list[ZHB178.pick], here = ZHB178.here, r = g0.apply(this, arguments);
+      try { if (s && s !== here && ws && ws.player && !ws.wd.islKey) { var p = ZSHORE75.near(ws, s.tx + 1, s.ty + 3, 14); if (p) { ws.player.x = (p[0] + 0.5) * TILE; ws.player.y = (p[1] + 0.5) * TILE; } } } catch (e) {} return r; }; }
+  var hook = function () { try { var ws = game.scene.getScene('World'); if (!ws || !ws.events) return setTimeout(hook, 800); ws.events.on('wake', function () { setTimeout(function () { ZSHORE75.put(ws); }, 60); }); } catch (e) { setTimeout(hook, 800); } };
+  hook(); }, 600); })();

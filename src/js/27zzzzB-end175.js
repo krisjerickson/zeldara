@@ -17,7 +17,8 @@ var ZEND175={ on:true, ISLE_R:5.5, WATER:null,
   has:function(id){ return typeof ZScn!=='undefined'&&ZScn.has&&ZScn.has(id); },
   water:function(t){ if(!ZEND175.WATER)ZEND175.WATER=[T.DEEP_WATER,T.SHALLOW_WATER,T.REEF,T.LILY,T.OCEAN,T.REED]; return ZEND175.WATER.indexOf(t)>=0; },
   lake:function(){ var L=(typeof ZASG!=='undefined'&&ZASG.LAKE)||{x:600,y:600}; return {x:(L.x+0.5)*TILE,y:(L.y+0.5)*TILE}; },
-  pier:function(){ var e=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.pierEnd, d=VR_EXTRA&&VR_EXTRA.pierDir||[-0.7,0.7]; if(!e)return null; return {x:(CENTER_X+e[0]+0.5)*TILE,y:(CENTER_Y+e[1]+0.5)*TILE,wx:(CENTER_X+e[0]+0.5+d[0]*1.6)*TILE,wy:(CENTER_Y+e[1]+0.5+d[1]*1.6)*TILE}; },
+  pier:function(){ var e=typeof VR_EXTRA!=='undefined'&&VR_EXTRA.pierEnd, d=VR_EXTRA&&VR_EXTRA.pierDir||[-0.7,0.7]; if(!e)return null; var B=VR_EXTRA.takeC&&VR_EXTRA.takeC.boat;      /* Jan 1: at the painted take-C dock the longboat waits off the landing's open side */
+    return {x:(CENTER_X+e[0]+0.5)*TILE,y:(CENTER_Y+e[1]+0.5)*TILE,wx:(CENTER_X+(B?B[0]:e[0]+d[0]*1.6)+0.5)*TILE,wy:(CENTER_Y+(B?B[1]:e[1]+d[1]*1.6)+0.5)*TILE}; },
   // the sea spots: the nearest ocean to the lake that the boat can reach, found once per world (a walk over water)
   sea:function(ws){ if(ws._end175s&&ws._end175s.wd===ws.wd)return ws._end175s.p; var L=ZEND175.lake(), W=WORLD_W, H=WORLD_H, x0=Math.floor(L.x/TILE), y0=Math.floor(L.y/TILE), seen=new Uint8Array(W*H), q=[y0*W+x0], hit=null; seen[q[0]]=1;
     for(var i=0;i<q.length&&!hit&&i<600000;i++){ var c=q[i], cx=c%W, cy=(c/W)|0, t=ws.tiles[cy]&&ws.tiles[cy][cx]; if(t===T.OCEAN){ hit=[cx,cy]; break; }
