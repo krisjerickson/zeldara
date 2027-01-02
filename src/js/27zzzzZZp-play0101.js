@@ -1,0 +1,107 @@
+// ═══════════════════════════════════════════════════════════════════════
+// ║ 27zzzzZZp-play0101.js — Jan 1, Kris's live notes on the first minutes (Zoldor, web build):
+// ║  1. "when NPCs are talking to you, they need to be in their resting position in the actual world. right now the shepard keeps walking near
+// ║     you when talking to you after defeating the wolf". Cause: a villager's strip only changes when his own walk sets a new frame
+// ║     (ZD28.npcSet, where Dec 31's item 61 turns walking into resting); the talk box pauses the world, so the last walking strip played on
+// ║     through the whole talk. Now the strip loop itself (ZD28.npcDraw, every frame) checks: while a talk box is open, or once he has stood
+// ║     still a fifth of a second, a walking villager plays his standing clip — the one speaking plays his talking clip, facing you.
+// ║  2. "when master oswin first tells you about the quests, elder runa's quest should already be selected for you … have it glowing yellow and
+// ║     then you click it". The lesson looked for her button by an id it no longer has and fell back to the first free button in the page —
+// ║     the Saga's. Now it finds her row by its name, and her whole row glows with the button.
+// ║  3. "the 'click to make current' should be your next side quest after doing runa's first quest, not one of the saga quests". Runa's
+// ║     lesson points at the first side quest not yet done (the Side quests column), never the Saga's.
+// ║  4. "it should say quarter 1, not quarter 2 for the mage tower, and let's show the first 4 quests for the first 4 quarters". The sigil
+// ║     quarters are numbered in the order you win them: 1 a mage tower, 2 the side site, 3 the familiar isle (the wave quarter), 4 the boss
+// ║     dungeon's guardian; the Saga lists the four in that order, all four shown (27zzzj-sigil166's Tome card matches).
+// ║ Off: ?play0101=0.
+// ═══════════════════════════════════════════════════════════════════════
+var ZP01 = { on: typeof location === 'undefined' || !/[?&]play0101=0/.test(location.search), spk: null, rested: 0,
+  MOVE: /^(move|walk|run)$/, Q: { '2': 1, '3': 2, '4': 3, '1': 4 } };
+
+// ── 1 · talking and standing villagers rest (the strip loop) ──
+(function () { if (!ZP01.on) return; setTimeout(function () {
+  if (typeof ZDLG !== 'undefined' && ZDLG.say && !ZDLG.say._p01) { var s0 = ZDLG.say; ZDLG.say = function (name, text, opt) { try { var ch = opt && opt.id;
+      if (!ch && typeof ZR145C !== 'undefined') { var F = ZR145C.byName(name); ch = F && F.ch; } if (!ch && typeof ZOSW_NAME === 'function' && name === ZOSW_NAME()) ch = 'npc_guild'; ZP01.spk = ch || null; } catch (e) {}
+      return s0.apply(this, arguments); }; ZDLG.say._p01 = 1; }
+  if (typeof ZD28 === 'undefined' || !ZD28.npcDraw) return; var d0 = ZD28.npcDraw;
+  ZD28.npcDraw = function (N) { try { var img = N && N.img; if (img && img.scene && N.anim && ZP01.MOVE.test(N.anim) && typeof ZGEM !== 'undefined' && ZGEM.idx) {
+        var now = Date.now(), wx = img.x + (img.parentContainer ? img.parentContainer.x : 0), wy = img.y + (img.parentContainer ? img.parentContainer.y : 0);
+        if (N._px === undefined || Math.abs(wx - N._px) > 0.6 || Math.abs(wy - N._py) > 0.6) { N._px = wx; N._py = wy; N._pt = now; }
+        var talking = typeof ZDLG !== 'undefined' && ZDLG.open, still = now - (N._pt || now) > 200;
+        if (talking || still) { var I = ZGEM.idx[N.ch] || {}, a2 = talking && N.ch === ZP01.spk && I.talk_f ? 'talk' : 'idle', fc = N.mv ? N.mv.slice(-1) : 'f', mv = I[a2 + '_' + fc] ? a2 + '_' + fc : a2 + '_f';
+          if (I[mv]) { N.mv = mv; N.anim = a2; N.t0 = now; ZP01.rested++; } } } } catch (e) {} return d0.apply(this, arguments); }; }, 700); })();
+
+// ── 2, 3 · the quest lessons point at the right rows ──
+ZP01.sideBtns = function () { return [].slice.call(document.querySelectorAll('.zj-trk')).filter(function (b) { if (!b.offsetParent || b.classList.contains('on')) return false;
+    var col = b.closest('.zj-col'), h = col && col.querySelector('h3'); return !!(h && /side quests/i.test(h.textContent)); }); };
+ZP01.rowOf = function (b) { var r = b; for (var i = 0; i < 4 && r && r.parentElement; i++) { r = r.parentElement; if (r.textContent.length > 20 && r.querySelectorAll('.zj-trk').length === 1 && !r.classList.contains('zj-col')) break; } return r; };
+ZP01.runaBtn = function () { var L = [].slice.call(document.querySelectorAll('.zj-trk')).filter(function (b) { return b.offsetParent; }); for (var i = 0; i < L.length; i++) { var r = ZP01.rowOf(L[i]); if (r && /Elder Runa/.test(r.textContent)) return L[i]; } return null; };
+(function () { if (!ZP01.on || typeof document === 'undefined') return; setTimeout(function () { if (typeof ZG28 === 'undefined') return;
+  var css = document.createElement('style'); css.textContent = '.zp01-row{border-radius:10px;animation:zp01r 1s ease-in-out infinite}@keyframes zp01r{0%,100%{background:rgba(255,206,80,.10);box-shadow:inset 0 0 0 2px rgba(255,206,80,.55)}50%{background:rgba(255,214,100,.24);box-shadow:inset 0 0 0 2px rgba(255,226,130,.95),0 0 14px rgba(255,200,70,.45)}}'; document.head.appendChild(css);
+  var tr0 = ZG28.trk; ZG28.trk = function (id) { if (/runa/.test(String(id))) { var b = ZP01.runaBtn(); if (b) return b; } return tr0.apply(this, arguments); };
+  ZG28.firstFree = function () { return ZP01.sideBtns()[0] || null; };      /* the next side quest, never the Saga's */
+  /* the row glows with its button while the lesson points at it */
+  setInterval(function () { try { var on = document.querySelector('.zj-trk.zg28-on'), want = on ? ZP01.rowOf(on) : null;
+      document.querySelectorAll('.zp01-row').forEach(function (r) { if (r !== want) r.classList.remove('zp01-row'); }); if (want) want.classList.add('zp01-row'); } catch (e) {} }, 200); }, 800); })();
+
+// ── 4 · the sigil quarters numbered in the order you win them, all four shown ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZJOUR === 'undefined' || !ZJOUR.steps || ZJOUR.steps._p01) return; var st0 = ZJOUR.steps;
+  ZJOUR.steps = function (ws) { var out = st0.apply(this, arguments); try { var i = out.findIndex(function (s) { return /^sig\d_[1-4]$/.test(s.id || ''); }); if (i < 0) return out;
+      var fix = function (s) { var k = s.id.slice(-1), q = ZP01.Q[k], rest = String(s.t).replace(/^[^:]*:\s*/, ''); if (!s._p01t) { s.t = 'Quarter ' + q + (k === '4' ? ', the wave quarter' : '') + ': ' + rest; s._p01t = 1; } s._q = q; return s; };
+      var res = [], j = 0; while (j < out.length) { var s = out[j]; if (!/^sig\d_[1-4]$/.test(s.id || '')) { res.push(s); j++; continue; } var r = s.id.slice(3, 4), blk = [];
+        while (j < out.length && new RegExp('^sig' + r + '_[1-4]$').test(out[j].id || '')) { blk.push(fix(out[j])); j++; } blk.sort(function (a, b) { return a._q - b._q; }); res = res.concat(blk); }
+      var cur = res.findIndex(function (x) { return !x.done; }), curSig = cur >= 0 && /^sig/.test(res[cur].id || '');
+      res.forEach(function (x, k) { x.n = k + 1; x.cur = k === cur; x.state = x.done ? 'done' : k === cur ? 'cur' : (cur >= 0 && k <= cur + (curSig ? 3 : 2) ? 'next' : 'later'); });
+      return res; } catch (e) { return out; } }; ZJOUR.steps._p01 = 1; }, 900); })();
+
+// ── 5 · the twin's lesson never strands (Kris: "zola still doesn't walk outside the library once telling you things … zola didn't tell me to go
+//    to the deed hall this time and doesn't lead me there … but she magically shows up in the deed hall. need to fix for continuity") ──
+//    The lesson's steps wait for a click on what they point at; a step whose target never showed (or a click elsewhere) waited 3 minutes and
+//    then ended the lesson silently — no "come on, the Hall of Deeds", no walk out, yet the hall had her standing in it. Now a step that
+//    cannot be done moves on by itself (after 25 s, or 6 s with nothing to point at), and if you leave the library before she is out, she
+//    follows you out and leads you to the hall from its door.
+(function () { if (!ZP01.on || typeof document === 'undefined') return; setTimeout(function () { if (typeof ZG28 === 'undefined' || !ZG28.point) return;
+  var p0 = ZG28.point; ZG28.point = function (find, label, ok, done) { var r = p0.apply(this, arguments), T = ZG28.cur; if (!T) return r; var seen = Date.now(), t0 = Date.now();
+    var iv = setInterval(function () { if (ZG28.cur !== T) return clearInterval(iv); var el = null; try { el = T.find(); } catch (e) {} if (el && el.offsetParent) seen = Date.now();
+      if (Date.now() - seen > 6000 || Date.now() - t0 > 25000) { clearInterval(iv); ZP01.skipped = (ZP01.skipped || 0) + 1; ZG28.stop(); if (T.done) setTimeout(T.done, 150); } }, 500); return r; };
+  if (typeof BuildingScene !== 'undefined') { var B = BuildingScene.prototype, ex0 = B._exitBuilding;
+    B._exitBuilding = function () { try { var ws = this.worldScene, ps = ws && ws.playerState, S = ps && typeof ZF170 !== 'undefined' ? ZF170.st(ps) : null;
+        if (this.building && this.building.type === 'library' && S && (S.twin || 0) >= 2 && !(S.hallGo >= 1)) { ZG28.stop(); S.hallGo = 1; ZP01.twinFollow = 1; } } catch (e) {} return ex0.apply(this, arguments); }; } }, 900); })();
+
+// ── 6 · every Tome picture fits its box (Kris: "places in the tome also sometimes needs updating to fit inside each individual box … and trophies.
+//    check the entire tome and update as needed"). Bible T-R1; tests/test_tome0101.py checks every tab. ──
+(function () { if (!ZP01.on || typeof document === 'undefined') return; var s = document.createElement('style');
+  s.textContent = '.tome-card{overflow:hidden}.tome-card .tome-ic{display:flex;align-items:center;justify-content:center;width:100%;height:3.4em;min-height:3.4em;max-height:3.4em;overflow:hidden;flex:0 0 auto}' +
+    '.tome-card .tome-ic img,.tome-card .tome-ic canvas,.tome-card .tome-ic svg,.tome-card .tome-ic span{max-width:100%!important;max-height:3.3em!important;width:auto!important;height:auto!important;object-fit:contain}' +
+    '.tome-card>canvas.tome-spr{width:3.4em!important;height:3.4em!important;flex:0 0 auto}';
+  (document.head || document.documentElement).appendChild(s); })();
+
+// ── 7 · never two of anyone (Kris: "when tob walks you to the stable, he duplicates himself! … make a bible verse to never have duplicated NPCs and
+//    check during playtesting"). A villager who leaves his place for a walk (Tob to the stables, and any later lead made the same way) is drawn
+//    as a second figure; his standing figure, its name and its Tab stayed where they were. While the walker is out, the one who stays is
+//    hidden and cannot be talked to; he comes back the moment the walker goes. ZP01.hideTwins(ws, ch, walker) serves any such walk. Bible D-R9. ──
+ZP01.hideTwins = function (ws, ch, keep) { var H = []; try { var nm = typeof CHAR_BY_ID !== 'undefined' && CHAR_BY_ID[ch] ? CHAR_BY_ID[ch].name : null;
+    ws.children.list.forEach(function (o) { if (o === keep || !o.visible) return; var c = o._ch && o._ch.id; var txt = o.text || (o.node && o.node.textContent) || '';
+      if (c === ch || (nm && txt && txt.indexOf(nm) >= 0 && o !== (keep && keep._p01tag))) { o.setVisible(false); H.push({ o: o }); } });
+    (ws._villageNPCs || []).forEach(function (n) { if (n && n.id === ch && !n._p01away) { n._p01away = [n.x, n.y]; n.x = -1e6; n.y = -1e6; H.push({ n: n }); } }); } catch (e) {}
+  return function () { H.forEach(function (h) { try { if (h.o && h.o.scene) h.o.setVisible(true); if (h.n && h.n._p01away) { h.n.x = h.n._p01away[0]; h.n.y = h.n._p01away[1]; h.n._p01away = null; } } catch (e) {} }); }; };
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZTOB === 'undefined' || !ZTOB.start) return; var s0 = ZTOB.start;
+  ZTOB.start = function (ws) { var r = s0.apply(this, arguments); try { var O = ZTOB.T; if (O && O.im && !O._p01) { O._p01 = 1; O.im._p01tag = O.tag; var back = ZP01.hideTwins(ws, 'vf_farmer', O.im); ZP01.tobHidden = 1;
+        O.im.once('destroy', back); ws.events.once('shutdown', back); } } catch (e) {} return r; }; }, 900); })();
+
+// ── 8 · Tob's thanks and Hana's horse are said INSIDE the stables (Kris: "all this dialogue with tob and the stablemaster needs to only happen once
+//    you've entered the stables, not out side like it is doing now"). At the stables door Tob steps in ahead of you (he fades into the doorway);
+//    when you walk in, he is standing beside Hana, and the two of them speak there: his thanks, her horse, then her talk about where a horse may go. ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZTOB === 'undefined' || !ZTOB.end || typeof BuildingScene === 'undefined') return; var e0 = ZTOB.end;
+  ZTOB.end = function (ws) { var O = ZTOB.T, ps = ws && ws.playerState; if (!O || !ps) return e0.apply(this, arguments); ZTOB.T = null; ps.tobIn = 1;
+    try { ws.tweens.add({ targets: [O.im].concat(O.tag ? [O.tag] : []), alpha: 0, y: '-=6', duration: 450, onComplete: function () { try { O.im.destroy(); if (O.tag) O.tag.destroy(); } catch (e) {} } }); } catch (e) { try { O.im.destroy(); } catch (x) {} }
+    if (typeof showNotif === 'function') showNotif('Tob steps into the stables — follow him in', '#ffe9a8'); };
+  var B = BuildingScene.prototype, c0 = B.create;
+  B.create = function () { var r = c0.apply(this, arguments); try { var sc = this, ws = sc.worldScene, ps = ws && ws.playerState;
+      if (sc.building && sc.building.type === 'stables' && ps && ps.tobIn === 1 && (ps.ownedMounts || []).indexOf('horse') < 0) { ps.tobIn = 2;
+        var N = sc._imap && sc._imap.npc, tob = null;
+        try { if (N && typeof ZAtlas !== 'undefined') { tob = sc.add.image(N.x - 46, N.y + 4, '__WHITE').setOrigin(0.5, 1); if (!ZAtlas.set(tob, 'vf_farmer', 'idle', 'f', 0)) { tob.destroy(); tob = null; } else { tob.setScale(ZAtlas.heroK()); tob.setDepth(tob.y); } } } catch (e) { tob = null; }
+        var say = function (n, id, t, done) { if (typeof ZDLG !== 'undefined' && ZDLG.on) ZDLG.say(n, t, { id: id, done: done }); else { showNotif(n + ': ' + t, '#ffe9a8'); if (done) done(); } };
+        setTimeout(function () { say('Tob the Farmer', 'vf_farmer', 'Hana! These two saved Sigurd and Gudrun from the crows. That squares the carrots, I reckon.', function () {
+          say('Hana the Stable Master', 'npc_stables', 'Saved the scarecrows, did you? Then Tob\'s carrots buy you this — she\'s yours, no gold asked.', function () { ZTOB.give(ws);
+            if (tob) setTimeout(function () { try { sc.tweens.add({ targets: tob, alpha: 0, duration: 500, onComplete: function () { tob.destroy(); } }); } catch (e) {} }, 2500); }); }); }, 700); } } catch (e) {} return r; }; }, 950); })();

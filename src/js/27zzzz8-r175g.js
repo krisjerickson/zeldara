@@ -32,9 +32,13 @@ var ZB175={ on:true, SHEP:40, TWIN_MS:12*60*1000,
     var O=ZWALK.spawn(ws), P=ZFWIN.pen(ws); if(O){ O.path=ZWALK.route(ws,{x:O.x,y:O.y},{x:P.x+TILE*2,y:P.y+TILE*3}); O.i=0; O.wait=false; }
     ZF170.say(ZOSW_NAME(),'Ha! A fine arm — but listen… the sheep! A wolf at the lambs, by the pen east of the Green. Follow me — quick!',{id:'npc_guild',icon:'📜'}); return true; },
   stepWolf:function(ws,dt){ var O=ZWALK._ow; if(!O||O.ws!==ws||!O.im||!O.im.active)return; var P=ws.player, dP=Math.hypot(P.x-O.x,P.y-O.y), moving=false, busy=typeof _anyModalOpen==='function'&&_anyModalOpen();
-    if(O.path&&!busy&&(ws.playerState.firstWin||0)<2){ if(dP>TILE*7)O.wait=true; else if(dP<TILE*3)O.wait=false;
+    /* Jan 1 (Kris: "oswin didn't come close to the shepard and sheep this time like he did before. he needs to come close like he did before when
+       battling the wolf"): he stopped dead wherever he was the moment the fight began (firstWin 2) - a player who ran ahead left him on the Green.
+       Now he keeps coming once the wolf is fought, faster, no waiting, all the way to his place by the pen */
+    var fight=(ws.playerState.firstWin||0)>=2;
+    if(O.path&&!busy){ if(fight)O.wait=false; else if(dP>TILE*7)O.wait=true; else if(dP<TILE*3)O.wait=false;
       if(O.wait){ O.t+=dt; if(O.t>6){ O.t=0; showNotif('Master Oswin waits for you — follow him to the sheep pen','#ffe9a8'); } }
-      else { var tg=O.path[O.i]; if(tg){ var dx=tg.x-O.x, dy=tg.y-O.y, L=Math.hypot(dx,dy), s=ZWALK.SPD*1.15*dt; if(L<=s){ O.x=tg.x; O.y=tg.y; O.i++; } else { O.x+=dx/L*s; O.y+=dy/L*s; O.im.setFlipX(dx<0); } moving=true; } else O.path=null; } }
+      else { var tg=O.path[O.i]; if(tg){ var dx=tg.x-O.x, dy=tg.y-O.y, L=Math.hypot(dx,dy), s=ZWALK.SPD*(fight?1.7:1.15)*dt; if(L<=s){ O.x=tg.x; O.y=tg.y; O.i++; } else { O.x+=dx/L*s; O.y+=dy/L*s; O.im.setFlipX(dx<0); } moving=true; } else O.path=null; } }
     else if(dP<TILE*8)O.im.setFlipX(P.x<O.x);
     var bob=moving?Math.abs(Math.sin(Date.now()/110))*2:0; O.im.setPosition(O.x,O.y+12-bob).setDepth(WR_DEPTH(O.y)); if(O.tag)O.tag.setPosition(O.x,O.y-44-bob); O.npc.x=O.x; O.npc.y=O.y; },
   // ── 2 · the first talk: ready your kit ──

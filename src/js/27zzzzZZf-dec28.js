@@ -89,7 +89,9 @@ var ZBR = { on: ZD28.on,
   start: function (sc) { var B = ZBR.st(sc); if (B.started) return; B.started = 1; var ps = sc.worldScene.playerState, sh = !!(ps.equip && ps.equip.shield), sw = ZD28.hasSword(ps);
     var L = ['Welcome to my armory! Sergeant Brask — I kept the old Guard\'s blades, and now I keep everyone\'s.'];
     if (sh) { L.push('Oswin sent you, I\'d wager. Before we talk iron — that shield on your arm. Let\'s see you use it. Sven here will help: he\'s my training dummy, and he hits back.'); ZBR.say(L, function () { ZBR.shield(sc); }); }
-    else { L.push('Oswin sent you, I\'d wager.'); ZBR.say(L, function () { ZBR.after(sc); }); } },
+    /* Jan 1 (Kris: "if you just have the sword but not shield when going to the armory, have brask say something about coming back to him when you have a
+       shield to learn how to use it properly") */
+    else { L.push('Oswin sent you, I\'d wager.'); if (sw) { ps.brNoShield = 1; } if (sw) L.push('A sword and no shield? Half a fighter, that. Come back to me when you\'ve a shield on your arm, and I\'ll teach you to use it properly — raising it, and the perfect block.'); ZBR.say(L, function () { ZBR.after(sc); }); } },
   shield: function (sc) { var B = ZBR.st(sc); B.step = 'raise'; B.held = 0; ZBR.say('Hold Shift and your shield comes up. Raise it now, and hold it.'); ZBR.task('Hold Shift — raise your shield'); },
   after: function (sc) { var ps = sc.worldScene.playerState; if (ZD28.hasSword(ps)) return ZBR.sword(sc, true); ZBR.offer(sc); },
   offer: function (sc) { var B = ZBR.st(sc), ps = sc.worldScene.playerState, P = (ITEMS.iron_sword && ITEMS.iron_sword.buy) || 35; B.step = 'offer'; ZBR.task('');

@@ -129,7 +129,9 @@ if(typeof PAUSE_OVERLAYS!=='undefined'){ ['zsig166','zsigdoor'].forEach(function
   Tome.list=function(cat){ var L=l0.apply(this,arguments); return (ZSIG.on&&cat==='place')?L.concat(ids.filter(function(k){ return L.indexOf(k)<0; })):L; };
   Tome.entry=function(cat,id){ if(ZSIG.on&&cat==='place'&&ids.indexOf(id)>=0){ var r=R(id), ps=(Tome.ps&&Tome.ps())||{}, S=ZSIG.st(ps,r), ws=ZSIG.ws(), wd=ws&&ws.wd, side=wd&&ZSIG.site(wd,S.side), heard=Object.keys(S.hint).length>0||S.q[2];
       var L=[['The stone',ZSIG.count(ps,r)+' of 4 quarters'+(S.door?' — set in the tower\'s door':'')]];
-      ['The boss dungeon\'s guardian','A mage tower','A side site'+(heard&&side?': '+ZSIG.nm(side):' (the other guardians will say which)'),'The familiar isle: '+ZSIG.isle(r)].forEach(function(t,i){ L.push(['Quarter '+(i+1),(S.q[i]?'✓ ':'')+t]); });
+      /* Jan 1 (Kris: "it should say quarter 1, not quarter 2 for the mage tower, and let's show the first 4 quests for the first 4 quarters"): the quarters are
+         numbered in the order you win them - a mage tower 1, the side site 2, the familiar isle 3, the boss dungeon's guardian 4 (S.q keeps its old slots) */
+      [[1,'A mage tower'],[2,'A side site'+(heard&&side?': '+ZSIG.nm(side):' (the other guardians will say which)')],[3,'The familiar isle: '+ZSIG.isle(r)],[0,'The boss dungeon\'s guardian']].forEach(function(a,i){ L.push(['Quarter '+(i+1),(S.q[a[0]]?'✓ ':'')+a[1]]); });
       return {name:ZSIG.RN(r)+'\'s sigil stone',sub:'Place',hint:'The door of '+ZSIG.RN(r)+'\'s tower',lines:L}; } return e0.apply(this,arguments); };
   Tome.pic=function(cat,id,e,em){ if(ZSIG.on&&cat==='place'&&ids.indexOf(id)>=0){ var u=typeof ZHUD!=='undefined'&&ZHUD.pic?ZHUD.pic(ZSIG.pic(R(id))):null; if(u)return '<img src="'+u+'" alt="" style="width:'+(em*1.9)+'em;height:'+(em*1.9)+'em;object-fit:contain">'; } return p0.apply(this,arguments); };
   Tome.qOf=function(cat,id,e){ if(ZSIG.on&&cat==='place'&&ids.indexOf(id)>=0)return R(id); return q0?q0.apply(this,arguments):0; };

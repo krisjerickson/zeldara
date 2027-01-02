@@ -14,6 +14,14 @@ src = open(os.path.join(HERE, 'crit178_cut.py')).read(); ns = {'__file__': os.pa
 exec(src[:src.index('\nJ = {}')].replace("SRC = sys.argv[1]", "SRC = None and sys.argv[1]"), ns)      # the helpers only
 bsrc = open(os.path.join(HERE, 'crit1231_body.py')).read(); bns = {'__file__': os.path.join(HERE, 'crit1231_body.py')}
 exec(bsrc[:bsrc.index('\nj = json.load')], bns)
+
+def white_body(a):
+    """the gull's body: its biggest white blob (the wings are grey with dark tips, so a lean that breaks their mirror cannot move it)"""
+    f = a[..., :3].astype(np.int16); v = f.max(-1); sat = v - f.min(-1); m = ((a[..., 3] > 120) & (v > 200) & (sat < 40)).astype(np.uint8)
+    n, lab, st, cen = cv2.connectedComponentsWithStats(m, 8)
+    if n < 2: return None
+    i = 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA])); return [float(cen[i][0]) + 0.5, float(cen[i][1]) + 0.5]
+BODY0 = bns['body']
 SRC = sys.argv[1] if len(sys.argv) > 1 else os.path.join(R, 'sprites', 'frames_pilot', 'out', 'title')
 OUT = os.path.join(R, 'sprites', 'crit0101'); os.makedirs(OUT, exist_ok=True)
 REF = {'gull': 80, 'dragonfly': 56}
@@ -40,6 +48,7 @@ for who, mvs in MOVES.items():
         for n, k in enumerate(K): strip.alpha_composite(Image.fromarray(k[y0:y1, x0:x1]).resize((fw, fh), Image.LANCZOS), ((n % cols) * fw, (n // cols) * fh))
         p = os.path.join(OUT, 'crit_%s_%s.webp' % (who, mv)); strip.save(p, 'WEBP', quality=88, alpha_quality=100, method=4)
         m = {'n': len(K), 'fw': fw, 'fh': fh, 'fps': 24.0}
+        bns['body'] = white_body if who == 'gull' else BODY0      # Jan 1 (Kris, gull0101: "the last 2 gulls pop in a few frame to one side"): the mirror test lost the body in a lean
         r = bns['steady'](p, m, True); meta.setdefault(who, {})[mv] = m
         print('  ✓ %s %-5s %d frames %dx%d, body travelled %.1f px' % (who, mv, m['n'], m['fw'], m['fh'], r[0]))
 json.dump(meta, open(os.path.join(OUT, 'meta.json'), 'w'), indent=1)

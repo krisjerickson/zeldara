@@ -119,12 +119,14 @@ var ZDLG={ on:true, style:'rune', CPS:20, PAGE:150, _q:[], open:false,
     wrap.innerHTML='<div class="zd"><div class="zd-box" role="dialog" aria-live="polite"><div class="zd-pic"></div><div class="zd-main"><div class="zd-name"></div><div class="zd-text"></div></div><div class="zd-more"></div></div></div>';
     host.appendChild(wrap); var box=wrap.querySelector('.zd-box'), pic=wrap.querySelector('.zd-pic'), tx=wrap.querySelector('.zd-text'), more=wrap.querySelector('.zd-more');
     wrap.querySelector('.zd-name').textContent=o.name||'';
-    var drew=false; if(o.portrait){ var cv=document.createElement('canvas'); cv.width=96; cv.height=96; try{ drew=!!o.portrait(cv.getContext('2d'),0); }catch(e){}
+    var drew=false; if(o.portrait){ var cv=document.createElement('canvas'); cv.width=96; cv.height=96; ZDLG._inPt=1; try{ drew=!!o.portrait(cv.getContext('2d'),0); }catch(e){} ZDLG._inPt=0;
       /* round 145 (Kris: "just a letter shows up for dialogue when it should be the painted sprite"): a picture whose page is still loading no longer
          leaves the letter for good — the letter waits in place and the painting takes over the moment it can be drawn */
       if(!drew){ pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase(); cv.style.display='none'; }
-      pic.appendChild(cv); var tt=0; wrap._pt=setInterval(function(){ if(!cv.isConnected)return clearInterval(wrap._pt); tt++; var x=cv.getContext('2d'); x.clearRect(0,0,96,96); var ok=false; try{ ok=!!o.portrait(x,tt); }catch(e){}
-        if(ok&&!drew){ drew=true; Array.prototype.slice.call(pic.childNodes).forEach(function(n){ if(n!==cv)pic.removeChild(n); }); cv.style.display=''; } },120); }
+      /* Jan 1 (Kris: "NPCs when talking to you in the dialogue box should now have their animations"): redrawn 24 times a second so a speaker's Gemini
+         talking clip plays smoothly (27zzzzZZm-talk0101); tt still counts in the old 120 ms steps, so the painted frames' pace is unchanged */
+      pic.appendChild(cv); var tt=0, pt0=Date.now(); wrap._pt=setInterval(function(){ if(!cv.isConnected)return clearInterval(wrap._pt); tt=(Date.now()-pt0)/120; var x=cv.getContext('2d'); x.clearRect(0,0,96,96); var ok=false; ZDLG._inPt=1; try{ ok=!!o.portrait(x,tt); }catch(e){} ZDLG._inPt=0;
+        if(ok&&!drew){ drew=true; Array.prototype.slice.call(pic.childNodes).forEach(function(n){ if(n!==cv)pic.removeChild(n); }); cv.style.display=''; } },42); }
     if(!drew&&!o.portrait)pic.textContent=o.icon||(o.name||'?').trim().charAt(0).toUpperCase();
     var showMore=function(){ var last=pi>=P.length-1; more.innerHTML=(P.length>1?'<span>'+(pi+1)+' / '+P.length+'</span>':'')+(last?'<b>Close</b><span>'+ZDLG_KEY()+'</span>':'<b>Next</b><span class="zd-arrow">▼</span><span>'+ZDLG_KEY()+'</span>'); };
     var type=function(){ var page=P[pi]; tx.textContent=''; idx=0; done=false; more.innerHTML='';
