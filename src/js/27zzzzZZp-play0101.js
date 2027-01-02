@@ -150,3 +150,80 @@ ZP01.fxClear = function (ws) { var F = ws._mxFx; if (!F || !ws.player) return 0;
   ZW162.start = function (ws) { var Q = s0.apply(this, arguments); try { if (Q && !Q._p01) { Q._p01 = 1; if (Q.lant) { Q.lant.destroy(); Q.lant = null; }
         if (Q.glow) { Q.glow.setAlpha(0); Q.glow.setVisible = function () { return this; }; Q.glow.visible = false; } } } catch (e) {} return Q; };
 })();
+
+// ── 13. The Crypt of Echoes (Kris, Jan 1):
+//    a) "after you have done the first library and deed hall things with her, have her wait outside of crypt of echoes and tell you to check
+//       it out. then when you go inside, she is there and tells you about it. same but inverse when playing the other twin." — leaving the
+//       Hall of Deeds the first time, the twin says where the crypt is and walks there (round the buildings, ZWALK.route), waits at its door
+//       and, when you come, says "go on in"; inside she stands by the stair and tells you what the crypt is.
+//    b) "recommend only having the difficulty you already defeated ... as the only option. but then additional options if you beat it for
+//       other difficulties" (the crypt only; the sites keep all four): an echo is faced at a difficulty you beat that guardian at (ps.glory
+//       keeps them per site); one such difficulty → that one; more → one button each. Until now every echo played at Wayfarer.
+//    c) "braziers in crypt should be burning": the stair braziers (and the back row's, in the last chamber) burn with the feast hall's
+//       moving flames, fitted to the painted flames of each chamber's picture (measured: the flame pixels' box in crypt_room_0–4). ──
+ZP01.CRF = { crypt_room_0: [[566, 773, 57, 57], [908, 771, 57, 55]],
+  crypt_room_1: [[576, 755, 66, 88], [896, 754, 66, 89]],
+  crypt_room_2: [[580, 815, 54, 74], [902, 817, 55, 72], [370, 735, 43, 42], [1121, 731, 48, 46]],
+  crypt_room_3: [[568, 755, 62, 76], [900, 752, 62, 78]],
+  crypt_room_4: [[609, 738, 51, 70], [875, 740, 51, 69], [130, 632, 36, 49], [298, 635, 35, 42], [460, 634, 35, 43], [1041, 634, 35, 44], [1205, 636, 35, 42], [1369, 633, 36, 48]] };
+/* the feast hall's flame (ZFIRE1228's parts) on a flame painted into a picture: box = the painted flame's x, y, w, h in scene pixels */
+ZP01.flameBox = function (sc, B, depth) { if (typeof ZFIRE153 === 'undefined' || typeof ZFIRE1228 === 'undefined') return null; ZFIRE153.tex(sc);
+  var w = B[2] * 0.95, fh = B[3], cx = B[0] + B[2] / 2, rim = B[1] + B[3] * 0.96, d0 = depth !== undefined ? depth : rim, ph = (ZFIRE1228.N++ * 2.399) % 6.28, L = [];
+  var src = sc.add.rectangle(cx, rim, 1, 1, 0x000000, 0).setDepth(-20);
+  var cup = sc.add.image(cx, rim - 1, 'f153_cup').setOrigin(0.5, 0).setBlendMode(Phaser.BlendModes.ADD).setDepth(d0 + 0.00001).setDisplaySize(w, w * 0.31); L.push({ o: cup, k: 'c', a: 0.5, ph: ph });
+  if (sc.textures.exists('r145_glow')) { var gl = sc.add.image(cx, rim - fh * 0.4, 'r145_glow').setBlendMode(Phaser.BlendModes.ADD).setDepth(d0 + 0.00001); gl.setDisplaySize(w * 1.6, fh * 1.2); L.push({ o: gl, k: 'g', a: 0.22, ph: ph * 1.3 }); }
+  for (var n = 0; n < 2; n++) { var f = sc.add.image(cx + (n - 0.5) * w * 0.16, rim, 'f153_tear_' + ((ZFIRE1228.N + n) % 4)).setOrigin(0.5, 1).setBlendMode(Phaser.BlendModes.ADD).setDepth(d0 + 0.00002 + n * 0.00001);
+    f.setDisplaySize(w * (n ? 0.86 : 1), fh * 1.05); L.push({ o: f, k: 'f', sx: f.scaleX, sy: f.scaleY, ph: ph + n * 2.4, sp: 2.2 + ((ZFIRE1228.N * 7 + n * 3) % 5) * 0.35 }); }
+  var F = { src: src, sc: sc, parts: L, x: cx, y: rim }; ZFIRE1228.L.push(F); return F; };
+/* the twins as walking figures (the Hall of Deeds walk, the crypt): ZAtlas.set has no painted hero frames since the heroes became Gemini
+   strips, so ZHALL155.walk gave up at once ("zola didn't tell me to go to the deed hall this time and doesn't lead me there"). A figure of a
+   twin made on a blank picture now plays the twin's strip (ZD28.npcSet: idle, walk, by facing) instead. The player's own sprite is never one. */
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZAtlas === 'undefined' || !ZAtlas.set || typeof ZD28 === 'undefined') return; var s0 = ZAtlas.set;
+  ZAtlas.set = function (img, ch, anim, f) { var r = s0.apply(this, arguments); try { if (!r && img && /^hero_[fm]$/.test(ch || '') && (img._p01fig || (img.texture && img.texture.key === '__WHITE'))) { var a = anim === 'move' ? 'walk' : anim;
+        if (typeof ZGEM !== 'undefined' && ZGEM.idx && ZGEM.idx[ch] && ZGEM.idx[ch][a + '_' + (ZD28.FACE[f] || 'f')]) { img._p01fig = 1; var fx = img.flipX; ZD28.npcSet(img, ch, a, f); img.setFlipX(fx); if (!img._p01ss) { img._p01ss = 1; var ss = img.setScale; img.setScale = function () { img.setScale = ss; return this; }; } ZP01.figs = (ZP01.figs || 0) + 1; return true; } } } catch (e) {} return r; };
+  if (ZAtlas.heroK) { var k0 = ZAtlas.heroK; ZAtlas.heroK = function () { return k0.apply(this, arguments) || 1; }; }
+  /* a figure on a strip keeps the strip's own size (setScale(heroK) after set would shrink it) */
+}, 1400); })();
+(function () { if (!ZP01.on) return; setTimeout(function () {
+  var twin = function (ps) { try { if (typeof ZTWIN !== 'undefined' && ZTWIN.other) return ZTWIN.other(ps); if (typeof ZGR153 !== 'undefined' && ZGR153.twin) return ZGR153.twin(ps); } catch (e) {} return { name: 'Zola', ch: 'hero_f' }; };
+  /* b) the echo's difficulty */
+  if (typeof ZECHO !== 'undefined' && ZECHO.go) { var go0 = ZECHO.go;
+    ZECHO.go = function (k, d) { var ws = typeof Z2 !== 'undefined' ? Z2.ws() : null, ps = ws && ws.playerState; try { if (ps) { if (d === undefined) { var G = ((ps.glory || {})[k] || []).slice().sort(); d = G.length ? G[G.length - 1] : 1; }
+          ps._visitDiff = d; ps._visitSite = k; ZP01.echoDiff = d; } } catch (e) {} return go0.call(this, k); }; }
+  if (typeof CryptRoomScene !== 'undefined') { var CP = CryptRoomScene.prototype, w0 = CP._wake, c0 = CP.create, u0 = CP.update;
+    if (w0) CP._wake = function (a) { var self = this, ps = this.worldScene.playerState, G = ((ps.glory || {})[a.k] || []).slice().sort(); if (!G.length) G = [1];
+      if (typeof ZDLG === 'undefined' || !ZDLG.on || typeof ZDIFF === 'undefined') return w0.apply(this, arguments);
+      var nm = ps.bossSites[a.k], L = ZCRYPT.LINES[(a.k.length + (ps.medals && ps.medals[a.k] || 0)) % ZCRYPT.LINES.length];
+      if (a.im) this.tweens.add({ targets: a.im, alpha: 1, duration: 300, yoyo: true, repeat: 2 }); try { if (typeof ZSFX !== 'undefined') ZSFX.play('rune_wake'); } catch (e) {}
+      var go = function (d) { return function () { try { if (ZDLG.close) ZDLG.close(); } catch (e) {} self.scene.stop('CryptRoom'); ZECHO.go(a.k, d); }; };
+      var X = G.map(function (d) { var D = ZDIFF[d]; return { t: '⚔ ' + D.icon + ' ' + D.name, f: go(d) }; }); X.push({ t: 'Leave it be' });
+      ZDLG.say('The echo of ' + nm, L + (G.length > 1 ? ' (You beat it at ' + G.length + ' difficulties — choose one.)' : ' (You beat it at ' + ZDIFF[G[0]].name + '.)'), { icon: '🔔', extra: X }); };
+    /* a) + c) inside */
+    CP.create = function () { var r = c0.apply(this, arguments); var self = this; try { var ps = this.worldScene.playerState, st = ZCRYPT.stage(ps), id = (typeof ZCUT !== 'undefined' && ZCUT.painted && ZCUT.painted('crypt_room_' + st)) ? 'crypt_room_' + st : 'crypt_room_4';
+        (ZP01.CRF[id] || []).forEach(function (B) { ZP01.flameBox(self, B); }); ZP01.cryptFlames = (ZP01.CRF[id] || []).length; this._p01t = 0;
+        if (ps.cryptTw === 2) { ps.cryptTw = 3; var O = twin(ps), im = this.add.image(this.bx - 90, this.by - 40, '__WHITE').setOrigin(0.5, 1);
+          if (typeof ZAtlas !== 'undefined' && ZAtlas.set(im, O.ch, 'idle', 'f', 0)) { im.setDepth(im.y); this._p01tw = im; } else im.destroy();
+          this.time.delayedCall(450, function () { try { ZDLG.say(O.name, ['This is the crypt of echoes. Every guardian we beat waits down here, in one of these alcoves, as an echo of itself.', 'Walk up to one and press Tab to wake it. You face it again at a difficulty you have already beaten it at — bronze for a win, silver for three hits or fewer, gold for no hit at all.', 'And the rune well in the middle keeps our best times, and the challenge codes from friends. Just for the glory — and the practice!'].join(' '), { id: O.ch }); } catch (e) {} }); } } catch (e) { console.warn('p01 crypt', e); } return r; };
+    CP.update = function (t, ms) { try { this._p01t = (this._p01t || 0) + Math.min(0.05, (ms || 16) / 1000); if (typeof ZFIRE1228 !== 'undefined') ZFIRE1228.tick(this, this._p01t); } catch (e) {} return u0.apply(this, arguments); }; }
+  /* a) outside: the first time out of the Hall of Deeds, the twin walks you to the crypt door and waits */
+  if (typeof ZHALL155 !== 'undefined' && ZHALL155.leave) { var l0 = ZHALL155.leave; ZHALL155.leave = function (gr) { var r = l0.apply(this, arguments); try { var ws = gr.worldScene, ps = ws.playerState;
+        if (ps && !ps.cryptTw && !ps.cryptIn) { ps.cryptTw = 1; setTimeout(function () { ZP01.cryptWalk(ws); }, 700); } } catch (e) {} return r; }; }
+  ZP01.cryptWalk = function (ws) { var ps = ws.playerState; if (!ws.player || typeof ZECHO === 'undefined' || typeof ZWALK === 'undefined' || typeof ZAtlas === 'undefined') return; if (ws._p01c && ws._p01c.im && ws._p01c.im.scene) return;
+    var P = ZECHO.spot(ws); if (!P) return; var O = twin(ps), at = { x: ws.player.x - TILE, y: ws.player.y }, door = { x: P.x + TILE * 1.4, y: P.y + TILE * 0.4 };
+    var im = ws.add.image(at.x, at.y, '__WHITE').setOrigin(0.5, 1); if (!ZAtlas.set(im, O.ch, 'idle', 'f', 0)) { im.destroy(); return; }
+    var path = []; try { path = ZWALK.route(ws, at, door) || []; } catch (e) {} if (!path.length) path = [door];
+    ws._p01c = { im: im, O: O, path: path, i: 0, t: 0, wait: false, x: at.x, y: at.y };
+    if (ps.cryptTw === 1) try { ZDLG.say(O.name, 'One more place, and then the road is ours: the crypt of echoes, behind the guild hall. Come on — I\'ll show you!', { id: O.ch }); } catch (e) {}
+    if (!ws._p01cHook) { ws._p01cHook = 1; ws.events.on('update', function (t, dt) { try { ZP01.cryptStep(ws, Math.min(0.05, (dt || 16) / 1000)); } catch (e) {} }); ws.events.once('shutdown', function () { ws._p01cHook = 0; }); } };
+  ZP01.cryptStep = function (ws, dt) { var T = ws._p01c, ps = ws.playerState; if (!T) return; var im = T.im; if (!im.scene) { ws._p01c = null; return; }
+    if (ps.cryptTw >= 2 && (!ws.scene.isActive() || ps.cryptTw >= 3)) { im.destroy(); ws._p01c = null; return; }
+    if (typeof ZDLG !== 'undefined' && ZDLG.open) return; im.setDepth(typeof WR_DEPTH === 'function' ? WR_DEPTH(im.y) : im.y); T.t += dt;
+    if (T.wait) { ZAtlas.set(im, T.O.ch, 'idle', 'f', Math.floor(T.t * 2) % 2); if (ps.cryptTw === 1 && Math.hypot(ws.player.x - im.x, ws.player.y - im.y) < TILE * 3) { ps.cryptTw = 2;
+        try { ZDLG.say(T.O.name, 'Here it is — the crypt of echoes. Go on, press Tab at the door. I\'ll be right behind you!', { id: T.O.ch }); } catch (e) {} } return; }
+    var lead = Math.hypot(ws.player.x - im.x, ws.player.y - im.y); if (lead > TILE * 7 && T.i > 0) { ZAtlas.set(im, T.O.ch, 'idle', 'f', 0); return; }
+    var p = T.path[T.i]; if (!p) { T.wait = true; return; } var tx = p.x !== undefined ? p.x : p[0], ty = p.y !== undefined ? p.y : p[1], dx = tx - im.x, dy = ty - im.y, d = Math.hypot(dx, dy), s = 150 * dt;
+    if (d <= s) { im.x = tx; im.y = ty; T.i++; if (T.i >= T.path.length) { T.wait = true; ZAtlas.set(im, T.O.ch, 'idle', 'f', 0); } return; }
+    im.x += dx / d * s; im.y += dy / d * s; var dir = Math.abs(dx) > Math.abs(dy) ? 's' : (dy < 0 ? 'b' : 'f'); ZAtlas.set(im, T.O.ch, 'walk', dir, Math.floor(T.t * 8) % 6); im.setFlipX(dir === 's' && dx < 0); };
+  /* once she has shown you the door, the crypt's own first-visit line is hers inside (not said twice) */
+  if (typeof ZCRYPT !== 'undefined' && ZCRYPT.enter) { var e0 = ZCRYPT.enter; ZCRYPT.enter = function (ws) { try { ws = ws || (typeof Z2 !== 'undefined' ? Z2.ws() : null); var ps = ws && ws.playerState; if (ps && ps.cryptTw === 2) ps.cryptIn = 1; if (ws && ws._p01c && ws._p01c.im) { ws._p01c.im.destroy(); ws._p01c = null; } } catch (e) {} return e0.apply(this, arguments); }; }
+}, 1500); })();

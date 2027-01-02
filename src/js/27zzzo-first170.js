@@ -116,7 +116,7 @@ var ZF170={ on:true, TWIN_MS:25*60*1000, VILLAGE_R:26,
       ZF170.say('The Relic Keeper','Is that — a relic? From a site\'s vault! Bring it in, bring it in: every one you find goes on a stand in the Relic Hall, and every one makes you hardier — three more hearts\' worth of health each.',{id:'vf_keeper'}); }
     // your twin at the crypt door, after your first guardian
     if(!S.crypt&&V&&ZF170.guardian(ps)&&typeof ZECHO!=='undefined'&&ZECHO.spot){ S.crypt=1; S.cryptT=Date.now();
-      ZF170.say(O.name,'You beat a guardian! Then come and see the crypt of echoes — the old door south-west of the Green. Its windows wake the guardians you\'ve beaten as echoes: fight them again for bronze, silver and gold runes. Just for the glory — and the practice.',{id:O.ch}); }
+      ZF170.say(O.name,'You beat a guardian! Its echo is waiting for us in the crypt of echoes now, behind the guild hall — wake it in its alcove and face it again for a bronze, silver or gold rune. Just for the glory — and the practice.',{id:O.ch}); }
     // a fairy at the Runestone, your first familiar
     if(!S.fairy&&V&&(ps.ownedFamiliars||[]).length>0){ S.fairy=1; S.fairyT=Date.now(); var R=(ws._villageNPCs||[]).find(function(n){ return n.id==='vf_elder'; });
       if(R&&ws._floatText)ws._floatText(R.x+30,R.y-50,'✨','#cfe8ff');
