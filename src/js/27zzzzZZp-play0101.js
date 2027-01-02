@@ -120,3 +120,33 @@ ZP01.fxClear = function (ws) { var F = ws._mxFx; if (!F || !ws.player) return 0;
   ZP01.fxGone = (ZP01.fxGone || 0) + n; return n; };
 (function () { if (!ZP01.on) return; setTimeout(function () { if (typeof WorldScene === 'undefined') return; var u0 = WorldScene.prototype.update;
   WorldScene.prototype.update = function (t, dt) { var r = u0 ? u0.apply(this, arguments) : undefined; try { this._p01fx = (this._p01fx || 0) + (dt || 16); if (this._p01fx > 500) { this._p01fx = 0; ZP01.fxClear(this); } } catch (e) {} return r; }; }, 950); })();
+
+// ── 10 · every village building sized by its door (Kris: "blacksmith building is now too small compared to these other 2. let's do a full
+//    analysis on all village building sizes … to make sure we get all of these right"; "fishing hut definitely needs to be larger, resized to
+//    have a door size similar to other buildings"). Measured Jan 1 (each painting at its game size beside a 64 px hero; sheet in the Lab):
+//    door heights tavern 40, shop 34, house 43, forge 29, guild 53 (after ×1.3), stables 37 (wide barn doors), armory 43, clothing 40,
+//    jeweler 55, apothecary 61, bakery 46, library 58 (after ×1.12), hall 46 over its steps, Nell's hut 34. The rule (Bible D-R10): every
+//    door ≈ 52 px (0.8 of a person); the change per building held within 0.85–1.45 so no plot is overrun. ZDOOR66.K is read by _vbPicW. ──
+(function () { if (!ZP01.on || typeof ZDOOR66 === 'undefined' || !ZDOOR66.on) return;
+  Object.assign(ZDOOR66.K, { tavern: 1.3, shop: 1.4, house: 1.2, forge: 1.45, stables: 1.15, armory: 1.2, clothing: 1.3, jeweler: 0.95, apothecary: 0.85, merchant: 1.13, guild: 1.3, library: 1.12 });
+  ZDOOR66.ID = { vb_fishing_hut: 1.4 };
+  if (typeof _vbPicW === 'function' && typeof _vbPaintedId === 'function') { var w0 = _vbPicW; _vbPicW = function (Zs, o, w) { var v = w0.apply(this, arguments); try { if (o && !o.core) { var id = _vbPaintedId(Zs, o, w), k = id && ZDOOR66.ID[id]; if (k) v *= k; } } catch (e) {} return v; }; } })();
+
+// ── 11. Kris (Jan 1): "while paused, the npcs are still moving — use the still sprite during pauses, or just pause whatever animation is
+//    going". The villagers' painted strips are drawn by their own frame loop (ZD28.npcLoop, on requestAnimationFrame), which went on
+//    while the game was paused. Now, while the game is paused (isGamePaused: the pause panel, a menu, the map…), every strip holds the
+//    frame it was on. The one exception is a talk box: the people in a conversation keep their idle/talk clips. ──
+(function () { if (!ZP01.on || typeof ZD28 === 'undefined' || !ZD28.npcDraw) return;
+  var d0 = ZD28.npcDraw;
+  ZP01.frozen = 0;
+  ZD28.npcDraw = function (N) { try { if (typeof isGamePaused === 'function' && isGamePaused() && !(typeof ZDLG !== 'undefined' && ZDLG.open)) { ZP01.frozen++; return; } } catch (e) {} return d0.apply(this, arguments); };
+})();
+
+// ── 12. Kris (Jan 1): "there is a lantern that moves with the night guard now and moves around awkwardly while he moves. this needs to be
+//    removed". The round-163 iron lantern (a separate picture pinned to his hand) and the bright dot over it go; the soft pool of light
+//    on the ground stays. His clips are being remade with a spear in one hand and a lantern in the other (request vf_guard in r0101b). ──
+(function () { if (!ZP01.on || typeof ZW162 === 'undefined' || !ZW162.start) return;
+  var s0 = ZW162.start;
+  ZW162.start = function (ws) { var Q = s0.apply(this, arguments); try { if (Q && !Q._p01) { Q._p01 = 1; if (Q.lant) { Q.lant.destroy(); Q.lant = null; }
+        if (Q.glow) { Q.glow.setAlpha(0); Q.glow.setVisible = function () { return this; }; Q.glow.visible = false; } } } catch (e) {} return Q; };
+})();
