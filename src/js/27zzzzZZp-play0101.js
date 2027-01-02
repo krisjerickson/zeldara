@@ -361,3 +361,38 @@ var ZBAKE = { BREAD: 6, RUNE: 3, RUNE_G: 40, TILDA: ['wild_berries', 'cheese', '
         var btn = box.querySelector('button'); var d = document.createElement('div'); d.innerHTML = h; box.insertBefore(d, btn); } catch (e) { console.warn('bake menu', e); } return r; }; }
   ZBAKE.meal = function (id) { var ws = game.scene.getScene('World'), ps = ws.playerState, it = ITEMS[id]; if (!it || ps.gold < it.buy) return; ps.gold -= it.buy; (ps.inventory = ps.inventory || []).push(id); ws._emitUI && ws._emitUI(); showNotif('Rolf wraps you ' + it.icon + ' ' + it.name + ' to go', '#44ffaa'); try { window._tavernClose(); _showTavernMenu(ps, ws); } catch (e) {} };
 }, 1700); })();
+
+// ── 19. Kris (Jan 1): "the blacksmiths forge moves around while it goes through it's animation for the fire burning, changing size during the
+//    animation" and "the oven also moves during the fire animation". Their moving loops (round 141: four painted frames each) were painted
+//    one by one, so the hearth, the bellows and the oven's arch shift and change size from frame to frame. Now each holds its first painted
+//    frame, still, and only the fire moves: the feast hall's flames (ZFIRE1228's parts) laid on its painted fire. ──
+ZP01.HEARTH = { zan_mv_if_forgehearth: [[40, 102, 32, 36]], zan_mv_if_oven: [[57, 60, 32, 36]] };      /* the fire in frame 0, in its own pixels */
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof BuildingScene === 'undefined') return; var P = BuildingScene.prototype, c0 = P.create, u0 = P.update;
+  P.create = function () { var r = c0.apply(this, arguments), self = this; this._p01ft = 0; try { this.time.delayedCall(350, function () { try { self.children.list.forEach(function (o) { var k = o.texture && o.texture.key, B = ZP01.HEARTH[k]; if (!B || o._p01h) return; o._p01h = 1;
+          if (o.anims && o.anims.stop) o.anims.stop(); o.setFrame(0); o.setFrame = function () { return this; }; var fw = o.frame.width || o.frame.cutWidth, s = o.displayWidth / fw, L = o.x - o.originX * o.displayWidth, T = o.y - o.originY * o.displayHeight;
+          B.forEach(function (b) { ZP01.flameBox(self, [L + b[0] * s, T + b[1] * s, b[2] * s, b[3] * s], o.depth + 0.001); }); ZP01.hearths = (ZP01.hearths || 0) + 1; }); } catch (e) { console.warn('p01 hearth', e); } }); } catch (e) {} return r; };
+  if (u0) P.update = function (t, ms) { try { this._p01ft = (this._p01ft || 0) + Math.min(0.05, (ms || 16) / 1000); if (typeof ZFIRE1228 !== 'undefined' && ZFIRE1228.L.length) ZFIRE1228.tick(this, this._p01ft); } catch (e) {} return u0.apply(this, arguments); };
+}, 1700); })();
+
+// ── 20. Kris (Jan 1): "resize Beno's counter with his goods, they are too small currently" · "this table and barrel in the middle of this
+//    image is too small compared to other things" (the tavern) · Garrick "should also be right behind his blacksmith anvil and the anvil
+//    should be bigger, so his animation of when he strikes goes directly on the anvil ... this animation shows an anvil, so lets have that
+//    covered up so you don't see it, but you do still have the anvil object". Each painted piece named here is drawn larger (its o.k), and
+//    the anvil stands right in front of Garrick's feet, drawn over the anvil in his own clip. Bible D-R3 (people-sized things). ──
+ZP01.INTK = { merchant: { cakecase: [1.55, 6] }, tavern: { table: [1.4, 3], barrel: [1.35, 1] }, forge: { anvil: [1.45, 2] } };
+(function () { if (!ZP01.on || typeof INTERIOR_LAYOUTS === 'undefined') return;
+  Object.keys(ZP01.INTK).forEach(function (t) { var L = INTERIOR_LAYOUTS[t]; if (!L || !L.props) return; L.props.forEach(function (p) { var K = ZP01.INTK[t][p[0]]; if (!K) return; p[5] = Object.assign({}, p[5] || {}, { k: K[0] });
+      if (K[1] > p[3]) { var dx = (K[1] - p[3]) / 2; p[1] = Math.max(1, p[1] - dx); p[3] = K[1]; } }); });
+  /* Garrick stands right behind the anvil: his spot one tile above its foot, centred on it */
+  var F = INTERIOR_LAYOUTS.forge; if (F) { var A = (F.props || []).find(function (p) { return p[0] === 'anvil'; }); if (A) F.npc = [A[1] + A[3] / 2, A[2] - 0.6]; }
+})();
+
+// ── 21. Kris (Jan 1): "garrick doesn't talk to you when you enter, he needs to intro himself and talk about what you need to do for crafting
+//    weapons". His crafting lesson waited for its own moment (a weapon and a gem in your pack); now the first time you step into the forge he
+//    greets you and gives it. ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof BuildingScene === 'undefined') return; var P = BuildingScene.prototype, c0 = P.create;
+  P.create = function () { var r = c0.apply(this, arguments), self = this; try { var ps = this.worldScene && this.worldScene.playerState; if (this.building && this.building.type === 'forge' && ps && !ps._p01gar) {
+        this.time.delayedCall(700, function () { try { if (ps._p01gar) return; ps._p01gar = 1; var done = (ps.lessons || {}).crafts, C = (typeof ZT28 !== 'undefined' && ZT28.CRAFT && ZT28.CRAFT.forge) ? ZT28.CRAFT.forge[1] : '';
+            var t = 'Garrick\u2019s the name \u2014 and this is my forge. ' + (C || 'I take a weapon and a gem and make something better of them.') + ' Tab at my anvil whenever you\u2019ve something to improve.';
+            if (typeof ZDLG !== 'undefined' && ZDLG.on) ZDLG.say('Garrick the Blacksmith', t, { id: 'npc_forge' }); if (!done) { ps.lessons = ps.lessons || {}; ps.lessons.crafts = ps.lessons.crafts || 1; } ZP01.garrick = 1; } catch (e) {} }); } } catch (e) {} return r; };
+}, 1750); })();
