@@ -8808,6 +8808,66 @@
    "loop": true,
    "id": "S2/smeltery/wheel_lit_f",
    "key": "green"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "idle",
+   "face": "f",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/idle_f",
+   "key": "magenta"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "talk",
+   "face": "f",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/talk_f",
+   "key": "magenta"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "work",
+   "face": "f",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/work_f",
+   "key": "magenta"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "move",
+   "face": "f",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/move_f",
+   "key": "magenta"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "move",
+   "face": "s",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/move_s",
+   "key": "magenta"
+  },
+  {
+   "wave": "N3",
+   "char": "vf_guard",
+   "move": "move",
+   "face": "b",
+   "now": 2,
+   "loop": true,
+   "id": "N3/vf_guard/move_b",
+   "key": "magenta"
   }
  ]
 }
