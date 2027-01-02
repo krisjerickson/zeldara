@@ -319,3 +319,45 @@ ZP01.missing = {};
   if (typeof ZARM !== 'undefined' && ZARM.init) { var in0 = ZARM.init; ZARM.init = function (sc) { var r = in0.apply(this, arguments); try { var L = sc._armSven, D = sc._arm && sc._arm.D;
         if (D && typeof domText === 'function' && (!L || !L.scene || !L.active)) { sc._armSven = domText(sc, D.x, D.y - 78, 'Sven', { fontSize: '11px', color: '#ffe9a8', fontFamily: 'Segoe UI', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9400); ZP01.svenN = (ZP01.svenN || 0) + 1; } } catch (e) {} return r; }; }
 }, 1700); })();
+
+// ── 18. Kris (Jan 1): "now benno has nothing to sell you?? remind me of how we rebalanced things, and make sure that we have something that
+//    benno sells". On Dec 27 he picked all nine Food proposals (Lab Food tab, F1–F9); they were never built, so Benno still sent you to
+//    Tilda. Now the first three are in:
+//    · F1 one kitchen, one job: baked goods at Benno's (Bread; Runeloaf once Old Mother is well), provisions at Tilda's (Wild Berries,
+//      Cheese, Trail Mix, Honey, Dungeon Ration, with her armor and trading as before), hot meals at Rolf's tavern (Mushroom Stew, Grilled
+//      Fish, Roast Meat, Grand Feast, Dragon Steak — wrapped to go; the Well-fed table bonus is F7, still to build).
+//    · F3 Benno's daily batch: 6 Bread (and 3 Runeloaf) each day, sold out until dawn ("Come back at dawn — Old Mother needs her night").
+//    · F5 Runeloaf on Benno's counter after Old Mother's Rescue, 40 g.
+//    Still to build: F2 (food heals over 6 s), F4 (travel bread to order), F6 (festival cakes, honey cakes after the end), F7 (Well-fed),
+//    F8 (the hamlet stalls' own goods), F9 (Marta's seasonal cart). ──
+var ZBAKE = { BREAD: 6, RUNE: 3, RUNE_G: 40, TILDA: ['wild_berries', 'cheese', 'trail_mix', 'honey', 'dungeon_ration'], ROLF: ['mushroom_stew', 'grilled_fish', 'roast_meat', 'feast_platter', 'dragon_steak'],
+  day: function (ps) { return typeof ZDAY !== 'undefined' ? ZDAY.day(ps) : 1; },
+  rune: function (ps) { var S = ps.nq && ps.nq.oldmother; return !!(S && S.done); },
+  stock: function (ps) { var B = ps.bake || (ps.bake = {}), d = ZBAKE.day(ps); if (B.day !== d) { B.day = d; B.bread = ZBAKE.BREAD; B.rune = ZBAKE.RUNE; } return B; },
+  open: function (ps) { var B = ZBAKE.stock(ps), ul = ps.unlockedSections || [1]; document.getElementById('camp-title').textContent = '🍞 Benno\u2019s Bakery \u2014 today\u2019s batch';
+    var row = function (id, left, cost, lock) { var it = ITEMS[id]; if (!it) return ''; var ok = !lock && left > 0 && ps.gold >= cost;
+      return '<div class="shop-item"><div class="si-icon">' + (typeof ZIcon !== 'undefined' ? ZIcon.of(it, 1.5) : it.icon) + '</div><div class="si-info"><div class="si-name">' + it.name + '</div><div class="si-desc">Heals ' + it.heal + ' HP' + (id === 'runeloaf' ? ' and gives back mana' : '') + ' &nbsp;•&nbsp; ' + cost + 'g &nbsp;•&nbsp; <b style="color:' + (left ? '#ffe9a8' : '#c88') + '">' + (lock ? lock : left ? left + ' left today' : 'sold out — back at dawn') + '</b></div></div>'
+        + '<button class="si-buy"' + (ok ? '' : ' disabled') + ' onclick="ZBAKE.buy(\'' + id + '\',' + cost + ')">' + (lock ? '—' : !left ? 'Sold out' : ps.gold >= cost ? 'Buy' : 'No gold') + '</button></div>'; };
+    var h = '<p style="font-size:11px;color:#a98;margin-bottom:12px">Baked each night with Old Mother, my sourdough. A fresh batch every dawn — when it\u2019s gone, it\u2019s gone.</p><div class="item-list">';
+    h += row('bread', B.bread, (ITEMS.bread && ITEMS.bread.buy) || 7);
+    h += row('runeloaf', ZBAKE.rune(ps) ? B.rune : 0, ZBAKE.RUNE_G, ZBAKE.rune(ps) ? '' : 'once Old Mother is well');
+    h += '</div><p style="font-size:10px;color:#445;margin-top:8px;text-align:center">You have <span style="color:#ffd700">' + ps.gold + 'g</span> · provisions at Tilda\u2019s, hot meals at Rolf\u2019s</p>';
+    document.getElementById('camp-content').innerHTML = h; if (typeof toggleModal === 'function' && document.getElementById('modal-camp').style.display === 'none') toggleModal('camp'); else if (typeof toggleModal === 'function' && !document.getElementById('modal-camp').offsetParent) toggleModal('camp'); },
+  buy: function (id, cost) { var ws = game.scene.getScene('World'), ps = ws && ws.playerState; if (!ps) return; var B = ZBAKE.stock(ps), k = id === 'runeloaf' ? 'rune' : 'bread';
+    if (!(B[k] > 0)) { try { ZDLG.say('Benno the Baker', 'Come back at dawn — Old Mother needs her night.', { id: 'npc_merchant' }); } catch (e) {} return; }
+    var g0 = ps.gold; window._buyItem(id, cost); if (ps.gold < g0) { B[k]--; ZBAKE.sold = (ZBAKE.sold || 0) + 1; } setTimeout(function () { ZBAKE.open(ps); }, 30); } };
+(function () { if (!ZP01.on) return; setTimeout(function () {
+  /* Benno's counter again (the Dec 23 redirect to Tilda stays only for Tilda's own counter) */
+  if (typeof openBuildingShop === 'function') { var ob = openBuildingShop; openBuildingShop = function (btype, ps, ws) { if (btype === 'merchant' && !window._zTildaMode && !(typeof ZSHOP1223 !== 'undefined' && ZSHOP1223._opening)) { ps = ps || game.scene.getScene('World').playerState; return ZBAKE.open(ps); } return ob.apply(this, arguments); }; }
+  /* Tilda's food is provisions only */
+  if (typeof BUILDING_SLOTS !== 'undefined' && BUILDING_SLOTS.merchant) { var f0 = BUILDING_SLOTS.merchant; BUILDING_SLOTS.merchant = function (it) { if (!f0(it)) return false; if (it.slot === 'food') { var id = null; for (var k in ITEMS) if (ITEMS[k] === it) { id = k; break; } return ZBAKE.TILDA.indexOf(id) >= 0; } return true; }; }
+  /* Benno's and Tilda's words */
+  if (typeof ZT28 !== 'undefined' && ZT28.SHOP) { ZT28.SHOP.merchant = ['npc_merchant', 'Welcome to the Bakery! Old Mother and I bake through the night — six loaves a day, and when she\u2019s well again, Runeloaf with the rune in the crust. Tab at my counter. When the batch is gone, it\u2019s gone till dawn. Provisions are Tilda\u2019s, hot meals are Rolf\u2019s.'];
+    if (ZT28.SHOP.shop) ZT28.SHOP.shop[1] = ZT28.SHOP.shop[1].replace('Food, body armor', 'Provisions for the road, body armor'); }
+  /* Rolf's hot meals, wrapped to go, on the tavern menu */
+  if (typeof _showTavernMenu === 'function') { var tm0 = _showTavernMenu; _showTavernMenu = function (ps, ws) { var r = tm0.apply(this, arguments); try { var ov = document.getElementById('tavern-menu-overlay'), box = ov && ov.firstChild; if (!box) return r; var ul = ps.unlockedSections || [1], mx = Math.max.apply(null, ul);
+        var h = '<div style="font-size:12px;color:#ffcc88;margin:10px 0 6px">🍲 Hot meals, wrapped to go</div>';
+        ZBAKE.ROLF.forEach(function (id) { var it = ITEMS[id]; if (!it || (it.secReq || 0) > mx || !it.buy) return; var ok = ps.gold >= it.buy; h += '<div onclick="' + (ok ? "ZBAKE.meal('" + id + "')" : '') + '" style="cursor:' + (ok ? 'pointer' : 'default') + ';background:rgba(' + (ok ? '255,200,100,.10' : '40,30,20,.40') + ');border:1px solid rgba(' + (ok ? '255,200,100,.4' : '80,60,40,.3') + ');border-radius:8px;padding:6px 10px;margin:4px 0;color:' + (ok ? '#ffe9c8' : '#665544') + ';font-size:12px;display:flex;justify-content:space-between"><span>' + it.icon + ' ' + it.name + ' <small style="color:#aa9988">heals ' + it.heal + '</small></span><b style="color:' + (ok ? '#ffd700' : '#665544') + '">' + it.buy + 'g</b></div>'; });
+        var btn = box.querySelector('button'); var d = document.createElement('div'); d.innerHTML = h; box.insertBefore(d, btn); } catch (e) { console.warn('bake menu', e); } return r; }; }
+  ZBAKE.meal = function (id) { var ws = game.scene.getScene('World'), ps = ws.playerState, it = ITEMS[id]; if (!it || ps.gold < it.buy) return; ps.gold -= it.buy; (ps.inventory = ps.inventory || []).push(id); ws._emitUI && ws._emitUI(); showNotif('Rolf wraps you ' + it.icon + ' ' + it.name + ' to go', '#44ffaa'); try { window._tavernClose(); _showTavernMenu(ps, ws); } catch (e) {} };
+}, 1700); })();
