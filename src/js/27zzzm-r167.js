@@ -167,7 +167,8 @@ ZR167.UNDER={ keep:0.32, tint:'rgba(20,70,110,0.55)' };
 
 // ── 11 · round 169 (Kris: "you should also be able to click on 'next tip' while loading to see another tip"): every loading screen's tip line
 // gets a "Next tip ›" button; it shows another tip at once (and the screen's own 7-second turn carries on from there).
-(function(){ if(typeof document==='undefined')return; var st=document.createElement('style');
+// Jan 1 (Kris: "remove the 'next tip' button from the loading screen"): taken away again; the tips turn on their own every 7 seconds.
+(function(){ if(typeof document==='undefined'||true)return; var st=document.createElement('style');
   st.textContent='.zl-tip{pointer-events:auto}.zl-next{margin-left:10px;background:rgba(20,30,48,.85);border:1px solid #6fe3f5;color:#dffaff;border-radius:7px;padding:2px 10px;font:12px "Segoe UI",sans-serif;cursor:pointer;vertical-align:1px}.zl-next:hover{background:#1d3550}';
   document.head.appendChild(st);
   var next=function(){ try{ if(typeof ZR166!=='undefined'&&ZR166.one&&ZR166.one.tip)return ZR166.one.tip(); return typeof ZLOADS!=='undefined'&&ZLOADS.tip?ZLOADS.tip():null; }catch(e){ return null; } };

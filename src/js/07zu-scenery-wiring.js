@@ -80,7 +80,8 @@ var SCN_ROWS={
   var oldT=WPROP.tuft; if(oldT)WPROP.tuft=function(c,ctx,x,y,w,h,o,P){ var Zs=_scn(); if(Zs&&Zs.has('pl_tuft')&&!(o&&o.col)){ Zs.draw(ctx,'pl_tuft',x+w/2,y+h-4,0,{w:Math.min(w-4,26)}); return; } return oldT.apply(this,arguments); };
   // windmill: the painted body, and the painted sails turning on its hub
   var oldW=WPROP.windmill; if(oldW)WPROP.windmill=function(c,ctx,x,y,w,h,o,P){ var Zs=_scn(), m=c.m; if(Zs&&Zs.has('vb_windmill')&&Zs.has('vb_windmill_sails')){ var Z=Zs.sprite(m,'vb_windmill',x+w/2,y+h,0,{w:(w+30)*Zs.KB});
-      var hub=y+h-Z.h*0.78, S=Zs.size('vb_windmill_sails',0,{w:Z.w*1.5}), RS=Zs.RES, D=Math.ceil(Math.max(S.w,S.h))+4; addSprite(m,x+w/2,hub,D*RS,D*RS,function(g){ g.scale(RS,RS); Zs.draw(g,'vb_windmill_sails',D/2+(S.ax-S.w/2),D/2+S.h/2,0,{w:S.w}); });
+      var hub=y+h-Z.h*0.567,      /* Jan 1 (Kris: "windmill is off! not centered around the windmill structure for the rotating blades" · "All windmills need to be fixed"): the painted body's hub disc is 0.567 of its height above its foot (measured on vb_windmill), not 0.78 */
+      S=Zs.size('vb_windmill_sails',0,{w:Z.w*1.5}), RS=Zs.RES, D=Math.ceil(Math.max(S.w,S.h))+4; addSprite(m,x+w/2,hub,D*RS,D*RS,function(g){ g.scale(RS,RS); Zs.draw(g,'vb_windmill_sails',D/2+(S.ax-S.w/2),D/2+S.h/2,0,{w:S.w}); });
       var sp=m.sprites[m.sprites.length-1]; sp.res=RS; sp.ox=0.5; sp.oy=0.5; sp.spin=9000+c.R.i(0,4000); sp.depth=y+h+1; addLight(m,x+w/2,y+h-100,50,(o&&o.rune)||'#6fe3f5',0.3,{react:true,rune:true}); return; }
     return oldW.apply(this,arguments); };
   // kite, floating rock, sky dock: the painted piece keeps the bobbing and the height of the drawn one
