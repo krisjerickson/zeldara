@@ -227,3 +227,95 @@ ZP01.flameBox = function (sc, B, depth) { if (typeof ZFIRE153 === 'undefined' ||
   /* once she has shown you the door, the crypt's own first-visit line is hers inside (not said twice) */
   if (typeof ZCRYPT !== 'undefined' && ZCRYPT.enter) { var e0 = ZCRYPT.enter; ZCRYPT.enter = function (ws) { try { ws = ws || (typeof Z2 !== 'undefined' ? Z2.ws() : null); var ps = ws && ws.playerState; if (ps && ps.cryptTw === 2) ps.cryptIn = 1; if (ws && ws._p01c && ws._p01c.im) { ws._p01c.im.destroy(); ws._p01c = null; } } catch (e) {} return e0.apply(this, arguments); }; }
 }, 1500); })();
+
+// ── 14. Kris (Jan 1): "this lamppost moved when i went close to it! need to fix, make a bible verse about objects not moving like this" (Bible
+//    W9-R4). Cause: the Dec 30 rule "a standing piece hidden more than half by a taller one steps sideways" (play1228 item 11, ZP28.unhide)
+//    looked again at every piece near you every few frames, and counted moving figures as the "taller one" — a villager (or a twin, or a
+//    walker) passing in front of a lamp made the lamp jump aside in front of you. Now each piece is judged once, when it first comes near
+//    (off screen), and only against pieces that never move: no villager, hero, twin, walker or animated strip counts. ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZP28 === 'undefined' || !ZP28.unhide || typeof ZD28 === 'undefined') return;
+  var still = function (o) { var k = (o.texture && o.texture.key) || ''; return !(o._zgN || o._zgNpc || o._p01fig || o._zgS || /^zgem_|^__WHITE|^crit_|^zfly/.test(k) || o.body && o.body.velocity); };
+  /* the view at the game's zoom is wider than the old 640 × 460 box round you, so the old rule moved pieces in plain sight: now every piece
+     within the view and a wide margin beyond it is judged, so whatever steps aside does so before it can be seen */
+  var inR = function (o, V, m, n) { return o.x > V.x - m && o.x < V.right + m && o.y > V.y - n && o.y < V.bottom + n; };
+  ZP28.unhide = function (ws) { var P = ws.player; if (!P) return; var V = ws.cameras.main.worldView;
+    var L = ws.children.list.filter(function (o) { return !o._p28u && !o._p28e && ZD28.standing(o) && still(o) && inR(o, V, 900, 700); }); if (!L.length) return;
+    var LA = ws.children.list.filter(function (o) { return o.type === 'Image' && o.visible && o.blendMode === 0 && (o._zcv || ZD28.standing(o)) && still(o) && o.depth >= 1 && o.depth <= 11 && inR(o, V, 1100, 900); });
+    var isBld = function (o) { return /^z3_sp\d|^vb_|_homes|house|hall/.test(o.texture.key || '') && o.displayWidth > 120; };
+    L.forEach(function (B) { B._p28e = 1; if (isBld(B) || B.displayHeight > 200) return; var bb = ZP28.box(B), worst = null, wc = 0;
+      LA.forEach(function (A) { if (A === B || A.depth <= B.depth || A.displayHeight < B.displayHeight * 0.8) return; var c = ZP28.cov(ZP28.box(A), bb); if (c > wc) { wc = c; worst = A; } });
+      if (!worst || wc <= 0.5) return; B._p28u = 1; var ab = ZP28.box(worst), parts = [B, B._v160g, B._v161p, B._glow];
+      var need = function (dx) { var b2 = { x: bb.x + dx, y: bb.y, w: bb.w, h: bb.h }; return ZP28.cov(ab, b2) <= 0.45 && (typeof Z3 === 'undefined' || Z3.free(ws, B.x + dx, B.y - 4)); };
+      var dx = null; for (var st = 8; st <= 160 && dx === null; st += 8) { if (need(-st)) dx = -st; else if (need(st)) dx = st; }
+      if (dx === null) { parts.forEach(function (o) { if (o && o !== B) try { o.destroy(); } catch (e) {} }); B.setVisible(false); ZP28.gone = (ZP28.gone || 0) + 1; return; }
+      parts.forEach(function (o) { if (o) o.x += dx; }); if (B._v161p && B._v161p._base) B._v161p._base.x = B._v161p.x; ZP28.shifted = (ZP28.shifted || 0) + 1; }); };
+  ZP01.unhide14 = 1; }, 1600); })();
+
+// ── 15. Kris (Jan 1): "i still noticed objects on the roads, including lighting. these need to all either be removed or moved off the roads".
+//    The Dec 30 rule (play1228 item 38) only looked at the named small pieces (zs_/zan_ pictures under 90 px) and left every lamp, post and
+//    sign where it stood, and never saw the pieces painted with the world's chunks (their pictures come from the chunk's own atlas). Now:
+//    any standing piece whose foot is on a road's stones — a lamp, a lantern post, a sign or a post — steps to the nearest verge (with its
+//    light and glow), and any other piece not used by a quest is taken away; flat road pieces, buildings, quest things and people are left.
+//    Judged once, off screen (the view and a margin beyond it). Bible W9-R5 (widened). ZP01.roadMoved / ZP01.roadGone count them. ──
+ZP01.RMOVE = /lamp|lantern|lt7_|lt_|torch|sign|post|board|banner|brazier/;
+ZP01.KEEP = /well|stone_wp|waystone|crypt|chest|camp|npc|pin|gate|fence|bridge|harbor|dock|pier|boat|tent|stall|cart|rune_circle|runestone|statue|fountain/;
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZP28 === 'undefined' || typeof ZR140 === 'undefined' || !ZR140.road) return;
+  var flat = function (k) { return typeof ZD28 !== 'undefined' && ZD28.FLAT && ZD28.FLAT.test(k); };
+  ZP28.offRoad = function (ws) { if (!ws.wd) return; var V = ws.cameras.main.worldView, wd = ws.wd;
+    ws.children.list.forEach(function (o) { if ((o._p28rd && o._p28rd === Math.round(o.x) + ',' + Math.round(o.y)) || o.type !== 'Image' || !o.visible || !o.texture || o.blendMode !== 0 || o.depth < 1 || o.depth > 11.5) return;
+      if (o.x < V.x - 900 || o.x > V.right + 900 || o.y < V.y - 700 || o.y > V.bottom + 700) return;
+      var k = o.texture.key || '', id = o._zid || k; if (!(/^(zs_|zan_|z3_)/.test(k) || o._zid)) return; o._p28rd = Math.round(o.x) + ',' + Math.round(o.y);      /* judged again only if another rule moved it since */
+      if (flat(id) || ZP01.KEEP.test(id) || /^(z3_sp\d|vb_)/.test(id) || o.displayWidth > 200 || o.displayHeight > 260 || o._zgN || o._p01fig) return;
+      var fy = o.y - o.originY * o.displayHeight + o.displayHeight - 4; if (!ZR140.road(wd, o.x, fy, 0)) return;
+      if (ZP01.RMOVE.test(id)) { var best = null; for (var r = 16; r <= 128 && !best; r += 16) { [[r, 0], [-r, 0], [0, r], [0, -r], [r, r], [-r, r], [r, -r], [-r, -r]].some(function (d) { if (!ZR140.road(wd, o.x + d[0], fy + d[1], 0) && (typeof Z3 === 'undefined' || Z3.free(ws, o.x + d[0], fy + d[1] - 4))) { best = d; return true; } return false; }); }
+        if (best) { [o, o._v160g, o._v161p, o._glow].forEach(function (q) { if (q) { q.x += best[0]; q.y += best[1]; } }); if (o._v161p && o._v161p._base) { o._v161p._base.x = o._v161p.x; o._v161p._base.y = o._v161p.y; }
+          /* a chunk light painted at the lamp (a 'glow' within its height) goes with it */
+          ws.children.list.forEach(function (g) { if (g.texture && g.texture.key === 'glow' && !g._p01mv && Math.abs(g.x - (o.x - best[0])) < 20 && g.y < fy + 10 && g.y > fy - o.displayHeight - 30) { g._p01mv = 1; g.x += best[0]; g.y += best[1]; } });
+          o._p28rd = Math.round(o.x) + ',' + Math.round(o.y); if (typeof WR_DEPTH === 'function' && o.depth > 1) o.setDepth(WR_DEPTH(o.y)); ZP01.roadMoved = (ZP01.roadMoved || 0) + 1; (ZP01.roadL = ZP01.roadL || []).push('moved ' + id); return; } }
+      [o._v160g, o._v161p, o._glow].forEach(function (q) { if (q) try { q.setVisible(false); } catch (e) {} }); o.setVisible(false); ZP01.roadGone = (ZP01.roadGone || 0) + 1; (ZP01.roadL = ZP01.roadL || []).push('gone ' + id); }); };
+}, 1600); })();
+
+// ── 14b. The same for the lamps' own rule (dec28 item 8, ZD28.lamps: "never stood in front of another standing thing"): it looked at the lamps
+//    within 560 × 420 of you every half second, which at the game's zoom is well inside the view, so a lamp by a birdhouse or a rune stone
+//    jumped aside as you walked up to it (Kris's lamp by the General Store). Now each lamp is judged once, as soon as it is anywhere within
+//    the view and a wide margin beyond it — before it can be seen. ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZD28 === 'undefined' || !ZD28.lamps) return; var l0 = ZD28.lamps;
+  ZD28.lamps = function (ws) { var Q = ws._v160, P = ws.player; if (!Q || !Q.lamps || !P) return 0; var V = ws.cameras.main.worldView;
+    /* the old rule looks only near P: hand it each not-yet-judged lamp in the wide box, one at a time, with P set on that lamp */
+    var todo = Q.lamps.filter(function (im) { return im.scene && !im._p01l && im.x > V.x - 900 && im.x < V.right + 900 && im.y > V.y - 700 && im.y < V.bottom + 700; }); if (!todo.length) return 0;
+    var keep = Q.lamps, moved = 0, fake = { x: 0, y: 0 }, real = ws.player;
+    try { todo.forEach(function (im) { im._p01l = 1; Q.lamps = [im]; fake.x = im.x; fake.y = im.y; ws.player = fake; moved += l0.call(ZD28, ws) || 0; if (im.scene) keep = keep; }); }
+    finally { ws.player = real; Q.lamps = keep.filter(function (im) { return im.scene; }); }
+    ZP01.lampsJudged = (ZP01.lampsJudged || 0) + todo.length; return moved; };
+}, 1600); })();
+
+// ── 14c. And the third lamp rule (play1228, ZP28.lampGap: a lamp less than a tile from a building steps out) — the same: judged once, over
+//    the view and a wide margin, not within 600 × 450 of you. ──
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof ZP28 === 'undefined' || !ZP28.lampGap) return; var g0 = ZP28.lampGap;
+  ZP28.lampGap = function (ws) { var Q = ws._v160, real = ws.player; if (!Q || !Q.lamps || !real) return; var V = ws.cameras.main.worldView, fake = { x: 0, y: 0 };
+    var todo = Q.lamps.filter(function (im) { return im.scene && !im._p28g && im.x > V.x - 900 && im.x < V.right + 900 && im.y > V.y - 700 && im.y < V.bottom + 700; });
+    var all = Q.lamps; try { todo.forEach(function (im) { fake.x = im.x; fake.y = im.y; ws.player = fake; Q.lamps = [im]; g0.call(ZP28, ws); }); } finally { ws.player = real; Q.lamps = all; } }; }, 1600); })();
+
+// ── 16. Kris (Jan 1): "there was some skull thing that showed up as a black square with a line through it? need to make sure we have painted
+//    images for all objects that go into the game". That square is the engine's "missing picture" box: something asked for a picture key
+//    that was never loaded. Now any picture asked for but not loaded shows nothing instead of the box, and its key is listed in
+//    ZP01.missing (with where it was asked for) so the play-test reports it and a painted picture can be requested. Bible M-R (no missing
+//    box, ever). ?miss0101=0 shows the box again. ──
+ZP01.missing = {};
+(function () { if (!ZP01.on || typeof Phaser === 'undefined' || /[?&]miss0101=0/.test(location.search)) return;
+  var wrap = function (C) { if (!C || !C.prototype || !C.prototype.setTexture || C.prototype.setTexture._p01) return; var s0 = C.prototype.setTexture;
+    C.prototype.setTexture = function (key, frame) { try { if (typeof key === 'string' && key !== '__DEFAULT' && key !== '__MISSING' && this.scene && this.scene.sys && this.scene.sys.textures && !this.scene.sys.textures.exists(key)) {
+          var sc = this.scene.sys.settings.key; ZP01.missing[key] = (ZP01.missing[key] || 0) + 1; ZP01.missingAt = ZP01.missingAt || {}; ZP01.missingAt[key] = sc; if (!ZP01._mw) { ZP01._mw = 1; console.warn('missing picture', key, 'in', sc); }
+          return s0.call(this, '__DEFAULT'); } } catch (e) {} return s0.apply(this, arguments); }; C.prototype.setTexture._p01 = 1; };
+  try { wrap(Phaser.GameObjects.Image); wrap(Phaser.GameObjects.Sprite); wrap(Phaser.GameObjects.TileSprite); } catch (e) {} })();
+
+// ── 17. Kris (Jan 1): "the shield animation has you moving really fast with your shield, slow it down by about 40%. also, after you go back
+//    to the armory a 2nd time, sven isn't labeled anymore. make him always labeled".
+//    · The block clip plays at 60 % of its old speed (its cycle 0.3 → 0.5 s a frame-step; one-shot 0.6 → 1.0 s).
+//    · The building scene is the same object on every visit, so the label made the first time (sc._armSven) was remembered after it was
+//      gone and never made again; now Sven gets his label on every visit. ──
+(function () { if (!ZP01.on) return; setTimeout(function () {
+  if (typeof ZGEM !== 'undefined' && ZGEM.CYC) { ZGEM.CYC.block = 0.5; if (ZGEM.ONE) ZGEM.ONE.block = 1.0; }
+  if (typeof ZARM !== 'undefined' && ZARM.init) { var in0 = ZARM.init; ZARM.init = function (sc) { var r = in0.apply(this, arguments); try { var L = sc._armSven, D = sc._arm && sc._arm.D;
+        if (D && typeof domText === 'function' && (!L || !L.scene || !L.active)) { sc._armSven = domText(sc, D.x, D.y - 78, 'Sven', { fontSize: '11px', color: '#ffe9a8', fontFamily: 'Segoe UI', stroke: '#000', strokeThickness: 3 }).setOrigin(0.5).setDepth(9400); ZP01.svenN = (ZP01.svenN || 0) + 1; } } catch (e) {} return r; }; }
+}, 1700); })();
