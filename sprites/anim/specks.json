@@ -1,0 +1,105 @@
+{
+ "total": 133,
+ "chars": {
+  "crafts_1": {
+   "idle_f": {
+    "pieces": 9,
+    "px": 124
+   }
+  },
+  "hero_f": {
+   "cheer_s": {
+    "pieces": 9,
+    "px": 1093
+   },
+   "drink_s": {
+    "pieces": 2,
+    "px": 74
+   },
+   "pickup_s": {
+    "pieces": 2,
+    "px": 299
+   }
+  },
+  "hero_m": {
+   "cheer_s": {
+    "pieces": 11,
+    "px": 914
+   },
+   "eat_s": {
+    "pieces": 12,
+    "px": 687
+   },
+   "rest_s": {
+    "pieces": 11,
+    "px": 756
+   }
+  },
+  "isl_well": {
+   "idle_f": {
+    "pieces": 1,
+    "px": 160
+   }
+  },
+  "npc_stables": {
+   "idle_f": {
+    "pieces": 18,
+    "px": 1250
+   }
+  },
+  "tc_meteor": {
+   "talk_f": {
+    "pieces": 1,
+    "px": 50
+   }
+  },
+  "tc_phantom": {
+   "idle_f": {
+    "pieces": 8,
+    "px": 55
+   },
+   "talk_f": {
+    "pieces": 1,
+    "px": 15
+   }
+  },
+  "tc_secondwind": {
+   "idle_f": {
+    "pieces": 5,
+    "px": 22
+   },
+   "talk_f": {
+    "pieces": 12,
+    "px": 579
+   }
+  },
+  "vf_farmer": {
+   "idle_f": {
+    "pieces": 1,
+    "px": 7
+   }
+  },
+  "vf_glass": {
+   "idle_f": {
+    "pieces": 2,
+    "px": 16
+   },
+   "move_b": {
+    "pieces": 4,
+    "px": 33
+   }
+  },
+  "vf_lamplighter": {
+   "talk_f": {
+    "pieces": 15,
+    "px": 92
+   }
+  },
+  "vf_vendor": {
+   "idle_f": {
+    "pieces": 9,
+    "px": 337
+   }
+  }
+ }
+}

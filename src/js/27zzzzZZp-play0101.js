@@ -105,3 +105,18 @@ ZP01.hideTwins = function (ws, ch, keep) { var H = []; try { var nm = typeof CHA
         setTimeout(function () { say('Tob the Farmer', 'vf_farmer', 'Hana! These two saved Sigurd and Gudrun from the crows. That squares the carrots, I reckon.', function () {
           say('Hana the Stable Master', 'npc_stables', 'Saved the scarecrows, did you? Then Tob\'s carrots buy you this — she\'s yours, no gold asked.', function () { ZTOB.give(ws);
             if (tob) setTimeout(function () { try { sc.tweens.add({ targets: tob, alpha: 0, duration: 500, onComplete: function () { tob.destroy(); } }); } catch (e) {} }, 2500); }); }); }, 700); } } catch (e) {} return r; }; }, 950); })();
+
+// ── 9 · no raised stone or rune mine outlives its fight (Kris: "this pixel waystone is still here and needs to be removed! 3rd time i've asked").
+//    It is a camp guard's "raised stone" (MX.wall, painted fx_wall_stone, grey with a green rune) and its rune mines (fx_trap_*, the green
+//    flag-like eye): the Overturned Merchant Cart's guards kept raising them whenever they stirred, and Dec 28's timer (item 15) only aged the
+//    list while a fight ran. Now, every half second, any wall or mine with no monster fighting you within 7 tiles is taken away at once —
+//    its drawing, its painted cover and its blocking rectangle — and none is ever raised while no one is fighting you. ──
+ZP01.fxClear = function (ws) { var F = ws._mxFx; if (!F || !ws.player) return 0; var P = ws.player, n = 0;
+  var fighting = function (x, y) { var L = ws.worldMonsters || ws.monsters || []; for (var i = 0; i < L.length; i++) { var m = L[i]; if (!m || m.dead) continue; var mm = m._m || {}; if (!(mm.aggro || m.aggro)) continue;
+      if (Math.hypot((m.x || 0) - x, (m.y || 0) - y) < TILE * 7 && Math.hypot((m.x || 0) - P.x, (m.y || 0) - P.y) < TILE * 12) return true; } return false; };
+  ['walls', 'traps'].forEach(function (k) { F[k] = (F[k] || []).filter(function (w) { if (!w || !w.g || !w.g.scene) return false; var x = w.x !== undefined ? w.x : w.g.x, y = w.y !== undefined ? w.y : w.g.y;
+      if (fighting(x, y)) return true; try { w.g.destroy(); if (w.r && w.r.destroy) w.r.destroy(); } catch (e) {} n++; return false; }); });
+  ws.children.list.slice().forEach(function (o) { try { if (o.type === 'Image' && o.texture && /^zfx_fx_(wall_stone|trap_)/.test(o.texture.key) && !fighting(o.x, o.y)) { o.destroy(); n++; } } catch (e) {} });
+  ZP01.fxGone = (ZP01.fxGone || 0) + n; return n; };
+(function () { if (!ZP01.on) return; setTimeout(function () { if (typeof WorldScene === 'undefined') return; var u0 = WorldScene.prototype.update;
+  WorldScene.prototype.update = function (t, dt) { var r = u0 ? u0.apply(this, arguments) : undefined; try { this._p01fx = (this._p01fx || 0) + (dt || 16); if (this._p01fx > 500) { this._p01fx = 0; ZP01.fxClear(this); } } catch (e) {} return r; }; }, 950); })();
